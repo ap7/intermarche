@@ -23,7 +23,6 @@ import com.intermarche.moninter.ui.designsystem.atoms.TagPositive
 import com.intermarche.moninter.ui.designsystem.atoms.TagWarrnig
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
@@ -38,7 +37,7 @@ fun CellOrderHistory(cellUi: CellOrderDataUi, listenerClick: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 8.dp, horizontal = 16.dp),
-        withElevation = false,
+        withElevation = true,
         onClick = { listenerClick.invoke() }
     ) {
         Column(
@@ -60,10 +59,10 @@ fun CellOrderHistory(cellUi: CellOrderDataUi, listenerClick: () -> Unit) {
                 ) {
 
                     // Store
-                    cellUi.pdvLabel?.let {
+                    cellUi.pdvLabel?.takeUnless { it.isEmpty() }?.let {
                         Column {
                             val annotatedPdv = buildAnnotatedString {
-                                if (cellUi.pdvVocation != null) {
+                                if (cellUi.pdvVocation?.isNotEmpty() == true) {
                                     withStyle(style = SpanStyle(color = ItmColors.primary)) {
                                         append("${cellUi.pdvVocation} ")
                                     }
@@ -75,8 +74,12 @@ fun CellOrderHistory(cellUi: CellOrderDataUi, listenerClick: () -> Unit) {
                             }
                             TextTitle2(labelAnnotatedString = annotatedPdv)
                         }
+                    } ?: kotlin.run {
+                        TextTitle2(labelRes = R.string.account_tickets_no_tickets_no_data)
                     }
-
+                    cellUi.optionnalDesc?.let {
+                        TextContentMR(labelAnnotatedString = toAnnotatedString(labelResData = it))
+                    }
                     // Time
                     if (cellUi.orderDay != null && cellUi.orderTime != null) {
                         val annotatedTime = buildAnnotatedString {
@@ -114,10 +117,6 @@ fun CellOrderHistory(cellUi: CellOrderDataUi, listenerClick: () -> Unit) {
                             append(" ${cellUi.orderSize}")
                         }
                         TextContentMR(labelAnnotatedString = annotatedProducts)
-                    }
-
-                    cellUi.optionnalDesc?.let {
-                        TextContentLR(labelAnnotatedString = toAnnotatedString(labelResData = it))
                     }
                 }
                 // Price

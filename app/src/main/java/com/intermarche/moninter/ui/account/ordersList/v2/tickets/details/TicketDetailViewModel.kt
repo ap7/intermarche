@@ -16,6 +16,7 @@ import com.intermarche.moninter.ui.order.local.LocalStorageDelegate
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
+import kotlin.math.absoluteValue
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
@@ -34,6 +35,10 @@ class TicketsDetailViewModelFactory(
         return TicketsDetailViewModel(useCase, localStorageDelegate) as T
     }
 }
+
+// Still in tech status, will disappear soon once the API cleans the input
+private const val REGEX_EXPIRE = "EXPIRE\\s+LE\\s+:\\s+([0-9]{2}\\/{1}[0-9]{2}\\/{1}[0-9]{4})"
+private const val REGEX_CLEAN = "(<.*?>)"
 
 class TicketsDetailViewModel(
     val useCase: TicketsUseCase,
@@ -66,32 +71,15 @@ class TicketsDetailViewModel(
                         ticket.storeAddress,
                         ticket.storePostCode
                     ),
-                    amount = PriceFormatter.format(price = ticket.priceTicket)
+                    amount = PriceFormatter.format(price = ticket.priceTicket.absoluteValue),
+                    isReturn = ticket.priceTicket < 0
                 )
             }
             val result = useCase.getTicketDetail(ticket.transactionId)
             if (result.isSuccess) {
                 result.getOrNull()?.let { tickets ->
                     listTickets = tickets
-                    val linksUiState = TicketDetailLinksUiState(
-                        cardReceipt = tickets.any {
-                            it.type == ReceiptType.CREDIT_CARD_RECEIPT ||
-                                it.type == ReceiptType.AMERICAN_EXPRESS_RECEIPT
-                        },
-                        creditReceipt = tickets.any {
-                            it.type == ReceiptType.CREDIT_PURCHASE
-                        },
-                        voucherReceipt = tickets.any {
-                            it.type == ReceiptType.VOUCHER
-                        }
-                    )
-                    _ticketDetail.update {
-                        it.copy(
-                            linkDetails = linksUiState,
-                            extraDownload = tickets.isNotEmpty(),
-                            details = State.Success(tickets)
-                        )
-                    }
+                    formatTickets(tickets)
                 }
             } else {
                 result.exceptionOrNull()?.let { throwable ->
@@ -103,6 +91,52 @@ class TicketsDetailViewModel(
                 }
             }
         }
+    }
+
+    private fun formatTickets(tickets: List<TicketDetail>) {
+        val creditExpiration = finExpirationDate(
+            tickets
+                .firstOrNull { it.type == ReceiptType.CREDIT_PURCHASE }?.content ?: ""
+        )
+        val voucherExpiration =
+            finExpirationDate(tickets.firstOrNull { it.type == ReceiptType.VOUCHER }?.content ?: "")
+        val linksUiState = TicketDetailLinksUiState(
+            cardReceipt = tickets.any {
+                it.type == ReceiptType.CREDIT_CARD_RECEIPT ||
+                    it.type == ReceiptType.AMERICAN_EXPRESS_RECEIPT
+            },
+            creditReceipt = tickets.any {
+                it.type == ReceiptType.CREDIT_PURCHASE
+            },
+            voucherReceipt = tickets.any {
+                it.type == ReceiptType.VOUCHER
+            },
+            creditExpiration = creditExpiration,
+            voucherExpiration = voucherExpiration
+        )
+
+        // Will be removed in future US
+        val contentTicket = tickets.firstOrNull { it.type == ReceiptType.RECEIPT_TRANSACTION }
+            ?.content
+        val cleanedString = contentTicket?.replace(Regex(REGEX_CLEAN), "")
+
+        _ticketDetail.update {
+            it.copy(
+                linkDetails = linksUiState,
+                extraDownload = tickets.any {
+                    it.type != ReceiptType.RECEIPT_TRANSACTION
+                },
+                details = State.Success(tickets),
+                content = cleanedString
+            )
+        }
+    }
+
+    // Will be removed in future US
+    private fun finExpirationDate(content: String): String {
+        val regex = Regex(REGEX_EXPIRE)
+        val matchResult = regex.find(content)
+        return matchResult?.groupValues?.get(1) ?: ""
     }
 
     private fun getReceiptByType(vararg type: ReceiptType) =
@@ -146,7 +180,9 @@ data class TicketDetailStoreUiState(
 data class TicketDetailLinksUiState(
     val cardReceipt: Boolean = false,
     val creditReceipt: Boolean = false,
-    val voucherReceipt: Boolean = false
+    val voucherReceipt: Boolean = false,
+    val creditExpiration: String = "",
+    val voucherExpiration: String = "",
 )
 
 data class TicketDetailUiState(
@@ -154,5 +190,7 @@ data class TicketDetailUiState(
     val amount: String? = null,
     val linkDetails: TicketDetailLinksUiState = TicketDetailLinksUiState(),
     val extraDownload: Boolean = false,
-    val details: State<List<TicketDetail>> = loading()
+    val details: State<List<TicketDetail>> = loading(),
+    val isReturn: Boolean = false,
+    val content: String? = ""
 )

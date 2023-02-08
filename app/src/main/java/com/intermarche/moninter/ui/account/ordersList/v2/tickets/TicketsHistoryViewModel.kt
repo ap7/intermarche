@@ -4,6 +4,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.R
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
 import com.intermarche.moninter.domain.account.LoyaltyStatus
@@ -11,6 +12,8 @@ import com.intermarche.moninter.domain.account.tickets.StoreTicket
 import com.intermarche.moninter.domain.account.tickets.TicketsUseCase
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.ordersList.v2.CellOrderDataUi
+import com.intermarche.moninter.ui.account.ordersList.v2.CellOrderStatusType
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.utils.DateFormatter.ticketsDateFormatter
 import com.intermarche.moninter.utils.DateFormatter.ticketsMonthFormatter
@@ -19,6 +22,7 @@ import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.capitalize
 import com.intermarche.moninter.utils.runSuspendCatching
 import java.util.Locale
+import kotlin.math.absoluteValue
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -105,17 +109,26 @@ class TicketsHistoryViewModel(
 
     private fun convertsTickets(tickets: List<StoreTicket>): List<TicketDetailHistoryUIData> {
         return tickets.map { ticket ->
+            val status = if (ticket.priceTicket < 0) Pair(
+                CellOrderStatusType.WARNING,
+                LabelHolder.StringResData(R.string.account_tickets_return, emptyList())
+            ) else null
+            val optionnalDesc = if (ticket.storeCity.isBlank()) LabelHolder.StringResData(
+                R.string.account_ticket_download_entry_click_detail,
+                emptyList()
+            ) else null
             TicketDetailHistoryUIData(
                 CellOrderDataUi(
-                    null,
+                    status,
                     ticket.storeCity,
                     ticket.endDate.format(ticketsDateFormatter.withLocale(locale)).capitalize(),
                     ticket.endDate.format(ticketsTimeFormatter.withLocale(locale)),
                     null,
                     0,
-                    PriceFormatter.format(price = ticket.priceTicket),
+                    PriceFormatter.format(price = ticket.priceTicket.absoluteValue),
                     false,
-                    ticket.storeLabel
+                    ticket.storeLabel,
+                    optionnalDesc = optionnalDesc
                 ),
                 ticket.endDate.format(ticketsMonthFormatter.withLocale(locale)).capitalize(),
                 ticket

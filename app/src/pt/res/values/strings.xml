@@ -1706,6 +1706,8 @@
     <string name="account_dashboard_entry_sav_title">T_Aide et contact</string>
     <string name="account_dashboard_entry_legal_notice">T_Mentions légales</string>
 
+  <string name="account_tickets_return">T_Ticket retour</string>
+  <string name="account_tickets_no_tickets_no_data">T_Information non disponible</string>
   <string name="account_tickets_at">T_%1$s à %2$s</string>
   <string name="account_tickets_no_tickets">T_Vous n’avez aucun ticket de caisse.</string>
   <string name="account_tickets_no_tickets_desc"><![CDATA[T_Pour retrouver tous vos tickets de caisse dans votre compte, pensez à <b>présenter systématiquement votre carte de fidélité</b> lors du passage en caisse.]]></string>
@@ -1715,11 +1717,16 @@
 
   <string name="account_ticket_download_title">T_Mon ticket du</string>
   <string name="account_ticket_download_receipt">T_Télécharger mon ticket de caisse</string>
+  <string name="account_ticket_download_credit">T_Télécharger mon avoir</string>
+  <string name="account_ticket_download_credit_store">T_L’avoir s’utilise dans tous les magasins Intermarché</string>
   <string name="account_ticket_download_subtitle">T_À télécharger :</string>
+  <string name="account_ticket_download_entry_receipt">T_Mon ticket de caisse</string>
   <string name="account_ticket_download_entry_card">T_Mon reçu de carte bancaire</string>
   <string name="account_ticket_download_entry_credit">T_Mon avoir</string>
   <string name="account_ticket_download_entry_voucher">T_Mon bon d\'achat</string>
   <string name="account_ticket_download_entry_store_subtitle">T_Valable uniquement en magasin</string>
+  <string name="account_ticket_download_entry_click_detail">T_Cliquez ici pour voir le ticket</string>
+  <string name="account_ticket_download_entry_expire_at">T_Expire le %s</string>
 
     <string name="account_address_edit_autocomplete_error_message">T_Le service de vérification d\'adresse est actuellement indisponible, ré-essayez plus tard ou renseignez votre adresse manuellement.</string>
     <string name="account_addresses_no_delivery_address_title">Ainda não tem morada de entrega</string>

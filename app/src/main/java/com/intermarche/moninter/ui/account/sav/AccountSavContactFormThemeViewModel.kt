@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.sav.SavContactFormThemeType.Filters
 import com.intermarche.moninter.domain.sav.SavContactFormThemeType.Gift
 import com.intermarche.moninter.domain.sav.SavContactFormThemeType.Loyalty
 import com.intermarche.moninter.domain.sav.SavContactFormThemeType.Promo
+import com.intermarche.moninter.domain.sav.SavContactFormThemeType.Receipts
 import com.intermarche.moninter.domain.sav.SavContactFormThemeType.RentCar
 import com.intermarche.moninter.domain.sav.SavContactFormThemeType.Services
 import com.intermarche.moninter.domain.sav.SavContactFormThemeType.Store
@@ -33,6 +34,7 @@ class AccountSavContactFormThemeViewModel(
     }
 }
 
+@Suppress("ComplexMethod")
 fun ContactFormTheme.pictoRes(): Int = when (this.pictogramName) {
     User -> R.drawable.ic_contact_form_user
     BasktClick -> R.drawable.ic_contact_form_achat_ligne
@@ -45,6 +47,7 @@ fun ContactFormTheme.pictoRes(): Int = when (this.pictogramName) {
     RentCar -> R.drawable.ic_contact_form_services_location_de_vehicule
     Ticket -> R.drawable.ic_contact_form_billetterie
     Camera -> R.drawable.ic_contact_form_services_developpement_photo
+    Receipts -> R.drawable.ic_contact_receipts
     Filters -> R.drawable.ic_contact_form_filters
     else -> R.drawable.ic_sav_empty_state
 }

@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.account.tickets.StoreTicket
 import com.intermarche.moninter.domain.account.tickets.TicketsUseCase
 import com.intermarche.moninter.domain.account.tickets.detail.ReceiptType
 import com.intermarche.moninter.domain.account.tickets.detail.TicketDetail
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.order.local.LocalStorageDelegate
@@ -118,7 +119,10 @@ class TicketsDetailViewModel(
         // Will be removed in future US
         val contentTicket = tickets.firstOrNull { it.type == ReceiptType.RECEIPT_TRANSACTION }
             ?.content
-        val cleanedString = contentTicket?.replace(Regex(REGEX_CLEAN), "")
+        val cleanedString =
+            if (FeatureFlippingConfig.isTicketContentDisplayEnabled()) contentTicket?.replace(
+                Regex(REGEX_CLEAN), ""
+            ) else null
 
         _ticketDetail.update {
             it.copy(

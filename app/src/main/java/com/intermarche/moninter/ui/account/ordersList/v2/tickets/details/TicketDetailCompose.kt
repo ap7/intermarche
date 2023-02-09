@@ -58,10 +58,12 @@ fun TicketDetailScreen(
         } else {
             TicketDetailHeader(uiState, listener)
             TicketDetailDownload(uiState, listener)
-            TextContentLR(
-                uiState.content ?: "",
-                modifier = Modifier.padding(start = 16.dp, top = 32.dp)
-            )
+            uiState.content?.let {
+                TextContentLR(
+                    it,
+                    modifier = Modifier.padding(start = 16.dp, top = 32.dp)
+                )
+            }
         }
     }
 }

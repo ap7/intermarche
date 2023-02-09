@@ -467,6 +467,12 @@
       "name": "Matcha wine",
       "description": "Affichage de propositon matcha",
       "isEnabled": false
+    },
+    {
+      "id": "tech_ticket_content_display",
+      "name": "Ticket Demat Content",
+      "description": "",
+      "isEnabled": false
     }
   ]
 }

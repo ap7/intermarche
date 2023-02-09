@@ -5,9 +5,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.ProgressBar
-import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.divider.MaterialDividerItemDecoration
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
@@ -131,9 +131,9 @@ class ProductListViewManager(
             this.itemAnimator = null
             layoutManager = LinearLayoutManager(context, RecyclerView.VERTICAL, false)
             addItemDecoration(
-                DividerItemDecoration(
+                MaterialDividerItemDecoration(
                     context,
-                    DividerItemDecoration.VERTICAL
+                    MaterialDividerItemDecoration.VERTICAL
                 )
             )
             addOnScrollListener(endLessScrollListener)

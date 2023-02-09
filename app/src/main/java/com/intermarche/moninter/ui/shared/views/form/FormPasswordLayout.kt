@@ -23,6 +23,7 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) :
     companion object {
         private const val FIVE = 5
     }
+
     private var isRequired: Boolean = false
 
     private var addStarSuffix: Boolean = false
@@ -40,10 +41,16 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) :
 
     internal val textInputLayout by bindView<TextInputLayout>(R.id.password_input_layout)
     private val strongPasswordConditionLength by bindView<TextView>(R.id.password_condition_length)
-    private val strongPasswordConditionUpperCase by bindView<TextView>(R.id.password_condition_uppercase)
-    private val strongPasswordConditionLowerCase by bindView<TextView>(R.id.password_condition_lowercase)
+    private val strongPasswordConditionUpperCase by bindView<TextView>(
+        R.id.password_condition_uppercase
+    )
+    private val strongPasswordConditionLowerCase by bindView<TextView>(
+        R.id.password_condition_lowercase
+    )
     private val strongPasswordConditionNumber by bindView<TextView>(R.id.password_condition_number)
-    private val strongPasswordConditionSpecialChar by bindView<TextView>(R.id.password_condition_special_char)
+    private val strongPasswordConditionSpecialChar by bindView<TextView>(
+        R.id.password_condition_special_char
+    )
 
     init {
         context.obtainStyledAttributes(attrs, R.styleable.FormPasswordLayout, 0, 0).use {
@@ -111,10 +118,6 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) :
         updatePasswordCondition(strongPasswordConditionLowerCase, isEmpty)
         updatePasswordCondition(strongPasswordConditionNumber, isEmpty)
         updatePasswordCondition(strongPasswordConditionSpecialChar, isEmpty)
-        textInputLayout.boxStrokeColor =
-            ContextCompat.getColor(context, R.color.grey500)
-        textInputLayout.hintTextColor =
-            ContextCompat.getColorStateList(context, R.color.grey500)
         textInputLayout.endIconDrawable =
             ContextCompat.getDrawable(context, R.drawable.password_toggle)
 
@@ -135,9 +138,9 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) :
         isValid = (shouldBeFive == FIVE)
         if (shouldBeFive == FIVE) {
             textInputLayout.boxStrokeColor =
-                ContextCompat.getColor(context, R.color.green500)
+                ContextCompat.getColor(context, R.color.positive_color)
             textInputLayout.hintTextColor =
-                ContextCompat.getColorStateList(context, R.color.green500)
+                ContextCompat.getColorStateList(context, R.color.positive_color)
             textInputLayout.endIconDrawable =
                 ContextCompat.getDrawable(context, R.drawable.ic_check_pwd)
         }
@@ -145,7 +148,7 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) :
 
     private fun updatePasswordCondition(strongPasswordTextView: TextView, isEmpty: Boolean) {
         if (isEmpty) {
-            strongPasswordTextView.setTextColor(ContextCompat.getColor(context, R.color.grey900))
+            strongPasswordTextView.setTextColor(ContextCompat.getColor(context, R.color.default_text_color))
             strongPasswordTextView.setCompoundDrawablesRelativeWithIntrinsicBounds(
                 R.drawable.ic_check_mdp_default,
                 0,
@@ -153,7 +156,7 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) :
                 0
             )
         } else {
-            strongPasswordTextView.setTextColor(ContextCompat.getColor(context, R.color.red600))
+            strongPasswordTextView.setTextColor(ContextCompat.getColor(context, R.color.error))
             strongPasswordTextView.setCompoundDrawablesRelativeWithIntrinsicBounds(
                 R.drawable.ic_check_mdp_error,
                 0,
@@ -168,7 +171,7 @@ class FormPasswordLayout(context: Context, attrs: AttributeSet? = null) :
         shouldBeFive: Int
     ): Int {
         val shouldBeFiveReturn = shouldBeFive + 1
-        strongPasswordTextView.setTextColor(ContextCompat.getColor(context, R.color.green500))
+        strongPasswordTextView.setTextColor(ContextCompat.getColor(context, R.color.positive_color))
         strongPasswordTextView.setCompoundDrawablesRelativeWithIntrinsicBounds(
             R.drawable.ic_check_mdp_good,
             0,

@@ -9,7 +9,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/signup_store_selected_not_found"
-        style="@style/AppTheme.TextAppearance.Title.H3" />
+        style="?attr/textAppearanceDisplaySmall" />
 
     <TextView
         android:layout_width="wrap_content"

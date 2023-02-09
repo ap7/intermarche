@@ -20,7 +20,7 @@
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:layout_marginTop="@dimen/value_12dp"
-            android:background="@color/grey200" />
+            android:background="@color/outline" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/container_ecoscore"

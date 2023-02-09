@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    xmlns:bind="http://schemas.android.com/tools">
+    xmlns:bind="http://schemas.android.com/tools"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
@@ -16,35 +16,35 @@
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/grocery_memo_root"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/grey50"
-        android:id="@+id/grocery_memo_root"
         tools:context=".ui.favourite.memo.GroceryMemoActivity">
 
         <com.google.android.material.appbar.AppBarLayout
             android:id="@+id/app_bar_layout"
             android:layout_width="match_parent"
-            app:layout_constraintTop_toTopOf="parent"
+            android:layout_height="wrap_content"
             app:layout_constraintLeft_toLeftOf="parent"
-            android:layout_height="wrap_content">
+            app:layout_constraintTop_toTopOf="parent">
+
 
             <!-- Toolbar -->
-            <androidx.appcompat.widget.Toolbar
+            <com.google.android.material.appbar.MaterialToolbar
                 android:id="@id/toolbar"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/toolbar_shopping_cart_summary_height"
-                android:elevation="0dp"
+                android:layout_height="wrap_content"
                 android:transitionName="@string/shared_elt_toolbar"
-                app:title="@{@string/favourite_activity_memo_count(model.state.countSelectedItems)}"></androidx.appcompat.widget.Toolbar>
+                app:title="@{@string/favourite_activity_memo_count(model.state.countSelectedItems)}" />
         </com.google.android.material.appbar.AppBarLayout>
 
         <ProgressBar
+            visible="@{model.state.loading}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            visible="@{model.state.loading}"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -85,7 +85,7 @@
                     android:layout_height="@dimen/value_0dp"
                     android:layout_marginTop="@dimen/value_4dp"
                     android:layout_marginBottom="@dimen/value_4dp"
-                    android:background="@color/grey200"
+                    android:background="@color/outline"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintHorizontal_bias="0.825"
@@ -95,8 +95,8 @@
                 <ImageButton
                     android:id="@+id/iconOCR"
                     style="@style/scan_icon_home"
-                    android:onClick="@{() -> model.onOCRClicked()}"
                     visible="@{model.isFeatFlipplingIsEnabled}"
+                    android:onClick="@{() -> model.onOCRClicked()}"
                     android:src="@drawable/ic_scan_search"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -108,11 +108,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/value_16dp"
+                    android:onClick="@{()->model.onEditedClicked()}"
                     android:src="@drawable/ic_add"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    android:onClick="@{()->model.onEditedClicked()}" />
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
                     android:id="@+id/editText"
@@ -149,8 +149,8 @@
             visible="@{!model.state.loading}"
             android:layout_width="@dimen/value_0dp"
             android:layout_height="0dp"
-            android:background="@color/white"
             android:layout_marginTop="@dimen/contentsquare_value_8dp"
+            android:background="@color/white"
             app:layout_constraintBottom_toTopOf="@+id/cta"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.0"
@@ -173,13 +173,13 @@
 
         <FrameLayout
             android:id="@+id/cta"
-            android:layout_width="@dimen/value_0dp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            android:padding="@dimen/value_8dp"
-            app:layout_constraintEnd_toEndOf="@+id/items"
             visible="@{model.state.emptyStateViewModel==null}"
-            app:layout_constraintStart_toStartOf="@+id/items"
-            android:layout_height="wrap_content">
+            android:layout_width="@dimen/value_0dp"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/value_8dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@+id/items"
+            app:layout_constraintStart_toStartOf="@+id/items">
 
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
@@ -187,38 +187,38 @@
 
                 <Button
                     android:id="@+id/button4"
+                    enabled="@{model.state.deleteButtonEnabled}"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    enabled="@{model.state.deleteButtonEnabled}"
-                    android:alpha="@{model.state.deleteButtonEnabled?1.0f:0.5f}"
-                    android:text="@{@string/memo_delete(model.state.countSelectedItems)}"
-                    android:onClick="@{model::onDeletedAllMemoSelected}"
-                    app:layout_constraintBaseline_toBaselineOf="@+id/button3"
-                    app:layout_constraintEnd_toStartOf="@+id/button3"
-                    app:layout_constraintStart_toStartOf="parent"
                     android:layout_marginStart="8dp"
-                    android:layout_marginBottom="8dp"
                     android:layout_marginEnd="4dp"
-                    app:layout_constraintLeft_toLeftOf="parent"
+                    android:layout_marginBottom="8dp"
+                    android:alpha="@{model.state.deleteButtonEnabled?1.0f:0.5f}"
+                    android:onClick="@{model::onDeletedAllMemoSelected}"
+                    android:text="@{@string/memo_delete(model.state.countSelectedItems)}"
+                    app:layout_constraintBaseline_toBaselineOf="@+id/button3"
                     app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/button3"
+                    app:layout_constraintHorizontal_chainStyle="spread"
+                    app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toLeftOf="@+id/button3"
-                    app:layout_constraintHorizontal_chainStyle="spread" />
+                    app:layout_constraintStart_toStartOf="parent" />
 
                 <Button
                     android:id="@+id/button3"
                     enabled="@{model.state.searchEnabled}"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
                     android:layout_marginTop="564dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_marginBottom="8dp"
                     android:alpha="@{model.state.searchEnabled?1.0f:0.5f}"
                     android:onClick="@{()->model.onSearchMemos()}"
                     android:text="@{@string/memo_redirection(model.state.countSelectedItems)}"
-                    android:layout_marginStart="4dp"
-                    android:layout_marginEnd="8dp"
-                    android:layout_marginBottom="8dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintLeft_toRightOf="@+id/button4"
-                    app:layout_constraintRight_toRightOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
+                    app:layout_constraintRight_toRightOf="parent" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
         </FrameLayout>

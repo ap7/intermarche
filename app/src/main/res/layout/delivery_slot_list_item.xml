@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
@@ -10,27 +9,25 @@
             type="Boolean" />
     </data>
 
-    <com.intermarche.moninter.ui.widget.GATagLinearLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@{selected ? @drawable/delivery_slot_background_selected : @drawable/delivery_slot_background}"
-        android:foreground="?selectableItemBackground"
-        android:orientation="vertical"
-        android:padding="@dimen/value_8dp"
-        android:gravity="center"
-        android:minHeight="@dimen/value_56dp"
-        app:eventName="@string/interaction_checkout_choose_time_slot"
         android:layout_marginStart="@dimen/value_8dp"
         android:layout_marginEnd="@dimen/value_8dp"
-        android:layout_marginBottom="@dimen/value_8dp">
+        android:layout_marginBottom="@dimen/value_8dp"
+        android:background="@{selected ? @drawable/delivery_slot_background_selected : @drawable/delivery_slot_background}"
+        android:foreground="?selectableItemBackground"
+        android:gravity="center"
+        android:minHeight="@dimen/value_56dp"
+        android:orientation="vertical"
+        android:padding="@dimen/value_8dp">
 
         <TextView
             android:id="@+id/delivery_slot_picker_time"
+            bold="@{selected}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            bold="@{selected}"
-            android:textAppearance="@style/AppTheme.TextAppearance.Black"
             tools:text="14:00 - 14:30" />
 
         <TextView
@@ -38,7 +35,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:textAppearance="@style/AppTheme.TextAppearance.Checkout.Slot.Fees"
+            android:textAppearance="@style/FeesTextStyle"
             tools:text="+3,75€" />
-    </com.intermarche.moninter.ui.widget.GATagLinearLayout>
+    </LinearLayout>
 </layout>

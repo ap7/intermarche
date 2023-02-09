@@ -38,7 +38,7 @@
             tools:text="Sélection des mousquetaires" />
 
         <TextView
-            style="@style/AppTheme.TextAppearance.Legend"
+            style="@style/AppTheme.Legend"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:ellipsize="middle"

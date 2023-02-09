@@ -12,48 +12,45 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:padding="@dimen/value_16dp"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:padding="@dimen/value_16dp">
 
         <TextView
-            android:fontFamily="@font/intermarche_bold"
             android:id="@+id/commande_id"
-            android:layout_height="wrap_content"
+            style="@style/subtitleB"
             android:layout_width="wrap_content"
-            android:textColor="@color/grey900"
-            android:textSize="15sp"
+            android:layout_height="wrap_content"
             android:text="@{@string/order_recap_number(model.transactionId)}"
+            android:textColor="@color/default_text_color"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             tools:text="N°123456789" />
 
         <TextView
-            android:fontFamily="@font/opensans_bold"
             android:id="@+id/textView14"
-            android:layout_height="wrap_content"
+            style="@style/contentMB"
             android:layout_width="0dp"
+            android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_8dp"
+            android:text="@{model.getStatusText(context)}"
             android:textAlignment="textEnd"
             android:textColor="@{model.statusColor}"
             app:layout_constraintEnd_toEndOf="parent"
-            android:text="@{model.getStatusText(context)}"
             app:layout_constraintStart_toEndOf="@+id/commande_id"
             app:layout_constraintTop_toTopOf="@+id/commande_id"
             tools:text="En cours de préparation" />
 
         <TextView
+            textHtml="@{model.getExtraWording(context)}"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_16dp"
+            android:textColor="@color/default_text_color"
+            android:textStyle="italic"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            textHtml="@{model.getExtraWording(context)}"
-            android:layout_marginTop="@dimen/value_16dp"
-            android:textStyle="italic"
-            android:textColor="@color/grey900"
-            android:textSize="@dimen/value_13sp"
-            android:fontFamily="@font/opensans"
-            tools:text="Votre commande a bien été prise en compte. Les informations ne sont toutefois pas encore disponibles."
-            app:layout_constraintTop_toBottomOf="@+id/commande_id" />
+            app:layout_constraintTop_toBottomOf="@+id/commande_id"
+            tools:text="Votre commande a bien été prise en compte. Les informations ne sont toutefois pas encore disponibles." />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

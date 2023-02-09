@@ -3,13 +3,13 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="@dimen/value_56dp"
-    android:gravity="center_vertical"
-    android:paddingTop="@dimen/value_8dp"
-    android:paddingBottom="@dimen/value_8dp"
-    android:paddingStart="@dimen/value_16dp"
-    android:paddingEnd="@dimen/value_16dp"
-    android:orientation="horizontal"
     android:background="?selectableItemBackground"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/value_16dp"
+    android:paddingTop="@dimen/value_8dp"
+    android:paddingEnd="@dimen/value_16dp"
+    android:paddingBottom="@dimen/value_8dp"
     tools:context=".ui.product.shelves.view.ProductShelvesActivity">
 
     <!-- Image -->
@@ -26,7 +26,6 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1.0"
-        android:textAppearance="@style/AppTheme.TextAppearance.Title.H4.Regular"
         android:ellipsize="end"
         android:maxLines="2"
         tools:text="whatever" />

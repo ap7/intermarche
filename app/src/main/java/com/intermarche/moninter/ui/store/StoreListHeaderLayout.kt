@@ -29,7 +29,7 @@ class StoreListHeaderLayout(context: Context, attrs: AttributeSet? = null) :
                 setOnClickListener {
                     if (!this@StoreListHeaderLayout.favoritesAreDisplayed) {
                         favoriteIsLoading = true
-                        setTextColor(context.getColorCompat(R.color.red500))
+                        setTextColor(context.getColorCompat(R.color.primary))
                         this@StoreListHeaderLayout.favoritesAreDisplayed = true
                         onFavoriteClickListener?.onFavoriteClick(
                             loadingButton = this,
@@ -37,7 +37,7 @@ class StoreListHeaderLayout(context: Context, attrs: AttributeSet? = null) :
                         )
                     } else {
                         this@StoreListHeaderLayout.favoritesAreDisplayed = false
-                        setTextColor(context.getColorCompat(R.color.grey900))
+                        setTextColor(context.getColorCompat(R.color.default_text_color))
                         onFavoriteClickListener?.onFavoriteClick(
                             loadingButton = this,
                             loadFavorite = false
@@ -57,9 +57,9 @@ class StoreListHeaderLayout(context: Context, attrs: AttributeSet? = null) :
         set(value) {
             field = value
             if (value) {
-                displayFavoritesButton.setTextColor(context.getColorCompat(R.color.red500))
+                displayFavoritesButton.setTextColor(context.getColorCompat(R.color.primary))
             } else {
-                displayFavoritesButton.setTextColor(context.getColorCompat(R.color.grey900))
+                displayFavoritesButton.setTextColor(context.getColorCompat(R.color.default_text_color))
             }
         }
 

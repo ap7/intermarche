@@ -11,7 +11,8 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.recyclerview.widget.DividerItemDecoration
+import androidx.recyclerview.widget.RecyclerView.ItemDecoration
+import com.google.android.material.divider.MaterialDividerItemDecoration
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
@@ -141,7 +142,8 @@ class SubstitutionViewModel(
                         add(
                             ProductHeaderViewModel(
                                 resources.getString(
-                                    R.string.universe_products_list_header, universe.name,
+                                    R.string.universe_products_list_header,
+                                    universe.name,
                                     it.size
                                 )
                             )
@@ -245,8 +247,13 @@ class SubstitutionViewModel(
         viewModels.clear()
     }
 
-    fun supplyItemDecoration(context: Context): List<DividerItemDecoration> {
-        return listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
+    fun supplyItemDecoration(context: Context): List<ItemDecoration> {
+        return listOf(
+            MaterialDividerItemDecoration(
+                context,
+                MaterialDividerItemDecoration.VERTICAL
+            )
+        )
     }
 
     // ================================================
@@ -271,12 +278,13 @@ class SubstitutionHeaderViewModel(
     val hasSubstitutableProduct: Boolean,
     private val resources: AndroidResources,
     private val onSubstituteAllClicked: (Boolean) -> Unit,
-    isCartSubstitutionEnabled: Boolean,
+    isCartSubstitutionEnabled: Boolean
 ) : AutobindedViewModel {
     override val layout: Int = R.layout.substitution_header_item
     override val variable: Int = BR.model
 
     val isAuthorisedToReplacedOn = ObservableBoolean(isCartSubstitutionEnabled)
+
     init {
         isAuthorisedToReplacedOn.addOnPropertyChangedCallback(object :
                 Observable.OnPropertyChangedCallback() {

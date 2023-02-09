@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.product
 
 import android.content.Context
 import android.os.Bundle
+import android.view.ContextThemeWrapper
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
@@ -56,8 +57,10 @@ class GaugeExplanationDialogFragment : DialogFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
+        val contextThemeWrapper =
+            ContextThemeWrapper(activity, R.style.AppTheme)
         val nutritionBinding = DataBindingUtil.inflate<GaugeExplanationsDialogBinding>(
-            inflater,
+            inflater.cloneInContext(contextThemeWrapper),
             R.layout.gauge_explanations_dialog,
             container,
             false

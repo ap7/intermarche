@@ -33,7 +33,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:visibility="gone"
-            app:constraint_referenced_ids="cart_item_unavailable_replace,cart_unavailable_text,
+            app:constraint_referenced_ids="cart_item_unavailable_replace,
          cart_item_quantity_unavailable"
             tools:visibility="invisible" />
 
@@ -61,19 +61,19 @@
             android:id="@+id/space"
             android:layout_width="0dp"
             android:layout_height="0dp"
+            android:layout_marginBottom="@dimen/value_16dp"
             app:layout_constraintBottom_toBottomOf="@+id/cart_item_image"
             app:layout_constraintEnd_toEndOf="@+id/cart_item_image"
             app:layout_constraintStart_toStartOf="@+id/cart_item_image"
-            app:layout_constraintTop_toTopOf="@+id/cart_item_image"
-            android:layout_marginBottom="@dimen/value_16dp" />
+            app:layout_constraintTop_toTopOf="@+id/cart_item_image" />
 
         <!-- regulationPicto -->
         <ImageView
             android:id="@+id/cart_item_product_quality_picto"
             style="@style/productCellQualityPictoStyle"
             android:contentDescription="@null"
-            app:layout_constraintTop_toTopOf="@id/cart_item_image"
-            app:layout_constraintStart_toStartOf="@id/cart_item_image" />
+            app:layout_constraintStart_toStartOf="@id/cart_item_image"
+            app:layout_constraintTop_toTopOf="@id/cart_item_image" />
 
         <!-- Product origin -->
         <TextView
@@ -104,8 +104,8 @@
             style="@style/AppTheme.TextAppearence.Cart.Item.Description"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/value_8dp"
             android:layout_marginStart="@dimen/value_8dp"
+            android:layout_marginEnd="@dimen/value_8dp"
             app:layout_constraintBottom_toTopOf="@id/cart_item_conditioning"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_chainStyle="spread"
@@ -135,33 +135,33 @@
             android:layout_height="wrap_content"
             app:layout_constraintBottom_toBottomOf="@id/origin_price_space"
             app:layout_constraintEnd_toEndOf="@id/cart_item_total_price"
-            tools:visibility="gone"
-            tools:text="5,45 €" />
+            tools:text="5,45 €"
+            tools:visibility="gone" />
 
         <TextView
             android:id="@+id/cart_item_total_price"
             style="@style/AppTheme.TextAppearence.ProductCell.Price"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/value_8dp"
-            tools:visibility="gone"
             android:layout_marginStart="@dimen/value_8dp"
+            android:layout_marginEnd="@dimen/value_8dp"
             app:layout_constraintBottom_toTopOf="@id/cart_item_product_price"
             app:layout_constraintEnd_toStartOf="@id/cart_item_quantity"
-            tools:text="3,60 €" />
+            tools:text="3,60 €"
+            tools:visibility="gone" />
 
         <TextView
             android:id="@+id/cart_item_product_price"
             style="@style/AppTheme.TextAppearence.ProductCell.VolumePrice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/value_8dp"
             android:layout_marginStart="@dimen/value_8dp"
+            android:layout_marginEnd="@dimen/value_8dp"
             android:gravity="end"
-            tools:visibility="gone"
             app:layout_constraintBottom_toBottomOf="@id/cart_item_quantity"
             app:layout_constraintEnd_toStartOf="@id/cart_item_quantity"
-            tools:text="36,00 €/Kg" />
+            tools:text="36,00 €/Kg"
+            tools:visibility="gone" />
 
         <!-- Quantity -->
         <TextView
@@ -188,14 +188,15 @@
             android:layout_height="@dimen/value_40dp"
             app:layout_constraintBottom_toBottomOf="@+id/cart_item_unavailable_replace"
             app:layout_constraintEnd_toEndOf="parent"
-            tools:text="10"
-            app:layout_constraintTop_toTopOf="@+id/cart_item_unavailable_replace" />
+            app:layout_constraintTop_toTopOf="@+id/cart_item_unavailable_replace"
+            tools:text="10" />
 
         <TextView
             android:id="@+id/tag_unavailable_status_text"
-            style="@style/AppTheme.TextAppearance.Bold"
+            style="@style/contentS"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_4dp"
             android:background="@drawable/unavailable_tag_status"
             android:paddingLeft="@dimen/value_8dp"
             android:paddingTop="@dimen/value_2dp"
@@ -203,21 +204,20 @@
             android:paddingBottom="@dimen/value_2dp"
             android:text="@string/unavailable"
             android:textColor="@color/grey700"
-            android:layout_marginTop="@dimen/value_4dp"
             app:layout_constraintStart_toStartOf="@+id/cart_item_description"
             app:layout_constraintTop_toBottomOf="@+id/cart_item_conditioning" />
 
-        <com.intermarche.moninter.ui.widget.GATagButtonView
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/cart_item_unavailable_replace"
+            style="@style/ReplaceButton"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            style="@style/ReplaceButton"
+            android:layout_marginTop="@dimen/value_8dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/cart_item_quantity_unavailable"
-            android:layout_marginTop="@dimen/value_8dp"
             app:layout_constraintStart_toStartOf="@id/cart_item_description"
-            tools:visibility="visible"
-            app:layout_constraintTop_toBottomOf="@+id/tag_unavailable_status_text" />
+            app:layout_constraintTop_toBottomOf="@+id/tag_unavailable_status_text"
+            tools:visibility="visible" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

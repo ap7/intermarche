@@ -1,13 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    xmlns:android="http://schemas.android.com/apk/res/android">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-
-        <variable
-            name="eventLabelCheckbox"
-            type="String" />
 
         <variable
             name="model"
@@ -18,43 +14,43 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <com.intermarche.moninter.ui.shared.views.GaCheckbox
+        <CheckBox
             android:id="@+id/optout_checkbox"
+            textRes="@{model.optOutText}"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            textRes="@{model.optOutText}"
             android:checked="@{model.isChecked}"
+            android:onCheckedChanged="@{(cb,checked)-> model.onCheckedChanged(checked)}"
             android:paddingStart="@dimen/value_12dp"
             android:paddingEnd="@dimen/zero"
-            android:onCheckedChanged="@{(cb,checked)-> model.onCheckedChanged(checked)}"
-            app:gaEventNameCheckbox="@{eventLabelCheckbox.toString()}"
+            app:layout_constraintEnd_toStartOf="@+id/optout_description_toggler"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/optout_description_toggler"
             tools:text="@string/preferences_form_communication_optout_checkbox_text" />
 
         <ImageButton
             android:id="@+id/optout_description_toggler"
-            style="@style/AppTheme.Button.Borderless.Toggler.bold"
+            toggleView="@{optoutDescription}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:background="?attr/colorSurface"
+            android:padding="@dimen/value_16dp"
+            android:contentDescription="@string/preferences_form_optout_description_content_desc"
+            app:layout_constraintBottom_toBottomOf="@+id/optout_checkbox"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@+id/optout_checkbox"
-            app:layout_constraintBottom_toBottomOf="@+id/optout_checkbox"
-            toggleView="@{optoutDescription}"
-            tools:src="@drawable/ic_keyboard_arrow_down"
-            android:contentDescription="@string/preferences_form_optout_description_content_desc" />
+            tools:src="@drawable/ic_keyboard_arrow_down" />
 
         <TextView
-            android:padding="@dimen/value_16dp"
             android:id="@+id/optout_description"
+            textRes="@{model.optOutDescriptionText}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_constraintTop_toBottomOf="@+id/optout_checkbox"
-            android:background="@color/grey50"
-            textRes="@{model.optOutDescriptionText}"
-            android:visibility="gone"
             android:layout_marginTop="@dimen/value_16dp"
+            android:background="@color/grey50"
+            android:padding="@dimen/value_16dp"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@+id/optout_checkbox"
             tools:text="@string/preferences_form_communication_optout_description" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

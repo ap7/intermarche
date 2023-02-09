@@ -4,6 +4,6 @@
     <corners android:radius="@dimen/corner_radius" />
     <solid android:color="@color/white" />
     <stroke
-        android:color="@color/grey200"
+        android:color="@color/outline"
         android:width="1dp" />
 </shape>

@@ -20,7 +20,7 @@ import timber.log.Timber
 
 open class PlacesViewModel(
     private val placeSearch: PlaceSearch,
-    private val locationSource: LocationSource
+    private val locationSource: LocationSource,
 ) : ViewModel() {
 
     val DEFAULT_BOUNDARIES = LatLonBounds(
@@ -92,13 +92,12 @@ open class PlacesViewModel(
             }
     }
 
-    fun observePlaceQuerysResutlDistinct(filter: PlaceSearch.TypeFilter?): Observable<PlaceQuery> {
+    fun observePlaceQuerysResutlDistinct(filter: PlaceSearch.TypeFilter?): Observable<List<PlaceQuery>> {
         return observeAutoCompletePlaceResult(filter)
-            .flatMap {
-                Observable.fromIterable(it)
-            }
             .map {
-                PlaceQuery(it.placeId, it.fullText.toString(), it.primaryText.toString())
+                it.map {
+                    PlaceQuery(it.placeId, it.fullText.toString(), it.primaryText.toString())
+                }
             }
             .distinct()
     }

@@ -9,7 +9,7 @@
 
     <TextView
         android:id="@+id/title"
-        style="@style/AppTheme.TextAppearance.Title.H3.Bold"
+        style="?attr/textAppearanceDisplaySmall"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/states_popup_title" />
@@ -27,65 +27,65 @@
             android:orientation="vertical">
 
             <TextView
-                style="@style/AppTheme.TextAppearance.Title.H3.Bold"
+                style="?attr/textAppearanceDisplaySmall"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/marketplace_state_new_title" />
 
             <TextView
-                style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/marketplace_state_new_description" />
 
             <TextView
-                style="@style/AppTheme.TextAppearance.Title.H3.Bold"
+                style="?attr/textAppearanceDisplaySmall"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_24dp"
                 android:text="@string/marketplace_state_refurbished_like_new_title" />
 
             <TextView
-                style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/marketplace_state_refurbished_like_new_description" />
 
             <TextView
-                style="@style/AppTheme.TextAppearance.Title.H3.Bold"
+                style="?attr/textAppearanceDisplaySmall"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_24dp"
                 android:text="@string/marketplace_state_refurbished_very_good_title" />
 
             <TextView
-                style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/marketplace_state_refurbished_very_good_description" />
 
             <TextView
-                style="@style/AppTheme.TextAppearance.Title.H3.Bold"
+                style="?attr/textAppearanceDisplaySmall"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_24dp"
                 android:text="@string/marketplace_state_refurbished_good_title" />
 
             <TextView
-                style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/marketplace_state_refurbished_good_description" />
 
             <TextView
-                style="@style/AppTheme.TextAppearance.Title.H3.Bold"
+                style="?attr/textAppearanceDisplaySmall"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_24dp"
                 android:text="@string/marketplace_state_refurbished_fair_title" />
 
             <TextView
-                style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/marketplace_state_refurbished_fair_description" />

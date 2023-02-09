@@ -39,13 +39,12 @@
 
             <TextView
                 android:id="@+id/score_text"
+                style="@style/contentSB"
                 android:layout_width="0dp"
                 android:layout_height="0dp"
-                android:fontFamily="@font/opensans_bold"
                 android:gravity="center"
                 android:text="@{model.min}"
                 android:textColor="@color/white"
-                android:textSize="12sp"
                 app:layout_constraintBottom_toBottomOf="@id/image_circle"
                 app:layout_constraintEnd_toEndOf="@+id/image_circle"
                 app:layout_constraintStart_toStartOf="@id/image_circle"
@@ -66,36 +65,35 @@
 
         <TextView
             android:id="@+id/to"
+            style="@style/contentMB"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_16dp"
-            android:fontFamily="@font/opensans_bold"
             android:text="@string/to"
-            android:textColor="@color/grey900"
-            android:textSize="14sp"
+            android:textColor="@color/default_text_color"
             app:layout_constraintBottom_toBottomOf="@id/min"
             app:layout_constraintStart_toEndOf="@id/min"
             app:layout_constraintTop_toTopOf="@id/min" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
-            android:background="@drawable/score_init_product_item_background"
             android:id="@+id/max"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_16dp"
             android:layout_marginTop="@dimen/value_4dp"
-            android:layout_width="wrap_content"
-            app:layout_constraintHorizontal_bias="0"
+            android:background="@drawable/score_init_product_item_background"
             android:orientation="vertical"
             android:paddingEnd="@dimen/value_8dp"
             app:layout_constraintEnd_toStartOf="@+id/guideline"
+            app:layout_constraintHorizontal_bias="0"
             app:layout_constraintStart_toEndOf="@+id/to"
             app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
-                setImageViewTintColorFromScore="@{model.color}"
                 android:id="@+id/image_circle_2"
-                android:layout_height="@dimen/value_24dp"
+                setImageViewTintColorFromScore="@{model.color}"
                 android:layout_width="@dimen/value_24dp"
+                android:layout_height="@dimen/value_24dp"
                 android:src="@drawable/bg_score_innit"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintLeft_toLeftOf="parent"
@@ -103,22 +101,21 @@
                 tools:tint="@color/green_dark_innit" />
 
             <ImageView
+                android:layout_width="28dp"
                 android:layout_height="18dp"
                 android:layout_marginStart="@dimen/value_4dp"
-                android:layout_width="28dp"
                 android:src="@drawable/ic_innit"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintStart_toEndOf="@id/image_circle_2"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
-                android:fontFamily="@font/opensans_bold"
-                android:gravity="center"
-                android:layout_height="0dp"
+                style="@style/contentSB"
                 android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:gravity="center"
                 android:text="@{model.max}"
                 android:textColor="@color/white"
-                android:textSize="12sp"
                 app:layout_constraintBottom_toBottomOf="@id/image_circle_2"
                 app:layout_constraintEnd_toEndOf="@+id/image_circle_2"
                 app:layout_constraintStart_toStartOf="@id/image_circle_2"
@@ -128,20 +125,19 @@
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/guideline"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:id="@+id/guideline"
             app:layout_constraintGuide_percent="0.587" />
 
         <TextView
-            android:fontFamily="@font/opensans_bold"
             android:id="@+id/textView8"
-            android:layout_height="wrap_content"
+            style="@style/contentMB"
             android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:text="@{@string/score_explanation_label(model.label)}"
-            android:textColor="@color/grey900"
-            android:textSize="14sp"
+            android:textColor="@color/default_text_color"
             app:layout_constraintBottom_toBottomOf="@id/max"
             app:layout_constraintStart_toEndOf="@id/guideline"
             app:layout_constraintTop_toTopOf="@id/max"

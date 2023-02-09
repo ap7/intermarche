@@ -48,8 +48,7 @@
                     android:layout_gravity="center"
                     android:layout_marginBottom="@dimen/value_16dp"
                     android:layout_marginTop="@dimen/value_16dp"
-                    android:fontFamily="@font/opensans"
-                    android:textStyle="bold"
+                    style="@style/contentMB"
                     android:text="@string/account_sav_choose_theme" />
 
                 <androidx.recyclerview.widget.RecyclerView

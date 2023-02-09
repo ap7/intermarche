@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
+    android:theme="@style/AppTheme"
     android:layout_height="match_parent">
 
     <ImageView
@@ -31,7 +32,7 @@
 
     <TextView
         android:id="@+id/kiwi_firstname"
-        style="@style/AppTheme.TextAppearance.Title.H2"
+        style="?attr/textAppearanceDisplayMedium"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/value_16dp"
@@ -43,7 +44,7 @@
 
     <TextView
         android:id="@+id/kiwi_lastname"
-        style="@style/AppTheme.TextAppearance.Title.H2"
+        style="?attr/textAppearanceDisplayMedium"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/value_16dp"
@@ -55,7 +56,7 @@
 
     <TextView
         android:id="@+id/kiwi_code"
-        style="@style/AppTheme.TextAppearance.Title.H1"
+        style="?attr/textAppearanceDisplayLarge"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:gravity="center"

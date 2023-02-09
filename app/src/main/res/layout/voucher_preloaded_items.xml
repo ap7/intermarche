@@ -14,7 +14,7 @@
         visible="@{model.loadedCountViewModel.preLoadedCount > 0}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/conifer500"
+        android:background="@color/loyalty_color"
         android:padding="@dimen/value_8dp">
 
         <com.intermarche.moninter.ui.widget.LoadingButton
@@ -53,7 +53,7 @@
 
         <TextView
             android:id="@+id/voucher_load_text"
-            style="@style/AppTheme.TextAppearance.White"
+            style="@style/AppTheme.TextAppearanceWhite"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:drawablePadding="@dimen/value_8dp"
@@ -68,7 +68,7 @@
 
         <TextView
             android:id="@+id/voucher_load_info"
-            style="@style/AppTheme.TextAppearance.White.Legend"
+            style="@style/AppTheme.TextAppearanceWhite.Legend"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             app:layout_constraintBottom_toBottomOf="parent"

@@ -19,18 +19,17 @@
         android:focusable="true"
         android:gravity="center"
         android:onClick="@{model::onItemClick}"
-        android:paddingBottom="@dimen/value_16dp"
+        android:paddingStart="@dimen/value_16dp"
         android:paddingEnd="@dimen/zero"
-        android:paddingStart="@dimen/value_16dp">
+        android:paddingBottom="@dimen/value_16dp">
 
         <TextView
             android:id="@+id/favourite_list_item_name"
+            style="@style/contentMB"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/value_8dp"
             android:layout_marginTop="@dimen/value_16dp"
-            android:fontFamily="@font/opensans"
-            android:textStyle="bold"
+            android:layout_marginEnd="@dimen/value_8dp"
             android:text="@{model.listTitle}"
             app:layout_constraintEnd_toStartOf="@+id/favourite_list_item_more_menu"
             app:layout_constraintStart_toStartOf="parent"

@@ -3,16 +3,16 @@
 <!-- Birthdate -->
 <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/account_profil_textinput_birthdate"
+    android:id="@+id/loyalty_association_form_textinput_birthdate"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginTop="@dimen/form_field_vertical_margin"
-    android:paddingEnd="@dimen/form_horizontal_margin"
+    android:layout_marginTop="@dimen/value_12dp"
     android:paddingStart="@dimen/form_horizontal_margin"
-    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+    android:paddingEnd="@dimen/form_horizontal_margin"
     app:isRequired="true">
 
     <com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/account_profil_textinput_birthdate"
         style="@style/AppTheme.TextAppearance.EditText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -20,8 +20,7 @@
         android:cursorVisible="false"
         android:drawableEnd="@drawable/ic_calendar"
         android:focusable="true"
-        android:hint="@string/account_profile_birthdate"
+        android:hint="@string/full_form_field_birthdate"
         android:maxLines="1" />
-
 </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 

@@ -25,7 +25,7 @@
         android:layout_width="@dimen/value_96dp"
         android:orientation="horizontal"
         android:transitionName="@{transitionName}"
-        tools:background="@color/red500">
+        tools:background="@color/primary">
 
         <include layout="@layout/benefit_view_contents" />
     </com.intermarche.moninter.ui.shared.views.benefit.BenefitView>

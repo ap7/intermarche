@@ -49,7 +49,8 @@ class AccountEditShippingAddressViewModelPlacesFactory(
     val forceFavorite: Boolean,
     val restrictToStore: Boolean = false,
     val placeSearch: PlaceSearch,
-    val locationSource: LocationSource
+    val locationSource: LocationSource,
+    val floors: Map<Floor?, String>
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return AccountEditShippingAddressViewModel(
@@ -60,7 +61,8 @@ class AccountEditShippingAddressViewModelPlacesFactory(
             forceFavorite,
             restrictToStore,
             locationSource = locationSource,
-            placeSearch = placeSearch
+            placeSearch = placeSearch,
+            floors = floors
         ) as T
     }
 }
@@ -68,6 +70,7 @@ class AccountEditShippingAddressViewModelPlacesFactory(
 /**
  * Edit a user address.
  */
+@Suppress("LongParameterList")
 class AccountEditShippingAddressViewModel(
     private val countries: List<Country>,
     private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
@@ -77,7 +80,8 @@ class AccountEditShippingAddressViewModel(
     val restrictToStore: Boolean,
     val validator: FormValidator = FormValidator(),
     placeSearch: PlaceSearch,
-    locationSource: LocationSource
+    locationSource: LocationSource,
+    private val floors: Map<Floor?, String>
 ) : PlacesViewModel(
     placeSearch,
     locationSource
@@ -91,12 +95,16 @@ class AccountEditShippingAddressViewModel(
 
     val advice = ObservableField<String>(initialAddress?.addressInfo?.adviceForDeliveryMan)
     val building = ObservableField<String>(initialAddress?.addressInfo?.building)
-    val country = NonNullObservableField<Country>(
-        initialAddress?.addressInfo?.country
-            ?: defaultCountry
+    var country = initialAddress?.addressInfo?.country
+        ?: defaultCountry
+    val countryText = ObservableField<String>(country.label)
+    val floorText = ObservableField<String>(
+        initialAddress?.addressInfo?.floor.let {
+            floors[it]
+        }
     )
+    var floorSelected = initialAddress?.addressInfo?.floor
     val digicode = ObservableField<String>(initialAddress?.addressInfo?.digiCode)
-    val floor = ObservableField<Floor>(initialAddress?.addressInfo?.floor)
     val hasElevator = ObservableBoolean(initialAddress?.addressInfo?.hasElevator ?: false)
     val favoriteAddressSwitcherVisibility =
         ObservableBoolean(!forceFavorite && !(initialAddress?.isMainAddress ?: false))
@@ -128,6 +136,10 @@ class AccountEditShippingAddressViewModel(
             }
         })
     }
+    val addressTypeValueText: ObservableString =
+        ObservableString(if (isFlat.get()) "Appartement" else "Maison")
+    val addressTypePossibleValue: ObservableField<Array<String>> =
+        ObservableField(arrayOf("Appartement", "Maison"))
 
     override fun newAutoCompleteQuery(text: String): Boolean {
         mainAddress.set(text)
@@ -135,6 +147,21 @@ class AccountEditShippingAddressViewModel(
     }
 
     init {
+        addressTypeValueText.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
+            override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
+                isFlat.set((addressTypeValueText.get() == "Appartement"))
+            }
+        })
+        floorText.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
+            override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
+                floors.filter { it.value == floorText.get() }.map {
+                    it.key
+                }.firstOrNull()?.let {
+                    floorSelected = it
+                }
+            }
+        })
+
         disposables += observePlaceSearchResult()
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({ optional ->
@@ -157,9 +184,12 @@ class AccountEditShippingAddressViewModel(
                 }
             }
         })
-        country.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
+        countryText.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
             override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
-                countryFilterCode = country.get().code
+                countries.firstOrNull { it.label == countryText.get() }?.let {
+                    country = it
+                    countryFilterCode = it.code
+                }
             }
         })
     }
@@ -171,7 +201,7 @@ class AccountEditShippingAddressViewModel(
      * *********************************************/
 
     val labelValidator = ControlledLengthField(maxLength = 100)
-    val zipCodeValidator = PostCodeField { country.get() }
+    val zipCodeValidator = PostCodeField { country }
     val buildingValidator = BuildingField
     val addressValidator = AddressField
     val countryValidator = DelegatedField<Country> {
@@ -207,13 +237,13 @@ class AccountEditShippingAddressViewModel(
             label = label.get(),
             isMainAddress = forceFavorite || isFavorite.get(),
             addressInfo = UserAddressInfo(
-                floor = if (isFlat.get()) floor.get() else null,
+                floor = if (isFlat.get()) floorSelected else null,
                 building = building.get().nullIfEmpty(),
                 mainAddress = mainAddress.get(),
                 postBox = postBox.get().nullIfEmpty(),
                 cityName = cityViewModel.city.get()!!,
-                country = country.get(),
-                isGroundFloor = !isFlat.get() || floor.get() == Floor.GROUND,
+                country = country,
+                isGroundFloor = !isFlat.get() || floorSelected == Floor.GROUND,
                 isFlat = isFlat.get(),
                 adviceForDeliveryMan = advice.get().nullIfEmpty(),
                 hasElevator = hasElevator.get(),
@@ -244,13 +274,13 @@ class AccountEditShippingAddressViewModel(
             label = label.get(),
             isMainAddress = forceFavorite || isFavorite.get(),
             addressInfo = UserAddressInfo(
-                floor = if (isFlat.get()) floor.get() else null,
+                floor = if (isFlat.get()) floorSelected else null,
                 building = building.get().nullIfEmpty(),
                 mainAddress = mainAddress.get(),
                 postBox = postBox.get().nullIfEmpty(),
                 cityName = cityViewModel.city.get()!!,
-                country = country.get(),
-                isGroundFloor = !isFlat.get() || floor.get() == Floor.GROUND,
+                country = country,
+                isGroundFloor = !isFlat.get() || floorSelected == Floor.GROUND,
                 isFlat = isFlat.get(),
                 adviceForDeliveryMan = advice.get().nullIfEmpty(),
                 hasElevator = hasElevator.get(),
@@ -272,15 +302,14 @@ class AccountEditShippingAddressViewModel(
     /* *********************************************
      * Possible values
      * *********************************************/
-    fun getFloorValues(context: Context): List<Pair<Floor, String>> =
-        Floor.values().zip(context.resources.getStringArray(R.array.address_floors))
+    val floorsLabels: ObservableField<Array<String>> = ObservableField(floors.values.toTypedArray())
 
     fun getAddressTypeValues(context: Context): List<Pair<Boolean, String>> = listOf(
         true to context.getString(R.string.account_address_edit_flat),
         false to context.getString(R.string.account_address_edit_house)
     )
 
-    fun getCountries(): List<Pair<Country, String>> = countries.map { it to it.label }
+    fun getCountriesLabels() = countries.map { it.label }.toTypedArray()
 
     /* *********************************************
      * Callbacks

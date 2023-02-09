@@ -92,22 +92,13 @@
                         tools:text="10"
                         tools:visibility="visible" />
 
-                    <Button
+                    <TextView
                         android:id="@+id/search_result_cell_quantity"
-                        style="@style/AppTheme.TextAppearence.ProductCell.Quantity"
+                        style="@style/QuantityButton"
                         visible="@{model.isProductInCart &amp;&amp;!model.selectionEnable &amp;&amp; !model.readOnly &amp;&amp; model.productInfoUnavailableType==null}"
                         whenNotVisible='@{"gone"}'
-                        android:layout_width="44dp"
-                        android:layout_height="40dp"
-                        android:background="@drawable/cart_textview_shape"
-                        android:clickable="true"
-                        android:drawableEnd="@drawable/ic_up_down"
                         android:enabled="@{model.available}"
-                        android:focusable="true"
-                        android:foreground="?attr/selectableItemBackground"
-                        android:gravity="center"
                         android:onClick="@{model::onShoppingCartQuantityClick}"
-                        android:padding="@dimen/value_4dp"
                         android:text="@{model.quantityLabel}"
                         android:visibility="gone"
                         app:transitionName="@{@string/shared_elt_picker_button}"
@@ -136,7 +127,7 @@
 
                 </FrameLayout>
 
-                <androidx.appcompat.widget.AppCompatCheckBox
+                <com.google.android.material.checkbox.MaterialCheckBox
                     android:id="@+id/check_deleteFromList"
                     visible="@{model.selectionEnable}"
                     whenNotVisible='@{"gone"}'
@@ -154,8 +145,8 @@
                     android:id="@+id/left_barrier"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:barrierMargin="@dimen/value_8dp"
                     app:barrierDirection="end"
+                    app:barrierMargin="@dimen/value_8dp"
                     app:constraint_referenced_ids="search_result_cell_image,check_deleteFromList" />
 
                 <ImageView
@@ -226,7 +217,7 @@
 
                 <TextView
                     android:id="@+id/search_result_cell_unavailable_text"
-                    style="@style/AppTheme.TextAppearance.Bold"
+                    style="@style/contentS"
                     visible="@{model.productInfoUnavailableType!=null}"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -350,8 +341,8 @@
                     android:layout_marginEnd="@dimen/value_8dp"
                     android:layout_marginBottom="8dp"
                     android:text="@{model.conditioning}"
-                    app:layout_constraintStart_toEndOf="@+id/left_barrier"
                     app:layout_constraintEnd_toStartOf="@+id/add_product_to_list_button"
+                    app:layout_constraintStart_toEndOf="@+id/left_barrier"
                     app:layout_constraintTop_toBottomOf="@id/search_result_cell_description"
                     app:textColorRes="@{model.textColorRes}"
                     app:transitionName="@{@string/shared_elt_conditioning}"
@@ -365,7 +356,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_16dp"
-                    android:textColor="@color/grey900"
+                    android:textColor="@color/default_text_color"
                     android:textSize="13sp"
                     android:visibility="gone"
                     app:layout_constraintEnd_toEndOf="@id/search_result_cell_description"
@@ -380,7 +371,7 @@
                     visible="@{model.deliveryVisibility}"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/grey900"
+                    android:textColor="@color/default_text_color"
                     android:textSize="12sp"
                     android:visibility="gone"
                     app:layout_constraintEnd_toEndOf="@id/search_result_cell_description"
@@ -477,11 +468,10 @@
                         android:id="@+id/score_text"
                         android:layout_width="0dp"
                         android:layout_height="0dp"
-                        android:fontFamily="@font/opensans_bold"
+                        style="@style/contentSB"
                         android:gravity="center"
                         android:text="@{model.scoreInnitFormatted}"
                         android:textColor="@color/white"
-                        android:textSize="12sp"
                         app:layout_constraintBottom_toBottomOf="@id/image_circle"
                         app:layout_constraintEnd_toEndOf="@+id/image_circle"
                         app:layout_constraintStart_toStartOf="@id/image_circle"
@@ -555,7 +545,7 @@
 
                     <TextView
                         android:id="@+id/recommendation_btn_label"
-                        style="@style/AppTheme.TextAppearence.ProductCell.SimilarProductButtonLabel"
+                        style="@style/buttonM"
                         visible="@{model.isSimilarProductsLabelVisible}"
                         android:layout_width="wrap_content"
                         android:layout_height="@dimen/value_40dp"
@@ -583,11 +573,11 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_8dp"
             android:layout_marginTop="@dimen/value_8dp"
+            android:paddingBottom="@dimen/value_8dp"
             android:text="@string/mention_prospectus_product"
             android:textColor="@color/grey500"
             android:textStyle="italic"
             android:visibility="gone"
-            android:paddingBottom="@dimen/value_8dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="@id/search_result_cell_image"
             app:layout_constraintTop_toBottomOf="@+id/search_result_cell_benefit" />

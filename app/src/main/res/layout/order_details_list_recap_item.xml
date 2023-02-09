@@ -46,11 +46,11 @@
 
     <TextView
         android:id="@+id/order_detail_status"
-        style="@style/AppTheme.TextAppearance.White"
+        style="@style/AppTheme.TextAppearanceWhite"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/value_16dp"
-        android:background="@color/green500"
+        android:background="@color/positive_color"
         android:drawablePadding="@dimen/value_16dp"
         android:drawableStart="@drawable/ic_cart"
         android:padding="@dimen/value_16dp"
@@ -65,14 +65,14 @@
         android:layout_height="@dimen/value_24dp"
         android:contentDescription="@null"
         android:src="@drawable/ic_drive_pieton"
-        android:tint="@color/grey900"
+        android:tint="@color/default_text_color"
         app:layout_constraintBottom_toBottomOf="@id/order_detail_access_mode_label"
         app:layout_constraintStart_toStartOf="@id/guideline_left"
         app:layout_constraintTop_toTopOf="@id/order_detail_slot" />
 
     <TextView
         android:id="@+id/order_detail_slot"
-        style="@style/AppTheme.TextAppearance.Title.H4"
+        style="?attr/textAppearanceHeadlineMedium"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/value_16dp"
@@ -100,14 +100,14 @@
         android:layout_height="@dimen/value_24dp"
         android:contentDescription="@null"
         android:src="@drawable/ic_store"
-        android:tint="@color/grey900"
+        android:tint="@color/default_text_color"
         app:layout_constraintBottom_toBottomOf="@id/order_detail_store_address"
         app:layout_constraintStart_toStartOf="@id/guideline_left"
         app:layout_constraintTop_toTopOf="@id/order_detail_store_label" />
 
     <TextView
         android:id="@+id/order_detail_store_label"
-        style="@style/AppTheme.TextAppearance.Title.H4"
+        style="?attr/textAppearanceHeadlineMedium"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/value_16dp"
@@ -136,14 +136,14 @@
         android:layout_height="@dimen/value_24dp"
         android:contentDescription="@null"
         android:src="@drawable/ic_wallet"
-        android:tint="@color/grey900"
+        android:tint="@color/default_text_color"
         app:layout_constraintBottom_toBottomOf="@id/order_detail_cart_recap"
         app:layout_constraintStart_toStartOf="@id/guideline_left"
         app:layout_constraintTop_toTopOf="@id/order_detail_cart_payment" />
 
     <TextView
         android:id="@+id/order_detail_cart_payment"
-        style="@style/AppTheme.TextAppearance.Title.H4"
+        style="?attr/textAppearanceHeadlineMedium"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/value_16dp"
@@ -209,7 +209,7 @@
 
     <TextView
         android:id="@+id/order_details_non_cancellable_title"
-        style="@style/AppTheme.TextAppearance.Warning"
+        style="@style/AppTheme.WarningTextAppearance"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/value_16dp"
@@ -220,7 +220,6 @@
 
     <TextView
         android:id="@+id/order_details_non_cancellable_msg"
-        style="@style/AppTheme.TextAppearance.Black"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:paddingBottom="@dimen/value_16dp"

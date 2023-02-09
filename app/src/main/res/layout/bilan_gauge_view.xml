@@ -105,13 +105,12 @@
                 app:layout_constraintStart_toStartOf="parent" />
 
             <TextView
+                style="@style/contentMB"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/value_8dp"
-                android:fontFamily="@font/opensans_bold"
                 android:text="@{@string/conso_mieux_reports_gauge_percent(model.matchingGaugePercent)}"
-                android:textColor="@color/red500"
-                android:textSize="@dimen/value_13sp"
+                android:textColor="@color/primary"
                 app:layout_constraintBottom_toBottomOf="@id/dashed_line"
                 app:layout_constraintStart_toEndOf="@id/dashed_line"
                 app:layout_constraintTop_toTopOf="@id/dashed_line"
@@ -128,7 +127,7 @@
             android:src="@drawable/ic_question"
             app:layout_constraintBottom_toBottomOf="@id/gauge_other"
             app:layout_constraintStart_toEndOf="@id/gauge_other"
-            app:tint="@color/grey900" />
+            app:tint="@color/default_text_color" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

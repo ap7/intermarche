@@ -82,7 +82,7 @@ class HighlightUtils(
             }
 
             tapTarget
-                .outerCircleColor(R.color.grey900)
+                .outerCircleColor(R.color.default_text_color)
                 .textColor(R.color.white)
                 .transparentTarget(true)
                 .targetRadius(44)

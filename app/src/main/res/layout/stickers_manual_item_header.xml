@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@{model.text}"
-        style="@style/AppTheme.TextAppearance.Black.Bold"
+        style="?attr/textAppearanceHeadlineMedium"
         android:paddingLeft="@dimen/value_24dp"
         android:paddingRight="@dimen/value_24dp"
         android:paddingBottom="@dimen/value_8dp" />

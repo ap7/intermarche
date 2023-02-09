@@ -221,8 +221,8 @@ enum class SnackbarType(
     val textColorRes: Int
 ) {
     NORMAL(R.color.white, R.color.grey800, R.color.white),
-    ERROR(R.color.red500, R.color.grey800, R.color.white),
-    POSITIVE(R.color.green500, R.color.green50, R.color.green500)
+    ERROR(R.color.primary, R.color.grey800, R.color.white),
+    POSITIVE(R.color.positive_color, R.color.green50, R.color.positive_color)
 }
 
 fun Context.toast(message: String, duration: Int = Toast.LENGTH_LONG) =

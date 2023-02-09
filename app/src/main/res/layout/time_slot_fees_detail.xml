@@ -12,7 +12,7 @@
         android:background="@drawable/bg_section"
         android:text="@string/delivery_methods_fee_title"
         android:textAllCaps="true"
-        android:textAppearance="@style/AppTheme.TextAppearance.Title.H5"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall"
         android:visibility="gone"
         tools:visibility="visible" />
 

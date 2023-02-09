@@ -16,7 +16,7 @@
         android:padding="@dimen/value_24dp">
 
         <TextView
-            style="@style/AppTheme.TextAppearance.Title.H4"
+            style="?attr/textAppearanceHeadlineMedium"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_16dp"
@@ -28,7 +28,7 @@
             android:textAlignment="center" />
 
         <TextView
-            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/value_48dp"

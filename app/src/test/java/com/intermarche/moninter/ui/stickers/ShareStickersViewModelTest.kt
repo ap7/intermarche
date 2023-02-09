@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.stickers
 import android.os.Build
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.domain.stickers.StickersUseCase.RecipientCardInvalidException
@@ -36,6 +37,9 @@ class ShareStickersViewModelTest {
     @Mock
     lateinit var stickersUseCase: StickersUseCase
 
+    @Mock
+    lateinit var tagManager: TagManager
+
     private lateinit var viewModel: ShareStickersViewModel
 
     @Before
@@ -50,7 +54,7 @@ class ShareStickersViewModelTest {
         val operation = Data.stickersOperation
 
         // When
-        viewModel = ShareStickersViewModel(operation, stickersUseCase)
+        viewModel = ShareStickersViewModel(operation, stickersUseCase, tagManager)
 
         // Then
         assertEquals("Pour faire de bons plats, collectionnez de bons plats.", viewModel.title)
@@ -71,7 +75,7 @@ class ShareStickersViewModelTest {
         val operation = Data.stickersOperation
         val recipientCardNumber = "1234567890123456789"
 
-        viewModel = ShareStickersViewModel(operation, stickersUseCase)
+        viewModel = ShareStickersViewModel(operation, stickersUseCase, tagManager)
         viewModel.isCTAActive.observeForever { }
 
         // When
@@ -87,7 +91,7 @@ class ShareStickersViewModelTest {
     fun should_error_when_card_format_invalid() {
         val operation = Data.stickersOperation
 
-        viewModel = ShareStickersViewModel(operation, stickersUseCase)
+        viewModel = ShareStickersViewModel(operation, stickersUseCase, tagManager)
         viewModel.isCTAActive.observeForever { }
         viewModel.recipientCardError.observeForever { }
 
@@ -118,7 +122,7 @@ class ShareStickersViewModelTest {
     fun should_error_when_quantity_format_invalid() {
         val operation = Data.stickersOperation
 
-        viewModel = ShareStickersViewModel(operation, stickersUseCase)
+        viewModel = ShareStickersViewModel(operation, stickersUseCase, tagManager)
         viewModel.isCTAActive.observeForever { }
         viewModel.stickersQuantityError.observeForever { }
 
@@ -164,7 +168,7 @@ class ShareStickersViewModelTest {
             )
         )
             .willReturn(Completable.complete())
-        viewModel = ShareStickersViewModel(operation, stickersUseCase)
+        viewModel = ShareStickersViewModel(operation, stickersUseCase, tagManager)
 
         viewModel.recipientCardNumber.value = "1234567890123456789"
         viewModel.stickersQuantity.value = "2"
@@ -187,7 +191,7 @@ class ShareStickersViewModelTest {
         // Given
         val operation = Data.stickersOperation
 
-        viewModel = ShareStickersViewModel(operation, stickersUseCase)
+        viewModel = ShareStickersViewModel(operation, stickersUseCase, tagManager)
 
         viewModel.recipientCardNumber.value = "1234567890123456789"
         viewModel.stickersQuantity.value = "2"
@@ -282,7 +286,7 @@ class ShareStickersViewModelTest {
             )
         )
             .willReturn(Completable.error(Exception()))
-        viewModel = ShareStickersViewModel(operation, stickersUseCase)
+        viewModel = ShareStickersViewModel(operation, stickersUseCase, tagManager)
 
         viewModel.recipientCardNumber.value = "1234567890123456789"
         viewModel.stickersQuantity.value = "2"

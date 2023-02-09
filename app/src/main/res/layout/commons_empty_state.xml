@@ -33,7 +33,7 @@
                 android:src="@drawable/img_warning_connect" />
 
             <TextView
-                style="@style/AppTheme.TextAppearance.Title.H4"
+                style="?attr/textAppearanceHeadlineMedium"
                 textRes="@{model.titleRes}"
                 textString="@{model.titleString}"
                 android:layout_width="match_parent"
@@ -43,11 +43,11 @@
                 android:layout_marginBottom="@dimen/value_16dp"
                 android:gravity="center"
                 android:textAlignment="center"
-                android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+                android:textAppearance="?attr/textAppearanceHeadlineMedium"
                 tools:text="État vide : pas de données" />
 
             <TextView
-                style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
                 textArgs="@{model.infoArgs}"
                 textRes="@{model.infoRes}"
                 visible="@{model.infoRes != null}"

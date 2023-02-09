@@ -18,7 +18,7 @@
 
         <TextView
             android:id="@+id/account_prefs_cellphone_title"
-            style="@style/AppTheme.TextAppearance.Title.H3"
+            style="?attr/textAppearanceDisplaySmall"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="@string/account_preferences_request_cellphone_title"
@@ -58,7 +58,7 @@
                 android:text="@={model.cellphone}" />
 
             <TextView
-                style="@style/AppTheme.TextAppearance.Warning"
+                style="@style/AppTheme.WarningTextAppearance"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 textRes="@{model.serverError}"

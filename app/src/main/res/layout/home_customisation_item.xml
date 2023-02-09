@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:android="http://schemas.android.com/apk/res/android">
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <data>
 
@@ -8,69 +10,35 @@
             type="com.intermarche.moninter.ui.home.v2.HomeCustomisationItemViewModel" />
     </data>
 
-    <androidx.cardview.widget.CardView xmlns:tools="http://schemas.android.com/tools"
-        style="@style/AppTheme.CardView"
+
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="@dimen/value_72dp"
-        android:orientation="vertical">
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:layout_gravity="center_vertical"
+        android:minHeight="@dimen/value_72dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="@dimen/value_16dp">
 
-        <RelativeLayout
+
+        <TextView
+            android:id="@+id/nameSection"
+            style="?attr/textAppearanceHeadlineMedium"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_gravity="center_vertical">
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:text="@{model.title}"
+            app:drawableEndCompat="@drawable/ic_drag_item_home"
+            tools:text="Nos Rayon" />
 
+        <TextView
+            style="@style/AppTheme.WarningTextAppearance"
+            visible="@{model.isDisabledNow}"
+            whenNotVisible='@{"gone"}'
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/home_customisation_section_disabled" />
+    </LinearLayout>
 
-            <androidx.appcompat.widget.SwitchCompat
-                android:id="@+id/checkItem"
-                android:theme="@style/ColorSwitchStyle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:layout_centerVertical="true"
-                android:layout_marginStart="@dimen/value_8dp"
-                tools:checked="true"
-                android:visibility="gone" />
-
-
-            <ImageView
-                android:id="@+id/btn_move"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
-                android:layout_marginEnd="@dimen/value_8dp"
-                android:src="@drawable/ic_drag_item_home" />
-
-            <TextView
-                android:id="@+id/nameSection"
-                style="@style/AppTheme.TextAppearance.Title.H4"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:layout_marginStart="@dimen/value_16dp"
-                android:layout_toEndOf="@+id/checkItem"
-                android:ellipsize="end"
-                android:gravity="center_vertical"
-                android:text="@{model.title}"
-                android:textSize="14sp"
-                tools:text="Nos Rayon" />
-
-            <TextView
-                visible="@{model.isDisabledNow}"
-                whenNotVisible='@{"gone"}'
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/nameSection"
-                style="@style/AppTheme.TextAppearance.Warning"
-                android:layout_alignStart="@+id/nameSection"
-                android:text="@string/home_customisation_section_disabled" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/value_1dp"
-                android:layout_alignParentBottom="true"
-                android:background="@color/grey300"></View>
-        </RelativeLayout>
-
-    </androidx.cardview.widget.CardView>
 </layout>

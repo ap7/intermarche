@@ -41,13 +41,11 @@
             android:layout_width="0dp"
             app:layout_constraintBottom_toBottomOf="@+id/picto"
             app:layout_constraintEnd_toEndOf="parent"
-            android:textSize="13sp"
-            android:fontFamily="@font/opensans_regular"
             tools:text="Sans OGM"
             android:text="@{model.label}"
             android:layout_marginStart="@dimen/value_16dp"
             app:layout_constraintStart_toEndOf="@id/picto"
-            android:textColor="@color/grey900"
+            android:textColor="@color/default_text_color"
             app:layout_constraintTop_toTopOf="parent" />
 
 

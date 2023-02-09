@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.appcompat.app.AppCompatActivity
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
 import com.intermarche.moninter.domain.store.Store.AccessMode
@@ -29,7 +30,8 @@ class RecapDeliveryItemItm(
     val details: SellerOrderRecapViewHolder? = null,
     val isEnabled: Boolean = true,
     val isOrderRecap: Boolean = false,
-    private val storeName: String? = null
+    private val storeName: String? = null,
+    private val tagManager: TagManager
 ) : AutobindedViewModel {
     override val layout: Int = R.layout.recap_delivery_item
     override val variable: Int = BR.model
@@ -97,7 +99,7 @@ class RecapDeliveryItemItm(
             val fees = timeSlot?.fees ?: .0
             val partnerFees = getPartnerDeliveryCost() ?: .0
             if (fees == .0 && partnerFees == .0) {
-                R.color.green500
+                R.color.positive_color
             } else {
                 R.color.red
             }
@@ -124,6 +126,10 @@ class RecapDeliveryItemItm(
     }
 
     fun onAddReminderClick(context: Context) {
+        tagManager.tagEvent(
+            context.getString(R.string.interaction_add_to_agenda),
+            context.getString(R.string.interaction_success)
+        )
         timeSlot?.let {
             context.addEventToCalendar(
                 title = context.resources.getString(R.string.itm_order_reminder_event_title),

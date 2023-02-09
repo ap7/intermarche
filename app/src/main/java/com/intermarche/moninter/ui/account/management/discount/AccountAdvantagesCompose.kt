@@ -364,22 +364,18 @@ fun AccountAdvantagesCompose(
                         listAdvantages.forEach {
                             AdvantagesExplanationText(it)
                         }
-                        Text(
+                        ItmTextButtonBlack(
                             stringResource(
                                 id = R.string.advantages_explanation_cta
                             ),
-                            fontFamily = opensansFont,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 12.sp,
-                            textAlign = TextAlign.End,
+                            onClick = {
+                                listenerFidelity.invoke(
+                                    FidelityActions.SeeFidelityAdvantagesLink
+                                )
+                            },
                             modifier = Modifier
-                                .padding(horizontal = 40.dp, vertical = 18.dp)
-                                .fillMaxWidth()
-                                .clickable {
-                                    listenerFidelity.invoke(
-                                        FidelityActions.SeeFidelityAdvantagesLink
-                                    )
-                                }
+                                .padding(horizontal = 32.dp, vertical = 18.dp)
+                                .align(Alignment.End)
                         )
                     }
                 }

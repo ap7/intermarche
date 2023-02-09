@@ -60,7 +60,7 @@ class TimeSlotsView(
                 Binder(
                     R.id.type_delivery_slot_item,
                     R.layout.delivery_slot_list_item
-                ) { view -> TimeSlotItemView(view, onDeliverySlotSelected) },
+                ) { view -> TimeSlotItemView(view, onDeliverySlotSelected, tagManager) },
                 Binder(
                     R.id.type_delivery_slot_header,
                     R.layout.delivery_slot_list_header
@@ -234,7 +234,9 @@ class TimeSlotsView(
 
 // TODO: test
 fun Day.toSlotsAvailableCount(resources: AndroidResources) = when {
-    unavailableSlots.size == timeSlots.size -> resources.getString(R.string.delivery_slot_picker_list_header_unavailable)
+    unavailableSlots.size == timeSlots.size -> resources.getString(
+        R.string.delivery_slot_picker_list_header_unavailable
+    )
     availableSlots.isEmpty() -> resources.getString(R.string.delivery_slot_picker_list_header_full)
     else -> if (!FeatureFlippingConfig.isLadEnabled()) {
         resources.getString(

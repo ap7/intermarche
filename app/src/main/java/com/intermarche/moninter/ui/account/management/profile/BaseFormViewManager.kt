@@ -1,10 +1,10 @@
 package com.intermarche.moninter.ui.account.management.profile
 
 import android.view.View
+import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.HOME
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.MOBILE
@@ -21,22 +21,36 @@ abstract class BaseFormViewManager(
     submitForm: () -> Unit
 ) : FormViewManager {
 
-    private val genderView by view.bindView<OptionalSpinner>(R.id.account_profil_gender_autocomplete)
-    protected val firstNameView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_firstname)
-    protected val lastNameView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_lastname)
-    protected val phoneView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_phone)
-    protected val cellPhoneView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_cell_phone)
+    private val genderView by view.bindView<MaterialAutoCompleteTextView>(
+        R.id.account_profil_gender_autocomplete
+    )
+    protected val firstNameView by view.bindView<FormTextInputLayout>(
+        R.id.account_profil_textinput_firstname
+    )
+    protected val lastNameView by view.bindView<FormTextInputLayout>(
+        R.id.account_profil_textinput_lastname
+    )
+    protected val phoneView by view.bindView<FormTextInputLayout>(
+        R.id.account_profil_textinput_phone
+    )
+    protected val cellPhoneView by view.bindView<FormTextInputLayout>(
+        R.id.account_profil_textinput_cell_phone
+    )
     protected val nifView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_nif)
     override val submitButton by view.bindView<LoadingButton>(R.id.account_profil_save)
 
     init {
         genderView.apply {
-            values = genders.map { it to it.label }
-            addOnValueChangeListener { value ->
-                form.gender = value as Account.Gender?
+            val gendersLabels = genders.map { it.label }.toTypedArray()
+            setSimpleItems(gendersLabels)
+            form.gender?.label?.let {
+                this.setText(it, false)
+            }
+            setOnItemClickListener { parent, view, position, id ->
+                val selectedGenderLabel = gendersLabels[position]
+                form.gender = genders.first { selectedGenderLabel == it.label }
                 showSubmitButton()
             }
-            form.gender?.let { selectedValue = it }
         }
 
         firstNameView.applyWithoutHintAnimation {

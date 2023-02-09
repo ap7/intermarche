@@ -161,7 +161,11 @@ class FavouriteProductsViewModel(
     val productsViewModel = ObservableArrayList<AutobindedViewModel>()
     val emptyStateViewModel = ObservableField<EmptyStateViewModel>()
     val headerListViewModel = ObservableField<UsualProductHeaderViewModel>()
-    val itemDecoration = listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
+    val itemDecoration =
+        listOf(
+            DividerItemDecoration
+            (context, DividerItemDecoration.VERTICAL)
+        )
     val isLoading = ObservableBoolean(false)
     val isSearchAvailable = ObservableBoolean(true)
     var visibilityPullToRefresh = ObservableBoolean(true)

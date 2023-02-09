@@ -15,12 +15,11 @@
         android:layout_margin="@dimen/value_8dp">
 
         <TextView
-            style="@style/AppTheme.TextAppearance.Title.H3.Regular"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/value_8dp"
-            android:textColor="#292929"
             android:text="@{model.tagKeyValue}"
+            android:textColor="#292929"
             tools:text="tagKey - tagValue" />
     </androidx.cardview.widget.CardView>
 

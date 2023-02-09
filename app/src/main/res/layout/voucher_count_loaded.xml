@@ -67,7 +67,6 @@
             android:layout_height="wrap_content"
             app:layout_constraintTop_toBottomOf="@+id/voucher_progress"
             android:gravity="center"
-            style="@style/AppTheme.TextAppearance.Black"
             tools:text="Vous pouvez encore ajouter 20 avantages d'ici la fin du mois de juin"
             textRes="@{model.remainingTextRes}"
             textArgs="@{model.remainingTextArgs}"

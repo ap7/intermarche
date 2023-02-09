@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.management.address
 
-import androidx.databinding.ObservableArrayList
+import androidx.databinding.Observable
+import androidx.databinding.Observable.OnPropertyChangedCallback
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
@@ -38,8 +39,10 @@ class EditCityViewModel(
      * Exposed fields
      * ****************************************/
 
-    val city = ObservableField<String>()
-    val cities = ObservableArrayList<Pair<String, String>>()
+    val city = ObservableField<String>("")
+    val cities = ObservableField<Array<String>>(emptyArray())
+    val isEnabled = ObservableBoolean(false)
+
     val zipCode = ObservableField<String>()
     val isLoading = ObservableBoolean(false)
     val error = ObservableInt()
@@ -47,8 +50,8 @@ class EditCityViewModel(
 
     val cityValidator = DelegatedField<String> {
         when {
-            it == null -> Either(false, R.string.signup_error_field_required)
-            cities.map { it.second }.contains(it) -> Either.OK
+            it == null || it.isBlank() -> Either(false, R.string.signup_error_field_required)
+            cities.get()?.toList()?.contains(it) == true -> Either.OK
             else -> Either(false, R.string.error_unexpected)
         }
     }
@@ -80,8 +83,8 @@ class EditCityViewModel(
         .doAfterSuccess { citiesFromServer ->
             error.set(0)
             isLoading.set(false)
-            cities.clear()
-            cities.addAll(citiesFromServer.map { it to it })
+            cities.set(emptyArray())
+            cities.set(citiesFromServer.toTypedArray())
             citiesFromServer.singleOrNull()?.let { city.set(it) }
                 ?: lastValidCity?.let { if (citiesFromServer.contains(it)) city.set(it) }
         }
@@ -90,13 +93,18 @@ class EditCityViewModel(
     private var lastValidCity: String? = null
 
     init {
+        cities.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
+            override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
+                isEnabled.set(cities.get()?.isNotEmpty() ?: false)
+            }
+        })
         compositeDiposable += zipCode.observe()
             .doOnEach { _ ->
                 city.get()?.let { lastValidCity = it }
-                city.set(null)
+                city.set("")
                 cityError.set(0)
                 error.set(0)
-                cities.clear()
+                cities.set(emptyArray())
             }
             .filter { it.isValidFrenchZipcode() }
             .flatMapMaybe(::safelyGetCityNamesForZipcode)

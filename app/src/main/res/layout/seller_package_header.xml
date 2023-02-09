@@ -10,18 +10,17 @@
 
     <TextView xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:tools="http://schemas.android.com/tools"
+        style="@style/subtitleB"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/grey400"
-        android:fontFamily="@font/intermarche_bold"
         android:paddingStart="@dimen/value_16dp"
         android:paddingTop="@dimen/value_4dp"
         android:paddingEnd="@dimen/value_16dp"
         android:paddingBottom="4dp"
+        android:text="@{@string/seller_package_header(model.index)}"
         android:textColor="@color/white"
-        android:textSize="14sp"
-        tools:text="Colis 1"
-        android:text="@{@string/seller_package_header(model.index)}">
+        tools:text="Colis 1">
 
     </TextView>
 </layout>

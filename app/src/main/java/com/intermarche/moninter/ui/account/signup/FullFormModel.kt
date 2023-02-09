@@ -2,7 +2,9 @@ package com.intermarche.moninter.ui.account.signup
 
 import androidx.databinding.BaseObservable
 import androidx.databinding.Bindable
+import androidx.databinding.ObservableField
 import com.intermarche.moninter.BR
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
@@ -18,15 +20,29 @@ import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.ANY
 import com.intermarche.moninter.ui.shared.views.form.Field.PostCodeField
 import com.intermarche.moninter.ui.shared.views.form.Field.SmsOptinField
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
+import com.intermarche.moninter.ui.shared.views.toOpt
 import com.intermarche.moninter.utils.bindable
 import org.threeten.bp.LocalDate
+import timber.log.Timber
 
 class FullFormModel(
     defaultCountry: Country?,
-    countries: List<Country>,
-    genders: List<Gender>,
-    val validator: FormValidator = FormValidator()
+    val countries: List<Country>,
+    val genders: List<Gender>,
+    val validator: FormValidator = FormValidator(),
+    val tagManager: TagManager
 ) : BaseObservable() {
+
+    fun getGendersLabels(): Array<String> {
+        return genders.map { it.label }.toTypedArray()
+    }
+
+    fun getCountriesNames(): Array<String> {
+        return countries.map { it.label }.toTypedArray()
+    }
+
+    val gendersLabelsObservable: ObservableField<Array<String>> = ObservableField(emptyArray())
+    val countriesNameObservable: ObservableField<Array<String>> = ObservableField(emptyArray())
 
     val selectableGenders = genders.map { it to it.label }
     val selectableCountries = countries.map { it to it.label }
@@ -54,8 +70,7 @@ class FullFormModel(
     @get:Bindable
     var loyaltyStoreId: String? by bindable(null, BR.loyaltyStoreId)
 
-    @get:Bindable
-    var gender: Account.Gender? by bindable(null, BR.gender)
+    var gender: Account.Gender? = null
 
     @get:Bindable
     var firstName: String? by bindable(null, BR.firstName)
@@ -102,8 +117,23 @@ class FullFormModel(
     var onCountryChanged: ((Country?) -> Unit)? = null
 
     @get:Bindable
-    var country: Account.Country? by bindable(defaultCountry, BR.country) {
-        onCountryChanged?.invoke(it)
+    var countryBindable: String? by bindable(defaultCountry?.label, BR.countryBindable) { c ->
+        Timber.e("selectedContry $")
+        c?.let {
+            if (it.isNotBlank()) {
+                country = countries.first { c2 -> c2.label == it }
+                onCountryChanged?.invoke(country)
+            }
+        }
+    }
+
+    var country: Account.Country? = defaultCountry
+
+    @get:Bindable
+    var selectedGender: String? by bindable(null, BR.selectedGender) { s ->
+        s?.let {
+            gender = genders.firstOrNull { it.label == s }
+        }
     }
 
     @get:Bindable
@@ -151,5 +181,14 @@ class FullFormModel(
      * So default value should be true
      */
     @get:Bindable
-    var optoutCommunications: Boolean? by bindable(null, BR.optoutCommunications)
+    var optoutCommunications: Boolean? by bindable(null, BR.optoutCommunications) { check ->
+        check?.toOpt()?.let {
+            tagManager.tagEvent(TagManager.INTERACTION_CONSENTEMENT_COMMUNICATION, it)
+        }
+    }
+
+    fun setupForm() {
+        gendersLabelsObservable.set(getGendersLabels())
+        countriesNameObservable.set(getCountriesNames())
+    }
 }

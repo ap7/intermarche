@@ -78,7 +78,8 @@ class ProductAddressSearchAutocompleteViewModelTest {
             suggestionsConfigRepository,
             mock(),
             shoppingCart,
-            mock()
+            mock(),
+            tagManager = mock()
         )
         given(suggestionsConfigRepository.getSuggestionConfig()).willReturn(
             Observable.just(listOf())

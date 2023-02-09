@@ -6,127 +6,17 @@ import android.util.AttributeSet
 import android.view.ContextThemeWrapper
 import android.view.View
 import android.view.View.OnClickListener
-import android.widget.LinearLayout
-import androidx.appcompat.widget.AppCompatButton
-import androidx.appcompat.widget.AppCompatImageButton
 import androidx.appcompat.widget.AppCompatTextView
-import androidx.cardview.widget.CardView
-import androidx.constraintlayout.widget.ConstraintLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
-
-open class GATagButtonView @JvmOverloads constructor(
-    context: Context,
-    attributeSet: AttributeSet? = null,
-    defStyleAttr: Int = R.style.AppTheme_Button
-) : AppCompatButton(context, attributeSet, defStyleAttr) {
-    var eventLabel: String? = null
-    var eventName: String? = null
-
-    init {
-        val eventParams = GATAGUtils.getEventParams(context, defStyleAttr, attributeSet)
-        eventLabel = eventParams.first
-        eventName = eventParams.second
-    }
-
-    override fun setOnClickListener(listener: OnClickListener?) {
-        if (listener !is GaClickListener) {
-            super.setOnClickListener(GATAGUtils.warpClickListener(listener))
-        }
-    }
-}
-
-open class GATagImageButtonView @JvmOverloads constructor(
-    context: Context,
-    attributeSet: AttributeSet? = null,
-    defStyleAttr: Int = 0
-) : AppCompatImageButton(context, attributeSet, defStyleAttr) {
-    var eventLabel: String? = null
-    var eventName: String? = null
-
-    init {
-        val eventParams = GATAGUtils.getEventParams(context, defStyleAttr, attributeSet)
-        eventLabel = eventParams.first
-        eventName = eventParams.second
-    }
-
-    override fun setOnClickListener(l: OnClickListener?) {
-        if (l !is GaClickListener) {
-            super.setOnClickListener(GATAGUtils.warpClickListener(l))
-        }
-    }
-}
-
-open class GATagCardView @JvmOverloads constructor(
-    context: Context,
-    attributeSet: AttributeSet? = null,
-    defStyleAttr: Int = 0
-) : CardView(context, attributeSet, defStyleAttr) {
-    var eventLabel: String? = null
-    var eventName: String? = null
-
-    init {
-        val eventParams = GATAGUtils.getEventParams(context, defStyleAttr, attributeSet)
-        eventLabel = eventParams.first
-        eventName = eventParams.second
-    }
-
-    override fun setOnClickListener(l: OnClickListener?) {
-        if (l !is GaClickListener) {
-            super.setOnClickListener(GATAGUtils.warpClickListener(l))
-        }
-    }
-}
-
-open class GATagConstraintLayout @JvmOverloads constructor(
-    context: Context,
-    attributeSet: AttributeSet? = null,
-    defStyleAttr: Int = 0
-) : ConstraintLayout(context, attributeSet, defStyleAttr) {
-    var eventLabel: String? = null
-    var eventName: String? = null
-
-    init {
-        val eventParams = GATAGUtils.getEventParams(context, defStyleAttr, attributeSet)
-        eventLabel = eventParams.first
-        eventName = eventParams.second
-    }
-
-    override fun setOnClickListener(l: OnClickListener?) {
-        if (l !is GaClickListener) {
-            super.setOnClickListener(GATAGUtils.warpClickListener(l))
-        }
-    }
-}
 
 open class GATagTextView @JvmOverloads constructor(
     context: Context,
     attributeSet: AttributeSet? = null,
     defStyleAttr: Int = 0
 ) : AppCompatTextView(context, attributeSet, defStyleAttr) {
-    var eventLabel: String? = null
-    var eventName: String? = null
-
-    init {
-        val eventParams = GATAGUtils.getEventParams(context, defStyleAttr, attributeSet)
-        eventLabel = eventParams.first
-        eventName = eventParams.second
-    }
-
-    override fun setOnClickListener(l: OnClickListener?) {
-        if (l !is GaClickListener) {
-            super.setOnClickListener(GATAGUtils.warpClickListener(l))
-        }
-    }
-}
-
-open class GATagLinearLayout @JvmOverloads constructor(
-    context: Context,
-    attributeSet: AttributeSet? = null,
-    defStyleAttr: Int = 0
-) : LinearLayout(context, attributeSet, defStyleAttr) {
     var eventLabel: String? = null
     var eventName: String? = null
 
@@ -177,12 +67,7 @@ open class GaClickListener() : View.OnClickListener {
     override fun onClick(v: View?) {
         if (v != null) {
             val eventParams: Pair<String?, String?>? = when (v) {
-                is GATagButtonView -> v.eventLabel to v.eventName
-                is GATagCardView -> v.eventLabel to v.eventName
-                is GATagLinearLayout -> v.eventLabel to v.eventName
                 is GATagTextView -> v.eventLabel to v.eventName
-                is GATagConstraintLayout -> v.eventLabel to v.eventName
-                is GATagImageButtonView -> v.eventLabel to v.eventName
                 else -> null
             }
             val eventLabel = eventParams?.first

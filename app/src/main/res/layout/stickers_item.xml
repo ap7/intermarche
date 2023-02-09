@@ -13,8 +13,8 @@
     <androidx.cardview.widget.CardView
         android:layout_width="@dimen/stickers_item_width"
         android:layout_height="wrap_content"
-        app:cardCornerRadius="@dimen/card_corner_radius"
-        android:elevation="@dimen/card_elevation">
+        android:elevation="@dimen/card_elevation"
+        app:cardCornerRadius="@dimen/card_corner_radius">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -32,36 +32,35 @@
 
                 <ImageView
                     android:id="@+id/logo"
+                    imageUrl="@{model.logoUrl}"
                     android:layout_width="@dimen/value_56dp"
                     android:layout_height="@dimen/value_56dp"
-                    app:layout_constraintTop_toTopOf="parent"
                     app:layout_constraintLeft_toLeftOf="parent"
-                    imageUrl="@{model.logoUrl}" />
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
                     android:id="@+id/title"
+                    style="?attr/textAppearanceDisplaySmall"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/value_16dp"
+                    android:text="@{model.title}"
+                    android:textAllCaps="true"
                     app:layout_constraintLeft_toRightOf="@+id/logo"
                     app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintTop_toTopOf="@+id/logo"
-
-                    style="@style/AppTheme.TextAppearance.Title.H3.Bold"
-                    android:layout_marginLeft="@dimen/value_16dp"
-                    android:textAllCaps="true"
-                    android:text="@{model.title}"
                     tools:text="La prochaine réunion tupperware, c'est chez vous sur trois lignes mini" />
 
                 <TextView
                     android:id="@+id/period"
+                    style="@style/AppTheme.Legend"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
+                    android:text="@{@string/stickers_item_period(model.periodStart, model.periodEnd)}"
+                    android:textAllCaps="true"
                     app:layout_constraintLeft_toLeftOf="@+id/title"
                     app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/title"
-                    style="@style/AppTheme.TextAppearance.Legend"
-                    android:textAllCaps="true"
-                    android:text="@{@string/stickers_item_period(model.periodStart, model.periodEnd)}"
                     tools:text="Du 08/09/2020 au 31/12/2020" />
 
                 <androidx.constraintlayout.widget.Guideline
@@ -70,8 +69,8 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
                     app:layout_constraintGuide_begin="80dp"
-                    app:layout_constraintTop_toTopOf="parent"
-                    app:layout_constraintLeft_toLeftOf="parent" />
+                    app:layout_constraintLeft_toLeftOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
 
                 <androidx.constraintlayout.widget.Barrier
                     android:id="@+id/barrier_bottom_logo_date"
@@ -84,151 +83,140 @@
                     android:id="@+id/counter_icon"
                     android:layout_width="@dimen/value_40dp"
                     android:layout_height="@dimen/value_40dp"
+                    android:layout_marginTop="@dimen/value_32dp"
                     android:padding="@dimen/value_8dp"
                     android:src="@drawable/ic_stickers"
-                    android:layout_marginTop="@dimen/value_32dp"
-                    app:layout_constraintTop_toBottomOf="@+id/barrier_bottom_logo_date"
                     app:layout_constraintBottom_toTopOf="@+id/counter_label"
+                    app:layout_constraintHorizontal_chainStyle="packed"
                     app:layout_constraintLeft_toLeftOf="@+id/counter_label"
                     app:layout_constraintRight_toLeftOf="@+id/counter_value"
-                    app:layout_constraintVertical_chainStyle="packed"
-                    app:layout_constraintHorizontal_chainStyle="packed" />
+                    app:layout_constraintTop_toBottomOf="@+id/barrier_bottom_logo_date"
+                    app:layout_constraintVertical_chainStyle="packed" />
 
                 <TextView
                     android:id="@+id/counter_value"
+                    style="@style/title2"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    style="@style/AppTheme.TextAppearance.Title"
-                    android:textSize="22sp"
-                    android:text='@{ model.count }'
-                    tools:text="634"
                     android:paddingRight="@dimen/value_8dp"
-                    app:layout_constraintTop_toTopOf="@+id/counter_icon"
+                    android:text='@{ model.count }'
                     app:layout_constraintBottom_toBottomOf="@+id/counter_icon"
+                    app:layout_constraintLeft_toRightOf="@+id/counter_icon"
                     app:layout_constraintRight_toRightOf="@+id/counter_label"
-                    app:layout_constraintLeft_toRightOf="@+id/counter_icon" />
+                    app:layout_constraintTop_toTopOf="@+id/counter_icon"
+                    tools:text="634" />
 
                 <TextView
                     android:id="@+id/counter_label"
+                    style="@style/contentSR"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    style="@style/AppTheme.TextAppearance.opensans_small"
-                    android:paddingLeft="@dimen/value_16dp"
-                    android:paddingRight="@dimen/value_16dp"
                     android:layout_marginBottom="@dimen/value_32dp"
                     android:gravity="center"
+                    android:paddingLeft="@dimen/value_16dp"
+                    android:paddingRight="@dimen/value_16dp"
                     android:text="@{model.countLabelRes}"
+                    app:layout_constraintBottom_toTopOf="@+id/buttonDetails"
                     app:layout_constraintHorizontal_chainStyle="spread"
                     app:layout_constraintLeft_toLeftOf="parent"
-                    app:layout_constraintTop_toBottomOf="@+id/counter_icon"
                     app:layout_constraintRight_toLeftOf="@+id/remaining_label"
-                    app:layout_constraintBottom_toTopOf="@+id/buttonDetails" />
+                    app:layout_constraintTop_toBottomOf="@+id/counter_icon" />
 
 
                 <ImageView
                     android:id="@+id/remaining_icon"
+                    drawableRes="@{model.countDownIconRes}"
                     android:layout_width="@dimen/value_40dp"
                     android:layout_height="@dimen/value_40dp"
                     android:padding="@dimen/value_8dp"
-                    drawableRes="@{model.countDownIconRes}"
-                    tools:src="@drawable/ic_time_remaining_ok"
-                    app:layout_constraintTop_toTopOf="@+id/counter_icon"
+                    app:layout_constraintHorizontal_chainStyle="packed"
                     app:layout_constraintLeft_toLeftOf="@+id/remaining_label"
                     app:layout_constraintRight_toLeftOf="@+id/remaining_value"
+                    app:layout_constraintTop_toTopOf="@+id/counter_icon"
                     app:layout_constraintVertical_chainStyle="packed"
-                    app:layout_constraintHorizontal_chainStyle="packed" />
+                    tools:src="@drawable/ic_time_remaining_ok" />
 
                 <TextView
                     android:id="@+id/remaining_value"
+                    style="@style/title2"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    style="@style/AppTheme.TextAppearance.Title"
-                    android:textSize="22sp"
-                    android:text='@{ model.countDownDays }'
-                    tools:text="45"
                     android:paddingRight="@dimen/value_8dp"
-                    app:layout_constraintTop_toTopOf="@+id/remaining_icon"
+                    android:text='@{ model.countDownDays }'
                     app:layout_constraintBottom_toBottomOf="@+id/remaining_icon"
+                    app:layout_constraintLeft_toRightOf="@+id/remaining_icon"
                     app:layout_constraintRight_toRightOf="@+id/remaining_label"
-                    app:layout_constraintLeft_toRightOf="@+id/remaining_icon" />
+                    app:layout_constraintTop_toTopOf="@+id/remaining_icon"
+                    tools:text="45" />
 
                 <TextView
                     android:id="@+id/remaining_label"
+                    style="@style/contentSR"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    style="@style/AppTheme.TextAppearance.opensans_small"
+                    android:layout_marginBottom="@dimen/value_32dp"
+                    android:gravity="center"
                     android:paddingLeft="@dimen/value_16dp"
                     android:paddingRight="@dimen/value_16dp"
-                    android:layout_marginBottom="@dimen/value_32dp"
                     android:text="@{model.countDownLabelRes}"
-                    app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintLeft_toRightOf="@+id/counter_label"
-                    app:layout_constraintTop_toBottomOf="@+id/remaining_icon"
-                    android:gravity="center" />
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/remaining_icon" />
 
-                <com.intermarche.moninter.ui.widget.GATagButtonView
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/buttonDetails"
                     style="@style/AppTheme.Button"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/stickers_item_action_details"
-                    app:layout_constraintLeft_toLeftOf="parent"
-                    app:layout_constraintRight_toRightOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent"
+                    android:onClick="@{model::onClickDetails}"
                     android:paddingStart="@dimen/value_16dp"
                     android:paddingEnd="@dimen/value_16dp"
-                    android:onClick="@{model::onClickDetails}"
-                    app:eventName="@string/interaction_stickers_open_details"
-                    app:eventLabel="@{model.shortName}" />
+                    android:text="@string/stickers_item_action_details"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintLeft_toLeftOf="parent"
+                    app:layout_constraintRight_toRightOf="parent" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <com.intermarche.moninter.ui.widget.GATagTextView
+            <TextView
+                style="?attr/textAppearanceBodyMedium"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/stickers_link_height"
-                style="@style/AppTheme.TextAppearance.Bold"
-                android:paddingLeft="@dimen/value_16dp"
-                android:paddingRight="@dimen/value_16dp"
-                android:gravity="center_vertical"
-                android:text="@string/stickers_item_action_shop"
+                android:background="?attr/selectableItemBackground"
                 android:drawableStart="@drawable/ic_cadi_16dp"
                 android:drawablePadding="@dimen/value_16dp"
-                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
                 android:onClick="@{model::onClickShop}"
-                app:eventName="@string/interaction_stickers_open_shop"
-                app:eventLabel="@{model.shortName}"
-                android:textColor="@{model.isShopActive ? @color/grey900 : @color/grey400}" />
-
-            <com.intermarche.moninter.ui.widget.GATagTextView
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/stickers_link_height"
-                style="@style/AppTheme.TextAppearance.Bold"
                 android:paddingLeft="@dimen/value_16dp"
                 android:paddingRight="@dimen/value_16dp"
-                android:gravity="center_vertical"
-                android:text="@string/stickers_item_action_share"
+                android:text="@string/stickers_item_action_shop" />
+
+            <TextView
+                style="?attr/textAppearanceBodyMedium"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/stickers_link_height"
+                android:background="?attr/selectableItemBackground"
                 android:drawableStart="@drawable/ic_gift_16dp"
                 android:drawablePadding="@dimen/value_16dp"
-                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
                 android:onClick="@{model::onClickShare}"
-                app:eventName="@string/interaction_stickers_open_share"
-                app:eventLabel="@{model.shortName}"
-                android:textColor="@{model.isShareActive ? @color/grey900 : @color/grey400}" />
-
-            <com.intermarche.moninter.ui.widget.GATagTextView
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/stickers_link_height"
-                style="@style/AppTheme.TextAppearance.Bold"
                 android:paddingLeft="@dimen/value_16dp"
                 android:paddingRight="@dimen/value_16dp"
-                android:gravity="center_vertical"
-                android:text="@string/stickers_item_action_modalities"
+                android:text="@string/stickers_item_action_share"
+                android:textColor="@{model.isShareActive ? @color/default_text_color : @color/grey400}" />
+
+            <TextView
+                style="?attr/textAppearanceBodyMedium"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/stickers_link_height"
+                android:background="?attr/selectableItemBackground"
                 android:drawableStart="@drawable/ic_external_link"
                 android:drawablePadding="@dimen/value_16dp"
-                android:background="?attr/selectableItemBackground"
-                android:textColor="@{model.isModalityActive ? @color/grey900 : @color/grey400}"
+                android:gravity="center_vertical"
                 android:onClick="@{model::onClickModalities}"
-                app:eventName="@string/interaction_stickers_open_modalities"
-                app:eventLabel="@{model.shortName}" />
+                android:paddingLeft="@dimen/value_16dp"
+                android:paddingRight="@dimen/value_16dp"
+                android:text="@string/stickers_item_action_modalities"
+                android:textColor="@{model.isModalityActive ? @color/default_text_color : @color/grey400}" />
 
         </LinearLayout>
     </androidx.cardview.widget.CardView>

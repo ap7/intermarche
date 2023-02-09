@@ -14,7 +14,7 @@
         visible="@{!model.phoneNumber.empty}">
 
         <TextView
-            style="@style/AppTheme.TextAppearance.Title.H4"
+            style="?attr/textAppearanceHeadlineMedium"
             android:id="@+id/title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -24,7 +24,7 @@
 
         <TextView
             android:id="@+id/desc"
-            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/order_recap_delivery_phone_bloc_desc"
@@ -35,7 +35,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
             android:text="@{model.phoneNumber}"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"

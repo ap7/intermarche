@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.checkout.delivery
 
 import android.os.Bundle
+import android.view.ContextThemeWrapper
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
@@ -37,7 +38,10 @@ class DeliveryPartnerDescriptionDialogFragment : DialogFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        return inflater.inflate(R.layout.partner_description_dialog_layout, container, false)
+        val contextThemeWrapper =
+            ContextThemeWrapper(activity, R.style.AppTheme)
+        return inflater.cloneInContext(contextThemeWrapper)
+            .inflate(R.layout.partner_description_dialog_layout, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

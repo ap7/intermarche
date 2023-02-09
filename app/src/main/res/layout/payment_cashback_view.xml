@@ -19,7 +19,7 @@
         android:padding="@dimen/value_16dp"
         visible="@{model.isShown}">
 
-        <androidx.appcompat.widget.SwitchCompat
+        <com.google.android.material.materialswitch.MaterialSwitch
             android:id="@+id/cahsback_switch"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -42,7 +42,7 @@
             android:layout_height="wrap_content"
             visible="@{model.error != 0}"
             textRes="@{model.error}"
-            style="@style/AppTheme.TextAppearance.Warning"
+            style="@style/AppTheme.WarningTextAppearance"
             tools:text="Une erreur est survenue" />
 
         <TextView
@@ -51,7 +51,7 @@
             android:layout_height="wrap_content"
             android:text="@{@string/cashback_not_my_fid_store(model.fidStoreName)}"
             tools:text="@string/cashback_not_my_fid_store"
-            style="@style/AppTheme.TextAppearance.Legend" />
+            style="@style/AppTheme.Legend" />
 
         <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
             visible="@{model.isCashbackActive}"
@@ -60,10 +60,10 @@
             android:layout_marginTop="@dimen/value_16dp"
             android:paddingStart="@dimen/value_32dp"
             errorRes="@{model.amountError}"
-            app:errorTextColor="@color/red600"
-            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+            app:errorTextColor="@color/error"
+
             app:endIconMode="custom"
-            app:endIconTint="@color/green500"
+            app:endIconTint="@color/positive_color"
             app:endIconDrawable='@{model.amountError == 0 ? @drawable/ic_check_valid : null}'
             app:isRequired="false">
 

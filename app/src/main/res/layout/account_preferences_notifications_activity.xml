@@ -48,12 +48,12 @@
 
                     <TextView
                         android:id="@+id/notifications_title"
-                        style="@style/AppTheme.TextAppearance.Title.H4"
+                        style="?attr/textAppearanceHeadlineMedium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/preferences_notifications_settings_title" />
 
-                    <androidx.appcompat.widget.SwitchCompat
+                    <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/notifications_switch"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -70,10 +70,10 @@
                     android:orientation="vertical">
 
                     <TextView
-                        style="@style/AppTheme.TextAppearance.Title.H4"
-                        android:background="@color/grey50"
-                        android:layout_height="wrap_content"
+                        style="?attr/textAppearanceHeadlineMedium"
                         android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/grey50"
                         android:orientation="vertical"
                         android:padding="@dimen/value_16dp"
                         android:text="@string/preferences_form_offers_title" />
@@ -100,15 +100,15 @@
                             android:layout_height="wrap_content"
                             app:gaName="@string/interaction_consentement_email_itm"
                             app:label="@string/full_form_optin_email"
-                            app:yesId="@id/full_form_optin_email_yes"
-                            app:noId="@id/full_form_optin_email_no" />
+                            app:noId="@id/full_form_optin_email_no"
+                            app:yesId="@id/full_form_optin_email_yes" />
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
+                            android:background="@color/grey50"
                             android:orientation="vertical"
-                            android:padding="@dimen/value_16dp"
-                            android:background="@color/grey50">
+                            android:padding="@dimen/value_16dp">
 
                             <!-- Newsletter -->
 
@@ -125,51 +125,51 @@
                                 android:layout_height="wrap_content"
                                 android:orientation="vertical">
 
-                                <androidx.appcompat.widget.SwitchCompat
+                                <com.google.android.material.materialswitch.MaterialSwitch
                                     style="@style/AppTheme.BooleanRadioGroup.Subgroup"
                                     enabled="@{model.form.optinEmail == true}"
-                                    android:checked="@={model.form.optinDriveInfo}"
+                                    android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="@dimen/value_16dp"
-                                    android:layout_width="match_parent"
+                                    android:checked="@={model.form.optinDriveInfo}"
                                     android:text="@{model.form.optinDriveInfoTitle}"
                                     tools:text="@string/full_form_optin_email_drive_news" />
 
 
                                 <!-- Newsletter : promos -->
 
-                                <androidx.appcompat.widget.SwitchCompat
+                                <com.google.android.material.materialswitch.MaterialSwitch
                                     style="@style/AppTheme.BooleanRadioGroup.Subgroup"
                                     enabled="@{model.form.optinEmail == true}"
-                                    android:checked="@={model.form.optinPromo}"
+                                    android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="@dimen/value_16dp"
-                                    android:layout_width="match_parent"
+                                    android:checked="@={model.form.optinPromo}"
                                     android:text="@{model.form.optinPromoTitle}"
                                     tools:text="@string/full_form_optin_email_promo" />
 
 
                                 <!-- Newsletter : vouchers -->
-                                <androidx.appcompat.widget.SwitchCompat
+                                <com.google.android.material.materialswitch.MaterialSwitch
                                     style="@style/AppTheme.BooleanRadioGroup.Subgroup"
                                     enabled="@{model.form.optinEmail == true}"
                                     visible='@{model.form.optinFidTitle != ""}'
-                                    android:checked="@={model.form.optinFid}"
+                                    android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="@dimen/value_16dp"
-                                    android:layout_width="match_parent"
+                                    android:checked="@={model.form.optinFid}"
                                     android:text="@{model.form.optinFidTitle}"
                                     tools:text="@string/full_form_optin_email_voucher" />
 
                                 <!-- Newsletter : store -->
-                                <androidx.appcompat.widget.SwitchCompat
+                                <com.google.android.material.materialswitch.MaterialSwitch
                                     style="@style/AppTheme.BooleanRadioGroup.Subgroup"
                                     enabled="@{model.form.optinEmail == true}"
                                     visible='@{model.form.optinStoreNewsTitle != ""}'
-                                    android:checked="@={model.form.optinStoreNews}"
+                                    android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="@dimen/value_16dp"
-                                    android:layout_width="match_parent"
+                                    android:checked="@={model.form.optinStoreNews}"
                                     android:text="@{model.form.optinStoreNewsTitle}"
                                     tools:text="@string/full_form_optin_store_news" />
                             </LinearLayout>
@@ -192,8 +192,8 @@
                             android:layout_height="wrap_content"
                             app:gaName="@string/interaction_consentement_sms_itm"
                             app:label="@string/full_form_optin_sms"
-                            app:yesId="@id/full_form_optin_sms_yes"
-                            app:noId="@id/full_form_optin_sms_no" />
+                            app:noId="@id/full_form_optin_sms_no"
+                            app:yesId="@id/full_form_optin_sms_yes" />
 
                         <!-- Mail -->
                         <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
@@ -204,8 +204,8 @@
                             android:layout_height="wrap_content"
                             app:gaName="@string/interaction_consentement_courrier_itm"
                             app:label="@string/full_form_optin_mail"
-                            app:yesId="@id/full_form_optin_mail_yes"
-                            app:noId="@id/full_form_optin_mail_no" />
+                            app:noId="@id/full_form_optin_mail_no"
+                            app:yesId="@id/full_form_optin_mail_yes" />
 
                     </LinearLayout>
 
@@ -213,14 +213,14 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:paddingBottom="@dimen/value_16dp"
                         android:paddingStart="@dimen/value_16dp"
-                        android:paddingEnd="@dimen/value_16dp">
+                        android:paddingEnd="@dimen/value_16dp"
+                        android:paddingBottom="@dimen/value_16dp">
 
                         <TextView
+                            textHtml="@{@string/full_form_partenaire_section_title}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            textHtml="@{@string/full_form_partenaire_section_title}"
                             android:layout_marginBottom="@dimen/value_16dp"
                             android:background="?android:attr/selectableItemBackground"
                             android:clickable="true"
@@ -235,8 +235,8 @@
                             android:layout_height="wrap_content"
                             app:gaName="@string/interaction_consentement_email_partenaires"
                             app:label="@string/full_form_optin_email"
-                            app:yesId="@id/full_form_optin_email_partner_yes"
-                            app:noId="@id/full_form_optin_email_partner_no" />
+                            app:noId="@id/full_form_optin_email_partner_no"
+                            app:yesId="@id/full_form_optin_email_partner_yes" />
 
                         <!-- partner Sms -->
                         <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
@@ -246,61 +246,58 @@
                             android:layout_height="wrap_content"
                             app:gaName="@string/interaction_consentement_sms_partenaires"
                             app:label="@string/full_form_optin_sms"
-                            app:yesId="@id/full_form_optin_sms_partner_yes"
-                            app:noId="@id/full_form_optin_sms_partner_no" />
+                            app:noId="@id/full_form_optin_sms_partner_no"
+                            app:yesId="@id/full_form_optin_sms_partner_yes" />
 
                     </LinearLayout>
 
                     <TextView
-                        style="@style/AppTheme.TextAppearance.Title.H4"
-                        android:background="@color/grey50"
-                        android:layout_height="wrap_content"
+                        style="?attr/textAppearanceHeadlineMedium"
                         android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@color/grey50"
                         android:orientation="vertical"
                         android:padding="@dimen/value_16dp"
                         android:text="@string/preferences_form_communication_title" />
 
                     <include
+                        layout="@layout/check_box_with_fold_component_layout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_margin="@dimen/value_16dp"
-                        layout="@layout/check_box_with_fold_component_layout"
-                        bind:model="@{model.optOutCommunicationsModel}"
-                        bind:eventLabelCheckbox="@{@string/interaction_consentement_communication}" />
+                        bind:model="@{model.optOutCommunicationsModel}" />
 
                     <include
+                        layout="@layout/check_box_with_fold_component_layout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_margin="@dimen/value_16dp"
-                        layout="@layout/check_box_with_fold_component_layout"
-                        bind:model="@{model.optOutNavigationModel}"
-                        bind:eventLabelCheckbox="@{@string/interaction_consentement_navigation}" />
+                        bind:model="@{model.optOutNavigationModel}" />
 
                     <include
+                        layout="@layout/check_box_with_fold_component_layout"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_margin="@dimen/value_16dp"
-                        layout="@layout/check_box_with_fold_component_layout"
-                        bind:model="@{model.optOutPubModel}"
-                        bind:eventLabelCheckbox="@{@string/interaction_consentement_ciblage_pub}" />
+                        bind:model="@{model.optOutPubModel}" />
 
                 </LinearLayout>
 
                 <TextView
+                    textUrlSpan="@{@string/account_preferences_cgu_text}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="@dimen/value_16dp"
                     android:layout_marginStart="@dimen/value_16dp"
                     android:layout_marginEnd="@dimen/value_16dp"
-                    textUrlSpan="@{@string/account_preferences_cgu_text}" />
+                    android:layout_marginBottom="@dimen/value_16dp" />
 
                 <TextView
+                    style="@style/AppTheme.TextAppearance.mandatoryFields"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="@dimen/value_16dp"
                     android:layout_marginStart="@dimen/value_16dp"
                     android:layout_marginEnd="@dimen/value_16dp"
-                    style="@style/AppTheme.TextAppearance.mandatoryFields"
+                    android:layout_marginBottom="@dimen/value_16dp"
                     android:text="@string/account_preferences_mandatory_fields" />
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>

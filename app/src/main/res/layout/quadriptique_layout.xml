@@ -17,7 +17,7 @@
 
         <TextView
             android:id="@+id/title"
-            style="@style/AppTheme.TextAppearance.Title.H3"
+            style="?attr/textAppearanceDisplaySmall"
             visible="@{model.title!=null}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

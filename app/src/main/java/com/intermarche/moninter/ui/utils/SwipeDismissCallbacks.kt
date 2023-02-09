@@ -38,7 +38,7 @@ class SwipeDismissCallbacks(
         context.resources.getDimensionPixelSize(dimen.swipe_dismiss_trash_icon_hmargins)
     private val bgRect = Rect()
     private val bgPaint = Paint().apply {
-        color = ContextCompat.getColor(context, R.color.red500)
+        color = ContextCompat.getColor(context, R.color.primary)
         style = FILL_AND_STROKE
     }
 

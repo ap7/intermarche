@@ -6,6 +6,7 @@ import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.cardview.widget.CardView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.computeOpenTillMessage
 import com.intermarche.moninter.core.toImageRes
@@ -17,7 +18,6 @@ import com.intermarche.moninter.domain.store.formatPdvAddress
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.store.StoreCellLayout.Companion.ALPHA_ACCESS_MODE
 import com.intermarche.moninter.ui.utils.databinding.wording
-import com.intermarche.moninter.ui.widget.GATagCardView
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.drawableBottom
 import com.intermarche.moninter.utils.getColorCompat
@@ -32,13 +32,15 @@ import java.lang.System.currentTimeMillis
 import java.util.LinkedList
 
 class StoreCellLayout(context: Context, attrs: AttributeSet? = null) :
-    GATagCardView(context, attrs) {
+    CardView(context, attrs) {
     private val storeNameTextView by bindView<TextView>(R.id.store_locator_store_cell_name)
     private val storeDetail by bindView<TextView>(R.id.store_locator_store_cell_detail)
     private val storeAdress by bindView<TextView>(R.id.store_locator_store_cell_adress)
     private val onlineCourse by bindView<TextView>(R.id.online_course)
     private val storeChoose by bindView<Button>(R.id.store_locator_store_cell_choose)
-    private val storeLocatorStoreCellServices by bindView<LinearLayout>(R.id.store_locator_store_cell_services)
+    private val storeLocatorStoreCellServices by bindView<LinearLayout>(
+        R.id.store_locator_store_cell_services
+    )
     private lateinit var accessModeViews: LinkedList<TextView>
 
     companion object {
@@ -47,9 +49,10 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) :
 
     var onStoreClickListener: OnStoreClickListener? = null
 
+    @Suppress("LongMethod")
     fun bind(model: Model, position: Int?) {
-        eventLabel = "${position?.plus(1) ?: 0}"
-        eventName = context.getString(R.string.interaction_store_locator_list_choose)
+        val eventLabel = "${position?.plus(1) ?: 0}"
+        val eventName = context.getString(R.string.interaction_store_locator_list_choose)
         accessModeViews = LinkedList(
             mutableListOf(
                 findViewById<TextView>(R.id.store_locator_store_cell_mode1).apply { hide() },
@@ -75,12 +78,20 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) :
         }
         storeAdress.wording = model.store.formatPdvAddress()
 
-        setOnClickListener { onStoreClickListener?.onStoreClick(model) }
+        setOnClickListener {
+            onStoreClickListener?.onStoreClick(model, eventLabel, eventName)
+        }
         if (!model.isUserStore) {
-            storeChoose.setTextColor(context.getColorCompat(R.color.red500))
+            storeChoose.setTextColor(context.getColorCompat(R.color.primary))
             storeChoose.setText(R.string.store_locator_cell_choose_label)
             storeChoose.setDrawableTop(null)
-            storeChoose.setOnClickListener { onStoreClickListener?.onStoreChosen(model.store) }
+            storeChoose.setOnClickListener {
+                onStoreClickListener?.onStoreChosen(
+                    model.store,
+                    eventLabel,
+                    eventName
+                )
+            }
             if (model.store.isPrivate) {
                 storeChoose.setDrawableBottom(R.drawable.ic_lock)
             } else {
@@ -111,7 +122,7 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) :
     }
 
     private fun storeSelected() {
-        storeChoose.setTextColor(context.getColorCompat(R.color.grey200))
+        storeChoose.setTextColor(context.getColorCompat(R.color.outline))
         storeChoose.setText(R.string.store_locator_cell_chosen_label)
         storeChoose.setDrawableTop(R.drawable.ic_check_checked)
         storeChoose.drawableBottom = null
@@ -150,8 +161,8 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) :
     }
 
     interface OnStoreClickListener {
-        fun onStoreChosen(store: Store)
-        fun onStoreClick(store: Model)
+        fun onStoreChosen(store: Store, eventLabel: String, eventName: String)
+        fun onStoreClick(store: Model, eventLabel: String, eventName: String)
     }
 }
 

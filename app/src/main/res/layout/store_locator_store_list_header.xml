@@ -12,13 +12,12 @@
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:padding="16dp"
-        android:textSize="14sp"
         tools:text="20 Résultats" />
 
     <com.intermarche.moninter.ui.widget.LoadingButton
         android:id="@+id/store_list_header_favorites"
         style="@style/AppTheme.Button.Loading.Borderless"
-        android:textAppearance="@style/AppTheme.TextAppearance.Black.Bold"
+        android:textAppearance="?attr/textAppearanceHeadlineMedium"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:visibility="gone"
@@ -37,7 +36,7 @@
         android:paddingTop="16dp"
         android:paddingEnd="8dp"
         android:paddingBottom="16dp"
-        android:textAppearance="@style/AppTheme.TextAppearance.Black.Bold"
+        android:textAppearance="?attr/textAppearanceHeadlineMedium"
         android:visibility="invisible"
         tools:text="Filtrer"
         tools:visibility="visible" />
@@ -47,11 +46,11 @@
         android:layout_width="20dp"
         android:layout_height="20dp"
         android:background="@drawable/black_circle_drawable"
-        android:textSize="11sp"
+        style="@style/contentSR"
         android:textColor="@color/white"
         android:layout_marginEnd="8dp"
         android:gravity="center"
-        android:textAppearance="@style/AppTheme.TextAppearance.White"
+        android:textAppearance="@style/AppTheme.TextAppearanceWhite"
         tools:text="5"
         android:visibility="invisible"
         tools:visibility="visible" />

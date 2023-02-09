@@ -34,7 +34,7 @@ class NotificationsViewModelTest {
     private val mockPreferences = mock<SharedPreferences>()
 
     private val viewModel: NotificationsViewModel by lazy {
-        NotificationsViewModel(getUseCase, updateUseCase, notificationManager)
+        NotificationsViewModel(getUseCase, updateUseCase, notificationManager, tagManager = mock())
     }
 
     @Before
@@ -155,7 +155,9 @@ class NotificationsViewModelTest {
                 )
             )
         )
-        given(updateUseCase.updateUserOptins(any())).willReturn(Completable.create { /* Infinite loading */ })
+        given(updateUseCase.updateUserOptins(any())).willReturn(
+            Completable.create { /* Infinite loading */ }
+        )
         viewModel.initialize()
         viewModel.form.optinShareDetails = false
 

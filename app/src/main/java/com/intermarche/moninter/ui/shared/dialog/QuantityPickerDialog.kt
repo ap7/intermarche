@@ -2,15 +2,16 @@ package com.intermarche.moninter.ui.shared.dialog
 
 import android.content.Context
 import android.os.Bundle
+import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentActivity
-import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.divider.MaterialDividerItemDecoration
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.product.Product
@@ -97,7 +98,6 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
             offerId: String?,
             auctionId: String? = null
         ) {
-
             val ft = activity.supportFragmentManager.beginTransaction()
             val prev = activity.supportFragmentManager.findFragmentByTag(TAG)
             if (prev != null) {
@@ -141,7 +141,10 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        return inflater.inflate(R.layout.search_quantiy_picker_dialog, container, false)
+        val contextThemeWrapper =
+            ContextThemeWrapper(activity, R.style.AppTheme)
+        return inflater.cloneInContext(contextThemeWrapper)
+            .inflate(R.layout.search_quantiy_picker_dialog, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -167,7 +170,12 @@ class QuantityPickerDialog : DialogFragment(), OnQuantityPickerListener {
                 SmoothScrollLinearLayoutManager(context, LinearLayoutManager.VERTICAL, false)
             adapter = this@QuantityPickerDialog.adapter
 
-            addItemDecoration(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
+            addItemDecoration(
+                MaterialDividerItemDecoration(
+                    context,
+                    MaterialDividerItemDecoration.VERTICAL
+                )
+            )
             runCatching { smoothScrollToPosition(selectedQuantityIncrementCount) }
         }
     }

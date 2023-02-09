@@ -35,7 +35,7 @@ class SwipeLeftRightCallbacks(
         color = ContextCompat.getColor(context, R.color.grey700)
     }
     private val bgDeletePaint = Paint().apply {
-        color = ContextCompat.getColor(context, R.color.red500)
+        color = ContextCompat.getColor(context, R.color.primary)
     }
 
     override fun onMove(

@@ -18,7 +18,7 @@
 
         <TextView
             android:id="@+id/dialog_title"
-            style="@style/AppTheme.TextAppearance.Title.H3"
+            style="?attr/textAppearanceDisplaySmall"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:drawableStartCompat="@drawable/ic_warning_closed_rayon"
@@ -34,7 +34,6 @@
 
         <TextView
             android:id="@+id/dialog_desc"
-            style="@style/AppTheme.TextAppearance.Black"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingBottom="@dimen/value_16dp"
@@ -48,7 +47,7 @@
 
         <TextView
             android:id="@+id/dialog_products_title"
-            style="@style/AppTheme.TextAppearance.Title.Divider"
+            style="@style/DividerSection"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_section"

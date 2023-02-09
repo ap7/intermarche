@@ -9,9 +9,7 @@
     </data>
 
     <TextView xmlns:android="http://schemas.android.com/apk/res/android"
-        android:fontFamily="@font/intermarche"
-        android:textSize="16sp"
-        android:textStyle="bold"
+        style="@style/subtitleB"
         android:text="@string/delivery_services_provider_header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">

@@ -4,10 +4,10 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.AutoCompleteTextView
 import androidx.appcompat.app.AlertDialog
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.internal.OnConnectionFailedListener
+import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FullFormLayoutBinding
@@ -42,6 +42,8 @@ abstract class FullFormFragment(val isAccountCompletionFlow: Boolean = false) :
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        viewModel.setupForm()
         viewModel.liveLinkClick.observe(viewLifecycleOwner, { requireActivity().openCustomTab(it) })
         checkAccountCompletionViewConditions()
     }
@@ -119,8 +121,8 @@ abstract class FullFormFragment(val isAccountCompletionFlow: Boolean = false) :
     override val onAddressResolvedListener: OnAddressResolved
         get() = this
 
-    override fun getAutoCompleteAddress(): AutoCompleteTextView =
-        binding.root.findViewById(R.id.address_auto_complete)
+    override fun getAutoCompleteAddress(): MaterialAutoCompleteTextView? =
+        binding.root.findViewById<MaterialAutoCompleteTextView>(R.id.address_auto_complete)
 
     override fun onConnectionFailed(p0: ConnectionResult) {
     }

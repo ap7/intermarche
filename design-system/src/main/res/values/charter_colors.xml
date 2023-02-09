@@ -1,19 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Colors -->
-    <color name="red500">#E2001A</color>
-    <color name="grey900">#1D1D1D</color>
-    <color name="conifer500">#1F9849</color>
-    <color name="purple500">#7A0D9B</color>
-    <color name="yellow500">#FFEB0A</color>
-    <color name="yellow900">#F57F17</color>
-    <color name="green500">#26845F</color>
-    <color name="orange500">#F48A3A</color>
-    <color name="red600">#B50015</color>
+    <color name="primary">#E2001A</color>
+    <color name="default_text_color">#1D1D1D</color>
+    <color name="loyalty_color">#1F9849</color>
+    <color name="bundle_benefit_color">#7A0D9B</color>
+    <color name="benefit_color">#FFEB0A</color>
+    <color name="rating_color">#F57F17</color>
+    <color name="positive_color">#26845F</color>
+    <color name="warning_color">#F48A3A</color>
+    <color name="error">#B50015</color>
+    <color name="red700">#910011</color>
 
     <!-- Grey -->
     <color name="grey100">#EBEBEB</color>
-    <color name="grey200">#D8D8D8</color>
+    <color name="outline">#D8D8D8</color>
     <color name="grey300">#BDBDBD</color>
     <color name="grey400">#999999</color>
     <color name="grey500">#737373</color>

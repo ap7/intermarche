@@ -10,7 +10,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/partner_description_dialog_title"
-        style="@style/AppTheme.TextAppearance.Title.H3" />
+        style="?attr/textAppearanceDisplaySmall" />
 
     <ImageView
         android:id="@+id/partner_dialog_image"

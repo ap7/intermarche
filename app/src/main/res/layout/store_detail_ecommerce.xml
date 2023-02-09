@@ -17,7 +17,7 @@
         android:showDividers="middle">
 
         <TextView
-            style="@style/AppTheme.TextAppearance.Title.Divider"
+            style="@style/DividerSection"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/grey50"

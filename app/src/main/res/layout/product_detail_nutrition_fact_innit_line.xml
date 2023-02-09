@@ -27,21 +27,20 @@
             android:layout_width="18dp"
             android:layout_height="18dp"
             android:layout_marginEnd="@dimen/value_8dp"
-            tools:visibility="visible"
             android:background="@drawable/init_nutrition_indicator"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            tools:visibility="visible" />
 
         <TextView
-            android:fontFamily="@font/opensans_semibold"
             android:id="@+id/label"
+            style="@style/contentMSB"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_width="0dp"
             android:text="@{model.title}"
             android:textColor="@color/grey700"
-            android:textSize="13sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@+id/value"
             app:layout_constraintStart_toStartOf="parent"
@@ -50,14 +49,13 @@
 
         <TextView
             android:id="@+id/value"
+            style="@style/contentMSB"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="8dp"
-            android:fontFamily="@font/opensans_semibold"
             android:gravity="end"
             android:text="@{model.value}"
             android:textColor="@color/grey700"
-            android:textSize="13sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/init_indicator"
             app:layout_constraintTop_toTopOf="parent"

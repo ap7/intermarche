@@ -1,15 +1,13 @@
 package com.intermarche.moninter.ui.account.management.address
 
-import android.R.layout
 import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
 import androidx.databinding.DataBindingUtil
-import androidx.lifecycle.ViewModelProviders
+import androidx.fragment.app.activityViewModels
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountAddressEditMainFragmentBinding
 import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch.TypeFilter.ADDRESS
@@ -18,11 +16,9 @@ import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressViewModel.Listener
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.utils.injector
-import io.reactivex.Observable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
-import kotlinx.android.synthetic.main.account_address_edit_main_fragment.view.auto_complete_shipping
 import timber.log.Timber
 
 class AccountEditShippingAddressMainFragment : BaseFragment(), Listener {
@@ -61,9 +57,7 @@ class AccountEditShippingAddressMainFragment : BaseFragment(), Listener {
      * *********************************************/
 
     lateinit var bindings: AccountAddressEditMainFragmentBinding
-    private val autoCompleteAddressAdapter by lazy {
-        ArrayAdapter<String>(requireContext(), layout.simple_dropdown_item_1line)
-    }
+
     private val placesQueryList = mutableMapOf<String, PlaceQuery>()
 
     private var compositeDisposable = CompositeDisposable()
@@ -83,22 +77,20 @@ class AccountEditShippingAddressMainFragment : BaseFragment(), Listener {
         }
     }
 
-    lateinit var viewModel: AccountEditShippingAddressViewModel
+    val viewModel: AccountEditShippingAddressViewModel by activityViewModels {
+        (requireActivity() as AccountEditShippingAddressActivity).viewModelFactory
+    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        viewModel = ViewModelProviders.of(requireActivity())
-            .get(AccountEditShippingAddressViewModel::class.java)
         bindings.model = viewModel
 
-        view.auto_complete_shipping.setAdapter(autoCompleteAddressAdapter)
-        view.auto_complete_shipping.setOnItemClickListener { parent, _, position, id ->
-            autoCompleteAddressAdapter.getItem(position)?.let { textAddress ->
-                placesQueryList[textAddress]?.let {
+        bindings.autoCompleteShipping.setOnItemClickListener { parent, view, position, id ->
+            bindings.autoCompleteShipping.text.toString().let {
+                Timber.e("selection $it")
+                placesQueryList[it]?.let {
+                    bindings.autoCompleteShipping.setText(it.primaryText, false)
                     viewModel.newPlaceQuery(it)
-                    viewModel.setSecondAddressText(it.primaryText)
-                    view.auto_complete_shipping?.dismissDropDown()
-                    autoCompleteAddressAdapter.clear()
                 }
             }
         }
@@ -106,31 +98,33 @@ class AccountEditShippingAddressMainFragment : BaseFragment(), Listener {
             compositeDisposable += viewModel.cityBounds
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribeOn(ItmSchedulers.io())
-                .subscribe({
+                .subscribe({ latLonBounds ->
                     compositeDisposable += viewModel.observeAutoCompletePlaceResultRestrictedByCity(
-                        latLonBounds = it
+                        latLonBounds = latLonBounds
                     )
                         .observeOn(ItmSchedulers.mainThread())
-                        .flatMap {
-                            Observable.fromIterable(it)
+                        .map { autocompletePredictions ->
+                            autocompletePredictions.distinct().map {
+                                PlaceQuery(
+                                    id = it.placeId,
+                                    fullText = it.fullText.toString(),
+                                    primaryText = it.primaryText.toString()
+                                )
+                            }
                         }
-                        .map {
-                            PlaceQuery(
-                                id = it.placeId,
-                                fullText = it.fullText.toString(),
-                                primaryText = it.primaryText.toString()
-                            )
-                        }
-                        .distinct()
                         .doOnSubscribe {
-                            autoCompleteAddressAdapter.clear()
                             placesQueryList.clear()
                         }
                         .subscribe({
-                            placesQueryList[it.fullText] = it
-                            autoCompleteAddressAdapter.add(it.fullText)
+                            bindings.autoCompleteShipping.setSimpleItems(
+                                it.map {
+                                    val fullText = it.fullText
+                                    placesQueryList[fullText] = it
+                                    fullText
+                                }.toTypedArray()
+                            )
+
                             Log.e("placeQuery", it.toString())
-                            autoCompleteAddressAdapter.notifyDataSetChanged()
                         }, {
                             Timber.e(it.toString())
                         })
@@ -147,14 +141,15 @@ class AccountEditShippingAddressMainFragment : BaseFragment(), Listener {
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .doOnSubscribe {
-                autoCompleteAddressAdapter.clear()
                 placesQueryList.clear()
             }
-            .subscribe({
-                placesQueryList[it.fullText] = it
-                autoCompleteAddressAdapter.add(it.fullText)
-                Log.e("placeQuery", it.toString())
-                autoCompleteAddressAdapter.notifyDataSetChanged()
+            .subscribe({ list ->
+                bindings.autoCompleteShipping.setSimpleItems(
+                    list.map {
+                        placesQueryList[it.fullText] = it
+                        it.fullText
+                    }.toTypedArray()
+                )
             }, {
                 Timber.e(it.toString())
             })

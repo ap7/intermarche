@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.product
 
 import android.content.Context
 import android.os.Bundle
+import android.view.ContextThemeWrapper
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
@@ -74,9 +75,11 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
+        val contextThemeWrapper =
+            ContextThemeWrapper(activity, R.style.AppTheme)
         return if (nutritionMode) {
             val nutritionBinding = DataBindingUtil.inflate<InnitExplanationsNutritionDialogBinding>(
-                inflater,
+                inflater.cloneInContext(contextThemeWrapper),
                 R.layout.innit_explanations_nutrition_dialog,
                 container,
                 false
@@ -85,7 +88,7 @@ class ScoreInnitExplanationDialogFragment : DialogFragment() {
             nutritionBinding.root
         } else {
             val scoreBinding = DataBindingUtil.inflate<InnitExplanationsDialogBinding>(
-                inflater,
+                inflater.cloneInContext(contextThemeWrapper),
                 R.layout.innit_explanations_dialog,
                 container,
                 false

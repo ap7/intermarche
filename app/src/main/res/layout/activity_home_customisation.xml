@@ -8,8 +8,8 @@
             type="com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModel" />
     </data>
 
-    <androidx.core.widget.NestedScrollView android:id="@+id/root"
-        xmlns:tools="http://schemas.android.com/tools"
+    <androidx.core.widget.NestedScrollView xmlns:tools="http://schemas.android.com/tools"
+        android:id="@+id/root"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
@@ -32,12 +32,10 @@
                 android:padding="@dimen/value_16dp">
 
                 <TextView
+                    style="?attr/textAppearanceHeadlineMedium"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/opensans"
-                    android:textStyle="bold"
-                    android:text="@string/customisation_welcome_title"
-                    android:textSize="15sp" />
+                    android:text="@string/customisation_welcome_title" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -54,20 +52,16 @@
                 autobind="@{model.homeCustomisationItemViewModels}"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                itemDecoration="@{model.getItemDecoration(context)}"
                 tools:listitem="@layout/home_customisation_item" />
 
-            <TextView
-                style="@style/AppTheme.TextAppearance.Bold"
+            <Button
+                style="@style/AppTheme.Button.Borderless"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="@dimen/value_24dp"
-                android:text="@string/init_params_custom_home"
-                android:textColor="@color/red500"
-                android:textSize="16sp"
+                android:layout_margin="@dimen/value_24dp"
                 android:onClick="@{()->model.onInitParamsClicked()}"
-                android:gravity="center_horizontal"
-                android:layout_marginBottom="@dimen/value_24dp" />
+                android:text="@string/init_params_custom_home" />
 
 
         </LinearLayout>

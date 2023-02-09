@@ -68,7 +68,7 @@ import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
 import kotlin.math.min
 import kotlinx.coroutines.flow.StateFlow
 
-const val HeaderScrollOffsetTrigger = 200
+const val HeaderScrollOffsetTrigger = 100
 const val HeaderHeightNoFidOffset = 40
 const val HeaderHeightFirstElem = 80
 const val HeaderCollapseWeight = 4f
@@ -419,7 +419,10 @@ fun DashboardEntryCompose(
             action(entryState.accountDashboardEntry.action)
         }
     ) {
-        ConstraintLayout(Modifier.fillMaxWidth().wrapContentHeight()) {
+        ConstraintLayout(
+            Modifier.fillMaxWidth().wrapContentHeight()
+                .clickable { action(entryState.accountDashboardEntry.action) }
+        ) {
             val (image, state) = createRefs()
             Image(
                 painter = painterResource(id = entryState.accountDashboardEntry.iconRes),

@@ -101,7 +101,7 @@ fun Benefit.toFlutterLegacy(
 ): BenefitUiFlutterLegacy {
     return when (this) {
         is ImmediateReduction -> BenefitUiFlutterLegacy(
-            background = resources.getString(R.color.red500),
+            background = resources.getString(R.color.primary),
             leftText = toLeftText(resources, locale, currency).toFlutterMultiFontColor(15.0),
             rightText = getStringI18N(R.string.benefit_immediate_reduction_text).toFlutterMultiFontColor(
                 10.0
@@ -109,7 +109,7 @@ fun Benefit.toFlutterLegacy(
         )
 
         is LoyaltyCardBenefit -> BenefitUiFlutterLegacy(
-            background = resources.getString(R.color.conifer500),
+            background = resources.getString(R.color.loyalty_color),
             leftText = toLeftText(resources, locale, currency).toFlutterMultiFontColor(15.0),
             rightText = getQuantityStringI18N(
                 R.plurals.benefit_loyalty_card_text,
@@ -118,7 +118,7 @@ fun Benefit.toFlutterLegacy(
         )
 
         is BundleDiscount -> BenefitUiFlutterLegacy(
-            background = resources.getString(R.color.purple500),
+            background = resources.getString(R.color.bundle_benefit_color),
             leftText = toLeftText(resources, locale, currency).toFlutterMultiFontColor(15.0),
             rightText = toRightText(resources).toFlutterMultiFontColor(10.0)
         )
@@ -139,7 +139,7 @@ fun Benefit.toUiBenefit(
     currency: Currency
 ): UiBenefit = when (this) {
     is ImmediateReduction -> UiBenefit(
-        backgroundTint = resources.getColor(R.color.red500),
+        backgroundTint = resources.getColor(R.color.primary),
         leftText = toLeftText(resources, locale, currency).toHtmlSpanned(),
         rightText = getStringI18N(R.string.benefit_immediate_reduction_text).toHtmlSpanned(),
         endIcon = R.drawable.ic_bri_end,
@@ -147,7 +147,7 @@ fun Benefit.toUiBenefit(
     )
 
     is LoyaltyCardBenefit -> UiBenefit(
-        backgroundTint = resources.getColor(R.color.conifer500),
+        backgroundTint = resources.getColor(R.color.loyalty_color),
         leftText = toLeftText(resources, locale, currency).toHtmlSpanned(),
         rightText = getQuantityStringI18N(
             R.plurals.benefit_loyalty_card_text,
@@ -158,7 +158,7 @@ fun Benefit.toUiBenefit(
     )
 
     is BundleDiscount -> UiBenefit(
-        backgroundTint = resources.getColor(R.color.purple500),
+        backgroundTint = resources.getColor(R.color.bundle_benefit_color),
         leftText = toLeftText(resources, locale, currency).toHtmlSpanned(),
         rightText = toRightText(resources, false).toHtmlSpanned(),
         endIcon = R.drawable.ic_bundle_end,

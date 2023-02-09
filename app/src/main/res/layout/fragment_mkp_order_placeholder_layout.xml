@@ -23,7 +23,7 @@
 
         <TextView
             android:id="@+id/title"
-            style="@style/AppTheme.TextAppearance.Title.H4"
+            style="?attr/textAppearanceHeadlineMedium"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_24dp"
@@ -34,7 +34,7 @@
 
         <TextView
             android:id="@+id/subtitle"
-            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/value_40dp"

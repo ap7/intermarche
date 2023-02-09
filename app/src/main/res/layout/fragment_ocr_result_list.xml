@@ -33,7 +33,6 @@
             android:layout_height="wrap_content"
             android:onClick="@{()-> model.onAddMemoItemClick()}"
             android:text="@string/add_to_memo"
-            android:textSize="@dimen/value_13sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent" />

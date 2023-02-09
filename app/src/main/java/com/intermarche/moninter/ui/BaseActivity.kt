@@ -581,6 +581,7 @@ abstract class BaseActivity(
         }
     }
 
+    // TODO fix checkVersionApp
     override fun onResume() {
         sensorManager.registerListener(
             sensorListener,
@@ -1003,6 +1004,7 @@ abstract class BaseActivity(
     }
 }
 
+// FIXME refactor
 class MandatoryUpdateDialog : DialogFragment() {
 
     private var delegate: Delegate? = null

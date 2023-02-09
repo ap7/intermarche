@@ -70,7 +70,6 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/value_16dp"
             android:maxLength="100"
-            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
             app:isRequired="true">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -87,16 +86,22 @@
 
 
         <!-- Type -->
-        <com.intermarche.moninter.ui.shared.views.OptionalSpinner
-            android:id="@+id/account_address_edit_type"
-            possibleValues="@{model.getAddressTypeValues(context)}"
-            selectedValue="@={model.isFlat}"
+        <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+            style="@style/ItmDropDown"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="bottom"
             android:hint="@string/account_address_edit_type"
-            app:isEmptyAllowed="false"
-            app:isRequired="true" />
+            app:isRequired="true">
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/account_address_edit_type"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="none"
+                android:text="@={model.addressTypeValueText}"
+                app:simpleItems="@{model.addressTypePossibleValue}" />
+
+        </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
 
         <LinearLayout
@@ -106,18 +111,23 @@
             android:gravity="top"
             android:orientation="horizontal">
 
-            <!-- Floor -->
-            <com.intermarche.moninter.ui.shared.views.OptionalSpinner
-                android:id="@+id/account_address_edit_floor"
-                fieldValidator="@{model.floorValidator}"
-                possibleValues="@{model.getFloorValues(context)}"
-                selectedValue="@={model.floor}"
-                android:layout_width="0dp"
+            <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+                style="@style/ItmDropDown"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:hint="@string/account_address_edit_floor"
-                app:isEmptyAllowed="true"
-                app:isRequired="true" />
+                app:isRequired="false">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/full_form_floor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="none"
+                    android:text="@={model.floorText}"
+                    app:simpleItems="@{model.floorsLabels}" />
+
+            </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
 
             <!-- Digicode -->
             <com.intermarche.moninter.ui.shared.views.form.FormTextCounterLayout
@@ -128,7 +138,7 @@
                 android:paddingTop="@dimen/value_4dp"
                 app:errorEnabled="true"
                 app:hintEnabled="true"
-                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
                 app:isRequired="false">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -144,7 +154,7 @@
         </LinearLayout>
 
         <!-- Elevator -->
-        <androidx.appcompat.widget.SwitchCompat
+        <com.google.android.material.materialswitch.MaterialSwitch
             visible="@{model.isFlat}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -157,7 +167,6 @@
             fieldValidator="@{model.buildingValidator}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
             app:isRequired="false">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -174,16 +183,18 @@
             fieldValidator="@{model.addressValidator}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
             app:isRequired="true">
 
-            <AutoCompleteTextView
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
                 android:id="@+id/auto_complete_shipping"
                 style="@style/AppTheme.TextAppearance.EditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="@string/account_address_edit_main"
                 android:inputType="textPostalAddress"
+                android:minHeight="@dimen/value_48dp"
+                android:paddingStart="@dimen/value_12dp"
+                android:paddingEnd="12dp"
                 android:text="@={model.mainAddress}" />
         </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
@@ -192,7 +203,7 @@
             android:id="@+id/account_address_edit_address"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
             app:isRequired="false">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -216,7 +227,7 @@
                 validateOnTextChange="@{true}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
                 app:isRequired="true">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -251,28 +262,44 @@
             android:text="@string/retry" />
 
         <!-- City -->
-        <com.intermarche.moninter.ui.shared.views.OptionalSpinner
+
+        <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+            style="@style/ItmDropDown"
             fieldValidator="@{model.cityViewModel.cityValidator}"
-            possibleValues="@{model.cityViewModel.cities}"
-            selectedValue="@={model.cityViewModel.city}"
             visible="@{!model.restrictToStore || model.cityViewModel.zipCode.isEmpty()}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:enabled="@{!model.cityViewModel.cities.isEmpty()}"
+            android:enabled="@{model.cityViewModel.isEnabled}"
             android:hint="@string/account_address_edit_city"
-            app:isEmptyAllowed="true"
-            app:isRequired="true" />
+            app:isRequired="true">
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/full_form_city"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="none"
+                android:text="@={model.cityViewModel.city}"
+                app:simpleItems="@{model.cityViewModel.cities}" />
+
+        </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
 
         <!-- Country -->
-        <com.intermarche.moninter.ui.shared.views.OptionalSpinner
-            fieldValidator="@{model.countryValidator}"
-            possibleValues="@{model.countries}"
-            selectedValue="@={model.country}"
+        <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+            style="@style/ItmDropDown"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/account_address_edit_country"
-            app:isEmptyAllowed="false"
-            app:isRequired="true" />
+            app:isRequired="false">
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="none"
+                android:text="@={model.countryText}"
+                app:simpleItems="@{model.getCountriesLabels()}" />
+
+        </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
         <!-- Comment -->
         <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
@@ -281,7 +308,6 @@
             android:layout_height="wrap_content"
             app:counterEnabled="true"
             app:counterMaxLength="@integer/delivery_address_message_max_length"
-            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
             app:isRequired="false">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -297,7 +323,7 @@
         </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
         <!-- Favorite -->
-        <androidx.appcompat.widget.SwitchCompat
+        <com.google.android.material.materialswitch.MaterialSwitch
             visible="@{model.favoriteAddressSwitcherVisibility}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

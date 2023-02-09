@@ -77,9 +77,12 @@ abstract class SignUpCredentialsBaseActivity :
     }
 
     abstract val onValidationCallback: () -> Unit
-    private val emailInputLayout by bindView<FormTextInputLayout>(R.id.signup_email_textinput_email)
+    private val emailInputLayout by bindView<FormTextInputLayout>(
+        R.id.signup_email_textinput_email
+    )
     private val passwordInputParentLayout by bindView<FormPasswordLayout>(
         R.id.signup_email_textinput_password_parent
+
     )
     private val passwordInputLayout by bindView<TextInputLayout>(R.id.password_input_layout)
     private val tosTextView by bindView<TextView>(R.id.signup_terms_of_service)

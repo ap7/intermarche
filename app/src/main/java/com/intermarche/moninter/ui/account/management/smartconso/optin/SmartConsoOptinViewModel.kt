@@ -1,5 +1,8 @@
 package com.intermarche.moninter.ui.account.management.smartconso.optin
 
+import android.view.View
+import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountService
@@ -12,6 +15,7 @@ class SmartConsoOptinViewModel(
     accountService: AccountService,
     userProfile: UserProfile,
     onlinePreferences: OnlinePreferences,
+    private val tagManager: TagManager,
     updateAccountInformationsUseCase: UpdateAccountInformationsUseCase
 ) : BaseSmartConsoOptinViewModel(
     accountService, userProfile, onlinePreferences, updateAccountInformationsUseCase
@@ -21,12 +25,24 @@ class SmartConsoOptinViewModel(
         onlinePreferences.onSmartConsoConsetShowed()
     }
 
-    fun onAcceptOptin() {
+    fun onAcceptOptin(view: View?) {
+        view?.context?.let {
+            tagManager.tagEvent(
+                it.getString(R.string.interaction_my_score_optin),
+                it.getString(R.string.event_label_accept)
+            )
+        }
         loading.set(true)
         updateOptinSmartConso(true)
     }
 
-    fun onDeclineOptin() {
+    fun onDeclineOptin(view: View?) {
+        view?.context?.let {
+            tagManager.tagEvent(
+                it.getString(R.string.interaction_my_score_optin),
+                it.getString(R.string.event_label_decline)
+            )
+        }
         onOptinUpdateComplete(false)
     }
 

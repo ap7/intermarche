@@ -16,7 +16,6 @@
         android:orientation="horizontal">
 
         <TextView
-            style="@style/AppTheme.TextAppearance.Black"
             visible="@{model.visible}"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -30,7 +29,7 @@
 
         <TextView
             android:id="@+id/voucher_header_filter_button"
-            style="@style/AppTheme.TextAppearance.Title.H4"
+            style="?attr/textAppearanceHeadlineMedium"
             visible="@{model.hasfilter}"
             android:layout_width="0dp"
             android:layout_height="match_parent"

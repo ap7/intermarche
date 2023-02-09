@@ -18,8 +18,8 @@
         android:onClick="@{model::onClick}"
         android:orientation="vertical"
         app:cardCornerRadius="@dimen/value_4dp"
-        app:strokeWidth="@{model.selected ? 3 : 0 }"
-        app:strokeColor="@color/red500">
+        app:strokeColor="@color/primary"
+        app:strokeWidth="@{model.selected ? 3 : 0 }">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -37,31 +37,27 @@
 
             <TextView
                 android:id="@+id/fee"
+                style="@style/subtitleB"
                 formatPrice="@{model.totalFees}"
                 sepcialMention="@{model.hasSpecialMention}"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/intermarche"
                 android:gravity="end"
-                android:textSize="20sp"
-                android:textStyle="bold"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/image"
                 app:layout_constraintTop_toTopOf="parent"
                 tools:text="12,90€*" />
 
             <TextView
+                android:id="@+id/description"
+                visible="@{model.hasDescription}"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                visible="@{model.hasDescription}"
-                android:ellipsize="end"
-                android:fontFamily="@font/opensans"
-                android:id="@+id/description"
                 android:layout_marginTop="@dimen/value_16dp"
+                android:ellipsize="end"
                 android:maxLines="4"
                 android:text="@{model.providerMetaData.description}"
-                android:textColor="@color/grey900"
-                android:textSize="12sp"
+                android:textColor="@color/default_text_color"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/fee"
@@ -69,14 +65,14 @@
 Confiez la livraison de vos courses aux employés de votre magasin Intermarché." />
 
             <TextView
+                style="@style/contentSR"
+                visible="@{model.hasSpecialMention}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                visible="@{model.hasSpecialMention}"
                 android:layout_marginTop="@dimen/value_8dp"
                 android:maxLines="2"
                 android:text="@{model.getSpecialMentionText(context)}"
                 android:textColor="@color/grey500"
-                android:textSize="12sp"
                 app:layout_constraintTop_toBottomOf="@id/description"
                 tools:text="*dont 1€ de frais d’étage et 2€ de frais de liquides lourds" />
         </androidx.constraintlayout.widget.ConstraintLayout>

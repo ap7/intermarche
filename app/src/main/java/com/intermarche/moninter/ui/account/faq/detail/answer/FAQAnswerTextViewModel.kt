@@ -18,7 +18,7 @@ class FAQAnswerTextViewModel(
     fun getTextColor(context: Context) = if (faqAnswer.action != null) ContextCompat.getColor(
         context,
         R.color.red
-    ) else ContextCompat.getColor(context, R.color.grey900)
+    ) else ContextCompat.getColor(context, R.color.default_text_color)
 
     fun onClick() {
         faqAnswer.action?.let {

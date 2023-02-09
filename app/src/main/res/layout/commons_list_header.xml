@@ -11,12 +11,13 @@
 
     <TextView
         android:id="@+id/orders_list_header"
+        textRes="@{model.title}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/grey50"
         android:padding="@dimen/value_16dp"
-        android:textAppearance="@style/AppTheme.TextAppearance.Title.H5"
-        textRes="@{model.title}"
+        android:textAllCaps="true"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall"
         tools:text="COMMANDES EN COURS" />
 
 </layout>

@@ -41,6 +41,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.defaultTextColor
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.loyaltyColor
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
+import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
@@ -55,9 +56,7 @@ fun CreateMonthDiscount(visitData: VisitDiscountUIData) {
     ) {
         Text(
             stringArrayResource(R.array.loyalty_advantages_title)[visitData.month],
-            fontSize = 18.sp,
-            fontFamily = intermarcheFont,
-            fontWeight = FontWeight.Bold,
+            style = ItmTextStyles.title2,
             modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 16.dp)
         )
         Text(

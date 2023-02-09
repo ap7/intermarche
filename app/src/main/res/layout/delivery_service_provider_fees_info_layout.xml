@@ -25,12 +25,11 @@
 
         <TextView
             android:id="@+id/title"
+            style="@style/contentLB"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_8dp"
-            android:fontFamily="@font/opensans_regular"
             android:text="@string/delivery_services_provider_fees_title"
-            android:textSize="15sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/picto"
@@ -39,13 +38,11 @@
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/opensans_regular"
-            tools:text="@string/delivery_services_provider_fees_description_base"
-            android:textSize="13sp"
             android:text="@{model.getText(context)}"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="@+id/title"
-            app:layout_constraintTop_toBottomOf="@id/title" />
+            app:layout_constraintTop_toBottomOf="@id/title"
+            tools:text="@string/delivery_services_provider_fees_description_base" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

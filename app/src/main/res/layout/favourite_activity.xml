@@ -103,13 +103,12 @@
 
                     <TextView
                         android:id="@+id/favourite_activity_title"
+                        style="@style/contentMB"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_16dp"
-                        android:fontFamily="@font/opensans"
                         android:gravity="center"
                         android:text="@string/favourite_activity_title"
-                        android:textStyle="bold"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/favourite_activity_image" />
@@ -138,12 +137,12 @@
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:id="@+id/favourite_activity_memo_section"
+                        onClickDebounced="@{() -> model.onMemoClick()}"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/value_72dp"
                         android:background="?android:attr/selectableItemBackground"
                         android:clickable="true"
-                        android:focusable="true"
-                        onClickDebounced="@{() -> model.onMemoClick()}">
+                        android:focusable="true">
 
 
                         <ImageView
@@ -159,13 +158,12 @@
 
                         <TextView
                             android:id="@+id/favourite_memo_image_title"
+                            style="@style/contentMB"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/value_16dp"
                             android:layout_marginTop="@dimen/value_16dp"
-                            android:fontFamily="@font/opensans"
                             android:text="@string/favourite_activity_memo_title"
-                            android:textStyle="bold"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toEndOf="@+id/favourite_memo_image"
                             app:layout_constraintTop_toTopOf="parent" />
@@ -184,12 +182,12 @@
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:id="@+id/favourite_activity_list_section"
+                        onClickDebounced="@{() -> model.onFavouriteListsClick()}"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/value_72dp"
                         android:background="?android:attr/selectableItemBackground"
                         android:clickable="true"
-                        android:focusable="true"
-                        onClickDebounced="@{() -> model.onFavouriteListsClick()}">
+                        android:focusable="true">
 
 
                         <ImageView
@@ -205,13 +203,12 @@
 
                         <TextView
                             android:id="@+id/favourite_list_image_title"
+                            style="@style/contentMB"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/value_16dp"
                             android:layout_marginTop="@dimen/value_16dp"
-                            android:fontFamily="@font/opensans"
                             android:text="@string/favourite_activity_list_title"
-                            android:textStyle="bold"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toEndOf="@+id/favourite_list_image"
                             app:layout_constraintTop_toTopOf="parent" />
@@ -231,12 +228,12 @@
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:id="@+id/favourite_activity_products_section"
+                        onClickDebounced="@{() -> model.onFavouriteProductsClick()}"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/value_72dp"
                         android:background="?android:attr/selectableItemBackground"
                         android:clickable="true"
                         android:focusable="true"
-                        onClickDebounced="@{() -> model.onFavouriteProductsClick()}"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/favourite_activity_memo_section">
@@ -258,9 +255,8 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/value_16dp"
                             android:layout_marginTop="@dimen/value_16dp"
-                            android:fontFamily="@font/opensans"
                             android:text="@string/favourite_activity_product_title"
-                            android:textStyle="bold"
+                            style="@style/contentMB"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toEndOf="@+id/favourite_product_image"
                             app:layout_constraintTop_toTopOf="parent" />
@@ -279,12 +275,12 @@
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:id="@+id/favourite_activity_scan_section"
+                        onClickDebounced="@{() -> model.onScanHistoryProductsClick()}"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/value_72dp"
                         android:background="?android:attr/selectableItemBackground"
                         android:clickable="true"
                         android:focusable="true"
-                        onClickDebounced="@{() -> model.onScanHistoryProductsClick()}"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@+id/favourite_activity_memo_section">
@@ -306,9 +302,8 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/value_16dp"
                             android:layout_marginTop="@dimen/value_16dp"
-                            android:fontFamily="@font/opensans"
+                            style="@style/contentMB"
                             android:text="@string/scan_history_title"
-                            android:textStyle="bold"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toEndOf="@+id/favourite_scan_image"
                             app:layout_constraintTop_toTopOf="parent" />

@@ -7,10 +7,10 @@ import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.Observer
-import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.google.android.material.divider.MaterialDividerItemDecoration
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.CheckoutConflictActivityBinding
@@ -108,7 +108,8 @@ class CheckoutConflictActivity :
 
         val deliveries = intent?.getParcelableExtra<Deliveries>(DELIVERIES_PARAM)
 
-        val checkoutConflicts: CheckoutConflicts? = intent?.getParcelableExtra(CHECKOUT_CONFLICTS_PARAM)
+        val checkoutConflicts: CheckoutConflicts? =
+            intent?.getParcelableExtra(CHECKOUT_CONFLICTS_PARAM)
 
         if (checkoutConflicts != null) {
             supportActionBar?.setDisplayHomeAsUpEnabled(true)
@@ -135,15 +136,14 @@ class CheckoutConflictActivity :
             viewModel.unavailableProductsList.observe(
                 this,
                 Observer {
-
                     if (bindings.rcvLstProducts.adapter == null) {
                         conflictAdapter = CheckoutConflictAdapter(it, itemViewCallbacks)
                         bindings.rcvLstProducts.apply {
                             layoutManager = LinearLayoutManager(this@CheckoutConflictActivity)
                             addItemDecoration(
-                                DividerItemDecoration(
+                                MaterialDividerItemDecoration(
                                     context,
-                                    DividerItemDecoration.VERTICAL
+                                    MaterialDividerItemDecoration.VERTICAL
                                 )
                             )
                             ItemTouchHelper(
@@ -174,8 +174,9 @@ class CheckoutConflictActivity :
                             ).attachToRecyclerView(this)
                             adapter = conflictAdapter
                         }
-                    } else
+                    } else {
                         conflictAdapter?.updateData(it)
+                    }
                 }
             )
 
@@ -264,13 +265,12 @@ class CheckoutConflictActivity :
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
         when (requestCode) {
-
             REPLACE_REQUEST_CODE -> {
                 if (resultCode != Activity.RESULT_OK) return
                 viewModel.updateData()
                 displaySnackbar(
                     messageRes = R.string.product_replace_success,
-                    duration = Snackbar.LENGTH_LONG,
+                    duration = Snackbar.LENGTH_LONG
                 )
             }
         }

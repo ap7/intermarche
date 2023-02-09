@@ -122,8 +122,7 @@ class SmartConsoPreferencesQuestionEntryViewModel(
                 list.add(
                     SmartConsoAnswerDateEntryViewModel(
                         question = smartConsoPreferencesQuestionEntry,
-                        onAnswerValueReceived = ::onAnswerValueReceived,
-                        tintColor = getThemeColor()
+                        onAnswerValueReceived = ::onAnswerValueReceived
                     )
                 )
             }

@@ -9,18 +9,16 @@ import android.widget.Button
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.widget.AppCompatCheckBox
+import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
-import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
 import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.DateInputView
-import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
 import com.intermarche.moninter.ui.shared.views.form.Field.BuildingField
@@ -62,7 +60,9 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     private val optinContainer by bindView<ViewGroup>(R.id.optin_container)
 
     private val scrollView by bindView<ScrollView>(R.id.full_form_scrollview)
-    private val genderView by bindView<OptionalSpinner>(R.id.full_form_gender_autocomplete)
+    private val genderView by bindView<MaterialAutoCompleteTextView>(
+        R.id.full_form_gender_autocomplete
+    )
     private val lastNameInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_lastname)
     private val firstNameInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_firstname)
     private val emailInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_email)
@@ -72,7 +72,9 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
     private val adressInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_address)
     private val cityInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_city)
     private val postCodeInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_postcode)
-    private val countryView by bindView<OptionalSpinner>(R.id.full_form_country_autocomplete)
+    private val countryView by bindView<MaterialAutoCompleteTextView>(
+        R.id.full_form_country_autocomplete
+    )
     private val phoneInput by bindView<FormTextInputLayout>(R.id.full_form_textinput_phone)
 
     private val optinEmailItm by bindView<BooleanRadioGroup>(R.id.full_form_optin_email_itm)
@@ -142,17 +144,26 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         viewModel.form.birthDate?.let { birthDate.date = it }
 
         genderView.apply {
-            values = viewModel.form.selectableGenders
-            addOnValueChangeListener { value -> viewModel.form.gender = value as Account.Gender? }
-            viewModel.form.gender?.let { selectedValue = it }
+            val genderLabels = viewModel.form.getGendersLabels()
+            setSimpleItems(genderLabels)
+            viewModel.form.gender?.let {
+                this.setText(it.label, false)
+            }
+            setOnItemClickListener { parent, view, position, id ->
+                val selectedGenderLabel = genderLabels[position]
+                viewModel.form.gender =
+                    viewModel.form.genders.firstOrNull { selectedGenderLabel == it.label }
+            }
         }
         setupOptins()
-        countryView.values = viewModel.form.selectableCountries
-        countryView.addOnValueChangeListener { value ->
-            (value as Country?).let { country ->
-                viewModel.form.country = country
-                country?.let { postCodeInput.configureForPostalCode(it) }
+        val countriesNames = viewModel.form.getCountriesNames()
+        countryView.setSimpleItems(countriesNames)
+        countryView.setOnItemClickListener { parent, view, position, id ->
+            val selectedCountry = viewModel.form.countries.firstOrNull {
+                it.label == countriesNames[position]
             }
+            viewModel.form.country = selectedCountry
+            selectedCountry?.let { postCodeInput.configureForPostalCode(it) }
             postCodeInput.validate(checkIfEmpty = false)
         }
 
@@ -163,7 +174,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         }
 
         viewModel.form.country?.let {
-            countryView.selectedValue = it
+            countryView.setText(it.label, false)
             postCodeInput.configureForPostalCode(it)
         }
 
@@ -274,7 +285,11 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
 
         optinTitlePartners.text =
             getString(R.string.optin_account_creation_form_accept_message_partners).toHtmlSpanned()
-        optinTitlePartners.setOnClickListener { openCustomTab(getStringI18N(R.string.optin_account_creation_form_partners_link)) }
+        optinTitlePartners.setOnClickListener {
+            openCustomTab(
+                getStringI18N(R.string.optin_account_creation_form_partners_link)
+            )
+        }
     }
 
     private fun ViewGroup.enableContent(isEnabled: Boolean) {

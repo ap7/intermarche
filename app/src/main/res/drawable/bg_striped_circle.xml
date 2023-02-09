@@ -21,7 +21,7 @@
 
                 <stroke
                     android:width="@dimen/stripes_consomieux"
-                    android:color="@color/conifer500" />
+                    android:color="@color/loyalty_color" />
             </shape>
 
         </rotate>
@@ -39,7 +39,7 @@
                 <size android:width="200dp" />
                 <stroke
                     android:width="@dimen/stripes_consomieux"
-                    android:color="@color/conifer500" />
+                    android:color="@color/loyalty_color" />
             </shape>
         </rotate>
     </item>
@@ -55,7 +55,7 @@
 
                 <stroke
                     android:width="@dimen/stripes_consomieux"
-                    android:color="@color/conifer500" />
+                    android:color="@color/loyalty_color" />
             </shape>
         </rotate>
     </item>

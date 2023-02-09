@@ -844,6 +844,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
+    @Suppress("LongParameterList")
     fun provideStoreDetailViewModelSupplier(
         locationSource: LocationSource,
         storesManager: UserStoresManager,
@@ -855,7 +856,8 @@ class AppModule(private val application: Application) {
         storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
         tagContext: TagContext,
         shoppingCart: ShoppingCart,
-        usualProductsRepository: ProductSearchRepository
+        usualProductsRepository: ProductSearchRepository,
+        tagManager: TagManager
     ): StoreDetailViewModelFactory {
         return StoreDetailViewModelFactory(
             locationSource,
@@ -868,7 +870,8 @@ class AppModule(private val application: Application) {
             storeNextTimeSlotInteractor,
             tagContext,
             shoppingCart,
-            usualProductsRepository
+            usualProductsRepository,
+            tagManager = tagManager
         )
     }
 
@@ -893,10 +896,12 @@ class AppModule(private val application: Application) {
     fun provideNotificationsViewModelFactory(
         getOptInsUseCase: GetOptInsUseCase,
         updateOptInsUseCase: UpdateOptInsUseCase,
-        notificationManager: MobileNotificationsManager
+        notificationManager: MobileNotificationsManager,
+        tagManager: TagManager
     ): NotificationsViewModelFactory {
         return NotificationsViewModelFactory(
-            getOptInsUseCase, updateOptInsUseCase, notificationManager
+            getOptInsUseCase, updateOptInsUseCase, notificationManager,
+            tagManager
         )
     }
 
@@ -1340,6 +1345,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     @Singleton
+    @Suppress("LongParameterList")
     fun provideProductSearchAutocompleteViewModelFactory(
         productSearchRepository: ProductSearchRepository,
         storesManager: UserStoresManager,
@@ -1349,7 +1355,8 @@ class AppModule(private val application: Application) {
         suggestionsConfigRepository: SuggestionsConfigRepository,
         androidResources: AndroidResources,
         shoppingCart: ShoppingCart,
-        userSession: UserSession
+        userSession: UserSession,
+        tagManager: TagManager
     ): ProductSearchAutocompleteViewModelFactory {
         return ProductSearchAutocompleteViewModelFactory(
             productSearchRepository,
@@ -1360,7 +1367,8 @@ class AppModule(private val application: Application) {
             suggestionsConfigRepository,
             androidResources,
             shoppingCart,
-            userSession
+            userSession,
+            tagManager
         )
     }
 
@@ -1761,6 +1769,7 @@ class AppModule(private val application: Application) {
         return TagDebugDetailViewModelFactory()
     }
 
+    @Suppress("LongParameterList")
     @Provides
     fun provideSmartConsoRecapViewModelFactory(
         accountService: AccountService,
@@ -1771,6 +1780,7 @@ class AppModule(private val application: Application) {
         androidResources: AndroidResources,
         syncAccountInteractor: SyncAccountInteractor,
         tagContext: TagContext,
+        tagManager: TagManager,
         updateAccountInformationsUseCase: UpdateAccountInformationsUseCase
     ): SmartConsoOptinViewModelFactory = SmartConsoOptinViewModelFactory(
         accountService,
@@ -1781,6 +1791,7 @@ class AppModule(private val application: Application) {
         androidResources,
         syncAccountInteractor,
         tagContext,
+        tagManager,
         updateAccountInformationsUseCase
     )
 
@@ -1849,14 +1860,16 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideStickersViewModelFactory(
         isHighlightShownUseCase: IsHighlightShownUseCase,
-        stickersUseCase: StickersUseCase
-    ) = StickersViewModelFactoryBuilder(isHighlightShownUseCase, stickersUseCase)
+        stickersUseCase: StickersUseCase,
+        tagManager: TagManager
+    ) = StickersViewModelFactoryBuilder(isHighlightShownUseCase, stickersUseCase, tagManager)
 
     @Provides
     @Singleton
     fun provideShareStickersViewModelFactory(
-        stickersUseCase: StickersUseCase
-    ) = ShareStickersViewModelFactoryBuilder(stickersUseCase)
+        stickersUseCase: StickersUseCase,
+        tagManager: TagManager
+    ) = ShareStickersViewModelFactoryBuilder(stickersUseCase, tagManager)
 
     @Provides
     @Singleton

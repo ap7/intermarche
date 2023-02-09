@@ -15,7 +15,6 @@ import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 
 @Composable
 fun TagDisabled(text: String, modifier: Modifier = Modifier) {
@@ -80,7 +79,6 @@ private fun Tag(
 ) {
     Text(
         text = text,
-        fontFamily = intermarcheFont,
         color = textColor,
         style = ItmTextStyles.buttonS,
         modifier = modifier

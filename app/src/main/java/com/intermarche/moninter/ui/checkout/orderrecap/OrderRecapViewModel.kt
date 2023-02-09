@@ -13,6 +13,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.advertisement.LuckyCartGameAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
@@ -70,7 +71,8 @@ class OrderRecapViewModel(
     private val recapUseCase: RecapUseCase,
     val checkoutAddressesUseCase: CheckoutAddressesUseCase,
     userProfile: UserProfile,
-    recommendationUseCase: RecommendationUseCase
+    recommendationUseCase: RecommendationUseCase,
+    private val tagManager: TagManager
 ) : ViewModel(), DefaultLifecycleObserver {
 
     private val disposables = CompositeDisposable()
@@ -155,6 +157,7 @@ class OrderRecapViewModel(
                     pickedDeliveryMethod = chooseDeliveryUseCase.getSelectedMethod(),
                     pickedTimeSlot = chooseDeliveryUseCase.getSelectedSlot(),
                     pickedServiceProvider = chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(),
+                    tagManager = tagManager
                 )
             )
             orderRecapViewHoldersList.add(ItemSeparatorViewModel())
@@ -277,7 +280,8 @@ class OrderRecapViewModelFactory(
     val recapUseCase: RecapUseCase,
     val checkoutAddressesUseCase: CheckoutAddressesUseCase,
     val userProfile: UserProfile,
-    val recommendationUseCase: RecommendationUseCase
+    val recommendationUseCase: RecommendationUseCase,
+    val tagManager: TagManager
 ) : Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return OrderRecapViewModel(
@@ -293,7 +297,8 @@ class OrderRecapViewModelFactory(
             recapUseCase,
             checkoutAddressesUseCase,
             userProfile,
-            recommendationUseCase
+            recommendationUseCase,
+            tagManager = tagManager
         ) as T
     }
 }
@@ -413,7 +418,6 @@ private fun List<ShopAnimation>.toShopAnimationsViewModel(onAnimationClick: (url
     CheckoutShopAnimationsViewModel(this.map { it.toShopAnimationViewModel(onAnimationClick) })
 
 private fun ShopAnimation.toShopAnimationViewModel(onAnimationClick: (url: String) -> Unit): CheckoutShopAnimationViewModel {
-
     val action = actions.firstOrNull() { it.type == ShopAnimationActionType.URL }
     return CheckoutShopAnimationViewModel(
         title = title,

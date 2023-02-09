@@ -25,7 +25,7 @@
 
             <TextView
                 android:id="@+id/textView6"
-                style="@style/AppTheme.TextAppearance.Title.H3"
+                style="?attr/textAppearanceDisplaySmall"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@{model.title}"
@@ -36,7 +36,7 @@
                 tools:text="home" />
 
             <TextView
-                style="@style/AppTheme.TextAppearance.Title.H4"
+                style="?attr/textAppearanceHeadlineMedium"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@{model.subtitle}"
@@ -49,7 +49,7 @@
                 tools:text="params" />
 
             <TextView
-                style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:ellipsize="end"

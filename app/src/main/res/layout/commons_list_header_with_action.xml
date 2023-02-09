@@ -8,18 +8,18 @@
             type="com.intermarche.moninter.ui.shared.viewmodel.ActionListHeaderViewModel" />
     </data>
 
-    <Button android:id="@+id/orders_list_header"
-        xmlns:android="http://schemas.android.com/apk/res/android"
+    <TextView xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:tools="http://schemas.android.com/tools"
+        android:id="@+id/orders_list_header"
+        style="@style/ButtonHeader"
+        drawableEndRes="@{model.drawableRes}"
+        textRes="@{model.title}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textAppearance="@style/AppTheme.TextAppearance.Title.H5"
-        style="@style/AppTheme.Button.Flattened.Header"
         android:gravity="start|center_vertical"
-        textRes="@{model.title}"
-        drawableEndRes="@{model.drawableRes}"
+        android:onClick="@{() -> model.onClick.invoke()}"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall"
         tools:drawableRight="@drawable/ic_add"
-        tools:text="Commandes en cours"
-        android:onClick="@{() -> model.onClick.invoke()}" />
+        tools:text="Commandes en cours" />
 
 </layout>

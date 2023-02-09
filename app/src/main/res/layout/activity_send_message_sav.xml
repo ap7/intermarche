@@ -13,7 +13,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="@dimen/value_1dp"
-        android:background="@color/grey200" />
+        android:background="@color/outline" />
 
     <TextView
         android:id="@+id/objet_field"
@@ -27,7 +27,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="@dimen/value_1dp"
-        android:background="@color/grey200" />
+        android:background="@color/outline" />
 
     <include layout="@layout/layout_editext_field" />
 </LinearLayout>

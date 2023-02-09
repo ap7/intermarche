@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.favourite
 
 import android.content.Context
 import android.os.Bundle
+import android.view.ContextThemeWrapper
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
@@ -83,8 +84,11 @@ class ChooseBetweenShoppingListsDialogFragment :
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
+        val contextThemeWrapper =
+            ContextThemeWrapper(activity, R.style.ConstanceTheme)
+
         bindings = DataBindingUtil.inflate(
-            inflater,
+            inflater.cloneInContext(contextThemeWrapper),
             R.layout.shopping_list_dialog_fragment,
             container,
             false
@@ -121,8 +125,9 @@ class ChooseBetweenShoppingListsDialogFragment :
         super.onDestroyView()
     }
 
-    var chooseBetweenShoppingListsDialogFragmentCallback: ChooseBetweenShoppingListsDialogFragmentCallback? =
-        null
+    var chooseBetweenShoppingListsDialogFragmentCallback:
+        ChooseBetweenShoppingListsDialogFragmentCallback? =
+            null
 
     interface ChooseBetweenShoppingListsDialogFragmentCallback {
         fun onAddToListSuccess(shoppingListItem: ListItemViewModel)

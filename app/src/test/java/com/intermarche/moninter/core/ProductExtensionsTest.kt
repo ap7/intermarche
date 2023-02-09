@@ -6,7 +6,6 @@ import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
 import android.text.style.StrikethroughSpan
 import com.google.common.truth.Truth
-import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.Discount
 import com.intermarche.moninter.domain.product.Product
@@ -102,7 +101,7 @@ class ProductExtensionsTest {
         val styleSpan =
             decoratePrice.getSpans(0, decoratePrice.length, ForegroundColorSpan::class.java)
         Truth.assertThat((styleSpan[0].foregroundColor))
-            .isEqualTo(resources.getColor(R.color.red500))
+            .isEqualTo(resources.getColor(com.intermarche.moninter.design_system.R.color.primary))
     }
 
     @Test

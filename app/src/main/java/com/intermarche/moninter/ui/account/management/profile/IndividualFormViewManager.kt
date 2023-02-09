@@ -2,14 +2,12 @@ package com.intermarche.moninter.ui.account.management.profile
 
 import android.app.DatePickerDialog
 import android.view.View
+import com.google.android.material.textfield.TextInputEditText
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.utils.DateFormatter
-import com.intermarche.moninter.utils.applyWithoutHintAnimation
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.hideKeyboard
-import com.intermarche.moninter.utils.wording
 import org.threeten.bp.LocalDate
 
 class IndividualFormViewManager(
@@ -25,13 +23,17 @@ class IndividualFormViewManager(
     submitForm
 ) {
 
-    private val birthDateView by view.bindView<FormTextInputLayout>(R.id.account_profil_textinput_birthdate)
+    private val birthDateView by view.bindView<TextInputEditText>(
+        R.id.account_profil_textinput_birthdate
+    )
 
     init {
-        birthDateView.applyWithoutHintAnimation {
-            wording = form.birthDate?.let { DateFormatter.format(it) }
+        form.birthDate?.let {
+            val formatedDate = DateFormatter.format(it)
+            birthDateView.setText(formatedDate)
         }
-        birthDateView.editText?.apply {
+
+        birthDateView.apply {
             keyListener = null
             setOnClickListener { view ->
                 post { view.hideKeyboard() }
@@ -52,7 +54,7 @@ class IndividualFormViewManager(
             DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->
                 LocalDate.of(year, monthOfYear + 1, dayOfMonth).let { date ->
                     form.birthDate = date
-                    birthDateView.wording = DateFormatter.format(date)
+                    birthDateView.setText(DateFormatter.format(date))
                 }
             }
         )

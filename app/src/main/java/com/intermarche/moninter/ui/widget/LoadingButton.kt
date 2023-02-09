@@ -6,6 +6,7 @@ import android.graphics.drawable.Drawable
 import android.util.AttributeSet
 import androidx.databinding.BindingMethod
 import androidx.databinding.BindingMethods
+import com.google.android.material.button.MaterialButton
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.ui.widget.LoadingButton.State.IDLE
@@ -22,7 +23,7 @@ import com.intermarche.moninter.utils.use
         method = "setEnabledWithStyle"
     )
 )
-class LoadingButton : GATagButtonView {
+class LoadingButton : MaterialButton {
 
     constructor(context: Context) : super(context) {
         init(context, null, 0)
@@ -93,7 +94,6 @@ class LoadingButton : GATagButtonView {
                 params.spinningBarWidth,
                 params.spinningBarColor
             ).apply {
-
                 val offset = (width - height) / 2
 
                 val left = offset + params.paddingProgress.toInt()

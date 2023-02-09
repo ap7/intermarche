@@ -62,7 +62,8 @@ class PackagesSellerMainViewModel(
                     chooseDeliveryUseCase.getSelectedSlot(),
                     itmMethod.accessMode,
                     chooseDeliveryUseCase.getDeliveryServiceProviderMetadatas(),
-                    ShippingExtraCostViewModel(itmMethod)
+                    ShippingExtraCostViewModel(itmMethod),
+                    tagManager = tagManager
                 )
             )
         }

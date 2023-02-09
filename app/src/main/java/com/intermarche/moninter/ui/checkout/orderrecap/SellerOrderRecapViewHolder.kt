@@ -6,6 +6,7 @@ import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableInt
 import androidx.databinding.library.baseAdapters.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication.Companion.resources
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
@@ -30,6 +31,7 @@ class SellerOrderRecapViewHolder(
     val pickedDeliveryMethod: DeliveryMethod?,
     val pickedTimeSlot: TimeSlot?,
     val pickedServiceProvider: ServiceProviderMetaData?,
+    val tagManager: TagManager,
     override val layout: Int = R.layout.seller_order_recap_item_layout,
     override val variable: Int = BR.model
 ) : AutobindedViewModel {
@@ -67,6 +69,7 @@ class SellerOrderRecapViewHolder(
 
     val hasPreparationFees = order.catalog == CatalogType.PDV &&
         order.deliveryType != Store.AccessMode.SHIPPING
+
     fun getPreparationTextColor(context: Context, isEnabled: Boolean) =
         order.deliveryCost?.toTextColor(context, isEnabled)
 
@@ -116,7 +119,8 @@ class SellerOrderRecapViewHolder(
                         ShippingExtraCostViewModel(it),
                         this,
                         isEnabled = isOrderSuccessful,
-                        isOrderRecap = true
+                        isOrderRecap = true,
+                        tagManager = tagManager
                     )
                 )
             }
@@ -145,6 +149,6 @@ private fun Double.toPriceWithFreeMention(context: Context): String = when (this
 private fun Double?.toTextColor(context: Context, isEnabled: Boolean): Int = ContextCompat.getColor(
     context,
     if (!isEnabled || this == null) R.color.grey400
-    else if (this == 0.0) R.color.green500
-    else R.color.grey900
+    else if (this == 0.0) R.color.positive_color
+    else R.color.default_text_color
 )

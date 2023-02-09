@@ -14,7 +14,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:contentDescription="@null"
-        app:tint="@color/grey900"
+        app:tint="@color/default_text_color"
         app:layout_constraintEnd_toStartOf="@id/delivery_access_mode_title"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@id/delivery_access_mode_title"
@@ -23,7 +23,7 @@
 
     <TextView
         android:id="@+id/delivery_access_mode_title"
-        style="@style/AppTheme.TextAppearance.Title.H4"
+        style="?attr/textAppearanceHeadlineMedium"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
@@ -81,7 +81,6 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         style="@style/AppTheme.Button.Borderless.NoPadding"
-        android:textSize="13sp"
         android:text="@string/checkout_recap_slots_partner_desc_button_text"
         android:minHeight="@dimen/zero"
         android:layout_marginTop="@dimen/value_4dp"

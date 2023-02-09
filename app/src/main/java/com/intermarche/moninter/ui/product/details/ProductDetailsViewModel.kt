@@ -513,7 +513,8 @@ open class ProductDetailsViewModel(
                         },
                         goToAdditivesExplanation = {
                             goToAdditivesExplanationObservable.value = product.getScoreInnit()
-                        }
+                        },
+                        tagManager = tagManager
                     )
                 }
             )
@@ -841,7 +842,8 @@ open class ProductDetailsViewModel(
                         onSwipeItems = {
                             sendAlternativeProductInteraction()
                         },
-                        showIncentiveBlock = productDetails.getScoreInnitType() == STANDARD
+                        showIncentiveBlock = productDetails.getScoreInnitType() == STANDARD,
+                        tagManager = tagManager
                     )
                 )
             }
@@ -1284,7 +1286,9 @@ open class ProductDetailsViewModel(
     fun onSellerOfferClick() {
         if (FeatureFlippingConfig.isSellerOfferEnabled()) {
             viewModelScope.launch { marketPlaceSeller?.let { _sellerOfferClick.emit(it) } }
-        } else { onDetailSellerClick() }
+        } else {
+            onDetailSellerClick()
+        }
     }
 
     fun onDetailSellerClick() {

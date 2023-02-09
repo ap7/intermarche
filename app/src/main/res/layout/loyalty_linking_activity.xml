@@ -19,7 +19,7 @@
             android:orientation="vertical">
 
             <TextView
-                style="@style/AppTheme.TextAppearance.Title.H4"
+                style="?attr/textAppearanceHeadlineMedium"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
@@ -47,7 +47,7 @@
                 android:layout_marginTop="33dp"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
-                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
                 app:isRequired="true">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -68,7 +68,7 @@
                 android:layout_marginTop="33dp"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
-                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
                 app:isRequired="true">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -91,7 +91,7 @@
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
                 android:layout_marginBottom="@dimen/value_2dp"
-                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
                 app:isRequired="true">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -114,7 +114,6 @@
                 android:layout_marginTop="33dp"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
-                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                 app:isRequired="true">
 
                 <com.google.android.material.textfield.TextInputEditText

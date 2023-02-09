@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.account.consomieux.bilanconso
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -14,13 +13,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 import com.intermarche.moninter.ui.designsystem.organisms.HorizontalLoadingBar
@@ -113,20 +109,14 @@ fun CreateProductsByScoreHeader(
         Text(
             text = stringResource(id = R.string.products_by_score_header_explanation),
             color = ItmColors.grey700,
-            fontSize = 12.sp
         )
-        Text(
-            text = stringResource(id = R.string.products_by_score_explanation_validate),
-            color = ItmColors.primary,
-            textAlign = TextAlign.End,
-            fontFamily = opensansFont,
-            fontWeight = FontWeight.Bold,
-            fontSize = 14.sp,
+        ItmTextButton(
+            labelString = stringResource(id = R.string.products_by_score_explanation_validate),
             modifier = Modifier
-                .fillMaxWidth()
-                .clickable {
-                    listenerMessage.invoke()
-                }
+                .fillMaxWidth(),
+            onClick = {
+                listenerMessage.invoke()
+            }
         )
     }
 }

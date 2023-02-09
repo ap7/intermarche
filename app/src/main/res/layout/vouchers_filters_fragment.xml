@@ -56,7 +56,7 @@
                     android:textColor="@color/text_strong" />
 
                 <TextView
-                    style="@style/AppTheme.TextAppearance.Legend"
+                    style="@style/AppTheme.Legend"
                     visible="@{model.hasBrandsSelected}"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
@@ -90,7 +90,7 @@
                     android:textColor="@color/text_strong" />
 
                 <TextView
-                    style="@style/AppTheme.TextAppearance.Legend"
+                    style="@style/AppTheme.Legend"
                     visible="@{model.hasCategoriesSelected}"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"

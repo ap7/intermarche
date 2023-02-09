@@ -1,8 +1,12 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android">
 
     <data>
-        <import type="android.view.View"/>
-        <variable name="model" type="com.intermarche.moninter.ui.checkout.recap.RecapDeliveryItemItm" />
+
+        <import type="android.view.View" />
+
+        <variable
+            name="model"
+            type="com.intermarche.moninter.ui.checkout.recap.RecapDeliveryItemItm" />
     </data>
 
 
@@ -13,12 +17,11 @@
 
         <TextView
             android:id="@+id/delivery_recap_company"
-            style="@style/AppTheme.TextAppearance.Title.H4"
+            style="?attr/textAppearanceHeadlineMedium"
+            visible="@{!model.isOrderRecap}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/intermarche_bold"
             android:text="@string/recap_delivery_access_mode_shipping"
-            visible="@{!model.isOrderRecap}"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -29,7 +32,7 @@
             android:layout_height="@dimen/value_16dp"
             android:layout_marginTop="@dimen/value_8dp"
             android:contentDescription="@null"
-            android:tint="@{model.isEnabled ? @color/grey900 : @color/grey400}"
+            android:tint="@{model.isEnabled ? @color/default_text_color : @color/grey400}"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/delivery_recap_company"
             app:srcCompat="@drawable/ic_drive_pieton"
@@ -37,26 +40,26 @@
 
         <TextView
             android:id="@+id/recap_shipping_type"
-            style="@style/AppTheme.TextAppearance.Title.H4"
+            style="?attr/textAppearanceHeadlineMedium"
+            visible="@{!model.partnerVisible &amp;&amp; model.isOrderRecap}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_8dp"
+            android:text="@{model.getTitle(context)}"
+            android:textColor="@{model.isEnabled ? @color/default_text_color : @color/grey400}"
             app:layout_constraintStart_toEndOf="@id/recap_access_mode_icon"
             app:layout_constraintTop_toTopOf="@+id/recap_access_mode_icon"
-            visible="@{!model.partnerVisible &amp;&amp; model.isOrderRecap}"
-            android:textColor="@{model.isEnabled ? @color/grey900 : @color/grey400}"
-            android:text="@{model.getTitle(context)}"
             tools:text="Livraison à domicile"
             tools:visibility="gone" />
 
         <TextView
             android:id="@+id/delivery_recap_date"
+            layoutMarginTop="@{model.getMarginTop(context)}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            layoutMarginTop="@{model.getMarginTop(context)}"
             android:layout_marginStart="@dimen/value_8dp"
             android:text="@{model.deliveryDate}"
-            android:textColor="@{model.isEnabled ? @color/grey900 : @color/grey400}"
+            android:textColor="@{model.isEnabled ? @color/default_text_color : @color/grey400}"
             app:layout_constraintStart_toEndOf="@id/recap_access_mode_icon"
             app:layout_constraintTop_toBottomOf="@id/recap_shipping_type"
             tools:text="Mercredi 06 Novembre" />
@@ -67,7 +70,7 @@
             android:layout_height="wrap_content"
             android:gravity="end"
             android:text="@{model.deliveryTime}"
-            android:textColor="@{model.isEnabled ? @color/grey900 : @color/grey400}"
+            android:textColor="@{model.isEnabled ? @color/default_text_color : @color/grey400}"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/delivery_recap_date"
             app:layout_constraintTop_toTopOf="@id/delivery_recap_date"
@@ -75,26 +78,26 @@
 
         <TextView
             android:id="@+id/delivery_recap_price"
-            style="@style/AppTheme.TextAppearance.Title.H4"
+            style="?attr/textAppearanceHeadlineMedium"
+            textColorRes="@{model.deliveryColor}"
             visible="@{model.getDeliveryPrice(context) != null &amp;&amp; !model.isOrderRecap}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_4dp"
             android:text="@{model.getDeliveryPrice(context)}"
-            textColorRes="@{model.deliveryColor}"
-            android:textColor="@color/red500"
+            android:textColor="@color/primary"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toBottomOf="@id/delivery_recap_time"
             tools:text="13,55€" />
 
         <ImageView
             android:id="@+id/recap_delivery_company_icon"
+            gray="@{!model.isEnabled}"
             imageUrl="@{model.partnerImageUrl}"
             visible="@{model.partnerVisible &amp;&amp; model.partnerImageUrl != null}"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/value_32dp"
             android:layout_marginTop="@dimen/value_4dp"
-            gray="@{!model.isEnabled}"
             app:layout_constraintStart_toStartOf="@id/delivery_recap_date"
             app:layout_constraintTop_toBottomOf="@id/delivery_recap_date"
             tools:src="@drawable/ic_logo_intermarche_signle_ligne" />
@@ -106,8 +109,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_4dp"
             android:gravity="end"
-            android:textColor="@{model.isEnabled ? @color/grey900 : @color/grey400}"
             android:text="@string/recap_delivery_partner_description"
+            android:textColor="@{model.isEnabled ? @color/default_text_color : @color/grey400}"
             app:layout_constraintStart_toStartOf="@id/delivery_recap_date"
             app:layout_constraintTop_toBottomOf="@id/recap_delivery_company_icon" />
 
@@ -123,33 +126,32 @@
             android:paddingTop="@dimen/value_4dp"
             android:paddingBottom="@dimen/value_4dp"
             android:text="@string/checkout_recap_slots_partner_desc_button_text"
-            android:textSize="@dimen/value_13sp"
-            android:textColor="@{model.isEnabled ? @color/red500 : @color/grey400}"
+            android:textColor="@{model.isEnabled ? @color/primary : @color/grey400}"
             app:layout_constraintStart_toStartOf="@id/delivery_recap_date"
             app:layout_constraintTop_toBottomOf="@id/delivery_recap_message" />
 
         <TextView
             android:id="@+id/shipping_type"
+            visible="@{!model.partnerVisible &amp;&amp; !model.isOrderRecap}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:text="@{model.getTitle(context)}"
+            android:textColor="@{model.isEnabled ? @color/default_text_color : @color/grey400}"
             app:layout_constraintStart_toStartOf="@id/delivery_recap_date"
             app:layout_constraintTop_toBottomOf="@id/partner_desc_button"
-            visible="@{!model.partnerVisible &amp;&amp; !model.isOrderRecap}"
-            android:textColor="@{model.isEnabled ? @color/grey900 : @color/grey400}"
-            android:text="@{model.getTitle(context)}"
             tools:text="Livraison à domicile" />
 
         <TableLayout
             android:id="@+id/fees"
+            visible="@{model.details != null}"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            visible="@{model.details != null}"
             android:layout_marginTop="@dimen/value_4dp"
-            app:layout_constraintTop_toBottomOf="@+id/shipping_type"
-            app:layout_constraintStart_toStartOf="@+id/shipping_type"
-            app:layout_constraintEnd_toEndOf="parent"
             android:shrinkColumns="0"
-            android:stretchColumns="0">
+            android:stretchColumns="0"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@+id/shipping_type"
+            app:layout_constraintTop_toBottomOf="@+id/shipping_type">
 
             <!-- Preparation fees -->
             <TableRow
@@ -157,32 +159,31 @@
                 android:layout_marginBottom="@dimen/value_4dp">
 
                 <TextView
-                    android:textColor="@{model.isEnabled ? @color/grey900 : @color/grey400}"
-                    style="@style/AppTheme.TextAppearance.Black"
-                    android:text="@string/recap_fees_shipping" />
+                    android:text="@string/recap_fees_shipping"
+                    android:textColor="@{model.isEnabled ? @color/default_text_color : @color/grey400}" />
 
                 <TextView
-                    android:textColor="@{model.details.getDeliveryFeeTextColor(context, model.isEnabled)}"
                     android:gravity="end"
-                    android:textStyle="bold"
                     android:text="@{model.details.getDeliveryFeeAmount(context)}"
-                    tools:text="189,90 €"/>
+                    android:textColor="@{model.details.getDeliveryFeeTextColor(context, model.isEnabled)}"
+                    android:textStyle="bold"
+                    tools:text="189,90 €" />
             </TableRow>
 
             <!-- Preparation fees -->
-            <TableRow visible="@{model.details.hasPreparationFees &amp;&amp; model.isOrderRecap}"
+            <TableRow
+                visible="@{model.details.hasPreparationFees &amp;&amp; model.isOrderRecap}"
                 android:layout_marginBottom="@dimen/value_4dp">
 
                 <TextView
-                    android:textColor="@{model.isEnabled ? @color/grey900 : @color/grey400}"
-                    style="@style/AppTheme.TextAppearance.Black"
-                    android:text="@string/recap_fees_preparation"/>
+                    android:text="@string/recap_fees_preparation"
+                    android:textColor="@{model.isEnabled ? @color/default_text_color : @color/grey400}" />
 
                 <TextView
-                    android:textColor="@{model.details.getPreparationTextColor(context, model.isEnabled)}"
                     android:gravity="end"
-                    android:textStyle="bold"
                     android:text="@{model.details.getPreparationFeeAmount(context)}"
+                    android:textColor="@{model.details.getPreparationTextColor(context, model.isEnabled)}"
+                    android:textStyle="bold"
                     tools:text="189,90 €" />
             </TableRow>
 
@@ -192,14 +193,13 @@
                 android:layout_marginBottom="@dimen/value_4dp">
 
                 <TextView
-                    android:textColor="@{model.isEnabled ? @color/grey900 : @color/grey400}"
-                    style="@style/AppTheme.TextAppearance.Black"
-                    android:text="@string/recap_fees_liquid" />
+                    android:text="@string/recap_fees_liquid"
+                    android:textColor="@{model.isEnabled ? @color/default_text_color : @color/grey400}" />
 
                 <TextView
                     android:gravity="end"
-                    android:textStyle="bold"
                     android:text="@{model.details.volumeExtraCost}"
+                    android:textStyle="bold"
                     tools:text="12,90 €" />
             </TableRow>
 
@@ -207,32 +207,29 @@
             <TableRow visible="@{model.details.hasFloorFees}">
 
                 <TextView
-                    android:textColor="@{model.isEnabled ? @color/grey900 : @color/grey400}"
-                    style="@style/AppTheme.TextAppearance.Black"
-                    android:text="@string/recap_fees_floor" />
+                    android:text="@string/recap_fees_floor"
+                    android:textColor="@{model.isEnabled ? @color/default_text_color : @color/grey400}" />
 
                 <TextView
                     android:gravity="end"
-                    android:textStyle="bold"
                     android:text="@{model.details.housingExtraCost}"
+                    android:textStyle="bold"
                     tools:text="9,90 €" />
             </TableRow>
 
         </TableLayout>
 
-        <com.intermarche.moninter.ui.widget.GATagButtonView
+        <com.google.android.material.button.MaterialButton
             style="@style/AppTheme.Button"
+            visible="@{model.isOrderRecap}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_12dp"
+            android:enabled="@{model.isEnabled}"
+            android:onClick="@{() -> model.onAddReminderClick(context)}"
             android:text="@string/order_recap_reminder_add_event"
             app:layout_constraintStart_toStartOf="@+id/delivery_recap_date"
             app:layout_constraintTop_toBottomOf="@+id/fees"
-            android:enabled="@{model.isEnabled}"
-            visible="@{model.isOrderRecap}"
-            android:onClick="@{() -> model.onAddReminderClick(context)}"
-            app:eventName="@string/interaction_add_to_agenda"
-            app:eventLabel="@string/interaction_success"
             tools:visibility="visible" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>

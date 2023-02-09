@@ -24,14 +24,13 @@
 
         <TextView
             android:id="@+id/text"
-            style="@style/AppTheme.TextAppearance.Title.H3.OpenSansBold"
+            style="@style/contentLB"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:drawableStart="@drawable/ic_add_to_list"
             android:drawablePadding="@dimen/value_8dp"
             android:gravity="center"
             android:text="@string/product_details_add_to_shopping_list"
-            android:textSize="15sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"

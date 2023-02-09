@@ -6,7 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
-import androidx.lifecycle.ViewModelProviders
+import androidx.fragment.app.activityViewModels
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountAddressEditZipcodeFragmentBinding
 import com.intermarche.moninter.ui.BaseFragment
@@ -20,8 +20,12 @@ class AccountEditShippingAddressRestrictZipcodeFragment : BaseFragment(), Listen
     companion object {
         private const val ARG_FORCE_FAVORITE = "FORCE_FAVORITE"
 
-        fun newInstance(forceFavorite: Boolean) =
+        fun newInstance(
+            forceFavorite: Boolean,
+            vmFactory: AccountEditShippingAddressViewModelPlacesFactory
+        ) =
             AccountEditShippingAddressRestrictZipcodeFragment().apply {
+                setViewModelFactory(vmFactory)
                 arguments = Bundle().apply {
                     putBoolean(ARG_FORCE_FAVORITE, forceFavorite)
                 }
@@ -45,7 +49,14 @@ class AccountEditShippingAddressRestrictZipcodeFragment : BaseFragment(), Listen
 
     lateinit var binding: AccountAddressEditZipcodeFragmentBinding
 
-    lateinit var viewModel: AccountEditShippingAddressViewModel
+    lateinit var vmFactory: AccountEditShippingAddressViewModelPlacesFactory
+    fun setViewModelFactory(vmFactory: AccountEditShippingAddressViewModelPlacesFactory) {
+        this.vmFactory = vmFactory
+    }
+
+    val viewModel by activityViewModels<AccountEditShippingAddressViewModel> {
+        vmFactory
+    }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -68,8 +79,6 @@ class AccountEditShippingAddressRestrictZipcodeFragment : BaseFragment(), Listen
 
         // Depending on the situation, this viewModel may be shared with another fragment inside the same activity
         // => that's why getActivityViewModel()
-        viewModel = ViewModelProviders.of(requireActivity())
-            .get(AccountEditShippingAddressViewModel::class.java)
 
         binding.cityViewModel = viewModel.cityViewModel
     }
@@ -96,6 +105,9 @@ class AccountEditShippingAddressRestrictZipcodeFragment : BaseFragment(), Listen
     }
 
     override fun onAddressValidated() {
-        callbacks?.onZipcodeValidated(account_address_edit_zipcode, account_address_edit_city)
+        callbacks?.onZipcodeValidated(
+            account_address_edit_zipcode,
+            binding.accountAddressEditZipcode
+        )
     }
 }

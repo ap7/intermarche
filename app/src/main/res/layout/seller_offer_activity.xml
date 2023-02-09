@@ -35,7 +35,7 @@
             <com.google.android.material.appbar.CollapsingToolbarLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:contentScrim="?attr/colorPrimary"
+                app:contentScrim="@color/white"
                 app:expandedTitleMarginEnd="64dp"
                 app:expandedTitleMarginStart="48dp"
                 android:id="@+id/collapsing_toolbar"
@@ -66,7 +66,7 @@
                             android:layout_height="wrap_content"
                             android:gravity="center_vertical"
                             tools:text="Test Produit"
-                            style="@style/AppTheme.TextAppearance.Title.H3"
+                            style="?attr/textAppearanceDisplaySmall"
                             android:layout_weight="1.0" />
                         <!-- Search View -->
                         <include
@@ -80,7 +80,6 @@
 
                 </androidx.appcompat.widget.Toolbar>
             </com.google.android.material.appbar.CollapsingToolbarLayout>
-
         </com.google.android.material.appbar.AppBarLayout>
 
         <androidx.fragment.app.FragmentContainerView

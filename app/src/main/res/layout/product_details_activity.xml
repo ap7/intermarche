@@ -44,7 +44,7 @@
                         android:gravity="center_vertical"
                         tools:text="Test Produit"
                         android:text="@{model.brand}"
-                        style="@style/AppTheme.TextAppearance.Title.H3"
+                        style="?attr/textAppearanceDisplaySmall"
                         android:layout_weight="1.0" />
                     <!-- Search View -->
                     <include

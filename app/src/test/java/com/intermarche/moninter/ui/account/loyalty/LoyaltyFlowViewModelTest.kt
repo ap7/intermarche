@@ -92,7 +92,7 @@ class LoyaltyFlowViewModelTest {
         barcodeViewModel =
             BarCodeViewModeSearch(mock(), mock(), mock(), mock())
         verifyLoyaltyCardUseCase = mock()
-        form = FullFormModel(null, listOf(), listOf())
+        form = FullFormModel(null, listOf(), listOf(), tagManager = mock())
         loyaltyRepository = mock()
         given(userProfile.getAccount()).willReturn(account)
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
@@ -136,7 +136,7 @@ class LoyaltyFlowViewModelTest {
         // Given
         given(onlinePreferences.getAccount()).willReturn(onlineAccount)
         given(onlinePreferences.getLoyaltyStore()).willReturn(store)
-        val formModel = FullFormModel(null, listOf(), listOf())
+        val formModel = FullFormModel(null, listOf(), listOf(), tagManager = mock())
         val loyaltyStore = viewModel.observeLoyaltyStore().test()
 
         // When

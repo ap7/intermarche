@@ -57,14 +57,13 @@
 
                     <TextView
                         android:id="@+id/text_total"
+                        style="@style/display"
                         android:layout_width="wrap_content"
                         android:layout_height="0dp"
-                        android:fontFamily="@font/intermarche_bold"
+                        android:layout_marginStart="@dimen/value_8dp"
                         android:gravity="center"
                         android:text="@{model.totalSaved}"
-                        android:textColor="@color/grey900"
-                        android:textSize="30sp"
-                        android:layout_marginStart="@dimen/value_8dp"
+                        android:textColor="@color/default_text_color"
                         app:layout_constraintBottom_toBottomOf="@id/image_savings_total"
                         app:layout_constraintStart_toEndOf="@id/image_savings_total"
                         app:layout_constraintTop_toTopOf="@id/image_savings_total"
@@ -72,10 +71,10 @@
 
                     <androidx.appcompat.widget.AppCompatSpinner
                         style="@style/bilanConsoSpinner"
-                        android:layout_width="wrap_content"
-                        android:layout_height="0dp"
                         reportDate="@{model.getDateSpinnerEntries(context, true)}"
                         selectedReportDate="@={model.dateSelected}"
+                        android:layout_width="wrap_content"
+                        android:layout_height="0dp"
                         android:gravity="end"
                         android:spinnerMode="dropdown"
                         app:layout_constraintBottom_toBottomOf="@id/image_savings_total"
@@ -87,7 +86,7 @@
                         android:layout_width="@dimen/value_0dp"
                         android:layout_height="0.5dp"
                         android:layout_marginTop="@dimen/value_16dp"
-                        android:background="@color/grey200"
+                        android:background="@color/outline"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintLeft_toLeftOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/image_savings_total" />
@@ -104,14 +103,13 @@
 
                     <TextView
                         android:id="@+id/text_ac"
+                        style="@style/contentMB"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginHorizontal="@dimen/value_24dp"
                         android:layout_marginTop="@dimen/value_16dp"
-                        android:fontFamily="@font/opensans_bold"
                         android:gravity="left"
                         android:text="@string/conso_mieux_savings_part_card"
-                        android:textSize="@dimen/value_14sp"
                         app:layout_constraintEnd_toStartOf="@id/text_ac_amount"
                         app:layout_constraintStart_toEndOf="@id/image_savings_card"
                         app:layout_constraintTop_toBottomOf="@id/separator_card_top"
@@ -130,14 +128,13 @@
 
                     <TextView
                         android:id="@+id/text_ac_amount"
+                        style="@style/contentMB"
                         android:layout_width="wrap_content"
                         android:layout_height="0dp"
                         android:layout_marginStart="@dimen/value_24dp"
                         android:layout_marginEnd="@dimen/value_48dp"
-                        android:fontFamily="@font/opensans_bold"
                         android:gravity="center"
                         android:text="@{model.loyaltySaved}"
-                        android:textSize="@dimen/value_14sp"
                         app:layout_constraintBottom_toBottomOf="@id/text_ac"
                         app:layout_constraintEnd_toStartOf="@id/ic_arrow_card"
                         app:layout_constraintTop_toTopOf="@id/text_ac"
@@ -149,20 +146,19 @@
                         android:layout_width="@dimen/value_0dp"
                         android:layout_height="0.5dp"
                         android:layout_marginTop="@dimen/value_12dp"
-                        android:background="@color/grey200"
+                        android:background="@color/outline"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintLeft_toLeftOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/text_ac" />
 
                     <TextView
                         android:id="@+id/text_card_desc"
+                        style="@style/contentSR"
                         visible="@{model.loyaltyExpanded &amp;&amp; !model.isPro()}"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_16dp"
-                        android:fontFamily="@font/opensans_regular"
                         android:text="@{!model.hasCard ? @string/conso_mieux_savings_card_no_card : model.loyaltyAmount > 0.0 ? @string/conso_mieux_savings_card_money : @string/conso_mieux_savings_card_no_money}"
-                        android:textSize="@dimen/value_12sp"
                         app:layout_constraintEnd_toEndOf="@id/ic_arrow_card"
                         app:layout_constraintStart_toStartOf="@id/image_savings_card"
                         app:layout_constraintTop_toBottomOf="@id/separator_card_bottom"
@@ -173,7 +169,7 @@
                         android:layout_width="@dimen/value_0dp"
                         android:layout_height="0.5dp"
                         android:layout_marginTop="@dimen/value_16dp"
-                        android:background="@color/grey200"
+                        android:background="@color/outline"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintLeft_toLeftOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/text_card_desc" />
@@ -191,11 +187,11 @@
                         tools:visibility="gone" />
 
                     <androidx.constraintlayout.widget.Group
-                        android:layout_width="wrap_content"
+                        android:id="@+id/group_ac_text"
                         visible="@{!model.isPro()}"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        app:constraint_referenced_ids="image_savings_card,text_ac,ic_arrow_card,text_ac_amount,separator_card_bottom, separator_card_desc"
-                        android:id="@+id/group_ac_text" />
+                        app:constraint_referenced_ids="image_savings_card,text_ac,ic_arrow_card,text_ac_amount,separator_card_bottom, separator_card_desc" />
 
                     <ImageView
                         android:id="@+id/image_savings_immediate"
@@ -203,21 +199,20 @@
                         android:layout_height="24dp"
                         android:layout_marginStart="@dimen/value_12dp"
                         android:src="@drawable/ic_savings_immediate"
-                        android:tint="@color/red_innit_avoid"
                         app:layout_constraintBottom_toBottomOf="@id/text_ri"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="@id/text_ri" />
+                        app:layout_constraintTop_toTopOf="@id/text_ri"
+                        app:tint="@color/red_innit_avoid" />
 
                     <TextView
                         android:id="@+id/text_ri"
+                        style="@style/contentMB"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginHorizontal="@dimen/value_24dp"
                         android:layout_marginTop="@dimen/value_16dp"
-                        android:fontFamily="@font/opensans_bold"
                         android:gravity="left"
                         android:text="@string/conso_mieux_savings_part_ri"
-                        android:textSize="@dimen/value_14sp"
                         app:layout_constraintEnd_toStartOf="@id/text_ri_amount"
                         app:layout_constraintStart_toEndOf="@id/image_savings_immediate"
                         app:layout_constraintTop_toBottomOf="@id/separator_card_desc"
@@ -236,14 +231,13 @@
 
                     <TextView
                         android:id="@+id/text_ri_amount"
+                        style="@style/contentMB"
                         android:layout_width="wrap_content"
                         android:layout_height="0dp"
                         android:layout_marginStart="@dimen/value_24dp"
                         android:layout_marginEnd="@dimen/value_48dp"
-                        android:fontFamily="@font/opensans_bold"
                         android:gravity="center"
                         android:text="@{model.immediateDiscountSaved}"
-                        android:textSize="@dimen/value_14sp"
                         app:layout_constraintBottom_toBottomOf="@id/text_ri"
                         app:layout_constraintEnd_toStartOf="@id/ic_arrow_immediate"
                         app:layout_constraintTop_toTopOf="@id/text_ri"
@@ -255,20 +249,19 @@
                         android:layout_width="@dimen/value_0dp"
                         android:layout_height="0.5dp"
                         android:layout_marginTop="@dimen/value_12dp"
-                        android:background="@color/grey200"
+                        android:background="@color/outline"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintLeft_toLeftOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/text_ri" />
 
                     <TextView
                         android:id="@+id/text_immediate_desc"
+                        style="@style/contentSR"
                         visible="@{model.immediateDiscountExpanded}"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_16dp"
-                        android:fontFamily="@font/opensans_regular"
                         android:text="@{model.hasCard ? @string/conso_mieux_savings_immediate : @string/conso_mieux_savings_immediate_no_card}"
-                        android:textSize="@dimen/value_12sp"
                         app:layout_constraintEnd_toEndOf="@id/ic_arrow_card"
                         app:layout_constraintStart_toStartOf="@id/image_savings_immediate"
                         app:layout_constraintTop_toBottomOf="@id/separator_immediate_bottom"
@@ -279,7 +272,7 @@
                         android:layout_width="@dimen/value_0dp"
                         android:layout_height="0.5dp"
                         android:layout_marginTop="@dimen/value_16dp"
-                        android:background="@color/grey200"
+                        android:background="@color/outline"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintLeft_toLeftOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/text_immediate_desc" />
@@ -312,10 +305,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="@dimen/value_16dp"
                 android:layout_marginBottom="@dimen/value_40dp"
-                android:fontFamily="@font/opensans_semibold"
                 android:onClick="@{() -> model.clickShopping()}"
                 android:text="@string/conso_mieux_savings_cta_card"
-                android:textSize="@dimen/value_15sp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
@@ -336,32 +327,28 @@
                 tools:visibility="visible">
 
                 <TextView
+                    style="@style/contentLB"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/value_4dp"
                     android:layout_marginTop="@dimen/value_40dp"
-                    android:fontFamily="@font/opensans_bold"
-                    android:text="@string/conso_mieux_savings_cta_explanation"
-                    android:textSize="@dimen/value_15sp" />
+                    android:text="@string/conso_mieux_savings_cta_explanation" />
 
 
                 <TextView
+                    style="@style/contentSR"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/value_4dp"
                     android:layout_marginTop="@dimen/value_24dp"
-                    android:fontFamily="@font/opensans_regular"
-                    android:text="@string/conso_mieux_savings_cta_explanation_subtext"
-                    android:textSize="@dimen/value_12sp" />
+                    android:text="@string/conso_mieux_savings_cta_explanation_subtext" />
 
                 <Button
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_32dp"
-                    android:fontFamily="@font/opensans_semibold"
                     android:onClick="@{() -> model.clickFid()}"
                     android:text="@string/conso_mieux_savings_cta_no_card"
-                    android:textSize="@dimen/value_15sp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/separator_immediate_desc"
@@ -383,32 +370,28 @@
                 tools:visibility="visible">
 
                 <TextView
+                    style="@style/contentLB"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/value_4dp"
                     android:layout_marginTop="@dimen/value_40dp"
-                    android:fontFamily="@font/opensans_bold"
-                    android:text="@{model.isEcommerce() ? @string/conso_mieux_savings_pro_title_ecommerce : @string/conso_mieux_savings_pro_title_not_ecommerce}"
-                    android:textSize="@dimen/value_15sp" />
+                    android:text="@{model.isEcommerce() ? @string/conso_mieux_savings_pro_title_ecommerce : @string/conso_mieux_savings_pro_title_not_ecommerce}" />
 
                 <TextView
+                    style="@style/contentSR"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="@dimen/value_4dp"
                     android:layout_marginTop="@dimen/value_24dp"
-                    android:fontFamily="@font/opensans_regular"
-                    android:text="@{model.isEcommerce() ? @string/conso_mieux_savings_pro_message_ecommerce : @string/conso_mieux_savings_pro_message_not_ecommerce}"
-                    android:textSize="@dimen/value_12sp" />
+                    android:text="@{model.isEcommerce() ? @string/conso_mieux_savings_pro_message_ecommerce : @string/conso_mieux_savings_pro_message_not_ecommerce}" />
 
                 <Button
                     visible="@{model.isEcommerce()}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_32dp"
-                    android:fontFamily="@font/opensans_semibold"
                     android:onClick="@{() -> model.clickShopping()}"
                     android:text="@string/conso_mieux_savings_cta_card"
-                    android:textSize="@dimen/value_15sp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/separator_immediate_desc"

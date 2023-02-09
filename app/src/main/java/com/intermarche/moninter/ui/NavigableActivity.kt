@@ -35,6 +35,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.NavigableActivity.Type
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.utils.bindView
@@ -331,35 +332,41 @@ object BottomNavBarHelper {
 
 @Composable
 fun BottomBarTab(isSelected: Boolean, type: Type) {
-    Column(
-        Modifier
-            .fillMaxSize()
-    ) {
-        if (isSelected) {
-            Divider(thickness = 2.dp, color = ItmColors.primary, modifier = Modifier.fillMaxWidth())
-        }
+    MonInterTheme {
         Column(
             Modifier
-                .fillMaxSize(),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
+                .fillMaxSize()
         ) {
-            Icon(
-                painter = painterResource(type.drawable),
-                contentDescription = "",
-                modifier = Modifier.size(24.dp),
-                tint = if (isSelected) ItmColors.primary else {
-                    ItmColors.grey400
-                }
-            )
-            Text(
-                text = stringResource(id = type.title),
-                fontSize = 10.sp,
-                fontFamily = intermarcheFont,
-                color = if (isSelected) ItmColors.primary else ItmColors.grey400,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
-            )
+            if (isSelected) {
+                Divider(
+                    thickness = 2.dp,
+                    color = ItmColors.primary,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+            Column(
+                Modifier
+                    .fillMaxSize(),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Icon(
+                    painter = painterResource(type.drawable),
+                    contentDescription = "",
+                    modifier = Modifier.size(24.dp),
+                    tint = if (isSelected) ItmColors.primary else {
+                        ItmColors.grey400
+                    }
+                )
+                Text(
+                    text = stringResource(id = type.title),
+                    fontSize = 10.sp,
+                    fontFamily = intermarcheFont,
+                    color = if (isSelected) ItmColors.primary else ItmColors.grey400,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
         }
     }
 }

@@ -42,37 +42,44 @@
                     fieldValidator="@{model.addressValidator}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="true">
 
-                    <AutoCompleteTextView
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
                         android:id="@+id/address_billing_auto_complete"
                         style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:hint="@string/account_address_edit_main"
                         android:inputType="textPostalAddress"
+                        android:paddingStart="@dimen/value_12dp"
+                        android:paddingTop="@dimen/value_16dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="@dimen/value_16dp"
                         android:text="@={model.mainAddress}" />
                 </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
-
-                <!-- Country -->
-                <com.intermarche.moninter.ui.shared.views.OptionalSpinner
-                    style="@style/AppTheme.TextAppearance.EditText"
-                    possibleValues="@{model.getFloorValues(context)}"
-                    selectedValue="@={model.floor}"
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+                    style="@style/ItmDropDown"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/account_address_edit_floor"
-                    app:isEmptyAllowed="true"
-                    app:isRequired="false" />
+                    app:isRequired="false"
+                    android:hint="@string/account_address_edit_floor">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/full_form_floor"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:text="@={model.floorText}"
+                        app:simpleItems="@{model.floorsLabels}" />
+
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <!-- Post Box -->
                 <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                     fieldValidator="@{model.postBoxValidator}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="false">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -89,7 +96,6 @@
                     fieldValidator="@{model.buildingValidator}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="false">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -106,7 +112,6 @@
                     fieldValidator="@{model.zipCodeValidator}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="true">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -123,7 +128,6 @@
                     fieldValidator="@{model.cityValidator}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="true">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -136,15 +140,23 @@
                 </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <!-- Country -->
-                <com.intermarche.moninter.ui.shared.views.OptionalSpinner
-                    style="@style/AppTheme.TextAppearance.EditText"
-                    fieldValidator="@{model.countryValidator}"
-                    possibleValues="@{model.countries}"
-                    selectedValue="@={model.country}"
+
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+                    style="@style/ItmDropDown"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/account_address_edit_country"
-                    app:isRequired="true" />
+                    app:isRequired="true">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/full_form_country"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:text="@={model.countryText}"
+                        app:simpleItems="@{model.countries}" />
+
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <com.intermarche.moninter.ui.widget.LoadingButton
                     style="@style/AppTheme.Button"

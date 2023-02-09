@@ -22,7 +22,6 @@
             textHtml="@{model.text}"
             textAlignmentMobileLanding="@{model.item}"
             android:textColor="@color/text_black"
-            android:textSize="13sp"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toTopOf="parent"

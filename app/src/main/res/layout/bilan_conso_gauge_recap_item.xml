@@ -41,23 +41,23 @@
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
+            style="@style/contentMB"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/value_16sp"
-            android:fontFamily="@font/opensans_bold"
             android:text="@{model.wording}"
             app:layout_constraintBottom_toBottomOf="@id/image_circle"
-            app:layout_constraintStart_toEndOf="@id/image_circle"
             app:layout_constraintEnd_toStartOf="@id/text_total_quantity"
+            app:layout_constraintStart_toEndOf="@id/image_circle"
             app:layout_constraintTop_toTopOf="@id/image_circle"
             tools:text="Très bon" />
 
         <TextView
             android:id="@+id/text_total_quantity"
+            style="@style/contentMB"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/value_16sp"
-            android:fontFamily="@font/opensans_bold"
             android:text="@{model.getQuantityProducts()}"
             app:layout_constraintBottom_toBottomOf="@id/image_circle"
             app:layout_constraintRight_toRightOf="parent"

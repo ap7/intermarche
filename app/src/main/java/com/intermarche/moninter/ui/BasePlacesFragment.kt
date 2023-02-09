@@ -1,15 +1,14 @@
 package com.intermarche.moninter.ui
 
-import android.R.layout
 import android.location.Geocoder
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
-import android.widget.ArrayAdapter
-import android.widget.AutoCompleteTextView
+import android.view.View
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.google.android.gms.location.LocationServices
+import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch.TypeFilter.ADDRESS
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -29,7 +28,6 @@ abstract class BasePlacesFragment : BaseFragment(), OnConnectionFailedListener {
 
     lateinit var addressSearchViewModel: PlacesViewModel
     private var placesQueryList = mutableMapOf<String, PlaceQuery>()
-    private lateinit var placesAutoCompleteAdapter: ArrayAdapter<String>
     private val compositeDisposable = CompositeDisposable()
     abstract val onAddressResolvedListener: OnAddressResolved
     var showAutoComplete = true
@@ -52,19 +50,18 @@ abstract class BasePlacesFragment : BaseFragment(), OnConnectionFailedListener {
         )
 
         addressSearchViewModel = PlacesViewModel(placeSearch, localSource)
-        placesAutoCompleteAdapter =
-            ArrayAdapter(requireContext(), layout.simple_dropdown_item_1line)
     }
 
-    abstract fun getAutoCompleteAddress(): AutoCompleteTextView?
+    abstract fun getAutoCompleteAddress(): MaterialAutoCompleteTextView?
 
-    override fun onActivityCreated(savedInstanceState: Bundle?) {
-        super.onActivityCreated(savedInstanceState)
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
         val autoCompleteAddress = getAutoCompleteAddress()
-        autoCompleteAddress?.setAdapter(placesAutoCompleteAdapter)
         autoCompleteAddress?.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
+            }
 
-            override fun afterTextChanged(s: Editable?) {
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 if (activity?.currentFocus == autoCompleteAddress) {
                     if (!showAutoComplete) {
                         showAutoComplete = true
@@ -76,20 +73,15 @@ abstract class BasePlacesFragment : BaseFragment(), OnConnectionFailedListener {
                 }
             }
 
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
-            }
-
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+            override fun afterTextChanged(s: Editable?) {
             }
         })
         autoCompleteAddress?.setOnItemClickListener { parent, view, position, id ->
-            placesAutoCompleteAdapter.getItem(position)?.let { textAddress ->
-                placesQueryList[textAddress]?.let {
+            autoCompleteAddress.text.toString().let {
+                Timber.e("selection $it")
+                placesQueryList[it]?.let {
+                    autoCompleteAddress.setText(it.primaryText, false)
                     addressSearchViewModel.newPlaceQuery(it)
-                    autoCompleteAddress.setText(it.primaryText)
-                    autoCompleteAddress.setSelection(it.primaryText.length)
-                    autoCompleteAddress.dismissDropDown()
-                    showAutoComplete = false
                     updateFromViewModelWithPrimaryAddress(it.primaryText)
                 }
             }
@@ -97,20 +89,22 @@ abstract class BasePlacesFragment : BaseFragment(), OnConnectionFailedListener {
 
         compositeDisposable += addressSearchViewModel.observePlaceQuerysResutlDistinct(ADDRESS)
             .subscribeOn(ItmSchedulers.io())
+            .map {
+                placesQueryList.clear()
+                it.map {
+                    val fullText = it.fullText
+                    placesQueryList[fullText] = it
+                    fullText
+                }
+            }
             .observeOn(ItmSchedulers.mainThread())
             .doOnSubscribe {
-                placesQueryList.clear()
-                placesAutoCompleteAdapter.clear()
+                autoCompleteAddress?.setSimpleItems(emptyArray())
             }
-            .subscribe({
-                if (showAutoComplete) {
-                    placesQueryList[it.fullText] = it
-                    placesAutoCompleteAdapter.add(it.fullText)
-                    placesAutoCompleteAdapter.notifyDataSetChanged()
-                }
+            .subscribe({ list ->
+                autoCompleteAddress?.setSimpleItems(list.toTypedArray())
             }, {
                 Timber.e(it.toString())
-                showAutoComplete = true
             })
 
         compositeDisposable += addressSearchViewModel.observePlaceSearchResult()

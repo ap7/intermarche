@@ -249,17 +249,17 @@ class FilterStoreLocatorFragment : BaseFragment(), OnClickListener {
                 )
             )
         } else {
-            txtDrive.setTextColor(ContextCompat.getColor(requireContext(), R.color.grey900))
+            txtDrive.setTextColor(ContextCompat.getColor(requireContext(), R.color.default_text_color))
             checkBoxDrive.setColorFilter(
                 ContextCompat.getColor(
                     requireContext(),
-                    R.color.grey900
+                    R.color.default_text_color
                 )
             )
             icnFilterDrive.setColorFilter(
                 ContextCompat.getColor(
                     requireContext(),
-                    R.color.grey900
+                    R.color.default_text_color
                 )
             )
         }
@@ -288,19 +288,19 @@ class FilterStoreLocatorFragment : BaseFragment(), OnClickListener {
             txtDrivePieton.setTextColor(
                 ContextCompat.getColor(
                     requireContext(),
-                    R.color.grey900
+                    R.color.default_text_color
                 )
             )
             checkBoxDrivePieton.setColorFilter(
                 ContextCompat.getColor(
                     requireContext(),
-                    R.color.grey900
+                    R.color.default_text_color
                 )
             )
             icnFilterDrivePieton.setColorFilter(
                 ContextCompat.getColor(
                     requireContext(),
-                    R.color.grey900
+                    R.color.default_text_color
                 )
             )
         }
@@ -324,19 +324,19 @@ class FilterStoreLocatorFragment : BaseFragment(), OnClickListener {
             labelDelivrey.setTextColor(
                 ContextCompat.getColor(
                     requireContext(),
-                    R.color.grey900
+                    R.color.default_text_color
                 )
             )
             checkBoxDelivrey.setColorFilter(
                 ContextCompat.getColor(
                     requireContext(),
-                    R.color.grey900
+                    R.color.default_text_color
                 )
             )
             icnFilterDelivrey.setColorFilter(
                 ContextCompat.getColor(
                     requireContext(),
-                    R.color.grey900
+                    R.color.default_text_color
                 )
             )
         }
@@ -352,14 +352,14 @@ class FilterStoreLocatorFragment : BaseFragment(), OnClickListener {
             )
             icnDrive24.setColorFilter(ContextCompat.getColor(requireContext(), R.color.grey400))
         } else {
-            labelDrive24.setTextColor(ContextCompat.getColor(requireContext(), R.color.grey900))
+            labelDrive24.setTextColor(ContextCompat.getColor(requireContext(), R.color.default_text_color))
             checkBoxDrive24.setColorFilter(
                 ContextCompat.getColor(
                     requireContext(),
-                    R.color.grey900
+                    R.color.default_text_color
                 )
             )
-            icnDrive24.setColorFilter(ContextCompat.getColor(requireContext(), R.color.grey900))
+            icnDrive24.setColorFilter(ContextCompat.getColor(requireContext(), R.color.default_text_color))
         }
 
         fuelFilterItem.isEnabled = StoreService.FUEL.isAvailable(activatedFilters)
@@ -378,17 +378,17 @@ class FilterStoreLocatorFragment : BaseFragment(), OnClickListener {
                 )
             )
         } else {
-            txtFuel.setTextColor(ContextCompat.getColor(requireContext(), R.color.grey900))
+            txtFuel.setTextColor(ContextCompat.getColor(requireContext(), R.color.default_text_color))
             checkBoxFuel.setColorFilter(
                 ContextCompat.getColor(
                     requireContext(),
-                    R.color.grey900
+                    R.color.default_text_color
                 )
             )
             icnFilterFuel.setColorFilter(
                 ContextCompat.getColor(
                     requireContext(),
-                    R.color.grey900
+                    R.color.default_text_color
                 )
             )
         }

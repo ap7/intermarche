@@ -90,7 +90,7 @@ class BindableBenefitView @JvmOverloads constructor(
 
     private fun setDummyBenefitForDebug() {
         val discountBenefit = UiBenefit(
-            backgroundTint = ContextCompat.getColor(context, R.color.red500),
+            backgroundTint = ContextCompat.getColor(context, R.color.primary),
             leftText = "10%".toSpannable(),
             rightText = resources.getString(R.string.benefit_immediate_reduction_text)
                 .toSpannable(),

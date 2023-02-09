@@ -5,9 +5,10 @@ import android.graphics.drawable.Drawable
 import android.view.View
 import android.widget.Button
 import android.widget.ImageButton
+import android.widget.TextView
 import androidx.databinding.BindingAdapter
 import com.bumptech.glide.Glide
-import com.bumptech.glide.request.target.SimpleTarget
+import com.bumptech.glide.request.target.CustomTarget
 import com.bumptech.glide.request.transition.Transition
 import com.intermarche.moninter.R
 import com.intermarche.moninter.utils.collapse
@@ -38,7 +39,7 @@ interface OnToggleChangeListener {
     requireAll = false
 )
 fun addToggleFeature(
-    button: Button,
+    button: TextView,
     targetView: View,
     drawableLeft: Drawable?,
     drawableLeftRes: Int?,
@@ -117,14 +118,18 @@ fun disableButton(button: Button, disableButton: Boolean) {
     }
 }
 
-fun loadLeftDrawable(button: Button, url: String) {
+fun loadLeftDrawable(button: TextView, url: String) {
     Glide.with(button.context)
         .load(url)
         .into(LeftDrawableTarget(button))
 }
 
-private class LeftDrawableTarget(private val button: Button) : SimpleTarget<Drawable>() {
+private class LeftDrawableTarget(private val button: TextView) : CustomTarget<Drawable>() {
     override fun onResourceReady(resource: Drawable, transition: Transition<in Drawable>?) {
         button.drawableLeft = resource
+    }
+
+    override fun onLoadCleared(placeholder: Drawable?) {
+        // Nothing to DO
     }
 }

@@ -3,22 +3,20 @@ package com.intermarche.moninter.ui
 import android.content.Context
 import android.content.DialogInterface
 import android.content.DialogInterface.OnDismissListener
-import android.graphics.Typeface
 import android.text.method.MovementMethod
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.utils.databinding.wording
-import com.intermarche.moninter.utils.FontProvider
-import com.intermarche.moninter.utils.FontProvider.FontType.OPENSANS
 import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.inflateStub
 
 class AlertDialogHelper(private val context: Context) {
 
-    private val builder = AlertDialog.Builder(context)
+    private val builder = MaterialAlertDialogBuilder(context)
     private var icon: Int? = null
     private var title: CharSequence? = null
 
@@ -130,29 +128,10 @@ class AlertDialogHelper(private val context: Context) {
     private fun inflateBody() = context.inflate(R.layout.alertdialog_message) as TextView
 }
 
-private fun setButtonsFonts(dialog: AlertDialog) {
-    dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.apply {
-        isAllCaps = false
-        typeface = FontProvider.getFont(context, OPENSANS, Typeface.BOLD)
-    }
-    dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.apply {
-        isAllCaps = false
-        typeface = FontProvider.getFont(context, OPENSANS, Typeface.BOLD)
-    }
-    dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.apply {
-        isAllCaps = false
-        typeface = FontProvider.getFont(context, OPENSANS, Typeface.BOLD)
-    }
-}
-
 fun Context.createAlertDialog(f: AlertDialogHelper.() -> AlertDialogHelper): AlertDialog {
-    return AlertDialogHelper(this).f().create().apply {
-        setButtonsFonts(this)
-    }
+    return AlertDialogHelper(this).f().create()
 }
 
 fun Context.showAlertDialog(f: AlertDialogHelper.() -> AlertDialogHelper): AlertDialog {
-    return AlertDialogHelper(this).f().show().apply {
-        setButtonsFonts(this)
-    }
+    return AlertDialogHelper(this).f().show()
 }

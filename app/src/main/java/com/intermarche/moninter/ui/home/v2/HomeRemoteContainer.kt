@@ -90,7 +90,18 @@ class HomeRemoteCardViewModel(
             loadRemoteImage(it, this)
         }
     }
-    val ctaVisible = ObservableBoolean(!remoteRowModel.cta.isNullOrBlank())
+    val ctaVisible =
+        ObservableBoolean(
+            (
+                !remoteRowModel.cta.isNullOrBlank() &&
+                    !remoteRowModel.link.isNullOrBlank()
+                ) &&
+                remoteRowModel.textGuideLine < 1.0
+        )
+
+    val isClickable = ObservableBoolean(
+        !remoteRowModel.link.isNullOrBlank()
+    )
 
     init {
         strokeColor.addOnPropertyChangedCallback(object : Observable.OnPropertyChangedCallback() {

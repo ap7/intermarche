@@ -20,7 +20,7 @@
             android:layout_height="match_parent">
 
             <TextView
-                style="@style/AppTheme.TextAppearance.Title.H4"
+                style="?attr/textAppearanceHeadlineMedium"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="@dimen/value_16dp"

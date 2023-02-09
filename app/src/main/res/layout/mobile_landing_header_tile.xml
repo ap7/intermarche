@@ -16,12 +16,11 @@
         android:onClick="@{()-> model.onCTAClicked()}">
 
         <TextView
+            textHtml="@{model.text}"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/opensans_bold"
-            textHtml="@{model.text}"
+            style="@style/contentMB"
             android:textColor="@{model.textColor}"
-            android:textSize="13sp"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toTopOf="parent"

@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.checkout.delivery
 
 import android.graphics.Rect
 import android.view.View
-import android.widget.Button
+import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.store.Store
@@ -48,7 +48,7 @@ class DeliverySlotDescView(override val view: View) : ViewHolderDelegate<UiDeliv
         }
     }
 
-    private fun Button.setupExpandableView(targetView: View) {
+    private fun TextView.setupExpandableView(targetView: View) {
         setOnClickListener {
             when (targetView.visibility) {
                 View.VISIBLE -> {

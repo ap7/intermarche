@@ -30,16 +30,22 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <com.intermarche.moninter.ui.shared.views.OptionalSpinner
-                    android:id="@+id/full_form_gender_autocomplete"
-                    style="@style/AppTheme.TextAppearance.EditText"
-                    possibleValues="@{model.form.selectableGenders}"
-                    selectedValue="@={model.form.gender}"
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+                    style="@style/ItmDropDown"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="@string/full_form_field_gender"
-                    app:isEmptyAllowed="true"
-                    app:isRequired="true" />
+                    app:isRequired="true">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/full_form_gender_autocomplete"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none"
+                        android:text="@={model.form.selectedGender}"
+                        app:simpleItems="@{model.form.gendersLabelsObservable}" />
+
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
                 <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                     android:id="@+id/full_form_textinput_firstname"
@@ -47,7 +53,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_32dp"
-                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="true">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -55,9 +60,9 @@
                         style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:importantForAutofill="auto"
                         android:autofillHints="personGivenName"
                         android:hint="@string/full_form_field_firstname"
+                        android:importantForAutofill="auto"
                         android:inputType="textPersonName"
                         android:lineSpacingMultiplier="1.31"
                         android:maxLines="1"
@@ -70,7 +75,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_32dp"
-                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="true">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -78,9 +82,9 @@
                         style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:importantForAutofill="auto"
                         android:autofillHints="personFamilyName"
                         android:hint="@string/full_form_field_lastname"
+                        android:importantForAutofill="auto"
                         android:inputType="textPersonName"
                         android:lineSpacingMultiplier="1.31"
                         android:maxLines="1"
@@ -94,7 +98,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_32dp"
-                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="true">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -102,9 +105,9 @@
                         style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:importantForAutofill="auto"
                         android:autofillHints="newUsername,emailAddress"
                         android:hint="@string/full_form_prompt_email"
+                        android:importantForAutofill="auto"
                         android:inputType="textEmailAddress"
                         android:text="@={model.form.email}" />
 
@@ -117,12 +120,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_32dp"
-                    android:importantForAutofill="auto"
                     android:autofillHints="birthDateFull"
+                    android:importantForAutofill="auto"
                     app:hint="@string/full_form_field_birthdate"
-                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="true" />
-
 
                 <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                     android:id="@+id/full_form_textinput_address"
@@ -130,17 +131,23 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_32dp"
-                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="true">
 
-                    <AutoCompleteTextView
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
                         android:id="@+id/address_auto_complete"
                         style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:importantForAutofill="auto"
                         android:autofillHints="postalAddress"
-                        android:hint="@string/full_form_field_address" />
+                        android:hint="@string/signup_pro_field_address"
+                        android:imeOptions="actionNext"
+                        android:importantForAutofill="auto"
+                        android:inputType="textPostalAddress"
+                        android:lineSpacingMultiplier="1.31"
+                        android:maxLines="1"
+                        android:minHeight="@dimen/value_48dp"
+                        android:paddingStart="@dimen/value_12dp"
+                        android:paddingEnd="@dimen/value_12dp" />
 
                 </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
@@ -148,8 +155,7 @@
                     android:id="@+id/full_form_textinput_locality"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/value_32dp"
-                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend">
+                    android:layout_marginTop="@dimen/value_32dp">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/full_form_locality"
@@ -168,17 +174,16 @@
                     android:id="@+id/full_form_textinput_building"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/value_32dp"
-                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend">
+                    android:layout_marginTop="@dimen/value_32dp">
 
                     <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/full_form_building"
                         style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:importantForAutofill="auto"
                         android:autofillHints="extendedAddress"
                         android:hint="@string/full_form_field_building"
+                        android:importantForAutofill="auto"
                         android:inputType="textPostalAddress"
                         android:lineSpacingMultiplier="1.31"
                         android:maxLines="1"
@@ -192,7 +197,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_32dp"
-                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
                     app:isRequired="true">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -200,9 +205,9 @@
                         style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:importantForAutofill="auto"
                         android:autofillHints="postalCode"
                         android:hint="@string/full_form_field_postcode"
+                        android:importantForAutofill="auto"
                         android:inputType="number"
                         android:lineSpacingMultiplier="1.31"
                         android:maxLines="1"
@@ -216,7 +221,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_32dp"
-                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
                     app:isRequired="true">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -225,8 +230,8 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:autofillHints="addressLocality"
-                        android:importantForAutofill="auto"
                         android:hint="@string/full_form_field_city"
+                        android:importantForAutofill="auto"
                         android:inputType="textPostalAddress"
                         android:lineSpacingMultiplier="1.31"
                         android:maxLines="1"
@@ -234,17 +239,25 @@
 
                 </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
-
-                <com.intermarche.moninter.ui.shared.views.OptionalSpinner
-                    android:id="@+id/full_form_country_autocomplete"
-                    style="@style/AppTheme.TextAppearance.EditText"
-                    possibleValues="@{model.form.selectableCountries}"
-                    selectedValue="@={model.form.country}"
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+                    style="@style/ItmDropDown"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/value_32dp"
-                    android:hint="@string/full_form_field_country"
-                    app:isRequired="true" />
+                    android:layout_marginTop="@dimen/form_field_vertical_margin"
+                    android:hint="@string/signup_pro_field_country"
+                    app:isRequired="true">
+
+                    <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                        android:id="@+id/full_form_country_autocomplete"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:autofillHints="countryName"
+                        android:inputType="none"
+                        android:text="@={model.form.countryBindable}"
+                        app:simpleItems="@{model.form.countriesNameObservable}" />
+
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
 
                 <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                     android:id="@+id/full_form_textinput_phone"
@@ -253,7 +266,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_32dp"
                     android:layout_marginBottom="@dimen/value_48dp"
-                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
                     app:isRequired="true">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -261,9 +274,9 @@
                         style="@style/AppTheme.TextAppearance.EditText"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:importantForAutofill="auto"
                         android:autofillHints="phone,phoneNumber"
                         android:hint="@string/full_form_field_phone"
+                        android:importantForAutofill="auto"
                         android:inputType="phone"
                         android:lineSpacingMultiplier="1.31"
                         android:maxLines="1"
@@ -277,7 +290,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="@dimen/value_48dp"
-                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
                     app:isRequired="true">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -305,7 +317,7 @@
                 <!-- Title -->
                 <TextView
                     android:id="@+id/optin_form_title"
-                    style="@style/AppTheme.TextAppearance.Title.H4"
+                    style="?attr/textAppearanceHeadlineMedium"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/optin_account_creation_form_title" />
@@ -328,29 +340,29 @@
                     android:layout_height="wrap_content"
                     app:gaName="@string/interaction_consentement_email_itm"
                     app:label="@string/full_form_optin_email"
-                    app:yesId="@id/full_form_optin_email_yes"
-                    app:noId="@id/full_form_optin_email_no" />
+                    app:noId="@id/full_form_optin_email_no"
+                    app:yesId="@id/full_form_optin_email_yes" />
 
 
                 <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
-                    style="@style/AppTheme.BooleanRadioGroup"
                     android:id="@+id/full_form_optin_sms_itm"
+                    style="@style/AppTheme.BooleanRadioGroup"
                     fieldValidator="@{model.form.optinSmsValidator}"
                     value="@={model.form.optinSmsItm}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:gaName="@string/interaction_consentement_sms_itm"
                     app:label="@string/full_form_optin_sms"
-                    app:yesId="@id/full_form_optin_sms_yes"
-                    app:noId="@id/full_form_optin_sms_no" />
+                    app:noId="@id/full_form_optin_sms_no"
+                    app:yesId="@id/full_form_optin_sms_yes" />
 
 
                 <!-- Sutitle Partners -->
                 <TextView
                     android:id="@+id/optin_message_partners"
+                    textHtml="@{@string/optin_account_creation_form_accept_message_partners}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    textHtml="@{@string/optin_account_creation_form_accept_message_partners}"
                     android:layout_marginTop="@dimen/value_24dp"
                     android:layout_marginBottom="@dimen/value_16dp"
                     android:onClick="@{() -> model.onPartnersLinkClicked()}" />
@@ -363,21 +375,21 @@
                     android:layout_height="wrap_content"
                     app:gaName="@string/interaction_consentement_email_partenaires"
                     app:label="@string/full_form_optin_email"
-                    app:yesId="@id/full_form_optin_email_partner_yes"
-                    app:noId="@id/full_form_optin_email_partner_no" />
+                    app:noId="@id/full_form_optin_email_partner_no"
+                    app:yesId="@id/full_form_optin_email_partner_yes" />
 
 
                 <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                    android:id="@+id/full_form_optin_sms_partner"
                     style="@style/AppTheme.BooleanRadioGroup"
                     fieldValidator="@{model.form.optinSmsValidator}"
-                    android:id="@+id/full_form_optin_sms_partner"
                     value="@={model.form.optinSmsPartner}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:gaName="@string/interaction_consentement_sms_partenaires"
                     app:label="@string/full_form_optin_sms"
-                    app:yesId="@id/full_form_optin_sms_partner_yes"
-                    app:noId="@id/full_form_optin_sms_partner_no" />
+                    app:noId="@id/full_form_optin_sms_partner_no"
+                    app:yesId="@id/full_form_optin_sms_partner_yes" />
 
                 <com.intermarche.moninter.ui.widget.SeeMoreView
                     android:layout_width="match_parent"
@@ -388,13 +400,12 @@
                     app:text="@string/optin_account_creation_form_message">
 
 
-                    <com.intermarche.moninter.ui.shared.views.GaCheckbox
+                    <CheckBox
                         android:id="@+id/optin_decline_checkbox"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_24dp"
                         android:checked="@={model.form.optoutCommunications}"
-                        app:gaEventNameCheckbox="@string/interaction_consentement_communication"
                         android:text="@string/optin_account_creation_form_see_decline_personalisation" />
                 </com.intermarche.moninter.ui.widget.SeeMoreView>
 

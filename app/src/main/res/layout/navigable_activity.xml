@@ -37,7 +37,7 @@
 
             <com.google.android.material.tabs.TabLayout
                 android:id="@+id/nav_bar_navigation_tab"
-                style="@style/AppTheme.TabLayout"
+                style="@style/AppTheme.NavBar"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 app:tabGravity="fill"

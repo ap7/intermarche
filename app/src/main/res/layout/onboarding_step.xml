@@ -36,13 +36,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_16dp"
+            style="@style/buttonS"
             android:background="@drawable/bg_new"
-            android:fontFamily="@font/opensans_bold"
             android:paddingHorizontal="@dimen/value_12dp"
             android:paddingVertical="@dimen/value_4dp"
             android:text="@string/new_feature_section_title"
             android:textColor="@color/white"
-            android:textSize="@dimen/value_13sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toTopOf="@+id/onboarding_image" />
@@ -50,7 +49,7 @@
 
         <TextView
             android:id="@+id/onboarding_title"
-            style="@style/AppTheme.TextAppearance.Title.H3.Bold"
+            style="?attr/textAppearanceDisplaySmall"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
@@ -66,7 +65,7 @@
 
         <TextView
             android:id="@+id/onboarding_text"
-            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             textHtml="@{model.description}"

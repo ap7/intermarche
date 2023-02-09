@@ -84,7 +84,7 @@ class SeeMoreView : LinearLayout {
         if (font != null) {
             messageView.typeface = font
         }
-        messageView.setTextColor(ContextCompat.getColor(context, R.color.grey900))
+        messageView.setTextColor(ContextCompat.getColor(context, R.color.default_text_color))
         messageView.maxLines = DEFAULT_MAX_LINES
 
         messageView.layoutParams = LayoutParams(

@@ -83,7 +83,7 @@ fun decoratePrice(
                     product?.benefits?.isNotEmpty() == true || product?.strikethroughPrice != null
                 }
             if (witColorCondition) {
-                withColor(resources.getColor(R.color.red500))
+                withColor(resources.getColor(R.color.primary))
             }
         }
     }
@@ -106,7 +106,7 @@ fun decoratePriceMkp(
                 Spannable.SPAN_INCLUSIVE_EXCLUSIVE
             )
             if (hasDiscount) {
-                withColor(resources.getColor(R.color.red500))
+                withColor(resources.getColor(R.color.primary))
             }
         }
     }

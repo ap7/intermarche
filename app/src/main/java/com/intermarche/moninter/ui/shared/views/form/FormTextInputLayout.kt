@@ -3,19 +3,18 @@ package com.intermarche.moninter.ui.shared.views.form
 import android.content.Context
 import android.util.AttributeSet
 import android.view.View
-import androidx.core.content.withStyledAttributes
 import androidx.core.widget.doOnTextChanged
 import com.google.android.material.textfield.TextInputLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.views.form.Field.RequiredField
 import com.intermarche.moninter.utils.Either
+import com.intermarche.moninter.utils.use
 import com.intermarche.moninter.utils.wording
 
 class FormTextInputLayout @JvmOverloads constructor(
     context: Context,
-    attrs: AttributeSet? = null,
-    defStyleAttr: Int = 0
-) : TextInputLayout(context, attrs, defStyleAttr), FormInputValidator {
+    attrs: AttributeSet? = null
+) : TextInputLayout(context, attrs), FormInputValidator {
     var isRequired: Boolean = false
     private var addStarSuffix: Boolean = false
 
@@ -26,14 +25,17 @@ class FormTextInputLayout @JvmOverloads constructor(
         get() = this
 
     init {
-        context.withStyledAttributes(attrs, R.styleable.TextInputLayout) {
+        context.obtainStyledAttributes(
+            attrs,
+            R.styleable.FormTextInputLayout,
+            0,
+            0
+        ).use {
             val errorTextAppearance =
                 getResourceId(R.styleable.TextInputLayout_errorTextAppearance, 0)
             if (errorTextAppearance == 0) {
-                setErrorTextAppearance(R.style.AppTheme_TextAppearance_Warning)
+                setErrorTextAppearance(R.style.AppTheme_WarningTextAppearance)
             }
-        }
-        context.withStyledAttributes(attrs, R.styleable.FormTextInputLayout) {
             isRequired = getBoolean(R.styleable.FormTextInputLayout_isRequired, false)
             addStarSuffix =
                 isRequired && getBoolean(

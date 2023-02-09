@@ -30,7 +30,7 @@
 
         <TextView
             android:id="@+id/account_discount_item_title"
-            style="@style/AppTheme.TextAppearance.Title.H4"
+            style="?attr/textAppearanceHeadlineMedium"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_8dp"
@@ -42,7 +42,7 @@
 
         <TextView
             android:id="@+id/account_discount_item_conditions"
-            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_8dp"

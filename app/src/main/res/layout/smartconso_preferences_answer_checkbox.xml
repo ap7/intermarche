@@ -16,7 +16,6 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/value_8dp"
         android:checked="@{model.isChecked()}"
-        android:fontFamily="@font/intermarche_regular"
         android:onCheckedChanged="@{(cb,checked)-> model.onCheckedChanged(checked)}"
         android:paddingLeft="@dimen/value_8dp"
         android:tag="@{model.answer.answerId}"

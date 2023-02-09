@@ -16,6 +16,8 @@ class AccountCompletionViewModel(
     override val isCreation: Boolean = false
 
     init {
+        form.setupForm()
+
         userProfile.getAccount()?.let { account ->
             form.apply {
                 lastName = account.lastName

@@ -62,14 +62,14 @@
             android:id="@+id/tos_error_separator"
             style="@style/separatorHorizontal"
             android:layout_margin="@dimen/value_16dp"
-            android:background="@color/red500"
+            android:background="@color/primary"
             app:layout_constraintEnd_toEndOf="@id/payment_tos_text"
             app:layout_constraintStart_toStartOf="@id/payment_tos_text"
             app:layout_constraintTop_toBottomOf="@+id/payment_tos_text" />
 
         <TextView
             android:id="@+id/tos_error_text"
-            style="@style/AppTheme.TextAppearance.Error"
+            style="@style/AppTheme.ErrorTextAppearance"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/value_16dp"

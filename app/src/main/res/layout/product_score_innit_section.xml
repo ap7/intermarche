@@ -13,31 +13,32 @@
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/score_container_top"
         visible="@{model!=null}"
         android:layout_width="match_parent"
-        android:id="@+id/score_container_top"
         android:layout_height="wrap_content"
+        android:theme="@style/AppTheme.SmartConso"
         tools:showIn="@layout/product_details_fragment">
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/score_container"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
             app:cardCornerRadius="@dimen/value_4dp"
             app:cardElevation="@dimen/value_0dp"
-            android:clipToPadding="false"
-            android:clipChildren="false"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:strokeColor="@color/grey200"
+            app:strokeColor="@color/outline"
             app:strokeWidth="@dimen/value_1dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:clipToPadding="false"
                 android:clipChildren="false"
+                android:clipToPadding="false"
                 android:orientation="vertical">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
@@ -76,11 +77,10 @@
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/opensans_semibold"
+                        style="@style/contentLSB"
                         android:gravity="center"
                         android:text="@{model.scoreFormatted}"
                         android:textColor="@color/white"
-                        android:textSize="16sp"
                         app:layout_constraintBottom_toTopOf="@id/divider_score_container"
                         app:layout_constraintLeft_toLeftOf="@id/image_circle"
                         app:layout_constraintRight_toRightOf="@id/image_circle"
@@ -90,40 +90,39 @@
                         android:id="@+id/text_score_bot"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/opensans_semibold"
+                        style="@style/contentSSB"
                         android:gravity="center"
                         android:text="100"
                         android:textColor="@color/white"
-                        android:textSize="12sp"
                         app:layout_constraintLeft_toLeftOf="@id/image_circle"
                         app:layout_constraintRight_toRightOf="@id/image_circle"
                         app:layout_constraintTop_toBottomOf="@id/divider_score_container" />
 
                     <ImageView
+                        android:id="@+id/image_avoid_score"
+                        visible="@{model.avoidableScore}"
                         android:layout_width="@dimen/value_48dp"
                         android:layout_height="@dimen/value_48dp"
                         android:layout_marginLeft="@dimen/value_16dp"
                         android:background="@drawable/bg_score_innit"
                         android:backgroundTint="@color/red_innit_avoid"
-                        android:src="@drawable/ic_avoid"
-                        android:id="@+id/image_avoid_score"
-                        visible="@{model.avoidableScore}"
                         android:padding="@dimen/value_12dp"
+                        android:src="@drawable/ic_avoid"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintLeft_toLeftOf="parent"
-                        tools:visibility="visible"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        app:layout_constraintTop_toTopOf="parent"
+                        tools:visibility="visible" />
 
 
                     <TextView
                         android:id="@+id/score_label"
+                        style="@style/contentMB"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginHorizontal="@dimen/value_8dp"
-                        android:fontFamily="@font/opensans_bold"
-                        android:text="@{model.label}"
                         android:layout_marginStart="@dimen/value_16dp"
-                        android:textColor="@color/grey900"
+                        android:text="@{model.label}"
+                        android:textColor="@color/default_text_color"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toEndOf="@+id/image_circle"
                         app:layout_constraintTop_toTopOf="parent"
@@ -146,9 +145,9 @@
                         android:layout_width="79dp"
                         android:layout_height="18dp"
                         android:layout_marginEnd="@dimen/value_16dp"
-                        android:src="@drawable/ic_score_innit"
                         android:longClickable="@{true}"
                         android:onLongClick="@{(view)->model.onScoreInnitClicked(view)}"
+                        android:src="@drawable/ic_score_innit"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
@@ -157,54 +156,54 @@
 
                 <FrameLayout
                     android:layout_width="match_parent"
-                    android:background="@color/grey200"
-                    android:layout_height="@dimen/value_1dp" />
+                    android:layout_height="@dimen/value_1dp"
+                    android:background="@color/outline" />
 
                 <LinearLayout
                     visible="@{model.isExpanded}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@color/grey50"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
                     android:orientation="vertical"
                     android:paddingBottom="8dp"
-                    android:clipToPadding="false"
-                    android:clipChildren="false"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/score_header">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
-                        android:layout_width="match_parent"
                         visible="@{!model.avoidableScore}"
-                        android:layout_marginTop="@dimen/value_8dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
                         android:layout_marginHorizontal="@dimen/value_4dp"
-                        android:clipToPadding="false"
+                        android:layout_marginTop="@dimen/value_8dp"
                         android:clipChildren="false"
-                        android:layout_height="wrap_content">
+                        android:clipToPadding="false">
 
                         <com.intermarche.moninter.ui.shared.views.InnitGaugeView
-                            android:layout_width="0dp"
                             android:id="@+id/bars"
                             colors="@{model.barsColors}"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintTop_toTopOf="parent"
+                            android:layout_width="0dp"
+                            android:layout_height="18dp"
                             app:layout_constraintBottom_toBottomOf="parent"
-                            android:layout_height="18dp" />
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
 
 
                         <ImageView
+                            android:id="@+id/indicator_innit"
+                            colorIndicator="@{model.indicatorColor}"
+                            setHorizontalBias="@{model.score}"
                             android:layout_width="8dp"
                             android:layout_height="22dp"
-                            android:scaleType="fitXY"
-                            setHorizontalBias="@{model.score}"
-                            colorIndicator="@{model.indicatorColor}"
-                            android:id="@+id/indicator_innit"
-                            android:outlineProvider="bounds"
-                            app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintEnd_toEndOf="parent"
                             android:elevation="@dimen/value_4dp"
+                            android:outlineProvider="bounds"
+                            android:scaleType="fitXY"
                             android:src="@drawable/innit_gauge_indicator"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
 
 
@@ -212,12 +211,12 @@
 
 
                     <androidx.constraintlayout.widget.ConstraintLayout
+                        visible="@{!model.avoidableScore}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        visible="@{!model.avoidableScore}"
                         android:onClick="@{()->model.onScoreInnitExplanationClicked()}"
-                        android:paddingVertical="@dimen/value_8dp"
-                        android:orientation="horizontal">
+                        android:orientation="horizontal"
+                        android:paddingVertical="@dimen/value_8dp">
 
                         <View
                             android:id="@+id/tapTargetText"
@@ -230,28 +229,26 @@
 
                         <TextView
                             android:id="@+id/anchor_title"
+                            style="@style/contentLSB"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/opensans_semibold"
-                            android:textColor="@color/grey900"
-                            tools:text="98 points sur 100"
+                            android:text="@{@string/score_indication_bold(model.scoreFormatted)}"
+                            android:textColor="@color/default_text_color"
+                            app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toStartOf="@+id/tapTargetText"
                             app:layout_constraintTop_toTopOf="parent"
-                            app:layout_constraintBottom_toBottomOf="parent"
-                            android:textSize="16sp"
-                            android:text="@{@string/score_indication_bold(model.scoreFormatted)}" />
+                            tools:text="98 points sur 100" />
 
                         <TextView
-                            android:fontFamily="@font/opensans_bold"
+                            style="@style/contentMB"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/value_8dp"
-                            android:layout_width="0dp"
                             android:text="@{model.scoreInnitType==SCORE_INNIT_TYPE.STANDARD?@string/socre_standard :@string/socre_custom}"
-                            android:textSize="13sp"
+                            android:textColor="@color/default_text_color"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toStartOf="@+id/anchor_title"
                             app:layout_constraintHorizontal_bias="0.0"
-                            android:textColor="@color/grey900"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
                             tools:text="Votre score" />
@@ -259,7 +256,7 @@
                         <ImageView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:paddingEnd="@dimen/value_4dp"
+                            android:padding="@dimen/value_8dp"
                             android:src="@drawable/ic_question"
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintEnd_toEndOf="@+id/tapTargetText"
@@ -268,12 +265,12 @@
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
                     <View
+                        visible="@{!model.avoidableScore}"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/value_1dp"
-                        android:layout_marginTop="@dimen/value_8dp"
-                        visible="@{!model.avoidableScore}"
                         android:layout_marginHorizontal="@dimen/value_8dp"
-                        android:background="@color/grey200" />
+                        android:layout_marginTop="@dimen/value_8dp"
+                        android:background="@color/outline" />
 
                     <LinearLayout
                         visible="@{model.avoidablesVisibility}"
@@ -282,8 +279,8 @@
                         android:layout_marginStart="@dimen/value_8dp"
                         android:layout_marginTop="@dimen/value_16dp"
                         android:layout_marginEnd="@dimen/value_8dp"
-                        tools:visible="true"
-                        android:orientation="vertical">
+                        android:orientation="vertical"
+                        tools:visible="true">
 
                         <RelativeLayout
                             android:layout_width="match_parent"
@@ -306,55 +303,54 @@
                         </RelativeLayout>
 
                         <TextView
-                            android:text="@string/avoidable_sub_title"
+                            style="@style/score_text_sub_title"
                             android:layout_marginTop="@dimen/value_8dp"
-                            style="@style/score_text_sub_title" />
+                            android:text="@string/avoidable_sub_title" />
 
                         <TextView
+                            style="@style/contentMSB"
                             android:layout_width="match_parent"
-                            android:layout_marginTop="@dimen/value_8dp"
                             android:layout_height="wrap_content"
-                            android:drawableStart="@drawable/ic_avoidable"
-                            android:paddingVertical="@dimen/value_4dp"
-                            android:paddingHorizontal="@dimen/value_4dp"
+                            android:layout_marginTop="@dimen/value_8dp"
                             android:background="@drawable/bg_additive_item"
-                            android:textColor="@color/red_innit_avoid"
-                            android:textSize="13sp"
+                            android:drawableStart="@drawable/ic_avoidable"
                             android:drawablePadding="@dimen/value_16dp"
-                            android:fontFamily="@font/opensans_semibold"
                             android:gravity="center_vertical"
-                            tools:text="Lait"
-                            android:text="@{model.avoidables}" />
+                            android:paddingHorizontal="@dimen/value_4dp"
+                            android:paddingVertical="@dimen/value_4dp"
+                            android:text="@{model.avoidables}"
+                            android:textColor="@color/red_innit_avoid"
+                            tools:text="Lait" />
 
                     </LinearLayout>
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:text="@string/preferences_innit_title"
                         style="@style/score_text_title"
-                        android:layout_marginTop="@dimen/value_16dp"
                         visible="@{!model.qualificationViewModels.empty}"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
                         android:layout_marginHorizontal="@dimen/value_8dp"
-                        android:layout_height="wrap_content" />
+                        android:layout_marginTop="@dimen/value_16dp"
+                        android:text="@string/preferences_innit_title" />
 
                     <TextView
                         style="@style/score_text_sub_title"
+                        visible="@{!model.qualificationViewModels.empty}"
                         android:layout_marginHorizontal="@dimen/value_8dp"
                         android:layout_marginTop="@dimen/value_8dp"
-                        visible="@{!model.qualificationViewModels.empty}"
                         android:text="@string/preferences_innit_subtitle" />
 
                     <LinearLayout
+                        autobind="@{model.qualificationViewModels}"
+                        visible="@{!model.qualificationViewModels.empty}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/value_24dp"
                         android:layout_marginHorizontal="@dimen/value_8dp"
-                        android:padding="@dimen/value_4dp"
-                        android:nestedScrollingEnabled="false"
-                        visible="@{!model.qualificationViewModels.empty}"
+                        android:layout_marginTop="@dimen/value_24dp"
                         android:background="@drawable/bg_additive_item"
-                        autobind="@{model.qualificationViewModels}"
-                        android:orientation="vertical" />
+                        android:nestedScrollingEnabled="false"
+                        android:orientation="vertical"
+                        android:padding="@dimen/value_4dp" />
 
                     <LinearLayout
                         visible="@{model.productScoreInnit.bio &amp;&amp; model.scoreInnitType==SCORE_INNIT_TYPE.STANDARD}"
@@ -387,7 +383,6 @@
                             android:layout_height="wrap_content"
                             android:layout_gravity="center_vertical"
                             android:layout_marginStart="@dimen/value_8dp"
-                            android:fontFamily="@font/opensans"
                             android:text="@string/innit_bio" />
 
 
@@ -402,14 +397,13 @@
 
                         <TextView
                             android:id="@+id/text_additives"
+                            style="@style/contentMB"
                             visible="@{!model.additiveViewModels.empty}"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/value_8dp"
-                            android:fontFamily="@font/opensans_bold"
                             android:text="@string/additifs"
-                            android:textColor="@color/grey900"
-                            android:textSize="13sp"
+                            android:textColor="@color/default_text_color"
                             app:layout_constraintLeft_toLeftOf="parent"
                             app:layout_constraintTop_toTopOf="parent" />
 
@@ -420,25 +414,19 @@
                             android:layout_height="0dp"
                             android:layout_marginStart="@dimen/value_8dp"
                             android:layout_marginRight="@dimen/value_8dp"
-                            android:fontFamily="@font/opensans_regular"
+                            android:drawableEnd="@drawable/ic_question"
+                            android:drawablePadding="8dp"
                             android:onClick="@{()->model.goToAdditivesExplanation()}"
+                            android:paddingTop="@dimen/value_8dp"
+                            android:paddingBottom="@dimen/value_8dp"
                             android:text="@string/score_additives_know_more"
-                            android:textColor="@color/red500"
-                            android:textSize="13sp"
-                            android:textStyle="bold"
+                            android:textAppearance="@style/buttonM"
+                            android:textColor="@color/primary"
+                            app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintBottom_toBottomOf="@id/text_additives"
-                            app:layout_constraintRight_toLeftOf="@id/question_mark"
                             app:layout_constraintTop_toTopOf="@id/text_additives" />
 
-                        <ImageView
-                            android:id="@+id/question_mark"
-                            visible="@{model.hasAdditives() }"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:src="@drawable/ic_question"
-                            app:layout_constraintBottom_toBottomOf="@id/text_additives"
-                            app:layout_constraintRight_toRightOf="parent"
-                            app:layout_constraintTop_toTopOf="@id/text_additives" />
+
                     </androidx.constraintlayout.widget.ConstraintLayout>
 
                     <LinearLayout
@@ -452,53 +440,47 @@
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_32dp"
-                        android:paddingBottom="@dimen/value_24dp"
-                        android:layout_height="wrap_content">
+                        android:paddingBottom="@dimen/value_24dp">
 
                         <TextView
                             android:id="@+id/text_innit_incentive"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/intermarche_bold"
-                            android:onClick="@{()->model.goToSmartConsoPreferencesClicked()}"
+                            style="@style/subtitleB"
+                            android:onClick="@{model::goToSmartConsoPreferencesClicked}"
                             android:text="@string/personalize_smartconso_incentive"
-                            android:textColor="@color/grey900"
-                            android:textSize="17sp"
-                            android:textStyle="bold"
-                            app:layout_constraintTop_toTopOf="parent"
+                            android:textColor="@color/default_text_color"
                             app:layout_constraintLeft_toLeftOf="parent"
-                            app:layout_constraintRight_toRightOf="parent" />
+                            app:layout_constraintRight_toRightOf="parent"
+                            app:layout_constraintTop_toTopOf="parent" />
 
                         <TextView
                             android:id="@+id/text_innit_incentive_copyright"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/value_2dp"
-                            android:onClick="@{()->model.goToSmartConsoPreferencesClicked()}"
+                            android:onClick="@{model::goToSmartConsoPreferencesClicked}"
                             android:text="@string/personalize_smartconso_incentive_copyright"
-                            android:textColor="@color/grey900"
-                            android:textSize="12sp"
+                            style="@style/contentSR"
+                            android:textColor="@color/default_text_color"
                             app:layout_constraintBottom_toBottomOf="@id/text_innit_incentive"
                             app:layout_constraintLeft_toRightOf="@id/text_innit_incentive" />
 
-                        <com.intermarche.moninter.ui.widget.GATagButtonView
+                        <com.google.android.material.button.MaterialButton
                             android:id="@+id/cta_redirection"
-                            style="@style/AppTheme.Button"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginHorizontal="@dimen/value_32dp"
                             android:layout_marginTop="@dimen/value_24dp"
-                            android:fontFamily="@font/opensans_regular"
-                            android:background="@color/ext_innit"
-                            android:onClick="@{()->model.goToSmartConsoPreferencesClicked()}"
+                            android:onClick="@{model::goToSmartConsoPreferencesClicked}"
                             android:paddingHorizontal="@dimen/value_32dp"
                             android:text="@{model.scoreInnitType == SCORE_INNIT_TYPE.CUSTOM ? @string/conso_mieux_reports_questionnaire_fill_cta_perso : @string/conso_mieux_reports_questionnaire_fill_cta_standard}"
-                            app:eventLabel="@string/interaction_score_innit_perso_score_product_detail"
-                            app:eventName="@string/interaction_more_info_innit"
                             app:layout_constraintLeft_toLeftOf="parent"
                             app:layout_constraintRight_toRightOf="parent"
-                            app:layout_constraintTop_toBottomOf="@id/text_innit_incentive" />
+                            app:layout_constraintTop_toBottomOf="@id/text_innit_incentive"
+                            tools:text="@string/conso_mieux_reports_questionnaire_fill_cta_perso" />
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
                 </LinearLayout>

@@ -13,9 +13,9 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingBottom="@dimen/value_20dp"
         android:paddingHorizontal="@dimen/value_8dp"
-        android:paddingTop="@dimen/value_8dp">
+        android:paddingTop="@dimen/value_8dp"
+        android:paddingBottom="@dimen/value_20dp">
 
         <FrameLayout
             android:id="@+id/drag"
@@ -59,43 +59,43 @@
             android:importantForAccessibility="yes"
             android:maxHeight="@dimen/value_64dp"
             app:ean="@{model.ean}"
-            app:layout_constraintStart_toStartOf="@id/arrow_top_left"
             app:layout_constraintEnd_toEndOf="@id/arrow_bot_right"
+            app:layout_constraintStart_toStartOf="@id/arrow_top_left"
             app:layout_constraintTop_toBottomOf="@id/arrow_top_left" />
 
         <ImageView
             android:id="@+id/arrow_top_left"
             android:layout_width="@dimen/value_16dp"
             android:layout_height="@dimen/value_16dp"
-            android:rotationY="180"
-            android:src="@drawable/ic_rect_camera_red"
             android:layout_marginLeft="@dimen/value_8dp"
             android:layout_marginTop="@dimen/value_16dp"
-            app:tint="@color/grey900"
+            android:rotationY="180"
+            android:src="@drawable/ic_rect_camera_red"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/default_text_color" />
 
         <ImageView
             android:id="@+id/arrow_bot_left"
             android:layout_width="@dimen/value_16dp"
             android:layout_height="@dimen/value_16dp"
+            android:layout_marginLeft="@dimen/value_8dp"
             android:rotationX="180"
             android:rotationY="180"
             android:src="@drawable/ic_rect_camera_red"
-            app:tint="@color/grey900"
-            android:layout_marginLeft="@dimen/value_8dp"
+            app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/barcode_text"
-            app:layout_constraintStart_toStartOf="parent" />
+            app:tint="@color/default_text_color" />
 
         <ImageView
             android:id="@+id/arrow_top_right"
             android:layout_width="@dimen/value_16dp"
             android:layout_height="@dimen/value_16dp"
-            android:src="@drawable/ic_rect_camera_red"
             android:layout_marginTop="@dimen/value_16dp"
-            app:tint="@color/grey900"
+            android:src="@drawable/ic_rect_camera_red"
             app:layout_constraintEnd_toEndOf="@id/barcode"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/default_text_color" />
 
         <ImageView
             android:id="@+id/arrow_bot_right"
@@ -103,13 +103,13 @@
             android:layout_height="@dimen/value_16dp"
             android:rotationX="180"
             android:src="@drawable/ic_rect_camera_red"
-            app:tint="@color/grey900"
+            app:layout_constraintEnd_toEndOf="@id/barcode"
             app:layout_constraintTop_toBottomOf="@id/barcode_text"
-            app:layout_constraintEnd_toEndOf="@id/barcode" />
+            app:tint="@color/default_text_color" />
 
         <TextView
             android:id="@+id/barcode_text"
-            style="@style/AppTheme.TextAppearance.Title.H4.Regular.intermarche"
+            style="?attr/textAppearanceHeadlineMedium"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:gravity="center"
@@ -123,14 +123,13 @@
 
         <TextView
             android:id="@+id/title_unknown"
+            style="@style/contentMB"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_16dp"
             android:layout_marginTop="@dimen/value_16dp"
-            android:fontFamily="@font/opensans_bold"
             android:text="@{model.textTitle}"
-            android:textColor="@color/grey900"
-            android:textSize="@dimen/value_13sp"
+            android:textColor="@color/default_text_color"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/guideline"
             app:layout_constraintTop_toTopOf="@+id/barcode"
@@ -141,10 +140,8 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_16dp"
-            android:fontFamily="@font/opensans"
             android:text="@{model.textMessage}"
-            android:textColor="@color/grey900"
-            android:textSize="@dimen/value_13sp"
+            android:textColor="@color/default_text_color"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/guideline"
             app:layout_constraintTop_toBottomOf="@id/title_unknown"
@@ -163,17 +160,16 @@
 
         <Button
             android:id="@+id/retry"
+            style="@style/contentMB"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/value_12dp"
             android:layout_marginTop="@dimen/value_4dp"
-            android:backgroundTint="@color/red500"
-            android:fontFamily="@font/opensans_bold"
+            android:backgroundTint="@color/primary"
             android:onClick="@{() -> model.clickRetry()}"
             android:text="@string/scan_cta_error"
             android:textAllCaps="false"
             android:textColor="@color/white"
-            android:layout_marginStart="@dimen/value_12dp"
-            android:textSize="@dimen/value_13sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/guideline"
             app:layout_constraintTop_toBottomOf="@id/message_unknown" />

@@ -11,19 +11,19 @@
     </data>
 
     <LinearLayout
+        visibleRecyclerView="@{model.isShown()}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        visibleRecyclerView="@{model.isShown()}"
         android:paddingTop="@dimen/value_16dp"
         android:paddingBottom="@dimen/value_16dp">
 
         <TextView
+            style="?attr/textAppearanceDisplaySmall"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            style="@style/AppTheme.TextAppearance.Title.H3"
-            android:paddingEnd="@dimen/value_8dp"
             android:paddingStart="@dimen/value_8dp"
+            android:paddingEnd="@dimen/value_8dp"
             android:paddingBottom="@dimen/value_8dp"
             android:text="@string/home_gas_prices_title" />
 
@@ -33,93 +33,92 @@
             android:layout_height="wrap_content">
 
             <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent"
-                android:scaleType="centerCrop"
-                imageUrl="@{model.imageUrl}"
                 drawableRes="@{model.defaultImageRes}"
+                imageUrl="@{model.imageUrl}"
                 onErrorRes="@{model.defaultImageRes}"
                 placeholderRes="@{model.defaultImageRes}"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:scaleType="centerCrop"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
                 tools:src="@drawable/bg_gas_price" />
 
             <TextView
                 android:id="@+id/open_247"
+                style="@style/contentMB"
+                textAlignment="@{model.textAlignment}"
+                textSize="@{model.textSize}"
+                visible="@{model.isOpen247}"
+                whenNotVisible='@{"invisible"}'
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:layout_constraintTop_toTopOf="parent"
-                android:text="@string/home_gas_prices_open_247"
-                android:fontFamily="@font/opensans_bold"
-                textSize="@{model.textSize}"
-                textAlignment="@{model.textAlignment}"
-                android:textColor="@{model.textColor}"
                 android:layout_marginTop="@dimen/value_16dp"
                 android:paddingStart="@dimen/value_16dp"
                 android:paddingEnd="@dimen/value_16dp"
-                visible="@{model.isOpen247}"
-                whenNotVisible='@{"invisible"}' />
+                android:text="@string/home_gas_prices_open_247"
+                android:textColor="@{model.textColor}"
+                app:layout_constraintTop_toTopOf="parent" />
 
             <ImageView
                 android:id="@+id/edit_order"
+                drawableRes="@{model.editOrderRes}"
                 android:layout_width="@dimen/value_32dp"
                 android:layout_height="@dimen/value_32dp"
-                drawableRes="@{model.editOrderRes}"
-                app:tint="@color/white"
                 android:background="?attr/selectableItemBackgroundBorderless"
+                android:onClick="@{model::onClickEditOrder}"
                 android:padding="@dimen/value_8dp"
+                app:layout_constraintBottom_toBottomOf="@+id/open_247"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/open_247"
-                app:layout_constraintBottom_toBottomOf="@+id/open_247"
 
-                android:onClick="@{model::onClickEditOrder}" />
+                app:tint="@color/white" />
 
             <TextView
                 android:id="@+id/home_gas_prices_update"
+                bold="@{model.isBold}"
+                textAlignment="@{model.textAlignment}"
+                textSize="@{model.textSize}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@{@string/home_gas_prices_update(model.updateDate)}"
-                bold="@{model.isBold}"
-                textSize="@{model.textSize}"
-                textAlignment="@{model.textAlignment}"
-                android:textColor="@{model.textColor}"
                 android:layout_marginBottom="@dimen/value_4dp"
-                app:layout_constraintBottom_toTopOf="@+id/home_gas_prices_source"
                 android:paddingStart="@dimen/value_16dp"
-                android:paddingEnd="@dimen/value_16dp" />
+                android:paddingEnd="@dimen/value_16dp"
+                android:text="@{@string/home_gas_prices_update(model.updateDate)}"
+                android:textColor="@{model.textColor}"
+                app:layout_constraintBottom_toTopOf="@+id/home_gas_prices_source" />
 
             <TextView
                 android:id="@+id/home_gas_prices_source"
+                textAlignment="@{model.textAlignment}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textColor="@{model.textColor}"
-                android:text="@string/home_gas_prices_source"
-                android:textSize="10sp"
-                android:fontFamily="@font/opensans_semibold"
-                textAlignment="@{model.textAlignment}"
-                app:layout_constraintBottom_toBottomOf="parent"
                 android:layout_marginBottom="@dimen/value_8dp"
+                style="@style/contentSSB"
                 android:paddingStart="@dimen/value_16dp"
-                android:paddingEnd="@dimen/value_16dp" />
+                android:paddingEnd="@dimen/value_16dp"
+                android:text="@string/home_gas_prices_source"
+                android:textColor="@{model.textColor}"
+                app:layout_constraintBottom_toBottomOf="parent" />
 
             <!-- AppBarLayout$ScrollingViewBehavior of parent needs nestedScrollingEnabled=false -->
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/home_gas_prices_recycler"
+                attachItemTouchHelper="@{model.isDragNDropActive}"
+                autobind="@{model.gasPrices}"
+                horizontalSpaceDp="@{16}"
+                itemTouchHelper="@{model.dragNDropHelper}"
+                itemsAnimationRes="@{model.itemsAnimation}"
+                layoutManager="@{model.getLayoutManager(context, homeGasPricesRecycler)}"
+                verticalSpaceDp="@{16}"
                 android:layout_width="wrap_content"
                 android:layout_height="@dimen/value_128dp"
+                android:layout_gravity="center_horizontal"
+                android:nestedScrollingEnabled="false"
+                app:layout_constraintBottom_toTopOf="@+id/home_gas_prices_update"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintRight_toRightOf="parent"
-                app:layout_constraintBottom_toTopOf="@+id/home_gas_prices_update"
-                app:layout_constraintTop_toBottomOf="@+id/open_247"
-                android:nestedScrollingEnabled="false"
-                autobind="@{model.gasPrices}"
-                layoutManager="@{model.getLayoutManager(context, homeGasPricesRecycler)}"
-                horizontalSpaceDp="@{16}"
-                verticalSpaceDp="@{16}"
-                android:layout_gravity="center_horizontal"
-                itemTouchHelper="@{model.dragNDropHelper}"
-                attachItemTouchHelper="@{model.isDragNDropActive}"
-                itemsAnimationRes="@{model.itemsAnimation}" />
+                app:layout_constraintTop_toBottomOf="@+id/open_247" />
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </LinearLayout>

@@ -10,7 +10,7 @@
     </data>
 
     <TextView
-        style="@style/AppTheme.TextAppearance.Title.H5"
+        style="?attr/textAppearanceHeadlineSmall"
         android:id="@+id/universe_header_title"
         android:layout_width="match_parent"
         android:layout_height="@dimen/value_40dp"

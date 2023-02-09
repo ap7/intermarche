@@ -32,7 +32,7 @@
                 app:srcCompat="@drawable/img_mail" />
 
             <TextView
-                style="@style/AppTheme.TextAppearance.Title.H3"
+                style="?attr/textAppearanceDisplaySmall"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
@@ -47,7 +47,7 @@
 
             <TextView
                 android:id="@+id/sign_up_success_message"
-                style="@style/AppTheme.TextAppearance.Title.H4"
+                style="?attr/textAppearanceHeadlineMedium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_24dp"

@@ -34,18 +34,15 @@
                 android:id="@+id/account_help_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/intermarche"
                 android:gravity="center"
                 android:paddingTop="@dimen/value_16dp"
                 android:text="@string/account_help_need_help"
-                android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
-                android:textStyle="bold" />
+                android:textAppearance="?attr/textAppearanceDisplaySmall" />
 
             <TextView
                 android:id="@+id/account_help_description"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/opensans"
                 android:gravity="center"
                 android:paddingTop="@dimen/value_8dp"
                 android:text="@string/account_help_contact_us" />
@@ -102,10 +99,10 @@
                 android:id="@+id/phone"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:foreground="?selectableItemBackgroundBorderless"
-                android:padding="@dimen/value_8dp"
                 android:layout_marginTop="@dimen/value_16dp"
                 android:layout_marginBottom="@dimen/value_8dp"
+                android:foreground="?selectableItemBackgroundBorderless"
+                android:padding="@dimen/value_8dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@id/guideline_vertical_75"
@@ -117,8 +114,8 @@
                     android:layout_gravity="center"
                     android:drawableTop="@drawable/ic_help_telephone"
                     android:text="@string/account_help_call_us"
-                    android:textAppearance="@style/AppTheme.TextAppearance.Red"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/buttonM"
+                    android:textColor="@color/primary" />
 
             </FrameLayout>
 
@@ -126,10 +123,10 @@
                 android:id="@+id/post"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:foreground="?selectableItemBackgroundBorderless"
-                android:padding="@dimen/value_8dp"
                 android:layout_marginTop="@dimen/value_16dp"
                 android:layout_marginBottom="@dimen/value_8dp"
+                android:foreground="?selectableItemBackgroundBorderless"
+                android:padding="@dimen/value_8dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/guideline_vertical_25"
                 app:layout_constraintStart_toStartOf="parent"
@@ -141,8 +138,8 @@
                     android:layout_gravity="center"
                     android:drawableTop="@drawable/ic_help_mail"
                     android:text="@string/account_help_message_us"
-                    android:textAppearance="@style/AppTheme.TextAppearance.Red"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/buttonM"
+                    android:textColor="@color/primary" />
 
             </FrameLayout>
 
@@ -150,10 +147,10 @@
                 android:id="@+id/form"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:foreground="?selectableItemBackgroundBorderless"
-                android:padding="@dimen/value_8dp"
                 android:layout_marginTop="@dimen/value_16dp"
                 android:layout_marginBottom="@dimen/value_8dp"
+                android:foreground="?selectableItemBackgroundBorderless"
+                android:padding="@dimen/value_8dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/guideline_vertical_75"
                 app:layout_constraintStart_toEndOf="@id/guideline_vertical_50"
@@ -165,8 +162,8 @@
                     android:layout_gravity="center"
                     android:drawableTop="@drawable/ic_form_sav"
                     android:text="@string/account_help_form"
-                    android:textAppearance="@style/AppTheme.TextAppearance.Red"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/buttonM"
+                    android:textColor="@color/primary" />
 
             </FrameLayout>
 
@@ -174,10 +171,10 @@
                 android:id="@+id/messenger"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:foreground="?selectableItemBackgroundBorderless"
-                android:padding="@dimen/value_8dp"
                 android:layout_marginTop="@dimen/value_16dp"
                 android:layout_marginBottom="@dimen/value_8dp"
+                android:foreground="?selectableItemBackgroundBorderless"
+                android:padding="@dimen/value_8dp"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toStartOf="@id/guideline_vertical_50"
                 app:layout_constraintStart_toEndOf="@id/guideline_vertical_25"
@@ -190,8 +187,8 @@
                     android:layout_gravity="center"
                     android:drawableTop="@drawable/ic_messenger_sav"
                     android:text="@string/account_help_messenger"
-                    android:textAppearance="@style/AppTheme.TextAppearance.Red"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/buttonM"
+                    android:textColor="@color/primary" />
 
             </FrameLayout>
 
@@ -217,24 +214,23 @@
                 android:drawablePadding="@dimen/value_16dp"
                 android:ellipsize="end"
                 android:text="@string/account_help_faq_title"
-                android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+                android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                app:drawableStartCompat="@drawable/ic_faq"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintRight_toRightOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintVertical_chainStyle="packed"
-                app:drawableStartCompat="@drawable/ic_faq" />
+                app:layout_constraintVertical_chainStyle="packed" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <TextView
             android:id="@+id/help_version_text"
-            style="@style/AppTheme.TextAppearence.splash.version"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="@dimen/value_8dp"
             android:layout_gravity="center"
+            android:layout_margin="@dimen/value_8dp"
             tools:text="Version 1.1.1" />
 
     </LinearLayout>

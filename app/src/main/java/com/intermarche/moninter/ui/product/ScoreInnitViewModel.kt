@@ -20,6 +20,7 @@ import androidx.databinding.ObservableFloat
 import com.bumptech.glide.Glide
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.product.QualityLabel
 import com.intermarche.moninter.domain.product.SORT_TYPE_LABELS.ALPHABETIC
@@ -45,6 +46,7 @@ import io.reactivex.schedulers.Schedulers
 import kotlin.math.roundToInt
 import timber.log.Timber
 
+@Suppress("LongParameterList", "TooManyFunctions")
 class ScoreInnitViewModel(
     val productScoreInnit: ProductScoreInnit,
     val scoreInnitType: SCORE_INNIT_TYPE,
@@ -55,7 +57,8 @@ class ScoreInnitViewModel(
     private val scoreLevelsRepository: ScoreLevelsRepository,
     val userSession: UserSession,
     private val goToPreferencesNutritionInnit: (() -> Unit)?,
-    private val goToAdditivesExplanation: (() -> Unit)?
+    private val goToAdditivesExplanation: (() -> Unit)?,
+    private val tagManager: TagManager
 ) {
     companion object {
         const val bioInnit: String = "${BuildConfig.CDN_URL}BIO.png"
@@ -101,7 +104,15 @@ class ScoreInnitViewModel(
         explanationEcoscoreClicked?.invoke()
     }
 
-    fun goToSmartConsoPreferencesClicked() {
+    fun goToSmartConsoPreferencesClicked(view: View?) {
+        view?.context?.let {
+            tagManager.tagEvent(
+                appellant = it.getString(R.string.interaction_more_info_innit),
+                eventLabel = it.getString(
+                    R.string.interaction_score_innit_perso_score_product_detail
+                )
+            )
+        }
         goToSmartConsoPreferences?.invoke()
     }
 
@@ -181,7 +192,9 @@ class ScoreInnitViewModel(
                                                 } else {
                                                     qualificationViewModels.filterIsInstance<ProductInnitQualificationViewModel>()
                                                         .forEachIndexed { index, itemViewModel ->
-                                                            itemViewModel.isVisible.set(index < intialQualificationToShow)
+                                                            itemViewModel.isVisible.set(
+                                                                index < intialQualificationToShow
+                                                            )
                                                         }
                                                 }
                                             }
@@ -307,7 +320,7 @@ fun setInnitBackgroundColor(view: ImageView, productScoreInit: ProductScoreInnit
 @BindingAdapter("resolveScoreTextColor")
 fun setScoreTextViewColor(textView: TextView, productScoreInnit: ProductScoreInnit?) {
     val scoreColor = productScoreInnit?.getScoreColor()
-        ?: ContextCompat.getColor(textView.context, R.color.grey900)
+        ?: ContextCompat.getColor(textView.context, R.color.default_text_color)
     textView.setTextColor(scoreColor)
 }
 

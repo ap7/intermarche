@@ -10,43 +10,51 @@
         android:background="@color/grey50"
         tools:showIn="@layout/store_detail_activity">
 
+        <fragment
+            android:id="@+id/store_map"
+            class="com.intermarche.moninter.ui.store.TouchableMapFragment"
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
         <Button
             android:id="@+id/store_tel"
             style="@style/AppTheme.Button.Borderless"
             visible="@{model.hasPhoneNumber}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:drawablePadding="@dimen/value_4dp"
-            android:drawableStart="@drawable/ic_phone"
-            android:paddingLeft="@dimen/value_16dp"
+            android:layout_marginStart="4dp"
             android:onClick="@{model::onPhone}"
             android:text="@{model.phoneNumber}"
+            app:icon="@drawable/ic_phone"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/store_address"
             tools:text="0101010101" />
 
         <Button
             android:id="@+id/store_cta_goto"
-            style="@style/AppTheme.Button.FABWithText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/value_16dp"
-            android:drawableTop="@drawable/ic_directions"
+            android:insetLeft="@dimen/value_0dp"
+            android:insetBottom="@dimen/value_0dp"
             android:onClick="@{model::onGoto}"
-            android:padding="@dimen/value_8dp"
             android:text="@string/store_detail_cta_goto_label"
+            app:icon="@drawable/ic_directions"
             app:layout_constraintBottom_toBottomOf="@+id/store_map"
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/store_map" />
 
         <TextView
             android:id="@+id/store_label"
-            style="@style/AppTheme.TextAppearance.Title.H4"
+            style="?attr/textAppearanceHeadlineMedium"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/value_4dp"
             android:layout_marginStart="@dimen/value_16dp"
             android:layout_marginTop="@dimen/value_12dp"
+            android:layout_marginEnd="@dimen/value_4dp"
             android:maxLines="2"
             android:text="@{model.title}"
             app:layout_constraintLeft_toLeftOf="parent"
@@ -75,26 +83,17 @@
             visible="@{model.canChoose}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/value_16dp"
-            android:layout_marginEnd="@dimen/value_16dp"
             android:layout_marginStart="@dimen/value_16dp"
+            android:layout_marginEnd="@dimen/value_16dp"
+            android:layout_marginBottom="@dimen/value_16dp"
             android:onClick="@{model::onChoose}"
-            android:paddingEnd="@dimen/value_24dp"
             android:paddingStart="@dimen/value_24dp"
+            android:paddingEnd="@dimen/value_24dp"
             android:text="@string/store_detail_cta_choose_label"
-            app:eventLabel="@{model.eventLabelChooseStore}"
-            app:eventName="@string/interaction_store_locator_detail_choose"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/store_tel" />
 
-        <fragment
-            android:id="@+id/store_map"
-            class="com.intermarche.moninter.ui.store.TouchableMapFragment"
-            android:layout_width="match_parent"
-            android:layout_height="160dp"
-            app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintRight_toRightOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <data>

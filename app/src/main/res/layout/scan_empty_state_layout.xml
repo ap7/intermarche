@@ -42,7 +42,7 @@
 
                 <TextView
                     android:id="@+id/search_terms"
-                    style="@style/AppTheme.TextAppearance.Title.H3"
+                    style="?attr/textAppearanceDisplaySmall"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
@@ -80,7 +80,7 @@
                 android:gravity="center"
                 textHtml="@{@string/search_zero_results(barCode)}"
                 android:layout_marginTop="@dimen/value_16dp"
-                android:textAppearance="@style/AppTheme.TextAppearance.Title.H4" />
+                android:textAppearance="?attr/textAppearanceHeadlineMedium" />
 
         </LinearLayout>
 

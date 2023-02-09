@@ -5,17 +5,23 @@
     tools:layout_width="match_parent"
     tools:parentTag="com.google.android.material.textfield.TextInputLayout">
 
-    <com.google.android.material.textfield.TextInputEditText
-        android:id="@+id/date_text_field"
-        style="@style/AppTheme.TextAppearance.EditText"
+    <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:clickable="true"
-        android:cursorVisible="false"
-        android:drawableEnd="@drawable/ic_calendar"
-        android:focusable="true"
-        android:importantForAccessibility="no"
-        android:maxLines="1"
-        tools:hint="@string/full_form_field_birthdate" />
+        android:layout_height="wrap_content">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/date_text_field"
+            style="@style/AppTheme.TextAppearance.EditText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:cursorVisible="false"
+            android:drawableEnd="@drawable/ic_calendar"
+            android:focusable="true"
+            android:importantForAccessibility="no"
+            android:maxLines="1"
+            tools:hint="@string/full_form_field_birthdate" />
+
+    </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
 </merge>

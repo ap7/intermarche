@@ -197,11 +197,13 @@ class StoreLocatorActivity :
         storeListLayoutManager = StoreListLayoutManager(coordinatorView).apply {
             storeListHeaderLayout = this.storeHeaderTop
             onStoreClickListener = object : OnStoreClickListener {
-                override fun onStoreChosen(store: Store) {
+                override fun onStoreChosen(store: Store, eventLabel: String, eventName: String) {
+                    tagManager.tagEvent(appellant = eventName, eventLabel)
                     saveStore(store, false)
                 }
 
-                override fun onStoreClick(store: Model) {
+                override fun onStoreClick(store: Model, eventLabel: String, eventName: String) {
+                    tagManager.tagEvent(appellant = eventName, eventLabel)
                     shouldCenterMap = false
                     storeLocatorDetailActivityLauncher.launch(
                         StoreDetailsLauncherParams(storeType, store.store)
@@ -326,7 +328,7 @@ class StoreLocatorActivity :
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.store_locator_menu, menu)
         menu.findItem(R.id.store_locator_menu_item_my_location)
-            .icon?.tint(getColorCompat(R.color.red500))
+            .icon?.tint(getColorCompat(R.color.primary))
         return super.onCreateOptionsMenu(menu)
     }
 

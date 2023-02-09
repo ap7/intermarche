@@ -10,9 +10,11 @@ import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.animation.DecelerateInterpolator
+import android.widget.Switch
 import androidx.appcompat.widget.SwitchCompat
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.lifecycle.Observer
+import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
@@ -129,7 +131,7 @@ class SmartConsoPrefencesRecapActivity :
             this,
             Observer { status ->
                 status?.let {
-                    findViewById<SwitchCompat>(R.id.optin_switcher)?.isChecked = it
+                    findViewById<MaterialSwitch>(R.id.optin_switcher)?.isChecked = it
                 }
             }
         )
@@ -164,7 +166,7 @@ class SmartConsoPrefencesRecapActivity :
                             eventLabel = getString(R.string.event_label_cancel)
                         )
                         dialogInterface.dismiss()
-                        findViewById<SwitchCompat>(R.id.optin_switcher)?.isChecked = true
+                        findViewById<MaterialSwitch>(R.id.optin_switcher)?.isChecked = true
                     }
                 }
             }
@@ -191,7 +193,7 @@ class SmartConsoPrefencesRecapActivity :
                     )
                     this.setNegativeButton(getString(R.string.cancel)) { dialogInterface, _ ->
                         dialogInterface.dismiss()
-                        findViewById<SwitchCompat>(R.id.optin_switcher)?.isChecked = true
+                        findViewById<Switch>(R.id.optin_switcher)?.isChecked = true
                     }
                     this.setPositiveButton(getString(R.string.retry)) { dialogInterface, _ ->
                         dialogInterface.dismiss()
@@ -203,7 +205,7 @@ class SmartConsoPrefencesRecapActivity :
         viewModel.updateOptinFailed.observe(
             this,
             Observer {
-                val currentCheck = findViewById<SwitchCompat>(R.id.optin_switcher)?.isChecked
+                val currentCheck = findViewById<MaterialSwitch>(R.id.optin_switcher)?.isChecked
                     ?: false
                 optinSwitchCompat.isChecked = !currentCheck
                 this.displaySnackbar(

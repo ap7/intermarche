@@ -28,7 +28,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
 
-                style="@style/AppTheme.TextAppearance.Warning"
+                style="@style/AppTheme.WarningTextAppearance"
                 android:text="@string/checkout_conflict_attention" />
 
             <TextView
@@ -51,7 +51,7 @@
             <TextView
                 android:id="@+id/labelTypeConflict"
                 android:layout_width="wrap_content"
-                style="@style/AppTheme.TextAppearance.Title.H5"
+                style="?attr/textAppearanceHeadlineSmall"
                 android:layout_height="@dimen/value_40dp"
                 android:paddingStart="@dimen/value_12dp"
                 app:layout_constraintStart_toStartOf="parent"
@@ -78,7 +78,7 @@
             android:id="@+id/horizantalSeparator"
             android:layout_width="match_parent"
             android:layout_height="@dimen/value_1dp"
-            android:background="@color/grey200"
+            android:background="@color/outline"
             app:layout_constraintBottom_toBottomOf="@+id/nbrUnavailableContainer"
 
             />

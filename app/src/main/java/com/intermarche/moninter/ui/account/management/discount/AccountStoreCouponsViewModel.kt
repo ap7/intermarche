@@ -64,9 +64,11 @@ class AccountStoreCouponsViewModel(
                     setSpan(
                         TextAppearanceSpan(
                             context,
-                            R.style.AppTheme_TextAppearance_StoreVocation
+                            R.style.AppTheme_TextAppearance
                         ),
-                        0, firstWhiteSpace, Spannable.SPAN_INCLUSIVE_EXCLUSIVE
+                        0,
+                        firstWhiteSpace,
+                        Spannable.SPAN_INCLUSIVE_EXCLUSIVE
                     )
                 }
             }
@@ -96,12 +98,12 @@ class CouponViewModel(
         }
         append(
             context.getString(wording)
-                .withAppearance(context, R.style.AppTheme_TextAppearance_Title_H4_Regular)
+                .withAppearance(context, R.style.AppTheme_TextAppearance)
         )
         append('\n')
         append(
             context.getString(R.string.account_coupon_expiration, expiration)
-                .withAppearance(context, R.style.AppTheme_TextAppearance_Legend)
+                .withAppearance(context, R.style.AppTheme_Legend)
         )
     }
 }

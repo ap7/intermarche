@@ -27,7 +27,6 @@ class RecapDeliveryViewModel(
     }
 
     private fun initPackages() {
-
         val itmMethod = chooseDeliveryUseCase.getSelectedMethod()
 
         val mkpPackages = chooseDeliveryUseCase.getPickedPackages()
@@ -40,7 +39,8 @@ class RecapDeliveryViewModel(
                     chooseDeliveryUseCase.getSelectedSlot(),
                     itmMethod.accessMode,
                     deliveryServiceProvider,
-                    ShippingExtraCostViewModel(itmMethod)
+                    ShippingExtraCostViewModel(itmMethod),
+                    tagManager = tagManager
                 )
             )
             tagManager.tagContext.updateUserDeliveryPartnerProperties(
@@ -73,7 +73,8 @@ class RecapDeliveryViewModelFactory(
 ) {
     fun supply(): RecapDeliveryViewModel {
         return RecapDeliveryViewModel(
-            chooseDeliveryUseCase, totalCommandUseCase,
+            chooseDeliveryUseCase,
+            totalCommandUseCase,
             tagManager = tagManager
         )
     }

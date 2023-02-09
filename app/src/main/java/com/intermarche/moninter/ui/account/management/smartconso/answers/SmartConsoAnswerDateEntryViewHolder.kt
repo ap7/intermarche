@@ -1,9 +1,10 @@
 package com.intermarche.moninter.ui.account.management.smartconso.answers
 
-import android.app.AlertDialog
 import android.content.Context
 import android.view.LayoutInflater
 import android.widget.NumberPicker
+import androidx.appcompat.app.AlertDialog
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestion
@@ -18,7 +19,6 @@ const val MIN_AGE = 18
 
 class SmartConsoAnswerDateEntryViewModel(
     private val question: SmartConsoPreferencesQuestion,
-    val tintColor: Int,
     private val onAnswerValueReceived: ((answerValue: String) -> Unit)?,
     override val layout: Int = R.layout.smartconso_preferences_answer_date,
     override val variable: Int = BR.model
@@ -31,7 +31,7 @@ class SmartConsoAnswerDateEntryViewModel(
     var dialog: AlertDialog? = null
 
     fun onDateButtonClicked(context: Context) {
-        val dialogBuilder = AlertDialog.Builder(context)
+        val dialogBuilder = MaterialAlertDialogBuilder(context)
         val view = LayoutInflater.from(context)
             .inflate(R.layout.smartconso_preferences_answer_date_dialog, null)
 
@@ -55,6 +55,5 @@ class SmartConsoAnswerDateEntryViewModel(
         }
         dialog = dialogBuilder.create()
         dialog?.show()
-        dialog?.getButton(AlertDialog.BUTTON_POSITIVE)?.setTextColor(tintColor)
     }
 }

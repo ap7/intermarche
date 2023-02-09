@@ -5,7 +5,6 @@ import android.text.style.ForegroundColorSpan
 import android.text.style.RelativeSizeSpan
 import android.text.style.StrikethroughSpan
 import com.google.common.truth.Truth
-import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.product.Discount
@@ -81,14 +80,16 @@ class UiCartItemTest {
     fun should_apply_color_span_to_price_when_it_is_discount() {
         // given
         val item =
-            shoppingCartItem.copy(product = shoppingCartItem.product.copy(benefits = listOf(mock())))
+            shoppingCartItem.copy(
+                product = shoppingCartItem.product.copy(benefits = listOf(mock()))
+            )
         // when
         val decoratePrice = item.decoratePrice(resources, Locale.FRANCE, currency)
         // then
         val styleSpan =
             decoratePrice.getSpans(0, decoratePrice.length, ForegroundColorSpan::class.java)
         Truth.assertThat((styleSpan[0].foregroundColor))
-            .isEqualTo(resources.getColor(R.color.red500))
+            .isEqualTo(resources.getColor(com.intermarche.moninter.design_system.R.color.primary))
     }
 
     @Test
@@ -131,7 +132,9 @@ class UiCartItemTest {
         given(discount.isDiscount).willAnswer { true }
         given(discount.unitAmount).willAnswer { 2.0 }
         val item =
-            shoppingCartItem.copy(product = shoppingCartItem.product.copy(benefits = listOf(discount)))
+            shoppingCartItem.copy(
+                product = shoppingCartItem.product.copy(benefits = listOf(discount))
+            )
         // when
         val decorateTotalPrice = item.decoratePriceBeforeDiscount(Locale.FRANCE, currency)
         // then

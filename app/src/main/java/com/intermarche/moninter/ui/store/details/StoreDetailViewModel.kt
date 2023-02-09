@@ -18,6 +18,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -45,7 +46,6 @@ import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.details.UIStoreType.BOTH
 import com.intermarche.moninter.ui.store.details.UIStoreType.ECOMMERCE
 import com.intermarche.moninter.ui.store.details.UIStoreType.PHYSICAL
-import com.intermarche.moninter.ui.widget.LoadingButton
 import io.reactivex.Maybe
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -60,6 +60,7 @@ import timber.log.Timber
 /**
  * Factory to provide dagger-context aware view models, where injected class only provides context-dependent params
  */
+@Suppress("LongParameterList")
 class StoreDetailViewModelFactory(
     private val locationSource: LocationSource,
     private val storesManager: UserStoresManager,
@@ -71,7 +72,8 @@ class StoreDetailViewModelFactory(
     private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
     private val tagContext: TagContext,
     private val shoppingCart: ShoppingCart,
-    private val usualProductsRepository: ProductSearchRepository
+    private val usualProductsRepository: ProductSearchRepository,
+    private val tagManager: TagManager
 ) {
     fun supply(store: Store, storeType: StoreType) = StoreDetailViewModel(
         locationSource,
@@ -86,7 +88,8 @@ class StoreDetailViewModelFactory(
         storeType,
         tagContext,
         shoppingCart = shoppingCart,
-        usualProductsRepository = usualProductsRepository
+        usualProductsRepository = usualProductsRepository,
+        tagManager = tagManager
     )
 }
 
@@ -109,7 +112,8 @@ class StoreDetailViewModel(
     private val shoppingCart: ShoppingCart,
     private val usualProductsRepository: ProductSearchRepository,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    private val tagManager: TagManager
 ) : ViewModel(),
     LifecycleObserver,
     ChangeStoreManager by ChangeStoreManagerImp(
@@ -212,9 +216,12 @@ class StoreDetailViewModel(
         }
     }
 
-    fun onChoose(view: View) {
-        if (view is LoadingButton) {
-            Timber.e(view.eventLabel)
+    fun onChoose(view: View?) {
+        view?.context?.let {
+            tagManager.tagEvent(
+                it.getString(R.string.interaction_store_locator_detail_choose),
+                eventLabelChooseStore
+            )
         }
         compositeDisposables += saveStore(store, storeType, force = false)
             .subscribeOn(ItmSchedulers.io())

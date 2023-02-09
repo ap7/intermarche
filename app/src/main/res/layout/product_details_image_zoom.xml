@@ -21,8 +21,8 @@
         android:id="@+id/product_image_pager_indicator"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        app:ipi_currentPageIndicatorColor="@color/red500"
-        app:ipi_pageIndicatorColor="@color/grey200"
+        app:ipi_currentPageIndicatorColor="@color/primary"
+        app:ipi_pageIndicatorColor="@color/outline"
         app:layout_constraintTop_toBottomOf="@id/product_image_pager"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

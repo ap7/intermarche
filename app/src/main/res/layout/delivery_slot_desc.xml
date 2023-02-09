@@ -13,7 +13,7 @@
         android:layout_height="@dimen/value_24dp"
         android:contentDescription="@null"
         android:layout_marginHorizontal="@dimen/value_24dp"
-        android:tint="@color/grey900"
+        android:tint="@color/default_text_color"
         app:layout_constraintBottom_toBottomOf="@id/delivery_slot_desc_content"
         app:layout_constraintEnd_toStartOf="@id/delivery_slot_desc_title"
         app:layout_constraintStart_toStartOf="parent"
@@ -27,7 +27,7 @@
         android:layout_marginEnd="@dimen/value_16dp"
         android:ellipsize="end"
         android:text="@string/delivery_drive_fragment_subtitle"
-        android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+        android:textAppearance="?attr/textAppearanceHeadlineMedium"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/delivery_slot_desc_icon"
         app:layout_constraintTop_toTopOf="parent"
@@ -57,9 +57,9 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/delivery_slot_desc_content">
 
-        <Button
+        <TextView
             android:id="@+id/delivery_slot_expand_btn"
-            style="@style/AppTheme.Button.Borderless.Toggler"
+            style="@style/Toggler"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:drawableStart="@drawable/ic_help"

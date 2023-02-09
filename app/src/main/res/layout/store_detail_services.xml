@@ -15,8 +15,8 @@
         android:layout_height="wrap_content"
         visible="@{services.isShown}">
 
-        <Button
-            style="@style/AppTheme.Button.Borderless.Toggler.bold"
+        <TextView
+            style="@style/Toggler.bold"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             totalPaddingStart="@{@dimen/value_56dp}"
@@ -24,7 +24,7 @@
             drawableStart="@{@drawable/ic_settings}"
             android:text="@string/store_detail_services_title"
             app:toggleView="@{storeServices}"
-            android:textColor="@color/grey900" />
+            android:textColor="@color/default_text_color" />
 
         <LinearLayout
             android:id="@+id/store_services"

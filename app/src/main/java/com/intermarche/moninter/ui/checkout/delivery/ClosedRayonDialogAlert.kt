@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.checkout.delivery
 import android.content.Context
 import android.os.Bundle
 import android.util.Log
+import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -49,8 +50,10 @@ class ClosedRayonDialogAlert : DialogFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
+        val contextThemeWrapper =
+            ContextThemeWrapper(activity, R.style.AppTheme)
         binding = DataBindingUtil.inflate<DeliveryBenefitWarningDialogBinding>(
-            inflater,
+            inflater.cloneInContext(contextThemeWrapper),
             R.layout.delivery_benefit_warning_dialog,
             container,
             false

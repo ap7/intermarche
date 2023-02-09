@@ -1,11 +1,9 @@
 package com.intermarche.moninter.ui.account.management.address
 
-import android.R.layout
 import android.content.Context
 import android.content.Intent
 import android.location.Geocoder
 import android.os.Bundle
-import android.widget.ArrayAdapter
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.google.android.gms.location.LocationServices
@@ -36,6 +34,7 @@ import timber.log.Timber
 /**
  * Edit user's billing address.
  */
+
 class AccountEditBillingAddressActivity :
     BaseActivity(R.layout.account_address_billing_edit_activity), OnConnectionFailedListener {
     override fun onConnectionFailed(connectionResult: ConnectionResult) {
@@ -57,9 +56,7 @@ class AccountEditBillingAddressActivity :
     private val bindings by bind<AccountAddressBillingEditActivityBinding>(
         R.id.account_address_edit
     )
-    private val autoCompleteAddressAdapter by lazy {
-        ArrayAdapter<String>(this, layout.simple_dropdown_item_1line)
-    }
+
     private val placesQueryList = mutableMapOf<String, PlaceQuery>()
 
     private var compositeDisposable = CompositeDisposable()
@@ -88,21 +85,19 @@ class AccountEditBillingAddressActivity :
                 editBillingAddressViewModelAssets = vmAssets,
                 placeSearch = placeSearch,
                 locationSource = locationSource
-            ).supply(initialAddress = it)
+            ).supply(initialAddress = it, floors = mapFloorsText())
         } ?: run {
             finish()
             return
         }
 
         bindings.model = viewModel
-        bindings.addressBillingAutoComplete.setAdapter(autoCompleteAddressAdapter)
         address_billing_auto_complete.setOnItemClickListener { parent, view, position, id ->
-            autoCompleteAddressAdapter.getItem(position)?.let { textAddress ->
-                placesQueryList[textAddress]?.let {
-                    viewModel.setSecondAddressText(it.primaryText)
-                    viewModel.newPlaceQuery(it)
-                    address_billing_auto_complete?.dismissDropDown()
-                    autoCompleteAddressAdapter.clear()
+            bindings.addressBillingAutoComplete.text.toString().let {
+                Timber.e("selection $it")
+                placesQueryList[it]?.let { placeQuery ->
+                    bindings.addressBillingAutoComplete.setText(placeQuery.primaryText, false)
+                    viewModel.newPlaceQuery(placeQuery)
                 }
             }
         }
@@ -113,13 +108,16 @@ class AccountEditBillingAddressActivity :
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .doOnSubscribe {
-                autoCompleteAddressAdapter.clear()
                 placesQueryList.clear()
             }
-            .subscribe({
-                placesQueryList[it.fullText] = it
-                autoCompleteAddressAdapter.add(it.fullText)
-                autoCompleteAddressAdapter.notifyDataSetChanged()
+            .subscribe({ queryResult ->
+                queryResult.forEach {
+                    placesQueryList[it.fullText] = it
+                }
+                bindings.addressBillingAutoComplete.setSimpleItems(
+                    queryResult.map { it.fullText }
+                        .toTypedArray()
+                )
             }, {
                 Timber.e(it.toString())
             })

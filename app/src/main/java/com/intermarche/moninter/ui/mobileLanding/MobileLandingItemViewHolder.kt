@@ -37,7 +37,7 @@ class MobileLandingItemViewHolder(
     val textColor: ObservableInt =
         ObservableInt(item.colorText?.toColor(Color.BLACK) ?: Color.BLACK)
 
-    val ctaColor: ObservableField<Int?> = ObservableField(item.color?.toColor(R.color.red500))
+    val ctaColor: ObservableField<Int?> = ObservableField(item.color?.toColor(R.color.primary))
     fun onCTAClicked() {
         onTileClicked?.invoke(item)
     }
@@ -97,7 +97,7 @@ data class MobileLandingDividerItemViewHolder(
     override val layout: Int = R.layout.mobile_landing_divder,
     override val variable: Int = BR.model,
 ) : AutobindedViewModel {
-    val color = item.style?.color?.toColor(defaultColor = R.color.grey200)
+    val color = item.style?.color?.toColor(defaultColor = R.color.outline)
 }
 
 suspend fun MobileLandingItem.setSubTextAndReplace(backgroundDispatcher: CoroutineDispatcher): String {

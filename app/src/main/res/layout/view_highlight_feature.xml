@@ -11,7 +11,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:background="@drawable/bg_highlight"
-        android:fontFamily="@font/opensans_bold"
+        style="@style/contentMB"
         android:padding="@dimen/value_8dp"
         android:textColor="@color/white"
         android:gravity="center"

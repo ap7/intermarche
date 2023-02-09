@@ -17,7 +17,7 @@
         android:orientation="vertical">
 
         <TextView
-            style="@style/AppTheme.TextAppearance.Title.H3"
+            style="?attr/textAppearanceDisplaySmall"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:drawablePadding="@dimen/value_16dp"
@@ -28,7 +28,7 @@
             android:text="@string/account_item_discount_title" />
 
         <TextView
-            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
@@ -48,7 +48,7 @@
 
             <TextView
                 android:id="@+id/account_discount_coupons"
-                style="@style/AppTheme.TextAppearance.Title.H4"
+                style="?attr/textAppearanceHeadlineMedium"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:background="?selectableItemBackground"
@@ -89,7 +89,7 @@
 
             <TextView
                 android:id="@+id/account_discount_codes"
-                style="@style/AppTheme.TextAppearance.Title.H4"
+                style="?attr/textAppearanceHeadlineMedium"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:background="?selectableItemBackground"

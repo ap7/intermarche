@@ -4,6 +4,7 @@ import android.os.Build
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.drawable
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.onboarding.Highlights.STICKERS_HIGHLIGHT_ONBOARDING
 import com.intermarche.moninter.domain.onboarding.Highlights.STICKERS_MANUAL
@@ -45,6 +46,9 @@ class StickersViewModelTest {
 
     private lateinit var viewModel: StickersViewModel
 
+    @Mock
+    private lateinit var tagManager: TagManager
+
     @Before
     fun setup() {
         ItmSchedulers.initForTests()
@@ -57,7 +61,12 @@ class StickersViewModelTest {
         // Given
         given(isHighlightShownUseCase.canShowHighlight(STICKERS_MANUAL)).willReturn(true)
         given(stickersUseCase.getOperations()).willReturn(Single.just(emptyList()))
-        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase, null)
+        viewModel = StickersViewModel(
+            isHighlightShownUseCase,
+            stickersUseCase,
+            null,
+            tagManager
+        )
 
         // When
         val res = viewModel.isShowManualOnStart
@@ -82,8 +91,15 @@ class StickersViewModelTest {
             true
         )
         given(stickersUseCase.isPilotPdv()).willReturn(Single.just(true))
-        given(stickersUseCase.getOperations()).willReturn(Single.just(listOf(Data.stickersOperation)))
-        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase, null)
+        given(stickersUseCase.getOperations()).willReturn(
+            Single.just(listOf(Data.stickersOperation))
+        )
+        viewModel = StickersViewModel(
+            isHighlightShownUseCase,
+            stickersUseCase,
+            null,
+            tagManager
+        )
 
         // When
         viewModel.hasSeenManual()
@@ -100,7 +116,12 @@ class StickersViewModelTest {
         given(stickersUseCase.getOperations()).willReturn(operations.firstOrError())
 
         // When
-        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase, null)
+        viewModel = StickersViewModel(
+            isHighlightShownUseCase,
+            stickersUseCase,
+            null,
+            tagManager
+        )
 
         // Then
         assertTrue(viewModel.stickers.value?.firstOrNull() is LoaderAutobindedViewModel)
@@ -119,7 +140,12 @@ class StickersViewModelTest {
         )
 
         // When
-        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase, null)
+        viewModel = StickersViewModel(
+            isHighlightShownUseCase,
+            stickersUseCase,
+            null,
+            tagManager
+        )
 
         // Then
         val res = viewModel.stickers.value as List<StickersItemViewModel>
@@ -133,7 +159,12 @@ class StickersViewModelTest {
         given(stickersUseCase.getOperations()).willReturn(Single.just(emptyList()))
 
         // When
-        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase, null)
+        viewModel = StickersViewModel(
+            isHighlightShownUseCase,
+            stickersUseCase,
+            null,
+            tagManager
+        )
 
         // Then
         val res = viewModel.stickers.value?.firstOrNull() as EmptyStateViewModel
@@ -149,7 +180,12 @@ class StickersViewModelTest {
         given(stickersUseCase.getOperations()).willReturn(Single.error(Exception("test")))
 
         // When
-        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase, null)
+        viewModel = StickersViewModel(
+            isHighlightShownUseCase,
+            stickersUseCase,
+            null,
+            tagManager
+        )
 
         // Then
         val res = viewModel.stickers.value?.firstOrNull() as EmptyStateViewModel
@@ -173,7 +209,8 @@ class StickersViewModelTest {
         )
 
         // When
-        viewModel = StickersViewModel(isHighlightShownUseCase, stickersUseCase, operationCode)
+        viewModel =
+            StickersViewModel(isHighlightShownUseCase, stickersUseCase, operationCode, tagManager)
 
         // Then
         val res = viewModel.stickers.value as List<StickersItemViewModel>

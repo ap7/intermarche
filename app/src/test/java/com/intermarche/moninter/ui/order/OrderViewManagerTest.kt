@@ -39,7 +39,7 @@ class OrderViewManagerTest {
             data.domain.orders[0],
             orderNumber = "orderNumber",
             statusLabel = "Confirmée",
-            statusColorRes = resources.getColor(R.color.orange500),
+            statusColorRes = resources.getColor(com.intermarche.moninter.design_system.R.color.warning_color),
             pickUpDateTime = "Lundi 06/03/2017 à 10:00",
             accessModeLabel = "Drive",
             accessModeImageRes = R.drawable.ic_drive,

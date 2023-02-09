@@ -14,7 +14,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/value_16dp"
-        android:fontFamily="@font/opensans_regular"
         android:onClick="@{() -> model.onClick()}"
         android:text="@{model.faqAnswer.value}"
         android:textColor="@{model.getTextColor(context)}" />

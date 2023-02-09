@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="ConstanceTheme" parent="Theme.Material3.Light.NoActionBar">
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+
+        <!-- Customize your theme here. -->
+        <item name="textAppearanceBodySmall">@style/contentSR</item>
+        <item name="textAppearanceBodyMedium">@style/contentMR</item>
+        <item name="textAppearanceButton">@style/buttonM</item>
+        <item name="textAppearanceBodyLarge">@style/contentLR</item>
+
+        <item name="textAppearanceHeadlineSmall">@style/contentMB</item>
+        <item name="textAppearanceHeadlineMedium">@style/subtitleB</item>
+
+        <item name="textAppearanceDisplayMedium">@style/title1</item>
+        <item name="textAppearanceDisplaySmall">@style/title2</item>
+        <item name="textAppearanceDisplayLarge">@style/display</item>
+
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorSecondary">@color/primary</item>
+        <item name="colorPrimaryContainer">@color/primary</item>
+        <item name="colorOnPrimaryContainer">@color/white</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorError">@color/error</item>
+        <item name="colorOnError">@color/white</item>
+        <item name="colorSurfaceInverse">@color/default_text_color</item>
+        <item name="colorOnSurfaceInverse">@color/white</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/default_text_color</item>
+        <item name="colorOnBackground">@color/default_text_color</item>
+        <item name="colorContainer">@color/white</item>
+        <item name="colorSurfaceVariant">@color/white</item>
+        <item name="colorOnSurfaceVariant">@color/default_text_color</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="elevationOverlayColor">@color/white</item>
+
+        <item name="android:autofilledHighlight" tools:targetApi="26">@color/shade_black_04</item>
+
+        <item name="colorPrimaryDark">@color/default_text_color</item>
+        <item name="android:navigationBarColor">@color/grey700</item>
+
+        <item name="materialButtonStyle">@style/ItmFieldButton</item>
+        <item name="borderlessButtonStyle">@style/ItmTextButton</item>
+
+
+        <item name="shapeAppearanceSmallComponent">@style/buttonShape</item>
+        <item name="shapeAppearanceMediumComponent">@style/ConstanceTheme.shapeDialog</item>
+        <item name="shapeAppearanceCornerExtraSmall">
+            @style/ConstanceTheme.shapeAppearanceCornerExtraSmall
+        </item>
+        <item name="actionMenuTextAppearance">@style/buttonM</item>
+        <item name="textInputOutlinedStyle">@style/ItmInputLayoutStyle</item>
+        <item name="textInputFilledStyle">@style/ItmInputFilledBoxLayoutStyle</item>
+
+        <item name="materialSwitchStyle">@style/ConstanceSwitch</item>
+        <item name="checkboxStyle">@style/ConstanceCheckbox</item>
+        <item name="radioButtonStyle">@style/ConstanceRadioButton</item>
+        <item name="trackThickness">2dp</item>
+        <item name="floatingActionButtonStyle">@style/ConstanceTheme.fab</item>
+
+    </style>
+
+    <style name="ConstanceTheme.shapeAppearanceCornerExtraSmall" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">8dp</item>
+    </style>
+
+    <style name="ConstanceTheme.shapeDialog">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">8dp</item>
+    </style>
+
+
+    <style name="ConstanceSwitch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="materialThemeOverlay">@style/ThemeOverlay.App.CompoundButton</item>
+    </style>
+
+    <style name="ConstanceCheckbox" parent="Widget.Material3.CompoundButton.CheckBox">
+        <item name="materialThemeOverlay">@style/ThemeOverlay.App.CompoundButton</item>
+    </style>
+
+    <style name="ConstanceRadioButton" parent="Widget.Material3.CompoundButton.RadioButton">
+        <item name="materialThemeOverlay">@style/ThemeOverlay.App.CompoundButton</item>
+    </style>
+
+    <style name="ThemeOverlay.App.CompoundButton" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimary">@color/positive_color</item>
+        <item name="colorOnPrimaryContainer">@color/white</item>
+        <item name="colorSurfaceVariant">@color/grey100</item>
+        <item name="colorOnSurfaceVariant">@color/white</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="textAppearanceBodyMedium">@style/contentMR</item>
+
+    </style>
+</resources>

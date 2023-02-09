@@ -21,7 +21,7 @@
 
     <TextView
         android:id="@+id/order_detail_code"
-        style="@style/AppTheme.TextAppearance.Title.H3"
+        style="?attr/textAppearanceDisplaySmall"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/value_4dp"

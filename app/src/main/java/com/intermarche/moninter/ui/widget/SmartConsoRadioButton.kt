@@ -28,7 +28,7 @@ class SmartConsoRadioButton @JvmOverloads constructor(
     var excludesOthers = true
     var exclusionGroup: Int = 0
 
-    private var defaultColorTint = ContextCompat.getColor(context, R.color.grey200)
+    private var defaultColorTint = ContextCompat.getColor(context, R.color.outline)
     private var defaultSelectedColorTint = ContextCompat.getColor(context, R.color.grey700)
     private var defaultUnselectedColorTint =
         ContextCompat.getColor(context, android.R.color.transparent)

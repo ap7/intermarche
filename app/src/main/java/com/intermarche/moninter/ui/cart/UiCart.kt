@@ -115,14 +115,14 @@ enum class ConflictItemType(val readOnly: Boolean) {
 }
 
 fun BenefitItemView.toValueColorRes() = when (this.benefitType) {
-    CARD_BENEFIT -> if (this.isCardEnabled) R.color.conifer500 else R.color.grey400
-    DISCOUNT -> R.color.red500
+    CARD_BENEFIT -> if (this.isCardEnabled) R.color.loyalty_color else R.color.grey400
+    DISCOUNT -> R.color.primary
     COLLECTOR -> R.color.text_strong
 }
 
 fun BenefitItemView.toLibelleColorRes() = when (this.benefitType) {
-    CARD_BENEFIT -> if (this.isCardEnabled) R.color.grey900 else R.color.grey400
-    DISCOUNT, COLLECTOR -> R.color.grey900
+    CARD_BENEFIT -> if (this.isCardEnabled) R.color.default_text_color else R.color.grey400
+    DISCOUNT, COLLECTOR -> R.color.default_text_color
 }
 
 fun BenefitItemView.toValueFormat() = when (this.benefitType) {
@@ -131,8 +131,8 @@ fun BenefitItemView.toValueFormat() = when (this.benefitType) {
 }
 
 fun BenefitItemView.pictoTint() = when (this.benefitType) {
-    CARD_BENEFIT -> if (this.isCardEnabled) R.color.conifer500 else R.color.grey400
-    DISCOUNT -> R.color.red500
+    CARD_BENEFIT -> if (this.isCardEnabled) R.color.loyalty_color else R.color.grey400
+    DISCOUNT -> R.color.primary
     COLLECTOR -> R.color.transparent
 }
 

@@ -16,7 +16,7 @@
         shoppingCartInfo="@{model}"
         android:layout_width="@dimen/width_shooping_cart_toolbar"
         android:layout_height="@dimen/value_56dp"
-        android:background="@color/red500"
+        android:background="@color/primary"
         android:foreground="?selectableItemBackground"
         tools:context=".ui.home.HomeActivity">
 

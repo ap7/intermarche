@@ -11,7 +11,7 @@
 
     <TextView
         android:id="@+id/loyalty_reminder_contents"
-        style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/orange50"

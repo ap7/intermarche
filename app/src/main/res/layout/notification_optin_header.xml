@@ -39,24 +39,21 @@
 
         <TextView
             android:id="@+id/notification_optin_header_title"
+            style="@style/contentMB"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_8dp"
-            android:fontFamily="@font/opensans"
-            android:textStyle="bold"
             android:gravity="start"
             android:maxLines="1"
             android:paddingStart="@dimen/value_8dp"
             android:paddingEnd="@dimen/value_8dp"
             android:text="@string/notification_header_title"
-            android:textSize="13sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/notification_header_info"
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/notification_optin_header_msg"
-            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_8dp"
@@ -69,19 +66,17 @@
             app:layout_constraintStart_toStartOf="@+id/notification_optin_header_title"
             app:layout_constraintTop_toBottomOf="@id/notification_optin_header_title" />
 
-        <TextView
+        <Button
             android:id="@+id/notification_optin_header_activate_btn"
-            android:layout_width="0dp"
+            style="@style/ItmTextButton"
+            android:layout_width="wrap_content"
             android:layout_height="@dimen/min_touch"
-            android:fontFamily="@font/opensans"
-            android:textStyle="bold"
             android:foreground="?selectableItemBackground"
             android:gravity="center_vertical"
             android:onClick="@{()->model.onEnableClicked()}"
             android:paddingStart="@dimen/value_8dp"
             android:paddingEnd="@dimen/value_8dp"
             android:text="@string/notification_header_cta"
-            app:layout_constraintEnd_toEndOf="parent"
             android:textColor="@color/color_accent_state_list"
             app:layout_constraintStart_toStartOf="@+id/notification_optin_header_msg"
             app:layout_constraintTop_toBottomOf="@id/notification_optin_header_msg" />

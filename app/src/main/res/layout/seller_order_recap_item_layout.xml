@@ -4,217 +4,236 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-        <variable name="model"
+
+        <variable
+            name="model"
             type="com.intermarche.moninter.ui.checkout.orderrecap.SellerOrderRecapViewHolder" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:paddingStart="@dimen/zero"
         android:paddingTop="@dimen/value_12dp"
-        android:paddingBottom="@dimen/value_12dp"
         android:paddingEnd="@dimen/value_12dp"
-        android:paddingStart="@dimen/zero">
+        android:paddingBottom="@dimen/value_12dp">
 
         <Button
-            style="@style/AppTheme.Button.Borderless.Toggler"
+            android:id="@+id/toggle_button"
+            style="@style/Toggler"
+            android:textAppearance="@style/subtitleB"
+            drawableLeft="@{@drawable/semi_circle_red}"
             toggleView="@{sellerOrderRecapContainer}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:paddingStart="@dimen/zero"
             android:paddingEnd="@dimen/zero"
-            drawableLeft="@{@drawable/semi_circle_red}"
-            android:fontFamily="@font/intermarche"
-            android:id="@+id/toggle_button"
-            android:layout_height="wrap_content"
-            android:layout_width="match_parent"
             android:text="@{@string/op_cart_header_title(model.cartSeller.name)}"
-            android:textSize="@dimen/value_16sp"
-            android:textStyle="bold"
+            app:layout_constraintTop_toTopOf="parent"
             tools:drawableStart="@drawable/semi_circle_red"
-            tools:text="Ma livraison Intermarché"
-            app:layout_constraintTop_toTopOf="parent" />
+            tools:text="Ma livraison Intermarché" />
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/seller_order_recap_container"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            app:layout_constraintTop_toBottomOf="@+id/toggle_button"
+            android:paddingStart="@dimen/value_32dp"
+            android:paddingEnd="@dimen/zero"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            android:paddingStart="@dimen/value_32dp"
-            android:paddingEnd="@dimen/zero">
+            app:layout_constraintTop_toBottomOf="@+id/toggle_button">
 
             <ImageView
                 android:id="@+id/ic_order_number"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:src="@drawable/ic_content_facture"
                 android:layout_marginTop="@dimen/value_16dp"
+                android:src="@drawable/ic_content_facture"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
                 android:id="@+id/order_number"
-                style="@style/AppTheme.TextAppearance.Title.H4.Bold"
+                style="?attr/textAppearanceHeadlineMedium"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/value_8dp"
+                android:text="@{@string/order_recap_number(model.transactionId)}"
+                app:layout_constraintBottom_toBottomOf="@+id/ic_order_number"
                 app:layout_constraintStart_toEndOf="@+id/ic_order_number"
                 app:layout_constraintTop_toTopOf="@+id/ic_order_number"
-                app:layout_constraintBottom_toBottomOf="@+id/ic_order_number"
-                android:text="@{@string/order_recap_number(model.transactionId)}"
                 tools:text="N°12348374" />
 
 
             <TextView
                 android:id="@+id/order_status"
-                style="@style/AppTheme.TextAppearance.Title.H4.Bold"
-                android:textColor="@{model.orderSuccessful ? @color/green500 : @color/red500}"
+                style="?attr/textAppearanceHeadlineMedium"
+                textRes="@{model.orderStatusTextRes}"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:layout_constraintEnd_toEndOf="parent"
+                android:textColor="@{model.orderSuccessful ? @color/positive_color : @color/primary}"
                 app:layout_constraintBottom_toBottomOf="@+id/order_number"
-                textRes="@{model.orderStatusTextRes}"
+                app:layout_constraintEnd_toEndOf="parent"
                 tools:text="validée"
-                tools:textColor="@color/green500" />
+                tools:textColor="@color/positive_color" />
+
             <TableLayout
                 android:id="@+id/order_balance_details"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
                 android:shrinkColumns="0"
                 android:stretchColumns="0"
-                android:layout_marginTop="8dp"
-                app:layout_constraintStart_toStartOf="@+id/order_number"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/order_number"
-                >
-                <TableRow
-                    android:layout_marginBottom="@dimen/value_4dp">
-                    <TextView
-                        style="@style/AppTheme.TextAppearance.Black"
-                        textRes="@{model.itemsCountRes}"
-                        textArgs="@{model.itemsCountArg}"
-                        tools:text="Total articles (41)"
-                        />
-                    <TextView
-                        android:gravity="end"
-                        tools:text="189,90 €"
-                        android:text="@{model.totalItemAmount}" />
-                </TableRow>
-                <TableRow
-                    android:layout_marginBottom="@dimen/value_4dp"
-                    visible="@{model.hasPreparationFees}">
+                app:layout_constraintStart_toStartOf="@+id/order_number"
+                app:layout_constraintTop_toBottomOf="@+id/order_number">
+
+                <TableRow android:layout_marginBottom="@dimen/value_4dp">
 
                     <TextView
-                        style="@style/AppTheme.TextAppearance.Black"
+                        textArgs="@{model.itemsCountArg}"
+                        textRes="@{model.itemsCountRes}"
+                        tools:text="Total articles (41)" />
+
+                    <TextView
+                        android:gravity="end"
+                        android:text="@{model.totalItemAmount}"
+                        tools:text="189,90 €" />
+                </TableRow>
+
+                <TableRow
+                    visible="@{model.hasPreparationFees}"
+                    android:layout_marginBottom="@dimen/value_4dp">
+
+                    <TextView
                         android:text="@string/payment_fees_preparation" />
 
                     <TextView
                         android:gravity="end"
-                        tools:text="189,90 €"
+                        android:text="@{model.getPreparationFeeAmount(context)}"
                         android:textColor="@{model.getPreparationTextColor(context, true)}"
-                        android:text="@{model.getPreparationFeeAmount(context)}" />
+                        tools:text="189,90 €" />
                 </TableRow>
+
                 <TableRow
-                    android:layout_marginBottom="@dimen/value_4dp"
-                    visible="@{model.hasDeliveryFees}">
+                    visible="@{model.hasDeliveryFees}"
+                    android:layout_marginBottom="@dimen/value_4dp">
 
                     <TextView
-                        style="@style/AppTheme.TextAppearance.Black"
                         android:text="@string/checkout_footer_shippingcost" />
 
                     <TextView
                         android:gravity="end"
-                        tools:text="327,90 €"
+                        android:text="@{model.getDeliveryFeeAmount(context)}"
                         android:textColor="@{model.getDeliveryFeeTextColor(context, true)}"
-                        android:text="@{model.getDeliveryFeeAmount(context)}" />
+                        tools:text="327,90 €" />
                 </TableRow>
+
                 <TableRow
-                    android:layout_marginBottom="@dimen/value_4dp"
-                    visible="@{model.hasFloorFees}">
+                    visible="@{model.hasFloorFees}"
+                    android:layout_marginBottom="@dimen/value_4dp">
+
                     <TextView
-                        style="@style/AppTheme.TextAppearance.Black"
                         android:text="@string/checkout_footer_hoosingcost" />
+
                     <TextView
                         android:gravity="end"
-                        tools:text="9,90 €"
-                        android:text="@{model.housingExtraCost}" />
+                        android:text="@{model.housingExtraCost}"
+                        tools:text="9,90 €" />
                 </TableRow>
+
                 <TableRow
-                    android:layout_marginBottom="@dimen/value_4dp"
-                    visible="@{model.hasLiquidFees}">
+                    visible="@{model.hasLiquidFees}"
+                    android:layout_marginBottom="@dimen/value_4dp">
+
                     <TextView
-                        style="@style/AppTheme.TextAppearance.Black"
                         android:text="@string/checkout_footer_volumecost" />
+
                     <TextView
                         android:gravity="end"
-                        tools:text="12,90 €"
-                        android:text="@{model.volumeExtraCost}" />
+                        android:text="@{model.volumeExtraCost}"
+                        tools:text="12,90 €" />
                 </TableRow>
+
                 <TableRow
                     visible="@{model.hasCoupon}"
                     android:layout_marginBottom="@dimen/value_4dp">
+
                     <TextView android:text="@string/checkout_footer_voucher" />
+
                     <TextView
                         style="@style/AppTheme.TextAppearance.Reduction"
                         android:gravity="end"
-                        tools:text="-7 €"
-                        android:text="@{model.couponDiscount}" />
+                        android:text="@{model.couponDiscount}"
+                        tools:text="-7 €" />
                 </TableRow>
+
                 <TableRow
                     visible="@{model.hasDiscount}"
                     android:layout_marginBottom="@dimen/value_4dp">
+
                     <TextView android:text="@string/checkout_footer_discount" />
+
                     <TextView
                         style="@style/AppTheme.TextAppearance.Reduction"
                         android:gravity="end"
-                        tools:text="-5 €"
-                        android:text="@{model.discount}" />
+                        android:text="@{model.discount}"
+                        tools:text="-5 €" />
                 </TableRow>
+
                 <TableRow
                     visible="@{model.hasLoyaltyCashback}"
                     android:layout_marginBottom="@dimen/value_4dp">
+
                     <TextView android:text="@string/checkout_footer_cashback" />
+
                     <TextView
                         style="@style/AppTheme.TextAppearance.Reduction"
                         android:gravity="end"
-                        tools:text="-8 €"
-                        android:text="@{model.loyaltyCashback}" />
+                        android:text="@{model.loyaltyCashback}"
+                        tools:text="-8 €" />
                 </TableRow>
+
                 <TableRow
                     visible="@{model.hasBri}"
                     android:layout_marginBottom="@dimen/value_4dp">
+
                     <TextView android:text="@string/checkout_footer_savings" />
+
                     <TextView
                         style="@style/AppTheme.TextAppearance.Reduction"
                         android:gravity="end"
-                        tools:text="-8.00 €"
-                        android:text="@{model.briAmount}" />
+                        android:text="@{model.briAmount}"
+                        tools:text="-8.00 €" />
                 </TableRow>
 
 
-                <TableRow android:layout_marginTop="@dimen/value_8dp" android:layout_marginBottom="@dimen/value_8dp">
+                <TableRow
+                    android:layout_marginTop="@dimen/value_8dp"
+                    android:layout_marginBottom="@dimen/value_8dp">
+
                     <LinearLayout
-                        android:layout_height="wrap_content"
                         android:layout_width="wrap_content"
-                        >
+                        android:layout_height="wrap_content">
+
                         <TextView
-                            android:layout_height="wrap_content"
+                            style="@style/contentLB"
                             android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
                             android:layout_marginEnd="4dp"
-                            style="@style/AppTheme.TextAppearance.Title.H3.OpenSansBold"
                             android:text="@string/checkout_footer_total_expanded" />
+
                         <TextView
-                            android:layout_height="wrap_content"
                             android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
                             android:text="@string/checkout_footer_include_tva"
                             android:textColor="@color/grey600"
-                            android:textSize="12sp"
-                            />
+                            style="@style/contentSR" />
                     </LinearLayout>
 
                     <TextView
+                        style="@style/contentLB"
                         android:gravity="end"
-                        style="@style/AppTheme.TextAppearance.Title.H3.OpenSansBold"
                         android:text="@{model.paidAmount}"
                         tools:text="89,90 €" />
                 </TableRow>
@@ -225,10 +244,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_marginTop="@dimen/value_8dp"
-                app:layout_constraintTop_toBottomOf="@+id/order_balance_details"
-                app:layout_constraintStart_toStartOf="@+id/ic_order_number"
+                android:orientation="vertical"
                 app:layout_constraintEnd_toEndOf="parent"
-                android:orientation="vertical" />
+                app:layout_constraintStart_toStartOf="@+id/ic_order_number"
+                app:layout_constraintTop_toBottomOf="@+id/order_balance_details" />
 
 
         </androidx.constraintlayout.widget.ConstraintLayout>

@@ -24,7 +24,7 @@
         android:paddingStart="@dimen/value_12dp"
         android:text="@string/store_locator_access_mode"
         android:textAppearance="@style/AppTheme.TextAppearance.Grey.Bold"
-        android:textSize="11sp"
+        android:textSize="12sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/store_locator_header_top" />
 

@@ -35,7 +35,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:text="@string/label_search_product"
-            android:textAppearance="@style/AppTheme.TextAppearance.hintSearchHome"
+            android:textColor="@color/grey400"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toEndOf="@id/toolbar_search"
             app:layout_constraintTop_toTopOf="parent" />

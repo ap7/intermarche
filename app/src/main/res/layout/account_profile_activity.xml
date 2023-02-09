@@ -22,17 +22,23 @@
 
             <!-- Gender -->
 
-            <com.intermarche.moninter.ui.shared.views.OptionalSpinner
-                android:id="@+id/account_profil_gender_autocomplete"
-                style="@style/AppTheme.TextAppearance.EditText"
+            <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+                style="@style/ItmDropDown"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/form_vertical_margin"
-                android:hint="@string/account_profile_gender"
-                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:hint="@string/full_form_field_gender"
+                android:layout_marginTop="@dimen/form_field_vertical_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
-                app:isRequired="true" />
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                app:isRequired="true">
 
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/account_profil_gender_autocomplete"
+                    android:inputType="none" />
+
+            </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
             <!-- First name -->
             <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
@@ -40,10 +46,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/form_field_vertical_margin"
-                android:paddingEnd="@dimen/form_horizontal_margin"
-                android:paddingStart="@dimen/form_horizontal_margin"
                 android:enabled="false"
-                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+
                 app:isRequired="true">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -62,10 +68,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/form_field_vertical_margin"
-                android:paddingEnd="@dimen/form_horizontal_margin"
-                android:paddingStart="@dimen/form_horizontal_margin"
                 android:enabled="false"
-                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                android:paddingEnd="@dimen/form_horizontal_margin"
                 app:isRequired="true">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -101,9 +106,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/form_field_vertical_margin"
-                android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
-                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend">
+                android:paddingEnd="@dimen/form_horizontal_margin">
 
                 <com.google.android.material.textfield.TextInputEditText
                     style="@style/AppTheme.TextAppearance.EditText"
@@ -123,9 +127,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/form_field_vertical_margin"
-                android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
-                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend">
+                android:paddingEnd="@dimen/form_horizontal_margin">
 
                 <com.google.android.material.textfield.TextInputEditText
                     style="@style/AppTheme.TextAppearance.EditText"
@@ -144,9 +147,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/form_field_vertical_margin"
-                android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
-                app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+
                 app:isRequired="true">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -165,10 +168,10 @@
                 android:id="@+id/account_profil_save"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/form_vertical_margin"
-                android:layout_marginEnd="@dimen/form_horizontal_margin"
                 android:layout_marginStart="@dimen/form_horizontal_margin"
                 android:layout_marginTop="@dimen/form_vertical_margin"
+                android:layout_marginEnd="@dimen/form_horizontal_margin"
+                android:layout_marginBottom="@dimen/form_vertical_margin"
                 android:text="@string/account_profile_cta"
                 android:visibility="gone"
                 tools:visibility="visible" />

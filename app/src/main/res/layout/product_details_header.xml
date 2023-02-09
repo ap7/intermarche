@@ -31,10 +31,10 @@
             visible="@{model.productCellRedesignEnabled}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/value_8dp"
-            android:layout_marginEnd="@dimen/value_8dp"
-            android:layout_marginTop="@dimen/value_8dp"
             android:layout_marginHorizontal="@dimen/value_8dp"
+            android:layout_marginStart="@dimen/value_8dp"
+            android:layout_marginTop="@dimen/value_8dp"
+            android:layout_marginEnd="@dimen/value_8dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -74,28 +74,28 @@
 
         <ImageView
             android:id="@+id/add_product_to_list_button"
+            visible="@{model.isAddToListVisible}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_margin="@dimen/value_16dp"
             android:clickable="true"
             android:contentDescription="@string/product_details_add_to_list_image_content_description"
             android:focusable="true"
             android:foreground="?android:attr/selectableItemBackground"
-            android:src="@drawable/ic_add_to_list"
             android:onClick="@{() -> model.onAddToListCLickListener()}"
-            android:layout_margin="@dimen/value_16dp"
-            visible="@{model.isAddToListVisible}"
+            android:src="@drawable/ic_add_to_list"
             app:layout_constraintEnd_toEndOf="@id/product_image_pager"
             app:layout_constraintTop_toTopOf="@id/product_image_pager" />
 
         <com.pixelcan.inkpageindicator.InkPageIndicator
             android:id="@+id/product_image_pager_indicator"
-            android:layout_width="0dp"
-            android:layout_marginHorizontal="@dimen/value_16dp"
-            android:layout_height="wrap_content"
-            android:padding="@dimen/value_8dp"
             visible="@{model.imageUrls.size() > 1}"
-            app:ipi_currentPageIndicatorColor="@color/red500"
-            app:ipi_pageIndicatorColor="@color/grey200"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/value_16dp"
+            android:padding="@dimen/value_8dp"
+            app:ipi_currentPageIndicatorColor="@color/primary"
+            app:ipi_pageIndicatorColor="@color/outline"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/product_image_pager" />
@@ -134,9 +134,9 @@
             android:layout_height="wrap_content"
             android:background="@color/grey50"
             android:gravity="center"
+            android:orientation="horizontal"
             android:paddingTop="@dimen/value_16dp"
             android:paddingBottom="@dimen/value_16dp"
-            android:orientation="horizontal"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/product_image_pager_indicator">
@@ -146,14 +146,14 @@
                 visible="@{modelInnit.productScoreInnit!=null}"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/value_16dp"
+                android:layout_marginEnd="@dimen/value_16dp"
                 android:background="@drawable/score_init_product_item_background"
                 android:onClick="@{() -> model.onInnitTopClicked()}"
                 android:orientation="vertical"
                 app:layout_constraintBottom_toBottomOf="@+id/product_details_nutrition_level_image"
                 app:layout_constraintEnd_toStartOf="@+id/product_details_nutrition_level_image"
                 app:layout_constraintHorizontal_chainStyle="packed"
-                android:layout_marginStart="@dimen/value_16dp"
-                android:layout_marginEnd="@dimen/value_16dp"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="@+id/product_details_nutrition_level_image">
 
@@ -182,13 +182,12 @@
 
                 <TextView
                     android:id="@+id/textView13"
+                    style="@style/contentLSB"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/opensans_semibold"
                     android:gravity="center"
                     android:text="@{modelInnit.scoreFormatted}"
                     android:textColor="@color/white"
-                    android:textSize="16sp"
                     app:layout_constraintBottom_toTopOf="@id/divider_score"
                     app:layout_constraintLeft_toLeftOf="@id/image_circle"
                     app:layout_constraintRight_toRightOf="@id/image_circle"
@@ -196,13 +195,12 @@
 
                 <TextView
                     android:id="@+id/text_score_bot"
+                    style="@style/contentSSB"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/opensans_semibold"
                     android:gravity="center"
                     android:text="100"
                     android:textColor="@color/white"
-                    android:textSize="12sp"
                     app:layout_constraintLeft_toLeftOf="@id/image_circle"
                     app:layout_constraintRight_toRightOf="@id/image_circle"
                     app:layout_constraintTop_toBottomOf="@id/divider_score" />
@@ -254,46 +252,46 @@
                 visible="@{modelInnit.ecoScoreVisibility}"
                 android:layout_width="@dimen/score_image_width"
                 android:layout_height="@dimen/score_image_height"
+                android:layout_marginStart="@dimen/value_16dp"
+                android:layout_marginEnd="@dimen/value_16dp"
                 android:onClick="@{() -> model.onEcoscoreTopClicked()}"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/product_details_nutrition_level_image"
-                app:layout_constraintTop_toTopOf="parent"
-                android:layout_marginStart="@dimen/value_16dp"
-                android:layout_marginEnd="@dimen/value_16dp" />
+                app:layout_constraintTop_toTopOf="parent" />
         </androidx.constraintlayout.widget.ConstraintLayout>
 
         <LinearLayout
+            android:id="@+id/no_alimentary_legal_mention_container"
+            animated="@{true}"
+            visible="@{model.isNoAlimentaryLegalMentionVisible()}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/no_alimentary_legal_mention_container"
+            android:background="@color/grey50"
+            android:gravity="center"
             android:orientation="horizontal"
+            android:paddingVertical="@dimen/value_16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/container_scores"
-            android:background="@color/grey50"
-            android:paddingVertical="@dimen/value_16dp"
-            visible="@{model.isNoAlimentaryLegalMentionVisible()}"
-            animated="@{true}"
-            android:gravity="center">
+            app:layout_constraintTop_toBottomOf="@id/container_scores">
 
             <ImageView
                 style="@style/no_alimentary_legal_mention_image_style"
-                visible="@{model.imageUrlEnergyClass!=null}"
                 imageUrl="@{model.imageUrlEnergyClass}"
+                visible="@{model.imageUrlEnergyClass!=null}"
                 android:layout_marginEnd="@dimen/value_8dp" />
 
             <ImageView
                 style="@style/no_alimentary_legal_mention_image_style"
-                visible="@{model.imageUrlRepairIndex!=null}"
                 imageUrl="@{model.imageUrlRepairIndex}"
+                visible="@{model.imageUrlRepairIndex!=null}"
                 android:layout_marginStart="8dp" />
         </LinearLayout>
 
 
         <TextView
             android:id="@+id/product_details_brand"
-            style="@style/AppTheme.TextAppearance.Title.H3"
+            style="?attr/textAppearanceDisplaySmall"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/value_16dp"
@@ -309,9 +307,9 @@
             android:id="@+id/product_details_name"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/value_16dp"
             android:text="@{model.description}"
             app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginHorizontal="@dimen/value_16dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/product_details_brand"
             tools:text="Lait demi-écrémé stérilisé UHT origine France" />
@@ -320,8 +318,8 @@
             android:id="@+id/product_details_conditioning"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="@{model.conditioning}"
             android:layout_marginHorizontal="@dimen/value_16dp"
+            android:text="@{model.conditioning}"
             android:transitionName="@string/shared_elt_conditioning"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -331,9 +329,9 @@
         <TextView
             android:id="@+id/market_place_state"
             visible="@{model.isMarketPlace}"
-            android:layout_marginHorizontal="@dimen/value_16dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/value_16dp"
             android:text="@{model.state}"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/product_details_conditioning"
@@ -354,17 +352,17 @@
 
 
         <LinearLayout
+            android:id="@+id/quality_pictos"
             autobind="@{model.qualityPictogramItemViewModel}"
             layoutWeightSum="@{model.layoutWeightSum}"
             visible="@{model.visibilityPictos}"
             whenNotVisible='"invisible"'
             android:layout_width="0dp"
-            android:layout_marginHorizontal="@dimen/value_8dp"
             android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/value_8dp"
             android:orientation="horizontal"
             android:paddingTop="@dimen/value_8dp"
             android:paddingBottom="@dimen/value_8dp"
-            android:id="@+id/quality_pictos"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/market_place_state"
@@ -373,23 +371,23 @@
         </LinearLayout>
 
         <TextView
+            android:id="@+id/product_details_origin"
+            style="@style/contentLR"
+            visible="@{model.productOriginVisible}"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            style="@style/TextAppearance.ContentLR"
-            android:text="@{model.productOrigin}"
-            visible="@{model.productOriginVisible}"
             android:layout_marginTop="@dimen/value_8dp"
-            android:id="@+id/product_details_origin"
+            android:text="@{model.productOrigin}"
             app:layout_constraintEnd_toEndOf="@+id/product_details_brand"
-            app:layout_constraintTop_toBottomOf="@id/quality_pictos"
-            app:layout_constraintStart_toStartOf="@+id/product_details_brand" />
+            app:layout_constraintStart_toStartOf="@+id/product_details_brand"
+            app:layout_constraintTop_toBottomOf="@id/quality_pictos" />
 
         <androidx.compose.ui.platform.ComposeView
-            app:layout_constraintTop_toBottomOf="@id/product_details_origin"
-            app:layout_constraintBottom_toBottomOf="parent"
-            android:layout_width="match_parent"
             android:id="@+id/mdd_shop_redirection"
-            android:layout_height="wrap_content" />
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/product_details_origin" />
 
 
     </androidx.constraintlayout.widget.ConstraintLayout>

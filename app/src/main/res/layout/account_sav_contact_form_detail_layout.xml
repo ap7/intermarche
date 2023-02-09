@@ -76,7 +76,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_32dp"
-                        app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
                         app:isRequired="true">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -95,7 +95,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_32dp"
-                        app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
                         app:isRequired="true">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -114,7 +114,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_32dp"
-                        app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
                         app:isRequired="true">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -134,7 +134,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_32dp"
-                        app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
                         app:isRequired="false">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -155,7 +155,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_32dp"
-                        app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
                         app:isRequired="false">
 
                         <AutoCompleteTextView
@@ -177,7 +177,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_32dp"
-                        app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
                         app:isRequired="false">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -198,7 +198,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_32dp"
-                        app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
                         app:isRequired="false">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -219,7 +219,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_32dp"
-                        app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
                         app:isRequired="false">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -239,7 +239,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_32dp"
-                        app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
                         app:isRequired="false">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -262,7 +262,7 @@
                         android:inputType="number"
                         android:lineSpacingMultiplier="1.31"
                         android:maxLines="1"
-                        app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
                         app:isRequired="false">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -287,7 +287,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_32dp"
-                        app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
                         app:isRequired="false">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -307,7 +307,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_32dp"
-                        app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
                         app:isRequired="false">
 
                         <com.google.android.material.textfield.TextInputEditText
@@ -330,7 +330,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/value_32dp"
-                        app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
                         app:isRequired="true">
 
                         <com.google.android.material.textfield.TextInputEditText

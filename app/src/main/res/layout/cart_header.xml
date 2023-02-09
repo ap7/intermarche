@@ -46,7 +46,7 @@
             app:layout_constraintStart_toStartOf="parent" />
 
         <TextView
-            style="@style/AppTheme.TextAppearance.Title.H3"
+            style="?attr/textAppearanceDisplaySmall"
             android:ellipsize="end"
             android:gravity="center_vertical"
             android:id="@+id/cart_header_title"
@@ -56,7 +56,7 @@
             android:layout_width="0dp"
             android:lines="1"
             android:text="@{viewModel.getHeaderSellerName(context)}"
-            android:textColor="@color/grey900"
+            android:textColor="@color/default_text_color"
             app:layout_constraintBottom_toBottomOf="@+id/cart_header_indicator"
             app:layout_constraintEnd_toStartOf="@+id/cart_header_cart_number"
             app:layout_constraintHorizontal_bias="0.0"
@@ -67,7 +67,7 @@
 
         <TextView
             android:id="@+id/cart_header_price"
-            style="@style/AppTheme.TextAppearance.Title.H3"
+            style="?attr/textAppearanceDisplaySmall"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
@@ -79,7 +79,7 @@
 
         <TextView
             android:id="@+id/cart_header_cart_number"
-            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
             visible="@{viewModel.cartNumberVisible}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -96,7 +96,7 @@
 
         <TextView
             android:id="@+id/cart_header_size"
-            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
             isPlural="@{true}"
             textArgs="@{viewModel.productCountArgs}"
             textRes="@{viewModel.productCountTextRes}"

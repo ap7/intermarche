@@ -25,7 +25,7 @@
 
     <TextView
         android:id="@+id/home_store_title"
-        style="@style/AppTheme.TextAppearance.Title.Bold"
+        style="@style/contentMB"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/value_16dp"
@@ -39,8 +39,6 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/value_1dp"
-        android:fontFamily="@font/opensans_regular"
-        android:textSize="13sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="1.0"
         app:layout_constraintStart_toStartOf="@id/home_store_title"

@@ -19,7 +19,7 @@
         android:padding="@dimen/value_16dp">
 
         <TextView
-            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@color/white"

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.store.status
 
 import android.os.Bundle
+import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -22,7 +23,10 @@ class GotoStoreLocatorDialogFragment : DialogFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        return inflater.inflate(R.layout.store_status_goto_locator_dialog, container, false)
+        val contextThemeWrapper =
+            ContextThemeWrapper(activity, R.style.AppTheme)
+        return inflater.cloneInContext(contextThemeWrapper)
+            .inflate(R.layout.store_status_goto_locator_dialog, container, false)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

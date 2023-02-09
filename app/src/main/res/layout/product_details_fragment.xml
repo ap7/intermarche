@@ -68,7 +68,7 @@
                         android:visibility="gone" />
 
                     <TextView
-                        style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
+                        style="@style/ProductDetailsSectionsHeader"
                         visible="@{model.hasBenefit}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -89,13 +89,13 @@
                         android:layout_height="wrap_content" />
 
                     <androidx.constraintlayout.widget.ConstraintLayout
+                        visible="@{model.hasMarketPlaceSeller}"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        visible="@{model.hasMarketPlaceSeller}">
+                        android:layout_height="wrap_content">
 
                         <TextView
                             android:id="@+id/about_seller_title"
-                            style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
+                            style="@style/ProductDetailsSectionsHeader"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:text="@string/about_seller_title"
@@ -104,34 +104,34 @@
                             app:layout_constraintTop_toTopOf="parent" />
 
                         <TextView
-                            style="@style/AppTheme.TextAppearance.Red"
                             android:id="@+id/seller_name"
+                            style="@style/buttonM"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:text="@{model.sellerName}"
+                            android:foreground="?attr/selectableItemBackgroundBorderless"
+                            android:gravity="center|start"
                             android:onClick="@{() -> model.onSellerOfferClick()}"
                             android:paddingStart="@dimen/value_16dp"
                             android:paddingTop="@dimen/value_16dp"
-                            android:paddingBottom="@dimen/value_16dp"
                             android:paddingEnd="8dp"
-                            android:textSize="14sp"
-                            android:gravity="center|start"
-                            tools:text="Amino Shop"
-                            android:foreground="?attr/selectableItemBackgroundBorderless"
+                            android:paddingBottom="@dimen/value_16dp"
+                            android:text="@{model.sellerName}"
+                            android:textColor="@color/primary"
                             app:layout_constraintEnd_toStartOf="@+id/seller_rating"
                             app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@+id/about_seller_title"/>
+                            app:layout_constraintTop_toBottomOf="@+id/about_seller_title"
+                            tools:text="Amino Shop" />
 
                         <androidx.appcompat.widget.LinearLayoutCompat
                             android:id="@+id/seller_rating"
-                            android:onClick="@{() -> model.onDetailSellerClick()}"
                             android:layout_width="wrap_content"
                             android:layout_height="0dp"
                             android:foreground="?attr/selectableItemBackgroundBorderless"
-                            android:paddingBottom="@dimen/value_16dp"
-                            android:paddingTop="@dimen/value_16dp"
                             android:gravity="center_vertical"
+                            android:onClick="@{() -> model.onDetailSellerClick()}"
+                            android:paddingTop="@dimen/value_16dp"
                             android:paddingEnd="@dimen/value_16dp"
+                            android:paddingBottom="@dimen/value_16dp"
                             app:layout_constraintBottom_toBottomOf="@+id/seller_name"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toBottomOf="@+id/about_seller_title">
@@ -148,11 +148,10 @@
 
                             <TextView
                                 android:id="@+id/seller_count_review"
-                                style="@style/AppTheme.TextAppearance.black"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="@{model.sellerReviewCount}"
-                                android:textSize="12sp"
+                                style="@style/contentSR"
                                 tools:text="(14 avis)" />
 
                         </androidx.appcompat.widget.LinearLayoutCompat>
@@ -162,10 +161,10 @@
                             visible="@{model.hasModesDelivery}"
                             android:layout_width="0dp"
                             android:layout_height="match_parent"
-                            android:layout_marginEnd="@dimen/value_16dp"
                             android:layout_marginStart="@dimen/value_16dp"
-                            android:paddingBottom="@dimen/value_16dp"
+                            android:layout_marginEnd="@dimen/value_16dp"
                             android:orientation="vertical"
+                            android:paddingBottom="@dimen/value_16dp"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="@id/seller_name"
                             app:layout_constraintTop_toBottomOf="@id/seller_name" >
@@ -179,7 +178,7 @@
 
                     <TextView
                         android:id="@+id/details_product_header"
-                        style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
+                        style="@style/ProductDetailsSectionsHeader"
                         visible="@{model.productDetailsInfoVisibility}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -232,18 +231,14 @@
                             android:layout_height="0.5dp"
                             android:background="@drawable/divider_grey" />
 
-                        <Button
+                        <TextView
                             android:id="@+id/section_infos"
-                            style="@style/AppTheme.Button.Borderless.Toggler"
+                            style="@style/Toggler"
                             drawableLeft="@{@drawable/ic_help}"
                             toggleView="@{productDetailsInfoContainer}"
                             visible="@{model.productInfoSectionVisibility}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:paddingStart="@dimen/value_16dp"
-                            android:paddingTop="@dimen/value_8dp"
-                            android:paddingEnd="@dimen/value_16dp"
-                            android:paddingBottom="@dimen/value_8dp"
                             android:text="@{model.productInfo.sectionLabel}" />
 
                         <FrameLayout
@@ -259,18 +254,14 @@
                                 bind:model="@{model.productInfo}" />
                         </FrameLayout>
 
-                        <Button
+                        <TextView
                             android:id="@+id/section_nutritions"
-                            style="@style/AppTheme.Button.Borderless.Toggler"
+                            style="@style/Toggler"
                             drawableLeft="@{@drawable/ic_nutrition}"
                             toggleView="@{productDetailsNutritionContainer}"
                             visible="@{model.productNutritionSectionVisibility}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:paddingStart="@dimen/value_16dp"
-                            android:paddingTop="@dimen/value_8dp"
-                            android:paddingEnd="@dimen/value_16dp"
-                            android:paddingBottom="@dimen/value_8dp"
                             android:text="@{model.nutritionGroupLabel}"
                             tools:visibility="visible" />
 
@@ -321,15 +312,15 @@
 
                         </com.google.android.material.card.MaterialCardView>
 
-                        <Button
+                        <TextView
                             android:id="@+id/section_alternatives"
-                            style="@style/AppTheme.Button.Borderless.Toggler"
+                            style="@style/Toggler"
                             visible="@{model.productAlternativesSectionVisibility}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:drawableStart="@drawable/ic_alternatives"
                             android:drawableEnd="@{model.productAlternativesContentVisibility ?@drawable/ic_keyboard_arrow_up:@drawable/ic_keyboard_arrow_down}"
-                            android:drawableTint="@color/grey900"
+                            android:drawableTint="@color/default_text_color"
                             android:onClick="@{()->model.onAlternativesToggleClicked()}"
                             android:paddingStart="@dimen/value_16dp"
                             android:paddingTop="@dimen/value_8dp"
@@ -381,7 +372,7 @@
 
                         <TextView
                             android:id="@+id/similar_offer_title"
-                            style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
+                            style="@style/ProductDetailsSectionsHeader"
                             visible="@{model.hasSimilarOffer}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -403,7 +394,7 @@
                             android:orientation="vertical" />
 
                         <TextView
-                            style="@style/AppTheme.TextAppearance.productDetailsSectionsHeader"
+                            style="@style/ProductDetailsSectionsHeader"
                             visible="@{model.hasLotProduct}"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -438,7 +429,6 @@
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:tabGravity="fill"
-                app:tabIndicatorHeight="1dp"
                 app:tabMode="scrollable"
                 app:tabPaddingEnd="@dimen/value_16dp"
                 app:tabPaddingStart="@dimen/value_16dp" />
@@ -472,9 +462,9 @@
 
             <androidx.compose.ui.platform.ComposeView
                 bindProductDetailFooter="@{model}"
-                bind:visible="@{ model.isProductCellRedesignEnabled }"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                bind:visible="@{ model.isProductCellRedesignEnabled }" />
         </LinearLayout>
 
 

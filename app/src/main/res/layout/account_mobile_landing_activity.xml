@@ -36,13 +36,13 @@
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recycler_faq"
                 autobind="@{model.mobileLandingContent}"
+                itemDecoration="@{model.getItemDecoration()}"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:background="@color/white"
-                android:paddingBottom="@dimen/value_24dp"
-                android:clipToPadding="false"
                 android:clipChildren="false"
-                itemDecoration="@{model.getItemDecoration()}"
+                android:clipToPadding="false"
+                android:paddingBottom="@dimen/value_24dp"
                 app:layoutManager="@{model.getLayoutManager(context)}"
                 app:layout_constraintBottom_toTopOf="@id/container_sticky"
                 app:layout_constraintLeft_toLeftOf="parent"
@@ -52,48 +52,44 @@
 
             <LinearLayout
                 android:id="@+id/container_sticky"
+                visible="@{model.hasStickyItems}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                visible="@{model.hasStickyItems}"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintRight_toRightOf="parent">
 
                 <FrameLayout
                     android:layout_width="match_parent"
-                    android:background="@color/shade_black_14"
-                    android:layout_height="1dp" />
+                    android:layout_height="1dp"
+                    android:background="@color/shade_black_14" />
 
                 <Button
                     android:id="@+id/primary_action"
                     style="@style/AppTheme.Button"
+                    backgroundColor="@{model.primaryActionBackgroundColor}"
                     visible='@{model.primaryActionText != ""}'
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/opensans_bold"
+                    android:layout_marginHorizontal="@dimen/value_16dp"
                     android:layout_marginTop="@dimen/value_8dp"
                     android:layout_marginBottom="@dimen/value_8dp"
-                    android:layout_marginHorizontal="@dimen/value_16dp"
-                    backgroundColor="@{model.primaryActionBackgroundColor}"
                     android:onClick="@{() -> model.onPrimaryActionClicked()}"
                     android:text="@{model.primaryActionText}"
-                    android:textColor="@{model.primaryActionTextColor}"
-                    android:textSize="@dimen/value_15sp" />
+                    android:textColor="@{model.primaryActionTextColor}" />
 
                 <Button
                     android:id="@+id/secondary_action"
                     style="@style/AppTheme.Button.Borderless"
                     visible='@{model.secondaryActionText != ""}'
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_gravity="center"
                     android:layout_marginBottom="@dimen/value_8dp"
-                    android:fontFamily="@font/opensans_bold"
-                    android:gravity="center"
                     android:onClick="@{() -> model.onSecondaryActionClicked()}"
                     android:text="@{model.secondaryActionText}"
-                    android:textColor="@{model.secondaryActionTextColor}"
-                    android:textSize="@dimen/value_15sp" />
+                    android:textColor="@{model.secondaryActionTextColor}" />
 
             </LinearLayout>
 

@@ -64,10 +64,10 @@
             app:layout_constraintTop_toTopOf="@id/image_circle" />
 
         <TextView
+            style="@style/contentMB"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/value_16sp"
-            android:fontFamily="@font/opensans_bold"
             android:text="@{model.scoreLevel.labelDescription}"
             app:layout_constraintBottom_toBottomOf="@id/image_circle"
             app:layout_constraintLeft_toRightOf="@id/image_circle"
@@ -75,10 +75,10 @@
             tools:text="Très bon" />
 
         <TextView
+            style="@style/contentMB"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/value_16sp"
-            android:fontFamily="@font/opensans_bold"
             android:text="@{model.getQuantityProducts()}"
             app:layout_constraintBottom_toBottomOf="@id/image_circle"
             app:layout_constraintRight_toRightOf="parent"

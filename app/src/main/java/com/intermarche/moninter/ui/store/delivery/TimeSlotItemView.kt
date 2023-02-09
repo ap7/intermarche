@@ -3,21 +3,25 @@ package com.intermarche.moninter.ui.store.delivery
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.databinding.DeliverySlotListItemBinding
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.utils.databinding.wording
-import com.intermarche.moninter.ui.widget.GATagLinearLayout
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
 
 class TimeSlotItemView(
     override val view: View,
-    private val onTimeSlotSelected: ((UiTimeSlotItem) -> Unit)? = null
+    private val onTimeSlotSelected: ((UiTimeSlotItem) -> Unit)? = null,
+    private val tagManager: TagManager
 ) : ViewHolderDelegate<UiTimeSlotItem> {
 
     private val timeSlotView = view.findViewById<TextView>(R.id.delivery_slot_picker_time)
@@ -29,10 +33,6 @@ class TimeSlotItemView(
     }
 
     override fun bindItem(item: UiTimeSlotItem) {
-        if (view is GATagLinearLayout) {
-            view.eventLabel = DateFormatter.formatSlotTag(item.slot.start)
-        }
-
         bindings.selected = item.selected
         timeSlotView.wording = item.label
 
@@ -67,6 +67,14 @@ class TimeSlotItemView(
             }
         }
         onTimeSlotSelected?.let {
+            view.context?.let {
+                GlobalScope.launch(Dispatchers.IO) {
+                    tagManager.tagEvent(
+                        appellant = it.getString(R.string.interaction_checkout_choose_time_slot),
+                        DateFormatter.formatSlotTag(item.slot.start)
+                    )
+                }
+            }
             view.setOnClickListener { it(item) }
         }
 

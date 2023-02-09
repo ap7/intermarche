@@ -18,7 +18,7 @@
         android:transitionGroup="false">
 
         <TextView
-            style="@style/AppTheme.TextAppearance.Title.H4"
+            style="?attr/textAppearanceHeadlineMedium"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/grey50"
@@ -53,7 +53,7 @@
             android:layout_marginBottom="@dimen/value_16dp"
             android:paddingEnd="@dimen/value_16dp"
             android:paddingStart="@dimen/value_16dp"
-            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
             app:isRequired="true"
             android:layout_marginTop="@dimen/value_8dp">
 
@@ -67,24 +67,31 @@
 
         </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
-        <com.intermarche.moninter.ui.shared.views.OptionalSpinner
+        <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+            style="@style/ItmDropDown"
             fieldValidator="@{cityViewModel.cityValidator}"
-            possibleValues="@{cityViewModel.cities}"
-            selectedValue="@={cityViewModel.city}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:enabled="@{cityViewModel.isEnabled}"
+            android:hint="@string/account_address_edit_city"
+            android:transitionName="@string/shared_elt_city"
             android:layout_marginEnd="@dimen/value_16dp"
             android:layout_marginStart="@dimen/value_16dp"
-            android:enabled="@{!cityViewModel.cities.isEmpty()}"
-            android:hint="@string/account_address_edit_city"
-            app:isEmptyAllowed="true"
-            app:isRequired="true"
-            android:id="@+id/account_address_edit_city"
-            android:transitionName="@string/shared_elt_city"
-            android:transitionGroup="true" />
+            android:transitionGroup="true"
+            app:isRequired="true">
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/full_form_city"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="none"
+                android:text="@={cityViewModel.city}"
+                app:simpleItems="@{cityViewModel.cities}" />
+
+        </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
         <TextView
-            style="@style/AppTheme.TextAppearance.Warning"
+            style="@style/AppTheme.WarningTextAppearance"
             textRes="@{cityViewModel.cityError}"
             visible="@{cityViewModel.cityError != 0}"
             android:layout_width="match_parent"

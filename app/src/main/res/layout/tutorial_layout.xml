@@ -16,7 +16,7 @@
 
         <TextView
             android:id="@+id/usual_product_tutorial_title"
-            style="@style/AppTheme.TextAppearance.Title.H4"
+            style="?attr/textAppearanceHeadlineMedium"
             textRes="@{model.titleRes}"
             android:layout_width="0dp"
             android:layout_height="wrap_content"

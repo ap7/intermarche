@@ -13,7 +13,8 @@
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/milestone_layout"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:theme="@style/AppTheme.SmartConso">
 
         <com.google.android.material.appbar.AppBarLayout
             android:layout_width="match_parent"
@@ -48,16 +49,15 @@
 
             <TextView
                 android:id="@+id/text_title"
+                style="@style/contentLB"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginLeft="@dimen/value_16dp"
                 android:layout_marginTop="@dimen/value_32dp"
                 android:layout_marginRight="@dimen/value_16dp"
-                android:fontFamily="@font/opensans_bold"
+                android:gravity="center"
                 android:text="@{model.type.textTitle}"
                 android:textColor="@color/white"
-                android:textSize="@dimen/value_16sp"
-                android:gravity="center"
                 app:layout_constraintLeft_toLeftOf="parent"
                 app:layout_constraintRight_toRightOf="parent"
                 app:layout_constraintTop_toTopOf="@id/image_background"
@@ -117,10 +117,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_16dp"
-                android:fontFamily="@font/opensans_semibold"
+                style="@style/contentLSB"
                 android:text="@{model.percentQuestionsText()}"
                 android:textColor="@color/white"
-                android:textSize="16sp"
                 app:layout_constraintStart_toStartOf="@id/progress"
                 app:layout_constraintTop_toBottomOf="@id/progress"
                 tools:text="100%" />
@@ -129,10 +128,9 @@
                 android:id="@+id/text_nb_questions"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/opensans_semibold"
+                style="@style/contentLSB"
                 android:text="@{model.nbQuestionsText}"
                 android:textColor="@color/white"
-                android:textSize="16sp"
                 app:layout_constraintEnd_toEndOf="@id/progress"
                 app:layout_constraintTop_toTopOf="@+id/percent"
                 tools:text="16/16 questions" />
@@ -160,10 +158,7 @@
                     android:layout_marginLeft="@dimen/value_16dp"
                     android:layout_marginTop="@dimen/value_32dp"
                     android:layout_marginRight="@dimen/value_16dp"
-                    android:fontFamily="@font/opensans_regular"
                     android:text="@{model.type.textMessage}"
-                    android:textColor="@color/grey900"
-                    android:textSize="13sp"
                     app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
@@ -187,10 +182,8 @@
                     android:layout_marginLeft="@dimen/value_32dp"
                     android:layout_marginTop="@dimen/value_32dp"
                     android:layout_marginRight="@dimen/value_32dp"
-                    android:fontFamily="@font/opensans"
                     android:gravity="center"
-                    android:textColor="@color/grey900"
-                    android:textSize="13sp"
+                    android:textColor="@color/default_text_color"
                     android:visibility="gone"
                     app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
@@ -204,37 +197,33 @@
                     android:layout_marginLeft="@dimen/value_16dp"
                     android:layout_marginTop="@dimen/value_32dp"
                     android:layout_marginRight="@dimen/value_16dp"
-                    android:background="@color/ext_innit"
+                    android:layout_marginBottom="@dimen/value_8dp"
                     android:onClick="@{() -> model.goClick()}"
                     android:paddingLeft="@dimen/value_16dp"
                     android:paddingRight="@dimen/value_16dp"
                     android:text="@{model.textCta}"
-                    android:layout_marginBottom="@dimen/value_8dp"
                     android:textAllCaps="false"
-                    android:textColor="@color/white"
-                    android:textSize="15sp"
+                    app:layout_constraintBottom_toTopOf="@id/text_back"
                     app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
-                    app:layout_constraintBottom_toTopOf="@id/text_back"
                     tools:text="Continuer" />
 
-                <TextView
+                <Button
                     android:id="@+id/text_back"
+                    style="@style/ItmTextButton"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="@dimen/value_32dp"
                     android:layout_marginTop="@dimen/value_16dp"
                     android:layout_marginRight="@dimen/value_32dp"
-                    android:fontFamily="@font/opensans_bold"
                     android:gravity="center"
                     android:onClick="@{() -> model.backClick()}"
                     android:text="@string/milestone_back"
-                    tools:visibility="visible"
-                    android:textColor="@color/grey700"
-                    android:textSize="15sp"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintLeft_toLeftOf="parent"
                     app:layout_constraintRight_toRightOf="parent"
-                    app:layout_constraintBottom_toBottomOf="parent" />
+                    tools:visibility="visible" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 

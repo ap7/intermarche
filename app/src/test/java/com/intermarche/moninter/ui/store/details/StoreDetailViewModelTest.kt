@@ -182,7 +182,8 @@ class StoreDetailViewModelTest {
         viewModel.listener = listener
         given(
             saveUserDrive.execute(
-                any<Store>(), ArgumentMatchers.isNotNull(),
+                any<Store>(),
+                ArgumentMatchers.isNotNull(),
                 ArgumentMatchers.anyBoolean()
             )
         ).willReturn(
@@ -195,7 +196,8 @@ class StoreDetailViewModelTest {
         // Then
         inOrder(saveUserDrive, listener) {
             verify(saveUserDrive).execute(
-                eq(store), ArgumentMatchers.isNotNull(),
+                eq(store),
+                ArgumentMatchers.isNotNull(),
                 ArgumentMatchers.anyBoolean()
             )
             verify(listener).onStoreChosen(eq(store))
@@ -226,7 +228,8 @@ class StoreDetailViewModelTest {
         viewModel.listener = listener
         given(
             saveUserDrive.execute(
-                any<Store>(), ArgumentMatchers.isNotNull(),
+                any<Store>(),
+                ArgumentMatchers.isNotNull(),
                 ArgumentMatchers.anyBoolean()
             )
         ).willReturn(
@@ -240,7 +243,8 @@ class StoreDetailViewModelTest {
         // Then
         inOrder(saveUserDrive, listener) {
             verify(saveUserDrive).execute(
-                eq(store), ArgumentMatchers.isNotNull(),
+                eq(store),
+                ArgumentMatchers.isNotNull(),
                 ArgumentMatchers.anyBoolean()
             )
             verify(listener).onStoreChosen(eq(store))
@@ -315,7 +319,8 @@ class StoreDetailViewModelTest {
         // Then
         inOrder(saveUserDrive, listener) {
             verify(saveUserDrive).execute(
-                eq(store), ArgumentMatchers.isNotNull(),
+                eq(store),
+                ArgumentMatchers.isNotNull(),
                 ArgumentMatchers.anyBoolean()
             )
             verify(listener).onSaveUserStoreError(any())
@@ -326,7 +331,9 @@ class StoreDetailViewModelTest {
     fun should_update_when_store_changed() {
         // Given
         val storeObservable = BehaviorSubject.createDefault(store)
-        given(storesManager.observeStoreStatus()).willReturn(storeObservable.map { StorePresent(it) })
+        given(storesManager.observeStoreStatus()).willReturn(
+            storeObservable.map { StorePresent(it) }
+        )
 
         // When
         val viewModel = storeDetailViewModel()
@@ -383,6 +390,7 @@ class StoreDetailViewModelTest {
             storeType,
             mock(),
             shoppingCart,
-            mock()
+            mock(),
+            tagManager = mock()
         )
 }

@@ -48,13 +48,14 @@
                     android:id="@+id/collapsing_toolbar"
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/top_head_height"
-                    app:contentScrim="@color/transparent"
+                    app:contentScrim="@color/white"
                     app:layout_scrollFlags="scroll|exitUntilCollapsed">
 
-                    <androidx.appcompat.widget.Toolbar
+                    <com.google.android.material.appbar.MaterialToolbar
                         android:id="@+id/home_toolbar"
                         android:layout_width="match_parent"
-                        android:layout_height="?attr/actionBarSize"
+                        android:elevation="@dimen/value_4dp"
+                        android:layout_height="@dimen/toolbar_shopping_cart_summary_height"
                         app:layout_collapseMode="pin">
 
                         <RelativeLayout
@@ -105,7 +106,7 @@
 
                         </RelativeLayout>
 
-                    </androidx.appcompat.widget.Toolbar>
+                    </com.google.android.material.appbar.MaterialToolbar>
 
                     <!--Parallax header-->
                     <FrameLayout
@@ -146,8 +147,11 @@
 
                             <TextView
                                 android:id="@+id/txtUserName"
-                                style="@style/AppTheme.TextAppearance.userNameHome"
                                 android:layout_width="wrap_content"
+                                android:textColor="@color/white"
+                                android:textAppearance="?attr/textAppearanceDisplayMedium"
+                                android:layout_marginStart="@dimen/value_16dp"
+                                android:layout_marginTop="@dimen/value_8dp"
                                 android:layout_height="wrap_content"
                                 android:text="@string/home_hello_title"
                                 app:layout_constraintStart_toStartOf="parent"
@@ -155,10 +159,12 @@
 
                             <TextView
                                 android:id="@+id/txtLabelCommande"
-                                style="@style/AppTheme.TextAppearance.labelCommandeHome"
+                                android:layout_marginStart="@dimen/value_16dp"
+                                android:layout_marginTop="@dimen/value_8dp"
+                                android:textAppearance="@style/contentMB"
+                                android:textColor="@color/white"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="@dimen/value_8dp"
                                 android:text="@string/txt_label_commandes_home"
                                 app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toBottomOf="@+id/txtUserName" />
@@ -177,6 +183,7 @@
                                 android:id="@+id/search_container"
                                 style="@style/card_view_search_app_bar_home"
                                 visible="@{model.searchTextMode}"
+                                android:layout_height="48dp"
                                 android:layout_marginTop="24dp"
                                 android:clickable="true"
                                 android:focusable="true"
@@ -195,7 +202,7 @@
                                         android:layout_height="@dimen/value_0dp"
                                         android:layout_marginTop="@dimen/value_4dp"
                                         android:layout_marginBottom="@dimen/value_4dp"
-                                        android:background="@color/grey200"
+                                        android:background="@color/outline"
                                         app:layout_constraintBottom_toBottomOf="parent"
                                         app:layout_constraintEnd_toEndOf="parent"
                                         app:layout_constraintHorizontal_bias="0.825"

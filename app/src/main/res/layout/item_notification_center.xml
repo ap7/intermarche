@@ -33,7 +33,7 @@
             <View
                 android:layout_width="@dimen/value_4dp"
                 android:layout_height="match_parent"
-                android:background="@color/red500" />
+                android:background="@color/primary" />
 
         </FrameLayout>
 
@@ -50,17 +50,17 @@
 
             <TextView
                 android:id="@+id/notification_center_item_status_title"
-                style="@style/AppTheme.TextAppearance.Title.H4.Regular"
                 visible="@{model.unread}"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/value_8dp"
                 android:text="@string/notification_status_unread"
-                android:textColor="@color/red500" />
+                style="@style/buttonS"
+                android:textColor="@color/primary" />
 
             <TextView
                 android:id="@+id/notification_center_item_title"
-                style="@style/AppTheme.TextAppearance.Title.H3"
+                style="?attr/textAppearanceDisplaySmall"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/value_8dp"
@@ -69,7 +69,7 @@
 
             <TextView
                 android:id="@+id/notification_center_item_msg"
-                style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/value_8dp"
@@ -89,7 +89,8 @@
 
             <TextView
                 android:id="@+id/notification_center_item_date"
-                style="@style/AppTheme.TextAppearance.Title.H4.Regular.grey"
+                android:textColor="@color/grey400"
+
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/value_8dp"
@@ -124,7 +125,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/value_1dp"
             android:layout_marginTop="@dimen/contentsquare_value_8dp"
-            android:background="@color/grey200"
+            android:background="@color/outline"
             app:layout_constraintBottom_toBottomOf="@id/notification_content"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent" />

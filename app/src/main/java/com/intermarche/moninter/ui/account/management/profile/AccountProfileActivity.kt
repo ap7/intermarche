@@ -167,8 +167,12 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
                                 setTitle(R.string.account_profile_loyalty_warning_dialog_title)
                                 setIcon(R.drawable.img_warning)
                                 setMessage(R.string.account_profile_loyalty_warning_dialog_msg)
-                                setPositiveButton(R.string.account_profile_loyalty_warning_dialog_cancel) { dialog, _ -> dialog.dismiss() }
-                                setNegativeButton(R.string.account_profile_loyalty_warning_dialog_confirm) { _, _ ->
+                                setPositiveButton(
+                                    R.string.account_profile_loyalty_warning_dialog_cancel
+                                ) { dialog, _ -> dialog.dismiss() }
+                                setNegativeButton(
+                                    R.string.account_profile_loyalty_warning_dialog_confirm
+                                ) { _, _ ->
                                     updateUserAccount(
                                         deleteLoyaltyOnConflict = true
                                     )

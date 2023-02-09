@@ -20,12 +20,11 @@
 
         <TextView
             android:id="@+id/text_source_name"
+            style="@style/contentMB"
             visible="@{model.hasTitle()}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/opensans_bold"
             android:text="@{@string/score_additives_source_title(model.additiveSource.title)}"
-            android:textSize="14sp"
             tools:text="Scientific Opinion of the re-evaluation Sulfites (E221)" />
 
         <TextView
@@ -34,9 +33,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_8dp"
-            android:fontFamily="@font/opensans_regular"
             android:text="@{@string/score_additives_source_author(model.additiveSource.author)}"
-            android:textSize="14sp"
             tools:text="Nom des auteurs a dignissim erat, vel scelerisque, lorem  vivamus,  nibh sem, laoreet eu mollis eget, elementum sed turpis. Autorité européenne de sécurité des aliments 2019 " />
 
         <TextView
@@ -45,10 +42,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_4dp"
-            android:fontFamily="@font/opensans_regular"
             android:text="@{@string/score_additives_source_publisher(model.additiveSource.publisher)}"
             android:textColor="@color/grey700"
-            android:textSize="14sp"
             tools:text="Autorité européenne de sécurité des aliments" />
 
         <TextView
@@ -57,10 +52,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/value_4dp"
-            android:fontFamily="@font/opensans_regular"
             android:text="@{@string/score_additives_source_year(model.additiveSource.year)}"
             android:textColor="@color/grey700"
-            android:textSize="14sp"
             tools:text="2019" />
 
 

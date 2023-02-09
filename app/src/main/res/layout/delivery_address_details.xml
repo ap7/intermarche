@@ -48,7 +48,7 @@
 
         <TextView
             android:id="@+id/delivery_address_title"
-            style="@style/AppTheme.TextAppearance.Title.H4"
+            style="?attr/textAppearanceHeadlineMedium"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_24dp"
@@ -61,7 +61,7 @@
 
         <TextView
             android:id="@+id/delivery_address_empty"
-            style="@style/AppTheme.TextAppearance.Title.H4"
+            style="?attr/textAppearanceHeadlineMedium"
             visible="@{model == null}"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -155,7 +155,7 @@
             android:hint="@string/delivery_address_message_hint"
             app:counterEnabled="true"
             app:counterMaxLength="@integer/delivery_address_message_max_length"
-            app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+
             app:isRequired="false"
             app:layout_constraintTop_toBottomOf="@id/delivery_address_message_switch">
 

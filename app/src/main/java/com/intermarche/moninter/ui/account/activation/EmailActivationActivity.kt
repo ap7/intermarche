@@ -75,12 +75,11 @@ class EmailActivationActivity :
                 image.setImageResource(R.drawable.img_mail_step_1)
                 header.setText(R.string.signup_success_header)
                 body.text = MonInterApplication.getStringI18N(
-                    if (isLsFLowWithCreation) R.string.loyalty_success_account_creation_card_attach_message
-                    else R.string.signup_success_body,
+                    if (isLsFLowWithCreation) {
+                        R.string.loyalty_success_account_creation_card_attach_message
+                    } else R.string.signup_success_body,
                     email
                 ).toHtmlSpanned()
-                principal_action.eventName = null
-                principal_action.eventLabel = null
                 with(principal_action) {
                     setText(R.string.go_to_mail_button_label)
                     setOnClickListener(showEmailClients)
@@ -97,8 +96,6 @@ class EmailActivationActivity :
                 image.setImageResource(R.drawable.img_mail_step_2)
                 header.setText(R.string.email_activation_header_account_already_activated)
                 body.text = getString(R.string.email_activation_body_already_activated)
-                principal_action.eventName = getString(string.interaction_create_account_activate)
-                principal_action.eventLabel = getString(string.event_label_succes)
                 with(principal_action) {
                     setText(R.string.email_acitvation_siginup)
                     setOnClickListener(connectAction)
@@ -111,8 +108,6 @@ class EmailActivationActivity :
                 setTitle(R.string.email_activation_activity_lablel_error)
                 header.wording = getString(R.string.email_activation_error_header)
                 body.wording = getString(R.string.email_activation_error_body)
-                principal_action.eventName = getString(string.interaction_create_account_activate)
-                principal_action.eventLabel = getString(string.event_label_succes)
                 with(principal_action) {
                     setText(R.string.email_error_rety)
                     setOnClickListener(retryActivation)
@@ -173,6 +168,10 @@ class EmailActivationActivity :
     }
 
     private val connectAction = OnClickListener {
+        tagManager.tagEvent(
+            getString(string.interaction_create_account_activate),
+            getString(string.event_label_succes)
+        )
         launchSignInFragment()
     }
     private val showEmailClients = OnClickListener {
@@ -181,6 +180,10 @@ class EmailActivationActivity :
     }
 
     private val retryActivation = OnClickListener {
+        tagManager.tagEvent(
+            getString(string.interaction_create_account_activate),
+            getString(string.event_label_fail)
+        )
         launchActivation()
     }
 
@@ -193,14 +196,15 @@ class EmailActivationActivity :
                     setSuccessScreen()
                     root.show(true)
                     progress.go(true)
-                }, {
-                step = when (it) {
-                    is EmailAlreadyActivatedException -> AccountAlreadyActivatedErrorCase
-                    else -> OtherErrorCase
+                },
+                {
+                    step = when (it) {
+                        is EmailAlreadyActivatedException -> AccountAlreadyActivatedErrorCase
+                        else -> OtherErrorCase
+                    }
+                    progress.go(true)
+                    root.show(true)
                 }
-                progress.go(true)
-                root.show(true)
-            }
             )
     }
 

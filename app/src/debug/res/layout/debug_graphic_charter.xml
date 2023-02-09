@@ -29,20 +29,20 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:orientation="vertical"
                 android:background="@color/white"
+                android:orientation="vertical"
                 android:padding="@dimen/value_24dp">
 
                 <Button
+                    style="?attr/textAppearanceDisplayMedium"
+                    toggleView="@{colors}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Couleurs"
-                    android:layout_marginBottom="@dimen/value_16dp"
                     android:layout_marginTop="@dimen/value_24dp"
-                    style="@style/AppTheme.TextAppearance.Title.H2"
+                    android:layout_marginBottom="@dimen/value_16dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:gravity="left|center_vertical"
-                    toggleView="@{colors}" />
+                    android:text="Couleurs" />
 
                 <LinearLayout
                     android:id="@+id/colors"
@@ -52,18 +52,18 @@
                     android:visibility="gone">
 
                     <TextView
+                        style="?attr/textAppearanceDisplaySmall"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="@dimen/value_8dp"
                         android:layout_marginTop="@dimen/value_16dp"
-                        android:text="other colors"
-                        style="@style/AppTheme.TextAppearance.Title.H3" />
+                        android:layout_marginBottom="@dimen/value_8dp"
+                        android:text="other colors" />
 
                     <LinearLayout
                         android:id="@+id/other_colors"
+                        autobind="@{model.otherColorItems}"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        autobind="@{model.otherColorItems}"
                         android:orientation="vertical" />
 
                 </LinearLayout>
@@ -72,176 +72,176 @@
 
                 <!-- Text style -->
                 <TextView
+                    style="?textAppearanceDisplayMedium"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="@dimen/value_16dp"
                     android:layout_marginTop="@dimen/value_24dp"
-                    android:text="Textes"
-                    style="@style/AppTheme.TextAppearance.Title.H2" />
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:text="Textes" />
+
+                <TextView
+                    style="?attr/textAppearanceDisplayLarge"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:text="Title.H1 display" />
+
+                <TextView
+                    style="?attr/textAppearanceDisplayMedium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:text="Title.H2 title1" />
+
+                <TextView
+                    style="?attr/textAppearanceDisplaySmall"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:text="Title.H3 title2" />
+
+                <TextView
+                    style="?attr/textAppearanceHeadlineMedium"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:text="Title.H4 contentMB" />
+
+                <TextView
+                    style="?attr/textAppearanceHeadlineSmall"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:text="Title.H5 contentSB" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    style="@style/AppTheme.TextAppearance.Title.H1"
-                    android:text="Title.H1 intermarché, 24, bold, black"
-                    android:layout_marginBottom="@dimen/value_16dp" />
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:text="Default contentMR" />
 
                 <TextView
+                    style="?attr/textAppearanceBodySmall"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    style="@style/AppTheme.TextAppearance.Title.H2"
-                    android:text="Title.H2 intermarché, 20, bold, black"
-                    android:layout_marginBottom="@dimen/value_16dp" />
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:text="Legend opensans contentSR" />
 
                 <TextView
+                    style="@style/contentSR"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    style="@style/AppTheme.TextAppearance.Title.H3"
-                    android:text="Title.H3 intermarché, 16, bold, black"
-                    android:layout_marginBottom="@dimen/value_16dp" />
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:text="opensans_small" />
 
                 <TextView
+                    style="?attr/textAppearanceBodyMedium"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    style="@style/AppTheme.TextAppearance.Title.H4"
-                    android:text="Title.H4 opensans, 13, bold"
-                    android:layout_marginBottom="@dimen/value_16dp" />
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:text="Bold opensans, 13, bold" />
+
 
                 <TextView
+                    style="@style/AppTheme.LinkTextAppearance"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    style="@style/AppTheme.TextAppearance.Title.H5"
-                    android:text="Title.H5 opensans, 11, bold, caps"
-                    android:layout_marginBottom="@dimen/value_16dp" />
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:text="Link" />
 
                 <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Default opensans, 13"
-                    android:layout_marginBottom="@dimen/value_16dp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    style="@style/AppTheme.TextAppearance.Legend"
-                    android:text="Legend opensans, 11"
-                    android:layout_marginBottom="@dimen/value_16dp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    style="@style/AppTheme.TextAppearance.opensans_small"
-                    android:text="opensans_small"
-                    android:layout_marginBottom="@dimen/value_16dp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    style="@style/AppTheme.TextAppearance.Bold"
-                    android:text="Bold opensans, 13, bold"
-                    android:layout_marginBottom="@dimen/value_16dp" />
-
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    style="@style/AppTheme.TextAppearance.Link"
-                    android:text="Link"
-                    android:layout_marginBottom="@dimen/value_16dp" />
-
-                <TextView
+                    style="?attr/textAppearanceDisplayMedium"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="@dimen/value_16dp"
                     android:layout_marginTop="@dimen/value_24dp"
-                    android:text="Boutons"
-                    style="@style/AppTheme.TextAppearance.Title.H2" />
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:text="Boutons" />
 
                 <Button
+                    style="@style/AppTheme.Button"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    style="@style/AppTheme.Button"
-                    android:text="Button"
-                    android:layout_marginBottom="@dimen/value_16dp" />
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:text="Button" />
 
                 <LinearLayout
-                    android:layout_height="wrap_content"
                     android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:orientation="horizontal">
 
                     <com.intermarche.moninter.ui.widget.LoadingButton
+                        loading="@{model.isButtonLoading}"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Loading button"
-                        loading="@{model.isButtonLoading}" />
+                        android:text="Loading button" />
 
-                    <androidx.appcompat.widget.SwitchCompat
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        style="?attr/textAppearanceHeadlineMedium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:padding="16dp"
-                        style="@style/AppTheme.TextAppearance.Title.H4"
-                        android:checked="@={model.isButtonLoading}" />
+                        android:checked="@={model.isButtonLoading}"
+                        android:padding="16dp" />
                 </LinearLayout>
 
                 <LinearLayout
-                    android:layout_height="wrap_content"
                     android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:orientation="horizontal">
 
                     <Button
+                        style="@style/AppTheme.Button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        style="@style/AppTheme.Button"
-                        android:text='@{model.isButtonValid ? "Valid" : "Invalid"}'
                         android:layout_marginBottom="@dimen/value_16dp"
+                        android:text='@{model.isButtonValid ? "Valid" : "Invalid"}'
                         android:textColor="@{model.isButtonValid ? @color/white : @color/cart_footer_disabled}" />
 
-                    <androidx.appcompat.widget.SwitchCompat
+                    <com.google.android.material.materialswitch.MaterialSwitch
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:padding="16dp"
-                        style="@style/AppTheme.TextAppearance.Title.H4"
-                        android:checked="@={model.isButtonValid}" />
+                        android:checked="@={model.isButtonValid}"
+                        android:padding="16dp" />
 
                 </LinearLayout>
 
                 <Button
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
                     style="@style/AppTheme.Button.Borderless"
-                    android:text="Button Bordereless"
-                    android:layout_marginBottom="@dimen/value_16dp" />
-
-                <Button
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    style="@style/AppTheme.Button.Primary.Small"
-                    android:text="Button Primary Small"
-                    android:layout_marginBottom="@dimen/value_16dp" />
-
-                <Button
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    style="@style/AppTheme.Button.Secondary.Small"
-                    android:text="Button Secondary Small"
-                    android:layout_marginBottom="@dimen/value_16dp" />
-
-                <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="@dimen/value_16dp"
+                    android:text="Button Bordereless" />
+
+                <TextView
+                    style="@style/QuantityButton"
+                    android:text="3" />
+
+
+                <TextView
+                    style="?attr/textAppearanceDisplayMedium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_24dp"
-                    android:text="Edit text"
-                    style="@style/AppTheme.TextAppearance.Title.H2" />
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:text="Edit text" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="test" />
+                </com.google.android.material.textfield.TextInputLayout>
 
                 <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                     android:id="@+id/account_profil_textinput_firstname"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/form_field_vertical_margin"
-                    android:paddingEnd="@dimen/form_horizontal_margin"
                     android:paddingStart="@dimen/form_horizontal_margin"
-                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                    android:paddingEnd="@dimen/form_horizontal_margin"
+
                     app:isRequired="true">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -257,13 +257,12 @@
 
                 <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                     android:id="@+id/recipient_fid"
-                    style="@style/ItmInputLayoutStyle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingEnd="@dimen/form_horizontal_margin"
-                    android:paddingStart="@dimen/form_horizontal_margin"
                     android:layout_marginBottom="@dimen/value_16dp"
-                    app:hintTextAppearance="@style/AppTheme.TextAppearance.Legend"
+                    android:paddingStart="@dimen/form_horizontal_margin"
+                    android:paddingEnd="@dimen/form_horizontal_margin"
+
                     app:isRequired="true">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -275,8 +274,8 @@
                         android:hint="@string/stickers_share_fid_hint"
                         android:inputType="text"
                         android:lineSpacingMultiplier="1.31"
-                        android:maxLines="1"
                         android:maxLength="19"
+                        android:maxLines="1"
                         android:text="Edit text" />
                 </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
@@ -284,128 +283,121 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:paddingStart="@dimen/value_16dp"
-                    app:isRequired="true"
-                    android:text="Checkbox" />
+                    android:text="Checkbox"
+                    app:isRequired="true" />
 
-                <androidx.appcompat.widget.SwitchCompat
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    style="?attr/textAppearanceHeadlineMedium"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:padding="16dp"
-                    style="@style/AppTheme.TextAppearance.Title.H4"
                     android:text="Toggle" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:theme="@style/AppTheme.SmartConso"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:theme="@style/AppTheme.SmartConso">
 
                     <TextView
+                        style="?attr/textAppearanceDisplayMedium"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/value_24dp"
+                        android:layout_marginBottom="@dimen/value_16dp"
+                        android:text="Questionnaire smartconso" />
+
+                    <Button
+                        style="@style/AppTheme.Button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="@dimen/value_16dp"
-                        android:layout_marginTop="@dimen/value_24dp"
-                        android:text="Questionnaire smartconso"
-                        style="@style/AppTheme.TextAppearance.Title.H2" />
+                        android:text="Button" />
 
                     <Button
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        style="@style/AppTheme.Button"
-                        android:text="Button"
-                        android:layout_marginBottom="@dimen/value_16dp" />
-
-                    <Button
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
                         style="@style/AppTheme.Button.Borderless"
-                        android:text="Button Bordereless"
-                        android:layout_marginBottom="@dimen/value_16dp" />
-
-                    <Button
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        style="@style/AppTheme.Button.Primary.Small"
-                        android:text="Button Primary Small"
-                        android:layout_marginBottom="@dimen/value_16dp" />
+                        android:layout_marginBottom="@dimen/value_16dp"
+                        android:text="Button Bordereless" />
 
-                    <Button
+
+                    <com.google.android.material.button.MaterialButton
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        style="@style/AppTheme.Button.Secondary.Small"
-                        android:text="Button Secondary Small"
-                        android:layout_marginBottom="@dimen/value_16dp" />
+                        android:text="test button" />
+
 
                     <CheckBox
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:paddingStart="@dimen/value_16dp"
-                        app:isRequired="true"
-                        android:text="Checkbox" />
+                        android:text="Checkbox"
+                        app:isRequired="true" />
 
-                    <androidx.appcompat.widget.SwitchCompat
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        style="?attr/textAppearanceHeadlineMedium"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:padding="16dp"
-                        style="@style/AppTheme.TextAppearance.Title.H4"
                         android:text="Toggle" />
 
                 </LinearLayout>
 
 
                 <TextView
+                    style="?attr/textAppearanceDisplayMedium"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="@dimen/value_16dp"
                     android:layout_marginTop="@dimen/value_24dp"
-                    android:text="Dialogs"
-                    style="@style/AppTheme.TextAppearance.Title.H2" />
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:text="Dialogs" />
 
                 <Button
+                    style="@style/AppTheme.Button"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    style="@style/AppTheme.Button"
-                    android:text="Signaler une erreur"
                     android:layout_marginBottom="@dimen/value_16dp"
-                    android:onClick="@{model::showSnackBar}" />
+                    android:onClick="@{model::showSnackBar}"
+                    android:text="Signaler une erreur" />
 
                 <Button
+                    style="@style/AppTheme.Button"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    style="@style/AppTheme.Button"
-                    android:text="Signaler une erreur avec retry"
                     android:layout_marginBottom="@dimen/value_16dp"
-                    android:onClick="@{model::showSnackBarWithRetry}" />
+                    android:onClick="@{model::showSnackBarWithRetry}"
+                    android:text="Signaler une erreur avec retry" />
 
                 <Button
+                    style="@style/AppTheme.Button"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    style="@style/AppTheme.Button"
-                    android:text="Informer l'utilisateur"
                     android:layout_marginBottom="@dimen/value_16dp"
-                    android:onClick="@{model::showOneButtonDialog}" />
+                    android:onClick="@{model::showOneButtonDialog}"
+                    android:text="Informer l'utilisateur" />
 
                 <Button
+                    style="@style/AppTheme.Button"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    style="@style/AppTheme.Button"
-                    android:text="Proposer 1 choix"
                     android:layout_marginBottom="@dimen/value_16dp"
-                    android:onClick="@{model::showTwoButtonsDialog}" />
+                    android:onClick="@{model::showTwoButtonsDialog}"
+                    android:text="Proposer 1 choix" />
 
                 <TextView
+                    style="?attr/textAppearanceDisplayMedium"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="@dimen/value_16dp"
                     android:layout_marginTop="@dimen/value_24dp"
-                    android:text="Placeholders / Erreurs"
-                    style="@style/AppTheme.TextAppearance.Title.H2" />
+                    android:layout_marginBottom="@dimen/value_16dp"
+                    android:text="Placeholders / Erreurs" />
 
                 <LinearLayout
+                    autobind="@{model.emptyStates}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    autobind="@{model.emptyStates}" />
+                    android:orientation="vertical" />
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
     </LinearLayout>

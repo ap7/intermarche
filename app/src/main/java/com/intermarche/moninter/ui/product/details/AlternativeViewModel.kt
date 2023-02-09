@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -38,7 +39,8 @@ class AlternativeViewModel(
     private val onSwipeItems: () -> Unit,
     val showIncentiveBlock: Boolean,
     private val productListener: ProductRegularListener,
-    private val isUserConnected: Boolean
+    private val isUserConnected: Boolean,
+    val tagManager: TagManager
 ) {
 
     val compositeDisposable = CompositeDisposable()
@@ -132,7 +134,7 @@ class AlternativeViewModel(
         if (showIncentiveBlock) {
             newItems.add(
                 if (alternativeProductsList.isNotEmpty()) incentiveBlockPosition else 0,
-                IncentiveBlockSmartConso(onIncentiveBlockSmartConsoClicked)
+                IncentiveBlockSmartConso(onIncentiveBlockSmartConsoClicked, tagManager = tagManager)
             )
         }
         if (items.isNotEmpty()) items.clear()
@@ -174,10 +176,17 @@ class AlternativeViewModel(
 class IncentiveBlockSmartConso(
     val onIncentiveBlockSmartConsoClicked: (() -> Unit)?,
     override val layout: Int = R.layout.incentive_item_smart_conso_layout,
-    override val variable: Int = BR.model
+    override val variable: Int = BR.model,
+    val tagManager: TagManager
 ) : AutobindedViewModel {
 
-    fun onIncentiveButtonClick() {
+    fun onIncentiveButtonClick(view: View) {
+        view?.context?.let {
+            tagManager.tagEvent(
+                it.getString(R.string.interaction_more_info_innit),
+                it.getString(R.string.interaction_score_innit_perso_score_product_detail_suggestion)
+            )
+        }
         onIncentiveBlockSmartConsoClicked?.invoke()
     }
 }

@@ -68,6 +68,7 @@ class SmartConsoRecapViewModelTest {
             androidResources = androidResources,
             syncAccountInteractor = syncAccountInteractor,
             tagContext = tagContext,
+            tagManager = mock(),
             updateAccountInformationsUseCase = mock()
         )
     }
@@ -86,7 +87,7 @@ class SmartConsoRecapViewModelTest {
         viewModel.redirectionLiveData.observeForever {
             Truth.assertThat(it).isInstanceOf(SmartConsoRedirection.OPTIN::class.java)
         }
-        viewModel.onUpdatePreferencesClicked()
+        viewModel.onUpdatePreferencesClicked(mock())
     }
 
     @Test
@@ -99,7 +100,7 @@ class SmartConsoRecapViewModelTest {
         viewModel.redirectionLiveData.observeForever {
             Truth.assertThat(it).isInstanceOf(SmartConsoRedirection.ONBORDING::class.java)
         }
-        viewModel.onUpdatePreferencesClicked()
+        viewModel.onUpdatePreferencesClicked(mock())
     }
 
     @Test
@@ -112,6 +113,6 @@ class SmartConsoRecapViewModelTest {
         viewModel.redirectionLiveData.observeForever {
             Truth.assertThat(it).isInstanceOf(SmartConsoRedirection.QUESTIONNAIRE::class.java)
         }
-        viewModel.onUpdatePreferencesClicked()
+        viewModel.onUpdatePreferencesClicked(mock())
     }
 }

@@ -27,22 +27,22 @@
                 app:layout_constraintGuide_percent="0.17" />
 
             <TextView
+                android:id="@+id/usabilla_cta"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:layout_constraintTop_toTopOf="@+id/guideline"
-                app:layout_constraintEnd_toEndOf="parent"
-                android:id="@+id/usabilla_cta"
-                android:paddingTop="10dp"
-                android:paddingBottom="10dp"
-                android:paddingStart="@dimen/value_16dp"
-                android:paddingEnd="@dimen/value_16dp"
-                android:textSize="@dimen/value_16sp"
-                android:rotation="-90"
+                android:background="@drawable/bg_floating_button"
                 android:elevation="@dimen/value_8dp"
-                android:visibility="visible"
-                android:textColor="@color/white"
+                android:paddingStart="@dimen/value_16dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="@dimen/value_16dp"
+                android:paddingBottom="10dp"
+                android:rotation="-90"
                 android:text="@string/usabilla_button_title"
-                android:background="@drawable/bg_floating_button" />
+                android:textColor="@color/white"
+                style="@style/buttonM"
+                android:visibility="visible"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="@+id/guideline" />
 
 
             <androidx.core.widget.NestedScrollView
@@ -79,14 +79,14 @@
                             android:layout_marginTop="@dimen/value_16dp"
                             android:gravity="center"
                             android:text="@string/account_welcome_msg"
-                            android:textAppearance="@style/AppTheme.TextAppearance.Title.H3.Regular" />
+                            android:textAppearance="?attr/textAppearanceDisplaySmall" />
 
                         <TextView
                             android:id="@+id/account_user_name"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:gravity="center"
-                            android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
+                            android:textAppearance="?attr/textAppearanceBodyLarge"
                             tools:text="Michelle Lambert" />
                     </LinearLayout>
 
@@ -120,7 +120,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:text="@string/account_item_info_title"
-                        android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+                        android:textAppearance="?attr/textAppearanceHeadlineMedium"
                         app:layout_constraintBottom_toTopOf="@id/account_item_info_subtitle"
                         app:layout_constraintRight_toRightOf="@id/account_item_info"
                         app:layout_constraintStart_toEndOf="@id/account_item_info_icon"
@@ -161,7 +161,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:text="@string/account_item_orders_title"
-                        android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+                        android:textAppearance="?attr/textAppearanceHeadlineMedium"
                         app:layout_constraintBottom_toTopOf="@id/account_item_orders_subtitle"
                         app:layout_constraintStart_toEndOf="@id/account_item_orders_icon"
                         app:layout_constraintTop_toTopOf="@id/account_item_orders"
@@ -207,7 +207,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:text="@string/account_item_score_title"
-                        android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+                        android:textAppearance="?attr/textAppearanceHeadlineMedium"
                         app:layout_constraintBottom_toTopOf="@id/account_item_conso_mieux_subtitle"
                         app:layout_constraintStart_toEndOf="@id/account_item_conso_mieux_icon"
                         app:layout_constraintTop_toTopOf="@id/account_item_conso_mieux"
@@ -225,20 +225,19 @@
 
                     <TextView
                         android:id="@+id/new_consomieux"
+                        style="@style/buttonS"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:background="@drawable/bg_new"
-                        android:fontFamily="@font/opensans_bold"
                         android:paddingHorizontal="@dimen/value_8dp"
                         android:paddingVertical="@dimen/value_4dp"
                         android:text="@string/new_feature_section_title"
                         android:textColor="@color/white"
                         android:visibility="gone"
-                        android:textSize="10sp"
+                        app:layout_constraintBottom_toBottomOf="@id/account_item_conso_mieux_title"
                         app:layout_constraintEnd_toEndOf="@id/account_item_conso_mieux"
                         app:layout_constraintStart_toEndOf="@id/account_item_conso_mieux_subtitle"
-                        app:layout_constraintTop_toTopOf="@id/account_item_conso_mieux_title"
-                        app:layout_constraintBottom_toBottomOf="@id/account_item_conso_mieux_title" />
+                        app:layout_constraintTop_toTopOf="@id/account_item_conso_mieux_title" />
 
                     <View
                         android:id="@+id/account_item_discount_codes"
@@ -264,7 +263,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:text="@string/account_item_discount_title"
-                        android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+                        android:textAppearance="?attr/textAppearanceHeadlineMedium"
                         app:layout_constraintBottom_toTopOf="@id/account_item_discount_subtitle"
                         app:layout_constraintStart_toEndOf="@id/account_item_discount_icon"
                         app:layout_constraintTop_toTopOf="@id/account_item_discount_codes"
@@ -304,7 +303,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:text="@string/account_item_meansOfPayment_title"
-                        android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+                        android:textAppearance="?attr/textAppearanceHeadlineMedium"
                         app:layout_constraintBottom_toTopOf="@id/account_item_meansOfPayment_subtitle"
                         app:layout_constraintStart_toEndOf="@id/account_item_meansOfPayment_icon"
                         app:layout_constraintTop_toTopOf="@id/account_item_meansOfPayment"
@@ -351,7 +350,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:text="@string/account_item_preferences_title"
-                        android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+                        android:textAppearance="?attr/textAppearanceHeadlineMedium"
                         app:layout_constraintBottom_toTopOf="@id/account_item_preferences_subtitle"
                         app:layout_constraintStart_toEndOf="@id/account_item_preferences_icon"
                         app:layout_constraintTop_toTopOf="@id/account_item_preferences"
@@ -369,48 +368,48 @@
 
                     <View
                         android:id="@+id/account_item_stickers"
+                        visible="@{model.stickersMenuVisible}"
                         android:layout_width="match_parent"
                         android:layout_height="@dimen/value_72dp"
                         android:background="@drawable/clickable_button_background"
+                        android:onClick="@{model::onClickStickers}"
                         app:layout_constraintLeft_toLeftOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/account_item_preferences"
-                        visible="@{model.stickersMenuVisible}"
-                        android:onClick="@{model::onClickStickers}" />
+                        app:layout_constraintTop_toBottomOf="@id/account_item_preferences" />
 
                     <ImageView
                         android:id="@+id/account_item_stickers_icon"
+                        visible="@{model.stickersMenuVisible}"
                         android:layout_width="@dimen/value_56dp"
                         android:layout_height="wrap_content"
                         android:contentDescription="@null"
                         app:layout_constraintBottom_toBottomOf="@id/account_item_stickers"
                         app:layout_constraintStart_toStartOf="@id/account_item_stickers"
                         app:layout_constraintTop_toTopOf="@id/account_item_stickers"
-                        app:srcCompat="@drawable/ic_stickers"
-                        visible="@{model.stickersMenuVisible}" />
+                        app:srcCompat="@drawable/ic_stickers" />
 
                     <TextView
                         android:id="@+id/account_item_stickers_title"
+                        visible="@{model.stickersMenuVisible}"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:text="@string/account_item_stickers_title"
-                        android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+                        android:textAppearance="?attr/textAppearanceHeadlineMedium"
                         app:layout_constraintBottom_toTopOf="@id/account_item_stickers_subtitle"
                         app:layout_constraintStart_toEndOf="@id/account_item_stickers_icon"
                         app:layout_constraintTop_toTopOf="@id/account_item_stickers"
-                        app:layout_constraintVertical_chainStyle="packed"
-                        visible="@{model.stickersMenuVisible}" />
+                        app:layout_constraintVertical_chainStyle="packed" />
 
                     <TextView
                         android:id="@+id/account_item_stickers_subtitle"
+                        visible="@{model.stickersMenuVisible}"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/account_item_stickers_subtitle"
                         app:layout_constraintBottom_toBottomOf="@id/account_item_stickers"
                         app:layout_constraintRight_toRightOf="@id/account_item_stickers"
                         app:layout_constraintStart_toStartOf="@id/account_item_stickers_title"
-                        app:layout_constraintTop_toBottomOf="@id/account_item_stickers_title"
-                        visible="@{model.stickersMenuVisible}" />
+                        app:layout_constraintTop_toBottomOf="@id/account_item_stickers_title" />
 
                     <View
                         android:id="@+id/account_item_help"
@@ -436,7 +435,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:text="@string/account_item_help_title"
-                        android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+                        android:textAppearance="?attr/textAppearanceHeadlineMedium"
                         app:layout_constraintBottom_toTopOf="@id/account_item_help_subtitle"
                         app:layout_constraintRight_toRightOf="@id/account_item_help"
                         app:layout_constraintStart_toEndOf="@id/account_item_help_icon"

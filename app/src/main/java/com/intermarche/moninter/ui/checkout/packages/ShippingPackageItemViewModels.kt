@@ -34,7 +34,7 @@ open class ShippingPackageItemViewModel(
 
     fun getTextColorRes(): Int {
         return if (isEnabled) {
-            if (isFree) R.color.green500 else R.color.red500
+            if (isFree) R.color.positive_color else R.color.primary
         } else R.color.grey400
     }
 

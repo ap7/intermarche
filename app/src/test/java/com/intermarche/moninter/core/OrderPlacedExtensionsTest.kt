@@ -2,7 +2,6 @@ package com.intermarche.moninter.core
 
 import android.os.Build
 import com.google.common.truth.Truth
-import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.system.AndroidResources
@@ -30,7 +29,6 @@ class OrderPlacedExtensionsTest {
 
     @Test
     fun should_map_order_pending_validation_status_to_label() {
-
         given(order.status).willReturn(OrderPlaced.Status.PENDING_VALIDATION)
 
         Truth.assertThat(order.toStatusLabel(null)).isEqualTo("Enregistrée")
@@ -38,7 +36,6 @@ class OrderPlacedExtensionsTest {
 
     @Test
     fun should_map_order_confirmed_status_to_label() {
-
         given(order.status).willReturn(OrderPlaced.Status.CONFIRMED)
 
         Truth.assertThat(order.toStatusLabel(null)).isEqualTo("Confirmée")
@@ -46,7 +43,6 @@ class OrderPlacedExtensionsTest {
 
     @Test
     fun should_map_order_in_preparation_status_to_label() {
-
         given(order.status).willReturn(OrderPlaced.Status.IN_PREPARATION)
 
         Truth.assertThat(order.toStatusLabel(null)).isEqualTo("En préparation")
@@ -54,7 +50,6 @@ class OrderPlacedExtensionsTest {
 
     @Test
     fun should_map_order_ready_status_to_label() {
-
         given(order.status).willReturn(OrderPlaced.Status.READY)
 
         Truth.assertThat(order.toStatusLabel(null)).isEqualTo("Préparée")
@@ -62,7 +57,6 @@ class OrderPlacedExtensionsTest {
 
     @Test
     fun should_map_order_in_delivery_status_to_label() {
-
         given(order.status).willReturn(OrderPlaced.Status.IN_DELIVERY)
 
         Truth.assertThat(order.toStatusLabel(null)).isEqualTo("En livraison")
@@ -70,7 +64,6 @@ class OrderPlacedExtensionsTest {
 
     @Test
     fun should_map_order_delivered_status_to_label() {
-
         given(order.status).willReturn(OrderPlaced.Status.DELIVERED)
 
         Truth.assertThat(order.toStatusLabel(null)).isEqualTo("Livrée")
@@ -78,7 +71,6 @@ class OrderPlacedExtensionsTest {
 
     @Test
     fun should_map_order_denied_status_to_label() {
-
         given(order.status).willReturn(OrderPlaced.Status.DENIED)
 
         Truth.assertThat(order.toStatusLabel(null)).isEqualTo("Refusée")
@@ -86,7 +78,6 @@ class OrderPlacedExtensionsTest {
 
     @Test
     fun should_map_order_canceled_status_to_label() {
-
         given(order.status).willReturn(OrderPlaced.Status.CANCELED)
 
         Truth.assertThat(order.toStatusLabel(null)).isEqualTo("Annulée")
@@ -94,7 +85,6 @@ class OrderPlacedExtensionsTest {
 
     @Test
     fun should_map_order_contact_store_status_to_label() {
-
         given(order.status).willReturn(OrderPlaced.Status.CONTACT_STORE)
 
         Truth.assertThat(order.toStatusLabel(null)).isEqualTo("Contactez votre magasin")
@@ -102,82 +92,91 @@ class OrderPlacedExtensionsTest {
 
     @Test
     fun should_map_order_pending_validation_status_to_color() {
-
         given(order.status).willReturn(OrderPlaced.Status.PENDING_VALIDATION)
 
         Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
-            .isEqualTo(androidResources.getColor(R.color.orange500))
+            .isEqualTo(
+                androidResources.getColor(com.intermarche.moninter.design_system.R.color.warning_color)
+            )
     }
 
     @Test
     fun should_map_order_confirmed_status_to_color() {
-
         given(order.status).willReturn(OrderPlaced.Status.CONFIRMED)
 
         Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
-            .isEqualTo(androidResources.getColor(R.color.orange500))
+            .isEqualTo(
+                androidResources.getColor(com.intermarche.moninter.design_system.R.color.warning_color)
+            )
     }
 
     @Test
     fun should_map_order_in_preparation_status_to_color() {
-
         given(order.status).willReturn(OrderPlaced.Status.IN_PREPARATION)
 
         Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
-            .isEqualTo(androidResources.getColor(R.color.orange500))
+            .isEqualTo(
+                androidResources.getColor(com.intermarche.moninter.design_system.R.color.warning_color)
+            )
     }
 
     @Test
     fun should_map_order_ready_status_to_color() {
-
         given(order.status).willReturn(OrderPlaced.Status.READY)
 
         Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
-            .isEqualTo(androidResources.getColor(R.color.green500))
+            .isEqualTo(
+                androidResources.getColor(com.intermarche.moninter.design_system.R.color.positive_color)
+            )
     }
 
     @Test
     fun should_map_order_in_delivery_status_to_color() {
-
         given(order.status).willReturn(OrderPlaced.Status.IN_DELIVERY)
 
         Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
-            .isEqualTo(androidResources.getColor(R.color.orange500))
+            .isEqualTo(
+                androidResources.getColor(com.intermarche.moninter.design_system.R.color.warning_color)
+            )
     }
 
     @Test
     fun should_map_order_delivered_status_to_color() {
-
         given(order.status).willReturn(OrderPlaced.Status.DELIVERED)
 
         Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
-            .isEqualTo(androidResources.getColor(R.color.green500))
+            .isEqualTo(
+                androidResources.getColor(com.intermarche.moninter.design_system.R.color.positive_color)
+            )
     }
 
     @Test
     fun should_map_order_denied_status_to_color() {
-
         given(order.status).willReturn(OrderPlaced.Status.DENIED)
 
         Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
-            .isEqualTo(androidResources.getColor(R.color.grey400))
+            .isEqualTo(
+                androidResources.getColor(com.intermarche.moninter.design_system.R.color.grey400)
+            )
     }
 
     @Test
     fun should_map_order_canceled_status_to_color() {
-
         given(order.status).willReturn(OrderPlaced.Status.CANCELED)
 
         Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
-            .isEqualTo(androidResources.getColor(R.color.grey400))
+            .isEqualTo(
+                androidResources.getColor(com.intermarche.moninter.design_system.R.color.grey400)
+            )
     }
 
     @Test
     fun should_map_order_contact_store_status_to_color() {
-
         given(order.status).willReturn(OrderPlaced.Status.CONTACT_STORE)
 
         Truth.assertThat(order.toStatusColorRes(androidResources, remoteOrderStatusConfig = null))
-            .isEqualTo(androidResources.getColor(R.color.red500))
+            .isEqualTo(
+                androidResources.getColor(com.intermarche.moninter.design_system.R.color.primary)
+            )
     }
 }

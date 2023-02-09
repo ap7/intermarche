@@ -39,8 +39,9 @@ abstract class BaseEditTextActivity(layoutId: Int) : BaseActivity(layoutId), Tex
                 when (it.length) {
                     in 1 until maxLength -> {
                         enableValidateButton(true)
-                        if (isErrorShowing)
+                        if (isErrorShowing) {
                             dismissError()
+                        }
                     }
                     maxLength -> showError()
                 }
@@ -71,13 +72,13 @@ abstract class BaseEditTextActivity(layoutId: Int) : BaseActivity(layoutId), Tex
 
     private fun dismissError() {
         error_length.hide(true)
-        length_message.setTextColor(ContextCompat.getColor(this, R.color.grey900))
+        length_message.setTextColor(ContextCompat.getColor(this, R.color.default_text_color))
         isErrorShowing = false
     }
 
     private fun showError() {
         error_length.show(true)
-        length_message.setTextColor(ContextCompat.getColor(this, R.color.orange500))
+        length_message.setTextColor(ContextCompat.getColor(this, R.color.warning_color))
         isErrorShowing = true
     }
 

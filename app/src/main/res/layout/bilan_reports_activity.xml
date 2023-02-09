@@ -43,7 +43,6 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:tabGravity="fill"
-                app:tabIndicatorHeight="1dp"
                 app:tabMode="scrollable"
                 app:tabPaddingEnd="@dimen/value_16dp"
                 app:tabPaddingStart="@dimen/value_16dp" />

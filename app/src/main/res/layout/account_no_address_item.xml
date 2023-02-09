@@ -15,7 +15,7 @@
         android:src="@drawable/img_shipping" />
 
     <TextView
-        style="@style/AppTheme.TextAppearance.Title.H4"
+        style="?attr/textAppearanceHeadlineMedium"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingBottom="@dimen/value_16dp"
@@ -29,7 +29,7 @@
 
     <TextView
         android:id="@+id/account_no_address_add"
-        style="@style/AppTheme.TextAppearance.Link"
+        style="@style/AppTheme.LinkTextAppearance"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/account_addresses_no_delivery_add_address"

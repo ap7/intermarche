@@ -1,32 +1,24 @@
 package com.intermarche.moninter.ui.account.management.credential.ui
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.LocalTextStyle
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 
@@ -70,48 +62,6 @@ fun AccountChangeMailForm(
 
             )
         )
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-        ) {
-            // Error message not yet supported
-            form.errorMessage?.takeUnless { form.isInputValid }?.let {
-                Box(
-                    modifier = Modifier
-                        .defaultMinSize(minHeight = 16.dp)
-                        .padding(start = 16.dp, end = 12.dp)
-                ) {
-                    CompositionLocalProvider(
-                        LocalTextStyle provides LocalTextStyle.current.copy(
-                            fontSize = 12.sp,
-                            color = if (!form.isInputValid) {
-                                MaterialTheme.colorScheme.error
-                            } else {
-                                LocalTextStyle.current.color
-                            }
-                        )
-                    ) {
-                        Text(
-                            stringResource(id = it),
-                            maxLines = 3,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                }
-            }
-            ItmFilledButton(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 72.dp, horizontal = 24.dp),
-                onClick = {
-                    if (!form.isLoading) {
-                        focusManager.clearFocus()
-                        onChangeMailClick()
-                    }
-                },
-                labelString = stringResource(R.string.account_profile_cta).uppercase()
-            )
-        }
     }
 }
 

@@ -62,7 +62,7 @@ class SellerPackagesViewModel(
                         )
                     )
 
-                    autoBindedViewModels.add(DividerViewHolder(colorBackground = R.color.grey200))
+                    autoBindedViewModels.add(DividerViewHolder(colorBackground = R.color.outline))
                 }
 
             pack.allowedShippingTypes?.forEach {

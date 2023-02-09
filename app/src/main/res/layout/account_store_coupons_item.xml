@@ -43,7 +43,7 @@
 
             <TextView
                 android:id="@+id/account_store_coupon_total_amount"
-                style="@style/AppTheme.TextAppearance.Title.H1"
+                style="?attr/textAppearanceDisplayLarge"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_16dp"
@@ -56,7 +56,7 @@
 
             <TextView
                 android:id="@+id/account_store_coupon_store"
-                style="@style/AppTheme.TextAppearance.Title.H4"
+                style="?attr/textAppearanceHeadlineMedium"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="@dimen/value_16dp"

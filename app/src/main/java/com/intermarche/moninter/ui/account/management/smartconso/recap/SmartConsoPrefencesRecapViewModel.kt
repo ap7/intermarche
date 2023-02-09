@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.management.smartconso.recap
 import android.animation.Animator
 import android.animation.Animator.AnimatorListener
 import android.animation.ValueAnimator
+import android.view.View
 import android.view.animation.AccelerateDecelerateInterpolator
 import androidx.databinding.Observable
 import androidx.databinding.ObservableBoolean
@@ -55,6 +56,7 @@ class SmartConsoOptinViewModelFactory(
     val androidResources: AndroidResources,
     private val syncAccountInteractor: SyncAccountInteractor,
     private val tagContext: TagContext,
+    private val tagManager: TagManager,
     private val updateAccountInformationsUseCase: UpdateAccountInformationsUseCase
 ) {
     fun supplyRecapView() = SmartConsoRecapViewModel(
@@ -66,11 +68,12 @@ class SmartConsoOptinViewModelFactory(
         androidResources,
         syncAccountInteractor,
         tagContext,
+        tagManager,
         updateAccountInformationsUseCase
     )
 
     fun supplyOptinView() = SmartConsoOptinViewModel(
-        accountService, userProfile, onlinePreferences, updateAccountInformationsUseCase
+        accountService, userProfile, onlinePreferences, tagManager, updateAccountInformationsUseCase
     )
 }
 
@@ -84,6 +87,7 @@ class SmartConsoRecapViewModel(
     val androidResources: AndroidResources,
     private val syncAccountInteractor: SyncAccountInteractor,
     private val tagContext: TagContext,
+    private val tagManager: TagManager,
     updateAccountInformationsUseCase: UpdateAccountInformationsUseCase
 ) : BaseSmartConsoOptinViewModel(
     accountService,
@@ -192,7 +196,9 @@ class SmartConsoRecapViewModel(
                 questionnairePreferencesRepository.getQuestionnaire()
                     .map { smartConsoPreferencesQuestionnaire ->
                         questionnaireId = smartConsoPreferencesQuestionnaire.questionnaireId
-                        max.set(smartConsoPreferencesQuestionnaire.smartConsoPreferencesQuestions.size)
+                        max.set(
+                            smartConsoPreferencesQuestionnaire.smartConsoPreferencesQuestions.size
+                        )
                         numberOfMandatoryQuestion =
                             smartConsoPreferencesQuestionnaire.smartConsoPreferencesQuestions.filter { it.mandatory }
                                 .count()
@@ -225,7 +231,9 @@ class SmartConsoRecapViewModel(
                         screenNameObservable.value = newState.screenName
                         loadingAnswers.set(false)
                         answeredQuestion = it
-                        tagContext.updateUserConsoMieuxProperties(answeredQuestion >= CustomScoreThreshold)
+                        tagContext.updateUserConsoMieuxProperties(
+                            answeredQuestion >= CustomScoreThreshold
+                        )
                     }, {
                         loadingAnswers.set(false)
                         Timber.e(it.toString())
@@ -234,7 +242,13 @@ class SmartConsoRecapViewModel(
         }
     }
 
-    fun onUpdatePreferencesClicked() {
+    fun onUpdatePreferencesClicked(view: View?) {
+        view?.context?.let {
+            tagManager.tagEvent(
+                appellant = it.getString(R.string.interaction_my_score_questionnaire),
+                eventLabel = questionnaireState.get()?.eventLabel ?: ""
+            )
+        }
         redirectionLiveData.value = getRedirection()
     }
 

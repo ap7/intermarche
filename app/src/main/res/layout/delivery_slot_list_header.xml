@@ -9,14 +9,14 @@
         android:id="@+id/delivery_slot_header_old_format"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:visibility="gone"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:visibility="gone">
 
         <TextView
             android:id="@+id/delivery_slot_picker_day"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textAppearance="@style/AppTheme.TextAppearance.Title.H5"
+            android:textAppearance="?attr/textAppearanceHeadlineSmall"
             tools:text="MARDI 28 SEPTEMBRE" />
 
         <TextView
@@ -25,31 +25,32 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:gravity="end"
-            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4.Regular.grey"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="@color/grey400"
             tools:text="(4/10)" />
     </LinearLayout>
 
     <RelativeLayout
         android:id="@+id/delivery_slot_header_new_format"
         android:layout_width="match_parent"
-        android:visibility="visible"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:visibility="visible">
 
         <TextView
             android:id="@+id/delivery_slot_picker_day_of_week"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textAppearance="@style/AppTheme.TextAppearance.Title.H5"
+            android:textAppearance="?attr/textAppearanceHeadlineSmall"
             tools:text="@string/today" />
 
         <TextView
             android:id="@+id/delivery_slot_picker_day_new_format"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
             android:layout_below="@id/delivery_slot_picker_day_of_week"
-            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4.Regular.grey"
+            android:layout_alignParentStart="true"
+            android:textColor="@color/grey400"
             tools:text="MARDI 28 SEPTEMBRE" />
 
         <TextView
@@ -57,7 +58,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
-            android:textAppearance="@style/AppTheme.TextAppearance.Legend"
+            android:textAppearance="?attr/textAppearanceBodySmall"
+            android:textColor="@color/grey400"
             tools:text="2" />
     </RelativeLayout>
 </FrameLayout>

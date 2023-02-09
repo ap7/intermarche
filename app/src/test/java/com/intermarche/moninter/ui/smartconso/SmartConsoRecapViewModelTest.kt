@@ -4,6 +4,7 @@ import android.content.SharedPreferences
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.google.common.truth.Truth
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.UserProfile
@@ -69,6 +70,9 @@ class SmartConsoRecapViewModelTest {
     @Mock
     lateinit var tagContext: TagContext
 
+    @Mock
+    lateinit var tagManager: TagManager
+
     lateinit var viewModel: SmartConsoRecapViewModel
     val authProfile = AuthProfile(accountId = "1234")
     val account = Data.baseAccount
@@ -93,13 +97,13 @@ class SmartConsoRecapViewModelTest {
             androidResources,
             accountInteractor,
             tagContext,
+            tagManager,
             mock()
         )
     }
 
     @Test
     fun should_optin_staut_be_update_with_optin_ses() {
-
         given(userProfile.getAccount()).willAnswer { account }
         Truth.assertThat(viewModel.getOptin()).isFalse()
 
@@ -446,7 +450,7 @@ class SmartConsoRecapViewModelTest {
                 )
             )
         }
-        viewModel.onUpdatePreferencesClicked()
+        viewModel.onUpdatePreferencesClicked(mock())
         viewModel.redirectionLiveData.observeForever {
             Truth.assertThat(it).isEqualTo(SmartConsoRedirection.OPTIN)
         }
@@ -472,7 +476,7 @@ class SmartConsoRecapViewModelTest {
             )
         }
         given(onlinePreferences.isSmartConsoQuestionnaireOnBoardingShowed()).willAnswer { false }
-        viewModel.onUpdatePreferencesClicked()
+        viewModel.onUpdatePreferencesClicked(mock())
         viewModel.redirectionLiveData.observeForever {
             Truth.assertThat(it).isEqualTo(SmartConsoRedirection.ONBORDING)
         }
@@ -498,7 +502,7 @@ class SmartConsoRecapViewModelTest {
             )
         }
         given(onlinePreferences.isSmartConsoQuestionnaireOnBoardingShowed()).willAnswer { true }
-        viewModel.onUpdatePreferencesClicked()
+        viewModel.onUpdatePreferencesClicked(mock())
         viewModel.redirectionLiveData.observeForever {
             Truth.assertThat(it).isEqualTo(SmartConsoRedirection.QUESTIONNAIRE)
         }

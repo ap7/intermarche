@@ -59,7 +59,7 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:text="@string/products_list_empty_list"
-            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4" />
+            android:textAppearance="?attr/textAppearanceHeadlineMedium" />
     </LinearLayout>
 
 

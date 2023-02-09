@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelProvider.Factory
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.drawable
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.onboarding.Highlights
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
 import com.intermarche.moninter.domain.stickers.StickersOperation
@@ -25,12 +26,15 @@ import timber.log.Timber
 class StickersViewModel(
     private val isHighlightShownUseCase: IsHighlightShownUseCase,
     private val stickersUseCase: StickersUseCase,
-    private val filterOperationCode: String?
+    private val filterOperationCode: String?,
+    private val tagManager: TagManager
 ) : ViewModel() {
 
     val actionShowOnboarding = EmptyLiveEvent()
 
-    val isShowManualOnStart get() = isHighlightShownUseCase.canShowHighlight(Highlights.STICKERS_MANUAL)
+    val isShowManualOnStart get() = isHighlightShownUseCase.canShowHighlight(
+        Highlights.STICKERS_MANUAL
+    )
 
     fun hasSeenOnboarding() {
         isHighlightShownUseCase.hasSeenHighlight(Highlights.STICKERS_HIGHLIGHT_ONBOARDING)
@@ -103,7 +107,7 @@ class StickersViewModel(
 
         if (operationsToDisplay.isNotEmpty()) {
             stickers.value = operationsToDisplay.map {
-                StickersItemViewModel(it, this)
+                StickersItemViewModel(it, this, tagManager = tagManager)
             }
         } else {
             stickers.value = listOf(
@@ -133,9 +137,9 @@ class StickersViewModel(
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({ isPilotPdv ->
-                highlightBalanceDesc = if (isPilotPdv)
+                highlightBalanceDesc = if (isPilotPdv) {
                     R.string.stickers_highlights_balance
-                else R.string.stickers_highlights_balance_nopilot
+                } else R.string.stickers_highlights_balance_nopilot
             }, { Timber.e(it) })
 
         compositeDisposable += stickersUseCase.getOperations()
@@ -147,7 +151,8 @@ class StickersViewModel(
 
 class StickersViewModelFactoryBuilder(
     private val isHighlightShownUseCase: IsHighlightShownUseCase,
-    private val stickersUseCase: StickersUseCase
+    private val stickersUseCase: StickersUseCase,
+    private val tagManager: TagManager
 ) {
     fun build(operationCode: String?): Factory {
         return object : Factory {
@@ -155,7 +160,8 @@ class StickersViewModelFactoryBuilder(
                 return StickersViewModel(
                     isHighlightShownUseCase,
                     stickersUseCase,
-                    operationCode
+                    operationCode,
+                    tagManager
                 ) as T
             }
         }

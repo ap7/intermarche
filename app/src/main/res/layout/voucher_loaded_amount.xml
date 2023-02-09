@@ -37,7 +37,7 @@
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toEndOf="@+id/voucher_loaded_total_amount"
             app:layout_constraintEnd_toEndOf="parent"
-            style="@style/AppTheme.TextAppearance.Title.H4"
+            style="?attr/textAppearanceHeadlineMedium"
             tools:text="12 offres téléchargées"
             android:layout_marginStart="@dimen/value_16dp"
             android:text="@{@plurals/voucher_loaded_offers_count(model.countOffers, model.countOffers)}" />
@@ -52,7 +52,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             tools:text="@string/voucher_loaded_offers_amount_info"
             android:text="@{@string/voucher_loaded_offers_amount_info(model.displayedAmount, model.ongoingMonth)}"
-            style="@style/AppTheme.TextAppearance.Title.H4.Regular" />
+             />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

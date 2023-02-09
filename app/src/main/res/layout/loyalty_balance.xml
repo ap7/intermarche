@@ -11,21 +11,20 @@
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="match_parent"
         visible="@{model.loyaltyBalanceSectionVisibility}"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/conifer500"
+        android:background="@color/loyalty_color"
         android:padding="@dimen/value_16dp">
 
         <TextView
             android:id="@+id/loyalty_balance_title"
-            style="@style/AppTheme.TextAppearance.Title.H4"
+            style="?attr/textAppearanceHeadlineMedium"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/value_16dp"
             android:text="@string/loyalty_balance_title"
             android:textColor="@color/white"
-            android:textSize="20sp"
             app:layout_constraintEnd_toStartOf="@+id/loyalty_balance_value"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -33,7 +32,7 @@
 
         <TextView
             android:id="@+id/loyalty_balance_timestamp"
-            style="@style/AppTheme.TextAppearance.Legend"
+            style="@style/AppTheme.Legend"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="@dimen/value_16dp"
@@ -46,11 +45,10 @@
 
         <TextView
             android:id="@+id/loyalty_balance_value"
-            style="@style/AppTheme.TextAppearance.LoyaltyBalance"
+            style="@style/AppTheme.TextAppearanceWhite"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/value_56dp"
             android:text="@{model.balance}"
-            android:textColor="@color/white"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent"

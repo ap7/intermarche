@@ -2,7 +2,9 @@
 <layout xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-        <variable name="model"
+
+        <variable
+            name="model"
             type="com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapStatusViewHolder" />
 
         <import type="android.view.View" />
@@ -11,85 +13,79 @@
     <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
         android:id="@+id/order_recap_title_section"
-        android:layout_height="wrap_content"
         android:layout_width="match_parent"
-        android:paddingBottom="@dimen/value_16dp"
+        android:layout_height="wrap_content"
         android:paddingStart="@dimen/value_16dp"
         android:paddingEnd="@dimen/value_16dp"
+        android:paddingBottom="@dimen/value_16dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
         <ImageView
             android:id="@+id/order_recap_picto"
-            android:layout_height="@dimen/value_80dp"
-            android:layout_marginBottom="@dimen/value_16dp"
-            android:layout_marginTop="@dimen/value_16dp"
             android:layout_width="@dimen/value_80dp"
+            android:layout_height="@dimen/value_80dp"
+            android:layout_marginTop="@dimen/value_16dp"
+            android:layout_marginBottom="@dimen/value_16dp"
             android:src="@drawable/ic_recap_order"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
-            android:fontFamily="@font/opensans"
             android:id="@+id/order_recap_title_bold"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/value_16dp"
             android:layout_marginStart="@dimen/value_32dp"
             android:layout_marginTop="@dimen/value_16dp"
-            android:layout_width="0dp"
+            android:layout_marginEnd="@dimen/value_16dp"
             android:text="@{model.getTitle(context)}"
-            android:textSize="13sp"
-            android:textStyle="bold"
+            style="@style/contentMB"
+            app:layout_constraintBottom_toBottomOf="@+id/order_recap_picto"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/order_recap_picto"
-            app:layout_constraintBottom_toBottomOf="@+id/order_recap_picto"
             app:layout_constraintTop_toTopOf="@+id/order_recap_picto"
             tools:text="@string/order_recap_status_title_all_success" />
 
         <androidx.cardview.widget.CardView
             android:id="@+id/order_recap_message_drivedemat"
+            visible="@{model.isMessageDriveDematVisible}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardCornerRadius="8dp"
-            app:cardBackgroundColor="@color/orange50"
             android:layout_marginTop="16dp"
-            app:cardElevation="0dp"
-            app:layout_constraintTop_toBottomOf="@+id/order_recap_picto"
             android:visibility="gone"
-            visible="@{model.isMessageDriveDematVisible}"
-            >
+            app:cardBackgroundColor="@color/orange50"
+            app:cardCornerRadius="8dp"
+            app:cardElevation="0dp"
+            app:layout_constraintTop_toBottomOf="@+id/order_recap_picto">
+
             <LinearLayout
-                android:layout_margin="16dp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                >
+                android:layout_margin="16dp"
+                android:orientation="horizontal">
+
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
-                    android:src="@drawable/ic_warning_filled"
-                    app:tint="@color/orange500"
                     android:layout_marginRight="8dp"
-                    />
+                    android:src="@drawable/ic_warning_filled"
+                    app:tint="@color/warning_color" />
+
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    style="@style/AppTheme.TextAppearance.ContentMR"
-                    android:text="@string/order_recap_drive_demat_message"
-                    />
+                    android:text="@string/order_recap_drive_demat_message" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
         <TextView
             android:id="@+id/order_status_desc"
-            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:textHtml="@{model.getDescription(context)}"
-            app:layout_constraintTop_toBottomOf="@id/order_recap_message_drivedemat"
             android:layout_marginTop="16dp"
-            tools:text="@string/order_recap_status_desc_success_mkp"
-            />
+            app:layout_constraintTop_toBottomOf="@id/order_recap_message_drivedemat"
+            app:textHtml="@{model.getDescription(context)}"
+            tools:text="@string/order_recap_status_desc_success_mkp" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </layout>

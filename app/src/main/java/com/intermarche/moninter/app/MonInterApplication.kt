@@ -154,7 +154,7 @@ class MonInterApplication : BuildTypeApplication() {
         })
         registerActivityLifecycleCallbacks(BatchActivityLifecycleHelper())
         Batch.Push.setSmallIconResourceId(R.drawable.push_icon)
-        Batch.Push.setNotificationsColor(ContextCompat.getColor(this, R.color.red500))
+        Batch.Push.setNotificationsColor(ContextCompat.getColor(this, R.color.primary))
     }
 
     fun isAppRunning(): Boolean {

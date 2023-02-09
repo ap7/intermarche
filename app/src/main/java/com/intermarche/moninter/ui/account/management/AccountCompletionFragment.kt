@@ -30,7 +30,7 @@ class AccountCompletionFragment : FullFormFragment(isAccountCompletionFlow = tru
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         viewModel.form.address.takeUnless { it.isNullOrBlank() }?.let {
-            getAutoCompleteAddress().setText(it)
+            getAutoCompleteAddress()?.setText(it)
         }
     }
 }

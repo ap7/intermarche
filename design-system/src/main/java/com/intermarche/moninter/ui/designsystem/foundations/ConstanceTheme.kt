@@ -71,7 +71,7 @@ val itmThemeTypography = androidx.compose.material3.Typography(
         lineHeight = 19.2.sp
     ),
     titleMedium = ItmTextStyles.contentLR,
-    bodySmall = ItmTextStyles.contentSSB
+    bodySmall = ItmTextStyles.contentSR
 )
 
 val itmThemeShapes = Shapes(
@@ -89,40 +89,3 @@ fun MonInterTheme(content: @Composable () -> Unit) {
         shapes = itmThemeShapes
     )
 }
-/*
-@Composable
-fun MonInterTheme(content: @Composable () -> Unit) {
-    MaterialTheme(
-        colors = lightColors(
-            primary = ItmColors.red500,
-            secondaryVariant = ItmColors.red500,
-            error = ItmColors.red600
-        ),
-        typography = Typography(
-            h1 = ItmTextStyles.display,
-            h2 = ItmTextStyles.title1,
-            h3 = ItmTextStyles.title2,
-            h4 = ItmTextStyles.contentMB,
-            h5 = ItmTextStyles.contentSB,
-
-            body1 = ItmTextStyles.contentMR,
-            button = TextStyle(
-                fontFamily = opensansFont,
-                fontWeight = FontWeight.Bold,
-                fontSize = 13.sp
-            ),
-
-            // Also used in app bar.
-            h6 = TextStyle(
-                fontFamily = intermarcheFont,
-                fontWeight = FontWeight.Bold,
-                fontSize = 16.sp
-            ),
-            // Used in TextField Label, when field empty.
-            subtitle1 = ItmTextStyles.contentLR,
-            // Used for label, on top of textFields
-            caption = ItmTextStyles.contentSSB
-        ),
-        content = content
-    )
-}*/

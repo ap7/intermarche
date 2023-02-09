@@ -56,7 +56,7 @@ class QuantityRecyclerViewAdapter(
                             ?: typeface
                     } else {
                         itemView.isSelected = true
-                        setTextColor(context.getColorCompat(R.color.red500))
+                        setTextColor(context.getColorCompat(R.color.primary))
                         typeface = FontProvider.getFont(context, FontType.OPENSANS, Typeface.BOLD)
                             ?: typeface
                     }

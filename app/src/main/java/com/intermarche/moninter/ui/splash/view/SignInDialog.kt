@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.splash.view
 import android.app.Activity
 import android.content.Context
 import android.os.Bundle
+import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -76,7 +77,10 @@ class SignInDialog : DialogFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        return inflater.inflate(R.layout.commons_loader, container, false)
+        val contextThemeWrapper =
+            ContextThemeWrapper(activity, R.style.AppTheme)
+        return inflater.cloneInContext(contextThemeWrapper)
+            .inflate(R.layout.commons_loader, container, false)
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

@@ -2072,7 +2072,7 @@ en cours</string>
 
     <!-- Onboarding -->
     <string name="onboarding_cta_next">Lire la suite</string>
-    <string name="onboarding_cta_skip"><u>Passer</u></string>
+    <string name="onboarding_cta_skip">Passer</string>
     <string name="onboarding_cta_done">C\'est parti !</string>
 
     <string name="onboarding_step1_toolbar_title">Bienvenue dans la version bêta</string>
@@ -3008,7 +3008,7 @@ en cours</string>
     <string name="conso_mieux_savings_pro_title_not_ecommerce">Les avantages carte sont réservés aux particuliers.</string>
     <string name="conso_mieux_savings_pro_message_not_ecommerce">Mais vous pouvez tout de même profiter de toutes nos promotions du moment en magasin !</string>
     <string name="conso_mieux_savings_alert_pdv">Pour l’instant, les économies que vous avez réalisées dans votre magasin habituel ne sont pas comprises dans le total affiché.​</string>
-    <string name="conso_mieux_reports_date_last_update">Mise à jour en cours*</string>
+    <string name="conso_mieux_reports_date_last_update"><i>Mise à jour en cours*</i></string>
     <string name="conso_mieux_reports_date_explanation">* Vos données sont actualisées le lendemain de toutes modifications de vos préférences.</string>
     <string name="conso_mieux_reports_empty_title">Ça fait longtemps que l’on ne vous a pas vu !</string>
     <string name="conso_mieux_reports_empty_message">Dès vos prochaines courses, retrouvez ici un bilan de votre consommation au mois, au trimestre ou à l’année.</string>

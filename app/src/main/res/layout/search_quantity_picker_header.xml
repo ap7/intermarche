@@ -12,8 +12,7 @@
         android:layout_height="wrap_content"
         android:text="@string/quantity_picker_title"
         android:textColor="@color/text_normal"
-        android:textSize="13sp"
-        android:textStyle="bold"
+        style="@style/contentMB"
         app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView

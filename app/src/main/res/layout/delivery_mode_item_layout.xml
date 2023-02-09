@@ -49,7 +49,7 @@
             android:layout_height="wrap_content"
             visible="@{model.shouldShowFreeDeliveryThresholdAmount}"
             android:text="@{@string/product_details_delivery_free_text(model.freeDeliveryThresholdAmountFormatted)}"
-            android:textColor="@color/green500"
+            android:textColor="@color/positive_color"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="@+id/totalDeliveryMinDays"
             app:layout_constraintTop_toBottomOf="@+id/totalDeliveryMinDays"
@@ -58,7 +58,7 @@
 
         <TextView
             android:id="@+id/tagStatusText"
-            style="@style/AppTheme.TextAppearance.Bold"
+            style="?attr/textAppearanceBodyMedium"
             visible="@{model.isFree}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

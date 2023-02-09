@@ -20,7 +20,7 @@
 
             <TextView
                 android:id="@+id/account_deletion_warning"
-                style="@style/AppTheme.TextAppearance.Warning"
+                style="@style/AppTheme.WarningTextAppearance"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
@@ -31,7 +31,7 @@
 
             <TextView
                 android:id="@+id/account_deletion_1"
-                style="@style/AppTheme.TextAppearance.Title.H4"
+                style="?attr/textAppearanceHeadlineMedium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:paddingEnd="@dimen/value_32dp"
@@ -62,7 +62,7 @@
 
             <TextView
                 android:id="@+id/account_deletion_3"
-                style="@style/AppTheme.TextAppearance.Title.H4"
+                style="?attr/textAppearanceHeadlineMedium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_16dp"
@@ -92,7 +92,7 @@
 
             <TextView
                 android:id="@+id/account_deletion_5"
-                style="@style/AppTheme.TextAppearance.Title.H4"
+                style="?attr/textAppearanceHeadlineMedium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_16dp"
@@ -116,7 +116,7 @@
 
             <TextView
                 android:id="@+id/account_deletion_confirmation"
-                style="@style/AppTheme.TextAppearance.Title.H4"
+                style="?attr/textAppearanceHeadlineMedium"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:paddingBottom="@dimen/value_16dp"

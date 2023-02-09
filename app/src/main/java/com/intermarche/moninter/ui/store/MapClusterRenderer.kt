@@ -66,7 +66,7 @@ class MapClusterRenderer(
                     0
                 )
             }
-            setTextAppearance(R.style.AppTheme_TextAppearance_White_Center)
+            setTextAppearance(R.style.AppTheme_TextAppearanceWhite_Center)
             setBackground(AppCompatResources.getDrawable(context, R.drawable.ic_pin_cluster))
         }.makeIcon("${cluster.size}").let {
             drawAction(it)

@@ -23,7 +23,7 @@
             app:layout_constraintTop_toTopOf="parent"
             android:layout_marginTop="@dimen/value_16dp"
             android:text="@string/payment_method_title"
-            android:textAppearance="@style/AppTheme.TextAppearance.Title.Bold" />
+            android:textAppearance="@style/subtitleB" />
 
         <androidx.compose.ui.platform.ComposeView
             android:id="@+id/payment_method_warning_online"
@@ -70,7 +70,7 @@
 
         <TextView
             android:id="@+id/payment_card_security_title"
-            style="@style/AppTheme.TextAppearance.Title.H4"
+            style="?attr/textAppearanceHeadlineMedium"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:drawableStart="@drawable/ic_payment_secure"
@@ -117,7 +117,7 @@
 
         <TextView
             android:id="@+id/payment_security_3d_secure_see_more"
-            style="@style/AppTheme.TextAppearance.Title.H4"
+            style="?attr/textAppearanceHeadlineMedium"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:paddingTop="@dimen/value_16dp"
@@ -132,7 +132,7 @@
 
         <TextView
             android:id="@+id/payment_security_3d_secure_desc"
-            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:paddingTop="@dimen/value_8dp"
@@ -156,7 +156,7 @@
 
         <TextView
             android:id="@+id/payment_info_title"
-            style="@style/AppTheme.TextAppearance.Title.H4"
+            style="?attr/textAppearanceHeadlineMedium"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:drawableStart="@drawable/ic_payment_card"
@@ -171,7 +171,7 @@
 
         <TextView
             android:id="@+id/payment_info_desc"
-            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:paddingTop="@dimen/value_8dp"
@@ -184,7 +184,7 @@
 
         <TextView
             android:id="@+id/payment_type_desc"
-            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:paddingTop="@dimen/value_8dp"
@@ -197,7 +197,7 @@
 
         <TextView
             android:id="@+id/payment_method_desc"
-            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:paddingTop="@dimen/value_8dp"

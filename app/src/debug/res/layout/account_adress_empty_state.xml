@@ -24,7 +24,7 @@
             android:drawableTop="@drawable/img_warning_no_adresse"
             android:text="@string/account_empty_address_title"
             android:textAlignment="textStart"
-            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4" />
+            android:textAppearance="?attr/textAppearanceHeadlineMedium" />
 
         <TextView
             android:layout_width="match_parent"

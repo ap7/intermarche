@@ -51,7 +51,7 @@
 
                 <TextView
                     android:id="@+id/voucher_details_label"
-                    style="@style/AppTheme.TextAppearance.Title.H3"
+                    style="?attr/textAppearanceDisplaySmall"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="@dimen/value_8dp"
@@ -64,7 +64,6 @@
 
                 <TextView
                     android:id="@+id/voucher_details_description"
-                    style="@style/AppTheme.TextAppearance.Black"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="@dimen/value_16dp"
@@ -81,7 +80,7 @@
 
                 <TextView
                     android:id="@+id/voucher_details_amount"
-                    style="@style/AppTheme.TextAppearance.price"
+                    style="@style/TextAppearancePrice"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginLeft="@dimen/value_16dp"
@@ -103,7 +102,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:background="@color/grey200" />
+                    android:background="@color/outline" />
 
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>

@@ -72,7 +72,7 @@
 
             <TextView
                 android:id="@+id/kiwi_code"
-                style="@style/AppTheme.TextAppearance.Title.H4.Regular.intermarche"
+                style="?attr/textAppearanceHeadlineMedium"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"

@@ -21,7 +21,7 @@
 
             <TextView
                 android:id="@+id/popup_title"
-                style="@style/AppTheme.TextAppearance.Title.H3"
+                style="?attr/textAppearanceDisplaySmall"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/add_product_to_shopping_list_text"
@@ -41,19 +41,20 @@
                 app:layout_constraintTop_toBottomOf="@+id/popup_title">
 
                 <TextView
-                    style="@style/AppTheme.TextAppearance.redBold"
+                    style="@style/buttonM"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="?attr/selectableItemBackground"
                     android:clickable="true"
-                    android:drawablePadding="@dimen/value_16dp"
                     android:drawableStart="@drawable/ic_create_list"
+                    android:drawablePadding="@dimen/value_16dp"
                     android:focusable="true"
                     android:onClick="@{() -> model.onCreateNewListClick()}"
-                    android:paddingBottom="@dimen/value_16dp"
-                    android:paddingEnd="@dimen/value_16dp"
                     android:paddingStart="@dimen/value_8dp"
                     android:paddingTop="@dimen/value_16dp"
+                    android:paddingEnd="@dimen/value_16dp"
+                    android:paddingBottom="@dimen/value_16dp"
+                    android:textColor="@color/primary"
                     android:text="@string/shopping_lists_popup_add_list" />
 
                 <androidx.core.widget.NestedScrollView
@@ -78,7 +79,7 @@
 
             <TextView
                 android:id="@+id/error"
-                style="@style/AppTheme.TextAppearance.Warning"
+                style="@style/AppTheme.WarningTextAppearance"
                 textRes="@{model.error}"
                 visible="@{model.isError}"
                 android:layout_width="0dp"

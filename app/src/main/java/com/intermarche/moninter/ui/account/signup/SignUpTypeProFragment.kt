@@ -7,13 +7,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.AutoCompleteTextView
 import androidx.appcompat.app.AlertDialog
 import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
+import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SignupIdentityFormProFragmentBinding
 import com.intermarche.moninter.domain.account.Account.Country
@@ -177,8 +177,8 @@ class SignUpTypeProFragment :
     override val onAddressResolvedListener: OnAddressResolved
         get() = this
 
-    override fun getAutoCompleteAddress() =
-        binding.root.findViewById<AutoCompleteTextView>(R.id.address_auto_complete)
+    override fun getAutoCompleteAddress(): MaterialAutoCompleteTextView? =
+        binding.root.findViewById<MaterialAutoCompleteTextView>(R.id.address_auto_complete)
 
     override fun updateAddressFieldInViewModel(text: String) {
         viewModel.form.address = text

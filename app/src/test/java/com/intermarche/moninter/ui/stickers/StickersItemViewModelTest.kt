@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.stickers
 
 import android.os.Build
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.stickers.StickersOperation.Status.BURN_ONLY
 import com.intermarche.moninter.domain.stickers.StickersOperation.Status.EARN
@@ -25,6 +26,9 @@ class StickersItemViewModelTest {
     @Mock
     private lateinit var parentViewModel: StickersViewModel
 
+    @Mock
+    private lateinit var tagManager: TagManager
+
     lateinit var viewModel: StickersItemViewModel
 
     @Before
@@ -38,7 +42,7 @@ class StickersItemViewModelTest {
         val operation = Data.stickersOperation
 
         // When
-        viewModel = StickersItemViewModel(operation, parentViewModel)
+        viewModel = StickersItemViewModel(operation, parentViewModel, tagManager)
 
         // Then
         assertEquals(operation.title, viewModel.title)
@@ -54,7 +58,7 @@ class StickersItemViewModelTest {
         val operation = Data.stickersOperation.copy(status = EARN, earnCountDown = 3)
 
         // When
-        viewModel = StickersItemViewModel(operation, parentViewModel)
+        viewModel = StickersItemViewModel(operation, parentViewModel, tagManager)
 
         // Then
         assertEquals(R.drawable.ic_time_remaining_ok, viewModel.countDownIconRes)
@@ -68,7 +72,7 @@ class StickersItemViewModelTest {
         val operation = Data.stickersOperation.copy(status = END_OF_EARN, earnCountDown = 1)
 
         // When
-        viewModel = StickersItemViewModel(operation, parentViewModel)
+        viewModel = StickersItemViewModel(operation, parentViewModel, tagManager)
 
         // Then
         assertEquals(R.drawable.ic_time_remaining_warning, viewModel.countDownIconRes)
@@ -82,7 +86,7 @@ class StickersItemViewModelTest {
         val operation = Data.stickersOperation.copy(status = BURN_ONLY, burnCountDown = 1)
 
         // When
-        viewModel = StickersItemViewModel(operation, parentViewModel)
+        viewModel = StickersItemViewModel(operation, parentViewModel, tagManager)
 
         // Then
         assertEquals(R.drawable.ic_time_remaining_error, viewModel.countDownIconRes)
@@ -96,7 +100,7 @@ class StickersItemViewModelTest {
         val operation = Data.stickersOperation.copy(balance = 1)
 
         // When
-        viewModel = StickersItemViewModel(operation, parentViewModel)
+        viewModel = StickersItemViewModel(operation, parentViewModel, tagManager)
 
         // Then
         assertEquals(R.string.stickers_item_counter_label_one, viewModel.countLabelRes)
@@ -109,7 +113,7 @@ class StickersItemViewModelTest {
         val operation = Data.stickersOperation.copy(balance = 3)
 
         // When
-        viewModel = StickersItemViewModel(operation, parentViewModel)
+        viewModel = StickersItemViewModel(operation, parentViewModel, tagManager)
 
         // Then
         assertEquals(R.string.stickers_item_counter_label, viewModel.countLabelRes)
@@ -124,7 +128,7 @@ class StickersItemViewModelTest {
             landingUrl = "http://landingpyrex"
         )
 
-        viewModel = StickersItemViewModel(operation, parentViewModel)
+        viewModel = StickersItemViewModel(operation, parentViewModel, tagManager)
         // When
 
         viewModel.onClickDetails(null)
@@ -142,7 +146,7 @@ class StickersItemViewModelTest {
         )
 
         // When
-        viewModel = StickersItemViewModel(operation, parentViewModel)
+        viewModel = StickersItemViewModel(operation, parentViewModel, tagManager)
 
         // Then
         assertFalse(viewModel.isModalityActive)
@@ -156,7 +160,7 @@ class StickersItemViewModelTest {
             modalityUrl = "http://modalitiespyrex"
         )
 
-        viewModel = StickersItemViewModel(operation, parentViewModel)
+        viewModel = StickersItemViewModel(operation, parentViewModel, tagManager)
         // When
         viewModel.onClickModalities(null)
 
@@ -172,7 +176,7 @@ class StickersItemViewModelTest {
             associatedStoreId = "1234"
         )
 
-        viewModel = StickersItemViewModel(operation, parentViewModel)
+        viewModel = StickersItemViewModel(operation, parentViewModel, tagManager)
         // When
 
         viewModel.onClickShop(null)
@@ -190,7 +194,7 @@ class StickersItemViewModelTest {
         )
 
         // When
-        viewModel = StickersItemViewModel(operation, parentViewModel)
+        viewModel = StickersItemViewModel(operation, parentViewModel, tagManager)
 
         // Then
         assertFalse(viewModel.isShopActive)

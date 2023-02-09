@@ -29,7 +29,7 @@
 
         <TextView
             android:id="@+id/shop_animation_title"
-            style="@style/AppTheme.TextAppearance.Title.H4"
+            style="?attr/textAppearanceHeadlineMedium"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_8dp"
@@ -42,7 +42,7 @@
 
         <TextView
             android:id="@+id/shop_animation_desc"
-            style="@style/AppTheme.TextAppearance.Title.H4.Regular"
+
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:text="@{model.formattedText}"
@@ -54,7 +54,7 @@
 
         <TextView
             android:id="@+id/shop_animation_action"
-            style="@style/AppTheme.TextAppearance.Link"
+            style="@style/AppTheme.LinkTextAppearance"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:onClick="@{() -> model.action.invoke()}"
@@ -80,7 +80,7 @@
 
         <TextView
             android:id="@+id/shop_animations_play_later_text"
-            style="@style/AppTheme.TextAppearance.Legend"
+            style="@style/AppTheme.Legend"
             visible="@{model.footer != null}"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -88,7 +88,6 @@
             android:paddingTop="@dimen/value_8dp"
             android:text="@{model.footer}"
             android:textColor="@color/grey700"
-            android:textSize="12sp"
             app:layout_constraintBottom_toTopOf="@+id/shop_animations_bottom_separator"
             app:layout_constraintEnd_toStartOf="@id/guideline_right"
             app:layout_constraintStart_toEndOf="@id/guideline_left"

@@ -51,7 +51,7 @@ class AccountFullFormViewModelTest {
         viewModel = AccountCompletionViewModel(
             mockedAccountService,
             userProfile,
-            form = FullFormModel(null, listOf(), listOf())
+            form = FullFormModel(null, listOf(), listOf(), tagManager = mock())
         )
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accountId"))
     }

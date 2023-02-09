@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.management.smsoptin
 
 import android.content.Context
 import android.os.Bundle
+import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -39,8 +40,10 @@ class RequestCellPhoneDialogFragment : DialogFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
+        val contextThemeWrapper =
+            ContextThemeWrapper(activity, R.style.AppTheme)
         bindings = DataBindingUtil.inflate(
-            inflater,
+            inflater.cloneInContext(contextThemeWrapper),
             R.layout.account_preferences_request_cellphone_dialog,
             container,
             false

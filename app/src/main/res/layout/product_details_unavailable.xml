@@ -20,10 +20,10 @@
         xmlns:app="http://schemas.android.com/apk/res-auto"
         xmlns:tools="http://schemas.android.com/tools"
         visible="@{typeInfo!=null &amp;&amp; model.marketPlace}"
-        android:transitionName="@string/shared_elt_unavailable"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingVertical="@dimen/value_8dp">
+        android:paddingVertical="@dimen/value_8dp"
+        android:transitionName="@string/shared_elt_unavailable">
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
@@ -41,12 +41,12 @@
                 app:layout_constraintTop_toTopOf="parent">
 
                 <TextView
+                    style="@style/contentMB"
                     drawableStartRes="@{typeInfo.picto}"
                     textRes="@{typeInfo.specialLabel}"
                     android:layout_width="wrap_content"
                     android:layout_height="@dimen/value_40dp"
                     android:drawablePadding="@dimen/value_8dp"
-                    android:fontFamily="@font/opensans_bold"
                     android:gravity="center"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"

@@ -4,6 +4,7 @@ import android.content.Context
 import android.text.Spannable
 import android.text.SpannableStringBuilder
 import android.text.style.TextAppearanceSpan
+import android.view.View
 import androidx.annotation.VisibleForTesting
 import androidx.core.text.bold
 import androidx.databinding.ObservableArrayList
@@ -14,6 +15,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.quantityLabel
 import com.intermarche.moninter.data.local.product.category.LocalProductCategoryRepository
 import com.intermarche.moninter.data.local.product.category.ProductCategoryEntity
@@ -74,7 +76,8 @@ class ProductSearchAutocompleteViewModel(
     private val suggestionsConfigRepository: SuggestionsConfigRepository,
     private val androidResources: AndroidResources,
     private val shoppingCart: ShoppingCart,
-    private val userSession: UserSession
+    private val userSession: UserSession,
+    private val tagManager: TagManager
 ) : ViewModel(), DefaultLifecycleObserver {
 
     companion object {
@@ -246,7 +249,8 @@ class ProductSearchAutocompleteViewModel(
                                             lastUserSearchQueryViewModels.clear()
                                         }
                                     }
-                                }
+                                },
+                                tagManager = tagManager
                             )
                         )
                     },
@@ -521,7 +525,7 @@ data class SearchSuggestionPropositionsViewHolder(
     }
 
     private fun boldSpan(context: Context) =
-        TextAppearanceSpan(context, R.style.AppTheme_TextAppearance_Black_Bold)
+        TextAppearanceSpan(context, R.style.contentMB)
 
     fun onSuggestionSelected() {
         onChoose(suggestion)
@@ -588,14 +592,21 @@ class LastQueryViewHolder(
     val lastSearchQuery: LastSearchQuery,
     val accountId: String,
     private val queryClicked: (String) -> Unit,
-    private val queryRemoveClicked: (Long) -> Unit
+    private val queryRemoveClicked: (Long) -> Unit,
+    private val tagManager: TagManager
 ) : AutobindedViewModel {
     override val layout: Int
         get() = R.layout.last_query_layout
     override val variable: Int
         get() = BR.model
 
-    fun onQueryClicked() {
+    fun onQueryClicked(view: View?) {
+        view?.context?.let {
+            tagManager.tagEvent(
+                it.getString(R.string.interaction_search_product_history),
+                lastSearchQuery.query
+            )
+        }
         queryClicked.invoke(lastSearchQuery.query)
     }
 
@@ -619,7 +630,7 @@ class LastQueryHeaderViewHolder(private val allRemoveUserQueriesClicked: () -> U
 /* *********************************************
  * Factory
  * *********************************************/
-
+@Suppress("LongParameterList")
 class ProductSearchAutocompleteViewModelFactory(
     private val productSearchRepository: ProductSearchRepository,
     private val storesManager: UserStoresManager,
@@ -629,7 +640,8 @@ class ProductSearchAutocompleteViewModelFactory(
     private val suggestionsConfigRepository: SuggestionsConfigRepository,
     private val androidResources: AndroidResources,
     private val shoppingCart: ShoppingCart,
-    private val userSession: UserSession
+    private val userSession: UserSession,
+    private val tagManager: TagManager
 ) {
     fun supply() = ProductSearchAutocompleteViewModel(
         productSearchRepository,
@@ -640,6 +652,7 @@ class ProductSearchAutocompleteViewModelFactory(
         suggestionsConfigRepository,
         androidResources,
         shoppingCart,
-        userSession
+        userSession,
+        tagManager = tagManager
     )
 }

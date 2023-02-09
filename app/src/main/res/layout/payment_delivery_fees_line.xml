@@ -14,22 +14,19 @@
         android:layout_height="wrap_content">
 
         <TextView
-            style="@style/AppTheme.TextAppearance.black"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="start|center_vertical"
             android:text='@{@string/checkout_recap_fees_prefix + context.getString(model.label)}'
-            android:textSize="13sp"
             tools:text="- Frais de préparation" />
 
         <TextView
-            style="@style/AppTheme.TextAppearance.Bold"
+            style="@style/contentMB"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="end|center_vertical"
             android:text="@{model.isFree ? context.getString(model.freeRes) : model.priceFormatted}"
-            android:textColor="@{model.isFree ? @color/green500 : @color/red500}"
-            android:textSize="13sp"
+            android:textColor="@{model.isFree ? @color/positive_color : @color/primary}"
             tools:text="OFFERT" />
     </FrameLayout>
 </layout>

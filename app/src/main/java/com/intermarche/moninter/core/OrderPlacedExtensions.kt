@@ -34,7 +34,9 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.primary
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.warningColor
 
 fun OrderPlaced.toStatusLabel(remoteOrderStatusConfig: RemoteOrderStatusConfig?) = when (status) {
-    Status.PENDING_VALIDATION -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.PENDING_VALIDATION)
+    Status.PENDING_VALIDATION -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(
+        Status.PENDING_VALIDATION
+    )
         ?: getStringI18N(string.order_status_pending_validation)
     Status.CONFIRMED -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(Status.CONFIRMED)
         ?: getStringI18N(string.order_status_confirmed)
@@ -59,24 +61,26 @@ fun OrderPlaced.toStatusColorRes(
     androidResources: AndroidResources,
     remoteOrderStatusConfig: RemoteOrderStatusConfig?
 ) = when (status) {
-    Status.PENDING_VALIDATION -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.PENDING_VALIDATION)
-        ?: androidResources.getColor(R.color.orange500)
+    Status.PENDING_VALIDATION -> remoteOrderStatusConfig?.getRemoteItmOrderColor(
+        Status.PENDING_VALIDATION
+    )
+        ?: androidResources.getColor(R.color.warning_color)
     Status.CONFIRMED -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.CONFIRMED)
-        ?: androidResources.getColor(R.color.orange500)
+        ?: androidResources.getColor(R.color.warning_color)
     Status.IN_PREPARATION -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.IN_PREPARATION)
-        ?: androidResources.getColor(R.color.orange500)
+        ?: androidResources.getColor(R.color.warning_color)
     Status.IN_DELIVERY -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.IN_DELIVERY)
-        ?: androidResources.getColor(R.color.orange500)
+        ?: androidResources.getColor(R.color.warning_color)
     Status.READY -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.READY)
-        ?: androidResources.getColor(R.color.green500)
+        ?: androidResources.getColor(R.color.positive_color)
     Status.DELIVERED -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.DELIVERED)
-        ?: androidResources.getColor(R.color.green500)
+        ?: androidResources.getColor(R.color.positive_color)
     Status.DENIED -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.DENIED)
         ?: androidResources.getColor(R.color.grey400)
     Status.CANCELED -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.CANCELED)
         ?: androidResources.getColor(R.color.grey400)
     Status.CONTACT_STORE -> remoteOrderStatusConfig?.getRemoteItmOrderColor(Status.CONTACT_STORE)
-        ?: androidResources.getColor(R.color.red500)
+        ?: androidResources.getColor(R.color.primary)
 }
 
 fun ORDER_STATUS.toStatusLabel(

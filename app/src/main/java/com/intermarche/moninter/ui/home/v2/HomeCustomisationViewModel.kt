@@ -1,8 +1,10 @@
 package com.intermarche.moninter.ui.home.v2
 
+import android.content.Context
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.ViewModel
+import androidx.recyclerview.widget.DividerItemDecoration
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.LocalPreferences
@@ -22,6 +24,9 @@ class HomeCustomisationViewModel(private val localPreferences: LocalPreferences)
     val homeCustomisationItemViewModels = ObservableArrayList<HomeCustomisationItemViewModel>()
     val lastOrderSaved = mutableListOf<KeyHomeItems>()
     var shouldRearrangeItemsInLocal = false
+
+    fun getItemDecoration(context: Context) =
+        listOf(DividerItemDecoration(context, DividerItemDecoration.VERTICAL))
 
     init {
         localPreferences.initHomeCustomisationPreferences()
@@ -89,7 +94,9 @@ class HomeCustomisationViewModel(private val localPreferences: LocalPreferences)
     }
 
     fun onSaveParamsClicked() {
-        localPreferences.rearrangeHomeCustomisationPreferences(homeCustomisationItemViewModels.map { it.itemKey })
+        localPreferences.rearrangeHomeCustomisationPreferences(
+            homeCustomisationItemViewModels.map { it.itemKey }
+        )
         HomeCustomisation.onChange.onNext(true)
     }
 }

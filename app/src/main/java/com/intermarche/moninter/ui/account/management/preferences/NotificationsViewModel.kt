@@ -10,6 +10,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.domain.account.Account.Optins
 import com.intermarche.moninter.domain.account.GetOptInsUseCase
@@ -32,7 +33,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 class NotificationsViewModel(
     private val getOptInsUseCase: GetOptInsUseCase,
     private val updateOptInsUseCase: UpdateOptInsUseCase,
-    val notificationManager: MobileNotificationsManager
+    val notificationManager: MobileNotificationsManager,
+    val tagManager: TagManager
 ) : ViewModel(), DefaultLifecycleObserver {
 
     val onNotificationPrefsChanged: MutableLiveData<Boolean> = MutableLiveData()
@@ -85,7 +87,9 @@ class NotificationsViewModel(
                 R.string.preferences_form_communication_optout_description,
                 onCheckedChanged = {
                     onUserOptinsChangedFromUI()
-                }
+                },
+                tagManager = tagManager,
+                eventName = TagManager.INTERACTION_CONSENTEMENT_COMMUNICATION
             )
         )
         optOutNavigationModel.set(
@@ -94,7 +98,9 @@ class NotificationsViewModel(
                 R.string.preferences_form_navigation_optout_description,
                 onCheckedChanged = {
                     onUserOptinsChangedFromUI()
-                }
+                },
+                tagManager = tagManager,
+                eventName = TagManager.INTERACTION_CONSENTEMENT_NAVIGATION
             )
         )
         optOutPubModel.set(
@@ -103,7 +109,9 @@ class NotificationsViewModel(
                 R.string.preferences_form_pub_optout_description,
                 onCheckedChanged = {
                     onUserOptinsChangedFromUI()
-                }
+                },
+                tagManager = tagManager,
+                eventName = TagManager.INTERACTION_CONSENTEMENT_CIBLAGE_PUB
             )
         )
     }
@@ -391,8 +399,14 @@ class NotificationsFormModel(private val notificationManager: MobileNotification
 class NotificationsViewModelFactory(
     private val getOptInsUseCase: GetOptInsUseCase,
     private val updateOptInsUseCase: UpdateOptInsUseCase,
-    private val notificationManager: MobileNotificationsManager
+    private val notificationManager: MobileNotificationsManager,
+    private val tagManager: TagManager
 ) {
     fun create() =
-        NotificationsViewModel(getOptInsUseCase, updateOptInsUseCase, notificationManager)
+        NotificationsViewModel(
+            getOptInsUseCase,
+            updateOptInsUseCase,
+            notificationManager,
+            tagManager
+        )
 }

@@ -18,7 +18,7 @@
 
         <View style="@style/separatorHorizontal" />
 
-        <androidx.appcompat.widget.SwitchCompat
+        <com.google.android.material.materialswitch.MaterialSwitch
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:drawablePadding="@dimen/value_16dp"
@@ -33,7 +33,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            style="@style/AppTheme.TextAppearance.Legend"
+            style="@style/AppTheme.Legend"
             android:text="@string/coupon_minimum_1e"
             android:layout_marginLeft="@dimen/value_16dp"
             android:layout_marginRight="@dimen/value_16dp"

@@ -88,11 +88,19 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     lateinit var locale: Locale
 
     private val scrollView by bindView<ScrollView>(R.id.loyalty_association_form_scrollview)
-    private val lastNameInput by bindView<FormTextInputLayout>(R.id.loyalty_association_form_textinput_lastname)
-    private val firstNameInput by bindView<FormTextInputLayout>(R.id.loyalty_association_form_textinput_firstname)
-    private val birthDate by bindView<FormTextInputLayout>(R.id.loyalty_association_form_textinput_birthdate)
+    private val lastNameInput by bindView<FormTextInputLayout>(
+        R.id.loyalty_association_form_textinput_lastname
+    )
+    private val firstNameInput by bindView<FormTextInputLayout>(
+        R.id.loyalty_association_form_textinput_firstname
+    )
+    private val birthDate by bindView<FormTextInputLayout>(
+        R.id.loyalty_association_form_textinput_birthdate
+    )
     private val button by bindView<LoadingButton>(R.id.loyalty_associate_card_button)
-    private val fidNumberInput by bindView<FormTextInputLayout>(R.id.loyalty_association_form_textinput_card_number)
+    private val fidNumberInput by bindView<FormTextInputLayout>(
+        R.id.loyalty_association_form_textinput_card_number
+    )
     private val formValidator = FormValidator()
     private val compositeDisposable = CompositeDisposable()
     private var alertDialog: AlertDialog? = null
@@ -166,7 +174,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     // ================================================
     // Private methods
     // ================================================
-
+    @Suppress("LongMethod")
     private fun attemptIdentification() {
         if (formValidator.validateForm()) {
             compositeDisposable += viewModel.verifyLoyaltyCard()
@@ -198,7 +206,9 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                             ) else goTo(LoyaltyTosActivity.createIntent(this))
                         }
                         tagManager.tagEvent(
-                            if (viewModel.flowType is LS_CARD_FLOW) getString(R.string.interaction_ss_card_activate_card) else getString(
+                            if (viewModel.flowType is LS_CARD_FLOW) getString(
+                                R.string.interaction_ss_card_activate_card
+                            ) else getString(
                                 R.string.interaction_loyalty_link_validate
                             ),
                             getString(R.string.event_label_succes)
@@ -206,7 +216,9 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                     },
                     { error ->
                         tagManager.tagEvent(
-                            if (viewModel.flowType is LS_CARD_FLOW) getString(R.string.interaction_ss_card_activate_card) else getString(
+                            if (viewModel.flowType is LS_CARD_FLOW) getString(
+                                R.string.interaction_ss_card_activate_card
+                            ) else getString(
                                 R.string.interaction_loyalty_link_validate
                             ),
                             getString(R.string.event_label_fail)
@@ -227,7 +239,6 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     }
 
     private fun initFormFields() {
-
         formValidator.setFormRootView(scrollView)
 
         val listener = DatePickerDialog.OnDateSetListener { _, year, monthOfYear, dayOfMonth ->

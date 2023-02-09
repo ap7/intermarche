@@ -16,23 +16,23 @@
         xmlns:app="http://schemas.android.com/apk/res-auto"
         xmlns:bind="http://schemas.android.com/tools"
         xmlns:tools="http://schemas.android.com/tools"
+        android:id="@+id/memo_search_activity"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:id="@+id/memo_search_activity"
         tools:context=".ui.favourite.memo.search.MemoSearchActivity">
 
         <com.google.android.material.appbar.AppBarLayout
             android:id="@+id/app_bar_layout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:clipChildren="false"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintTop_toTopOf="parent">
             <!-- Toolbar -->
-            <androidx.appcompat.widget.Toolbar
+            <com.google.android.material.appbar.MaterialToolbar
                 android:id="@id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/toolbar_shopping_cart_summary_height"
-                android:elevation="0dp"
                 android:transitionName="@string/shared_elt_toolbar">
 
                 <LinearLayout
@@ -46,13 +46,14 @@
                         bind:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}" />
                 </LinearLayout>
 
-            </androidx.appcompat.widget.Toolbar>
+            </com.google.android.material.appbar.MaterialToolbar>
 
             <com.google.android.material.tabs.TabLayout
                 android:id="@+id/memos_tabs"
                 style="@style/AppTheme.TabLayout"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/min_touch"
+                android:elevation="@dimen/value_4dp"
                 app:tabGravity="center"
                 app:tabMode="scrollable" />
         </com.google.android.material.appbar.AppBarLayout>

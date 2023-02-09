@@ -36,7 +36,7 @@ class FormTextCounterLayout(context: Context, attrs: AttributeSet? = null) :
             val errorTextAppearance =
                 getResourceId(R.styleable.TextInputLayout_errorTextAppearance, 0)
             if (errorTextAppearance == 0) {
-                setErrorTextAppearance(R.style.AppTheme_TextAppearance_Warning)
+                setErrorTextAppearance(R.style.AppTheme_WarningTextAppearance)
             }
             isRequired = getBoolean(R.styleable.FormTextInputLayout_isRequired, false)
             addStarSuffix =

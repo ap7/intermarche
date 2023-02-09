@@ -92,7 +92,7 @@
                     app:layout_constraintBottom_toBottomOf="@id/order_detail_access_mode_label"
                     app:layout_constraintStart_toStartOf="@id/guideline_left"
                     app:layout_constraintTop_toTopOf="@id/order_detail_slot"
-                    app:tint="@color/grey900" />
+                    app:tint="@color/default_text_color" />
 
                 <ImageView
                     android:contentDescription="@null"
@@ -103,7 +103,7 @@
                     app:layout_constraintBottom_toBottomOf="@id/order_detail_store_address"
                     app:layout_constraintStart_toStartOf="@id/guideline_left"
                     app:layout_constraintTop_toTopOf="@id/order_detail_store_label"
-                    app:tint="@color/grey900" />
+                    app:tint="@color/default_text_color" />
 
                 <ImageView
                     android:contentDescription="@null"
@@ -114,7 +114,7 @@
                     app:layout_constraintBottom_toBottomOf="@id/order_detail_cart_recap"
                     app:layout_constraintStart_toStartOf="@id/guideline_left"
                     app:layout_constraintTop_toTopOf="@id/order_detail_cart_payment"
-                    app:tint="@color/grey900" />
+                    app:tint="@color/default_text_color" />
 
                 <ImageView
                     android:contentDescription="@null"
@@ -125,12 +125,12 @@
                     app:layout_constraintBottom_toBottomOf="@id/order_detail_seller_name"
                     app:layout_constraintStart_toStartOf="@id/guideline_left"
                     app:layout_constraintTop_toTopOf="@id/order_detail_seller"
-                    app:tint="@color/grey900" />
+                    app:tint="@color/default_text_color" />
 
                 <!-- ORDER STORE -->
 
                 <TextView
-                    style="@style/AppTheme.TextAppearance.White"
+                    style="@style/AppTheme.TextAppearanceWhite"
                     backgroundParsedColorRes="@{viewModel.colorBackgroundTop}"
                     drawableStartRes="@{viewModel.whichIconStatus}"
                     android:drawablePadding="@dimen/value_16dp"
@@ -147,7 +147,7 @@
                     tools:ignore="MissingConstraints" />
 
                 <TextView
-                    style="@style/AppTheme.TextAppearance.White"
+                    style="@style/AppTheme.TextAppearanceWhite"
                     backgroundParsedColorRes="@{viewModel.colorBackgroundTop}"
                     getDatePrevision="@{viewModel.dateParcelPrevision}"
                     android:id="@+id/order_detail_status2"
@@ -161,7 +161,7 @@
                     tools:drawableTint="@color/white" />
 
                 <TextView
-                    style="@style/AppTheme.TextAppearance.Title.H4"
+                    style="?attr/textAppearanceHeadlineMedium"
                     android:id="@+id/order_detail_slot"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/value_16dp"
@@ -186,7 +186,7 @@
                     app:layout_constraintTop_toBottomOf="@id/order_detail_slot" />
 
                 <TextView
-                    style="@style/AppTheme.TextAppearance.Title.H4"
+                    style="?attr/textAppearanceHeadlineMedium"
                     text="@{viewModel.titleWhereToDeliverSection}"
                     android:id="@+id/order_detail_store_label"
                     android:layout_height="wrap_content"
@@ -223,7 +223,7 @@
                 <!-- SELLER INFOS -->
 
                 <TextView
-                    style="@style/AppTheme.TextAppearance.Title.H4"
+                    style="?attr/textAppearanceHeadlineMedium"
                     android:id="@+id/order_detail_cart_payment"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/value_16dp"
@@ -260,7 +260,7 @@
                     app:layout_constraintTop_toBottomOf="@id/order_detail_cart_recap" />
 
                 <TextView
-                    style="@style/AppTheme.TextAppearance.Title.H4"
+                    style="?attr/textAppearanceHeadlineMedium"
                     android:id="@+id/order_detail_seller"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/value_16dp"

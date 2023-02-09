@@ -9,14 +9,14 @@
     </data>
 
     <LinearLayout
+        visible="@{model.isShown}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
         android:divider="@drawable/divider_grey"
-        visible="@{model.isShown}">
+        android:orientation="vertical">
 
         <TextView
-            style="@style/AppTheme.TextAppearance.Title.Divider"
+            style="@style/DividerSection"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/grey50"
@@ -24,62 +24,58 @@
             android:text="@string/store_detail_gas_station" />
 
         <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            textHtml="@{@string/store_detail_gas_open_24_7}"
-            style="@style/AppTheme.Button.Borderless.Toggler.bold"
-            totalPaddingStart="@{@dimen/value_56dp}"
-            drawableStartWidthDp="@{18}"
+            style="@style/Toggler.bold"
             drawableStart="@{@drawable/ic_access_time}"
-            visible="@{model.isOpen247()}" />
+            drawableStartWidthDp="@{18}"
+            textHtml="@{@string/store_detail_gas_open_24_7}"
+            totalPaddingStart="@{@dimen/value_56dp}"
+            visible="@{model.isOpen247()}"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
 
-        <Button
-            style="@style/AppTheme.Button.Borderless.Toggler.bold"
+        <TextView
+            style="@style/Toggler.bold"
+            drawableStart="@{@drawable/ic_service_station}"
+            drawableStartWidthDp="@{19}"
+            onToggle="@{model::onTogglePrices}"
+            toggleView="@{gasPricesList}"
+            totalPaddingStart="@{@dimen/value_56dp}"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            totalPaddingStart="@{@dimen/value_56dp}"
-            drawableStartWidthDp="@{19}"
-            drawableStart="@{@drawable/ic_service_station}"
-            android:text="@string/store_detail_gas_title"
-            toggleView="@{gasPricesList}"
-            onToggle="@{model::onTogglePrices}" />
+            android:text="@string/store_detail_gas_title" />
 
         <LinearLayout
             android:id="@+id/gas_prices_list"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="@dimen/value_16dp"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="@dimen/value_16dp">
 
             <LinearLayout
+                autobind="@{model.gasPrices}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/white"
-                android:orientation="vertical"
-                autobind="@{model.gasPrices}" />
+                android:orientation="vertical" />
 
             <TextView
+                visible="@{model.hasGasPrices}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="end"
-                android:text="@{@string/store_detail_gas_update_date(model.updateDate)}"
                 android:layout_marginTop="@dimen/value_8dp"
+                android:gravity="end"
                 android:paddingBottom="@dimen/value_4dp"
-                android:textColor="@color/grey400"
-                android:textSize="13sp"
-                android:fontFamily="@font/opensans_regular"
-                visible="@{model.hasGasPrices}" />
+                android:text="@{@string/store_detail_gas_update_date(model.updateDate)}"
+                android:textColor="@color/grey400" />
 
             <TextView
+                visible="@{model.hasGasPrices}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="end"
-                android:text="@string/store_detail_gas_source"
                 android:paddingBottom="@dimen/value_4dp"
-                android:textColor="@color/grey400"
-                android:textSize="13sp"
-                android:fontFamily="@font/opensans_regular"
-                visible="@{model.hasGasPrices}" />
+                android:text="@string/store_detail_gas_source"
+                android:textColor="@color/grey400" />
 
         </LinearLayout>
 

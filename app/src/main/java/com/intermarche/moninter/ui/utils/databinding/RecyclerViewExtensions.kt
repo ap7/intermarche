@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.utils.databinding
 
 import android.content.Context
 import android.graphics.Rect
-import android.graphics.drawable.ColorDrawable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -16,7 +15,6 @@ import androidx.databinding.InverseBindingAdapter
 import androidx.databinding.InverseBindingListener
 import androidx.databinding.ViewDataBinding
 import androidx.recyclerview.widget.DiffUtil
-import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -31,6 +29,7 @@ import androidx.recyclerview.widget.RecyclerView.VERTICAL
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import androidx.recyclerview.widget.SnapHelper
 import androidx.recyclerview.widget.StaggeredGridLayoutManager
+import com.google.android.material.divider.MaterialDividerItemDecoration
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.utils.OnSnapPositionChangeListener
@@ -194,17 +193,12 @@ enum class ITEM_DIVIDER_ORIENTATION(val orientaion: Int) {
     HORIZONTAL(LinearLayout.HORIZONTAL), VERTICAL(LinearLayout.VERTICAL)
 }
 
-@BindingAdapter("itemDividerColor", "itemDividerOrientation", requireAll = false)
+@BindingAdapter("itemDividerOrientation", requireAll = false)
 fun setDividerItemSeparator(
     recycler: RecyclerView,
-    color: Int?,
     orientation: ITEM_DIVIDER_ORIENTATION
 ) {
-    val itemsDecoration = DividerItemDecoration(recycler.context, orientation.orientaion).apply {
-        color?.let {
-            setDrawable(ColorDrawable(color))
-        }
-    }
+    val itemsDecoration = MaterialDividerItemDecoration(recycler.context, orientation.orientaion)
     recycler.addItemDecoration(itemsDecoration)
 }
 
@@ -292,7 +286,7 @@ fun setVisibleRecyclerView(view: View, visibleRecyclerView: Boolean) {
 fun setItemTouchHelper(
     view: RecyclerView,
     itemTouchHelper: ItemTouchHelper?,
-    attach: Boolean = true,
+    attach: Boolean = true
 ) {
     itemTouchHelper?.let {
         itemTouchHelper.attachToRecyclerView(if (attach) view else null)

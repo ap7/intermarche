@@ -108,7 +108,7 @@ class LoyaltyStoreActivity : LoyaltyFlowActivity(R.layout.loyalty_store_activity
         super.onCreate(savedInstanceState)
 
         storeChange.apply {
-            compoundDrawables[1].tint(getColorCompat(R.color.red500))
+            compoundDrawables[1].tint(getColorCompat(R.color.primary))
             tagManager.tagEvent(
                 getString(R.string.interaction_loyalty_update_pdv),
                 getString(if (viewModel.flowType is LS_CARD_FLOW) R.string.ls_card else R.string.op_card)

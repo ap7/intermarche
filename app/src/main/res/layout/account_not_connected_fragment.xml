@@ -21,7 +21,7 @@
         android:paddingBottom="10dp"
         android:paddingStart="@dimen/value_16dp"
         android:paddingEnd="@dimen/value_16dp"
-        android:textSize="@dimen/value_16sp"
+        style="@style/buttonM"
         android:rotation="-90"
         android:visibility="invisible"
         android:textColor="@color/white"
@@ -70,7 +70,7 @@
                 android:paddingRight="@dimen/form_horizontal_margin"
                 android:text="@string/account_register_title"
                 android:textAlignment="center"
-                android:textAppearance="@style/AppTheme.TextAppearance.Title.H4" />
+                android:textAppearance="?attr/textAppearanceHeadlineMedium" />
 
             <TextView
                 android:id="@+id/sign_up_description"
@@ -105,7 +105,7 @@
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:text="@string/account_login_title"
-                    android:textAppearance="@style/AppTheme.TextAppearance.Title.H4" />
+                    android:textAppearance="?attr/textAppearanceHeadlineMedium" />
 
                 <Button
                     android:id="@+id/sign_in_button"
@@ -131,7 +131,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/account_login_help"
                 android:textAlignment="center"
-                android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+                android:textAppearance="?attr/textAppearanceHeadlineMedium"
                 android:paddingTop="@dimen/value_12dp" />
 
             <Button

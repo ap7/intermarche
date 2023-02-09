@@ -10,7 +10,7 @@
         android:orientation="vertical">
 
         <TextView
-            style="@style/AppTheme.TextAppearance.Title.H4"
+            style="?attr/textAppearanceHeadlineMedium"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@{model.label}"
@@ -18,7 +18,6 @@
 
         <TextView
             android:layout_width="match_parent"
-            android:textSize="@dimen/value_13sp"
             android:layout_height="wrap_content"
             android:text="@{model.value}"
             tools:text="Matin léger est un lait facile à digérer...\netc..." />

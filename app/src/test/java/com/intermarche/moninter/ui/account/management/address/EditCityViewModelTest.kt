@@ -51,8 +51,8 @@ class EditCityViewModelTest {
         val completedCities = viewModel.cities
 
         // Then
-        assertThat(completedCities).hasSize(2)
-        assertThat(viewModel.city.get()).isNull()
+        assertThat(completedCities.get()?.size).isEqualTo(2)
+        assertThat(viewModel.city.get()).isEqualTo("")
         assertThat(viewModel.cityValidator.validate(viewModel.city.get(), true).value).isFalse()
         assertThat(viewModel.isLoading.get()).isFalse()
     }
@@ -70,7 +70,7 @@ class EditCityViewModelTest {
         viewModel.zipCode.set("12345")
 
         // Then
-        assertThat(viewModel.cities).hasSize(0)
+        assertThat(viewModel.cities.get()?.size).isEqualTo(0)
         assertThat(viewModel.error.get()).isEqualTo(R.string.account_address_zipcode_not_found)
         assertThat(viewModel.isLoading.get()).isFalse()
     }
@@ -97,7 +97,7 @@ class EditCityViewModelTest {
         viewModel.zipCode.set("56789")
 
         // Then
-        assertThat(viewModel.cities).hasSize(2)
+        assertThat(viewModel.cities.get()?.size).isEqualTo(2)
         assertThat(viewModel.error.get()).isEqualTo(0)
         assertThat(viewModel.isLoading.get()).isFalse()
     }
@@ -131,7 +131,7 @@ class EditCityViewModelTest {
         val completedCities = viewModel.cities
 
         // Then
-        assertThat(completedCities).hasSize(1)
+        assertThat(completedCities.get()?.size).isEqualTo(1)
         assertThat(viewModel.city.get()).isEqualTo("City1")
         assertThat(viewModel.cityValidator.validate(viewModel.city.get(), true).value).isTrue()
         assertThat(viewModel.isLoading.get()).isFalse()
@@ -147,7 +147,7 @@ class EditCityViewModelTest {
         viewModel.zipCode.set("12345")
 
         // given assertions
-        assertThat(viewModel.cities).isEmpty()
+        assertThat(viewModel.cities.get()).isEmpty()
         assertThat(viewModel.error.get()).isEqualTo(R.string.error_unexpected)
 
         // When
@@ -155,7 +155,7 @@ class EditCityViewModelTest {
 
         // Then
         assertThat(viewModel.error.get()).isEqualTo(0)
-        assertThat(viewModel.cities).hasSize(1)
+        assertThat(viewModel.cities.get()?.size).isEqualTo(1)
     }
 
     @Test

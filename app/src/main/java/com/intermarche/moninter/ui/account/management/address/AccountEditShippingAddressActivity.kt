@@ -6,12 +6,13 @@ import android.content.Intent
 import android.location.Geocoder
 import android.os.Bundle
 import android.view.View
-import androidx.lifecycle.ViewModelProviders
+import androidx.activity.viewModels
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListener
 import com.google.android.gms.location.LocationServices
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.account.Floor
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
@@ -24,6 +25,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.monInterApplication
 import javax.inject.Inject
+import timber.log.Timber
 
 /**
  * Edit an address.
@@ -52,8 +54,39 @@ class AccountEditShippingAddressActivity :
     }
 
     @Inject
-    lateinit var vmFactory: EditShippingAddressAssets
-    lateinit var sharedViewModel: AccountEditShippingAddressViewModel
+    lateinit var editShippingAddressAssets: EditShippingAddressAssets
+
+    val viewModelFactory by lazy {
+        val placeSearch = GooglePlaceSearch(
+            geocoder = Geocoder(this, countryLocale),
+            client = monInterApplication.placesClient
+        )
+
+        val locationSource = AndroidLocationSource(
+            context = this,
+            AndroidLocationProvider(
+                client = LocationServices.getFusedLocationProviderClient(this),
+                context = this
+            )
+        )
+
+        AccountEditShippingAddressViewModelPlacesFactory(
+            editShippingAddressAssets,
+            intent?.getParcelableExtra(INITIAL_ADDRESS_EXTRA),
+            intent?.getBooleanExtra(MARK_AS_FAVORITE_EXTRA, false)
+                ?: false,
+            intent?.getBooleanExtra(RESTRICT_TO_STORE_EXTRA, false)
+                ?: false,
+            placeSearch,
+            locationSource,
+            floors = mapFloorsText()
+        )
+    }
+
+    val sharedViewModel by viewModels<AccountEditShippingAddressViewModel> {
+        viewModelFactory
+    }
+
     private var initialAddress: UserAddress? = null
     private var forceFavorite: Boolean = false
 
@@ -68,39 +101,15 @@ class AccountEditShippingAddressActivity :
 
         val restrictToCurrentStore = intent.getBooleanExtra(RESTRICT_TO_STORE_EXTRA, false)
 
-        val placeSearch = GooglePlaceSearch(
-            geocoder = Geocoder(this, countryLocale),
-            client = monInterApplication.placesClient
-        )
-        val locationSource = AndroidLocationSource(
-            context = this,
-            AndroidLocationProvider(
-                client = LocationServices.getFusedLocationProviderClient(this),
-                context = this
-            )
-        )
-
-        sharedViewModel = ViewModelProviders.of(
-            this,
-            AccountEditShippingAddressViewModelPlacesFactory(
-                vmFactory,
-                intent?.getParcelableExtra(INITIAL_ADDRESS_EXTRA),
-                intent?.getBooleanExtra(MARK_AS_FAVORITE_EXTRA, false)
-                    ?: false,
-                intent?.getBooleanExtra(RESTRICT_TO_STORE_EXTRA, false)
-                    ?: false,
-                placeSearch,
-                locationSource
-            )
-        )
-            .get(AccountEditShippingAddressViewModel::class.java)
-
         if (savedInstanceState == null) {
             if (restrictToCurrentStore && initialAddress == null) {
                 supportFragmentManager.beginTransaction()
                     .replace(
                         R.id.fragment_placeholder,
-                        AccountEditShippingAddressRestrictZipcodeFragment.newInstance(forceFavorite)
+                        AccountEditShippingAddressRestrictZipcodeFragment.newInstance(
+                            forceFavorite,
+                            viewModelFactory
+                        )
 
                     )
                     .commit()
@@ -170,4 +179,19 @@ class AccountEditShippingAddressActivity :
 
     override fun onConnectionFailed(connectionResult: ConnectionResult) {
     }
+}
+
+@Suppress("TooGenericExceptionCaught", "SwallowedException")
+fun Context.mapFloorsText(): Map<Floor?, String> {
+    val mapFloor: MutableMap<Floor?, String> = mutableMapOf()
+    mapFloor[null] = ""
+    val nameFloors = resources.getStringArray(R.array.address_floors)
+    Floor.values().forEachIndexed { index, floor ->
+        try {
+            mapFloor[floor] = nameFloors[index]
+        } catch (e: Exception) {
+            Timber.e(e.toString())
+        }
+    }
+    return mapFloor.toMap()
 }

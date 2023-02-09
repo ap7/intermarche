@@ -22,7 +22,7 @@
 
             android:background="@color/grey50"
             android:text="Mes recherches"
-            android:textAppearance="@style/AppTheme.TextAppearance.Title.H5"
+            android:textAppearance="?attr/textAppearanceHeadlineSmall"
             app:layout_constraintBottom_toBottomOf="@+id/remove_all_queries"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="@+id/remove_all_queries" />

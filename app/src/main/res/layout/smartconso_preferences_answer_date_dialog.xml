@@ -3,7 +3,7 @@
 
     <NumberPicker
         android:id="@+id/number_picker_year"
-        android:layout_width="wrap_content"
+        android:layout_width="300dp"
         android:layout_height="wrap_content" />
 </layout>
 

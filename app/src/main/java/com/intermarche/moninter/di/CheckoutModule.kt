@@ -254,7 +254,8 @@ class CheckoutModule {
         recapUseCase: RecapUseCase,
         addressesUseCase: CheckoutAddressesUseCase,
         userProfile: UserProfile,
-        recommendationUseCase: RecommendationUseCase
+        recommendationUseCase: RecommendationUseCase,
+        tagManager: TagManager
     ) = OrderRecapViewModelFactory(
         invalidateCacheAfterOrderUseCase,
         luckyCartUseCase,
@@ -268,7 +269,8 @@ class CheckoutModule {
         recapUseCase,
         addressesUseCase,
         userProfile,
-        recommendationUseCase
+        recommendationUseCase,
+        tagManager
     )
 
     @Provides

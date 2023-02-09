@@ -46,7 +46,7 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:visibility="visible" />
 
-        <androidx.appcompat.widget.AppCompatCheckBox
+        <com.google.android.material.checkbox.MaterialCheckBox
             android:id="@+id/selected"
             visible="@{model.selectionEnable}"
             android:layout_width="wrap_content"

@@ -43,7 +43,9 @@ class UiLastOrderTest {
             pickUpDateTime = "À retirer le 06/03 à 10:00",
             accessModeImageRes = R.drawable.ic_drive,
             status = "Confirmée",
-            statusColorRes = androidResources.getColor(R.color.orange500)
+            statusColorRes = androidResources.getColor(
+                com.intermarche.moninter.design_system.R.color.warning_color
+            )
         )
         Truth.assertThat(order.toUiLastOrder(androidResources, "Jean Michel", Locale.FRANCE, null))
             .isEqualTo(expected)
@@ -58,7 +60,9 @@ class UiLastOrderTest {
             pickUpDateTime = "En livraison le 06/03 à 10:00",
             accessModeImageRes = R.drawable.ic_mode_de_livraison,
             status = "Confirmée",
-            statusColorRes = androidResources.getColor(R.color.orange500)
+            statusColorRes = androidResources.getColor(
+                com.intermarche.moninter.design_system.R.color.warning_color
+            )
         )
         Truth.assertThat(order.toUiLastOrder(androidResources, "Jean Michel", Locale.FRANCE, null))
             .isEqualTo(expected)

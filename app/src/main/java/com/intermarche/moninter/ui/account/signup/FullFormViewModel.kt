@@ -29,6 +29,10 @@ abstract class FullFormViewModel(
 
     abstract val isCreation: Boolean
 
+    fun setupForm() {
+        form.setupForm()
+    }
+
     interface Listener {
         fun onAccountCreated()
         fun onError(error: Throwable)

@@ -10,46 +10,44 @@
     </data>
 
     <LinearLayout
-        android:orientation="horizontal"
+        clipToOutline="@{true}"
         android:layout_width="match_parent"
         android:layout_height="@dimen/value_32dp"
-        android:background="@drawable/bg_gas_price"
         android:layout_marginBottom="@dimen/value_4dp"
-        clipToOutline="@{true}">
+        android:background="@drawable/bg_gas_price"
+        android:orientation="horizontal">
 
         <View
+            backgroundColorRes="@{model.colorRes}"
             android:layout_width="@dimen/value_8dp"
-            android:layout_height="match_parent"
-            backgroundColorRes="@{model.colorRes}" />
+            android:layout_height="match_parent" />
 
         <TextView
+            style="@style/contentMSB"
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:textColor="@color/grey900"
-            android:textSize="13sp"
-            android:fontFamily="@font/opensans_semibold"
-            android:text="@{model.name}"
             android:layout_marginTop="@dimen/value_1dp"
             android:layout_marginBottom="@dimen/value_1dp"
+            android:layout_weight="1"
             android:background="@color/white"
+            android:gravity="center"
+            android:text="@{model.name}"
+            android:textColor="@color/default_text_color"
             tools:text="SP95" />
 
         <View
             android:layout_width="@dimen/value_1dp"
             android:layout_height="match_parent"
-            android:background="@color/grey200" />
+            android:background="@color/outline" />
 
         <TextView
+            style="@style/contentMSB"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:textColor="@color/grey900"
-            android:textSize="13sp"
-            android:fontFamily="@font/opensans_semibold"
             android:text="@{model.price}"
+            android:textColor="@color/default_text_color"
             tools:text="1,535 €/L" />
     </LinearLayout>
 </layout>

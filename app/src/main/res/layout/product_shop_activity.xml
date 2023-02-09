@@ -44,7 +44,7 @@
             <com.google.android.material.appbar.CollapsingToolbarLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:contentScrim="?attr/colorPrimary"
+                app:contentScrim="@color/white"
                 app:expandedTitleMarginEnd="64dp"
                 app:expandedTitleMarginStart="48dp"
                 android:id="@+id/collapsing_toolbar"
@@ -120,7 +120,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/min_touch"
                 android:layout_gravity="bottom"
-                android:background="@color/white"
                 android:elevation="@dimen/value_8dp"
                 android:visibility="visible"
                 app:tabGravity="center"

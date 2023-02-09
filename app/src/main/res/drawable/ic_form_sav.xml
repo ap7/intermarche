@@ -9,12 +9,12 @@
         android:strokeLineJoin="round"
         android:fillColor="#00000000"
         android:fillType="evenOdd"
-        android:strokeColor="#EF1033" />
+        android:strokeColor="@color/primary" />
     <path
         android:strokeWidth="1"
         android:pathData="M17.3669,1.0649L32.9014,7.9514 28.8171,10.4786 32.528,14.1881 30.4901,16.226 26.7792,12.5165 24.2534,16.5994z"
         android:strokeLineJoin="round"
         android:fillColor="#FFF"
         android:fillType="evenOdd"
-        android:strokeColor="#EF1033" />
+        android:strokeColor="@color/primary" />
 </vector>

@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.management.address
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.Floor
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressesRepository
@@ -94,10 +95,10 @@ class AccountEditShippingAddressViewModelTest {
         assertThat(viewModel.advice.get()).isEqualTo(initialAddress.addressInfo.adviceForDeliveryMan)
         assertThat(viewModel.building.get()).isEqualTo(initialAddress.addressInfo.building)
         assertThat(viewModel.cityViewModel.city.get()).isEqualTo(initialAddress.addressInfo.cityName)
-        assertThat(viewModel.country.get()).isEqualTo(initialAddress.addressInfo.country)
+        assertThat(viewModel.countryText.get()).isEqualTo(initialAddress.addressInfo.country.label)
         assertThat(viewModel.digicode.get()).isEqualTo(initialAddress.addressInfo.digiCode)
         assertThat(viewModel.isFavorite.get()).isEqualTo(initialAddress.isMainAddress)
-        assertThat(viewModel.floor.get()).isEqualTo(initialAddress.addressInfo.floor)
+        assertThat(viewModel.floorSelected).isEqualTo(initialAddress.addressInfo.floor)
         assertThat(viewModel.hasElevator.get()).isEqualTo(initialAddress.addressInfo.hasElevator)
         assertThat(viewModel.isFlat.get()).isEqualTo(initialAddress.addressInfo.isFlat)
         assertThat(viewModel.label.get()).isEqualTo(initialAddress.label)
@@ -183,7 +184,7 @@ class AccountEditShippingAddressViewModelTest {
 
         viewModel.label.set("Label")
         viewModel.isFavorite.set(true)
-        viewModel.country.set(countries[0])
+        viewModel.countryText.set(countries[0].label)
         viewModel.cityViewModel.zipCode.set("75011")
         viewModel.cityViewModel.city.set("Paris")
         viewModel.mainAddress.set("34 rue du chemin vert")
@@ -274,6 +275,13 @@ class AccountEditShippingAddressViewModelTest {
     /* ****************************************
      * Helpers
      * ****************************************/
+    private val floors = mutableMapOf<Floor?, String>(
+        null to "",
+        Floor.GROUND to "RDC",
+        Floor.FLOOR_1 to "Etage 1",
+        Floor.FLOOR_2 to "Etage 2"
+    )
+
     private fun createViewModel(
         initialAddress: UserAddress? = null,
         forceFavorite: Boolean = false
@@ -287,6 +295,7 @@ class AccountEditShippingAddressViewModelTest {
             forceFavorite = forceFavorite,
             restrictToStore = false,
             placeSearch = mock(),
-            locationSource = mock()
+            locationSource = mock(),
+            floors = floors
         )
 }

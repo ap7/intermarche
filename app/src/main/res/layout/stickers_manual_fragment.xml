@@ -25,7 +25,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@{model.headerTitle}"
-            style="@style/AppTheme.TextAppearance.Title.H2"
+            style="?attr/textAppearanceDisplayMedium"
             android:gravity="center"
             android:paddingTop="24dp"
             android:paddingBottom="24dp"

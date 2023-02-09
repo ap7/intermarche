@@ -53,7 +53,7 @@
                     android:id="@+id/account_info_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textAppearance="@style/AppTheme.TextAppearance.Title.H3"
+                    android:textAppearance="?attr/textAppearanceDisplaySmall"
                     app:layout_constraintLeft_toLeftOf="@id/account_info_icon"
                     app:layout_constraintRight_toRightOf="@id/account_info_icon"
                     app:layout_constraintTop_toBottomOf="@id/account_info_icon"
@@ -93,7 +93,7 @@
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
                     android:text="@string/account_info_item_profile"
-                    android:textAppearance="@style/AppTheme.TextAppearance.Title.H4" />
+                    android:textAppearance="?attr/textAppearanceHeadlineMedium" />
 
             </LinearLayout>
 
@@ -118,7 +118,7 @@
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
                     android:text="@string/account_info_item_address"
-                    android:textAppearance="@style/AppTheme.TextAppearance.Title.H4" />
+                    android:textAppearance="?attr/textAppearanceHeadlineMedium" />
 
             </LinearLayout>
 
@@ -143,7 +143,7 @@
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
                     android:text="@string/account_info_item_change_credentials"
-                    android:textAppearance="@style/AppTheme.TextAppearance.Title.H4" />
+                    android:textAppearance="?attr/textAppearanceHeadlineMedium" />
             </LinearLayout>
         </LinearLayout>
 

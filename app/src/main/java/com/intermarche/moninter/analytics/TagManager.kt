@@ -2182,6 +2182,10 @@ class TagManager(
         const val INTERACTION_IMAGE_PRODUCT_CLICKED = "interaction_show_image_product"
         const val ECOM_REMOVE_FROM_CART_COMPLETION = "ecom_remove_from_cart_completion"
 
+        const val INTERACTION_CONSENTEMENT_COMMUNICATION = "interaction_consentement_communication"
+        const val INTERACTION_CONSENTEMENT_NAVIGATION = "interaction_consentement_navigation"
+        const val INTERACTION_CONSENTEMENT_CIBLAGE_PUB = "interaction_consentement_ciblage_pub"
+
         const val INTERACTION_OPEN_SHOP_MDD = "interaction_open_shop_mdd"
 
         // Store locator V2

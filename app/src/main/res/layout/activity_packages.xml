@@ -48,7 +48,7 @@
                     <Button
                         android:id="@+id/button2"
                         android:onClick="@{()->model.toggleRecapVisibility()}"
-                        style="@style/AppTheme.Button.Borderless.Toggler.recap"
+                        style="@style/Toggler.recap"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:drawableEnd="@{model.isRecapExpanded ?@drawable/ic_keyboard_arrow_up:@drawable/ic_keyboard_arrow_down}"

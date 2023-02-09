@@ -37,25 +37,25 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@color/grey200"
+                android:background="@color/outline"
                 android:layout_marginTop="@dimen/form_horizontal_margin" />
 
             <TextView
                 android:id="@+id/loyalty_selectedstore_title"
-                style="@style/AppTheme.TextAppearance.Title.H5"
+                style="?attr/textAppearanceHeadlineSmall"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:background="@color/grey50"
-                android:paddingBottom="@dimen/value_4dp"
+                android:paddingBottom="@dimen/value_8dp"
                 android:paddingLeft="@dimen/form_horizontal_margin"
                 android:paddingRight="@dimen/form_horizontal_margin"
-                android:paddingTop="@dimen/value_4dp"
+                android:paddingTop="@dimen/value_8dp"
                 android:text="@string/loyalty_store_selected_title" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@color/grey200" />
+                android:background="@color/outline" />
 
 
             <RelativeLayout
@@ -81,7 +81,7 @@
                     android:layout_alignBottom="@id/store_description"
                     android:layout_alignTop="@id/store_description"
                     android:layout_toStartOf="@+id/loyalty_store_selectedstore_change"
-                    android:background="@color/grey200" />
+                    android:background="@color/outline" />
 
                 <TextView
                     android:id="@+id/loyalty_store_selectedstore_change"
@@ -101,7 +101,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@color/grey200" />
+                android:background="@color/outline" />
 
             <Button
                 android:id="@+id/loyalty_store_next_button"

@@ -42,10 +42,16 @@ class SignUpModule {
         updateSocialAccountUseCase: UpdateSocialAccountUseCase,
         onlinePreferences: OnlinePreferences,
         countries: List<Country>,
-        genders: List<Gender>
+        genders: List<Gender>,
+        tagManager: TagManager
     ): SignUpViewModel {
         val form =
-            FullFormModel(defaultCountry = defaultCountry, countries = countries, genders = genders)
+            FullFormModel(
+                defaultCountry = defaultCountry,
+                countries = countries,
+                genders = genders,
+                tagManager = tagManager
+            )
         return SignUpViewModel(
             accountService, storesManager, form, emailActivationService,
             updateSocialAccountUseCase,
@@ -70,7 +76,12 @@ class SignUpModule {
         localPreferences: LocalPreferences
     ): LoyaltyFlowViewModel {
         val form =
-            FullFormModel(defaultCountry = defaultCountry, countries = countries, genders = genders)
+            FullFormModel(
+                defaultCountry = defaultCountry,
+                countries = countries,
+                genders = genders,
+                tagManager = tagManager
+            )
         return LoyaltyFlowViewModel(
             accountService,
             verifyLoyaltyCardUseCase,
@@ -116,16 +127,23 @@ class SignUpModule {
         accountService: AccountService,
         userProfile: UserProfile,
         countries: List<Country>,
-        genders: List<Gender>
+        genders: List<Gender>,
+        tagManager: TagManager
     ): AccountCompletionViewModel {
         val form =
-            FullFormModel(defaultCountry = defaultCountry, countries = countries, genders = genders)
+            FullFormModel(
+                defaultCountry = defaultCountry,
+                countries = countries,
+                genders = genders,
+                tagManager = tagManager
+            )
         return AccountCompletionViewModel(accountService, userProfile, form)
     }
 
     @Provides
     fun provideAccountCredentialInfosViewModelFactory(userProfile: UserProfile):
-        AccountCredentialInfosViewModelFactory = AccountCredentialInfosViewModelFactory(userProfile)
+        AccountCredentialInfosViewModelFactory =
+        AccountCredentialInfosViewModelFactory(userProfile)
 
     @Provides
     fun provideAccountChangeMailViewModelFactory(accountIdentityUseCases: AccountIdentityUseCases):

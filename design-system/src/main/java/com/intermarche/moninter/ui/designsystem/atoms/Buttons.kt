@@ -8,6 +8,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -349,7 +350,10 @@ fun PreviewButton() {
             ItmFilledButton("Button", onClick = {}, isLoading = true)
             ItmFilledButton("Button", onClick = {}, enabled = false)
 
-            SecondaryOutlinedButtonAccent("Secondary Outlined Button", {})
+            SecondaryOutlinedButtonAccent(
+                "Secondary Outlined Button",
+                {}
+            )
             SecondaryOutlinedButtonAccent("Secondary Outlined Button Large", {}, isLarge = true)
             SecondaryOutlinedButtonAccent(
                 "Secondary Outlined Button Loading",
@@ -366,7 +370,11 @@ fun PreviewButton() {
                 enabled = false
             )
 
-            SecondaryOutlinedButtonBlack("outline Black Button", {})
+            SecondaryOutlinedButtonBlack(
+                "outline Black Button",
+                {},
+                modifier = Modifier.fillMaxWidth()
+            )
             SecondaryOutlinedButtonBlack("outline Black Button Large", {}, isLarge = true)
             SecondaryOutlinedButtonBlack(
                 "outline Black Button Loading",

@@ -35,7 +35,7 @@
             android:layout_height="wrap_content"
             android:paddingTop="@dimen/value_12dp"
             android:text="@{model.orderSlotDate}"
-            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+            android:textAppearance="?attr/textAppearanceHeadlineMedium"
             app:layout_constraintLeft_toRightOf="@id/order_item_picto"
             app:layout_constraintTop_toTopOf="parent"
             tools:text="Lundi 12/09/2022 à 15:30" />
@@ -45,7 +45,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@{model.orderDetails}"
-            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4.Regular"
             app:layout_constraintLeft_toLeftOf="@id/order_item_date"
             app:layout_constraintTop_toBottomOf="@id/order_item_date"
             tools:text="N°123456789 - 17 articles - 30,47€" />
@@ -55,7 +54,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@{model.orderStoreName}"
-            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4.Regular"
             android:textColor="@color/grey400"
             app:layout_constraintLeft_toLeftOf="@id/order_item_date"
             app:layout_constraintTop_toBottomOf="@id/order_item_details"
@@ -67,11 +65,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@{model.orderStatus}"
-            android:textAppearance="@style/AppTheme.TextAppearance.Title.H4"
+            android:textAppearance="?attr/textAppearanceHeadlineMedium"
             app:layout_constraintLeft_toLeftOf="@id/order_item_date"
             app:layout_constraintTop_toBottomOf="@id/order_item_store_name"
             tools:text="Récupérée"
-            tools:textColor="@color/green500" />
+            tools:textColor="@color/positive_color" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

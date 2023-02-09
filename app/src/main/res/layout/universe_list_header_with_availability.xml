@@ -13,12 +13,12 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="@dimen/value_40dp"
+        android:layout_height="wrap_content"
         android:background="@color/grey50">
 
         <TextView
             android:id="@+id/universe_header_title"
-            style="@style/AppTheme.TextAppearance.Title"
+            style="@style/contentMB"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:layout_marginStart="@dimen/value_16dp"
@@ -29,8 +29,8 @@
             app:layout_constraintTop_toTopOf="parent"
             tools:text="Surgelés (2/3)" />
 
-        <TextView
-            style="@style/AppTheme.TextAppearance.Link"
+        <com.google.android.material.button.MaterialButton
+            style="@style/AppTheme.Button.Borderless"
             visible="@{model.isSeeUniverseVisible}"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"

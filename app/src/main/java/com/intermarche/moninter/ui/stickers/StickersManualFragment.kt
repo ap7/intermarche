@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.stickers
 
 import android.os.Bundle
+import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -28,7 +29,13 @@ class StickersManualFragment : DialogFragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        binding = StickersManualFragmentBinding.inflate(inflater, container, false)
+        val contextThemeWrapper =
+            ContextThemeWrapper(activity, R.style.AppTheme)
+        binding = StickersManualFragmentBinding.inflate(
+            inflater.cloneInContext(contextThemeWrapper),
+            container,
+            false
+        )
         binding.model = viewModel
         return binding.root
     }

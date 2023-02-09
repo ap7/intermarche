@@ -11,7 +11,6 @@ import android.transition.TransitionManager
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.appcompat.app.AlertDialog
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.core.widget.NestedScrollView
@@ -24,6 +23,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSmoothScroller
 import androidx.viewpager.widget.ViewPager
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.BuildConfig
@@ -448,7 +448,7 @@ open class ProductDetailsFragment : BaseFragment() {
             viewLifecycleOwner,
             Observer {
                 activity?.let {
-                    val alertDialogBuilder = AlertDialog.Builder(it)
+                    val alertDialogBuilder = MaterialAlertDialogBuilder(it)
                     val dialogView =
                         this.layoutInflater.inflate(R.layout.state_marketplace_dialog, null, false)
                     alertDialogBuilder.setView(dialogView)

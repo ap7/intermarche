@@ -6,10 +6,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.design_system.BuildConfig
 
-val DP_4 = 4.dp
 val DP_8 = 8.dp
 val DP_12 = 12.dp
 val DP_16 = 16.dp
@@ -58,8 +58,12 @@ fun quantityStringRes(@PluralsRes resId: Int, quantity: Int, vararg args: Any) =
         formatArgs = args.asList()
     )
 
-fun htmlRes(@StringRes resId: Int, vararg args: Any) =
-    LabelHolder.HtmlStringResData(resId = resId, formatArgs = args.asList())
+fun htmlRes(
+    @StringRes resId: Int,
+    vararg args: Any,
+    boldFontWeight: FontWeight = FontWeight.Bold,
+) =
+    LabelHolder.HtmlStringResData(resId = resId, formatArgs = args.asList(), boldFontWeight = boldFontWeight)
 
 sealed class LabelHolder {
     data class StringData(val string: String) : LabelHolder()
@@ -77,7 +81,8 @@ sealed class LabelHolder {
 
     data class HtmlStringResData(
         @StringRes val resId: Int,
-        val formatArgs: List<Any>
+        val formatArgs: List<Any>,
+        val boldFontWeight: FontWeight = FontWeight.Bold,
     ) : LabelHolder()
 }
 
@@ -112,7 +117,12 @@ fun toAnnotatedString(
                     )
                 )
             is LabelHolder.HtmlStringResData ->
-                htmlStringResource(labelResData.resId, *labelResData.formatArgs.toTypedArray())
+                htmlString(
+                    htmlString = stringResource(
+                        labelResData.resId, *labelResData.formatArgs.toTypedArray()
+                    ),
+                    boldFontWeight = labelResData.boldFontWeight
+                )
         }
         else -> AnnotatedString("")
     }

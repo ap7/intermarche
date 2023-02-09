@@ -5,6 +5,7 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
+import com.intermarche.moninter.domain.checkout.deliveries.deliveriesFixtures
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
@@ -57,7 +58,7 @@ class GetDeliveryUseCaseTest {
         maxOrderAmount: Double? = null,
         deliveryMethods: List<DeliveryMethod>? = null
     ): DeliveryMethods {
-        return DeliveryMethods(
+        return deliveriesFixtures.itmDeliveryMethods!!.copy(
             deliveryMethods = if (deliveryMethods != null) {
                 deliveryMethods.map { it.accessMode to it }.toMap()
             } else {

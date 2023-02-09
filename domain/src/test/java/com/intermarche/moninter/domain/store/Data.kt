@@ -1,9 +1,9 @@
 package com.intermarche.moninter.domain.store
 
+import com.intermarche.moninter.domain.checkout.deliveries.deliveriesFixtures
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.DeliveryCost
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
@@ -287,7 +287,7 @@ object Data {
         isMovingForThePlanet = false
     )
 
-    val deliveryMethods = DeliveryMethods(
+    val deliveryMethods = deliveriesFixtures.itmDeliveryMethods!!.copy(
         isDiscountActive = true,
         isLoyaltyActive = true,
         deliveryMethods = mapOf(

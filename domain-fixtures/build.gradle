@@ -28,4 +28,6 @@ android {
 
 dependencies {
     implementation project(':domain')
+
+    api "com.jakewharton.threetenabp:threetenabp:$threetenabp_version"
 }

@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.store.delivery
 
 import androidx.annotation.Keep
 import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson
+import com.intermarche.moninter.data.network.cart.toDomain
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.data.network.shopAnimations.toShopAnimation
 import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson.DeliveryCostJson
@@ -10,6 +11,8 @@ import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson.S
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
+import com.intermarche.moninter.domain.product.ITM_SELLER_ID
+import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.product.computePrice
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
@@ -42,7 +45,25 @@ fun StoreDeliveryJson.toCheckoutMethods(
             pickup?.let { put(PICKUP, it.toDeliveryMethod(PICKUP, metadata)) }
         }.toMap(),
         shoppingCart = metaData?.invalid?.shoppingCartJson?.toSynchronizedItems(),
-
+        cart = SynchronizedItems.Cart( // Dummy compatibility value.
+            cartId = null,
+            lotProductsList = emptyList(),
+            animations = emptyList(),
+            valorization = null,
+            items = emptyList(),
+            acceptsSubstitution = true,
+            cartType = SynchronizedItems.CartType.PDV,
+            amount = 0.0,
+            numberItems = 0,
+            seller = SynchronizedItems.CartSeller(
+                id = ITM_SELLER_ID,
+                name = ITM_SELLER_NAME,
+                amount = 0.0
+            ),
+            conflict = null,
+            delivery = null,
+            volume = 0.0
+        ),
         conflict = metaData?.invalid?.shoppingCartJson?.metaData?.invalid?.toCheckoutConflicts()
     )
 }

@@ -17,7 +17,7 @@ data class DeliveryMethods(
     val isDiscountActive: Boolean = false,
     val deliveryMethods: Map<AccessMode, DeliveryMethod> = mapOf(),
     val shoppingCart: FilledSynchronizedItems? = null,
-    val cart: SynchronizedItems.Cart? = null,
+    val cart: SynchronizedItems.Cart,
     val conflict: CheckoutConflicts? = null
 ) : Parcelable
 

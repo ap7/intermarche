@@ -7,8 +7,7 @@ import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
-import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import com.intermarche.moninter.domain.checkout.deliveries.deliveriesFixtures
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.toJavaArrayList
@@ -33,7 +32,7 @@ class CheckoutConflictViewModelTest {
     private val locale = Locale.FRANCE
 
     private fun buildViewModel(checkoutConflicts: CheckoutConflicts): CheckoutConflictViewModel {
-        val deliveries = Deliveries(
+        val deliveries = deliveriesFixtures.copy(
             amount = 10.0,
             itemsCount = 2,
             valuations = SynchronizedItems.Valorization(
@@ -41,7 +40,10 @@ class CheckoutConflictViewModelTest {
                 totalLoyaltyCardBenefit = null,
                 collectors = emptyList()
             ),
-            itmDeliveryMethods = DeliveryMethods(conflict = checkoutConflicts),
+            itmDeliveryMethods = deliveriesFixtures.itmDeliveryMethods!!.copy(
+                deliveryMethods = mapOf(),
+                conflict = checkoutConflicts
+            ),
             conflict = checkoutConflicts,
             mkpDeliveries = null
         )

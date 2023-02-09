@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.checkout.newdelivery.choosedeliverymode
 
+import androidx.compose.ui.text.font.FontWeight
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.UnexpectedException
@@ -9,6 +10,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ui.checkout.newdelivery.DeliveryActivity
 import com.intermarche.moninter.ui.checkout.newdelivery.choosedeliverymode.infoscard.DeliveryModeInfosCardBuilder
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
+import com.intermarche.moninter.ui.designsystem.utils.htmlRes
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringRes
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.utils.PriceFormatter
@@ -159,16 +161,17 @@ open class DeliveryModeViewModel(
         return DeliveryModeErrorUiState(
             title = stringRes(
                 R.string.delivery_card_error_minimum_amount_title,
-                PriceFormatter.format(price = error.minimumOrderAmount, round = true)
+                PriceFormatter.format(price = error.minimumOrderAmount, round = true),
             ),
-            message = stringRes(
+            message = htmlRes(
                 when (deliveryMethod.accessMode) {
                     Store.AccessMode.DRIVE -> R.string.delivery_card_drive_error_minimum_amount_message
                     Store.AccessMode.PICKUP -> R.string.delivery_card_pickup_error_minimum_amount_message
                     Store.AccessMode.SHIPPING -> R.string.delivery_card_shipping_error_minimum_amount_message
                     Store.AccessMode.DRIVE24 -> R.string.delivery_card_drive24_error_minimum_amount_message
                 },
-                PriceFormatter.format(price = remainingAmount)
+                PriceFormatter.format(price = remainingAmount),
+                boldFontWeight = FontWeight.SemiBold
             ),
             cta = R.string.delivery_card_error_cta_continue_shopping,
             isBlocking = false,

@@ -4,9 +4,10 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.checkout.CheckoutData
 import com.intermarche.moninter.domain.checkout.CheckoutInfosRepository
 import com.intermarche.moninter.domain.checkout.Data
-import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
+import com.intermarche.moninter.domain.checkout.deliveries.deliveriesFixtures
+import com.intermarche.moninter.domain.checkout.deliveries.deliveryMethodFixture
+import com.intermarche.moninter.domain.checkout.deliveries.setDeliveryMethodFixture
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -185,22 +186,15 @@ class OwnBagsChoiceUseCaseTest {
 
     private fun getCheckoutDataWithBagManagement(): CheckoutData {
         val checkoutData = Data.checkoutData.copy(
-            deliveries = Deliveries(
-                amount = 0.0,
-                itemsCount = 0,
-                valuations = null,
-                itmDeliveryMethods = DeliveryMethods(
-                    deliveryMethods = mapOf(
-                        Store.AccessMode.DRIVE to Data.deliveryMethod.copy(
-                            accessMode = Store.AccessMode.DRIVE,
-                            isMovingForThePlanet = true
-                        )
-                    )
-                ),
-                mkpDeliveries = null,
-                conflict = null
+            deliveries = deliveriesFixtures.setDeliveryMethodFixture(
+                Store.AccessMode.DRIVE,
+                deliveryMethodFixture.copy(
+                    accessMode = Store.AccessMode.DRIVE,
+                    isMovingForThePlanet = true
+                )
             )
         )
+
         checkoutData.chosenAccessMode = Store.AccessMode.DRIVE
         return checkoutData
     }

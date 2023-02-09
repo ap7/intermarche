@@ -121,7 +121,10 @@ fun htmlStringResource(@StringRes id: Int, vararg formatArgs: Any): AnnotatedStr
 
 @ReadOnlyComposable
 @Composable
-fun htmlString(htmlString: String): AnnotatedString {
+fun htmlString(
+    htmlString: String,
+    boldFontWeight: FontWeight = FontWeight.Bold
+): AnnotatedString {
     val spanned = HtmlCompat.fromHtml(htmlString, HtmlCompat.FROM_HTML_MODE_LEGACY)
     return buildAnnotatedString {
         append(spanned.toString())
@@ -131,13 +134,13 @@ fun htmlString(htmlString: String): AnnotatedString {
             when (span) {
                 is StyleSpan -> when (span.style) {
                     Typeface.BOLD ->
-                        addStyle(SpanStyle(fontWeight = FontWeight.Bold), start, end)
+                        addStyle(SpanStyle(fontWeight = boldFontWeight), start, end)
                     Typeface.ITALIC ->
                         addStyle(SpanStyle(fontStyle = FontStyle.Italic), start, end)
                     Typeface.BOLD_ITALIC ->
                         addStyle(
                             SpanStyle(
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = boldFontWeight,
                                 fontStyle = FontStyle.Italic
                             ),
                             start,

@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.checkout
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
+import com.intermarche.moninter.domain.checkout.deliveries.deliveriesFixtures
 import com.intermarche.moninter.domain.coupon.Coupon
 import com.intermarche.moninter.domain.coupon.CouponStatus
 import com.intermarche.moninter.domain.coupon.CouponType
@@ -12,7 +13,6 @@ import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.utils.now
 import org.threeten.bp.LocalDate
@@ -63,8 +63,7 @@ object Data {
         isMovingForThePlanet = false
     )
 
-    val deliveryMethods =
-        DeliveryMethods(deliveryMethods = mapOf(Store.AccessMode.SHIPPING to deliveryMethod))
+    val deliveryMethods = deliveriesFixtures.itmDeliveryMethods!!
 
     val itmCart = SynchronizedItems.Cart(
         cartId = null,

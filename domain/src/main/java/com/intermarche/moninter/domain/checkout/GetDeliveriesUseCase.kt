@@ -68,7 +68,10 @@ class GetDeliveriesUseCase(
             val minAmount =
                 itmDeliveryMethods.deliveryMethods.values.minByOrNull { it.minAmount }?.minAmount
                     ?: throw NoDeliveryOptionsException()
-            if (minAmount > shoppingCart.totalPriceItm) {
+            if (
+                !FeatureFlippingConfig.isNewTimeslotsEnabled() &&
+                minAmount > shoppingCart.totalPriceItm
+            ) {
                 throw MinimumOrderAmountNotReachedException(minAmount)
             }
         }
@@ -79,7 +82,7 @@ class GetDeliveriesUseCase(
         return if (!FeatureFlippingConfig.isNewTimeslotsEnabled()) deliveries
         else deliveries.itmDeliveryMethods?.deliveryMethods?.entries
             ?.map { (accessMode, deliveryMethod) ->
-                accessMode to enrichDeliveryMethod(deliveryMethod)
+                accessMode to enrichDeliveryMethod(deliveryMethod, deliveries.itmDeliveryMethods.cart.amount)
             }?.toMap()
             ?.let { deliveryMethods ->
                 deliveries.copy(
@@ -90,8 +93,13 @@ class GetDeliveriesUseCase(
             } ?: deliveries
     }
 
-    private fun enrichDeliveryMethod(deliveryMethod: DeliveryMethod): DeliveryMethod {
+    private fun enrichDeliveryMethod(deliveryMethod: DeliveryMethod, amount: Double): DeliveryMethod {
         val error = when {
+            deliveryMethod.minAmount > amount ->
+                DeliveryMethod.Error.MinimumOrderAmount(
+                    minimumOrderAmount = deliveryMethod.minAmount,
+                    amount = amount
+                )
             deliveryMethod.error != null -> deliveryMethod.error
             deliveryMethod.serviceStatus == DeliveryMethod.ServiceStatus.TEMPORARILY_UNAVAILABLE ||
                 deliveryMethod.daysList.isNullOrEmpty() -> DeliveryMethod.Error.Unavailable

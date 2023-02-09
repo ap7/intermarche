@@ -13,7 +13,7 @@ fun CartDeliveryResponseJson.toDomain(): Deliveries {
         amount = amount,
         itemsCount = numberItems,
         valuations = valuations?.toDomain(),
-        itmDeliveryMethods = carts?.firstOrNull { it.catalog == CatalogType.PDV }?.toItmDelivery(metaData, amount),
+        itmDeliveryMethods = carts?.firstOrNull { it.catalog == CatalogType.PDV }?.toItmDelivery(metaData),
         mkpDeliveryMethods = null, // TO DO : before removing tech_ of newtimeslot FF,
         // fill it to use the old packages choice screens.
         mkpDeliveries = carts?.filter { it.catalog == CatalogType.MKP }?.map { it.toMkpDelivery() },
@@ -23,21 +23,10 @@ fun CartDeliveryResponseJson.toDomain(): Deliveries {
 }
 
 fun CartDeliveryResponseJson.MetaDataJson?.toDeliveryMethodError(
-    json: CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json,
-    amount: Double
+    json: CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json
 ): DeliveryMethod.Error? {
-    return buildMinimumOrderAmountError(json, amount)
-        ?: buildVolumeError(this, json)
+    return buildVolumeError(this, json)
         ?: buildAuthorizedPaymentTypeError(this, json)
-}
-
-private fun buildMinimumOrderAmountError(
-    deliveryMethodJson: CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json,
-    amount: Double
-): DeliveryMethod.Error? {
-    return deliveryMethodJson.minimumOrderAmount?.takeIf { it > amount }?.let {
-        DeliveryMethod.Error.MinimumOrderAmount(minimumOrderAmount = it, amount = amount)
-    }
 }
 
 private fun buildVolumeError(

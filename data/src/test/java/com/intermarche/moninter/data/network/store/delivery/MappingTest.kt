@@ -6,13 +6,13 @@ import com.intermarche.moninter.data.network.cart.toDate
 import com.intermarche.moninter.data.network.checkout.Data
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems
+import com.intermarche.moninter.domain.checkout.deliveries.deliveriesFixtures
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.junit.Assert.assertEquals
@@ -37,7 +37,7 @@ class MappingTest {
         val checkoutMethods = data.json.responseCheckout.toCheckoutMethods()
 
         Truth.assertThat(checkoutMethods).isEqualTo(
-            DeliveryMethods(
+            deliveriesFixtures.itmDeliveryMethods!!.copy(
                 isDiscountActive = true,
                 isLoyaltyActive = true,
                 deliveryMethods = mapOf(
@@ -57,7 +57,7 @@ class MappingTest {
             drive = data.json.responseDrive24,
             pickup = data.json.responseShipping
         )
-        val expected = DeliveryMethods(
+        val expected = deliveriesFixtures.itmDeliveryMethods!!.copy(
             isDiscountActive = true,
             isLoyaltyActive = true,
             deliveryMethods = mapOf(
@@ -90,7 +90,7 @@ class MappingTest {
             drive24 = null,
             pickup = null
         )
-        val expected = DeliveryMethods(
+        val expected = deliveriesFixtures.itmDeliveryMethods!!.copy(
             isDiscountActive = false,
             isLoyaltyActive = false,
             deliveryMethods = mapOf()

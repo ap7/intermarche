@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.checkout.newdelivery.choosedeliverymode
 
 import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -13,6 +14,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -24,6 +27,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
@@ -57,6 +61,7 @@ import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringRes
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -133,6 +138,7 @@ fun DeliveryModeCard(viewModel: DeliveryModeViewModel, modifier: Modifier = Modi
 // Breakpoint at 360dp, minus Main column padding (16dp), minus Card inner padding (16dp)
 private const val DELIVERY_MODE_CART_INNER_WIDTH_BREAKPOINT = 360 - 2 * 16 - 2 * 16
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun DeliveryModeCard(
     state: DeliveryModeUiState,
@@ -140,10 +146,13 @@ private fun DeliveryModeCard(
     onClickChangeUserAddress: (() -> Unit)?,
     modifier: Modifier
 ) {
+    val scope = rememberCoroutineScope()
+    val autoScroller = remember { BringIntoViewRequester() }
     var expanded by remember { mutableStateOf(false) }
 
     BoxWithConstraints(
         modifier = modifier
+            .bringIntoViewRequester(autoScroller)
             .clip(shape = RoundedCornerShape(8.dp))
             .background(
                 color = if (state.error?.isBlocking == true) ItmColors.grey100 else ItmColors.white
@@ -151,7 +160,15 @@ private fun DeliveryModeCard(
             .padding(16.dp)
     ) {
         val showIcon = maxWidth >= DELIVERY_MODE_CART_INNER_WIDTH_BREAKPOINT.dp
-        Column(modifier = Modifier.animateContentSize()) {
+        Column(
+            modifier = Modifier.animateContentSize(
+                finishedListener = { initialValue, targetValue ->
+                    if (initialValue.height < targetValue.height) scope.launch {
+                        autoScroller.bringIntoView()
+                    }
+                }
+            )
+        ) {
             Row(horizontalArrangement = spacedBy(12.dp)) {
                 if (showIcon) {
                     Icon(
@@ -161,85 +178,102 @@ private fun DeliveryModeCard(
                         tint = ItmColors.defaultTextColor
                     )
                 }
-                Column {
-                    ResponsiveLeftRightContentLayout(
-                        minHorizontalSpacing = 8.dp,
-                        verticalSpacing = 4.dp,
-                        leftContent = { TextTitle2(labelRes = state.titleRes) },
-                        rightContent = state.freeLabel?.let {
-                            {
-                                TagPositive(
-                                    com.intermarche.moninter.ui.designsystem.utils.toString(
-                                        labelResData = it
-                                    )
-                                )
-                            }
-                        }
-                    )
-
-                    state.error?.let {
-                        DeliveryModeErrorContent(state = it)
-                    } ?: run {
-                        DeliveryModeMainContent(
-                            state = state,
-                            onClickChangeUserAddress = onClickChangeUserAddress
-                        )
-                    }
-                    Spacer(Modifier.height(16.dp))
-
-                    if (state.error?.isBlocking != true) {
-                        ResponsiveLeftRightContentLayout(
-                            minHorizontalSpacing = 8.dp,
-                            verticalSpacing = 8.dp,
-                            leftContent = {
-                                ItmTextButtonBlack(
-                                    onClick = { expanded = !expanded },
-                                    labelRes = R.string.delivery_card_more_info_cta,
-                                    noMargins = true,
-                                    drawableEndRes = if (expanded)
-                                        DSR.drawable.ic_chevron_up
-                                    else
-                                        DSR.drawable.ic_chevron_down
-                                )
-                            },
-                            alternateLeftContents = listOf(
-                                {
-                                    ItmTextButtonBlack(
-                                        onClick = { expanded = !expanded },
-                                        labelRes = R.string.delivery_card_more_info_cta_narrow,
-                                        noMargins = true,
-                                        drawableEndRes = if (expanded)
-                                            DSR.drawable.ic_chevron_up
-                                        else
-                                            DSR.drawable.ic_chevron_down
-                                    )
-                                },
-                                { Spacer(Modifier) }
-                            ),
-                            rightContent = {
-                                state.error?.let {
-                                    SecondaryOutlinedButtonBlack(
-                                        label = com.intermarche.moninter.ui.designsystem.utils.toString(
-                                            labelRes = it.cta
-                                        ),
-                                        onClick = onClickSelect,
-                                    )
-                                } ?: run {
-                                    ItmFilledButton(
-                                        labelRes = R.string.delivery_card_cta,
-                                        onClick = onClickSelect,
-                                    )
-                                }
-                            }
-                        )
-                    }
-                }
+                DeliveryModeContent(
+                    state = state,
+                    expanded = expanded,
+                    onClickExpand = { expanded = !expanded },
+                    onClickSelect = onClickSelect,
+                    onClickChangeUserAddress = onClickChangeUserAddress
+                )
             }
 
             if (expanded) {
                 Spacer(modifier = Modifier.height(16.dp))
                 CardInfos(state = state.infos)
             }
+        }
+    }
+}
+
+@Composable
+private fun DeliveryModeContent(
+    state: DeliveryModeUiState,
+    expanded: Boolean,
+    onClickExpand: () -> Unit,
+    onClickSelect: () -> Unit,
+    onClickChangeUserAddress: (() -> Unit)?
+) {
+    Column {
+        ResponsiveLeftRightContentLayout(
+            minHorizontalSpacing = 8.dp,
+            verticalSpacing = 4.dp,
+            leftContent = { TextTitle2(labelRes = state.titleRes) },
+            rightContent = state.freeLabel?.let {
+                {
+                    TagPositive(
+                        com.intermarche.moninter.ui.designsystem.utils.toString(
+                            labelResData = it
+                        )
+                    )
+                }
+            }
+        )
+
+        state.error?.let {
+            DeliveryModeErrorContent(state = it)
+        } ?: run {
+            DeliveryModeMainContent(
+                state = state,
+                onClickChangeUserAddress = onClickChangeUserAddress
+            )
+        }
+        Spacer(Modifier.height(16.dp))
+
+        if (state.error?.isBlocking != true) {
+            ResponsiveLeftRightContentLayout(
+                minHorizontalSpacing = 8.dp,
+                verticalSpacing = 8.dp,
+                leftContent = {
+                    ItmTextButtonBlack(
+                        onClick = onClickExpand,
+                        labelRes = R.string.delivery_card_more_info_cta,
+                        noMargins = true,
+                        drawableEndRes = if (expanded)
+                            DSR.drawable.ic_chevron_up
+                        else
+                            DSR.drawable.ic_chevron_down
+                    )
+                },
+                alternateLeftContents = listOf(
+                    {
+                        ItmTextButtonBlack(
+                            onClick = onClickExpand,
+                            labelRes = R.string.delivery_card_more_info_cta_narrow,
+                            noMargins = true,
+                            drawableEndRes = if (expanded)
+                                DSR.drawable.ic_chevron_up
+                            else
+                                DSR.drawable.ic_chevron_down
+                        )
+                    },
+                    { Spacer(Modifier) }
+                ),
+                rightContent = {
+                    state.error?.let {
+                        SecondaryOutlinedButtonBlack(
+                            label = com.intermarche.moninter.ui.designsystem.utils.toString(
+                                labelRes = it.cta
+                            ),
+                            onClick = onClickSelect,
+                        )
+                    } ?: run {
+                        ItmFilledButton(
+                            labelRes = R.string.delivery_card_cta,
+                            onClick = onClickSelect,
+                        )
+                    }
+                }
+            )
         }
     }
 }
@@ -288,6 +322,7 @@ private fun DeliveryModeErrorContent(
                 color = ItmColors.warningColor
             )
         }
+
         TextContentMR(
             labelResData = state.message
         )

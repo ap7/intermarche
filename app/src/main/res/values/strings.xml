@@ -393,8 +393,8 @@
 
     <string name="delivery_card_drives_pricing">Frais de préparation</string>
 
-    <string name="delivery_card_drive_error_minimum_amount_message">Plus que %s d’achats de produits Intermarché pour profiter du Drive.</string>
-    <string name="delivery_card_pickup_error_minimum_amount_message">Plus que %s d’achats de produits Intermarché pour profiter du Drive Piéton.</string>
+    <string name="delivery_card_drive_error_minimum_amount_message"><![CDATA[Plus que <b>%s</b> d’achats de produits Intermarché pour profiter du Drive.]]></string>
+    <string name="delivery_card_pickup_error_minimum_amount_message"><![CDATA[Plus que <b>%s</b> d’achats de produits Intermarché pour profiter du Drive Piéton.]]></string>
 
     <string name="delivery_card_shipping_conditions_max_volume">• Limitée à %s L de liquides lourds (lait, eau, lessive...) maximum par commande</string>
 
@@ -404,7 +404,7 @@
     <string name="delivery_card_shipping_pricing_threshold_segment">de %1$s à %2$s</string>
     <string name="delivery_card_shipping_pricing_threshold_above">dès %s</string>
 
-    <string name="delivery_card_shipping_error_minimum_amount_message">Plus que %s d’achats de produits Intermarché pour profiter de la livraison.</string>
+    <string name="delivery_card_shipping_error_minimum_amount_message"><![CDATA[Plus que <b>%s</b> d’achats de produits Intermarché pour profiter de la livraison.]]></string>
 
     <string name="delivery_card_shipping_error_max_volume_message">Votre panier contient plus de %s L. Réduisez les quantités pour bénéficier de la livraison.</string>
 
@@ -415,7 +415,7 @@
     <string name="delivery_card_drive24_pricing_subtitle">Frais de Drive 24</string>
     <string name="delivery_card_drive24_pricing">Frais de Drive 24</string>
 
-    <string name="delivery_card_drive24_error_minimum_amount_message">Plus que %s d’achats de produits Intermarché pour profiter du Drive 24.</string>
+    <string name="delivery_card_drive24_error_minimum_amount_message"><![CDATA[Plus que <b>%s</b> d’achats de produits Intermarché pour profiter du Drive 24.]]></string>
 
     <string name="delivery_card_drive24_error_max_volume_message">Votre panier contient plus de %s L. Réduisez les quantités pour bénéficier du Drive 24.</string>
 

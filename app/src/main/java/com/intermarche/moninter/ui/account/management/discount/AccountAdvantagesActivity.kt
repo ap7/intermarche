@@ -39,7 +39,11 @@ class AccountAdvantagesActivity :
     NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
 
     companion object {
-        fun createIntent(source: Context) = source.intentFor<AccountAdvantagesActivity>()
+        const val CHALLENGE_REDIRECTION_KEY = "challenge_redirection_key"
+        fun createIntent(source: Context, redirectChallenges: Boolean = false) =
+            source.intentFor<AccountAdvantagesActivity>().apply {
+                putExtra(CHALLENGE_REDIRECTION_KEY, redirectChallenges)
+            }
     }
 
     @Inject
@@ -64,6 +68,8 @@ class AccountAdvantagesActivity :
         }
         viewModel.updateOptionsMenu.observe(this) { invalidateOptionsMenu() }
         viewModel.signedOutRedirection.observe(this) { onBackPressed() }
+        viewModel.redirectToUrl.observe(this) { openCustomTab(it) }
+        viewModel.getWinningChallenges(intent.getBooleanExtra(CHALLENGE_REDIRECTION_KEY, false))
     }
 
     override fun onResume() {
@@ -81,6 +87,9 @@ class AccountAdvantagesActivity :
             }
             FidelityActions.SeeFidelityAdvantagesLink -> {
                 openCustomTab(urlEnvConfig.loyaltyAdvantagesUrl)
+            }
+            FidelityActions.WinningChallengesLink -> {
+                openCustomTab(viewModel.winningChallengesUrl)
             }
             else -> {
                 it.action(this)
@@ -208,6 +217,16 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
                 appellant = activity.getString(R.string.interaction_sous_rubrique_mon_compte),
                 eventLabel = "mes_avantages::mes_bons_d_achat"
             )
+        }
+    }
+
+    object WinningChallengesLink : FidelityActions(true) {
+        override fun action(activity: Activity) {
+            Timber.d("Custom tabs for winning challenges")
+        }
+
+        override fun tracking(activity: Activity, tagManager: TagManager) {
+            // Nothing to track
         }
     }
 

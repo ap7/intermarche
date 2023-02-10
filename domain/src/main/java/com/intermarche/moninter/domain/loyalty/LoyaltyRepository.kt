@@ -45,4 +45,8 @@ interface LoyaltyRepository {
     suspend fun getWalletActivationUrl(
         customerId: String
     ): Result<LoyaltyWallet>
+
+    suspend fun getLoyaltyToken(
+        customerId: String
+    ): Result<String>
 }

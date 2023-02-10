@@ -908,6 +908,7 @@ class DomainModule {
         userVouchers: GetUserVouchersInteractor,
         userProfile: UserProfile,
         accountService: AccountService,
+        remoteParamsRepository: RemoteParamsRepository,
         now: Now
     ) = AccountAdvantagesUseCase(
         loyaltyRepository,
@@ -916,6 +917,7 @@ class DomainModule {
         userVouchers,
         userProfile,
         accountService,
+        remoteParamsRepository,
         now
     )
 

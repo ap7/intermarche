@@ -49,6 +49,14 @@ fun AdvantagesGridTiles(type: AdvantageTileTypeUI, listenerFidelity: (FidelityAc
                 }
             )
         }
+        is AdvantageTileTypeUI.WinningChallenges -> {
+            AccountAdvantageTile(
+                winningChallengesTile(),
+                Modifier.clickable {
+                    listenerFidelity.invoke(FidelityActions.WinningChallengesLink)
+                }
+            )
+        }
         is AdvantageTileTypeUI.CustomOffers -> {
             AccountAdvantageTile(
                 customOffersTile(type),
@@ -229,6 +237,15 @@ private fun lowBudgetTile(): AccountTileData {
         stringResource(id = R.string.advantages_tile_low_budget),
         "",
         R.drawable.ic_tile_low_budget
+    )
+}
+
+@Composable
+private fun winningChallengesTile(): AccountTileData {
+    return AccountTileData(
+        stringResource(id = R.string.advantages_tile_challenges),
+        "",
+        R.drawable.ic_winning_challenges
     )
 }
 

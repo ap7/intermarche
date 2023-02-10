@@ -9,8 +9,10 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyWallet
 import com.intermarche.moninter.domain.loyalty.toLoyaltyIdentifiers
 import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
+import com.intermarche.moninter.domain.remoteParams.RemoteParamsRepository
 import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.utils.runSuspendCatching
 import io.reactivex.Maybe
 import io.reactivex.Single
 import org.threeten.bp.ZonedDateTime
@@ -23,6 +25,7 @@ class AccountAdvantagesUseCase(
     private val userVouchers: GetUserVouchersInteractor,
     private val userProfile: UserProfile,
     private val accountService: AccountService,
+    private val remoteParamsRepository: RemoteParamsRepository,
     private val now: Now
 ) {
 
@@ -129,6 +132,23 @@ class AccountAdvantagesUseCase(
 
     suspend fun getWalletActivationID(userId: String): Result<LoyaltyWallet> {
         return loyaltyRepository.getWalletActivationUrl(userId)
+    }
+
+    suspend fun getWinningChallengesUrl(): Result<String> {
+        runSuspendCatching {
+            return remoteParamsRepository.getWinningChallengesUrl()?.takeUnless { it.isBlank() }
+                ?.let { url ->
+                    userProfile.getAuthProfile()?.accountId?.takeUnless { it.isBlank() }
+                        ?.let { accountId ->
+                            loyaltyRepository.getLoyaltyToken(accountId).getOrNull()
+                                ?.takeUnless { it.isBlank() }?.let { token ->
+                                    Result.success("$url?card_token=$token")
+                                }
+                        }
+                } ?: kotlin.run {
+                Result.failure(Throwable("Error while fetching URL components"))
+            }
+        }
     }
 }
 

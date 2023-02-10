@@ -9,6 +9,7 @@ internal const val FAVOURITE_SHOPPING_LISTS_PATH = "/mesproduits/listesdecourses
 internal const val FAVOURITE_SHOPPING_LIST_DETAILS_PATH = "/mesproduits/listesdecourses/.*"
 internal const val CART_PATH = "/panier"
 internal const val LOYALTY_PATH = "/fidelite"
+internal const val CHALLENGES_PATH = "/challenges"
 internal const val ACCOUNT_PATH = "/moncompte"
 internal const val ACCOUNT_VOUCHER_PATH = "/moncompte/ba"
 internal const val ACCOUNT_STICKERS_PATH = "/moncompte/vignettes"

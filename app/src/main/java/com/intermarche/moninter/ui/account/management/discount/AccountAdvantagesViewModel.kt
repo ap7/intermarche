@@ -66,6 +66,7 @@ class AccountAdvantagesViewModel(
 
     val updateOptionsMenu = MutableLiveData<Boolean>()
     val signedOutRedirection = MutableLiveData<Boolean>()
+    val redirectToUrl = MutableLiveData<String>()
 
     private val _loyaltyState = MutableStateFlow<State<LoyaltyInfosUIData>>(loading())
     val loyaltyState: StateFlow<State<LoyaltyInfosUIData>> = _loyaltyState
@@ -80,6 +81,17 @@ class AccountAdvantagesViewModel(
     val listAdvantagesTiles: StateFlow<List<AdvantageTileTypeUI>> = _listAdvantagesTiles
 
     private val tilesDataHolder = AdvantageTiles()
+
+    var winningChallengesUrl: String = ""
+
+    fun getWinningChallenges(redirect: Boolean) {
+        viewModelScope.launch(backgroundDispatcher) {
+            useCase.getWinningChallengesUrl().onSuccess {
+                winningChallengesUrl = it
+                if (redirect) redirectToUrl.postValue(it)
+            }
+        }
+    }
 
     fun prepareAccountAdvantagesInfos() {
         getLoyaltyStatus()
@@ -116,6 +128,12 @@ class AccountAdvantagesViewModel(
             }
             if (FeatureFlippingConfig.isCardCodeDeReductionEnabled()) {
                 listTiles.add(AdvantageTileTypeUI.DiscountCode(tilesDataHolder.discountCode))
+            }
+            if (loyaltyStatus.value is LoyaltyStatus.Card &&
+                FeatureFlippingConfig.isWinningChallengesEnabled() &&
+                winningChallengesUrl.isNotEmpty()
+            ) {
+                listTiles.add(AdvantageTileTypeUI.WinningChallenges)
             }
             _listAdvantagesTiles.emit(listTiles.toList())
         }
@@ -373,6 +391,7 @@ data class CustomOffersInfosUIData(val nbOffers: Int)
 
 sealed class AdvantageTileTypeUI {
     class Stickers(var data: StickersInfosUIData? = null) : AdvantageTileTypeUI()
+    object WinningChallenges : AdvantageTileTypeUI()
     object CommunityBudget : AdvantageTileTypeUI()
     object Communities : AdvantageTileTypeUI()
     class Vouchers(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI()

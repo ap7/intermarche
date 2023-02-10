@@ -33,6 +33,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
+import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivityLegacy
 import com.intermarche.moninter.ui.account.management.discount.DiscountLegacyFragmentDisplay
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
@@ -106,6 +107,7 @@ class UriToIntentMapperFactory(
         )
     }
 }
+
 @Suppress("LongParameterList", "LargeClass")
 class UriToIntentMapper(
     private val activity: BaseActivity,
@@ -206,6 +208,9 @@ class UriToIntentMapper(
                         ShoppingCartActivity.createIntent(activity)
                     )
                     it.startsWith(LOYALTY_PATH, ignoreCase = true) -> manageLoyalty(uri, emitter)
+                    it.startsWith(CHALLENGES_PATH, ignoreCase = true) -> emitter.onSuccess(
+                        AccountAdvantagesActivity.createIntent(activity, true)
+                    )
                     it.startsWith(BILAN_CONSO_RECAP_PATH) -> manageBilanConso(emitter)
                     it.matches(ACCOUNT_STICKERS_PATH.toRegex()) -> emitter.onSuccess(
                         StickersActivity.createIntent(activity)

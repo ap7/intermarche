@@ -463,6 +463,12 @@
       "isEnabled": false
     },
     {
+      "id": "tech_winning_challenges",
+      "name": "Défis gagnants",
+      "description": "Affichage des défis gagnants dans avantages",
+      "isEnabled": false
+    },
+    {
       "id": "tech_matcha",
       "name": "Matcha wine",
       "description": "Affichage de propositon matcha",

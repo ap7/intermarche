@@ -185,6 +185,13 @@ class NetworkLoyaltyRepository(
                 it.saveUrl
             )
         }
+
+    override suspend fun getLoyaltyToken(customerId: String): Result<String> =
+        executeSafeApiResponse {
+            loyaltyApi.getTokenForWinningChallenges(customerId)
+        }.map {
+            it.encryptedLoyaltyCard
+        }
 }
 
 internal fun Response<*>.parseError(gson: Gson) =

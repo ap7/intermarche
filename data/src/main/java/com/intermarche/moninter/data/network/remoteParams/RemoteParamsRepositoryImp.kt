@@ -4,6 +4,7 @@ import com.intermarche.moninter.domain.remoteParams.RemoteParamsRepository
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.featureflipping.REMOTE_PARAMS
+import com.intermarche.moninter.utils.runSuspendCatching
 import io.reactivex.Single
 import java.lang.Exception
 import kotlinx.coroutines.rx2.await
@@ -51,10 +52,18 @@ class RemoteParamsRepositoryImp(val remoteConfigContract: RemoteConfigContract) 
         }.getOrDefault(null)
     }
 
+    override suspend fun getWinningChallengesUrl(): String? {
+        return runSuspendCatching {
+            val jsonObject = getRemoteParams().await()
+            jsonObject.getString(WINNING_CHALLENGES_URL)
+        }.getOrDefault(null)
+    }
+
     companion object {
         const val CART_FREE_DELIVERY_THRESHOLD_DIFF = "cartFreeDeliveryThresholdDiff"
         const val ADD_TO_CART_COUNT_KEY = "add_to_cart_count"
         const val COMMUNITIES_BUDGET_ATTACHMENT_URL = "communities_budget_attachment_url"
         const val COMMUNITIES_FAMILY_ATTACHMENT_URL = "communities_family_attachment_url"
+        const val WINNING_CHALLENGES_URL = "winning_challenges_url"
     }
 }

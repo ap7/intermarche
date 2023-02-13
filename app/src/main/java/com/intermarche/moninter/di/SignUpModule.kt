@@ -141,9 +141,15 @@ class SignUpModule {
     }
 
     @Provides
-    fun provideAccountCredentialInfosViewModelFactory(userProfile: UserProfile):
+    fun provideAccountCredentialInfosViewModelFactory(
+        userProfile: UserProfile,
+        accountIdentityUseCases: AccountIdentityUseCases
+    ):
         AccountCredentialInfosViewModelFactory =
-        AccountCredentialInfosViewModelFactory(userProfile)
+        AccountCredentialInfosViewModelFactory(
+            userProfile,
+            accountIdentityUseCases
+        )
 
     @Provides
     fun provideAccountChangeMailViewModelFactory(accountIdentityUseCases: AccountIdentityUseCases):

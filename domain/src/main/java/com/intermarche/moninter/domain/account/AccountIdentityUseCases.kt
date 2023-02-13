@@ -40,4 +40,12 @@ class AccountIdentityUseCases(
                 userId = it, oldPassword = oldPassword, newPassword = newPassword
             )
         } ?: Result.failure(NoAccountFound())
+
+    suspend fun verifyPasswordUpdatable(): Result<Unit> {
+        return userProfile.getAuthProfile()?.accountId.takeUnless {
+            it.isNullOrBlank()
+        }?.let {
+            accountService.verifyPasswordUpdatable(it)
+        } ?: Result.failure(NoAccountFound())
+    }
 }

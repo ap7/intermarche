@@ -118,6 +118,9 @@ interface AccountApi {
 
     @POST("registration/v2/users/renew_activation")
     suspend fun requestAccountActivationEmail(@Body request: EmailRequestJson): Response<Unit>
+
+    @GET("/auth/v2/identity/{userId}/password/status")
+    suspend fun verifyAccountPasswordUpdatable(@Path("userId") accountId: String): Response<Unit>
 }
 
 const val CAPTCHA_HEADER_KEY = "X-ITM-CAPTCHA"

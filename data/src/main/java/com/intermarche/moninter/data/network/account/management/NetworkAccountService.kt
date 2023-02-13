@@ -4,6 +4,7 @@ import androidx.annotation.VisibleForTesting
 import com.google.gson.Gson
 import com.intermarche.moninter.data.network.ErrorJson
 import com.intermarche.moninter.data.network.account.AccountApi
+import com.intermarche.moninter.data.network.executeNoBodyApiResponse
 import com.intermarche.moninter.data.network.executeSafeApiCall
 import com.intermarche.moninter.domain.ApiException
 import com.intermarche.moninter.domain.BadRequestException
@@ -211,6 +212,12 @@ class NetworkAccountService(
                 } else throwable
                 Single.error(exception)
             }
+    }
+
+    override suspend fun verifyPasswordUpdatable(accountId: String): Result<Unit> {
+        return executeNoBodyApiResponse {
+            accountApi.verifyAccountPasswordUpdatable(accountId)
+        }
     }
 }
 

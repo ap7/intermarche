@@ -108,8 +108,10 @@ class AccountAdvantagesViewModel(
         viewModelScope.launch(backgroundDispatcher) {
             val listTiles = arrayListOf<AdvantageTileTypeUI>()
             if (loyaltyStatus.value is LoyaltyStatus.Card) {
-                if (FeatureFlippingConfig.isCardMesOffresPersonnaliseesEnabled()) {
-                    listTiles.add(AdvantageTileTypeUI.CustomOffers(tilesDataHolder.customOffers))
+                if (FeatureFlippingConfig.isWinningChallengesEnabled() &&
+                    winningChallengesUrl.isNotBlank()
+                ) {
+                    listTiles.add(AdvantageTileTypeUI.WinningChallenges)
                 }
                 if (FeatureFlippingConfig.isCardVignettesEnabled()) {
                     listTiles.add(AdvantageTileTypeUI.Stickers(tilesDataHolder.stickers))
@@ -130,10 +132,9 @@ class AccountAdvantagesViewModel(
                 listTiles.add(AdvantageTileTypeUI.DiscountCode(tilesDataHolder.discountCode))
             }
             if (loyaltyStatus.value is LoyaltyStatus.Card &&
-                FeatureFlippingConfig.isWinningChallengesEnabled() &&
-                winningChallengesUrl.isNotEmpty()
+                FeatureFlippingConfig.isCardMesOffresPersonnaliseesEnabled()
             ) {
-                listTiles.add(AdvantageTileTypeUI.WinningChallenges)
+                listTiles.add(AdvantageTileTypeUI.CustomOffers(tilesDataHolder.customOffers))
             }
             _listAdvantagesTiles.emit(listTiles.toList())
         }

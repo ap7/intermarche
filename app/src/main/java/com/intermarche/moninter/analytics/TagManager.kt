@@ -39,6 +39,7 @@ import com.intermarche.moninter.data.util.readFileFromAssets
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.tickets.detail.ReceiptType
 import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -2026,8 +2027,15 @@ class TagManager(
         tagEvent(INTERACTION_OPEN_PROSPECTUS_FROM_SHOP, shopName)
     }
 
-    fun tagReceiptDownload(type: String) {
-        tagEvent(INTERACTION_TICKET_DOWNLOAD, type)
+    fun tagReceiptDownload(type: ReceiptType) {
+        val trackingTranslation = when (type) {
+            ReceiptType.RECEIPT_TRANSACTION -> "ticket_caisse"
+            ReceiptType.CREDIT_PURCHASE -> "avoir"
+            ReceiptType.CREDIT_CARD_RECEIPT -> "recu_cb"
+            ReceiptType.AMERICAN_EXPRESS_RECEIPT -> "recu_amex"
+            ReceiptType.VOUCHER -> "bon_achat"
+        }
+        tagEvent(INTERACTION_TICKET_DOWNLOAD, trackingTranslation)
     }
 
     fun tagMergeCartsOption(userChoice: MergeCartsOnAuthUseCase.MergeOptions) {

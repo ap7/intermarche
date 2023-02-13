@@ -175,7 +175,7 @@ class TicketsDetailViewModel(
     fun getUrlForTicket(vararg types: ReceiptType) {
         viewModelScope.launch(backgroundDispatcher) {
             getReceiptByType(*types)?.let { ticketDetail ->
-                tagManager.tagReceiptDownload(ticketDetail.type.name)
+                tagManager.tagReceiptDownload(ticketDetail.type)
                 useCase.getReceiptUrl(ticketDetail).onSuccess {
                     lastInvoiceUri?.let { uri ->
                         localStorageDelegate.deleteFile(uri)

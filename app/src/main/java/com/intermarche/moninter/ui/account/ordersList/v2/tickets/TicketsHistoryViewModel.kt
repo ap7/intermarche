@@ -13,7 +13,7 @@ import com.intermarche.moninter.domain.account.tickets.TicketsUseCase
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.ordersList.v2.CellOrderDataUi
 import com.intermarche.moninter.ui.account.ordersList.v2.CellOrderStatusType
-import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
+import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.utils.DateFormatter.ticketsDateFormatter
 import com.intermarche.moninter.utils.DateFormatter.ticketsMonthFormatter
@@ -111,12 +111,10 @@ class TicketsHistoryViewModel(
         return tickets.map { ticket ->
             val status = if (ticket.priceTicket < 0) Pair(
                 CellOrderStatusType.WARNING,
-                LabelHolder.StringResData(R.string.account_tickets_return, emptyList())
+                stringRes(R.string.account_tickets_return)
             ) else null
-            val optionnalDesc = if (ticket.storeCity.isBlank()) LabelHolder.StringResData(
-                R.string.account_ticket_download_entry_click_detail,
-                emptyList()
-            ) else null
+            val optionnalDesc = if (ticket.storeCity.isBlank())
+                stringRes(R.string.account_ticket_download_entry_click_detail) else null
             TicketDetailHistoryUIData(
                 CellOrderDataUi(
                     status,

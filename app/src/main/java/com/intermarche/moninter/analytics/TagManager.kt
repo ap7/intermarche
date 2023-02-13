@@ -2026,6 +2026,10 @@ class TagManager(
         tagEvent(INTERACTION_OPEN_PROSPECTUS_FROM_SHOP, shopName)
     }
 
+    fun tagReceiptDownload(type: String) {
+        tagEvent(INTERACTION_TICKET_DOWNLOAD, type)
+    }
+
     fun tagMergeCartsOption(userChoice: MergeCartsOnAuthUseCase.MergeOptions) {
         tagEvent(
             appellant = INTERACTION_MERGE_CARTS,
@@ -2235,6 +2239,7 @@ class TagManager(
 
         // Tickets
         const val SCREEN_TICKETS_LIST = "screen_tickets_list"
+        const val INTERACTION_TICKET_DOWNLOAD = "interaction_ticket_download"
 
         // Slider Promotion
         private const val INTERACTION_HOME_SLIDER_PRODUCT = "interaction_home_slider_product"

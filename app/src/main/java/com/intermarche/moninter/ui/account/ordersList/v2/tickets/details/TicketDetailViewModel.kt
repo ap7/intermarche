@@ -5,6 +5,8 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.tickets.StoreTicket
 import com.intermarche.moninter.domain.account.tickets.TicketsUseCase
@@ -12,6 +14,8 @@ import com.intermarche.moninter.domain.account.tickets.detail.ReceiptType
 import com.intermarche.moninter.domain.account.tickets.detail.TicketDetail
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
+import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.order.local.LocalStorageDelegate
 import com.intermarche.moninter.utils.DateFormatter
@@ -30,20 +34,24 @@ import kotlinx.coroutines.launch
 class TicketsDetailViewModelFactory(
     val useCase: TicketsUseCase,
     val localStorageDelegate: LocalStorageDelegate,
+    val tagManager: TagManager,
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return TicketsDetailViewModel(useCase, localStorageDelegate) as T
+        return TicketsDetailViewModel(useCase, localStorageDelegate, tagManager) as T
     }
 }
 
-// Still in tech status, will disappear soon once the API cleans the input
+//region Still in tech status, will disappear soon once the API sanitize the input
 private const val REGEX_EXPIRE = "EXPIRE\\s+LE\\s+:\\s+([0-9]{2}\\/{1}[0-9]{2}\\/{1}[0-9]{4})"
+private const val REGEX_AMOUNT = "MONTANT\\s+:\\s+(\\d+,\\d+)"
 private const val REGEX_CLEAN = "(<.*?>)"
+//endregion
 
 class TicketsDetailViewModel(
     val useCase: TicketsUseCase,
     val localStorageDelegate: LocalStorageDelegate,
+    val tagManager: TagManager,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
@@ -95,12 +103,20 @@ class TicketsDetailViewModel(
     }
 
     private fun formatTickets(tickets: List<TicketDetail>) {
-        val creditExpiration = finExpirationDate(
-            tickets
-                .firstOrNull { it.type == ReceiptType.CREDIT_PURCHASE }?.content ?: ""
-        )
-        val voucherExpiration =
-            finExpirationDate(tickets.firstOrNull { it.type == ReceiptType.VOUCHER }?.content ?: "")
+        //region Will be removed in future US
+        val creditRawText = tickets.firstOrNull { it.type == ReceiptType.CREDIT_PURCHASE }
+            ?.content ?: ""
+        val voucherRawText = tickets.firstOrNull { it.type == ReceiptType.VOUCHER }?.content ?: ""
+        val creditExpiration = finExpirationDate(creditRawText)
+        val creditAmount = findAmount(creditRawText).takeUnless { it.isBlank() }?.let {
+            stringRes(R.string.account_ticket_download_entry_credit_amount, listOf(it))
+        } ?: stringRes(R.string.account_ticket_download_entry_credit)
+        val voucherExpiration = finExpirationDate(voucherRawText)
+        val voucherAmount = findAmount(voucherRawText).takeUnless { it.isBlank() }?.let {
+            stringRes(R.string.account_ticket_download_entry_voucher_amount, listOf(it))
+        } ?: stringRes(R.string.account_ticket_download_entry_voucher)
+        //endregion
+
         val linksUiState = TicketDetailLinksUiState(
             cardReceipt = tickets.any {
                 it.type == ReceiptType.CREDIT_CARD_RECEIPT ||
@@ -113,16 +129,19 @@ class TicketsDetailViewModel(
                 it.type == ReceiptType.VOUCHER
             },
             creditExpiration = creditExpiration,
-            voucherExpiration = voucherExpiration
+            voucherExpiration = voucherExpiration,
+            creditAmount = creditAmount,
+            voucherAmount = voucherAmount
         )
 
-        // Will be removed in future US
+        //region Will be removed in future US
         val contentTicket = tickets.firstOrNull { it.type == ReceiptType.RECEIPT_TRANSACTION }
             ?.content
         val cleanedString =
             if (FeatureFlippingConfig.isTicketContentDisplayEnabled()) contentTicket?.replace(
                 Regex(REGEX_CLEAN), ""
             ) else null
+        //endregion
 
         _ticketDetail.update {
             it.copy(
@@ -136,12 +155,19 @@ class TicketsDetailViewModel(
         }
     }
 
-    // Will be removed in future US
+    //region Will be removed in future US
     private fun finExpirationDate(content: String): String {
         val regex = Regex(REGEX_EXPIRE)
         val matchResult = regex.find(content)
         return matchResult?.groupValues?.get(1) ?: ""
     }
+
+    private fun findAmount(content: String): String {
+        val regex = Regex(REGEX_AMOUNT)
+        val matchResult = regex.find(content)
+        return matchResult?.groupValues?.get(1) ?: ""
+    }
+    //endregion
 
     private fun getReceiptByType(vararg type: ReceiptType) =
         listTickets?.firstOrNull { it.type in type }
@@ -149,6 +175,7 @@ class TicketsDetailViewModel(
     fun getUrlForTicket(vararg types: ReceiptType) {
         viewModelScope.launch(backgroundDispatcher) {
             getReceiptByType(*types)?.let { ticketDetail ->
+                tagManager.tagReceiptDownload(ticketDetail.type.name)
                 useCase.getReceiptUrl(ticketDetail).onSuccess {
                     lastInvoiceUri?.let { uri ->
                         localStorageDelegate.deleteFile(uri)
@@ -187,6 +214,8 @@ data class TicketDetailLinksUiState(
     val voucherReceipt: Boolean = false,
     val creditExpiration: String = "",
     val voucherExpiration: String = "",
+    val creditAmount: LabelHolder = stringRes(R.string.account_ticket_download_entry_credit),
+    val voucherAmount: LabelHolder = stringRes(R.string.account_ticket_download_entry_voucher)
 )
 
 data class TicketDetailUiState(

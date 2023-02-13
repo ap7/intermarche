@@ -28,6 +28,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
+import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 import com.intermarche.moninter.ui.designsystem.utils.toString
 
@@ -241,7 +242,7 @@ fun CreateCellOrderPreviewMkpCancelled() {
                 null,
                 true,
                 null,
-                LabelHolder.StringResData(R.string.order_aborted_info, emptyList())
+                stringRes(R.string.order_aborted_info)
             )
         ) {}
     }

@@ -16,6 +16,7 @@ import com.intermarche.moninter.ui.account.ordersList.ItmOrdersFiltersHeaderView
 import com.intermarche.moninter.ui.account.ordersList.v2.CellOrderDataUi
 import com.intermarche.moninter.ui.account.ordersList.v2.CellOrderStatusType
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
+import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
@@ -68,7 +69,7 @@ class OrdersHistoryViewModel(
                         listOf(filter.value)
                     else -> emptyList()
                 }
-                pos to LabelHolder.StringResData(filter.textRes, listArgs)
+                pos to stringRes(filter.textRes, listArgs)
             }
     }
 
@@ -203,6 +204,6 @@ data class OrdersHistoryUIData(
     val mkpEnabled: Boolean = true,
     val ticketEnabled: Boolean = true,
     val listOrders: State<List<OrderItmSegmentUIData>> = loading(),
-    val temporality: List<Pair<Int, LabelHolder.StringResData>> = emptyList(),
+    val temporality: List<Pair<Int, LabelHolder>> = emptyList(),
     val temporalityPosSelected: Int = 0
 )

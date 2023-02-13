@@ -51,7 +51,6 @@ class TicketDetailActivity : BaseActivity(R.layout.generic_activity_nocart_compo
             setTitleInToolbar("${getString(R.string.account_ticket_download_title)} $it")
         }
         viewModel.downloadUri.observe(this) { it?.let { displayPdfFileOrShowError(it) } }
-        tagManager.tagEvent(getString(R.string.interaction_tickets_download))
     }
 
     private fun getTicket() {

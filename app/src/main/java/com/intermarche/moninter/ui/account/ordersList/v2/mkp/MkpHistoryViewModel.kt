@@ -15,6 +15,7 @@ import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.ordersList.v2.CellOrderDataUi
 import com.intermarche.moninter.ui.account.ordersList.v2.CellOrderStatusType
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
+import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.PriceFormatter
@@ -103,7 +104,7 @@ class MkpHistoryViewModel(
                     CellOrderDataUi(
                         Pair(
                             getOrderStatusType(order.status),
-                            LabelHolder.StringResData(order.status.toStatusLabel(), emptyList())
+                            stringRes(order.status.toStatusLabel())
                         ),
                         order.seller.name ?: "",
                         order.createdDate.format(
@@ -133,13 +134,13 @@ class MkpHistoryViewModel(
                         emptyList()
                     )
                 } else {
-                    LabelHolder.StringResData(R.string.order_aborted_info, emptyList())
+                    stringRes(R.string.order_aborted_info)
                 }
                 MkpHistoryOrderUIData(
                     CellOrderDataUi(
                         Pair(
                             getOrderStatusType(order.status),
-                            LabelHolder.StringResData(order.status.toStatusLabel(), emptyList())
+                            stringRes(order.status.toStatusLabel())
                         ),
                         null, null, null, order.id, 0, null, true, null, wording
                     ),

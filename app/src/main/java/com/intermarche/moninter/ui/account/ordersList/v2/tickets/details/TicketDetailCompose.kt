@@ -40,6 +40,8 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextDisplay
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
+import com.intermarche.moninter.ui.designsystem.utils.stringRes
 
 @Composable
 fun TicketDetailScreen(
@@ -154,7 +156,7 @@ fun TicketDetailCreditHeader(
             }
             ItmFilledButton(
                 labelRes = R.string.account_ticket_download_credit,
-                onClick = { listener.invoke(TicketDetailActions.DownloadReceipt) },
+                onClick = { listener.invoke(TicketDetailActions.DownloadCredit) },
                 enabled = uiState.details.success,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -182,21 +184,21 @@ fun TicketDetailDownload(
                     TextContentMB(labelRes = R.string.account_ticket_download_subtitle)
                     if (uiState.linkDetails.cardReceipt) {
                         TicketDetailDownloadEntry(
-                            R.string.account_ticket_download_entry_card,
+                            stringRes(R.string.account_ticket_download_entry_card),
                             null,
                             null
                         ) { listener.invoke(TicketDetailActions.DownloadCardReceipt) }
                     }
                     if (uiState.linkDetails.creditReceipt) {
                         TicketDetailDownloadEntry(
-                            R.string.account_ticket_download_entry_credit,
+                            uiState.linkDetails.creditAmount,
                             R.string.account_ticket_download_entry_store_subtitle,
                             if (uiState.isReturn) null else uiState.linkDetails.creditExpiration
                         ) { listener.invoke(TicketDetailActions.DownloadCredit) }
                     }
                     if (uiState.linkDetails.voucherReceipt) {
                         TicketDetailDownloadEntry(
-                            R.string.account_ticket_download_entry_voucher,
+                            uiState.linkDetails.voucherAmount,
                             R.string.account_ticket_download_entry_store_subtitle,
                             uiState.linkDetails.voucherExpiration
                         ) { listener.invoke(TicketDetailActions.DownloadVoucher) }
@@ -232,7 +234,7 @@ fun TicketDetailCreditDownload(
             is State.Success -> {
                 TextContentMB(labelRes = R.string.account_ticket_download_subtitle)
                 TicketDetailDownloadEntry(
-                    R.string.account_ticket_download_entry_receipt,
+                    stringRes(R.string.account_ticket_download_entry_receipt),
                     null,
                     null
                 ) { listener.invoke(TicketDetailActions.DownloadReceipt) }
@@ -253,7 +255,7 @@ fun TicketDetailCreditDownload(
 
 @Composable
 fun TicketDetailDownloadEntry(
-    title: Int,
+    title: LabelHolder,
     subtitle: Int?,
     expiration: String?,
     listener: () -> Unit
@@ -272,7 +274,7 @@ fun TicketDetailDownloadEntry(
             colorFilter = ColorFilter.tint(ItmColors.grey900)
         )
         Column {
-            TextContentMB(labelRes = title)
+            TextContentMB(labelResData = title)
             subtitle?.let { TextContentSR(labelRes = it) }
             if (expiration?.isNotBlank() == true) {
                 TagWarrnig(

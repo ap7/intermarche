@@ -159,6 +159,11 @@ object Data {
         isCollectorPartners = false,
         collectorPoint = 0,
         pictograms = emptyList(),
+        customBanner = ProductJson.CustomBannerJson(
+            backgroundColor = "#FF0000",
+            textColor = "#B00020",
+            title = "LE MEILLEUR DU QUOTIDIEN AU MEILLEUR PRIX"
+        ),
         collectorIcon = "",
         collectorLabel = "",
         productOrigin = "",

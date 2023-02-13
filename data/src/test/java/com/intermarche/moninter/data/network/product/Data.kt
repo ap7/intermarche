@@ -434,6 +434,12 @@ class Data {
             imageUrls = emptyList(),
             idProduitNtf = ""
         )
+
+        val customBannerJson = ProductJson.CustomBannerJson(
+            backgroundColor = "#000000",
+            textColor = "#FFFFFF",
+            title = null
+        )
     }
 }
 

@@ -57,6 +57,7 @@ import com.intermarche.moninter.ui.product.formattedScore
 import com.intermarche.moninter.ui.product.getScoreColor
 import com.intermarche.moninter.ui.product.productcell.CellProductActions.PRODUCT
 import com.intermarche.moninter.ui.smartconsoDesignSystem.SmartConsoColors
+import com.intermarche.moninter.ui.utils.toComposeColor
 import com.intermarche.moninter.utils.ComposePackagePrivate
 
 @Composable
@@ -121,12 +122,12 @@ internal fun CellProduct(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 if (state.renderingMode != CellProductCartRendering.QUADRIPTIQUE_SLIDER) {
-                    if (state.isEverydayProductAtBestPrice) {
+                    val banner = state.customBanner
+                    if (banner != null) {
                         ProductCellHighlightedBloc(
-                            label = stringResource(
-                                id = R.string.product_cell_everyday_best_price_label
-                            ),
-                            color = ItmColors.primary
+                            label = banner.title,
+                            backgroundColor = banner.backgroundColor.toComposeColor(ItmColors.warningColor),
+                            textColor = banner.textColor.toComposeColor(ItmColors.white)
                         )
                     } else {
                         FlashSaleBloc(state.highlightBenefit, state.benefit)

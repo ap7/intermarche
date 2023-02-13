@@ -97,6 +97,7 @@ internal fun ProductJson.toProduct(
         familyId = familyId,
         isCumbersome = isDrive24Compatible?.let { !isDrive24Compatible } ?: false,
         pictograms = pictogram,
+        customBanner = customBanner?.toDomain(),
         isAvailableInStore = isAvailableInStore,
         collector = toCollector(
             isCollectorPartners
@@ -127,8 +128,7 @@ internal fun ProductJson.toProduct(
             Tracking(type = "PREDIGGO", code = it)
         },
         isSponsored = sponsored ?: false,
-        sponsoredTrackingMetadata = metadataTracking,
-        isEverydayProductAtBestPrice = isEverydayProductAtBestPrice ?: false
+        sponsoredTrackingMetadata = metadataTracking
     )
 }
 
@@ -351,4 +351,19 @@ val BENEFIT_TYPE_UNIT = listOf("UNITE", "UNIT")
 
 private fun TrackingJson.toDomain(): Tracking? {
     return if (code != null && type != null) Tracking(type = type, code = code) else null
+}
+
+fun ProductJson.CustomBannerJson.toDomain(): Product.CustomBanner? {
+    return if (this.backgroundColor.isNullOrBlank() ||
+        this.textColor.isNullOrBlank() ||
+        this.title.isNullOrBlank()
+    ) {
+        null
+    } else {
+        Product.CustomBanner(
+            backgroundColor = this.backgroundColor,
+            textColor = this.textColor,
+            title = this.title
+        )
+    }
 }

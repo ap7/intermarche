@@ -43,6 +43,7 @@ data class ProductJson(
     @SerializedName("idRayon") val shelveId: Int?,
     @SerializedName("idFamille") val familyId: Int?,
     @SerializedName("pictogrammes") val pictograms: List<PictogramJson>?,
+    @SerializedName("customBanner") val customBanner: CustomBannerJson? = null,
     @SerializedName("collectorPartenaire") val isCollectorPartners: Boolean?,
     @SerializedName("libelleVignette") val collectorLabel: String? = null,
     @SerializedName("vignetteCollector") val collectorPoint: Int?,
@@ -109,6 +110,14 @@ data class ProductJson(
         @SerializedName("image") val imageUrl: String?,
         @SerializedName("idZone") val idZone: Int,
         @SerializedName("infoBulle") val tooltip: String?
+    ) : Parcelable
+
+    @Parcelize
+    @Keep
+    data class CustomBannerJson(
+        @SerializedName("backgroundColor") val backgroundColor: String?,
+        @SerializedName("textColor") val textColor: String?,
+        @SerializedName("title") val title: String?
     ) : Parcelable
 }
 

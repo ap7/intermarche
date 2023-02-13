@@ -48,18 +48,22 @@ fun FlashSaleBloc(highlightBenefit: HighlightBenefit?, benefit: Benefit?) {
 }
 
 @Composable
-fun ProductCellHighlightedBloc(label: String, color: Color = ItmColors.warningColor) {
+fun ProductCellHighlightedBloc(
+    label: String,
+    backgroundColor: Color = ItmColors.warningColor,
+    textColor: Color = ItmColors.white
+) {
     Text(
         modifier = Modifier
             .fillMaxWidth()
             .background(
-                color = color,
+                color = backgroundColor,
                 shape = RoundedCornerShape(4.dp)
             )
             .padding(4.dp),
         text = label,
         textAlign = TextAlign.Center,
         style = moment,
-        color = ItmColors.white
+        color = textColor
     )
 }

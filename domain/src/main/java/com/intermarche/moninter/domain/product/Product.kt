@@ -41,6 +41,7 @@ data class Product(
     val shelveId: Int?,
     val familyId: Int?,
     val pictograms: List<Pictogram>,
+    val customBanner: CustomBanner? = null,
     val productOrigin: String? = null,
     val universeId: Int?,
     val isAvailableInStore: Boolean?,
@@ -64,8 +65,7 @@ data class Product(
     @Transient val description: String? = null,
     val tracking: Tracking? = null,
     val isSponsored: Boolean = false,
-    val sponsoredTrackingMetadata: String? = null,
-    val isEverydayProductAtBestPrice: Boolean = false
+    val sponsoredTrackingMetadata: String? = null
 ) : Parcelable, BaseScoreInnitObject(
     customProductScoreInnit = customProductScoreInnit,
     standardProductScoreInnit = standardProductScoreInnit
@@ -119,6 +119,14 @@ data class Product(
             FIFTY_YEARS(29)
         }
     }
+
+    @Parcelize
+    @Keep
+    data class CustomBanner(
+        val backgroundColor: String,
+        val textColor: String,
+        val title: String
+    ) : Parcelable
 
     @Parcelize
     @Keep

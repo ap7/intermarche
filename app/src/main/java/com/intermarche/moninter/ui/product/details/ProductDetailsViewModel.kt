@@ -9,7 +9,6 @@ import android.text.Spanned
 import android.view.View
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
-import androidx.compose.ui.res.stringResource
 import androidx.databinding.BindingAdapter
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
@@ -21,7 +20,6 @@ import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.currency
@@ -113,6 +111,7 @@ import com.intermarche.moninter.ui.shared.views.product.lotProductToCellModel
 import com.intermarche.moninter.ui.shared.views.product.mapHighlightBenefit
 import com.intermarche.moninter.ui.shared.views.product.toDescription
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import com.intermarche.moninter.ui.utils.toComposeColor
 import com.intermarche.moninter.ui.widget.ItemDeliveryModeViewModel
 import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
 import com.intermarche.moninter.utils.Optional
@@ -1405,10 +1404,12 @@ fun bindCellPromoAtTheMoment(view: View, viewModel: ProductDetailsViewModel) {
     (view as? ComposeView)?.setContent {
         if (CellProductRenderChooser.isProductCellRedesignEnabled) {
             MonInterTheme {
-                if (viewModel.product.isEverydayProductAtBestPrice) {
+                val banner = viewModel.product.customBanner
+                if (banner != null) {
                     ProductCellHighlightedBloc(
-                        label = stringResource(id = string.product_cell_everyday_best_price_label),
-                        color = ItmColors.primary
+                        label = banner.title,
+                        backgroundColor = banner.backgroundColor.toComposeColor(ItmColors.warningColor),
+                        textColor = banner.textColor.toComposeColor(ItmColors.white)
                     )
                 } else {
                     val highlightBenefit = viewModel.highlightBenefit.collectAsState()

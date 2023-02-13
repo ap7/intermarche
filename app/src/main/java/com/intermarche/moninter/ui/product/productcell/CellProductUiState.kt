@@ -23,6 +23,7 @@ data class CellProductUiState(
     val pictoUrl1: String?,
     val pictoUrl2: String?,
     val pictos: List<String> = emptyList(),
+    val customBanner: Product.CustomBanner? = null,
     val benefit: Benefit?,
     val highlightBenefit: HighlightBenefit? = null,
     val isMarketPlace: Boolean,
@@ -30,7 +31,6 @@ data class CellProductUiState(
     val quantityLabel: String,
     val shoppingListAllowed: Boolean,
     val quantity: Int,
-
     val price: ProductPriceModel?,
     val customOffer: Boolean,
     val marketPlaceSeller: String?,

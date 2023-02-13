@@ -180,6 +180,7 @@ fun Product.toCellProductUiState(
         pictoUrl1 = pictos.getOrNull(0),
         pictoUrl2 = pictos.getOrNull(1),
         pictos = pictos,
+        customBanner = customBanner,
         benefit = benefit,
         shoppingListAllowed = shoppingListAllowed && !isMarketPlace,
         isMarketPlace = isMarketPlace,
@@ -204,8 +205,7 @@ fun Product.toCellProductUiState(
         highlightBenefit = highlightBenefit,
         isAddToCartEnabled = isAddToCartEnabled,
         showProspectusMention = showProspectusMention,
-        isSponsored = isSponsored,
-        isEverydayProductAtBestPrice = isEverydayProductAtBestPrice
+        isSponsored = isSponsored
     )
 }
 

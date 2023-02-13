@@ -564,4 +564,58 @@ class MappingTest {
         }?.totalDeliveryMinDays
         assertNull(mkpProductTotalDeliveryMinDays)
     }
+
+    @Test
+    fun testToDomainReturnCustomBannerObjectWhenAllPropertiesArePresent() {
+        val customBannerJson = data.domain.customBannerJson.copy(
+            backgroundColor = "#000000",
+            textColor = "#FFFFFF",
+            title = "Custom Banner"
+        )
+
+        val customBanner = customBannerJson.toDomain()
+
+        assertEquals("#000000", customBanner?.backgroundColor)
+        assertEquals("#FFFFFF", customBanner?.textColor)
+        assertEquals("Custom Banner", customBanner?.title)
+    }
+
+    @Test
+    fun testToDomainReturnNullBackgroundColorIsMissing() {
+        val customBannerJson = data.domain.customBannerJson.copy(
+            backgroundColor = null,
+            textColor = "#FFFFFF",
+            title = "Custom Banner"
+        )
+
+        val customBanner = customBannerJson.toDomain()
+
+        assertNull(customBanner)
+    }
+
+    @Test
+    fun testToDomainReturnNullWhenTextColorIsMissing() {
+        val customBannerJson = data.domain.customBannerJson.copy(
+            backgroundColor = "#000000",
+            textColor = null,
+            title = "Custom Banner"
+        )
+
+        val customBanner = customBannerJson.toDomain()
+
+        assertNull(customBanner)
+    }
+
+    @Test
+    fun testToDomainReturnNullWhenTitleMissing() {
+        val customBannerJson = data.domain.customBannerJson.copy(
+            backgroundColor = "#000000",
+            textColor = "#FFFFFF",
+            title = null
+        )
+
+        val customBanner = customBannerJson.toDomain()
+
+        assertNull(customBanner)
+    }
 }

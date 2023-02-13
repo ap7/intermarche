@@ -73,6 +73,7 @@ class ProductCellViewModel(
                 pictoUrl1 = pictos.getOrNull(0),
                 pictoUrl2 = pictos.getOrNull(1),
                 pictos = pictos,
+                customBanner = customBanner,
                 benefit = benefit,
                 shoppingListAllowed = isShoppingListAllowed(),
                 isMarketPlace = isMarketPlace,
@@ -97,8 +98,7 @@ class ProductCellViewModel(
                 hasComment = false,
                 highlightBenefit = null,
                 isAddToCartEnabled = true,
-                showProspectusMention = false,
-                isEverydayProductAtBestPrice = isEverydayProductAtBestPrice
+                showProspectusMention = false
             )
         }
 

@@ -2,9 +2,12 @@ package com.intermarche.moninter.domain.store.delivery
 
 import android.os.Parcelable
 import androidx.annotation.Keep
+import com.intermarche.moninter.domain.account.AddressAutoComplete
+import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import kotlinx.parcelize.Parcelize
 import org.threeten.bp.LocalDate
@@ -55,6 +58,8 @@ data class DeliveryMethod(
     val hasMobileParking: Boolean,
     val isMovingForThePlanet: Boolean,
     val serviceProvidersMetaData: List<ServiceProviderMetaData>? = null,
+    val pickupAddress: Store.Address?,
+    val shippingAddress: UserAddress?,
     val error: Error? = null
 ) : Parcelable {
     fun availableTimeslots(): List<TimeSlot> {
@@ -177,6 +182,18 @@ data class DeliveryMethod(
         @Parcelize
         data class AuthorizedPaymentTypes(val authorizedPaymentTypes: List<PaymentOption.Type>) :
             Error()
+
+        @Keep
+        @Parcelize
+        object NoShippingAddress : Error()
+
+        @Keep
+        @Parcelize
+        object ShippingAddressNotServed : Error()
+
+        @Keep
+        @Parcelize
+        data class AddressNeedsRectification(val suggestions: List<AddressAutoComplete>) : Error()
     }
 }
 

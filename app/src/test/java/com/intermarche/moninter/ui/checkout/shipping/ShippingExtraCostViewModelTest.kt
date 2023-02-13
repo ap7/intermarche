@@ -4,9 +4,9 @@ import android.content.Context
 import android.os.Build
 import androidx.test.core.app.ApplicationProvider
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.domain.store.delivery.DeliveryType
+import com.intermarche.moninter.domain.checkout.deliveries.deliveryMethodFixture
+import com.intermarche.moninter.domain.checkout.deliveries.housingExtraCostsFixture
+import com.intermarche.moninter.domain.checkout.deliveries.volumeExtraCostsFixture
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -26,44 +26,19 @@ class ShippingExtraCostViewModelTest {
         volumeExtraCostAmount: Double = 0.0,
         volumeExtraCost: Int = 0
     ): ShippingExtraCostViewModel {
-
-        val deliveryMethod = DeliveryMethod(
-            hasLocationExtraCost = hasLocationExtraCost,
-            locationExtraCostAmount = locationExtraCostAmount,
-            floorType = floorType,
-            hasVolumeExtraCost = hasVolumeExtraCost,
-            volumeExtraCostAmount = volumeExtraCostAmount,
-            volumeExtraCost = volumeExtraCost,
-
-            accessMode = Store.AccessMode.SHIPPING,
-
-            // Dummy values.
-            deliveryType = DeliveryType.DRIVELIGHT,
-            serviceStatus = DeliveryMethod.ServiceStatus.ACTIVE,
-            volumeFees = 0.0,
-            locationFees = 0.0,
-            minAmount = 0.0,
-            maxVolume = null,
-            firstDeliveryMsg = null,
-            smallCartThreshold = 0,
-            bigCartThreshold = 0,
-            smallCartNormalPricing = 0.0,
-            normalCartNormalPricing = 0.0,
-            bigCartNormalPricing = 0.0,
-            smallCartIncreasedPricing = 0.0,
-            normalCartIncreasedPricing = 0.0,
-            bigCartIncreasedPricing = 0.0,
-            smallCartPromoPricing = 0.0,
-            normalCartPromoPricing = 0.0,
-            bigCartPromoPricing = 0.0,
-            daysList = listOf(),
-            paymentsList = listOf(),
-            hasMobileParking = false,
-            serviceProvidersMetaData = null,
-            isMovingForThePlanet = false
+        return ShippingExtraCostViewModel(
+            deliveryMethodFixture
+                .volumeExtraCostsFixture(
+                    hasVolumeExtraCost = hasVolumeExtraCost,
+                    volumeExtraCostAmount = volumeExtraCostAmount,
+                    volumeExtraCost = volumeExtraCost
+                )
+                .housingExtraCostsFixture(
+                    hasLocationExtraCost = hasLocationExtraCost,
+                    locationExtraCostAmount = locationExtraCostAmount,
+                    floorType = floorType
+                )
         )
-
-        return ShippingExtraCostViewModel(deliveryMethod)
     }
 
     @Test

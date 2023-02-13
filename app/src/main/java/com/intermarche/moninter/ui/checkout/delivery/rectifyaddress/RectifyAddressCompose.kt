@@ -28,6 +28,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
+import com.intermarche.moninter.ui.designsystem.molecules.ItmDialogCustomContent
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 
 @Composable
@@ -43,8 +44,29 @@ fun RectifyAddress(
             onClickExpandSuggestions = viewModel::onClickExpandSuggestions,
             onSelectSupplement = viewModel::onSelectSupplement,
             onClickCancelRectifyAddress = viewModel::onClickCancelRectifyAddress,
-            onClickValidateAddress = viewModel::onClickValidateAddress
+            onClickValidateAddress = viewModel::onClickValidateAddress,
+            modifier = Modifier.padding(top = 32.dp)
         )
+    }
+}
+
+@Composable
+fun RectifyAddressDialog(
+    viewModel: RectifyAddressViewModel
+) {
+    val state = viewModel.state.collectAsState()
+
+    state.value?.let {
+        ItmDialogCustomContent(onDismissRequest = viewModel::onClickCancelRectifyAddress) {
+            RectifyAddress(
+                state = it,
+                onSelectSuggestion = viewModel::onSelectSuggestion,
+                onClickExpandSuggestions = viewModel::onClickExpandSuggestions,
+                onSelectSupplement = viewModel::onSelectSupplement,
+                onClickCancelRectifyAddress = viewModel::onClickCancelRectifyAddress,
+                onClickValidateAddress = viewModel::onClickValidateAddress
+            )
+        }
     }
 }
 
@@ -67,7 +89,6 @@ private fun RectifyAddress(
             TextTitle2(
                 labelRes = R.string.delivery_shipping_address_rectification_title,
                 color = ItmColors.defaultTextColor,
-                modifier = Modifier.padding(top = 32.dp)
             )
 
             OneLineInfoCard(

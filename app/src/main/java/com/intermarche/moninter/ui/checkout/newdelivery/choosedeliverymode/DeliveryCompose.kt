@@ -22,6 +22,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -42,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.design_system.R as DSR
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.ui.checkout.delivery.rectifyaddress.RectifyAddressDialog
 import com.intermarche.moninter.ui.designsystem.TextButtonS
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
@@ -56,18 +59,30 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentMSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle1
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
+import com.intermarche.moninter.ui.designsystem.molecules.ItmSnackBar
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringRes
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
+import com.intermarche.moninter.ui.utils.CollectMessagesForGenericSnackbar
+import com.intermarche.moninter.ui.utils.SnackBarComposeDataHolder
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ChooseDeliveryModeScreen(
-    viewModel: ChooseDeliveryModeViewModel
+    viewModel: ChooseDeliveryModeViewModel,
+    snackbarData: Flow<SnackBarComposeDataHolder>,
 ) {
+
+    val snackbarHostState = remember { SnackbarHostState() }
+    CollectMessagesForGenericSnackbar(
+        snackbarData = snackbarData,
+        snackbarHostState = snackbarHostState
+    )
+
     Scaffold(
         topBar = {
             TopAppBarBack(
@@ -75,7 +90,9 @@ fun ChooseDeliveryModeScreen(
                 titleRes = R.string.delivery_mode_screen_title
             )
         },
-        modifier = Modifier.fillMaxSize(),
+        snackbarHost = { SnackbarHost(snackbarHostState) { ItmSnackBar(it) } },
+        modifier = Modifier.fillMaxSize()
+
     ) { paddingValues ->
         ChooseDeliveryModeContent(
             viewModel = viewModel,
@@ -125,10 +142,17 @@ fun ChooseDeliveryModeContent(
 @Composable
 fun DeliveryModeCard(viewModel: DeliveryModeViewModel, modifier: Modifier = Modifier) {
     val state = viewModel.state.collectAsState()
+
+    val shippingModeViewModel = viewModel as? ShippingModeViewModel
+
+    shippingModeViewModel?.let {
+        RectifyAddressDialog(it.rectifyAddressViewModel)
+    }
+
     DeliveryModeCard(
         state = state.value,
         onClickSelect = viewModel::onClickSelect,
-        onClickChangeUserAddress = (viewModel as? ShippingModeViewModel)?.let {
+        onClickChangeUserAddress = shippingModeViewModel?.let {
             it::onClickChangeUserAddress
         },
         modifier = modifier
@@ -219,13 +243,16 @@ private fun DeliveryModeContent(
             }
         )
 
-        state.error?.let {
-            DeliveryModeErrorContent(state = it)
-        } ?: run {
-            DeliveryModeMainContent(
-                state = state,
-                onClickChangeUserAddress = onClickChangeUserAddress
-            )
+        when {
+            state.error == null ->
+                DeliveryModeMainContent(
+                    state = state,
+                    onClickChangeUserAddress = onClickChangeUserAddress
+                )
+            state.error.isAddressError ->
+                DeliveryModeAddressErrorContent(state = state.error)
+            else ->
+                DeliveryModeErrorContent(state = state.error)
         }
         Spacer(Modifier.height(16.dp))
 
@@ -322,11 +349,32 @@ private fun DeliveryModeErrorContent(
                 color = ItmColors.warningColor
             )
         }
+        TextContentMR(labelResData = state.message)
+    }
+}
 
-        TextContentMR(
-            labelResData = state.message
+@Composable
+private fun DeliveryModeAddressErrorContent(
+    state: DeliveryModeErrorUiState
+) {
+    Row(horizontalArrangement = spacedBy(2.dp)) {
+        if (!state.isAddressRectificationError) {
+            Icon(
+                painterResource(id = R.drawable.ic_location_warning),
+                contentDescription = null,
+                tint = ItmColors.warningColor,
+                modifier = Modifier.size(16.dp)
+            )
+        }
+
+        TextContentSR(
+            labelResData = state.title,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
+    Spacer(Modifier.height(12.dp))
+    TextContentMR(labelResData = state.message)
 }
 
 /*

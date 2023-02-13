@@ -1,6 +1,8 @@
 package com.intermarche.moninter.domain.store.delivery
 
 import com.google.common.truth.Truth
+import com.intermarche.moninter.domain.checkout.deliveries.deliveryMethodFixture
+import com.intermarche.moninter.domain.checkout.deliveries.deliveryTypeFixture
 import com.intermarche.moninter.domain.store.Data
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
@@ -195,7 +197,13 @@ class DeliveryMethodRulesTest {
     fun should_get_invalid_position_when_delivery_method_not_present() {
         // given
         val deliveryMethods =
-            data.deliveryMethods.copy(deliveryMethods = mapOf(DRIVE24 to data.drive24Option))
+            data.deliveryMethods.copy(
+                deliveryMethods = mapOf(
+                    DRIVE24 to deliveryMethodFixture.deliveryTypeFixture(
+                        DeliveryType.DRIVE24
+                    )
+                )
+            )
         val expected = -1
 
         // when

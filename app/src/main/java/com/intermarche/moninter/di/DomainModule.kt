@@ -523,6 +523,9 @@ class DomainModule {
         userStoreManager: UserStoresManager,
         onlinePreferences: OnlinePreferences,
         shoppingCartRepository: ShoppingCartRepository,
+        userAddressesRepository: UserAddressesRepository,
+        localStoreRepository: UserLocalStoreRepository,
+        geolocationRepository: GeolocationRepository,
         shoppingCart: ShoppingCart
     ): GetDeliveriesUseCase =
         GetDeliveriesUseCase(
@@ -530,6 +533,9 @@ class DomainModule {
             userStoreManager,
             onlinePreferences,
             shoppingCartRepository,
+            userAddressesRepository,
+            localStoreRepository,
+            geolocationRepository,
             shoppingCart
         )
 

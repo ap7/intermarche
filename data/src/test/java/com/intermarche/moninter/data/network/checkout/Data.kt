@@ -277,7 +277,9 @@ class Data {
             daysList = listOf(day1, day2),
             paymentsList = listOf(payment),
             hasMobileParking = false,
-            isMovingForThePlanet = false
+            isMovingForThePlanet = false,
+            shippingAddress = null,
+            pickupAddress = null
         )
         val shippingOption = DeliveryMethod(
             accessMode = SHIPPING,
@@ -308,7 +310,9 @@ class Data {
             daysList = listOf(day3, day4),
             paymentsList = listOf(payment),
             hasMobileParking = false,
-            isMovingForThePlanet = false
+            isMovingForThePlanet = false,
+            shippingAddress = null,
+            pickupAddress = null
         )
 
         val smsInfos = SmsInfos(optin = true, phoneNumber = "0712985212")

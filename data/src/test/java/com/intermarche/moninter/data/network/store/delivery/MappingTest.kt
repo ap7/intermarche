@@ -130,7 +130,7 @@ class MappingTest {
             paymentsList = null,
             exceptionalPaymentTypes = null,
             hasMobileParking = null,
-            isMovingForThePlanet = false
+            isMovingForThePlanet = false,
         )
         val expected = DeliveryMethod(
             accessMode = DRIVE24,
@@ -161,7 +161,9 @@ class MappingTest {
             daysList = listOf(),
             paymentsList = listOf(),
             hasMobileParking = false,
-            isMovingForThePlanet = false
+            isMovingForThePlanet = false,
+            shippingAddress = null,
+            pickupAddress = null
         )
         // Then
         Truth.assertThat(json.toDeliveryMethod(Store.AccessMode.DRIVE24, null)).isEqualTo(expected)

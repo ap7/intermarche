@@ -397,10 +397,12 @@ class CheckoutModule {
         checkoutAddressesUseCase: CheckoutAddressesUseCase,
         freeShippingConditionUseCase: FreeShippingConditionUseCase,
         getDeliveriesUseCase: GetDeliveriesUseCase,
+        editShippingAddressUseCase: EditShippingAddressUseCase
     ) = ChooseDeliveryModeViewModelFactory(
         chooseDeliveryUseCase = chooseDeliveryUseCase,
         checkoutAddressesUseCase = checkoutAddressesUseCase,
         freeShippingConditionUseCase = freeShippingConditionUseCase,
-        getDeliveriesUseCase = getDeliveriesUseCase
+        getDeliveriesUseCase = getDeliveriesUseCase,
+        editShippingAddressUseCase = editShippingAddressUseCase,
     )
 }

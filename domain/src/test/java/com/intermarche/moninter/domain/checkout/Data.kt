@@ -12,57 +12,11 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.utils.now
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 
 object Data {
-    val deliveryMethod = DeliveryMethod(
-        accessMode = Store.AccessMode.SHIPPING,
-        deliveryType = DeliveryType.DOMICILE,
-        serviceStatus = null,
-        volumeFees = 0.0,
-        locationFees = 0.0,
-        minAmount = 40.0,
-        maxVolume = null,
-        firstDeliveryMsg = null,
-        smallCartThreshold = 0,
-        bigCartThreshold = 0,
-        smallCartNormalPricing = 0.0,
-        normalCartNormalPricing = 0.0,
-        bigCartNormalPricing = 0.0,
-        smallCartIncreasedPricing = 0.0,
-        normalCartIncreasedPricing = 0.0,
-        bigCartIncreasedPricing = 0.0,
-        smallCartPromoPricing = 0.0,
-        normalCartPromoPricing = 0.0,
-        bigCartPromoPricing = 0.0,
-        hasLocationExtraCost = false,
-        locationExtraCostAmount = 0.0,
-        floorType = 0,
-        hasVolumeExtraCost = false,
-        volumeExtraCostAmount = 0.0,
-        volumeExtraCost = 0,
-        daysList = listOf(
-            DeliveryMethod.Day(
-                date = LocalDate.now(),
-                timeSlots = listOf(
-                    com.intermarche.moninter.domain.store.Data.availableSlot1
-                )
-            )
-        ),
-        paymentsList = listOf(
-            DeliveryMethod.PaymentOption(
-                methods = listOf(DeliveryMethod.PaymentOption.Method.CARD),
-                type = DeliveryMethod.PaymentOption.Type.ONLINE
-            )
-        ),
-        hasMobileParking = false,
-        isMovingForThePlanet = false
-    )
-
     val deliveryMethods = deliveriesFixtures.itmDeliveryMethods!!
 
     val itmCart = SynchronizedItems.Cart(

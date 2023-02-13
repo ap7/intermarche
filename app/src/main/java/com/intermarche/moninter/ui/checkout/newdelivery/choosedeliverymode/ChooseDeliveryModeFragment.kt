@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -13,19 +14,24 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.account.management.address.EditShippingAddressActivity
 import com.intermarche.moninter.ui.checkout.newdelivery.DeliveryActivity
 import com.intermarche.moninter.ui.checkout.newdelivery.DeliveryActivity.Companion.DELIVERY_ERROR
 import com.intermarche.moninter.ui.checkout.newdelivery.DeliveryActivity.Companion.DELIVERY_ERROR_PARAM
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.utils.SnackBarComposeDataHolder
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
 
 class ChooseDeliveryModeFragment : BaseFragment() {
     @Inject
     lateinit var viewModelFactory: ChooseDeliveryModeViewModelFactory
     private val viewModel: ChooseDeliveryModeViewModel by viewModels { viewModelFactory }
+    private val snackbarMessages = MutableSharedFlow<SnackBarComposeDataHolder>()
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -40,7 +46,9 @@ class ChooseDeliveryModeFragment : BaseFragment() {
         super.onViewCreated(view, savedInstanceState)
         view.findViewById<ComposeView>(R.id.compose_view).setContent {
             MonInterTheme {
-                ChooseDeliveryModeScreen(viewModel = viewModel)
+                ChooseDeliveryModeScreen(
+                    viewModel = viewModel, snackbarData = snackbarMessages
+                )
             }
         }
 
@@ -65,6 +73,16 @@ class ChooseDeliveryModeFragment : BaseFragment() {
                     }
                     activity?.finish()
                 }
+                is ChooseDeliveryModeViewModel.SingleEvent.CreateShippingAddress -> {
+                    refreshDeliveriesOnResultLauncher.launch(
+                        EditShippingAddressActivity.createIntent(
+                            requireContext(),
+                            it.address,
+                            isMainAddress = true,
+                            restrictToCurrentStore = true
+                        )
+                    )
+                }
                 is ChooseDeliveryModeViewModel.SingleEvent.SelectShippingAddress -> {
                     refreshDeliveriesOnResultLauncher.launch(
                         SelectShippingAddressActivity.createIntent(
@@ -73,6 +91,17 @@ class ChooseDeliveryModeFragment : BaseFragment() {
                         )
                     )
                 }
+                is ChooseDeliveryModeViewModel.SingleEvent.ToastError -> {
+                    snackbarMessages.emit(
+                        SnackBarComposeDataHolder(
+                            it.throwable.toCommonErrorString(resources, isWriteOperation = true),
+                            SnackbarDuration.Long
+                        )
+                    )
+                }
+                is ChooseDeliveryModeViewModel.SingleEvent.ToastPositive ->
+                    snackbarMessages.emit(SnackBarComposeDataHolder(getString(it.messageRes)))
+                is ChooseDeliveryModeViewModel.SingleEvent.ReloadDeliveries -> {}
             }
         }
     }

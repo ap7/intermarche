@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.checkout.deliveries.deliveryMethodFixture
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
@@ -57,26 +58,24 @@ class ChooseDeliveryUseCaseTest {
                     itmDeliveryMethods =
                     Data.deliveryMethods.copy(
                         deliveryMethods = mapOf(
-                            accessMode to
-                                Data.deliveryMethod.copy(
-                                    accessMode = accessMode,
-                                    daysList = listOf(
-                                        DeliveryMethod.Day(
-                                            date = LocalDate.now(),
-                                            timeSlots = listOf(
-                                                com.intermarche.moninter.domain.store.Data.availableSlot1.copy(
-                                                    id = slotId,
-                                                    serviceProviders = listOf(
-                                                        DeliveryMethod.ServiceProvider(
-                                                            id = deliveryProviderId,
-                                                            minFees = 0.0,
-                                                            privateData = "data",
-                                                            deliveryCost = DeliveryMethod.DeliveryCost(
-                                                                locationFees = 0.0,
-                                                                volumeFees = 0.0,
-                                                                cost = 0.0,
-                                                                totalCost = 0.0
-                                                            )
+                            accessMode to deliveryMethodFixture.copy(
+                                accessMode = accessMode,
+                                daysList = listOf(
+                                    DeliveryMethod.Day(
+                                        date = LocalDate.now(),
+                                        timeSlots = listOf(
+                                            com.intermarche.moninter.domain.store.Data.availableSlot1.copy(
+                                                id = slotId,
+                                                serviceProviders = listOf(
+                                                    DeliveryMethod.ServiceProvider(
+                                                        id = deliveryProviderId,
+                                                        minFees = 0.0,
+                                                        privateData = "data",
+                                                        deliveryCost = DeliveryMethod.DeliveryCost(
+                                                            locationFees = 0.0,
+                                                            volumeFees = 0.0,
+                                                            cost = 0.0,
+                                                            totalCost = 0.0
                                                         )
                                                     )
                                                 )
@@ -84,6 +83,7 @@ class ChooseDeliveryUseCaseTest {
                                         )
                                     )
                                 )
+                            )
                         )
                     )
                 )

@@ -53,7 +53,7 @@ open class DeliveryModeViewModel(
                 Store.AccessMode.SHIPPING -> R.string.delivery_card_title_shipping
             },
             freeLabel = null,
-            deliveryAddress = chooseDeliveryUseCase.getStoreAddress(),
+            deliveryAddress = deliveryMethod.pickupAddress?.toString(),
 
             timeslotsCountLabel = deliveryMethod.availableTimeslots().size.let {
                 quantityStringRes(R.plurals.delivery_card_timeslots_availables, it, it)
@@ -84,7 +84,7 @@ open class DeliveryModeViewModel(
         }
     }
 
-    fun onClickSelect() = viewModelScope.launch {
+    open fun onClickSelect() = viewModelScope.launch {
         val error = deliveryMethod.error
         when (error) {
             null -> {} // TO DO: next US continue to  timeslots
@@ -133,14 +133,14 @@ open class DeliveryModeViewModel(
         return format(DateTimeFormatter.ofPattern(getStringI18N(R.string.delivery_card_timeslots_time_formatter)))
     }
 
-    private fun buildError(): DeliveryModeErrorUiState? {
+    protected open fun buildError(): DeliveryModeErrorUiState? {
         val error = deliveryMethod.error
         return when (error) {
             null -> null
             is DeliveryMethod.Error.MinimumOrderAmount -> buildMinimumErrorOrderAmount(error)
             DeliveryMethod.Error.Full -> DeliveryModeErrorUiState(
                 title = stringRes(R.string.delivery_card_error_full_title),
-                message = stringRes(R.string.delivery_card_error_full_message)
+                message = stringRes(R.string.delivery_card_error_full_message),
             )
             is DeliveryMethod.Error.AuthorizedPaymentTypes -> DeliveryModeErrorUiState(
                 title = stringRes(R.string.delivery_card_error_invalid_title),

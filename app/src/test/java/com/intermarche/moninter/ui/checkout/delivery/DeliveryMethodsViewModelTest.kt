@@ -6,9 +6,9 @@ import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.RemoveItemsForDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
+import com.intermarche.moninter.domain.checkout.deliveries.deliveryMethodFixture
+import com.intermarche.moninter.domain.checkout.deliveries.shippingMethodFixture
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -48,46 +48,13 @@ class DeliveryMethodsViewModelTest {
         FeatureFlippingLocal.init(mockPrefs)
     }
 
-    private fun buildDeliveryMethod(accessMode: Store.AccessMode = Store.AccessMode.DRIVE) =
-        DeliveryMethod(
-            accessMode = accessMode,
-            deliveryType = DeliveryType.DRIVELIGHT,
-            serviceStatus = null,
-            volumeFees = 0.0,
-            locationFees = 0.0,
-            minAmount = 0.0,
-            maxVolume = null,
-            firstDeliveryMsg = null,
-            smallCartThreshold = 0,
-            bigCartThreshold = 0,
-            smallCartNormalPricing = 0.0,
-            normalCartNormalPricing = 0.0,
-            bigCartNormalPricing = 0.0,
-            smallCartIncreasedPricing = 0.0,
-            normalCartIncreasedPricing = 0.0,
-            bigCartIncreasedPricing = 0.0,
-            smallCartPromoPricing = 0.0,
-            normalCartPromoPricing = 0.0,
-            bigCartPromoPricing = 0.0,
-            hasLocationExtraCost = false,
-            locationExtraCostAmount = 0.0,
-            floorType = 0,
-            hasVolumeExtraCost = false,
-            volumeExtraCostAmount = 0.0,
-            volumeExtraCost = 0,
-            daysList = listOf(),
-            paymentsList = listOf(),
-            hasMobileParking = false,
-            isMovingForThePlanet = false
-        )
-
     @Test
     fun should_create_tab_for_deliveries() {
         // given
         given(chooseDeliveryUseCase.sortedDeliveryMethods).willReturn(
             listOf(
-                buildDeliveryMethod(Store.AccessMode.DRIVE),
-                buildDeliveryMethod(Store.AccessMode.SHIPPING)
+                deliveryMethodFixture,
+                shippingMethodFixture
             )
         )
         viewModel = DeliveryMethodsViewModel(
@@ -111,8 +78,8 @@ class DeliveryMethodsViewModelTest {
         given(parentViewModel.accessMode).willReturn(Store.AccessMode.SHIPPING)
         given(chooseDeliveryUseCase.sortedDeliveryMethods).willReturn(
             listOf(
-                buildDeliveryMethod(Store.AccessMode.DRIVE),
-                buildDeliveryMethod(Store.AccessMode.SHIPPING)
+                deliveryMethodFixture,
+                shippingMethodFixture
             )
         )
 

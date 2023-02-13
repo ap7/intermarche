@@ -124,7 +124,9 @@ internal fun CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2
         hasMobileParking = parkingMobileEnabled ?: false,
         isMovingForThePlanet = isMovingForThePlanet ?: false,
         serviceProvidersMetaData = providerMetaData?.map { it.toDomain() },
-        error = metaData?.toDeliveryMethodError(this)
+        error = metaData?.toDeliveryMethodError(this),
+        pickupAddress = null,
+        shippingAddress = null
     )
 }
 

@@ -37,12 +37,9 @@ val deliveriesFixtures = Deliveries(
     conflict = null
 )
 
-fun Deliveries.setDeliveryMethodFixture(
-    accessMode: Store.AccessMode,
-    deliveryMethod: DeliveryMethod
-): Deliveries {
+fun Deliveries.setDeliveryMethodFixture(deliveryMethod: DeliveryMethod): Deliveries {
     return itmDeliveryMethods?.deliveryMethods?.toMutableMap()?.let { deliveryMethods ->
-        deliveryMethods[accessMode] = deliveryMethod
+        deliveryMethods[deliveryMethod.accessMode] = deliveryMethod
 
         copy(itmDeliveryMethods = itmDeliveryMethods?.copy(deliveryMethods = deliveryMethods))
     } ?: this

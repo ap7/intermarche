@@ -2,19 +2,23 @@ package com.intermarche.moninter.domain.checkout
 
 import android.content.SharedPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.account.GeolocationRepository
+import com.intermarche.moninter.domain.account.UserAddressesRepository
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.domain.checkout.deliveries.deliveriesFixtures
-import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
-import com.intermarche.moninter.domain.store.delivery.DeliveryType
+import com.intermarche.moninter.domain.checkout.deliveries.deliveryMethodFixture
+import com.intermarche.moninter.domain.checkout.deliveries.minAmountFixture
+import com.intermarche.moninter.domain.checkout.deliveries.setDeliveryMethodFixture
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.eq
 import io.reactivex.Single
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -33,85 +37,14 @@ class GetDeliveryUseCaseTest {
     @Mock lateinit var userStoresManager: UserStoresManager
     @Mock lateinit var onlinePreferences: OnlinePreferences
     @Mock lateinit var shoppingCartRepository: ShoppingCartRepository
+    @Mock lateinit var userAddressRepository: UserAddressesRepository
+    @Mock lateinit var userLocalStoreRepository: UserLocalStoreRepository
+    @Mock lateinit var geolocationRepository: GeolocationRepository
     @Mock lateinit var shoppingCart: ShoppingCart
 
     @Mock lateinit var sharedPreferences: SharedPreferences
 
     lateinit var useCase: GetDeliveriesUseCase
-
-    private fun buildDeliveriesResponse(
-        itmMinDeliveryAmount: Double = 0.0,
-        maxOrderAmount: Double? = null,
-        deliveryMethods: List<DeliveryMethod>? = null
-    ): Deliveries {
-        return Data.deliveries.copy(
-            itmDeliveryMethods = buildDeliveryMethodsResponse(
-                minDeliveryAmount = itmMinDeliveryAmount,
-                maxOrderAmount = maxOrderAmount,
-                deliveryMethods = deliveryMethods
-            )
-        )
-    }
-
-    private fun buildDeliveryMethodsResponse(
-        minDeliveryAmount: Double = 0.0,
-        maxOrderAmount: Double? = null,
-        deliveryMethods: List<DeliveryMethod>? = null
-    ): DeliveryMethods {
-        return deliveriesFixtures.itmDeliveryMethods!!.copy(
-            deliveryMethods = if (deliveryMethods != null) {
-                deliveryMethods.map { it.accessMode to it }.toMap()
-            } else {
-                mapOf(
-                    Store.AccessMode.SHIPPING to deliveryMethod(
-                        minAmount = minDeliveryAmount,
-                        maxOrderAmount = maxOrderAmount
-                    )
-                )
-            }
-        )
-    }
-
-    private fun deliveryMethod(
-        minAmount: Double = 0.0,
-        deliveryType: DeliveryType = DeliveryType.DOMICILE,
-        maxOrderAmount: Double? = null
-    ) = DeliveryMethod(
-        accessMode = deliveryType.toAccessMode(),
-        deliveryType = deliveryType,
-        serviceStatus = null,
-        volumeFees = 0.0,
-        locationFees = 0.0,
-        minAmount = minAmount,
-        maxVolume = null,
-        firstDeliveryMsg = null,
-        smallCartThreshold = 0,
-        bigCartThreshold = 0,
-        smallCartNormalPricing = 0.0,
-        normalCartNormalPricing = 0.0,
-        bigCartNormalPricing = 0.0,
-        smallCartIncreasedPricing = 0.0,
-        normalCartIncreasedPricing = 0.0,
-        bigCartIncreasedPricing = 0.0,
-        smallCartPromoPricing = 0.0,
-        normalCartPromoPricing = 0.0,
-        bigCartPromoPricing = 0.0,
-        hasLocationExtraCost = false,
-        locationExtraCostAmount = 0.0,
-        floorType = 0,
-        hasVolumeExtraCost = false,
-        volumeExtraCostAmount = 0.0,
-        volumeExtraCost = 0,
-        daysList = listOf(),
-        paymentsList = if (maxOrderAmount == null) emptyList() else listOf(
-            DeliveryMethod.PaymentOption(
-                methods = listOf(DeliveryMethod.PaymentOption.Method.CARD),
-                type = DeliveryMethod.PaymentOption.Type.ONLINE
-            )
-        ),
-        hasMobileParking = false,
-        isMovingForThePlanet = false
-    )
 
     @Before
     fun setUp() {
@@ -122,6 +55,9 @@ class GetDeliveryUseCaseTest {
             userStoresManager,
             onlinePreferences,
             shoppingCartRepository,
+            userAddressRepository,
+            userLocalStoreRepository,
+            geolocationRepository,
             shoppingCart
         )
 
@@ -141,7 +77,13 @@ class GetDeliveryUseCaseTest {
             com.intermarche.moninter.domain.cart.Data.cartSnapshot
         )
         given(deliveriesRepository.getDeliveries(any(), any(), any()))
-            .willReturn(Result.success(buildDeliveriesResponse(minDeliveryAmount)))
+            .willReturn(
+                Result.success(
+                    deliveriesFixtures.setDeliveryMethodFixture(
+                        deliveryMethodFixture.minAmountFixture(minDeliveryAmount)
+                    )
+                )
+            )
         given(shoppingCart.totalPriceItm).willReturn(productPrice)
 
         // when
@@ -187,6 +129,8 @@ class GetDeliveryUseCaseTest {
         // Given
         val minDeliveryAmount = 40.0
         val productPrice = 39.9
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getNewTimeslotsId()), any()))
+            .willReturn(false)
 
         // When
         val res = testMinDeliveryValidation(minDeliveryAmount, productPrice)
@@ -208,7 +152,14 @@ class GetDeliveryUseCaseTest {
             com.intermarche.moninter.domain.cart.Data.cartSnapshot
         )
         given(deliveriesRepository.getDeliveries(any(), any(), any()))
-            .willReturn(Result.success(buildDeliveriesResponse(deliveryMethods = emptyList())))
+            .willReturn(
+                Result.success(
+                    deliveriesFixtures.copy(
+                        itmDeliveryMethods = deliveriesFixtures
+                            .itmDeliveryMethods?.copy(deliveryMethods = mapOf())
+                    )
+                )
+            )
 
         // When
         val res = useCase.getDeliveries()

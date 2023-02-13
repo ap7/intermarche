@@ -120,7 +120,9 @@ internal fun DeliveryMethodJson.toDeliveryMethod(
                 partnerType = it.partnerType
             )
         },
-        error = metadata.toDeliveryMethodError(accessMode)
+        error = metadata.toDeliveryMethodError(accessMode),
+        pickupAddress = null,
+        shippingAddress = null
     )
 }
 

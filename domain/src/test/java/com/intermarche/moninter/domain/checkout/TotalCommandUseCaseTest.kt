@@ -4,6 +4,9 @@ import android.content.SharedPreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems
+import com.intermarche.moninter.domain.checkout.deliveries.deliveriesFixtures
+import com.intermarche.moninter.domain.checkout.deliveries.deliveryMethodFixture
+import com.intermarche.moninter.domain.checkout.deliveries.setDeliveryMethodFixture
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -78,26 +81,24 @@ class TotalCommandUseCaseTest {
                         itmDeliveryMethods =
                         Data.deliveryMethods.copy(
                             deliveryMethods = mapOf(
-                                Store.AccessMode.SHIPPING to
-                                    Data.deliveryMethod.copy(
-                                        accessMode = Store.AccessMode.SHIPPING,
-                                        daysList = listOf(
-                                            DeliveryMethod.Day(
-                                                date = LocalDate.now(),
-                                                timeSlots = listOf(
-                                                    com.intermarche.moninter.domain.store.Data.availableSlot1.copy(
-                                                        id = 1,
-                                                        serviceProviders = listOf(
-                                                            DeliveryMethod.ServiceProvider(
-                                                                id = "deliveryProviderId",
-                                                                minFees = 0.0,
-                                                                privateData = "data",
-                                                                deliveryCost = DeliveryMethod.DeliveryCost(
-                                                                    locationFees = locationFees,
-                                                                    volumeFees = volumeFees,
-                                                                    cost = cost,
-                                                                    totalCost = 0.0
-                                                                )
+                                Store.AccessMode.SHIPPING to deliveryMethodFixture.copy(
+                                    accessMode = Store.AccessMode.SHIPPING,
+                                    daysList = listOf(
+                                        DeliveryMethod.Day(
+                                            date = LocalDate.now(),
+                                            timeSlots = listOf(
+                                                com.intermarche.moninter.domain.store.Data.availableSlot1.copy(
+                                                    id = 1,
+                                                    serviceProviders = listOf(
+                                                        DeliveryMethod.ServiceProvider(
+                                                            id = "deliveryProviderId",
+                                                            minFees = 0.0,
+                                                            privateData = "data",
+                                                            deliveryCost = DeliveryMethod.DeliveryCost(
+                                                                locationFees = locationFees,
+                                                                volumeFees = volumeFees,
+                                                                cost = cost,
+                                                                totalCost = 0.0
                                                             )
                                                         )
                                                     )
@@ -105,6 +106,7 @@ class TotalCommandUseCaseTest {
                                             )
                                         )
                                     )
+                                )
                             )
                         )
                     ),
@@ -152,34 +154,29 @@ class TotalCommandUseCaseTest {
                     chosenSlotId = 1,
                     chosenAccessMode = Store.AccessMode.SHIPPING,
                     chosenDeliveryProviderId = null,
-                    deliveries = Data.deliveries.copy(
+                    deliveries = deliveriesFixtures.copy(
                         amount = amount,
                         valuations = SynchronizedItems.Valorization(
                             totalDiscount = 0.0,
                             totalLoyaltyCardBenefit = 0.0,
                             collectors = emptyList()
-                        ),
-                        itmDeliveryMethods =
-                        Data.deliveryMethods.copy(
-                            deliveryMethods = mapOf(
-                                Store.AccessMode.SHIPPING to
-                                    Data.deliveryMethod.copy(
-                                        accessMode = Store.AccessMode.SHIPPING,
-                                        volumeFees = volumeFees,
-                                        locationFees = locationFees,
-                                        daysList = listOf(
-                                            DeliveryMethod.Day(
-                                                date = LocalDate.now(),
-                                                timeSlots = listOf(
-                                                    com.intermarche.moninter.domain.store.Data.availableSlot1.copy(
-                                                        id = 1,
-                                                        fees = cost,
-                                                        freeShipping = costOffered
-                                                    )
-                                                )
-                                            )
+                        )
+                    ).setDeliveryMethodFixture(
+                        deliveryMethodFixture.copy(
+                            accessMode = Store.AccessMode.SHIPPING,
+                            volumeFees = volumeFees,
+                            locationFees = locationFees,
+                            daysList = listOf(
+                                DeliveryMethod.Day(
+                                    date = LocalDate.now(),
+                                    timeSlots = listOf(
+                                        com.intermarche.moninter.domain.store.Data.availableSlot1.copy(
+                                            id = 1,
+                                            fees = cost,
+                                            freeShipping = costOffered
                                         )
                                     )
+                                )
                             )
                         )
                     )
@@ -216,34 +213,29 @@ class TotalCommandUseCaseTest {
                     chosenSlotId = 1,
                     chosenAccessMode = Store.AccessMode.SHIPPING,
                     chosenDeliveryProviderId = null,
-                    deliveries = Data.deliveries.copy(
+                    deliveries = deliveriesFixtures.copy(
                         amount = amount,
                         valuations = SynchronizedItems.Valorization(
                             totalDiscount = 0.0,
                             totalLoyaltyCardBenefit = 0.0,
                             collectors = emptyList()
-                        ),
-                        itmDeliveryMethods =
-                        Data.deliveryMethods.copy(
-                            deliveryMethods = mapOf(
-                                Store.AccessMode.SHIPPING to
-                                    Data.deliveryMethod.copy(
-                                        accessMode = Store.AccessMode.SHIPPING,
-                                        volumeFees = volumeFees,
-                                        locationFees = locationFees,
-                                        daysList = listOf(
-                                            DeliveryMethod.Day(
-                                                date = LocalDate.now(),
-                                                timeSlots = listOf(
-                                                    com.intermarche.moninter.domain.store.Data.availableSlot1.copy(
-                                                        id = 1,
-                                                        fees = cost,
-                                                        freeShipping = costOffered
-                                                    )
-                                                )
-                                            )
+                        )
+                    ).setDeliveryMethodFixture(
+                        deliveryMethodFixture.copy(
+                            accessMode = Store.AccessMode.SHIPPING,
+                            volumeFees = volumeFees,
+                            locationFees = locationFees,
+                            daysList = listOf(
+                                DeliveryMethod.Day(
+                                    date = LocalDate.now(),
+                                    timeSlots = listOf(
+                                        com.intermarche.moninter.domain.store.Data.availableSlot1.copy(
+                                            id = 1,
+                                            fees = cost,
+                                            freeShipping = costOffered
                                         )
                                     )
+                                )
                             )
                         )
                     )

@@ -339,6 +339,7 @@
     <!-- New delivery -->
     <string name="delivery_mode_screen_title">Retrait et créneaux</string>
     <string name="delivery_mode_title">Choisissez un mode de retrait\npour vos courses</string>
+    <string name="delivery_mode_shipping_fixed_message">La livraison est maintenant disponible.</string>
     <string name="delivery_card_title_drive">Retrait Drive</string>
     <string name="delivery_card_title_pickup">Drive piéton</string>
     <string name="delivery_card_title_drive24">Drive 24</string>
@@ -407,6 +408,16 @@
     <string name="delivery_card_shipping_error_minimum_amount_message"><![CDATA[Plus que <b>%s</b> d’achats de produits Intermarché pour profiter de la livraison.]]></string>
 
     <string name="delivery_card_shipping_error_max_volume_message">Votre panier contient plus de %s L. Réduisez les quantités pour bénéficier de la livraison.</string>
+
+    <string name="delivery_card_shipping_error_not_served_message">Votre adresse principale n’est pas desservie par votre magasin Intermarché.</string>
+    <string name="delivery_card_shipping_error_not_served_cta">Changer d’adresse</string>
+
+    <string name="delivery_card_shipping_error_no_address_title">Adresse de livraison non renseignée</string>
+    <string name="delivery_card_shipping_error_no_address_message">Vous n’avez pas d’adresse de livraison.</string>
+    <string name="delivery_card_shipping_error_no_address_cta">Ajouter une adresse</string>
+
+    <string name="delivery_card_shipping_error_rectification_message">Merci de vérifier que votre adresse est correcte.</string>
+    <string name="delivery_card_shipping_error_rectification_cta">Vérifier mon adresse</string>
 
 
     <string name="delivery_card_drive24_schedule_title">Horaires</string>

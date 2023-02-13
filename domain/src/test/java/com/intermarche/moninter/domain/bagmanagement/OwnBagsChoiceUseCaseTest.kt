@@ -187,7 +187,6 @@ class OwnBagsChoiceUseCaseTest {
     private fun getCheckoutDataWithBagManagement(): CheckoutData {
         val checkoutData = Data.checkoutData.copy(
             deliveries = deliveriesFixtures.setDeliveryMethodFixture(
-                Store.AccessMode.DRIVE,
                 deliveryMethodFixture.copy(
                     accessMode = Store.AccessMode.DRIVE,
                     isMovingForThePlanet = true

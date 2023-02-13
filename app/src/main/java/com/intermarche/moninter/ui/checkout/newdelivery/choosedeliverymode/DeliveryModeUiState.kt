@@ -18,7 +18,7 @@ data class DeliveryModeUiState(
     @DrawableRes val iconRes: Int,
     @StringRes val titleRes: Int,
     val freeLabel: LabelHolder?,
-    val deliveryAddress: String,
+    val deliveryAddress: String?,
     val timeslotsCountLabel: LabelHolder,
     val timeslotsStartLabel: LabelHolder,
     val timeslotsEndLabel: LabelHolder,
@@ -47,8 +47,10 @@ data class DeliveryModeInfosUiState(
 }
 
 data class DeliveryModeErrorUiState(
-    val title: LabelHolder,
+    val title: LabelHolder?,
     val message: LabelHolder,
     @StringRes val cta: Int = R.string.empty,
     val isBlocking: Boolean = true,
+    val isAddressError: Boolean = false,
+    val isAddressRectificationError: Boolean = false
 )

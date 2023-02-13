@@ -1,16 +1,19 @@
 package com.intermarche.moninter.ui.checkout.newdelivery.choosedeliverymode
 
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UnavailableServiceException
+import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ui.checkout.newdelivery.DeliveryActivity
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 import kotlinx.coroutines.CoroutineDispatcher
@@ -29,6 +32,7 @@ class ChooseDeliveryModeViewModel(
     private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
     private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
     private val getDeliveriesUseCase: GetDeliveriesUseCase,
+    private val editShippingAddressUseCase: EditShippingAddressUseCase,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
 
@@ -37,7 +41,19 @@ class ChooseDeliveryModeViewModel(
             val error: DeliveryActivity.DeliveryError? = null,
             val reloadDeliveries: Boolean = false
         ) : SingleEvent()
-        data class SelectShippingAddress(val shippingAddress: UserAddress? = null) : SingleEvent()
+        data class SelectShippingAddress(
+            val shippingAddress: UserAddress? = null,
+            val error: DeliveryActivity.DeliveryError? = null
+        ) : SingleEvent()
+        data class CreateShippingAddress(
+            val address: UserAddress? = null,
+            val error: DeliveryActivity.DeliveryError? = null
+        ) : SingleEvent()
+        data class ReloadDeliveries(
+            val error: DeliveryActivity.DeliveryError? = null
+        ) : SingleEvent()
+        data class ToastPositive(@StringRes val messageRes: Int) : SingleEvent()
+        data class ToastError(val throwable: Throwable) : SingleEvent()
     }
 
     private val _singleEvent = MutableSharedFlow<SingleEvent>()
@@ -47,6 +63,7 @@ class ChooseDeliveryModeViewModel(
     val state = _state.asStateFlow()
 
     var deliveryModes: List<DeliveryModeViewModel> = emptyList()
+    private var errorToFix: DeliveryActivity.DeliveryError? = null
 
     init {
         viewModelScope.launch(backgroundDispatcher) {
@@ -65,7 +82,8 @@ class ChooseDeliveryModeViewModel(
             getDeliveriesUseCase.getDeliveries().onSuccess { deliveries ->
                 chooseDeliveryUseCase.refreshDeliveries(deliveries)
                 updateDeliveryMethods()
-                _state.update { it.copy(isLoading = false) }
+                _state.update { it.copy(isLoading = false, emptyState = null) }
+                checkErrorFixed()
             }.onFailure { throwable ->
                 when (throwable) {
                     is UnavailableServiceException -> _state.update {
@@ -96,14 +114,56 @@ class ChooseDeliveryModeViewModel(
                         chooseDeliveryUseCase = chooseDeliveryUseCase,
                         checkoutAddressesUseCase = checkoutAddressesUseCase,
                         freeShippingConditionUseCase = freeShippingConditionUseCase,
+                        editShippingAddressUseCase = editShippingAddressUseCase,
                         viewModelScope = viewModelScope
                     )
                 else -> DeliveryModeViewModel(it, chooseDeliveryUseCase, viewModelScope)
             }
         }
         deliveryModes.forEach {
-            it.singleEvent.map { event -> _singleEvent.emit(event) }.launchIn(viewModelScope)
+            it.singleEvent.map(::handleDeliveryModeSingleEvent).launchIn(viewModelScope)
         }
+    }
+
+    private suspend fun handleDeliveryModeSingleEvent(event: SingleEvent) {
+        when (event) {
+            is SingleEvent.BackToCart -> _singleEvent.emit(event)
+            is SingleEvent.CreateShippingAddress -> {
+                errorToFix = event.error
+                _singleEvent.emit(event)
+            }
+            is SingleEvent.ReloadDeliveries -> {
+                errorToFix = event.error
+                refreshDeliveries()
+            }
+            is SingleEvent.SelectShippingAddress -> {
+                errorToFix = event.error
+                _singleEvent.emit(event)
+            }
+            is SingleEvent.ToastError -> _singleEvent.emit(event)
+            is SingleEvent.ToastPositive -> _singleEvent.emit(event)
+        }
+    }
+
+    private suspend fun checkErrorFixed() {
+        when (errorToFix?.error) {
+            is DeliveryMethod.Error.NoShippingAddress,
+            is DeliveryMethod.Error.ShippingAddressNotServed,
+            is DeliveryMethod.Error.AddressNeedsRectification -> {
+                chooseDeliveryUseCase.getMethod(Store.AccessMode.SHIPPING)?.let {
+                    if (it.error == null) {
+                        _singleEvent.emit(SingleEvent.ToastPositive(R.string.delivery_mode_shipping_fixed_message))
+                    }
+                }
+            }
+            is DeliveryMethod.Error.AuthorizedPaymentTypes,
+            is DeliveryMethod.Error.Full,
+            is DeliveryMethod.Error.MinimumOrderAmount,
+            is DeliveryMethod.Error.Unavailable,
+            is DeliveryMethod.Error.VolumeConflict,
+            null -> {}
+        }
+        errorToFix = null
     }
 }
 
@@ -112,13 +172,15 @@ class ChooseDeliveryModeViewModelFactory(
     private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
     private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
     private val getDeliveriesUseCase: GetDeliveriesUseCase,
+    private val editShippingAddressUseCase: EditShippingAddressUseCase,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ChooseDeliveryModeViewModel(
             chooseDeliveryUseCase,
             checkoutAddressesUseCase,
             freeShippingConditionUseCase,
-            getDeliveriesUseCase
+            getDeliveriesUseCase,
+            editShippingAddressUseCase,
         ) as T
     }
 }

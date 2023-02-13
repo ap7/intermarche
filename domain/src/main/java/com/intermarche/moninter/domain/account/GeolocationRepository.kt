@@ -1,6 +1,9 @@
 package com.intermarche.moninter.domain.account
 
+import android.os.Parcelable
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.store.storeLocator.data.StoreAutoCompleteAddress
+import kotlinx.parcelize.Parcelize
 
 interface GeolocationRepository {
 
@@ -19,6 +22,8 @@ interface GeolocationRepository {
         Result<StoreAutoCompleteAddress>
 }
 
+@Keep
+@Parcelize
 data class AddressAutoComplete(
     val postalCode: String = "",
     val city: String = "",
@@ -32,7 +37,7 @@ data class AddressAutoComplete(
     val locality: String? = null,
     val streetNumberList: List<String> = emptyList(),
     val isFreeEntry: Boolean = false
-) {
+) : Parcelable {
     val line3 get() = if (streetNumber.isNotBlank()) "$streetNumber $streetName" else streetName
     fun asTwoLines() = "$line3\n$postalCode $city"
     fun asOneLine() = "$line3 $postalCode $city"

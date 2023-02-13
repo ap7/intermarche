@@ -1,6 +1,9 @@
 package com.intermarche.moninter.domain.store
 
 import com.intermarche.moninter.domain.checkout.deliveries.deliveriesFixtures
+import com.intermarche.moninter.domain.checkout.deliveries.deliveryMethodFixture
+import com.intermarche.moninter.domain.checkout.deliveries.deliveryTypeFixture
+import com.intermarche.moninter.domain.checkout.deliveries.shippingMethodFixture
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.DeliveryCost
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProvider
@@ -224,77 +227,14 @@ object Data {
         )
     }
 
-    val drive24Option = DeliveryMethod(
-        accessMode = Store.AccessMode.DRIVE24,
-        deliveryType = DeliveryType.DRIVE24,
-        serviceStatus = DeliveryMethod.ServiceStatus.ACTIVE,
-        volumeFees = 0.0,
-        locationFees = 0.0,
-        minAmount = 40.0,
-        maxVolume = null,
-        firstDeliveryMsg = "",
-        smallCartThreshold = 80,
-        bigCartThreshold = 120,
-        smallCartNormalPricing = 0.0,
-        normalCartNormalPricing = 0.0,
-        bigCartNormalPricing = 0.0,
-        smallCartIncreasedPricing = 0.0,
-        normalCartIncreasedPricing = 0.0,
-        bigCartIncreasedPricing = 0.0,
-        smallCartPromoPricing = 0.0,
-        normalCartPromoPricing = 0.0,
-        bigCartPromoPricing = 0.0,
-        hasLocationExtraCost = false,
-        locationExtraCostAmount = 0.0,
-        floorType = 1,
-        hasVolumeExtraCost = true,
-        volumeExtraCostAmount = 2.0,
-        volumeExtraCost = 4,
-        daysList = listOf(fullSlotsDay1, availableSlotsDay, mixedAvailabilitySlotsDay),
-        paymentsList = listOf(),
-        hasMobileParking = false,
-        isMovingForThePlanet = false
-    )
-    val shippingOption = DeliveryMethod(
-        accessMode = Store.AccessMode.SHIPPING,
-        deliveryType = DeliveryType.DOMICILE,
-        serviceStatus = DeliveryMethod.ServiceStatus.ACTIVE,
-        volumeFees = 0.0,
-        locationFees = 0.0,
-        minAmount = 60.0,
-        maxVolume = null,
-        firstDeliveryMsg = "",
-        smallCartThreshold = 80,
-        bigCartThreshold = 180,
-        smallCartNormalPricing = 7.9,
-        normalCartNormalPricing = 5.9,
-        bigCartNormalPricing = 0.0,
-        smallCartIncreasedPricing = 14.9,
-        normalCartIncreasedPricing = 7.9,
-        bigCartIncreasedPricing = 0.0,
-        smallCartPromoPricing = 7.9,
-        normalCartPromoPricing = 5.9,
-        bigCartPromoPricing = 0.0,
-        hasLocationExtraCost = false,
-        locationExtraCostAmount = 0.0,
-        floorType = 0,
-        hasVolumeExtraCost = true,
-        volumeExtraCostAmount = 3.0,
-        volumeExtraCost = 3,
-        daysList = listOf(fullSlotsDay2, mixedAvailabilitySlotsDay, availableSlotsDay),
-        paymentsList = listOf(),
-        hasMobileParking = false,
-        isMovingForThePlanet = false
-    )
-
     val deliveryMethods = deliveriesFixtures.itmDeliveryMethods!!.copy(
         isDiscountActive = true,
         isLoyaltyActive = true,
         deliveryMethods = mapOf(
-            Store.AccessMode.DRIVE24 to drive24Option,
-            Store.AccessMode.SHIPPING to shippingOption,
-            Store.AccessMode.DRIVE to shippingOption.copy(accessMode = Store.AccessMode.DRIVE),
-            Store.AccessMode.PICKUP to shippingOption.copy(accessMode = Store.AccessMode.PICKUP)
+            Store.AccessMode.DRIVE24 to deliveryMethodFixture.deliveryTypeFixture(DeliveryType.DRIVE24),
+            Store.AccessMode.SHIPPING to shippingMethodFixture,
+            Store.AccessMode.DRIVE to deliveryMethodFixture.deliveryTypeFixture(DeliveryType.DRIVE),
+            Store.AccessMode.PICKUP to deliveryMethodFixture.deliveryTypeFixture(DeliveryType.DRIVEPIETON)
         )
     )
 

@@ -25,14 +25,14 @@ val timeSlotFixture = DeliveryMethod.TimeSlot(
 )
 
 val deliveryMethodFixture = DeliveryMethod(
-    accessMode = Store.AccessMode.SHIPPING,
-    deliveryType = DeliveryType.DOMICILE,
+    accessMode = Store.AccessMode.DRIVE,
+    deliveryType = DeliveryType.DRIVE,
     serviceStatus = null,
     volumeFees = 0.0,
     locationFees = 0.0,
     minAmount = 40.0,
     maxVolume = null,
-    firstDeliveryMsg = null,
+    firstDeliveryMsg = "",
     smallCartThreshold = 0,
     bigCartThreshold = 0,
     smallCartNormalPricing = 0.0,
@@ -63,5 +63,59 @@ val deliveryMethodFixture = DeliveryMethod(
         )
     ),
     hasMobileParking = false,
-    isMovingForThePlanet = false
+    isMovingForThePlanet = false,
+    pickupAddress = null,
+    shippingAddress = null
+)
+
+val shippingMethodFixture = deliveryMethodFixture
+    .deliveryTypeFixture(DeliveryType.DOMICILE)
+    .minAmountFixture(60.0)
+    .copy(
+        smallCartThreshold = 80,
+        bigCartThreshold = 180,
+        smallCartNormalPricing = 7.9,
+        normalCartNormalPricing = 5.9,
+        bigCartNormalPricing = 0.0,
+        smallCartIncreasedPricing = 14.9,
+        normalCartIncreasedPricing = 7.9,
+        bigCartIncreasedPricing = 0.0,
+        smallCartPromoPricing = 7.9,
+        normalCartPromoPricing = 5.9,
+        bigCartPromoPricing = 0.0,
+        hasVolumeExtraCost = true,
+        volumeExtraCostAmount = 3.0,
+        volumeExtraCost = 3,
+    )
+
+fun DeliveryMethod.minAmountFixture(minAmount: Double) = copy(minAmount = minAmount)
+
+fun DeliveryMethod.deliveryTypeFixture(deliveryType: DeliveryType) = copy(
+    deliveryType = deliveryType,
+    accessMode = deliveryType.toAccessMode()
+)
+
+fun DeliveryMethod.daysFixtures(days: List<DeliveryMethod.Day>) =
+    copy(daysList = days)
+
+fun DeliveryMethod.statusFixture(serviceStatus: DeliveryMethod.ServiceStatus) = copy(serviceStatus = serviceStatus)
+
+fun DeliveryMethod.housingExtraCostsFixture(
+    hasLocationExtraCost: Boolean,
+    locationExtraCostAmount: Double = 0.0,
+    floorType: Int = 0,
+) = copy(
+    hasLocationExtraCost = hasLocationExtraCost,
+    locationExtraCostAmount = locationExtraCostAmount,
+    floorType = floorType
+)
+
+fun DeliveryMethod.volumeExtraCostsFixture(
+    hasVolumeExtraCost: Boolean,
+    volumeExtraCostAmount: Double = 0.0,
+    volumeExtraCost: Int = 0
+) = copy(
+    hasVolumeExtraCost = hasVolumeExtraCost,
+    volumeExtraCostAmount = volumeExtraCostAmount,
+    volumeExtraCost = volumeExtraCost
 )

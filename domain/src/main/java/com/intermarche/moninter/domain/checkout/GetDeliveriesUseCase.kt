@@ -3,6 +3,10 @@ package com.intermarche.moninter.domain.checkout
 import com.intermarche.moninter.domain.BusinessException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ShoppingCartNotSynced
+import com.intermarche.moninter.domain.account.GeolocationRepository
+import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.account.defaultCountry
 import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.CartSnapshot
 import com.intermarche.moninter.domain.cart.CatalogType
@@ -10,18 +14,23 @@ import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.isNullOrEmpty
 import com.intermarche.moninter.utils.runSuspendCatching
 import kotlinx.coroutines.rx2.await
-
+@Suppress("LongParameterList")
 class GetDeliveriesUseCase(
     private val deliveriesRepository: DeliveriesRepository,
     private val userStoreManager: UserStoresManager,
     private val onlinePreferences: OnlinePreferences,
     private val shoppingCartRepository: ShoppingCartRepository,
+    private val userAddressesRepository: UserAddressesRepository,
+    private val localStoreRepository: UserLocalStoreRepository,
+    private val geolocationRepository: GeolocationRepository,
     private val shoppingCart: ShoppingCart
 ) {
     @Suppress("TooGenericExceptionThrown", "ThrowsCount")
@@ -78,7 +87,7 @@ class GetDeliveriesUseCase(
         return deliveries
     }
 
-    private fun enrichDeliveries(deliveries: Deliveries): Deliveries {
+    private suspend fun enrichDeliveries(deliveries: Deliveries): Deliveries {
         return if (!FeatureFlippingConfig.isNewTimeslotsEnabled()) deliveries
         else deliveries.itmDeliveryMethods?.deliveryMethods?.entries
             ?.map { (accessMode, deliveryMethod) ->
@@ -93,7 +102,7 @@ class GetDeliveriesUseCase(
             } ?: deliveries
     }
 
-    private fun enrichDeliveryMethod(deliveryMethod: DeliveryMethod, amount: Double): DeliveryMethod {
+    private suspend fun enrichDeliveryMethod(deliveryMethod: DeliveryMethod, amount: Double): DeliveryMethod {
         val error = when {
             deliveryMethod.minAmount > amount ->
                 DeliveryMethod.Error.MinimumOrderAmount(
@@ -113,8 +122,42 @@ class GetDeliveriesUseCase(
 
         return when {
             error != null -> deliveryMethod.copy(error = error)
-            else -> deliveryMethod
+            deliveryMethod.accessMode == Store.AccessMode.SHIPPING -> setShippingAddress(deliveryMethod)
+            else -> deliveryMethod.copy(
+                pickupAddress = localStoreRepository.getLocalStore()?.address
+            )
         }
+    }
+
+    private suspend fun setShippingAddress(shippingMethod: DeliveryMethod): DeliveryMethod {
+        var error: DeliveryMethod.Error? = null
+        val shippingAddress: UserAddress? = runSuspendCatching {
+            userAddressesRepository.getUserAddresses().await().shippingAddresses.firstOrNull()
+        }.onFailure {
+            error = DeliveryMethod.Error.Unavailable
+        }.getOrNull()
+
+        when {
+            error != null -> {}
+            shippingAddress == null -> error = DeliveryMethod.Error.NoShippingAddress
+            shippingMethod.serviceStatus == DeliveryMethod.ServiceStatus.IS_NOT_SERVED ->
+                error = DeliveryMethod.Error.ShippingAddressNotServed
+            !shippingAddress.addressInfo.isValid -> {
+                geolocationRepository.addressAutoComplete(
+                    shippingAddress.asAutocompleteInput(),
+                    defaultCountry
+                ).getOrNull()?.let { suggestions ->
+                    error = DeliveryMethod.Error.AddressNeedsRectification(
+                        suggestions = suggestions
+                    )
+                }
+            }
+        }
+
+        return shippingMethod.copy(
+            shippingAddress = shippingAddress,
+            error = error
+        )
     }
 }
 

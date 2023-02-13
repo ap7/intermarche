@@ -5,6 +5,7 @@ import androidx.annotation.Keep
 import kotlinx.parcelize.Parcelize
 import org.threeten.bp.LocalDate
 
+@Keep
 data class Account(
     val isPro: Boolean,
     val email: String?,

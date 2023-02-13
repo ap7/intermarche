@@ -43,6 +43,7 @@ import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.ui.checkout.CheckoutFlowViewModelFactory
 import com.intermarche.moninter.ui.checkout.alcoholwarning.CheckoutAlcoholWarningViewModelFactory
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsMainViewModelFactory
@@ -255,7 +256,8 @@ class CheckoutModule {
         addressesUseCase: CheckoutAddressesUseCase,
         userProfile: UserProfile,
         recommendationUseCase: RecommendationUseCase,
-        tagManager: TagManager
+        tagManager: TagManager,
+        consentManager: ConsentManager
     ) = OrderRecapViewModelFactory(
         invalidateCacheAfterOrderUseCase,
         luckyCartUseCase,
@@ -270,7 +272,8 @@ class CheckoutModule {
         addressesUseCase,
         userProfile,
         recommendationUseCase,
-        tagManager
+        tagManager,
+        consentManager
     )
 
     @Provides

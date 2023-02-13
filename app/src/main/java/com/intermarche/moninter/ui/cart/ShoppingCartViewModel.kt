@@ -39,8 +39,9 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.tools.Purposes
+import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.cart.advertising.TensionCartViewModel
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
@@ -81,7 +82,8 @@ class ShoppingCartViewModel(
     private val tagManager: TagManager,
     private val tagContext: TagContext,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    val consentManager: ConsentManager
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(
@@ -104,7 +106,9 @@ class ShoppingCartViewModel(
         data class ToastCancelDeletion(val deletedItems: List<Pair<Product, Int>>) : SingleEvent()
         data class ToastPositive(@StringRes val message: Int) : SingleEvent()
         data class ShowProductsCountExceededDialog(val exceeded: Int) : SingleEvent()
-        data class ShowBusinessErrorDialog(val titleRes: Int, val message: LabelHolder) : SingleEvent()
+        data class ShowBusinessErrorDialog(val titleRes: Int, val message: LabelHolder) :
+            SingleEvent()
+
         data class ShowUnsynchronizedCartDialog(val onDismiss: (() -> Unit)) : SingleEvent()
         object GoToStoreLocator : SingleEvent()
         object GoToProductUniverses : SingleEvent()
@@ -115,6 +119,7 @@ class ShoppingCartViewModel(
             val deliveries: Deliveries,
             val conflicts: CheckoutConflicts
         ) : SingleEvent()
+
         data class GoToRecommendations(val recommendedProducts: List<Product>) : SingleEvent()
         data class GoToCheckout(
             val deliveries: Deliveries,
@@ -132,7 +137,8 @@ class ShoppingCartViewModel(
 
     val tensionCartViewModel = TensionCartViewModel(
         tensionCartUseCase = advertisingUseCase,
-        viewModelScope = viewModelScope
+        viewModelScope = viewModelScope,
+        consentManager = consentManager
     )
 
     private val commercialGameIds = mutableSetOf<Int>()
@@ -260,12 +266,13 @@ class ShoppingCartViewModel(
                 footerUiState = s.footerUiState.copy(
                     itemsCount = filledCart.itemsCount,
                     balance = balance,
-                    savings = - savings,
+                    savings = -savings,
                     total = balance + savings,
                     isLoading = false
                 ),
                 cartsCount = filledCart.carts?.size ?: 0,
-                stockChangedItems = shoppingCartsUseCase.getStockChangedItems().ifEmpty { s.stockChangedItems },
+                stockChangedItems = shoppingCartsUseCase.getStockChangedItems()
+                    .ifEmpty { s.stockChangedItems },
                 carts = carts,
                 animationsViewModel = animationsViewModel,
                 isAlcoholPresent = filledCart.isPresentAlcoholProduct,
@@ -618,11 +625,9 @@ class ShoppingCartViewModel(
     }
 
     private suspend fun proposeRecommendations(): Boolean {
-        return if (FeatureFlippingConfig.isPocEmerchEnabled() && hasItmCart
-        ) {
-            val recommendedProducts = recommendationUseCase.getRecommendationForITMCart(
-                DidomiFeatureFlipping.contentPersonalizedEnabled
-            )
+        return if (FeatureFlippingConfig.isPocEmerchEnabled() && hasItmCart) {
+            val consent = consentManager.checkPurposes(Purposes.CONTENT_PERSONALIZED)
+            val recommendedProducts = recommendationUseCase.getRecommendationForITMCart(consent)
             if (recommendedProducts.isNotEmpty()) {
                 setLoading(false)
                 _state.update { it.copy(isLoadingMain = false) }
@@ -653,7 +658,11 @@ class ShoppingCartViewModel(
             val error = deliveryError.error
             when (error) {
                 is DeliveryMethod.Error.VolumeConflict -> {
-                    if ((carts.getITMCart()?.volume ?: Double.MAX_VALUE) <= error.authorizedVolume.toDouble()) {
+                    if ((
+                        carts.getITMCart()?.volume
+                            ?: Double.MAX_VALUE
+                        ) <= error.authorizedVolume.toDouble()
+                    ) {
                         deliveryConflictToFix = null
                         _singleEvent.emit(
                             SingleEvent.ToastPositive(
@@ -712,7 +721,10 @@ class ShoppingCartViewModel(
             is BusinessException -> {
                 val message: LabelHolder = when (throwable) {
                     is MinimumOrderAmountNotReachedException -> {
-                        tagManager.sendErrorLaunchCheckout(TagError.ERROR_CHECKOUT_MIN_CART, throwable)
+                        tagManager.sendErrorLaunchCheckout(
+                            TagError.ERROR_CHECKOUT_MIN_CART,
+                            throwable
+                        )
                         tagManager.tagScreenView(ShoppingCartActivity.MINIMUM_CART_DIALOG_SCREEN_TAG)
                         stringRes(
                             R.string.shopping_cart_validation_warning_dialog_msg,
@@ -720,7 +732,10 @@ class ShoppingCartViewModel(
                         )
                     }
                     is NoDeliveryOptionsException -> {
-                        tagManager.sendErrorLaunchCheckout(TagError.ERROR_TIME_SLOTS_REQUEST, throwable)
+                        tagManager.sendErrorLaunchCheckout(
+                            TagError.ERROR_TIME_SLOTS_REQUEST,
+                            throwable
+                        )
                         stringRes(R.string.shopping_cart_no_options_warning_dialog_msg)
                     }
                     else -> {
@@ -776,7 +791,9 @@ class ShoppingCartViewModel(
                     it.servicePromoUnavailable?.let { itemIds ->
                         _state.update { s ->
                             s.copy(
-                                unavailableServicePromoItems = shoppingCartsUseCase.getItemsByIds(itemIds)
+                                unavailableServicePromoItems = shoppingCartsUseCase.getItemsByIds(
+                                    itemIds
+                                )
                             )
                         }
                     }
@@ -814,7 +831,8 @@ class ShoppingCartViewModelFactory(
     private val shoppingCartsUseCase: ShoppingCartsUseCase,
     private val advertisingUseCase: TensionCartUseCase,
     private val tagManager: TagManager,
-    private val tagContext: TagContext
+    private val tagContext: TagContext,
+    private val consentManager: ConsentManager
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ShoppingCartViewModel(
@@ -828,7 +846,8 @@ class ShoppingCartViewModelFactory(
             shoppingCartsUseCase = shoppingCartsUseCase,
             advertisingUseCase = advertisingUseCase,
             tagManager = tagManager,
-            tagContext = tagContext
+            tagContext = tagContext,
+            consentManager = consentManager
         ) as T
     }
 }

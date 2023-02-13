@@ -75,7 +75,8 @@ class ShopProductListViewModelTest {
             localPreferences = mock(),
             tagManager = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,
-            getShopUseCase = mock()
+            getShopUseCase = mock(),
+            consentManager = mock()
         )
     }
 

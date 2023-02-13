@@ -3,6 +3,10 @@ package com.intermarche.moninter.analytics.trackers.google
 import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Bundle
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ProcessLifecycleOwner
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.preference.PreferenceManager
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.intermarche.moninter.analytics.TagContext.Companion.USER_ID_KEY
@@ -14,15 +18,20 @@ import com.intermarche.moninter.app.MonInterApplication.Companion.CONSENT_KEY
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.EventTag
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.ScreenTAG
 import com.intermarche.moninter.domain.dmp.DmpTagUseCase
-import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.tools.consent.ConsentManager
+import com.intermarche.moninter.tools.consent.Vendors
 import io.didomi.sdk.Didomi
 import java.util.Collections
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 class FireBaseTagManager(
     private val fireBaseAnalytics: FirebaseAnalytics,
     private val dmpTagUseCase: DmpTagUseCase,
+    private val consentManager: ConsentManager,
     context: Context
 ) {
     companion object {
@@ -81,29 +90,35 @@ class FireBaseTagManager(
 
     init {
         fireBaseAnalytics.setAnalyticsCollectionEnabled(false)
-        DidomiFeatureFlipping.googleAnalyticsEnableListener = {
-            fireBaseAnalytics.setAnalyticsCollectionEnabled(it)
-            if (it) {
-                if (queueTag.isNotEmpty()) {
-                    queueTag.forEachIndexed { index, eventTrace ->
-                        fireBaseAnalytics.logEvent(eventTrace.name, eventTrace.bundle)
-                        sendDmpTag(eventTrace.name, eventTrace.bundle)
+        ProcessLifecycleOwner.get().lifecycleScope.launch(Dispatchers.IO) {
+            ProcessLifecycleOwner.get().repeatOnLifecycle(Lifecycle.State.CREATED) {
+                consentManager.observeVendor(Vendors.GoogleAnalytics).collectLatest {
+                    Timber.e("FireBaseTagManager change $it")
+                    fireBaseAnalytics.setAnalyticsCollectionEnabled(it)
+                    if (it) {
+                        Timber.e("FireBaseTagManager change enable")
+                        if (queueTag.isNotEmpty()) {
+                            queueTag.forEachIndexed { index, eventTrace ->
+                                fireBaseAnalytics.logEvent(eventTrace.name, eventTrace.bundle)
+                                sendDmpTag(eventTrace.name, eventTrace.bundle)
+                            }
+                            queueTag.clear()
+                        }
+                        userPropertiesTrace.forEach { entry ->
+                            fireBaseAnalytics.setUserProperty(entry.key, entry.value)
+                        }
+                        userPropertiesTrace = mutableMapOf()
                     }
-                    queueTag.clear()
                 }
-                userPropertiesTrace.forEach { entry ->
-                    fireBaseAnalytics.setUserProperty(entry.key, entry.value)
-                }
-                userPropertiesTrace = mutableMapOf()
-            }
-        }
 
-        DidomiFeatureFlipping.dmpEnabledListener = { isEnabled ->
-            if (isEnabled) {
-                dmpTagQueue.forEach {
-                    sendDmpTag(it.name, it.bundle)
+                consentManager.observeVendor(Vendors.DMP).collect {
+                    if (it) {
+                        dmpTagQueue.forEach {
+                            sendDmpTag(it.name, it.bundle)
+                        }
+                        dmpTagQueue.clear()
+                    }
                 }
-                dmpTagQueue.clear()
             }
         }
     }
@@ -131,9 +146,12 @@ class FireBaseTagManager(
 
         screenDebug.addTag(screenTAG.name to bundle)
 
-        if (DidomiFeatureFlipping.googleAnalyticsEnabled) {
+        if (consentManager.checkVendor(Vendors.GoogleAnalytics)) {
+            Timber.e("FireBaseTagManager enable")
             fireBaseAnalytics.logEvent(screenTAG.value.name, bundle)
         } else {
+            Timber.e("FireBaseTagManager disable")
+
             queueTag.add(EventTrace(screenTAG.value.name, bundle))
         }
         sendDmpTag(screenTAG.value.name, bundle)
@@ -142,7 +160,7 @@ class FireBaseTagManager(
     @SuppressLint("CheckResult")
     fun sendDmpTag(eventType: String, bundle: Bundle) {
         if (FeatureFlippingConfig.isWeboramaEnabled()) {
-            if (DidomiFeatureFlipping.dmpEnabled) {
+            if (consentManager.checkVendor(Vendors.DMP)) {
                 synchronized(userProperties) {
                     dmpTagUseCase.sendTag(
                         consentValue,
@@ -164,12 +182,13 @@ class FireBaseTagManager(
     }
 
     fun sendUserPropriety(newUserProperties: MutableMap<String, Any?>) {
+        val isGoogleAnalyticsEnabled = consentManager.checkVendor(Vendors.GoogleAnalytics)
         synchronized(userProperties) {
             userProperties.clear()
             userProperties.putAll(newUserProperties)
             userProperties.forEach {
                 val value = it.value
-                if (DidomiFeatureFlipping.googleAnalyticsEnabled) {
+                if (isGoogleAnalyticsEnabled) {
                     if (it.key == USER_ID_KEY) {
                         fireBaseAnalytics.setUserId(it.value.toString())
                         fireBaseAnalytics.setUserProperty("user_id_itm", it.value.toString())
@@ -198,7 +217,7 @@ class FireBaseTagManager(
         }
 
         interactionDebug.addTag(eventTag.technicalName to bundle)
-        if (DidomiFeatureFlipping.googleAnalyticsEnabled) {
+        if (consentManager.checkVendor(Vendors.GoogleAnalytics)) {
             fireBaseAnalytics.logEvent(eventTag.value.name, bundle)
         } else {
             queueTag.add(EventTrace(eventTag.value.name, bundle))
@@ -213,7 +232,7 @@ class FireBaseTagManager(
 
     fun sendEcomTag(eComTag: EComTag) {
         ecomDebug.addTag(eComTag.name to eComTag.eComBundle)
-        if (DidomiFeatureFlipping.googleAnalyticsEnabled) {
+        if (consentManager.checkVendor(Vendors.GoogleAnalytics)) {
             fireBaseAnalytics.logEvent(eComTag.name, eComTag.eComBundle)
         } else {
             queueTag.add(EventTrace(eComTag.name, eComTag.eComBundle))
@@ -223,7 +242,7 @@ class FireBaseTagManager(
 
     fun sendPurchaseTag(orderBundle: Bundle, name: String) {
         purchaseDebug.addTag(name to orderBundle)
-        if (DidomiFeatureFlipping.googleAnalyticsEnabled) {
+        if (consentManager.checkVendor(Vendors.GoogleAnalytics)) {
             fireBaseAnalytics.logEvent(name, orderBundle)
         } else {
             queueTag.add(EventTrace(name, orderBundle))

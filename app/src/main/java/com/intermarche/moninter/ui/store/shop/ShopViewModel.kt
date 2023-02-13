@@ -25,6 +25,8 @@ import com.intermarche.moninter.domain.store.shop.isPromotionsById
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.tools.consent.ConsentManager
+import com.intermarche.moninter.tools.consent.Vendors
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.mapStateWithRetry
@@ -46,6 +48,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+@Suppress("LongParameterList")
 class ShopViewModelFactory(
     private val getShopUseCase: GetShopUseCase,
     private val storesManager: UserStoresManager,
@@ -53,6 +56,7 @@ class ShopViewModelFactory(
     private val tagContext: TagContext,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val retailMediaUseCase: RetailMediaUseCase,
+    private val consentManager: ConsentManager
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ShopViewModel(
@@ -61,11 +65,13 @@ class ShopViewModelFactory(
             luckyCartUseCase = luckyCartUseCase,
             tagContext = tagContext,
             quantityUpdateUseCase = quantityUpdateUseCase,
-            retailMediaUseCase = retailMediaUseCase
+            retailMediaUseCase = retailMediaUseCase,
+            consentManager = consentManager
         ) as T
     }
 }
 
+@Suppress("LongParameterList")
 class ShopViewModel(
     private val getShopUseCase: GetShopUseCase,
     private val storesManager: UserStoresManager,
@@ -74,6 +80,7 @@ class ShopViewModel(
     quantityUpdateUseCase: QuantityUpdateUseCase,
     private val retailMediaUseCase: RetailMediaUseCase,
     backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    private val consentManager: ConsentManager
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext, backgroundDispatcher) {
 
     private val retry = PublishRelay.create<Unit>()
@@ -138,10 +145,17 @@ class ShopViewModel(
         } else {
             if (FeatureFlippingConfig.isLuckycartBannerEnabled()) {
                 compositeDisposable +=
-                    luckyCartUseCase.getLuckyCartAd(
-                        if (shopId == PROMOTION_SHOP_ID) PAGE_DISCOUNT else PAGE_SHOP,
-                        categoryId = shopId
-                    )
+                    Single.fromCallable {
+                        consentManager.checkVendor(Vendors.Lucky_cart)
+                    }.onErrorReturn {
+                        false
+                    }.flatMap {
+                        luckyCartUseCase.getLuckyCartAd(
+                            if (shopId == PROMOTION_SHOP_ID) PAGE_DISCOUNT else PAGE_SHOP,
+                            categoryId = shopId,
+                            it
+                        )
+                    }
                         .subscribeOn(ItmSchedulers.io())
                         .observeOn(ItmSchedulers.mainThread())
                         .subscribe({

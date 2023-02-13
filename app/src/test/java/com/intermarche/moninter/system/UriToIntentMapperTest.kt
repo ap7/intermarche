@@ -21,8 +21,9 @@ import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
+import com.intermarche.moninter.tools.consent.ConsentManager
+import com.intermarche.moninter.tools.consent.Vendors
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
@@ -119,6 +120,8 @@ internal class UriToIntentMapperTest {
     private val smartConsoRecapPathLink =
         "${BuildConfig.APP_SCHEME}://intermarche.com/preferencesSes"
 
+    @Mock
+    lateinit var consentManager: ConsentManager
     private val feedbackCallbackWebLink = "https://intermarche.com/feedback"
 
     @Before
@@ -126,7 +129,7 @@ internal class UriToIntentMapperTest {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
         FeatureFlippingLocal.init(mockPreferences)
-        DidomiFeatureFlipping.adjustEnabled = false
+        given(consentManager.checkVendor(Vendors.Adjust)).willReturn(true)
         intentMapper = UriToIntentMapper(
             activity,
             userStoreManager,
@@ -139,7 +142,8 @@ internal class UriToIntentMapperTest {
             favouriteListsRepository,
             userProfile,
             mock(),
-            mock()
+            mock(),
+            consentManager = consentManager
         )
     }
 

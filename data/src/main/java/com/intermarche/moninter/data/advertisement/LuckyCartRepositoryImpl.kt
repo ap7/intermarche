@@ -98,10 +98,8 @@ class LuckyCartRepositoryImpl(
     private fun getUserId(): String = onlinePreferences.getAuthProfile()?.accountId
         ?: FALLBACK_USER_ID
 
-    override fun getGameAd(optInGame: Boolean): Single<LuckyCartGameResponse> {
-        return Single.just(optInGame).flatMap {
-            if (it) luckyCartGameApi.getGameAd(getUserId()) else Single.error(Throwable("LuckyCart GAME not enabled"))
-        }
+    override fun getGameAd(): Single<LuckyCartGameResponse> {
+        return luckyCartGameApi.getGameAd(getUserId())
     }
 
     override suspend fun sendCart(

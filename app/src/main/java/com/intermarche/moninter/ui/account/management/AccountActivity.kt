@@ -7,6 +7,9 @@ import android.view.MenuItem
 import android.view.View
 import android.widget.TextView
 import androidx.activity.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
@@ -18,7 +21,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.USABILLA_FORM_ID_SES_SURVEY
 import com.intermarche.moninter.ui.BottomNavBarHelper
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.account.management.consent.ConsentManagementCenter
 import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.splash.view.SignInDialog
@@ -34,6 +36,8 @@ import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 @Suppress("TooManyFunctions")
@@ -72,10 +76,6 @@ class AccountActivity :
         get() = lastStoreStatus?.let { (it as? StorePresent)?.store?.id }
 
     internal var openOrdersActivityAfterSignIn: Boolean = false
-
-    private val consentManager: ConsentManagementCenter by lazy {
-        ConsentManagementCenter(hostActivity = this)
-    }
     private lateinit var toolbarNotification: View
     private lateinit var toolbarNotificationCount: TextView
 
@@ -85,6 +85,15 @@ class AccountActivity :
         openOrdersActivityAfterSignIn = intent.getBooleanExtra(EXTRA_OPEN_ORDER_AFTER_SIGNIN, false)
         toolbarNotification = findViewById(R.id.toolbar_notification)
         toolbarNotificationCount = findViewById(R.id.toolbar_notification_count)
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                consentManager.onUserConsentChanged().collectLatest {
+                    if (it) {
+                        displaySnackbar(R.string.account_consent_update_infos_message)
+                    }
+                }
+            }
+        }
     }
 
     override fun onUsabillaFormClosed(feedbackResult: FeedbackResult?) {
@@ -181,7 +190,7 @@ class AccountActivity :
             }
             MoreMenuItems.USER_CONSENT.itemId -> {
                 tagMoreMenuInteraction(MoreMenuItems.USER_CONSENT)
-                consentManager.showConsentManagementCenter()
+                consentManager.showPreferenceNotice(this)
             }
         }
         return super.onOptionsItemSelected(item)

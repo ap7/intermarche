@@ -91,7 +91,6 @@ abstract class BaseAppLauncherActivity(layoutId: Int) :
     override fun onCreate(savedInstanceState: Bundle?) {
         Messaging.setDoNotDisturbEnabled(true)
         injector.appComponent().inject(this)
-        shouldShowDidomi = false
         super.onCreate(savedInstanceState)
         WordingService.init(wordingRepository)
         batchSharedPefs = getSharedPreferences("batch_migration", Context.MODE_PRIVATE)
@@ -294,6 +293,10 @@ abstract class BaseAppLauncherActivity(layoutId: Int) :
 
     override fun onCancel() {
         finish()
+    }
+
+    override fun observeConsent() {
+        // Nothing to do
     }
 }
 

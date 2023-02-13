@@ -1,6 +1,6 @@
 package com.intermarche.moninter.tools.debugger
 
-import android.app.Application
+import android.content.Context
 import android.os.StrictMode
 import android.os.StrictMode.ThreadPolicy
 import android.os.StrictMode.VmPolicy
@@ -17,7 +17,7 @@ import com.facebook.flipper.plugins.sharedpreferences.SharedPreferencesFlipperPl
 import com.facebook.soloader.SoLoader
 import leakcanary.LeakCanary
 
-internal class DebuggerToolImpl(private val application: Application) : DebuggerTool {
+internal class DebuggerToolImpl(private val context: Context) : DebuggerTool {
 
     companion object {
 
@@ -27,7 +27,7 @@ internal class DebuggerToolImpl(private val application: Application) : Debugger
     }
 
     private val preference by lazy {
-        PreferenceManager.getDefaultSharedPreferences(application.applicationContext)
+        PreferenceManager.getDefaultSharedPreferences(context.applicationContext)
     }
     private val isStrictModeEnabled by lazy {
         preference.getBoolean(STRICT_MODE_PREFERENCE_KEY, false)
@@ -48,12 +48,12 @@ internal class DebuggerToolImpl(private val application: Application) : Debugger
 
     private fun configureFlipper() {
         if (isFlipperEnabled) {
-            SoLoader.init(application, false)
-            val client = AndroidFlipperClient.getInstance(application)
-            client.addPlugin(InspectorFlipperPlugin(application, DescriptorMapping.withDefaults()))
-            client.addPlugin(DatabasesFlipperPlugin(application))
+            SoLoader.init(context, false)
+            val client = AndroidFlipperClient.getInstance(context)
+            client.addPlugin(InspectorFlipperPlugin(context, DescriptorMapping.withDefaults()))
+            client.addPlugin(DatabasesFlipperPlugin(context))
             client.addPlugin(NetworkFlipperPlugin())
-            client.addPlugin(SharedPreferencesFlipperPlugin(application))
+            client.addPlugin(SharedPreferencesFlipperPlugin(context))
             if (isLeakCanaryEnabled) {
                 LeakCanary.config =
                     LeakCanary.config.copy(onHeapAnalyzedListener = FlipperLeakListener())

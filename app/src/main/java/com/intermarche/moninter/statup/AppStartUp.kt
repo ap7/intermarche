@@ -19,7 +19,8 @@ class AppStartUp : Initializer<Unit> {
             DynatraceInitializer::class.java,
             UsabillaInitializer::class.java,
             SmartConsoRefreshStrategyInitializer::class.java,
-            ABTestInitializer::class.java
+            ABTestInitializer::class.java,
+            ConsentManagerInitializer::class.java
         )
     }
 }

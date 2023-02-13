@@ -30,6 +30,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
@@ -69,7 +70,8 @@ class SearchViewModelFactory(
     private val tagManager: TagManager,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val cartsStateUseCase: CartsStateUseCase,
-    private val getShopUseCase: GetShopUseCase
+    private val getShopUseCase: GetShopUseCase,
+    private val consentManager: ConsentManager
 ) {
     fun supply(): SearchViewModel {
         return SearchViewModel(
@@ -91,7 +93,8 @@ class SearchViewModelFactory(
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,
             cartsStateUseCase = cartsStateUseCase,
-            getShopUseCase = getShopUseCase
+            getShopUseCase = getShopUseCase,
+            consentManager = consentManager
         )
     }
 }
@@ -116,7 +119,8 @@ class SearchViewModel(
     val tagManager: TagManager,
     quantityUpdateUseCase: QuantityUpdateUseCase,
     private val cartsStateUseCase: CartsStateUseCase,
-    private val getShopUseCase: GetShopUseCase
+    private val getShopUseCase: GetShopUseCase,
+    private val consentManager: ConsentManager
 ) : BaseViewModelProductList(
     productListRepository = productSearchRepository,
     shoppingCart = shoppingCart,
@@ -131,7 +135,8 @@ class SearchViewModel(
     localPreferences = localPreferences,
     tagManager = tagManager,
     quantityUpdateUseCase = quantityUpdateUseCase,
-    getShopUseCase = getShopUseCase
+    getShopUseCase = getShopUseCase,
+    consentManager = consentManager
 ) {
 
     private val luckyCartDisposable: CompositeDisposable = CompositeDisposable()

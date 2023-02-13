@@ -10,13 +10,11 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.runSuspendCatching
 import java.nio.channels.NotYetConnectedException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.rx2.await
 
@@ -37,11 +35,12 @@ class TensionCartUseCase(
         MapProductsToCartQuantityDelegate(localShoppingCartRepository)
 
     suspend fun updateBanner(
-        carts: SynchronizedItems.FilledSynchronizedItems
+        carts: SynchronizedItems.FilledSynchronizedItems,
+        consent: Boolean
     ): Result<Flow<AdvertisementProducts>> = runSuspendCatching {
         if (
             !FeatureFlippingConfig.isLuckycartCartsEnabled() ||
-            !DidomiFeatureFlipping.luckyCartEnabled ||
+            !consent ||
             carts.getITMCart() == null
         ) throw DisabledException()
 

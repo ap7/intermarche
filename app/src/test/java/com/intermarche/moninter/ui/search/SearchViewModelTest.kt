@@ -37,6 +37,8 @@ import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.consent.ConsentManager
+import com.intermarche.moninter.tools.consent.Vendors
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
@@ -144,6 +146,9 @@ class SearchViewModelTest {
     private val mockPreferences = mock<SharedPreferences>()
     private val mockCartsState = MutableStateFlow(CartsState.EmptyCart)
 
+    @Mock
+    private lateinit var consentManager: ConsentManager
+
     @Before
     fun before() {
         ItmSchedulers.initForTests()
@@ -176,7 +181,8 @@ class SearchViewModelTest {
             tagManager = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,
             cartsStateUseCase = cartsStateUseCase,
-            getShopUseCase = getShopUseCase
+            getShopUseCase = getShopUseCase,
+            consentManager = consentManager
         )
         FeatureFlippingLocal.init(mockPreferences)
     }
@@ -683,6 +689,7 @@ class SearchViewModelTest {
                 any()
             )
         ).willReturn(true)
+        given(consentManager.checkVendor(Vendors.Lucky_cart)).willReturn(true)
         given(productSearchRepository.getProductByQuery(any(), any(), any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(
@@ -701,18 +708,24 @@ class SearchViewModelTest {
         given(
             luckyCartUseCase.getLuckyCartAd(
                 LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES,
-                "123"
+                "123",
+                true
             )
         ).willReturn(Single.just(LuckyCartAd(null, "test", imageUrl = "test", null, null)))
         searchViewModel.productListSubject.test()
         searchViewModel.setSearchQuery("query", emptyList())
 
-        verify(luckyCartUseCase).getLuckyCartAd(eq(LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES), eq("123"))
+        verify(luckyCartUseCase).getLuckyCartAd(
+            eq(LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES), eq("123"),
+            eq(true)
+        )
     }
 
     @Test
-    fun should_call_lucky_cart_when_have_id_ff_off() {
+    fun should_not_calling_lucky_cart_when_have_id_ff_off() {
         // Given
+        given(consentManager.checkVendor(Vendors.Lucky_cart)).willReturn(true)
+
         given(
             mockPreferences.getBoolean(
                 FeatureFlippingConfig.getLuckyCartSearchId(),
@@ -737,7 +750,8 @@ class SearchViewModelTest {
         given(
             luckyCartUseCase.getLuckyCartAd(
                 LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES,
-                "123"
+                "123",
+                true
             )
         ).willReturn(Single.just(LuckyCartAd(null, "test", imageUrl = "test", null, null)))
         searchViewModel.productListSubject.test()
@@ -745,7 +759,8 @@ class SearchViewModelTest {
 
         verify(luckyCartUseCase, never()).getLuckyCartAd(
             eq(LUCKY_CART_PAGE_TYPE.PAGE_CATEGORIES),
-            eq("123")
+            eq("123"),
+            consent = eq(true)
         )
     }
 

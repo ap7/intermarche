@@ -22,7 +22,8 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
+import com.intermarche.moninter.tools.consent.ConsentManager
+import com.intermarche.moninter.tools.consent.Vendors
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.CallbackActivity
@@ -87,7 +88,8 @@ class UriToIntentMapperFactory(
     private val favouriteListsRepository: FavouriteListsRepository,
     private val userProfile: UserProfile,
     private val notificationsManager: MobileNotificationsManager,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
+    private val consentManager: ConsentManager
 ) {
     fun supply(activity: BaseActivity, ignoreError: Boolean = false): UriToIntentMapper {
         return UriToIntentMapper(
@@ -103,7 +105,8 @@ class UriToIntentMapperFactory(
             userProfile,
             notificationsManager,
             tagManager,
-            ignoreError
+            ignoreError,
+            consentManager = consentManager
         )
     }
 }
@@ -122,7 +125,8 @@ class UriToIntentMapper(
     private val userProfile: UserProfile,
     private val notificationsManager: MobileNotificationsManager,
     private val tagManager: TagManager,
-    private val isInternalLink: Boolean = false
+    private val isInternalLink: Boolean = false,
+    private val consentManager: ConsentManager
 ) {
 
     companion object {
@@ -139,7 +143,7 @@ class UriToIntentMapper(
 
     @SuppressLint("CheckResult")
     fun dispatchData(uri: Uri) {
-        if (DidomiFeatureFlipping.adjustEnabled) {
+        if (consentManager.checkVendor(Vendors.Adjust)) {
             Adjust.appWillOpenUrl(uri, activity.applicationContext)
         }
         val scheme = uri.scheme

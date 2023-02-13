@@ -22,8 +22,9 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.recommendation.RecommendationScope
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.Purposes
+import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.ui.productList.ErrorStateProductListViewModel
 import com.intermarche.moninter.ui.search.scanResult.BaseProductInteractionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
@@ -36,13 +37,15 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import timber.log.Timber
 
+@Suppress("LongParameterList")
 class RecommendationListViewModelFactoryBuilder(
     private val recommendationUseCase: RecommendationUseCase,
     private val shoppingCart: ShoppingCart,
     private val androidResources: AndroidResources,
     private val userSession: UserSession,
     private val tagContext: TagContext,
-    private val quantityUpdateUseCase: QuantityUpdateUseCase
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
+    private val consentManager: ConsentManager
 ) {
     fun build(isReplaceScope: Boolean = false): Factory {
         return object : Factory {
@@ -54,13 +57,14 @@ class RecommendationListViewModelFactoryBuilder(
                     userSession,
                     tagContext,
                     quantityUpdateUseCase,
-                    isReplaceScope
+                    isReplaceScope,
+                    consentManager
                 ) as T
             }
         }
     }
 }
-
+@Suppress("LongParameterList")
 class RecommendationListViewModel(
     private val recommendationUseCase: RecommendationUseCase,
     shoppingCart: ShoppingCart,
@@ -68,7 +72,8 @@ class RecommendationListViewModel(
     private val userSession: UserSession,
     tagContext: TagContext,
     quantityUpdateUseCase: QuantityUpdateUseCase,
-    val isReplaceScope: Boolean = false
+    val isReplaceScope: Boolean = false,
+    val consentManager: ConsentManager
 ) : BaseProductInteractionViewModel(shoppingCart, quantityUpdateUseCase, tagContext) {
     var viewModels: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
     lateinit var productsList: List<Product>
@@ -138,7 +143,7 @@ class RecommendationListViewModel(
         disposable += recommendationUseCase.getRecommendationByProduct(
             listOf(productId),
             recommendationScope,
-            DidomiFeatureFlipping.contentPersonalizedEnabled
+            consent = consentManager.checkPurposes(Purposes.CONTENT_PERSONALIZED)
         )
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())

@@ -213,7 +213,8 @@ class HomeViewModelTest {
             productSearchRepository = mock(),
             retailMediaUseCase = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,
-            abTest = mock()
+            abTest = mock(),
+            consentManager = mock()
         )
     }
 

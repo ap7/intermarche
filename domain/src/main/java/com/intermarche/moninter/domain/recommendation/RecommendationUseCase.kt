@@ -13,17 +13,16 @@ class RecommendationUseCase(
     private val recommendationRepository: RecommendationRepository,
     private val recommendationParamsRepository: RecommendationParamsRepository,
     private val shoppingCartRepository: ShoppingCartRepository
-
 ) {
     private val mapProductsToCartQuantityDelegate =
         MapProductsToCartQuantityDelegate(shoppingCartRepository)
 
-    suspend fun getRecommendationForITMCart(userConsent: Boolean): List<Product> {
+    suspend fun getRecommendationForITMCart(consent: Boolean): List<Product> {
         return kotlin.runCatching {
             getRecommendationByProduct(
                 productIds = getItmCartItemIds(),
                 scope = RecommendationScope.CART,
-                userConsent = userConsent
+                consent = consent
             ).await()
         }.getOrElse { emptyList() }
     }
@@ -31,7 +30,7 @@ class RecommendationUseCase(
     fun getRecommendationByProduct(
         productIds: List<String>,
         scope: RecommendationScope,
-        userConsent: Boolean
+        consent: Boolean
     ): Single<List<Product>> {
         if (scope == RecommendationScope.CART &&
             !recommendationParamsRepository.isShouldShowCartRecommendation()
@@ -45,7 +44,7 @@ class RecommendationUseCase(
                     scope,
                     storeId = store.id,
                     excludeFromResponse = getItmCartItemIds(),
-                    userConsent = userConsent
+                    userConsent = consent
                 )
             }
     }

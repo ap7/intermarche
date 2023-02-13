@@ -30,6 +30,8 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.RequestState
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.consent.ConsentManager
+import com.intermarche.moninter.tools.consent.Vendors
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.mapStateWithRetry
@@ -70,7 +72,8 @@ open class BaseViewModelProductList(
     private val tagManager: TagManager,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    private val getShopUseCase: GetShopUseCase
+    private val getShopUseCase: GetShopUseCase,
+    private val consentManager: ConsentManager
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
     FiltrableProductListUseCase {
     /**
@@ -391,7 +394,11 @@ open class BaseViewModelProductList(
                 null
             ) else Pair(PAGE_SHOP, categoryId)
         } else Pair(PAGE_CATEGORIES, categoryId)
-        return luckyCartUseCase.getLuckyCartAd(pair.first, pair.second)
+        return luckyCartUseCase.getLuckyCartAd(
+            pair.first,
+            pair.second,
+            consent = consentManager.checkVendor(Vendors.Lucky_cart)
+        )
     }
 
     @WorkerThread

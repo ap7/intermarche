@@ -71,6 +71,7 @@ import com.intermarche.moninter.system.UriToIntentMapper
 import com.intermarche.moninter.system.UriToIntentMapperFactory
 import com.intermarche.moninter.system.UsabillaKeysUtils
 import com.intermarche.moninter.tools.NetworkStateMonitor
+import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
@@ -96,6 +97,7 @@ import com.intermarche.moninter.utils.getStringResourceId
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.goToAppSettings
+import com.intermarche.moninter.utils.injector
 import com.usabilla.sdk.ubform.UbConstants
 import com.usabilla.sdk.ubform.Usabilla
 import com.usabilla.sdk.ubform.UsabillaFormCallback
@@ -117,7 +119,7 @@ import timber.log.Timber
 @Suppress("LargeClass", "TooManyFunctions")
 abstract class BaseActivity(
     private val layoutId: Int = 0,
-    private val needReWording: Boolean = true
+    private val needReWording: Boolean = true,
 ) : BuildTypeActivity() {
     @Inject
     lateinit var appVersionManager: AppVersionManager
@@ -161,6 +163,9 @@ abstract class BaseActivity(
     @Inject
     lateinit var incidentsUseCase: IncidentsUseCase
 
+    @Inject
+    lateinit var consentManager: ConsentManager
+
     lateinit var signOutViewModel: SignOutViewModel
 
     var screenName: String = javaClass.simpleName
@@ -182,8 +187,6 @@ abstract class BaseActivity(
     var toolbar: Toolbar? = null
 
     var dialog: Dialog? = null
-
-    var shouldShowDidomi: Boolean = true
 
     open fun shouldLockOrientation(): Boolean = true
 
@@ -297,6 +300,7 @@ abstract class BaseActivity(
 
     @Suppress("ComplexCondition")
     override fun onCreate(savedInstanceState: Bundle?) {
+        injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
         lifecycleScope.launch {
             repeatOnLifecycle(RESUMED) {
@@ -342,14 +346,25 @@ abstract class BaseActivity(
         sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
         if (shouldLockOrientation()) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         if (layoutId > 0) setContentView(layoutId)
-        val didomiInstance = Didomi.getInstance()
-        val isDidomiReady = didomiInstance.isInitialized && didomiInstance.isReady
-        if (shouldShowDidomi && FeatureFlippingConfig.isDidomiEnabled() && isDidomiReady &&
-            didomiInstance.shouldConsentBeCollected()
-        ) {
-            didomiInstance.setupUI(this)
-        }
         manageOnAddToCartAdditionalEvents()
+        observeConsent()
+    }
+
+    open fun observeConsent() {
+        if (FeatureFlippingConfig.isDidomiEnabled()) {
+            lifecycleScope.launch {
+                repeatOnLifecycle(RESUMED) {
+
+                    consentManager.needToShowConstDialog().collect {
+                        Timber.e("should show didomi $it")
+                        val didomi = Didomi.getInstance()
+                        if (it) {
+                            didomi.setupUI(this@BaseActivity)
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private fun dismissGlobalIncidentDialogs() {

@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.productList.BaseViewModelProductList
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
@@ -37,7 +38,8 @@ class ProductListViewModel(
     tagManager: TagManager,
     quantityUpdateUseCase: QuantityUpdateUseCase,
     backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    getShopUseCase: GetShopUseCase
+    getShopUseCase: GetShopUseCase,
+    consentManager: ConsentManager
 ) : BaseViewModelProductList(
     productSearchRepository,
     shoppingCart,
@@ -53,7 +55,8 @@ class ProductListViewModel(
     tagManager = tagManager,
     quantityUpdateUseCase = quantityUpdateUseCase,
     backgroundDispatcher = backgroundDispatcher,
-    getShopUseCase = getShopUseCase
+    getShopUseCase = getShopUseCase,
+    consentManager = consentManager
 ) {
 
     override fun onProductListUpdated(productList: ProductList): ProductList {
@@ -76,7 +79,8 @@ class ProductListViewModelFamilyFactory(
     private val localPreferences: LocalPreferences,
     private val tagManager: TagManager,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
-    private val getShopUseCase: GetShopUseCase
+    private val getShopUseCase: GetShopUseCase,
+    private val consentManager: ConsentManager
 ) : ProductListViewModelFactory {
     override fun supply(): BaseViewModelProductList {
         return ProductListViewModel(
@@ -93,7 +97,8 @@ class ProductListViewModelFamilyFactory(
             localPreferences = localPreferences,
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,
-            getShopUseCase = getShopUseCase
+            getShopUseCase = getShopUseCase,
+            consentManager = consentManager
         )
     }
 }

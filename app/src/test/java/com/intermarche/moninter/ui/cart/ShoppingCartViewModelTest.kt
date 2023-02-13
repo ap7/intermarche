@@ -95,7 +95,8 @@ class ShoppingCartViewModelTest {
     @Mock
     private lateinit var shoppingCartsUseCase: ShoppingCartsUseCase
 
-    @Mock lateinit var advertisingUseCase: TensionCartUseCase
+    @Mock
+    lateinit var advertisingUseCase: TensionCartUseCase
 
     private lateinit var resources: AndroidResources
 
@@ -143,7 +144,8 @@ class ShoppingCartViewModelTest {
             advertisingUseCase = advertisingUseCase,
             tagManager = mock(),
             tagContext = mock(),
-            backgroundDispatcher = UnconfinedTestDispatcher()
+            backgroundDispatcher = UnconfinedTestDispatcher(),
+            consentManager = mock()
         )
     }
 
@@ -182,7 +184,8 @@ class ShoppingCartViewModelTest {
             advertisingUseCase = advertisingUseCase,
             tagManager = mock(),
             tagContext = mock(),
-            quantityUpdateUseCase = quantityUpdateUseCase
+            quantityUpdateUseCase = quantityUpdateUseCase,
+            consentManager = mock()
         )
         // then
         then(appLifecycleSyncer).should(never())

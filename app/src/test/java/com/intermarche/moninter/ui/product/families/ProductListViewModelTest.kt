@@ -89,7 +89,8 @@ class ProductListViewModelTest {
             tagManager = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,
             backgroundDispatcher = testDispatcher,
-            getShopUseCase = getShopUseCase
+            getShopUseCase = getShopUseCase,
+            consentManager = mock()
         )
     }
 

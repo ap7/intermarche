@@ -1,9 +1,6 @@
 package com.intermarche.moninter.app
 
-import android.content.BroadcastReceiver
-import android.content.Context
 import android.content.Intent
-import android.content.IntentFilter
 import android.content.res.Resources
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
@@ -12,7 +9,6 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import com.adjust.sdk.Adjust
 import com.batch.android.Batch
 import com.batch.android.Batch.Messaging
 import com.batch.android.Batch.Messaging.LifecycleListener2
@@ -24,9 +20,7 @@ import com.google.android.libraries.places.api.Places
 import com.google.android.libraries.places.api.net.PlacesClient
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.tools.ConsentManager
 import com.intermarche.moninter.tools.NetworkStateMonitor
 import com.intermarche.moninter.tools.wording.PhilologyRepositoryImp
 import com.intermarche.moninter.tools.wording.WordingService
@@ -38,7 +32,6 @@ import com.jcminarro.philology.PhilologyRepositoryFactory
 import io.github.inflationx.viewpump.ViewPump
 import java.util.Locale
 import org.threeten.bp.LocalDate
-import timber.log.Timber
 
 class MonInterApplication : BuildTypeApplication() {
     companion object {
@@ -88,7 +81,6 @@ class MonInterApplication : BuildTypeApplication() {
 
     private var isAppRunning: Boolean = false
 
-    private val tokenReceiver = ITMTokenReceiver()
     override fun onCreate() {
         super.onCreate()
         MonInterApplication.resources = resources
@@ -115,16 +107,7 @@ class MonInterApplication : BuildTypeApplication() {
         })
 
         ViewPump.init(ViewPump.builder().addInterceptor(PhilologyInterceptor).build())
-
-        registerReceiver(
-            tokenReceiver,
-            IntentFilter(Batch.ACTION_REGISTRATION_IDENTIFIER_OBTAINED),
-            Batch.getBroadcastPermissionName(this),
-            null
-        )
-
         cacheFlutterEngine()
-        ConsentManager(this).init()
     }
 
     private fun initBatch() {
@@ -159,19 +142,5 @@ class MonInterApplication : BuildTypeApplication() {
 
     fun isAppRunning(): Boolean {
         return isAppRunning
-    }
-}
-
-class ITMTokenReceiver : BroadcastReceiver() {
-    override fun onReceive(context: Context?, intent: Intent?) {
-        if (intent != null) {
-            val provider = intent.getStringExtra(Batch.EXTRA_REGISTRATION_PROVIDER_NAME)
-            val identifier = intent.getStringExtra(Batch.EXTRA_REGISTRATION_IDENTIFIER)
-            Timber.i("ITMTokenReceiver: Got registration (from provider $provider): $identifier")
-
-            if (DidomiFeatureFlipping.adjustEnabled) {
-                Adjust.setPushToken(identifier, context)
-            }
-        }
     }
 }

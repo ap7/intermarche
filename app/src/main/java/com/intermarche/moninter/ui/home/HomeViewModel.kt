@@ -82,6 +82,8 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.ABTest
+import com.intermarche.moninter.tools.consent.ConsentManager
+import com.intermarche.moninter.tools.consent.Vendors
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel
 import com.intermarche.moninter.ui.account.management.discount.formatVisitsInfos
@@ -181,6 +183,7 @@ class HomeViewModel(
     val retailMediaUseCase: RetailMediaUseCase,
     quantityUpdateUseCase: QuantityUpdateUseCase,
     private val abTest: ABTest,
+    private val consentManager: ConsentManager,
     val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
     DefaultLifecycleObserver,
@@ -632,7 +635,7 @@ class HomeViewModel(
     private fun loadLuckyCartBanner(): Observable<Optional<LuckyCartAd>> {
         return observeStore()
             .flatMapSingle {
-                luckyCartUseCase.getLuckyCartAd(PAGE_HOME, null)
+                luckyCartUseCase.getLuckyCartAd(PAGE_HOME, null, consentManager.checkVendor(Vendors.Lucky_cart))
             }.map {
                 Optional(it)
             }.onErrorReturn {

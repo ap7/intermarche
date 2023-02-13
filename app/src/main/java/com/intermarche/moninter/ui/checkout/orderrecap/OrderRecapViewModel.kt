@@ -42,6 +42,8 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.tools.consent.ConsentManager
+import com.intermarche.moninter.tools.consent.Vendors
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.cart.mapBenefits
 import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.FAIL
@@ -72,7 +74,8 @@ class OrderRecapViewModel(
     val checkoutAddressesUseCase: CheckoutAddressesUseCase,
     userProfile: UserProfile,
     recommendationUseCase: RecommendationUseCase,
-    private val tagManager: TagManager
+    private val tagManager: TagManager,
+    private val consentManager: ConsentManager
 ) : ViewModel(), DefaultLifecycleObserver {
 
     private val disposables = CompositeDisposable()
@@ -236,7 +239,11 @@ class OrderRecapViewModel(
     }
 
     fun getLuckyCartGame(): Single<LuckyCartGameAd> {
-        return luckyCartUseCase.getGameBanner()
+        return Single.fromCallable {
+            consentManager.checkVendor(Vendors.Lucky_cart)
+        }.flatMap {
+            luckyCartUseCase.getGameBanner(it)
+        }
             .delaySubscription(500, MILLISECONDS)
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
@@ -281,7 +288,8 @@ class OrderRecapViewModelFactory(
     val checkoutAddressesUseCase: CheckoutAddressesUseCase,
     val userProfile: UserProfile,
     val recommendationUseCase: RecommendationUseCase,
-    val tagManager: TagManager
+    val tagManager: TagManager,
+    val consentManager: ConsentManager
 ) : Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return OrderRecapViewModel(
@@ -298,7 +306,8 @@ class OrderRecapViewModelFactory(
             checkoutAddressesUseCase,
             userProfile,
             recommendationUseCase,
-            tagManager = tagManager
+            tagManager = tagManager,
+            consentManager = consentManager
         ) as T
     }
 }

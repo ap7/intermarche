@@ -54,7 +54,8 @@ class ShopViewModelTest {
             tagContext = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,
             backgroundDispatcher = testDispatcher,
-            retailMediaUseCase = mock()
+            retailMediaUseCase = mock(),
+            consentManager = mock()
         )
     }
 

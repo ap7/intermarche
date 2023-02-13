@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.product.Seller
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.mkp.selleroffer.MkpSellerOfferViewModel
 import com.intermarche.moninter.ui.mkp.selleroffer.MkpSellerOfferViewModelFactoryProvider
@@ -112,7 +113,8 @@ class MkpSellerListProductViewModelFactory(
     val localPreferences: LocalPreferences,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     val tagManager: TagManager,
-    private val getShopUseCase: GetShopUseCase
+    private val getShopUseCase: GetShopUseCase,
+    private val consentManager: ConsentManager
 ) : ProductListViewModelFactory {
     override fun supply(): BaseViewModelProductList {
         return BaseViewModelProductList(
@@ -129,7 +131,8 @@ class MkpSellerListProductViewModelFactory(
             localPreferences = localPreferences,
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,
-            getShopUseCase = getShopUseCase
+            getShopUseCase = getShopUseCase,
+            consentManager = consentManager
         )
     }
 }

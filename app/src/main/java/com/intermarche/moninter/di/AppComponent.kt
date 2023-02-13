@@ -2,6 +2,7 @@ package com.intermarche.moninter.di
 
 import com.intermarche.moninter.di.marketplace.MkpSellerContactModule
 import com.intermarche.moninter.statup.ABTestInitializer
+import com.intermarche.moninter.statup.ConsentManagerInitializer
 import com.intermarche.moninter.statup.DynatraceInitializer
 import com.intermarche.moninter.statup.PixieTagManagerInitializer
 import com.intermarche.moninter.statup.ProductCategoryRefreshStrategyInitializer
@@ -395,4 +396,5 @@ interface AppComponent {
     fun inject(dynatraceInitializer: DynatraceInitializer)
     fun inject(abTestInitializer: ABTestInitializer)
     fun inject(criticalIncidentActivity: CriticalIncidentActivity)
+    fun inject(consentManagerInitializer: ConsentManagerInitializer)
 }

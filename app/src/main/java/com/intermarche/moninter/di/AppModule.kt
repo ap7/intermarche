@@ -5,11 +5,18 @@ import android.content.Context
 import android.location.Geocoder
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
+import com.google.android.libraries.places.api.Places
+import com.google.android.libraries.places.api.net.PlacesClient
+import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.gson.Gson
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.PixieTagManager
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManager
+import com.intermarche.moninter.analytics.trackers.contentsquare.ContentSquareTagManager
+import com.intermarche.moninter.analytics.trackers.google.FireBaseTagManager
 import com.intermarche.moninter.app.AndroidNetworkInfoSource
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
@@ -77,6 +84,7 @@ import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
 import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
+import com.intermarche.moninter.domain.dmp.DmpTagUseCase
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.faq.FAQRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
@@ -153,10 +161,12 @@ import com.intermarche.moninter.system.ApplicationInfo
 import com.intermarche.moninter.system.MobileNotificationsManager
 import com.intermarche.moninter.system.UriToIntentMapperFactory
 import com.intermarche.moninter.tools.ABTest
+import com.intermarche.moninter.tools.DidomiConsentManager
 import com.intermarche.moninter.tools.analytics.TagTasks
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.AuthStateManager.Companion.AUTHSTATE_SHAREDPREF_KEY
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
+import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -292,6 +302,7 @@ import com.intermarche.moninter.utils.connectivityManager
 import com.intermarche.moninter.utils.countryLocale
 import dagger.Module
 import dagger.Provides
+import io.didomi.sdk.Didomi
 import java.util.Locale
 import javax.inject.Singleton
 import net.openid.appauth.AppAuthConfiguration
@@ -381,6 +392,13 @@ class AppModule(private val application: Application) {
         context: Context,
         locationProvider: LocationProvider
     ): LocationSource = AndroidLocationSource(context, locationProvider)
+
+    @Provides
+    @Singleton
+    fun providePlacesClient(context: Context): PlacesClient {
+        Places.initialize(context.applicationContext, BuildConfig.GOOGLE_PLACES_KEY)
+        return Places.createClient(context)
+    }
 
     @Provides
     @Singleton
@@ -496,7 +514,8 @@ class AppModule(private val application: Application) {
         tagManager: TagManager,
         quantityUpdateUseCase: QuantityUpdateUseCase,
         cartsStateUseCase: CartsStateUseCase,
-        getShopUseCase: GetShopUseCase
+        getShopUseCase: GetShopUseCase,
+        consentManager: ConsentManager
     ): SearchViewModelFactory {
         return SearchViewModelFactory(
             networkInfoStream,
@@ -516,7 +535,8 @@ class AppModule(private val application: Application) {
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,
             cartsStateUseCase = cartsStateUseCase,
-            getShopUseCase = getShopUseCase
+            getShopUseCase = getShopUseCase,
+            consentManager = consentManager
         )
     }
 
@@ -533,7 +553,8 @@ class AppModule(private val application: Application) {
         advertisingUseCase: TensionCartUseCase,
         shoppingCartsUseCase: ShoppingCartsUseCase,
         tagManager: TagManager,
-        tagContext: TagContext
+        tagContext: TagContext,
+        consentManager: ConsentManager
     ): ShoppingCartViewModelFactory {
         return ShoppingCartViewModelFactory(
             userProfile = userProfile,
@@ -546,7 +567,8 @@ class AppModule(private val application: Application) {
             shoppingCartsUseCase = shoppingCartsUseCase,
             advertisingUseCase = advertisingUseCase,
             tagManager = tagManager,
-            tagContext = tagContext
+            tagContext = tagContext,
+            consentManager = consentManager
         )
     }
 
@@ -686,7 +708,8 @@ class AppModule(private val application: Application) {
         quantityUpdateUseCase: QuantityUpdateUseCase,
         localPreferences: LocalPreferences,
         tagManager: TagManager,
-        getShopUseCase: GetShopUseCase
+        getShopUseCase: GetShopUseCase,
+        consentManager: ConsentManager
     ): ProductListViewModelFamilyFactory {
         return ProductListViewModelFamilyFactory(
             productSearchRepository = productSearchRepository,
@@ -701,7 +724,8 @@ class AppModule(private val application: Application) {
             localPreferences = localPreferences,
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,
-            getShopUseCase = getShopUseCase
+            getShopUseCase = getShopUseCase,
+            consentManager = consentManager
         )
     }
 
@@ -1046,7 +1070,8 @@ class AppModule(private val application: Application) {
         luckyCartUseCase: LuckyCartUseCase,
         tagContext: TagContext,
         quantityUpdateUseCase: QuantityUpdateUseCase,
-        retailMediaUseCase: RetailMediaUseCase
+        retailMediaUseCase: RetailMediaUseCase,
+        consentManager: ConsentManager
     ): ShopViewModelFactory {
         return ShopViewModelFactory(
             getShopUseCase = getShopUseCase,
@@ -1054,7 +1079,8 @@ class AppModule(private val application: Application) {
             luckyCartUseCase = luckyCartUseCase,
             tagContext = tagContext,
             quantityUpdateUseCase = quantityUpdateUseCase,
-            retailMediaUseCase = retailMediaUseCase
+            retailMediaUseCase = retailMediaUseCase,
+            consentManager = consentManager
         )
     }
 
@@ -1075,7 +1101,8 @@ class AppModule(private val application: Application) {
         localPreferences: LocalPreferences,
         tagManager: TagManager,
         quantityUpdateUseCase: QuantityUpdateUseCase,
-        getShopUseCase: GetShopUseCase
+        getShopUseCase: GetShopUseCase,
+        consentManager: ConsentManager
     ): ProductListViewModelShopFactory {
         return ProductListViewModelShopFactory(
             shopRepository,
@@ -1091,7 +1118,8 @@ class AppModule(private val application: Application) {
             localPreferences = localPreferences,
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,
-            getShopUseCase = getShopUseCase
+            getShopUseCase = getShopUseCase,
+            consentManager = consentManager
         )
     }
 
@@ -1111,7 +1139,8 @@ class AppModule(private val application: Application) {
         localPreferences: LocalPreferences,
         tagManager: TagManager,
         quantityUpdateUseCase: QuantityUpdateUseCase,
-        getShopUseCase: GetShopUseCase
+        getShopUseCase: GetShopUseCase,
+        consentManager: ConsentManager
     ): MemoSearchListViewModelFactory {
         return MemoSearchListViewModelFactory(
             productSearchRepository,
@@ -1126,7 +1155,8 @@ class AppModule(private val application: Application) {
             localPreferences = localPreferences,
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,
-            getShopUseCase = getShopUseCase
+            getShopUseCase = getShopUseCase,
+            consentManager = consentManager
         )
     }
 
@@ -1628,7 +1658,8 @@ class AppModule(private val application: Application) {
         tagManager: TagManager,
         retailMediaUseCase: RetailMediaUseCase,
         quantityUpdateUseCase: QuantityUpdateUseCase,
-        abTest: ABTest
+        abTest: ABTest,
+        consentManager: ConsentManager
     ): HomeViewModel {
         return HomeViewModel(
             shoppingCart = shoppingCart,
@@ -1660,7 +1691,8 @@ class AppModule(private val application: Application) {
             tagManager = tagManager,
             retailMediaUseCase = retailMediaUseCase,
             quantityUpdateUseCase = quantityUpdateUseCase,
-            abTest = abTest
+            abTest = abTest,
+            consentManager = consentManager
         )
     }
 
@@ -1712,7 +1744,8 @@ class AppModule(private val application: Application) {
         favouriteListsRepository: FavouriteListsRepository,
         userProfile: UserProfile,
         notificationsManager: MobileNotificationsManager,
-        tagManager: TagManager
+        tagManager: TagManager,
+        consentManager: ConsentManager
     ): UriToIntentMapperFactory {
         return UriToIntentMapperFactory(
             userStoresManager,
@@ -1725,7 +1758,8 @@ class AppModule(private val application: Application) {
             favouriteListsRepository,
             userProfile,
             notificationsManager,
-            tagManager
+            tagManager,
+            consentManager
         )
     }
 
@@ -1920,14 +1954,16 @@ class AppModule(private val application: Application) {
         androidResources: AndroidResources,
         userSession: UserSession,
         tagContext: TagContext,
-        quantityUpdateUseCase: QuantityUpdateUseCase
+        quantityUpdateUseCase: QuantityUpdateUseCase,
+        consentManager: ConsentManager
     ) = RecommendationListViewModelFactoryBuilder(
         recommendationUseCase,
         shoppingCart,
         androidResources,
         userSession,
         tagContext,
-        quantityUpdateUseCase
+        quantityUpdateUseCase,
+        consentManager
     )
 
     @Provides
@@ -2066,7 +2102,8 @@ class AppModule(private val application: Application) {
         localPreferences: LocalPreferences,
         tagManager: TagManager,
         quantityUpdateUseCase: QuantityUpdateUseCase,
-        getShopUseCase: GetShopUseCase
+        getShopUseCase: GetShopUseCase,
+        consentManager: ConsentManager
     ): MkpSellerListProductViewModelFactory {
         return MkpSellerListProductViewModelFactory(
             sellerOfferRepository = mkpSellerOfferRepository,
@@ -2081,7 +2118,8 @@ class AppModule(private val application: Application) {
             localPreferences = localPreferences,
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,
-            getShopUseCase = getShopUseCase
+            getShopUseCase = getShopUseCase,
+            consentManager = consentManager
         )
     }
 
@@ -2132,4 +2170,44 @@ class AppModule(private val application: Application) {
             quantityUpdateUseCase = quantityUpdateUseCase
         )
     }
+
+    @Provides
+    @Singleton
+    fun provideConsentManager(
+        application: Application,
+        exceptionReporter: ExceptionReporter
+    ): ConsentManager {
+        return DidomiConsentManager(application, didomi = Didomi.getInstance(), exceptionReporter)
+    }
+
+    @Provides
+    @Singleton
+    fun provideAdjustTagManager(
+        onlinePreferences: OnlinePreferences,
+        context: Context,
+        consentManager: ConsentManager
+    ): AdjustTagManager {
+        return AdjustTagManager(
+            onlinePreferences,
+            BuildConfig.DEBUG,
+            context = context,
+            consentManager = consentManager
+        )
+    }
+
+    @Provides
+    @Singleton
+    fun provideFireBaseTagManager(
+        firebaseAnalytics: FirebaseAnalytics,
+        dmpTagUseCase: DmpTagUseCase,
+        context: Context,
+        consentManager: ConsentManager
+    ): FireBaseTagManager {
+        return FireBaseTagManager(firebaseAnalytics, dmpTagUseCase, consentManager, context)
+    }
+
+    @Provides
+    @Singleton
+    fun provideContentSquareTagManager(consentManger: ConsentManager) =
+        ContentSquareTagManager(consentManger)
 }

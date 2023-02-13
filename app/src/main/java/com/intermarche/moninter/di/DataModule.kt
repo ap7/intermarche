@@ -189,7 +189,6 @@ import com.intermarche.moninter.domain.community.CommunityRepository
 import com.intermarche.moninter.domain.datalayer.DataLayerRepository
 import com.intermarche.moninter.domain.datalayer.FetchDataLayerUseCase
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
-import com.intermarche.moninter.domain.dmp.DmpTagUseCase
 import com.intermarche.moninter.domain.dynamicui.DynamicUiRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
@@ -1022,19 +1021,6 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideAdjustTagManager(
-        onlinePreferences: OnlinePreferences,
-        context: Context
-    ): AdjustTagManager {
-        return AdjustTagManager(
-            onlinePreferences,
-            BuildConfig.DEBUG,
-            context = context
-        )
-    }
-
-    @Provides
-    @Singleton
     fun provideBatchTagSender(mobileNotificationsManager: MobileNotificationsManager):
         BatchTagSender {
         return BatchTagSender(mobileNotificationsManager.isSystemNotificationEnabled())
@@ -1048,16 +1034,6 @@ class DataModule {
     @Singleton
     fun provideDynatraceActionSender(): DynatraceActionSender {
         return DynatraceActionSender()
-    }
-
-    @Provides
-    @Singleton
-    fun provideFireBaseTagManager(
-        firebaseAnalytics: FirebaseAnalytics,
-        dmpTagUseCase: DmpTagUseCase,
-        context: Context
-    ): FireBaseTagManager {
-        return FireBaseTagManager(firebaseAnalytics, dmpTagUseCase, context)
     }
 
     @Provides
@@ -1076,10 +1052,6 @@ class DataModule {
     @Singleton
     fun provideDynatraceTagManager(actionSender: DynatraceActionSender) =
         DynatraceTagManager(actionSender)
-
-    @Provides
-    @Singleton
-    fun provideContentSquareTagManager() = ContentSquareTagManager()
 
     @Suppress("LongParameterList")
     @Singleton

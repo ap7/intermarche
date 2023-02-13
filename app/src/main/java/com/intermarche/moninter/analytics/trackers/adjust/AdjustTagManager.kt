@@ -4,13 +4,20 @@ import android.content.Context
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
+import androidx.lifecycle.lifecycleScope
 import com.adjust.sdk.Adjust
 import com.adjust.sdk.AdjustConfig
 import com.adjust.sdk.AdjustEvent
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.analytics.TagDebug
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
+import com.intermarche.moninter.tools.consent.ConsentManager
+import com.intermarche.moninter.tools.consent.Vendors
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
 @Suppress("TooManyFunctions")
@@ -18,6 +25,8 @@ class AdjustTagManager(
     val onlinePreferences: OnlinePreferences,
     val isDebugMode: Boolean,
     private val context: Context,
+    private val consentManager: ConsentManager,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : DefaultLifecycleObserver {
     companion object {
         const val USER_ID_KEY = "user_id"
@@ -49,7 +58,7 @@ class AdjustTagManager(
 
     fun getDebugger() = tagDebug
 
-    private fun initAdjust() {
+    private suspend fun initAdjust() {
         // for Didomi
         if (adjustInitialized) {
             return
@@ -70,7 +79,9 @@ class AdjustTagManager(
         }
 
         Adjust.onCreate(config)
-        ProcessLifecycleOwner.get().lifecycle.addObserver(this)
+        withContext(Dispatchers.Main) {
+            ProcessLifecycleOwner.get().lifecycle.addObserver(this@AdjustTagManager)
+        }
         adjustInitialized = true
     }
 
@@ -186,30 +197,37 @@ class AdjustTagManager(
     }
 
     init {
-        DidomiFeatureFlipping.adjustEnabledListener = {
-            if (it) {
-                initAdjust()
-                queueEvents.forEach {
-                    Adjust.trackEvent(it)
+        ProcessLifecycleOwner.get().lifecycleScope.launch(backgroundDispatcher) {
+            consentManager.observeVendor(Vendors.Adjust)
+                .collectLatest {
+                    if (it) {
+                        initAdjust()
+                        queueEvents.forEach {
+                            Adjust.trackEvent(it)
+                        }
+                        queueEvents.clear()
+                    }
                 }
-                queueEvents.clear()
-            }
         }
     }
 
     private fun trackEvent(eventName: String, eventToken: String) {
-        tagDebug.addTag(eventName to listOf("Event Token: $eventToken"))
-        trackEvent(AdjustEvent(eventToken))
+        ProcessLifecycleOwner.get().lifecycleScope.launch(backgroundDispatcher) {
+            tagDebug.addTag(eventName to listOf("Event Token: $eventToken"))
+            trackEvent(AdjustEvent(eventToken))
+        }
     }
 
     private fun trackEvent(event: AdjustEvent) {
-        onlinePreferences.getAuthProfile()?.accountId?.let {
-            event.addCallbackParameter(USER_ID_KEY, it)
-        }
-        if (DidomiFeatureFlipping.adjustEnabled) {
-            Adjust.trackEvent(event)
-        } else {
-            queueEvents.add(event)
+        ProcessLifecycleOwner.get().lifecycleScope.launch(backgroundDispatcher) {
+            onlinePreferences.getAuthProfile()?.accountId?.let {
+                event.addCallbackParameter(USER_ID_KEY, it)
+            }
+            if (consentManager.checkVendor(Vendors.Adjust)) {
+                Adjust.trackEvent(event)
+            } else {
+                queueEvents.add(event)
+            }
         }
     }
 

@@ -1,12 +1,20 @@
 package com.intermarche.moninter.analytics.trackers.contentsquare
 
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ProcessLifecycleOwner
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.contentsquare.android.Contentsquare
 import com.contentsquare.android.api.Currencies
 import com.contentsquare.android.api.model.Transaction
 import com.intermarche.moninter.analytics.TagDebug
-import com.intermarche.moninter.featureflipping.DidomiFeatureFlipping
+import com.intermarche.moninter.tools.consent.ConsentManager
+import com.intermarche.moninter.tools.consent.Vendors
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 
-class ContentSquareTagManager {
+class ContentSquareTagManager(private val consentManager: ConsentManager) {
 
     private val tagDebug = object : TagDebug<Pair<String, String>>() {
         override val debugger: String = "ContentSquare"
@@ -18,7 +26,7 @@ class ContentSquareTagManager {
 
     fun sendScreenView(screenName: String?, technicalName: String) {
         tagDebug.addTag("Screen" to (screenName ?: technicalName))
-        if (DidomiFeatureFlipping.contentSquareEnabled) {
+        if (consentManager.checkVendor(Vendors.Content_Square)) {
             screenName?.let {
                 Contentsquare.send(screenName)
             } ?: Contentsquare.send(technicalName)
@@ -28,12 +36,16 @@ class ContentSquareTagManager {
     }
 
     init {
-        DidomiFeatureFlipping.contentSquareEnableListener = {
-            if (it && queueTags.isNotEmpty()) {
-                queueTags.forEach {
-                    Contentsquare.send(it)
+        ProcessLifecycleOwner.get().lifecycleScope.launch(Dispatchers.IO) {
+            ProcessLifecycleOwner.get().repeatOnLifecycle(Lifecycle.State.CREATED) {
+                consentManager.observeVendor(Vendors.Content_Square).collectLatest {
+                    if (it && queueTags.isNotEmpty()) {
+                        queueTags.forEach {
+                            Contentsquare.send(it)
+                        }
+                        queueTags.clear()
+                    }
                 }
-                queueTags.clear()
             }
         }
     }
@@ -45,7 +57,7 @@ class ContentSquareTagManager {
         itmOrderValue: String,
         itmOrderId: String
     ) {
-        if (DidomiFeatureFlipping.contentSquareEnabled) {
+        if (consentManager.checkVendor(Vendors.Content_Square)) {
             tagDebug.addTag("Order recap" to "Price: $price - Order number: $orderNumber")
             Contentsquare.send(Transaction.builder(price, Currencies.EUR).id(orderNumber).build())
 

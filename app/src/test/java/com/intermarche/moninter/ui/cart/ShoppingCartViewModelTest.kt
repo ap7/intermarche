@@ -29,6 +29,7 @@ import com.intermarche.moninter.domain.store.storeFixtureLegacy
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
@@ -258,10 +259,12 @@ class ShoppingCartViewModelTest {
             viewModel.singleEvent.test {
                 viewModel.refreshCarts()
 
-                assertEquals(
-                    ShoppingCartViewModel.SingleEvent.ToastOnlinePaymentOnly,
-                    awaitItem()
-                )
+                (awaitItem() as ShoppingCartViewModel.SingleEvent.Toast).let {
+                    assertEquals(
+                        R.string.shopping_cart_payment_online_message,
+                        (it.message as LabelHolder.StringResData).resId
+                    )
+                }
             }
         }
 
@@ -289,10 +292,12 @@ class ShoppingCartViewModelTest {
             // When
             viewModel.refreshCarts()
 
-            assertEquals(
-                ShoppingCartViewModel.SingleEvent.ToastSubstitutionEnabled,
-                awaitItem()
-            )
+            (awaitItem() as ShoppingCartViewModel.SingleEvent.Toast).let {
+                assertEquals(
+                    R.string.shopping_cart_substion_enable_message,
+                    (it.message as LabelHolder.StringResData).resId
+                )
+            }
         }
     }
 

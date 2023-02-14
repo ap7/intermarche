@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.cart
 
 import androidx.annotation.StringRes
+import androidx.compose.material3.SnackbarDuration
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -98,13 +99,14 @@ class ShoppingCartViewModel(
     private var deliveryConflictToFix: DeliveryActivity.DeliveryError? = null
 
     sealed class SingleEvent {
-        object ToastOnlinePaymentOnly : SingleEvent()
-        object ToastSubstitutionEnabled : SingleEvent()
-        data class ToastAlmostFreeShipping(val remainingAmount: Double) : SingleEvent()
+        data class Toast(
+            val message: LabelHolder,
+            @StringRes val actionLabel: Int? = null,
+            val action: (() -> Unit)? = null,
+            val duration: SnackbarDuration = SnackbarDuration.Long
+        ) : SingleEvent()
+
         data class ToastCommonError(val throwable: Throwable) : SingleEvent()
-        data class ToastMessage(val resId: Int) : SingleEvent()
-        data class ToastCancelDeletion(val deletedItems: List<Pair<Product, Int>>) : SingleEvent()
-        data class ToastPositive(@StringRes val message: Int) : SingleEvent()
         data class ShowProductsCountExceededDialog(val exceeded: Int) : SingleEvent()
         data class ShowBusinessErrorDialog(val titleRes: Int, val message: LabelHolder) :
             SingleEvent()
@@ -128,6 +130,7 @@ class ShoppingCartViewModel(
             val noItm: Boolean,
             val showAlcoholWarning: Boolean
         ) : SingleEvent()
+        object GoToSubstitution : SingleEvent()
     }
 
     private val _singleEvent = MutableSharedFlow<SingleEvent>()
@@ -212,13 +215,34 @@ class ShoppingCartViewModel(
         tensionCartViewModel.onNewCartsInfo(carts)
 
         if (carts.hasMkp()) {
-            _singleEvent.emit(SingleEvent.ToastOnlinePaymentOnly)
+            _singleEvent.emit(
+                SingleEvent.Toast(
+                    message = stringRes(R.string.shopping_cart_payment_online_message),
+                    actionLabel = R.string.ok,
+                    duration = SnackbarDuration.Indefinite,
+                    action = null
+                )
+            )
         } else freeShippingConditionUseCase.getAmountRemainingForFreeShipping()?.let {
-            _singleEvent.emit(SingleEvent.ToastAlmostFreeShipping(it))
+            _singleEvent.emit(
+                SingleEvent.Toast(
+                    message = stringRes(
+                        R.string.shopping_cart_freeshipping_message,
+                        PriceFormatter.itmPriceFormat(price = it)
+                    )
+                )
+            )
         } ?: if (carts.getITMCart()?.acceptsSubstitution == true &&
             shouldShowAlertUserSubstitution()
         ) {
-            _singleEvent.emit(SingleEvent.ToastSubstitutionEnabled)
+            _singleEvent.emit(
+                SingleEvent.Toast(
+                    message = stringRes(R.string.shopping_cart_substion_enable_message),
+                    actionLabel = R.string.modify,
+                    action = ::onClickChangeSubstitution
+                )
+            )
+            updateAlertUserSubstitutionTimesCount()
         }
     }
 
@@ -494,7 +518,17 @@ class ShoppingCartViewModel(
             )
             syncCarts()
         }.onSuccess {
-            _singleEvent.emit(SingleEvent.ToastCancelDeletion(deletedItems = undoRemove))
+            _singleEvent.emit(
+                SingleEvent.Toast(
+                    message = stringRes(
+                        if (undoRemove.size > 1)
+                            R.string.shopping_cart_cancel_deletion_message_list
+                        else R.string.shopping_cart_cancel_deletion_message
+                    ),
+                    actionLabel = R.string.shopping_cart_cancel_deletion_action,
+                    action = { addListOfProductToCart(undoRemove) }
+                )
+            )
         }.onFailure {
             _singleEvent.emit(SingleEvent.ToastCommonError(it))
         }
@@ -531,6 +565,10 @@ class ShoppingCartViewModel(
         _state.update { it.copy(stockChangedItems = null) }
     }
 
+    fun onClickChangeSubstitution() {
+        viewModelScope.launch { _singleEvent.emit(SingleEvent.GoToSubstitution) }
+    }
+
     fun onContinueWithoutServicePromo() {
         _state.update { it.copy(unavailableServicePromoItems = null) }
         validate()
@@ -558,6 +596,22 @@ class ShoppingCartViewModel(
         quantityUpdateUseCase.addToCartNoSync(product, toAddQuantity)
         syncCarts()
         setLoading(false)
+    }
+
+    fun removeFromCart(product: Product, oldQuantity: Int) {
+        viewModelScope.launch(backgroundDispatcher) {
+            setLoading(true)
+            quantityUpdateUseCase.addToCartNoSync(product, -oldQuantity)
+            _singleEvent.emit(
+                SingleEvent.Toast(
+                    message = stringRes(R.string.shopping_cart_cancel_deletion_message),
+                    actionLabel = R.string.shopping_cart_cancel_deletion_action,
+                    action = { addToCart(product, oldQuantity) }
+                )
+            )
+            syncCarts()
+            setLoading(false)
+        }
     }
 
     private fun getBasketType(carts: FilledSynchronizedItems): TagManager.BasketType {
@@ -665,10 +719,12 @@ class ShoppingCartViewModel(
                     ) {
                         deliveryConflictToFix = null
                         _singleEvent.emit(
-                            SingleEvent.ToastPositive(
-                                if (deliveryError.accessMode == Store.AccessMode.DRIVE24)
-                                    R.string.shopping_cart_fixerror_max_volume_drive24
-                                else R.string.shopping_cart_fixerror_max_volume_shipping
+                            SingleEvent.Toast(
+                                message = stringRes(
+                                    if (deliveryError.accessMode == Store.AccessMode.DRIVE24)
+                                        R.string.shopping_cart_fixerror_max_volume_drive24
+                                    else R.string.shopping_cart_fixerror_max_volume_shipping
+                                )
                             )
                         )
                     }
@@ -687,9 +743,8 @@ class ShoppingCartViewModel(
 
         if (resultCode == DeliveryMethodsActivity.CUMBERSOME_DELETION_RESULT_CODE) {
             _singleEvent.emit(
-                SingleEvent.ToastMessage(
-                    resId =
-                    R.string.shopping_cart_cumbersome_products_deleted
+                SingleEvent.Toast(
+                    message = stringRes(R.string.shopping_cart_cumbersome_products_deleted)
                 )
             )
         } else if (resultCode == DeliveryMethodsActivity.DELETE_CLOSED_RAYON_RESULT_CODE &&
@@ -814,10 +869,6 @@ interface ShouldLogoutListener {
 }
 
 const val NUMBER_OF_SUBSTITUTION_ALERT_TIMES_MAX = 3
-
-enum class SNACK_BAR_INFO_CART {
-    ONLINE_PAYMENT_ONLY, SUBSTITUION_DEFAULT_ENABLED
-}
 
 @Suppress("LongParameterList")
 class ShoppingCartViewModelFactory(

@@ -375,35 +375,38 @@ abstract class BaseActivity(
     private fun manageOnAddToCartAdditionalEvents() {
         lifecycleScope.launch {
             repeatOnLifecycle(STARTED) {
-                highlightUtils.displayOnAddToCart.flowOn(Dispatchers.IO).collect { event ->
-                    when (event) {
-                        is ActionOnAddToCart.PushUserToConnect -> displaySnackbar(
-                            string.alert_to_connect_add_to_cart
+                highlightUtils.displayOnAddToCart.flowOn(Dispatchers.IO)
+                    .collect(::handleOnAddToCartAdditionalEvents)
+            }
+        }
+    }
+
+    protected open suspend fun handleOnAddToCartAdditionalEvents(event: ActionOnAddToCart) {
+        when (event) {
+            is ActionOnAddToCart.PushUserToConnect -> displaySnackbar(
+                string.alert_to_connect_add_to_cart
+            )
+            is ActionOnAddToCart.PushUserToCompleteAccount -> {
+                tagManager.tagScreenAccountCompletionFlowLauncherPopup()
+                dialog = showAlertDialog {
+                    setTitle(string.add_to_cart_account_completion_title)
+                    setMessage(string.add_to_cart_account_completion_message)
+                    setPositiveButton(
+                        string.add_to_cart_account_completion_positive_CTA
+                    ) { dialog, _ ->
+                        tagManager.tagInteractionAccountCompletionFlowLauncherPopup(
+                            false
                         )
-                        is ActionOnAddToCart.PushUserToCompleteAccount -> {
-                            tagManager.tagScreenAccountCompletionFlowLauncherPopup()
-                            dialog = showAlertDialog {
-                                setTitle(string.add_to_cart_account_completion_title)
-                                setMessage(string.add_to_cart_account_completion_message)
-                                setPositiveButton(
-                                    string.add_to_cart_account_completion_positive_CTA
-                                ) { dialog, _ ->
-                                    tagManager.tagInteractionAccountCompletionFlowLauncherPopup(
-                                        false
-                                    )
-                                    accountCompletionActivityLauncher.launch(
-                                        AccountCompletionActivity.createIntent(this@BaseActivity)
-                                    )
-                                    dialog.dismiss()
-                                }
-                                setNegativeButton(string.close_dialog) { dialog, _ ->
-                                    tagManager.tagInteractionAccountCompletionFlowLauncherPopup(
-                                        true
-                                    )
-                                    dialog.dismiss()
-                                }
-                            }
-                        }
+                        accountCompletionActivityLauncher.launch(
+                            AccountCompletionActivity.createIntent(this@BaseActivity)
+                        )
+                        dialog.dismiss()
+                    }
+                    setNegativeButton(string.close_dialog) { dialog, _ ->
+                        tagManager.tagInteractionAccountCompletionFlowLauncherPopup(
+                            true
+                        )
+                        dialog.dismiss()
                     }
                 }
             }

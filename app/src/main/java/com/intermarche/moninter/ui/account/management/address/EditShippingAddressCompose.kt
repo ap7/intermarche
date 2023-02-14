@@ -17,8 +17,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -52,7 +50,7 @@ import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarSearch
 import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
-import com.intermarche.moninter.ui.utils.CollectMessagesForGenericSnackbar
+import com.intermarche.moninter.ui.utils.ItmSnackbarHost
 import com.intermarche.moninter.ui.utils.SnackBarComposeDataHolder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
@@ -83,13 +81,7 @@ fun EditShippingAddressCompose(
     addressFreeEntryViewModel: AddressFreeEntryViewModel
 ) {
     val scope = rememberCoroutineScope()
-    val snackbarHostState = remember { SnackbarHostState() }
     val bringCommentIntoViewRequester = remember { BringIntoViewRequester() }
-
-    CollectMessagesForGenericSnackbar(
-        snackbarData = snackbarData,
-        snackbarHostState = snackbarHostState
-    )
 
     state.apply {
         if (suggestions != null) {
@@ -107,7 +99,7 @@ fun EditShippingAddressCompose(
             topBar = {
                 TopAppBarBack(titleRes = R.string.shipping_addresses_title, onBack = onClickBack)
             },
-            snackbarHost = { SnackbarHost(snackbarHostState) },
+            snackbarHost = { ItmSnackbarHost(snackbarData) },
             modifier = Modifier.fillMaxSize()
         ) {
             Column(

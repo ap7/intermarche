@@ -84,7 +84,10 @@ import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 import com.intermarche.moninter.ui.product.productcell.CartCellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
+import com.intermarche.moninter.ui.utils.ItmSnackbarHost
+import com.intermarche.moninter.ui.utils.SnackBarComposeDataHolder
 import kotlin.math.min
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
 @Composable
@@ -114,6 +117,7 @@ private fun ShoppingCartDialogs(
 @Composable
 fun ShoppingCartScreen(
     viewModel: ShoppingCartViewModel,
+    snackbarData: Flow<SnackBarComposeDataHolder>,
     state: ShoppingCartUiState,
     footerAction: () -> Unit,
     onExceededItemsViewed: () -> Unit,
@@ -148,6 +152,7 @@ fun ShoppingCartScreen(
                     onClickAction = onClickSearch
                 )
             },
+            snackbarHost = { ItmSnackbarHost(snackbarData, Modifier.padding(bottom = 72.dp)) },
             scaffoldState = bottomSheetScaffoldState,
             sheetPeekHeight = if (state.eCommerceAvailable && state.carts.isNotEmpty()) 72.dp else 0.dp,
             sheetBackgroundColor = ItmColors.grey50,

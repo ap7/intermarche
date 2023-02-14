@@ -25,12 +25,10 @@ import androidx.compose.material.TabRow
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.TabRowDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -75,7 +73,6 @@ import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 import com.intermarche.moninter.ui.designsystem.utils.OnBottomReached
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
-import com.intermarche.moninter.ui.utils.CollectMessagesForGenericSnackbar
 import com.intermarche.moninter.ui.utils.ItmSnackbarHost
 import kotlinx.coroutines.launch
 
@@ -91,14 +88,10 @@ fun CustomOffersScreen(
     val customOffersState = viewModel.customOffers.collectAsState()
     val favCustomOffersState = viewModel.customFavOffers.collectAsState()
 
-    val snackbarHostState = remember { SnackbarHostState() }
-
     Scaffold(
         modifier = Modifier,
-        snackbarHost = { ItmSnackbarHost(snackbarHostState) }
-
+        snackbarHost = { ItmSnackbarHost(viewModel.wordingFeedback) }
     ) {
-        CollectMessagesForGenericSnackbar(viewModel.wordingFeedback, snackbarHostState)
         CustomOffersPager(
             customOffersState.value,
             favCustomOffersState.value,

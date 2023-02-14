@@ -7,14 +7,15 @@ import android.os.Bundle
 import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.lifecycleScope
-import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
+import com.intermarche.moninter.domain.onboarding.ActionOnAddToCart
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -64,11 +65,10 @@ import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
 import com.intermarche.moninter.ui.substitution.SubstitutionActivity
+import com.intermarche.moninter.ui.utils.SnackBarComposeDataHolder
+import com.intermarche.moninter.ui.utils.asString
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.ui.utils.toCharSequence
-import com.intermarche.moninter.utils.PriceFormatter
-import com.intermarche.moninter.utils.SnackbarType
-import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -80,6 +80,7 @@ import io.reactivex.rxkotlin.plusAssign
 import java.util.Locale
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import timber.log.Timber
@@ -138,61 +139,27 @@ class ShoppingCartActivity :
         initComposeView()
     }
 
+    private val snackbarMessages = MutableSharedFlow<SnackBarComposeDataHolder>()
+
     @Suppress("ComplexMethod", "LongMethod")
-    private fun handleSingleEvents(singleEvent: ShoppingCartViewModel.SingleEvent) {
+    private suspend fun handleSingleEvents(singleEvent: ShoppingCartViewModel.SingleEvent) {
         when (singleEvent) {
-            ShoppingCartViewModel.SingleEvent.ToastOnlinePaymentOnly ->
-                displaySnackbar(
-                    messageRes = R.string.shopping_cart_payment_online_message,
-                    actionLabelRes = R.string.ok,
-                    duration = Snackbar.LENGTH_INDEFINITE,
-                    snackbarType = SnackbarType.NORMAL,
-                    view = getSnackBarContainer()
-                ) {}
-            ShoppingCartViewModel.SingleEvent.ToastSubstitutionEnabled -> {
-                displaySnackbar(
-                    messageRes = R.string.shopping_cart_substion_enable_message,
-                    actionLabelRes = R.string.modify,
-                    duration = 3000,
-                    snackbarType = SnackbarType.ERROR,
-                    view = getSnackBarContainer(),
-                ) { onSubstitutionClicked() }
-                viewModel.updateAlertUserSubstitutionTimesCount()
+            is ShoppingCartViewModel.SingleEvent.Toast -> {
+                snackbarMessages.emit(
+                    SnackBarComposeDataHolder(
+                        message = singleEvent.message.asString(this),
+                        actionLabel = singleEvent.actionLabel?.let { getString(it) },
+                        duration = singleEvent.duration,
+                        action = singleEvent.action
+                    )
+                )
             }
-            is ShoppingCartViewModel.SingleEvent.ToastAlmostFreeShipping ->
-                displaySnackbar(
-                    messageString = getString(
-                        R.string.shopping_cart_freeshipping_message,
-                        PriceFormatter.itmPriceFormat(price = singleEvent.remainingAmount)
-                    ),
-                    duration = Snackbar.LENGTH_LONG,
-                    view = getSnackBarContainer()
-                )
             is ShoppingCartViewModel.SingleEvent.ToastCommonError ->
-                displayCommonError(singleEvent.throwable)
-            is ShoppingCartViewModel.SingleEvent.ToastMessage ->
-                displaySnackbar(
-                    view = getSnackBarContainer(),
-                    messageRes = singleEvent.resId,
-                    duration = Snackbar.LENGTH_LONG
-                )
-            is ShoppingCartViewModel.SingleEvent.ToastCancelDeletion ->
-                displaySnackbar(
-                    view = getSnackBarContainer(),
-                    messageRes = if (singleEvent.deletedItems.size > 1)
-                        R.string.shopping_cart_cancel_deletion_message_list
-                    else R.string.shopping_cart_cancel_deletion_message,
-                    actionLabelRes = R.string.shopping_cart_cancel_deletion_action,
-                    duration = Snackbar.LENGTH_LONG
-                ) { _ ->
-                    viewModel.addListOfProductToCart(singleEvent.deletedItems)
-                }
-            is ShoppingCartViewModel.SingleEvent.ToastPositive ->
-                displaySnackbar(
-                    view = getSnackBarContainer(),
-                    messageRes = singleEvent.message,
-                    duration = Snackbar.LENGTH_LONG,
-                    snackbarType = SnackbarType.POSITIVE
+                snackbarMessages.emit(
+                    SnackBarComposeDataHolder(
+                        message = singleEvent.throwable.toCommonErrorString(resources),
+                        duration = SnackbarDuration.Short,
+                    )
                 )
             is ShoppingCartViewModel.SingleEvent.ShowProductsCountExceededDialog ->
                 showAddProductLimitationDialog(
@@ -237,6 +204,8 @@ class ShoppingCartActivity :
                     singleEvent.noItm,
                     singleEvent.showAlcoholWarning
                 )
+            is ShoppingCartViewModel.SingleEvent.GoToSubstitution ->
+                goTo(SubstitutionActivity.createIntent(this))
         }
     }
 
@@ -249,14 +218,24 @@ class ShoppingCartActivity :
         checkPaymentError(intent)
     }
 
+    override suspend fun handleOnAddToCartAdditionalEvents(event: ActionOnAddToCart) {
+        when (event) {
+            is ActionOnAddToCart.PushUserToConnect ->
+                snackbarMessages.emit(
+                    SnackBarComposeDataHolder(
+                        message = getString(R.string.alert_to_connect_add_to_cart)
+                    )
+                )
+            else -> super.handleOnAddToCartAdditionalEvents(event)
+        }
+    }
+
     private fun checkPaymentError(intent: Intent?) {
         intent?.getIntExtra(EXTRA_PAYMENT_ERROR, ERROR_RES_UNAVAILABLE)?.let {
             if (it != ERROR_RES_UNAVAILABLE) {
-                displaySnackbar(
-                    messageRes = it,
-                    duration = Snackbar.LENGTH_LONG,
-                    view = getSnackBarContainer()
-                )
+                lifecycleScope.launch {
+                    snackbarMessages.emit(SnackBarComposeDataHolder(message = getString(it)))
+                }
             }
         }
     }
@@ -293,15 +272,18 @@ class ShoppingCartActivity :
 
     private val replaceProductLauncher = registerForActivityResult(
         RecommendationActivity.ResultContract(
-            isReplaceScope = true, screenName = RecommendationScreenTag.CART
+            isReplaceScope = true,
+            screenName = RecommendationScreenTag.CART
         )
     ) { newProduct ->
         newProduct?.let {
-            displaySnackbar(
-                messageRes = R.string.product_replace_success,
-                duration = Snackbar.LENGTH_LONG,
-                view = getSnackBarContainer()
-            )
+            lifecycleScope.launch {
+                snackbarMessages.emit(
+                    SnackBarComposeDataHolder(
+                        message = getString(R.string.product_replace_success)
+                    )
+                )
+            }
         }
     }
 
@@ -312,7 +294,15 @@ class ShoppingCartActivity :
             RESULT_OK ->
                 viewModel.validate()
             else ->
-                showAccountCompletionFailedSnackBar()
+                lifecycleScope.launch {
+                    snackbarMessages.emit(
+                        SnackBarComposeDataHolder(
+                            message = getString(R.string.shopping_cart_account_completion_failed),
+                            actionLabel = getString(R.string.retry),
+                            action = ::startAccountCompletionFlow
+                        )
+                    )
+                }
         }
     }
 
@@ -376,15 +366,6 @@ class ShoppingCartActivity :
         }
     }
 
-    private fun showAccountCompletionFailedSnackBar() {
-        displaySnackbar(
-            view = getSnackBarContainer(),
-            messageRes = R.string.shopping_cart_account_completion_failed,
-            actionLabelRes = R.string.retry,
-            duration = Snackbar.LENGTH_LONG
-        ) { startAccountCompletionFlow() }
-    }
-
     internal fun showProductCategory(productCategory: ProductCategory) {
         goTo(ProductShelvesActivity.createIntent(this, productCategory))
     }
@@ -410,25 +391,9 @@ class ShoppingCartActivity :
     ) {
         tagManager.tagAddToCart(product, newQuantity, oldQuantity)
         if (newQuantity == 0) {
-            cancellableRemoveFromShoppingCart(product, oldQuantity)
+            viewModel.removeFromCart(product, oldQuantity)
         } else {
             viewModel.addToCart(product, newQuantity - oldQuantity)
-        }
-    }
-
-    internal fun cancellableRemoveFromShoppingCart(
-        product: Product,
-        oldQuantity: Int
-    ) {
-        viewModel.addToCart(product, -oldQuantity)
-        displaySnackbar(
-            view = getSnackBarContainer(),
-            messageRes = R.string.shopping_cart_cancel_deletion_message,
-            actionLabelRes = R.string.shopping_cart_cancel_deletion_action,
-            duration = Snackbar.LENGTH_LONG
-        ) {
-            viewModel.addToCart(product, oldQuantity)
-            tagManager.sendRemoveFromCartECom(product, oldQuantity)
         }
     }
 
@@ -437,7 +402,7 @@ class ShoppingCartActivity :
  * *********************************************/
 
     internal fun onDeleteProduct(shoppingCartItem: ShoppingCart.Item) {
-        cancellableRemoveFromShoppingCart(
+        viewModel.removeFromCart(
             shoppingCartItem.product,
             shoppingCartItem.quantityIncrementCount
         )
@@ -502,10 +467,6 @@ class ShoppingCartActivity :
         checkoutLauncher.launch(nextStepIntent)
     }
 
-    internal fun onSubstitutionClicked() {
-        goTo(SubstitutionActivity.createIntent(this))
-    }
-
     internal fun onCommentClicked(shoppingCartItem: ShoppingCart.Item) {
         startActivity(CartItemCommentActivity.createIntent(this, shoppingCartItem))
     }
@@ -513,15 +474,6 @@ class ShoppingCartActivity :
     private fun startAccountCompletionFlow() {
         accountCompletionActivityLauncher.launch(
             AccountCompletionActivity.createIntent(this)
-        )
-    }
-
-    private fun displayCommonError(throwable: Throwable) {
-        val message = throwable.toCommonErrorString(resources)
-        displaySnackbar(
-            view = getSnackBarContainer(),
-            messageString = message,
-            duration = Snackbar.LENGTH_SHORT
         )
     }
 
@@ -600,6 +552,7 @@ class ShoppingCartActivity :
                 val state = viewModel.state.collectAsState()
                 ShoppingCartScreen(
                     viewModel = viewModel,
+                    snackbarData = snackbarMessages,
                     state = state.value,
                     footerAction = viewModel::onClickValidate,
                     onExceededItemsViewed = viewModel::onExceededItemsViewed,
@@ -609,7 +562,7 @@ class ShoppingCartActivity :
                     onStockChangedViewed = viewModel::onStockChangedViewed,
                     //
                     onClickGoToProductCategory = ::showProductCategory,
-                    onClickChangeSubstitution = ::onSubstitutionClicked,
+                    onClickChangeSubstitution = viewModel::onClickChangeSubstitution,
                     onClickFidelityIncentive = ::showFidelityIncentiveDialog,
                     onClickDeleteAllUnavailableItems = viewModel::onDeleteUnavailableItems,
 

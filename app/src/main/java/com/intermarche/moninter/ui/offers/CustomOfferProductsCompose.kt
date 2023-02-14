@@ -18,12 +18,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.livedata.observeAsState
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -47,7 +45,6 @@ import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.utils.CollectMessagesForGenericSnackbar
 import com.intermarche.moninter.ui.utils.ItmSnackbarHost
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -59,13 +56,11 @@ fun CustomOffersProductsScreen(
 ) {
     val customOffer = viewModel.customOffer.observeAsState()
     val products = viewModel.customOfferProducts.collectAsState()
-    val snackbarHostState = remember { SnackbarHostState() }
 
     Scaffold(
         modifier = Modifier,
-        snackbarHost = { ItmSnackbarHost(snackbarHostState) }
+        snackbarHost = { ItmSnackbarHost(viewModel.wordingFeedback) }
     ) { _ ->
-        CollectMessagesForGenericSnackbar(viewModel.wordingFeedback, snackbarHostState)
         when (val productList = products.value) {
             is State.Success -> CustomOffersProductsList(
                 customOffer.value,

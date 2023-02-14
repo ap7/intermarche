@@ -22,8 +22,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -59,13 +57,12 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentMSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle1
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
-import com.intermarche.moninter.ui.designsystem.molecules.ItmSnackBar
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringRes
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
-import com.intermarche.moninter.ui.utils.CollectMessagesForGenericSnackbar
+import com.intermarche.moninter.ui.utils.ItmSnackbarHost
 import com.intermarche.moninter.ui.utils.SnackBarComposeDataHolder
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
@@ -76,13 +73,6 @@ fun ChooseDeliveryModeScreen(
     viewModel: ChooseDeliveryModeViewModel,
     snackbarData: Flow<SnackBarComposeDataHolder>,
 ) {
-
-    val snackbarHostState = remember { SnackbarHostState() }
-    CollectMessagesForGenericSnackbar(
-        snackbarData = snackbarData,
-        snackbarHostState = snackbarHostState
-    )
-
     Scaffold(
         topBar = {
             TopAppBarBack(
@@ -90,7 +80,7 @@ fun ChooseDeliveryModeScreen(
                 titleRes = R.string.delivery_mode_screen_title
             )
         },
-        snackbarHost = { SnackbarHost(snackbarHostState) { ItmSnackBar(it) } },
+        snackbarHost = { ItmSnackbarHost(snackbarData) },
         modifier = Modifier.fillMaxSize()
 
     ) { paddingValues ->

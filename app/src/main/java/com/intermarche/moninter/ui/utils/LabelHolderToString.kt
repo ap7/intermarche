@@ -24,3 +24,5 @@ fun LabelHolder.toCharSequence(context: Context): CharSequence {
             )
     }
 }
+
+fun LabelHolder.asString(context: Context): String = toCharSequence(context).toString()

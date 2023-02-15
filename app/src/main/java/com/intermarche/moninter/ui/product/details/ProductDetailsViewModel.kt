@@ -54,6 +54,7 @@ import com.intermarche.moninter.domain.product.SimilarOffer
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.benefitList
 import com.intermarche.moninter.domain.product.details.BIO_KEY_JSON
+import com.intermarche.moninter.domain.product.details.BaseScoreInnitObject
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductNutrition
@@ -482,19 +483,22 @@ open class ProductDetailsViewModel(
 
         if ((rules != null && rules.addToCart) || productDetails == null) {
             loadDetails()
+            updateScoreInit(product)
         } else {
             setDetails(productDetails)
         }
+    }
 
+    private fun updateScoreInit(baseScoreInnit: BaseScoreInnitObject) {
         scoreInnitViewModel.set(
             Optional(
-                value = product.getScoreInnit()?.let {
+                value = baseScoreInnit.getScoreInnit()?.let {
                     ScoreInnitViewModel(
                         productScoreInnit = it,
-                        scoreInnitType = product.getScoreInnitType(),
+                        scoreInnitType = baseScoreInnit.getScoreInnitType(),
                         explanationInnitClicked = {
                             scoreInnitExplanationClickedObservable.value =
-                                product.getScoreInnitType() == CUSTOM
+                                baseScoreInnit.getScoreInnitType() == CUSTOM
                         },
                         explanationEcoscoreClicked = {
                             ecoScoreExplanationClickedObservable.value = true
@@ -511,7 +515,7 @@ open class ProductDetailsViewModel(
                             goToPreferencesNutritionInnitListingObservable.value = true
                         },
                         goToAdditivesExplanation = {
-                            goToAdditivesExplanationObservable.value = product.getScoreInnit()
+                            goToAdditivesExplanationObservable.value = baseScoreInnit.getScoreInnit()
                         },
                         tagManager = tagManager
                     )
@@ -919,6 +923,7 @@ open class ProductDetailsViewModel(
         isNoAlimentaryLegalMentionVisible.set(productDetails.hasNoAlimentaryLegalMention())
 
         detailsLoadedObservable.postValue(productDetails)
+        updateScoreInit(productDetails)
         productDetails.getScoreInnit()?.let { productScoreInnit ->
             val productInnitLabelsKeys = mutableListOf<Int>()
             if (productDetails.getScoreInnitType() == STANDARD) {

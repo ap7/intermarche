@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.account.tickets.detail
 import android.os.Parcelable
 import androidx.annotation.Keep
 import kotlinx.parcelize.Parcelize
+import org.threeten.bp.LocalDate
 
 @Parcelize
 @Keep
@@ -17,6 +18,8 @@ data class TicketDetail(
     val type: ReceiptType,
     val content: String?,
     val fileName: String,
+    val expirationDate: LocalDate?,
+    val creditAmount: Double?,
 ) : Parcelable
 
 @Keep

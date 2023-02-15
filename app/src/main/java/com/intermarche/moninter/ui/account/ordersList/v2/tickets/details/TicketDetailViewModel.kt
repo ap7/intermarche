@@ -18,7 +18,9 @@ import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.order.local.LocalStorageDelegate
+import com.intermarche.moninter.ui.product.productcell.price
 import com.intermarche.moninter.utils.DateFormatter
+import com.intermarche.moninter.utils.DateFormatter.format
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
 import kotlin.math.absoluteValue
@@ -43,8 +45,6 @@ class TicketsDetailViewModelFactory(
 }
 
 //region Still in tech status, will disappear soon once the API sanitize the input
-private const val REGEX_EXPIRE = "EXPIRE\\s+LE\\s+:\\s+([0-9]{2}\\/{1}[0-9]{2}\\/{1}[0-9]{4})"
-private const val REGEX_AMOUNT = "MONTANT\\s+:\\s+(\\d+,\\d+)"
 private const val REGEX_CLEAN = "(<.*?>)"
 //endregion
 
@@ -103,19 +103,23 @@ class TicketsDetailViewModel(
     }
 
     private fun formatTickets(tickets: List<TicketDetail>) {
-        //region Will be removed in future US
-        val creditRawText = tickets.firstOrNull { it.type == ReceiptType.CREDIT_PURCHASE }
-            ?.content ?: ""
-        val voucherRawText = tickets.firstOrNull { it.type == ReceiptType.VOUCHER }?.content ?: ""
-        val creditExpiration = finExpirationDate(creditRawText)
-        val creditAmount = findAmount(creditRawText).takeUnless { it.isBlank() }?.let {
-            stringRes(R.string.account_ticket_download_entry_credit_amount, listOf(it))
+        val creditTicket = tickets.firstOrNull { it.type == ReceiptType.CREDIT_PURCHASE }
+        val voucherTicket = tickets.firstOrNull { it.type == ReceiptType.VOUCHER }
+        val creditExpiration = creditTicket?.expirationDate?.let { format(it) } ?: ""
+        val creditAmount = creditTicket?.creditAmount?.let {
+            stringRes(
+                R.string.account_ticket_download_entry_credit_amount,
+                PriceFormatter.format(price = it)
+            )
         } ?: stringRes(R.string.account_ticket_download_entry_credit)
-        val voucherExpiration = finExpirationDate(voucherRawText)
-        val voucherAmount = findAmount(voucherRawText).takeUnless { it.isBlank() }?.let {
-            stringRes(R.string.account_ticket_download_entry_voucher_amount, listOf(it))
+
+        val voucherExpiration = voucherTicket?.expirationDate?.let { format(it) } ?: ""
+        val voucherAmount = voucherTicket?.creditAmount?.let {
+            stringRes(
+                R.string.account_ticket_download_entry_voucher_amount,
+                PriceFormatter.format(price = it)
+            )
         } ?: stringRes(R.string.account_ticket_download_entry_voucher)
-        //endregion
 
         val linksUiState = TicketDetailLinksUiState(
             cardReceipt = tickets.any {
@@ -154,20 +158,6 @@ class TicketsDetailViewModel(
             )
         }
     }
-
-    //region Will be removed in future US
-    private fun finExpirationDate(content: String): String {
-        val regex = Regex(REGEX_EXPIRE)
-        val matchResult = regex.find(content)
-        return matchResult?.groupValues?.get(1) ?: ""
-    }
-
-    private fun findAmount(content: String): String {
-        val regex = Regex(REGEX_AMOUNT)
-        val matchResult = regex.find(content)
-        return matchResult?.groupValues?.get(1) ?: ""
-    }
-    //endregion
 
     private fun getReceiptByType(vararg type: ReceiptType) =
         listTickets?.firstOrNull { it.type in type }

@@ -5,6 +5,7 @@ import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.account.tickets.detail.ReceiptType
 import com.intermarche.moninter.domain.account.tickets.detail.TicketDetail
 import com.intermarche.moninter.domain.account.tickets.detail.TicketDetailResponse
+import com.intermarche.moninter.utils.toLocalDate
 
 @Keep
 data class TicketDownloadResponseJson(
@@ -22,6 +23,8 @@ data class ReceiptDetailJson(
     @SerializedName("type") val type: String?,
     @SerializedName("content") val content: String?,
     @SerializedName("fileName") val fileName: String?,
+    @SerializedName("expirationDate") val expirationDate: String?,
+    @SerializedName("creditAmount") val creditAmount: Double?,
 )
 
 fun TicketDetailResponseJson.toDomain() = kotlin.runCatching {
@@ -36,5 +39,7 @@ fun ReceiptDetailJson.toDomain() = kotlin.runCatching {
         ReceiptType.valueOf(type!!),
         content,
         fileName!!,
+        expirationDate?.toLocalDate(),
+        creditAmount
     )
 }.getOrNull()

@@ -35,7 +35,8 @@ interface PlaceSearch {
         val shortName: String,
         val zipCode: String? = null,
         val city: String? = null,
-        val latLon: LatLon?
+        val latLon: LatLon?,
+        val countryCode: String? = null
     ) {
         fun hasValidZipCodeAndCity(): Boolean = !(zipCode.isNullOrBlank() || city.isNullOrBlank())
     }

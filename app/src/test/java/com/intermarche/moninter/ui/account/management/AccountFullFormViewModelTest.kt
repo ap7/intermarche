@@ -5,6 +5,7 @@ import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -51,7 +52,7 @@ class AccountFullFormViewModelTest {
         viewModel = AccountCompletionViewModel(
             mockedAccountService,
             userProfile,
-            form = FullFormModel(null, listOf(), listOf(), tagManager = mock())
+            form = FullFormModel("FRA", listOf(Account.Country("FRA", "France")), listOf(), tagManager = mock())
         )
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accountId"))
     }

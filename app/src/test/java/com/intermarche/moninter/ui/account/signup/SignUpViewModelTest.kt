@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.signup
 
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService.FieldValidationException
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
@@ -41,7 +42,7 @@ class SignUpViewModelTest {
         viewModel = SignUpViewModel(
             mockedAccountService,
             storesManager,
-            FullFormModel(null, listOf(), listOf(), tagManager = mock()),
+            FullFormModel("FRA", listOf(Account.Country("FRA", "France")), listOf(), tagManager = mock()),
             mock(),
             mock(),
             shouldResetSignUpFlow = true,

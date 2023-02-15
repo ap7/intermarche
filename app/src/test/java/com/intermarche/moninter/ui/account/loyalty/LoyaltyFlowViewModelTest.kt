@@ -9,6 +9,7 @@ import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.TosData
 import com.intermarche.moninter.domain.auth.AuthProfile
@@ -92,7 +93,7 @@ class LoyaltyFlowViewModelTest {
         barcodeViewModel =
             BarCodeViewModeSearch(mock(), mock(), mock(), mock())
         verifyLoyaltyCardUseCase = mock()
-        form = FullFormModel(null, listOf(), listOf(), tagManager = mock())
+        form = FullFormModel("FRA", listOf(Account.Country("FRA", "France")), listOf(), tagManager = mock())
         loyaltyRepository = mock()
         given(userProfile.getAccount()).willReturn(account)
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
@@ -136,7 +137,7 @@ class LoyaltyFlowViewModelTest {
         // Given
         given(onlinePreferences.getAccount()).willReturn(onlineAccount)
         given(onlinePreferences.getLoyaltyStore()).willReturn(store)
-        val formModel = FullFormModel(null, listOf(), listOf(), tagManager = mock())
+        val formModel = FullFormModel("FRA", listOf(Account.Country("FRA", "France")), listOf(), tagManager = mock())
         val loyaltyStore = viewModel.observeLoyaltyStore().test()
 
         // When

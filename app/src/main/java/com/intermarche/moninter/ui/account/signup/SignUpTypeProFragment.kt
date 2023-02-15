@@ -27,7 +27,9 @@ import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class SignUpTypeProFragment :
     BasePlacesFragment(),
@@ -164,6 +166,13 @@ class SignUpTypeProFragment :
     override fun onAddressResolved(address: PlaceSearch.Address) {
         viewModel.form.postCode = address.zipCode.orEmpty()
         viewModel.form.city = address.city.orEmpty()
+        lifecycleScope.launch(Dispatchers.IO) {
+            viewModel.form.countries.firstOrNull { it.code == address.countryCode }?.let {
+                withContext(Dispatchers.Main) {
+                    viewModel.form.countryBindable = it.label
+                }
+            }
+        }
     }
 
     private suspend fun collectEvents() {

@@ -47,7 +47,7 @@ class SignUpModule {
     ): SignUpViewModel {
         val form =
             FullFormModel(
-                defaultCountry = defaultCountry,
+                defaultCountryCode = defaultCountry.code,
                 countries = countries,
                 genders = genders,
                 tagManager = tagManager
@@ -77,7 +77,7 @@ class SignUpModule {
     ): LoyaltyFlowViewModel {
         val form =
             FullFormModel(
-                defaultCountry = defaultCountry,
+                defaultCountryCode = defaultCountry.code,
                 countries = countries,
                 genders = genders,
                 tagManager = tagManager
@@ -132,7 +132,7 @@ class SignUpModule {
     ): AccountCompletionViewModel {
         val form =
             FullFormModel(
-                defaultCountry = defaultCountry,
+                defaultCountryCode = defaultCountry.code,
                 countries = countries,
                 genders = genders,
                 tagManager = tagManager

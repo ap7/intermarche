@@ -23,10 +23,9 @@ import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.shared.views.toOpt
 import com.intermarche.moninter.utils.bindable
 import org.threeten.bp.LocalDate
-import timber.log.Timber
 
 class FullFormModel(
-    defaultCountry: Country?,
+    defaultCountryCode: String,
     val countries: List<Country>,
     val genders: List<Gender>,
     val validator: FormValidator = FormValidator(),
@@ -70,7 +69,7 @@ class FullFormModel(
     @get:Bindable
     var loyaltyStoreId: String? by bindable(null, BR.loyaltyStoreId)
 
-    var gender: Account.Gender? = null
+    var gender: Gender? = null
 
     @get:Bindable
     var firstName: String? by bindable(null, BR.firstName)
@@ -115,14 +114,15 @@ class FullFormModel(
     val cityValidator = CityField
 
     var onCountryChanged: ((Country?) -> Unit)? = null
+    val defaultCountry = countries.first { it.code == defaultCountryCode }
 
     @get:Bindable
-    var countryBindable: String? by bindable(defaultCountry?.label, BR.countryBindable) { c ->
-        Timber.e("selectedContry $")
+    var countryBindable: String? by bindable(defaultCountry.label, BR.countryBindable) { c ->
         c?.let {
             if (it.isNotBlank()) {
                 country = countries.first { c2 -> c2.label == it }
                 onCountryChanged?.invoke(country)
+                countriesNameObservable.set(getCountriesNames())
             }
         }
     }

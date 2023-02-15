@@ -301,7 +301,7 @@
                         android:autofillHints="countryName"
                         android:inputType="none"
                         android:text="@={model.form.countryBindable}"
-                        app:simpleItems="@{model.form.countriesNames}" />
+                        app:simpleItems="@{model.form.countriesNameObservable}" />
 
                 </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 

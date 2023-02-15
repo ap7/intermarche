@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
+import androidx.lifecycle.lifecycleScope
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.internal.OnConnectionFailedListener
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
@@ -20,6 +21,9 @@ import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.displaySnackbar
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 abstract class FullFormFragment(val isAccountCompletionFlow: Boolean = false) :
     BasePlacesFragment(),
@@ -116,6 +120,13 @@ abstract class FullFormFragment(val isAccountCompletionFlow: Boolean = false) :
     override fun onAddressResolved(address: PlaceSearch.Address) {
         viewModel.form.postCode = address.zipCode.orEmpty()
         viewModel.form.city = address.city.orEmpty()
+        lifecycleScope.launch(Dispatchers.IO) {
+            viewModel.form.countries.firstOrNull { it.code == address.countryCode }?.let {
+                withContext(Dispatchers.Main) {
+                    viewModel.form.countryBindable = it.label
+                }
+            }
+        }
     }
 
     override val onAddressResolvedListener: OnAddressResolved

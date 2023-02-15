@@ -20,6 +20,7 @@ import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import io.reactivex.Observable
 import java.io.IOException
+import java.util.Locale
 import kotlinx.coroutines.tasks.await
 import timber.log.Timber
 
@@ -177,7 +178,10 @@ class GooglePlaceSearch(
             shortName = getAddressLine(0).orEmpty(),
             zipCode = this.postalCode,
             city = this.locality,
-            LatLon(latitude, longitude)
+            LatLon(latitude, longitude),
+            countryCode = kotlin.runCatching {
+                Locale("", this.countryCode).isO3Country
+            }.getOrNull()
         )
     }
 }

@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_HOME
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
@@ -224,6 +225,8 @@ class HomeViewModel(
     private val _homePromotionSliderState: MutableStateFlow<HomePromotionSliderState> =
         MutableStateFlow(homePromotionSliderEmptyState())
     val homePromotionSliderState: StateFlow<HomePromotionSliderState> = _homePromotionSliderState
+    private val _showAccountIncompleteFlow = MutableSharedFlow<Boolean>()
+    val showAccountIncompleteFlow: SharedFlow<Boolean> = _showAccountIncompleteFlow
 
     private var fetchHomeShopProductListJob: Job? = null
 
@@ -274,12 +277,13 @@ class HomeViewModel(
 
         disposables += Observable.combineLatest(
             shoppingCart.observeItems(CartType.ALL).distinctUntilChanged(),
-            onlinePreferences.observeAccount().map { it.isPresent }.distinctUntilChanged()
-        ) { items, isUserConnect ->
-            Pair(items, isUserConnect)
+            onlinePreferences.observeAccount().distinctUntilChanged()
+        ) { items, account ->
+            Pair(items, account)
         }.subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({
+                val account = it.second.value
                 _homePromotionSliderState.update { state ->
                     state.copy(
                         productList = state.productList.map {
@@ -291,8 +295,13 @@ class HomeViewModel(
                                 resources = androidResources
                             )
                         },
-                        isAddToShoListAllowed = it.second
+                        isAddToShoListAllowed = account != null
                     )
+                }
+                viewModelScope.launch {
+                    if (account?.type == Account.ProfileType.INCOMPLETE) {
+                        _showAccountIncompleteFlow.emit(true)
+                    }
                 }
             }, {
             })

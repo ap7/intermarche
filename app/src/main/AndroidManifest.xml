@@ -769,6 +769,10 @@
             android:screenOrientation="sensorPortrait"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".ui.account.management.socialAccount.SocialAccountCompletionActivity"
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.Callback" />
+        <activity
             android:name=".ui.recommendation.RecommendationActivity"
             android:label="@string/recommendation_label"
             android:screenOrientation="sensorPortrait" />

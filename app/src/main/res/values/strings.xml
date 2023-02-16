@@ -6,6 +6,7 @@
     <string name="add">Ajouter</string>
     <string name="cancel">Annuler</string>
     <string name="common_continue">Continuer</string>
+    <string name="giveup">Abandonner</string>
     <string name="close_dialog">Fermer</string>
     <string name="confirm">Confirmer</string>
     <string name="quitter">Quitter</string>
@@ -1314,6 +1315,10 @@
     <string name="signup_terms_of_service">En créant mon compte, je confirme avoir plus de 18 ans et j\'accepte &lt;a
         href="https://www.intermarche.com/informations-legales/mentions-legales">les conditions générales d\'utilisation&lt;/a> du service.</string>
 
+    <string name="signup_account_incomplete_back_popup_title">Voulez-vous vraiment quitter la création de compte ?</string>
+    <string name="signup_account_incomplete_back_popup_message">Vous allez perdre les informations saisies.</string>
+    <string name="signup_account_incomplete_completion_popup_title">Votre compte est en cours de création.</string>
+    <string name="signup_account_incomplete_completion_popup_message">Souhaitez-vous poursuivre votre création de compte ?</string>
     <string name="signup_account_creation_with_google">avec Google</string>
     <string name="signup_account_creation_header">Créez votre compte en moins de 2 minutes\u00a0! Choisissez d’abord vos informations de connexion.</string>
     <string name="signup_action_later">Plus tard</string>

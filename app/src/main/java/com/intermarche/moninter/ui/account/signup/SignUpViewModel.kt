@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.account.UpdateSocialAccountUseCase
 import com.intermarche.moninter.domain.account.asMailInput
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Completable
 import io.reactivex.Maybe
 import kotlinx.coroutines.CoroutineDispatcher
@@ -38,10 +39,15 @@ class SignUpViewModel(
     private val _singleEvent = MutableSharedFlow<SingleEvent>()
     val singleEvent: SharedFlow<SingleEvent> = _singleEvent
 
+    private val _prefillAddress = MutableSharedFlow<String>(replay = 1)
+    val prefillAddress: SharedFlow<String> = _prefillAddress
+
     val isProgressButtonEnabledWithStyle = ObservableBoolean(false)
     var isSocialAccountCompletion = false
 
     override val isCreation: Boolean = true
+
+    val isConnexionWithGoogleEnabled = FeatureFlippingConfig.isSocialLoginGoogleEnabled()
 
     fun observePreferredStore(): Maybe<Store> = storesManager.getStoreOrError()
         .toMaybe()
@@ -65,8 +71,15 @@ class SignUpViewModel(
                         form.email = it.email
                         form.firstName = it.firstName
                         form.lastName = it.lastName
-                        form.birthDate = it.birthDate
-                        form.address = it.address?.address
+                        it.birthDate?.let { date ->
+                            form.birthDate = date
+                        }
+                        it.address?.address?.takeIf { it.isNotBlank() }?.let { address ->
+                            form.address = address
+                            _prefillAddress.emit(address)
+                        }
+                        form.building = it.address?.building
+                        form.sublocality = it.address?.sublocality
                         form.city = it.address?.city
                         form.country = it.address?.country
                         form.postCode = it.address?.zipCode

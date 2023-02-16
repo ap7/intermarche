@@ -6,6 +6,7 @@
     <string name="add">Adicionar</string>
     <string name="cancel">Cancelar</string>
     <string name="common_continue">Continuar</string>
+    <string name="giveup">T_Abandonner</string>
     <string name="close_dialog">Fechar</string>
     <string name="confirm">Confirmar</string>
     <string name="quitter">Sair</string>

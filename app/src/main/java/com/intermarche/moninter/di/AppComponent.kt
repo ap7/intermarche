@@ -71,6 +71,7 @@ import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.S
 import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
+import com.intermarche.moninter.ui.account.management.socialAccount.SocialAccountCompletionActivity
 import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.account.ordersList.InterMarcheOrderListFragment
 import com.intermarche.moninter.ui.account.ordersList.MarketPlaceOrdersListFragment
@@ -272,6 +273,7 @@ interface AppComponent {
     fun inject(fragment: AccountEditShippingAddressRestrictZipcodeFragment)
     fun inject(activity: ProductDetailsActivity)
     fun inject(fragment: ChooseBetweenStoresDialogFragment)
+    fun inject(activity: SocialAccountCompletionActivity)
     fun inject(fragment: AvailableVouchersFragment)
     fun inject(fragment: LoadedVouchersFragment)
     fun inject(fragment: VouchersFiltersFragment)

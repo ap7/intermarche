@@ -6,16 +6,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
@@ -24,9 +19,11 @@ import androidx.navigation.fragment.navArgs
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegate
+import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegateImpl
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
+import com.intermarche.moninter.ui.store.storeLocator.AccountCreationInformationCompose
 import com.intermarche.moninter.ui.store.storeLocator.LocationPermissionDelegate
 import com.intermarche.moninter.ui.store.storeLocator.LocationSettingDelegate
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegate
@@ -39,7 +36,9 @@ import javax.inject.Inject
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
-class StoreLocatorSearchAddressFragment : BaseFragment() {
+class StoreLocatorSearchAddressFragment :
+    BaseFragment(),
+    SocialAccountSignoutDelegate by SocialAccountSignoutDelegateImpl() {
 
     companion object {
         fun newInstance() = StoreLocatorSearchAddressFragment()
@@ -96,27 +95,16 @@ class StoreLocatorSearchAddressFragment : BaseFragment() {
                             .fillMaxSize()
                     ) {
                         if (searchDelegate.isSocialAccountCompletionFlow()) {
-                            Box(
-                                modifier = Modifier.fillMaxWidth()
-                                    .background(ItmColors.white)
-                            ) {
-                                TextContentMR(
-                                    labelString = stringResource(
-                                        R.string.store_locator_search_account_incomplete_information
-                                    ),
-                                    modifier = Modifier.padding(
-                                        top = 16.dp, bottom = 0.dp,
-                                        start = 16.dp, end = 16.dp
-                                    )
-                                )
-                            }
+                            AccountCreationInformationCompose()
                         }
                         val uiState = viewModel.addressSearchState.collectAsState()
                         StoreLocatorSearchAddressScreenCompose(
                             uiState = uiState.value,
                             onSearchTextChanged = { viewModel.updateSearchAddress(it) },
                             onNavigateBack = {
-                                navigateBackWithNavControllerOrCloseHostActivity()
+                                if (searchDelegate.isSocialAccountCompletionFlow()) {
+                                    handleSocialAccountSignOutPopup(requireActivity(), true)
+                                } else navigateBackWithNavControllerOrCloseHostActivity()
                             },
                             onQuerySelected = {
                                 searchDelegate.resetFilters()

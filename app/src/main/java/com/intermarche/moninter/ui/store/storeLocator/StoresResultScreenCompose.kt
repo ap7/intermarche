@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.store.storeLocator
 
 import android.annotation.SuppressLint
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -60,6 +61,9 @@ fun StoresResultScreenCompose(
                     .fillMaxSize()
                     .padding(it)
             ) {
+                if (isAccountIncompleteFlow) {
+                    AccountCreationInformationCompose()
+                }
                 SearchBarCompose(currentSearchState) {
                     onSearchPressed()
                 }
@@ -77,6 +81,21 @@ fun StoresResultScreenCompose(
             }
         }
     }
+}
+
+@Composable
+fun AccountCreationInformationCompose(modifier: Modifier = Modifier) {
+    TextContentMR(
+        labelString = stringResource(
+            R.string.store_locator_search_account_incomplete_information
+        ),
+        modifier = modifier.fillMaxWidth()
+            .background(ItmColors.white)
+            .padding(
+                top = 16.dp, bottom = 0.dp,
+                start = 16.dp, end = 16.dp
+            )
+    )
 }
 
 @Composable

@@ -20,17 +20,15 @@ class ManageAuthSuccessUseCase(
             }.getOrDefault(false)
             val isAccountIncomplete = account.type == Account.ProfileType.INCOMPLETE
             if (isAccountIncomplete) {
-                if (userHasLocalPdv) {
-                    Action.ShouldCompleteAccount
-                } else Action.ShouldChooseStore(isAccountIncomplete = true)
-            } else if (!userHasLocalPdv) Action.ShouldChooseStore(isAccountIncomplete = false)
+                Action.ShouldShowAccountIncompleteFlow
+            } else if (!userHasLocalPdv) Action.ShouldChooseStore
             else Action.FinishWithSuccess
         }
     }
 
     sealed class Action {
-        data class ShouldChooseStore(val isAccountIncomplete: Boolean) : Action()
-        object ShouldCompleteAccount : Action()
+        object ShouldShowAccountIncompleteFlow : Action()
+        object ShouldChooseStore : Action()
         object FinishWithSuccess : Action()
     }
 }

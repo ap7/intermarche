@@ -14,6 +14,7 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.CommonsLoaderBinding
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity.Companion.CONNECT_WITH_GOOGLE_KEY
+import com.intermarche.moninter.ui.account.management.socialAccount.SocialAccountCompletionActivity
 import com.intermarche.moninter.ui.shared.viewmodel.LoaderAutobindedViewModel
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.injector
@@ -38,6 +39,10 @@ class SignInDialog : DialogFragment() {
         when (it.resultCode) {
             Activity.RESULT_CANCELED -> dismiss()
             Activity.RESULT_OK -> {
+                val isSocialLoginSuccess = it?.data?.hasExtra(
+                    SocialAccountCompletionActivity.FINISH_SOCIAL_ACCOUNT_COMPLETION_SUCCESS
+                ) == true
+                callbacks?.onLoginSuccessForFreshVisitor(isSocialLoginSuccess)
                 callbacks?.onSignInSuccess()
                 dismiss()
             }
@@ -90,7 +95,8 @@ class SignInDialog : DialogFragment() {
     }
 
     interface Callbacks {
-        fun onSignInSuccess()
+        fun onLoginSuccessForFreshVisitor(showAccountCreationSnackbar: Boolean) = Unit
+        fun onSignInSuccess() = Unit
         fun onSignInFailure()
     }
 }

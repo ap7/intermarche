@@ -13,7 +13,8 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.ItmConnectViewModel.SingleEvent.LaunchChromeCustomTabFromIntent
-import com.intermarche.moninter.ui.account.signup.SignUpTypeActivity
+import com.intermarche.moninter.ui.account.management.socialAccount.SocialAccountCompletionActivity
+import com.intermarche.moninter.ui.account.management.socialAccount.SocialAccountCompletionActivity.Companion.FINISH_SOCIAL_ACCOUNT_COMPLETION_SUCCESS
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
@@ -55,6 +56,27 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
     private val storeLocatorActivityResultLauncher =
         registerForActivityResult(StoreLocatorActivityResultContract()) {
             onRedirection(ItmConnectViewModel.SingleEvent.FinishWithSuccess)
+        }
+
+    private val accountIncompleteFlowResultLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            when (it.resultCode) {
+                RESULT_OK -> {
+                    setResult(
+                        RESULT_OK,
+                        Intent()
+                            .putExtra(
+                                FINISH_SOCIAL_ACCOUNT_COMPLETION_SUCCESS,
+                                FINISH_SOCIAL_ACCOUNT_COMPLETION_SUCCESS
+                            )
+                    )
+                    finish()
+                }
+                else -> {
+                    setResult(RESULT_CANCELED)
+                    finish()
+                }
+            }
         }
 
     private val customTabResultLauncher = registerForActivityResult(
@@ -142,28 +164,15 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
                 setResult(RESULT_CANCELED)
                 finish()
             }
-            is ItmConnectViewModel.SingleEvent.FinishAndGoToAccountCompletion -> {
-                goTo(
-                    SignUpTypeActivity.createIntent(
-                        this,
-                        isAccountIncompleteFlow = true
-                    )
+            is ItmConnectViewModel.SingleEvent.GoToAccountIncompleteFlow -> {
+                accountIncompleteFlowResultLauncher.launch(
+                    SocialAccountCompletionActivity.createIntent(this)
                 )
-                finish()
             }
-            is ItmConnectViewModel.SingleEvent.FinishAndGoToStoreLoc -> {
-                if (redirection.isAccountIncomplete) {
-                    goTo(
-                        StoreLocatorActivityResultContract().createIntent(
-                            this,
-                            StoreLocatorLauncherParams(StoreType.DRIVE, true)
-                        )
-                    )
-                } else {
-                    storeLocatorActivityResultLauncher.launch(
-                        StoreLocatorLauncherParams(StoreType.DRIVE)
-                    )
-                }
+            is ItmConnectViewModel.SingleEvent.GoToStoreLoc -> {
+                storeLocatorActivityResultLauncher.launch(
+                    StoreLocatorLauncherParams(StoreType.DRIVE)
+                )
             }
         }
     }

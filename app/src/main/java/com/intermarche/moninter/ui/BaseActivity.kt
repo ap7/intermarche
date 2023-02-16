@@ -925,7 +925,7 @@ abstract class BaseActivity(
     }
 
     fun logoutSessionEnded(isRestData: Boolean = false) {
-        goTo(SignOutActivity.createIntent(this, isRestData))
+        goTo(SignOutActivity.createIntent(this, isRestData, true))
     }
 
     fun buildAppSettingsNotification() = showAlertDialog {

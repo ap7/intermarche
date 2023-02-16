@@ -21,13 +21,14 @@ import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.ui.BasePlacesFragment
 import com.intermarche.moninter.ui.OnAddressResolved
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
-import com.intermarche.moninter.ui.home.v2.HomeActivity
+import com.intermarche.moninter.ui.account.management.socialAccount.SocialAccountCompletionActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -45,13 +46,15 @@ class SignUpTypeProFragment :
     }
 
     private fun onSuccessValidation() {
-        activity?.setResult(Activity.RESULT_OK)
-        requireActivity().finish()
         if (viewModel.isSocialAccountCompletion) {
             requireActivity().goTo(
-                HomeActivity.createIntent(requireActivity(), showAccountCreationConfirmation = true)
+                SocialAccountCompletionActivity.finishSocialAccountCompletion(
+                    requireActivity(),
+                    true
+                )
             )
         } else {
+            activity?.setResult(Activity.RESULT_OK)
             goTo(
                 EmailActivationActivity.createFirstStepIntent(
                     requireActivity(),
@@ -60,6 +63,7 @@ class SignUpTypeProFragment :
                 SHOW_EMAIL_ACTIVATION_PRO
             )
         }
+        requireActivity().finish()
     }
 
     private var alertDialog: AlertDialog? = null
@@ -88,11 +92,7 @@ class SignUpTypeProFragment :
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         viewModel.liveLinkClick.observe(viewLifecycleOwner) { activity?.openCustomTab(it) }
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                collectEvents()
-            }
-        }
+        collectEvents()
     }
 
     override fun onAttach(context: Context) {
@@ -175,10 +175,21 @@ class SignUpTypeProFragment :
         }
     }
 
-    private suspend fun collectEvents() {
-        viewModel.singleEvent.collect {
-            handleNewActivationMailResponseEvent(requireActivity(), it) {
-                viewModel.requestNewActivationLink()
+    private fun collectEvents() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                viewModel.prefillAddress.collectLatest {
+                    getAutoCompleteAddress()?.setText(it)
+                }
+            }
+        }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                viewModel.singleEvent.collectLatest {
+                    handleNewActivationMailResponseEvent(requireActivity(), it) {
+                        viewModel.requestNewActivationLink()
+                    }
+                }
             }
         }
     }

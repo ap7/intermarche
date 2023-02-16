@@ -55,6 +55,7 @@ import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.EmailActivationService
 import com.intermarche.moninter.domain.account.GetOptInsUseCase
 import com.intermarche.moninter.domain.account.ManageAuthSuccessUseCase
+import com.intermarche.moninter.domain.account.ManageIncompleteAccountUseCase
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
 import com.intermarche.moninter.domain.account.ResetPasswordUseCase
 import com.intermarche.moninter.domain.account.SignOutUseCase
@@ -207,6 +208,7 @@ import com.intermarche.moninter.ui.account.management.smartconso.onboarding.Smar
 import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireViewModelFactory
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoOptinViewModelFactory
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModelFactory
+import com.intermarche.moninter.ui.account.management.socialAccount.SocialAccountCompletionViewModelFactory
 import com.intermarche.moninter.ui.account.ordersList.MarketPlaceOrdersListFragmentViewModelFactory
 import com.intermarche.moninter.ui.account.ordersList.v2.itm.OrdersHistoryViewModelFactory
 import com.intermarche.moninter.ui.account.ordersList.v2.mkp.MkpHistoryViewModelFactory
@@ -2209,4 +2211,11 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideContentSquareTagManager(consentManger: ConsentManager) =
         ContentSquareTagManager(consentManger)
+
+    @Provides
+    fun provideSocialAccountCompletionViewModelFactory(
+        manageIncompleteAccountUseCase: ManageIncompleteAccountUseCase
+    ): SocialAccountCompletionViewModelFactory = SocialAccountCompletionViewModelFactory(
+        manageIncompleteAccountUseCase
+    )
 }

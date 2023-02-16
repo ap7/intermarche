@@ -11,6 +11,8 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import com.intermarche.moninter.ui.BaseFragment
+import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegate
+import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegateImpl
 import com.intermarche.moninter.ui.account.signup.SignUpTypeActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.utils.ChipsState
@@ -29,7 +31,9 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 
-class StoresMapFragment : BaseFragment() {
+class StoresMapFragment :
+    BaseFragment(),
+    SocialAccountSignoutDelegate by SocialAccountSignoutDelegateImpl() {
 
     private val args by navArgs<StoresMapFragmentArgs>()
 
@@ -52,7 +56,8 @@ class StoresMapFragment : BaseFragment() {
             goTo(
                 SignUpTypeActivity.createIntent(
                     requireActivity(),
-                    isAccountIncompleteFlow = true
+                    isAccountIncompleteFlow = true,
+                    isFromStoreLoc = true
                 )
             )
         } else {
@@ -119,7 +124,11 @@ class StoresMapFragment : BaseFragment() {
                         userHasLocalStore = viewModel.userHasLocalStore(),
                         isAccountIncompleteFlow = searchDelegate.isSocialAccountCompletionFlow(),
                         actions = storesListActionListener,
-                        onBackPressed = { navigateBackWithNavControllerOrCloseHostActivity() },
+                        onBackPressed = {
+                            if (searchDelegate.isSocialAccountCompletionFlow()) {
+                                handleSocialAccountSignOutPopup(requireActivity(), true)
+                            } else navigateBackWithNavControllerOrCloseHostActivity()
+                        },
                         onSearchPressed = {
                             findNavController()
                                 .navigate(

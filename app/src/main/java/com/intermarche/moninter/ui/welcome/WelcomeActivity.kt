@@ -65,17 +65,22 @@ class WelcomeActivity :
     // ================================================
     // Private
     // ================================================
-    private fun goHomeAndFinish() {
-        goTo(HomeActivity.createIntent(this))
+    private fun goHomeAndFinish(showAccountCreationSnackbar: Boolean = false) {
+        goTo(
+            HomeActivity.createIntent(
+                this,
+                showAccountCreationConfirmation = showAccountCreationSnackbar
+            )
+        )
         finish()
     }
 
     // ================================================
     // SignInFragment Callbacks
     // ================================================
-    override fun onSignInSuccess() {
+    override fun onLoginSuccessForFreshVisitor(showAccountCreationSnackbar: Boolean) {
         tagManager.sendSignInSuccess()
-        goHomeAndFinish()
+        goHomeAndFinish(showAccountCreationSnackbar = showAccountCreationSnackbar)
     }
 
     override fun onSignInFailure() {

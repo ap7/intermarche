@@ -70,8 +70,8 @@ class ItmConnectViewModel(
 
     sealed class SingleEvent {
         class LaunchChromeCustomTabFromIntent(val intent: Intent) : SingleEvent()
-        data class FinishAndGoToStoreLoc(val isAccountIncomplete: Boolean) : SingleEvent()
-        object FinishAndGoToAccountCompletion : SingleEvent()
+        object GoToStoreLoc : SingleEvent()
+        object GoToAccountIncompleteFlow : SingleEvent()
         object FinishWithSuccess : SingleEvent()
         object FinishWithFailure : SingleEvent()
         object FinishWithCanceled : SingleEvent()
@@ -296,19 +296,13 @@ class ItmConnectViewModel(
     private suspend fun manageAuthSuccess() {
         withContext(backgroundDispatcher) {
             fetchedAccount?.let {
-                when (val action = manageAuthSuccessUseCase.execute(it)) {
+                when (manageAuthSuccessUseCase.execute(it)) {
                     ManageAuthSuccessUseCase.Action.FinishWithSuccess ->
                         _singleEvent.emit(SingleEvent.FinishWithSuccess)
                     is ManageAuthSuccessUseCase.Action.ShouldChooseStore ->
-                        _singleEvent.emit(
-                            SingleEvent.FinishAndGoToStoreLoc(
-                                action.isAccountIncomplete
-                            )
-                        )
-                    is ManageAuthSuccessUseCase.Action.ShouldCompleteAccount ->
-                        _singleEvent.emit(
-                            SingleEvent.FinishAndGoToAccountCompletion
-                        )
+                        _singleEvent.emit(SingleEvent.GoToStoreLoc)
+                    is ManageAuthSuccessUseCase.Action.ShouldShowAccountIncompleteFlow ->
+                        _singleEvent.emit(SingleEvent.GoToAccountIncompleteFlow)
                 }
             }
         }

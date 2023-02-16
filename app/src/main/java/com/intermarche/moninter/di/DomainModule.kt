@@ -30,6 +30,7 @@ import com.intermarche.moninter.domain.account.EmailActivationService
 import com.intermarche.moninter.domain.account.GeolocationRepository
 import com.intermarche.moninter.domain.account.GetOptInsUseCase
 import com.intermarche.moninter.domain.account.ManageAuthSuccessUseCase
+import com.intermarche.moninter.domain.account.ManageIncompleteAccountUseCase
 import com.intermarche.moninter.domain.account.NewsletterService
 import com.intermarche.moninter.domain.account.OrderPlacedPageUseCase
 import com.intermarche.moninter.domain.account.ResetPasswordRepository
@@ -1164,5 +1165,13 @@ class DomainModule {
         exceptionReporter: ExceptionReporter
     ): FetchDataLayerUseCase {
         return FetchDataLayerUseCase(dataLayerRepository, exceptionReporter, authStateRepository)
+    }
+
+    @Provides
+    fun provideManageIncompleteAccountUseCase(
+        onlinePreferences: OnlinePreferences,
+        userLocalStoreRepository: UserLocalStoreRepository
+    ): ManageIncompleteAccountUseCase {
+        return ManageIncompleteAccountUseCase(onlinePreferences, userLocalStoreRepository)
     }
 }

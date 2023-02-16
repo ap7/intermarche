@@ -41,6 +41,7 @@ class RequestNewActivationMailServiceDelegateImpl : RequestNewActivationMailServ
                     }
                 )
             }
+            else -> Unit
         }
     }
 }

@@ -6,12 +6,17 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
-import com.intermarche.moninter.ui.home.v2.HomeActivity
+import com.intermarche.moninter.ui.account.management.socialAccount.SocialAccountCompletionActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 
 class SignUpTypePartFragment : FullFormFragment() {
 
@@ -36,6 +41,17 @@ class SignUpTypePartFragment : FullFormFragment() {
         requireActivity().injector.signUpComponent().inject(this)
     }
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                viewModel.prefillAddress.collectLatest {
+                    getAutoCompleteAddress()?.setText(it)
+                }
+            }
+        }
+    }
+
     override fun onAccountCreated() {
         if (isAdded) {
             tagManager.tagEvent(
@@ -43,12 +59,15 @@ class SignUpTypePartFragment : FullFormFragment() {
                 eventLabel = getString(R.string.event_label_succes)
             )
         }
-        activity?.setResult(Activity.RESULT_OK)
         if (viewModel.isSocialAccountCompletion) {
             requireActivity().goTo(
-                HomeActivity.createIntent(requireActivity(), showAccountCreationConfirmation = true)
+                SocialAccountCompletionActivity.finishSocialAccountCompletion(
+                    requireActivity(),
+                    true
+                )
             )
         } else {
+            activity?.setResult(Activity.RESULT_OK)
             requireActivity().goTo(
                 EmailActivationActivity.createFirstStepIntent(
                     requireActivity(),

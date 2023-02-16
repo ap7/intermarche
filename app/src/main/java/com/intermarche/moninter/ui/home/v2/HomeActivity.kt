@@ -41,6 +41,8 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel.Listener
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegate
+import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegateImpl
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
@@ -104,7 +106,8 @@ class HomeActivity :
     ),
     Listener,
     QuantityPickerDialog.OnDialogInteractionListener,
-    ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback {
+    ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback,
+    SocialAccountSignoutDelegate by SocialAccountSignoutDelegateImpl() {
 
     override fun onQuantityItemPicked(
         product: Product,
@@ -192,6 +195,7 @@ class HomeActivity :
         setSupportActionBar(findViewById(R.id.home_toolbar))
         supportActionBar?.setDisplayShowTitleEnabled(false)
         swipeRefresh.setOnRefreshListener(::onRefreshAll)
+        manageExtras()
         lifecycle.addObserver(viewModel)
         bindings.model = viewModel
         bindings.lifecycleOwner = this
@@ -401,6 +405,22 @@ class HomeActivity :
                 }
             }
         }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                viewModel.showAccountIncompleteFlow.collectLatest {
+                    if (it) {
+                        handleSocialAccountSignOutPopup(this@HomeActivity, false)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun manageExtras() {
+        if (intent.getBooleanExtra(SHOW_ACCOUNT_CREATION_SNACKBAR, false)) {
+            displaySnackbar(messageRes = R.string.home_social_account_creation_success)
+            intent.removeExtra(SHOW_ACCOUNT_CREATION_SNACKBAR)
+        }
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -410,10 +430,6 @@ class HomeActivity :
             if (it.getBooleanExtra(SHOW_POP_UP_LOGOUT_EXTRA, false)) {
                 showLogoutPopup()
                 intent.removeExtra(SHOW_POP_UP_LOGOUT_EXTRA)
-            }
-            if (it.getBooleanExtra(SHOW_ACCOUNT_CREATION_SNACKBAR, false)) {
-                displaySnackbar(messageRes = R.string.home_social_account_creation_success)
-                intent.removeExtra(SHOW_ACCOUNT_CREATION_SNACKBAR)
             }
         }
     }

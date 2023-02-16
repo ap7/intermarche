@@ -1734,7 +1734,7 @@
     <string name="account_ticket_download_entry_credit">T_Mon avoir</string>
     <string name="account_ticket_download_entry_credit_amount">T_Mon avoir de %s</string>
   <string name="account_ticket_download_entry_voucher">T_Mon bon d\'achat</string>
-  <string name="account_ticket_download_entry_voucher_amount">T_Mon bon d\'achat de %s€</string>
+  <string name="account_ticket_download_entry_voucher_amount">T_Mon bon d\'achat de %s</string>
     <string name="account_ticket_download_entry_store_subtitle">T_Valable uniquement en magasin</string>
   <string name="account_ticket_download_entry_click_detail">T_Cliquez ici pour voir le ticket</string>
   <string name="account_ticket_download_entry_expire_at">T_Expire le %s</string>

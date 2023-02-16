@@ -18,7 +18,6 @@ import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.order.local.LocalStorageDelegate
-import com.intermarche.moninter.ui.product.productcell.price
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.DateFormatter.format
 import com.intermarche.moninter.utils.PriceFormatter
@@ -80,15 +79,14 @@ class TicketsDetailViewModel(
                         ticket.storeAddress,
                         ticket.storePostCode
                     ),
-                    amount = PriceFormatter.format(price = ticket.priceTicket.absoluteValue),
-                    isReturn = ticket.priceTicket < 0
+                    amount = PriceFormatter.format(price = ticket.priceTicket.absoluteValue)
                 )
             }
             val result = useCase.getTicketDetail(ticket.transactionId)
             if (result.isSuccess) {
                 result.getOrNull()?.let { tickets ->
                     listTickets = tickets
-                    formatTickets(tickets)
+                    formatTickets(tickets, ticket.priceTicket)
                 }
             } else {
                 result.exceptionOrNull()?.let { throwable ->
@@ -102,7 +100,7 @@ class TicketsDetailViewModel(
         }
     }
 
-    private fun formatTickets(tickets: List<TicketDetail>) {
+    private fun formatTickets(tickets: List<TicketDetail>, priceTicket: Double) {
         val creditTicket = tickets.firstOrNull { it.type == ReceiptType.CREDIT_PURCHASE }
         val voucherTicket = tickets.firstOrNull { it.type == ReceiptType.VOUCHER }
         val creditExpiration = creditTicket?.expirationDate?.let { format(it) } ?: ""
@@ -154,7 +152,8 @@ class TicketsDetailViewModel(
                     it.type != ReceiptType.RECEIPT_TRANSACTION
                 },
                 details = State.Success(tickets),
-                content = cleanedString
+                content = cleanedString,
+                isReturn = priceTicket < 0 && creditTicket != null
             )
         }
     }

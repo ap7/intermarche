@@ -1852,7 +1852,7 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="account_ticket_download_entry_credit">Mon avoir</string>
     <string name="account_ticket_download_entry_credit_amount">Mon avoir de %s</string>
     <string name="account_ticket_download_entry_voucher">Mon bon d\'achat</string>
-    <string name="account_ticket_download_entry_voucher_amount">Mon bon d\'achat de %s€</string>
+    <string name="account_ticket_download_entry_voucher_amount">Mon bon d\'achat de %s</string>
     <string name="account_ticket_download_entry_store_subtitle">Valable uniquement en magasin</string>
     <string name="account_ticket_download_entry_click_detail">Cliquez ici pour voir le ticket</string>
     <string name="account_ticket_download_entry_expire_at">Expire le %s</string>

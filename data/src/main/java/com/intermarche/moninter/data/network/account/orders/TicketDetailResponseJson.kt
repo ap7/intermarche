@@ -24,7 +24,7 @@ data class ReceiptDetailJson(
     @SerializedName("content") val content: String?,
     @SerializedName("fileName") val fileName: String?,
     @SerializedName("expirationDate") val expirationDate: String?,
-    @SerializedName("creditAmount") val creditAmount: Double?,
+    @SerializedName("amountReceipt") val creditAmount: Double?,
 )
 
 fun TicketDetailResponseJson.toDomain() = kotlin.runCatching {

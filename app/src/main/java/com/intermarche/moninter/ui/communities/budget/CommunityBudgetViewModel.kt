@@ -76,6 +76,9 @@ class CommunityBudgetViewModel(
                         _budgetForm.update {
                             it.copy(screenState = CommunityBudgetScreenState.ATTACHMENT)
                         }
+                        protectedAttachmentFiles.update {
+                            it.copy(errorWording = null)
+                        }
                     }
                     CommunityBudgetScreenState.ATTACHMENT -> {
                         val response = useCase.adhereToBudget(
@@ -129,6 +132,9 @@ class CommunityBudgetViewModel(
                 _budgetForm.update {
                     pageChanged.postValue(CommunityBudgetScreenState.CONDITIONS)
                     it.copy(screenState = CommunityBudgetScreenState.CONDITIONS)
+                }
+                protectedAttachmentFiles.update {
+                    it.copy(errorWording = null)
                 }
                 false
             }

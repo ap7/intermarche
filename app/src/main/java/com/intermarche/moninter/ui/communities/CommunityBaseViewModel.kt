@@ -86,7 +86,11 @@ open class CommunityBaseViewModel(
         protectedAttachmentFiles.update {
             val newList = it.attachmentsInfos.toMutableList()
             newList.removeAt(pos)
-            it.copy(attachmentsInfos = newList, validateEnabled = listFiles.isNotEmpty())
+            it.copy(
+                attachmentsInfos = newList,
+                validateEnabled = listFiles.isNotEmpty(),
+                errorWording = null
+            )
         }
     }
 

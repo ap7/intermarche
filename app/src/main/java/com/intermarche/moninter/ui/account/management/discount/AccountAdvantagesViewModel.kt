@@ -19,6 +19,8 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.loading
+import com.intermarche.moninter.ui.offers.CustomOfferUnavailabilityType
+import com.intermarche.moninter.ui.offers.getUnavailabilityType
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.formatPrice
 import com.intermarche.moninter.utils.formatPriceFromDecimals
@@ -80,9 +82,10 @@ class AccountAdvantagesViewModel(
     private val _listAdvantagesTiles = MutableStateFlow<List<AdvantageTileTypeUI>>(emptyList())
     val listAdvantagesTiles: StateFlow<List<AdvantageTileTypeUI>> = _listAdvantagesTiles
 
-    private val tilesDataHolder = AdvantageTiles()
+    val tilesDataHolder = AdvantageTiles()
 
     var winningChallengesUrl: String = ""
+    var hasCustomOffers: Boolean = false
 
     fun getWinningChallenges(redirect: Boolean) {
         viewModelScope.launch(backgroundDispatcher) {
@@ -132,7 +135,8 @@ class AccountAdvantagesViewModel(
                 listTiles.add(AdvantageTileTypeUI.DiscountCode(tilesDataHolder.discountCode))
             }
             if (loyaltyStatus.value is LoyaltyStatus.Card &&
-                FeatureFlippingConfig.isCardMesOffresPersonnaliseesEnabled()
+                FeatureFlippingConfig.isCardMesOffresPersonnaliseesEnabled() &&
+                hasCustomOffers
             ) {
                 listTiles.add(AdvantageTileTypeUI.CustomOffers(tilesDataHolder.customOffers))
             }
@@ -170,15 +174,18 @@ class AccountAdvantagesViewModel(
         }
     }
 
-    private fun getCustomOffers(card: LoyaltyStatus.Card) {
+    fun getCustomOffers(card: LoyaltyStatus.Card) {
         if (FeatureFlippingConfig.isOffresPersonnaliseesEnabled()) {
             viewModelScope.launch(backgroundDispatcher) {
                 val userId = customOffersUseCase.getAccountID()
                 val cardId = card.account.loyaltyCard?.cardNumber
 
                 if (userId != null && cardId != null) {
-                    val offersNb = customOffersUseCase.getCustomOffers(userId, cardId)
-                        .map { it.offersTotalNumber }.getOrDefault(0)
+                    val customOffers = customOffersUseCase.getCustomOffers(userId, cardId)
+                    val offersNb = customOffers.map { it.offersTotalNumber }.getOrDefault(0)
+                    hasCustomOffers = customOffers.getOrNull()?.offers?.any {
+                        it.getUnavailabilityType() == CustomOfferUnavailabilityType.AVAILABLE
+                    } ?: false
                     tilesDataHolder.customOffers = CustomOffersInfosUIData(offersNb.toInt())
                     updateTiles()
                 }

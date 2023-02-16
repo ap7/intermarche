@@ -1,5 +1,5 @@
 # Run all tests, if any fails, interrupt the pipeline(fail it)
-debug_tests:
+debug_tests_and_sonar:
   interruptible: true
   stage: quality
   extends:
@@ -8,8 +8,15 @@ debug_tests:
     - .build_cache_pull
   script:
     - |
-     ./gradlew clean testFrDebugUnitTest
-     ./gradlew totalCoverage
+      ./gradlew clean testFrDebugUnitTest
+      version=$(./gradlew -q getAppVersionName)
+      ./gradlew sonarqube \
+      -Dsonar.projectKey=app-mobile-android_develop \
+      -Dsonar.host.url=https://sonar.infra.dcl.mousquetaires.com \
+      -Dsonar.login=4fee7a5d2ea84d29de886c72fb7aef572b44f5eb \
+      -Dsonar.exclusions=**/*Preview*,**/*Compose*,**/CellModelDebugDataCompose.kt,**/UrlEnvConfig.kt,app/src/main/java/com/intermarche/moninter/di/** \
+      -Dsonar.projectVersion=${version}#$CI_PIPELINE_ID
+      ./gradlew totalCoverage
     - ls -R | grep test-results
   coverage: '/Code coverage:.*?([0-9]{1,2}.?[0-9]{1,20}) %/'
   artifacts:
@@ -28,23 +35,41 @@ debug_tests:
 code_analysis:
   interruptible: true
   stage: quality
+  artifacts:
+    when: always
+    expire_in: 3 mos
+    paths:
+      - domain/build/reports/detekt/detekt.xml
+      - data/build/reports/detekt/detekt.xml
+      - app/build/reports/detekt/detekt.xml
   extends:
     - .rules_quality
     - .build_cache_pull
     - .rules_tags_small
   script:
     - ./gradlew detekt ktlinCheck --continue
-sonar:
+
+
+code_climate:
+  interruptible: true
   stage: quality
+  image: registry.gitlab.com/python-gitlab/python-gitlab:latest
+  needs:
+    - code_analysis
+  script:
+    - python3 -m pip install --upgrade pip
+    - pip install xmltodict
+    - python3 detekt_gitlab_report.py
+  when: on_failure
+  artifacts:
+    when: always
+    expire_in: 3 mos
+    paths:
+      - gl-code-quality-report.json
+    reports:
+      codequality: gl-code-quality-report.json
   extends:
     - .rules_quality
-    - .rules_tags_large
     - .build_cache_pull
-  script:
-    - |
-      version=$(./gradlew -q getAppVersionName)
-      ./gradlew sonarqube \
-      -Dsonar.projectKey=app-mobile-android \
-      -Dsonar.host.url=https://sonar.infra.dcl.mousquetaires.com \
-      -Dsonar.login=4fee7a5d2ea84d29de886c72fb7aef572b44f5eb \
-      -Dsonar.projectVersion=${version}#$CI_PIPELINE_ID
+    - .rules_tags_small
+  allow_failure: true

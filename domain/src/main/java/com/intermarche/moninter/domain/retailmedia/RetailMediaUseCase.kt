@@ -98,10 +98,11 @@ class RetailMediaUseCase(
                 productRetailMedia.productIds
             }
             for (list in listsOfIds) {
-                listProduct.firstOrNull { (it.idProduit in list) && (it.idProduit !in addedProduct) }?.let {
-                    addedProduct.add(it.idProduit)
-                    productVariant.add(it)
-                }
+                listProduct.firstOrNull { (it.idProduit in list) && (it.idProduit !in addedProduct) }
+                    ?.let {
+                        addedProduct.add(it.idProduit)
+                        productVariant.add(it)
+                    }
             }
             productVariant.toList()
         }.onErrorReturnItem(emptyList())

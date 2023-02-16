@@ -5,7 +5,6 @@ import android.content.Intent
 import android.net.Uri
 import com.adjust.sdk.Adjust
 import com.intermarche.moninter.BuildConfig
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
@@ -13,20 +12,15 @@ import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
-import com.intermarche.moninter.domain.store.StoreNotSelectedException
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
-import com.intermarche.moninter.domain.store.shop.HomeShops
-import com.intermarche.moninter.domain.store.shop.ShopRepository
-import com.intermarche.moninter.domain.store.user.StorePresent
-import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.consent.Vendors
-import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.CallbackActivity
+import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
@@ -34,6 +28,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
+import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivityLegacy
 import com.intermarche.moninter.ui.account.management.discount.DiscountLegacyFragmentDisplay
@@ -57,10 +52,10 @@ import com.intermarche.moninter.ui.offers.CustomOffersActivity
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
+import com.intermarche.moninter.ui.prospectus.prosprectusList.ProspectusListActivity
 import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
-import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.stickers.StickersActivity
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.details.StoreDetailsActivityResultContract
@@ -68,18 +63,21 @@ import com.intermarche.moninter.ui.store.details.StoreDetailsLauncherParams
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
-import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.runSuspendCatching
+import com.intermarche.moninter.utils.safeGet
 import io.reactivex.Observable
 import io.reactivex.Single
-import io.reactivex.SingleEmitter
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.schedulers.Schedulers
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.rx2.await
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 
 @Suppress("LongParameterList")
 class UriToIntentMapperFactory(
     private val userStoresManager: UserStoresManager,
-    private val shopRepository: ShopRepository,
     private val prospectusProviderUseCase: ProspectusProviderUseCase,
     private val userSession: UserSession,
     private val getProductDetailsInteractor: GetProductDetailsInteractor,
@@ -88,14 +86,13 @@ class UriToIntentMapperFactory(
     private val favouriteListsRepository: FavouriteListsRepository,
     private val userProfile: UserProfile,
     private val notificationsManager: MobileNotificationsManager,
-    private val tagManager: TagManager,
-    private val consentManager: ConsentManager
+    private val consentManager: ConsentManager,
+    private val exceptionReporter: ExceptionReporter
 ) {
-    fun supply(activity: BaseActivity, ignoreError: Boolean = false): UriToIntentMapper {
+    fun supply(activity: BaseActivity): UriToIntentMapper {
         return UriToIntentMapper(
             activity,
             userStoresManager,
-            shopRepository,
             prospectusProviderUseCase,
             userSession,
             getProductDetailsInteractor,
@@ -104,9 +101,8 @@ class UriToIntentMapperFactory(
             favouriteListsRepository,
             userProfile,
             notificationsManager,
-            tagManager,
-            ignoreError,
-            consentManager = consentManager
+            consentManager = consentManager,
+            exceptionReporter = exceptionReporter
         )
     }
 }
@@ -115,7 +111,6 @@ class UriToIntentMapperFactory(
 class UriToIntentMapper(
     private val activity: BaseActivity,
     private val userStoresManager: UserStoresManager,
-    private val shopRepository: ShopRepository,
     private val prospectusProviderUseCase: ProspectusProviderUseCase,
     private val userSession: UserSession,
     private val getProductDetailsInteractor: GetProductDetailsInteractor,
@@ -124,9 +119,9 @@ class UriToIntentMapper(
     private val favouriteListsRepository: FavouriteListsRepository,
     private val userProfile: UserProfile,
     private val notificationsManager: MobileNotificationsManager,
-    private val tagManager: TagManager,
-    private val isInternalLink: Boolean = false,
-    private val consentManager: ConsentManager
+    private val consentManager: ConsentManager,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    private val exceptionReporter: ExceptionReporter
 ) {
 
     companion object {
@@ -134,526 +129,535 @@ class UriToIntentMapper(
         private const val HTTPS_SCHEME = "https"
     }
 
-    private val splashScreenIntent = activity.intentFor<SplashScreenActivity>()
+    suspend fun dispatchData(uri: Uri): Result<Intent> {
+        return withContext(backgroundDispatcher) {
 
-    fun dispatchIntent(intent: Intent) {
-        val uri = intent.data ?: throw IllegalArgumentException("Uri cannot be null")
-        dispatchData(uri)
-    }
+            if (consentManager.checkVendor(Vendors.Adjust)) {
+                Adjust.appWillOpenUrl(uri, activity.applicationContext)
+            }
+            val scheme = uri.scheme
+            val host = uri.host?.lowercase()
 
-    @SuppressLint("CheckResult")
-    fun dispatchData(uri: Uri) {
-        if (consentManager.checkVendor(Vendors.Adjust)) {
-            Adjust.appWillOpenUrl(uri, activity.applicationContext)
-        }
-        val scheme = uri.scheme
-        val host = uri.host?.lowercase()
-
-        if (scheme == BuildConfig.APP_SCHEME && uri.isHierarchical) {
-            observeDestinationIntent(uri)
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(::reachActivity, ::handleError)
-        } else if ((HTTPS_SCHEME == scheme || HTTP_SCHEME == scheme) &&
-            (BuildConfig.APP_HOST == host)
-        ) {
-            reachActivity(mapWebLinkIntent(uri))
-        }
-    }
-
-    private fun handleError(throwable: Throwable) {
-        Timber.e(throwable)
-        if (throwable is UserNoAuthenticated) {
-            activity.requestAuthentication(throwable.intent)
-        } else {
-            if (!isInternalLink) {
-                reachActivity(splashScreenIntent)
+            if (scheme == BuildConfig.APP_SCHEME && uri.isHierarchical) {
+                observeDestinationIntent(uri).onFailure {
+                    exceptionReporter.reportException(it)
+                }
+            } else if ((HTTPS_SCHEME == scheme || HTTP_SCHEME == scheme) && (BuildConfig.DOMAIN_NAME == host)) {
+                mapWebLinkIntent(uri).onFailure {
+                    exceptionReporter.reportException(it)
+                }
+            } else {
+                Result.failure(UnknownAppLinkPath(uri = uri))
             }
         }
     }
 
-    private fun reachActivity(intent: Intent) {
-        activity.startActivity(
-            intent.apply {
-                // If account validation then don't apply flags.
-                activity.overridePendingTransition(0, 0)
-                if (this.data?.encodedPath?.matches(ACCOUNT_VALIDATION_PATH.toRegex()) == true) {
-                    return@apply
-                }
-                if (!isInternalLink) {
-                    addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                }
-            }
-        )
-    }
-
-    private fun observeDestinationIntent(uri: Uri): Single<Intent> {
-        return Single.create { emitter ->
+    @Suppress("LongMethod", "ComplexMethod")
+    private suspend fun observeDestinationIntent(uri: Uri): Result<Intent> {
+        return withContext(backgroundDispatcher) {
             uri.encodedPath?.let {
                 when {
                     it.startsWith(
-                        HOME_PATH,
-                        ignoreCase = true
-                    ) -> emitter.onSuccess(HomeActivity.createIntent(activity))
-                    it.startsWith(SCAN_PATH, ignoreCase = true) -> emitter.onSuccess(
+                        HOME_PATH, ignoreCase = true
+                    ) -> Result.success(HomeActivity.createIntent(activity))
+
+                    it.startsWith(SCAN_PATH, ignoreCase = true) -> Result.success(
                         SearchBarCodeScannerActivity.createIntent(activity)
                     )
-                    it.startsWith(STORE_LOCATOR_PATH, ignoreCase = true) -> emitter.onSuccess(
+
+                    it.startsWith(STORE_LOCATOR_PATH, ignoreCase = true) -> Result.success(
                         StoreLocatorActivityResultContract().createIntent(
-                            activity,
-                            StoreLocatorLauncherParams(StoreType.DRIVE)
+                            activity, StoreLocatorLauncherParams(StoreType.DRIVE)
                         )
                     )
-                    it.startsWith(FEEDBACK_PATH, ignoreCase = true) -> emitter.onSuccess(
+                    it.startsWith(FEEDBACK_PATH, ignoreCase = true) -> Result.success(
                         FeedbackActivity.createIntent(activity, uri.lastPathSegment)
                     )
-                    it.startsWith(CART_PATH, ignoreCase = true) -> emitter.onSuccess(
+                    it.startsWith(CART_PATH, ignoreCase = true) -> Result.success(
                         ShoppingCartActivity.createIntent(activity)
                     )
-                    it.startsWith(LOYALTY_PATH, ignoreCase = true) -> manageLoyalty(uri, emitter)
-                    it.startsWith(CHALLENGES_PATH, ignoreCase = true) -> emitter.onSuccess(
+                    it.startsWith(LOYALTY_PATH, ignoreCase = true) -> manageLoyalty(uri)
+                    it.startsWith(CHALLENGES_PATH, ignoreCase = true) -> Result.success(
                         AccountAdvantagesActivity.createIntent(activity, true)
                     )
-                    it.startsWith(BILAN_CONSO_RECAP_PATH) -> manageBilanConso(emitter)
-                    it.matches(ACCOUNT_STICKERS_PATH.toRegex()) -> emitter.onSuccess(
+                    it.startsWith(BILAN_CONSO_RECAP_PATH) -> manageBilanConso()
+                    it.matches(ACCOUNT_STICKERS_PATH.toRegex()) -> Result.success(
                         StickersActivity.createIntent(activity)
                     )
-                    it.matches(ACCOUNT_CUSTOM_OFFERS_PATH.toRegex()) -> emitter.onSuccess(
+
+                    it.matches(ACCOUNT_CUSTOM_OFFERS_PATH.toRegex()) -> Result.success(
                         CustomOffersActivity.createIntent(activity)
                     )
-                    it.matches(ACCOUNT_VOUCHER_PATH.toRegex()) -> emitter.onSuccess(
+                    it.matches(ACCOUNT_VOUCHER_PATH.toRegex()) -> Result.success(
                         AccountDiscountsActivityLegacy.createIntent(
-                            activity,
-                            DiscountLegacyFragmentDisplay.Coupons
+                            activity, DiscountLegacyFragmentDisplay.Coupons
                         )
                     )
-                    it.startsWith(ACCOUNT_PATH, ignoreCase = true) -> emitter.onSuccess(
+                    it.startsWith(ACCOUNT_PATH, ignoreCase = true) -> Result.success(
                         AccountActivity.createIntent(activity)
                     )
+
                     it.startsWith(
-                        STORE_DETAIL_PATH,
-                        ignoreCase = true
-                    ) -> storeDetailIntent(emitter)
-                    it.startsWith(ORDER_HISTORY_PATH, ignoreCase = true) -> ordersIntent(emitter)
-                    it.startsWith(TICKETS_HISTORY_PATH, ignoreCase = true) ->
-                        receiptsIntent(emitter)
-                    it.matches(FAVOURITE_PATH.toRegex()) -> manageFavouritePath(emitter)
-                    it.matches(FAQ_PATH.toRegex()) -> emitter.onSuccess(
+                        STORE_DETAIL_PATH, ignoreCase = true
+                    ) -> storeDetailIntent()
+
+                    it.startsWith(ORDER_HISTORY_PATH, ignoreCase = true) -> ordersIntent()
+
+                    it.startsWith(
+                        TICKETS_HISTORY_PATH, ignoreCase = true
+                    ) -> receiptsIntent()
+
+                    it.matches(FAVOURITE_PATH.toRegex()) -> manageFavouritePath()
+
+                    it.matches(FAQ_PATH.toRegex()) -> Result.success(
                         AccountFAQActivity.createIntent(
-                            activity,
-                            true,
-                            false
+                            activity, true, false
                         )
                     )
-                    it.matches(FAVOURITE_USUAL_PRODUCTS_PATH.toRegex()) ->
-                        manageUsualProductsPath(emitter)
-                    it.matches(FAVOURITE_SHOPPING_LISTS_PATH.toRegex()) ->
-                        manageFavouriteShoppingListPath(emitter)
-                    it.matches(FAVOURITE_SHOPPING_LIST_DETAILS_PATH.toRegex()) ->
-                        manageFavouriteShoppingListDetailsPath(uri, emitter)
-                    it.matches(DETAILS_PRODUCT_PATH.toRegex()) ->
-                        productDetailsIntent(uri, emitter)
-                    it.matches(SEARCH_PATH_PATTERN.toRegex()) ->
-                        emitter.onSuccess(searchIntent(uri))
-                    it.matches(MOBILE_LANDING_PATH.toRegex()) -> emitter.onSuccess(
-                        mobileLandingIntent(uri)
+
+                    it.matches(FAVOURITE_SHOPPING_LIST_DETAILS_PATH.toRegex()) -> manageFavouriteShoppingListDetailsPath(
+                        uri
                     )
-                    it.matches(SHOPS_PATH_PATTERN.toRegex()) -> shopIntent(uri, emitter)
-                    it.matches(PROSPECTUS_PATH_PATTERN.toRegex()) -> prospectusIntent(uri, emitter)
-                    it.matches(ACCOUNT_VALIDATION_PATH.toRegex()) -> emitter.onSuccess(
-                        EmailActivationActivity.createIntentWithUri(activity, uri)
-                    )
-                    it.matches(MKP_RECAP_PATH.toRegex()) -> manageRemainingItmCart(emitter)
-                    it.matches(RAYONS_PATH.toRegex()) -> manageNavigationToRayon(uri, emitter)
-                    it.matches(OPTIN_USER_PATH.toRegex()) -> manageUserOptin(uri, emitter)
-                    it.matches(NOTIFICATION_CENTER_PATH.toRegex()) -> manageNotificationCenter(
-                        emitter
-                    )
-                    it.startsWith(HELP_CENTER_PATH) -> manageHelpCenter(uri, emitter)
-                    it.startsWith(SMART_CONSO_RECAP_PATH) -> manageSmartConso(emitter)
-                    it.startsWith(EMAIL_REST_PASSWORD) -> manageEmailRestPassword(uri, emitter)
-                    it.startsWith(NEW_PASSWORD) -> manageNewPassword(uri, emitter)
-                    else -> emitter.onSuccess(splashScreenIntent)
-                }
-            } ?: emitter.onSuccess(splashScreenIntent)
-        }
-    }
 
-    private fun manageSmartConso(emitter: SingleEmitter<Intent>) {
-        if (userSession.isSignedIn()) {
-            emitter.onSuccess(SmartConsoPrefencesRecapActivity.createIntent(activity))
-        } else {
-            emitter.onError(
-                UserNoAuthenticated(
-                    SmartConsoPrefencesRecapActivity.createIntent(
-                        activity
-                    )
-                )
-            )
-        }
-    }
-
-    private fun manageNewPassword(uri: Uri, emitter: SingleEmitter<Intent>) {
-        emitter.onSuccess(
-            NewPasswordActivity.createIntent(
-                activity,
-                uri.getQueryParameter("token"),
-                uri.getQueryParameter("email")
-            )
-        )
-    }
-
-    private fun manageEmailRestPassword(uri: Uri, emitter: SingleEmitter<Intent>) {
-        emitter.onSuccess(
-            PasswordResetRequestActivity.createIntent(
-                activity,
-                uri.getQueryParameter("email")
-            )
-        )
-    }
-
-    private fun manageBilanConso(emitter: SingleEmitter<Intent>) {
-        if (userSession.isSignedIn()) {
-            emitter.onSuccess(AccountConsoMieuxActivity.createIntent(activity))
-        } else {
-            emitter.onError(UserNoAuthenticated(AccountConsoMieuxActivity.createIntent(activity)))
-        }
-    }
-
-    private fun manageHelpCenter(uri: Uri, emitter: SingleEmitter<Intent>) {
-        val pathSegment = uri.pathSegments
-        when (pathSegment.size) {
-            1 -> emitter.onSuccess(
-                AccountHelpActivity.createIntent(
-                    activity,
-                    notLogOnUserUi = !userSession.isSignedIn()
-                )
-            )
-            2 -> emitter.onSuccess(
-                if (pathSegment[1] == FAQ) AccountFAQActivity.createIntent(
-                    activity
-                ) else AccountHelpActivity.createIntent(
-                    activity,
-                    notLogOnUserUi = !userSession.isSignedIn()
-                )
-            )
-            3 -> emitter.onSuccess(
-                if (pathSegment[1] == FAQ) AccountFAQActivity.createIntent(
-                    activity,
-                    goToInnitFaq = pathSegment[2] == INNIT
-                ) else AccountHelpActivity.createIntent(
-                    activity,
-                    notLogOnUserUi = !userSession.isSignedIn()
-                )
-            )
-            else -> emitter.onSuccess(
-                AccountHelpActivity.createIntent(
-                    activity,
-                    notLogOnUserUi = !userSession.isSignedIn()
-                )
-            )
-        }
-    }
-
-    private fun manageNotificationCenter(emitter: SingleEmitter<Intent>) {
-        emitter.onSuccess(NotificationCenterActivity.createIntent(activity))
-    }
-
-    private fun manageUserOptin(uri: Uri, emitter: SingleEmitter<Intent>) {
-        if (userSession.isSignedIn()) {
-            uri.lastPathSegment?.let {
-                if (it == PUSH) {
-                    emitter.onSuccess(
-                        NotificationsActivity.createIntent(
-                            source = activity,
-                            forceOptin = !notificationsManager.isSystemNotificationEnabled(),
-                            showAppSettings = !notificationsManager.isSystemNotificationEnabled()
-                        )
-                    )
-                } else {
-                    emitter.onSuccess(NotificationsActivity.createIntent(source = activity))
-                }
-            } ?: emitter.onSuccess(NotificationsActivity.createIntent(source = activity))
-        } else {
-            emitter.onError(
-                UserNoAuthenticated(NotificationsActivity.createIntent(source = activity))
-            )
-        }
-    }
-
-    private fun manageLoyalty(uri: Uri, emitter: SingleEmitter<Intent>) {
-        if (uri.lastPathSegment == MAT_PATH) {
-            if (userSession.isSignedIn() && userProfile.hasLoyaltyCard()) {
-                emitter.onSuccess(DownloadableVouchersActivity.createIntent(activity, false))
-            } else {
-                emitter.onSuccess(LoyaltyActivity.createIntent(activity))
-            }
-        } else {
-            emitter.onSuccess(LoyaltyActivity.createIntent(activity))
-        }
-    }
-
-    private fun manageFavouriteShoppingListDetailsPath(uri: Uri, emitter: SingleEmitter<Intent>) {
-        if (userSession.isSignedIn()) {
-            uri.lastPathSegment?.let {
-                it.toIntOrNull()?.let { listId ->
-                    favouriteListsRepository.getFavouriteShoppingLists(true)
-                        .flatMapObservable { shoppingLists ->
-                            Observable.fromIterable(shoppingLists)
-                        }
-                        .filter { item ->
-                            item.listId == listId
-                        }.firstOrError()
-                        .subscribeOn(ItmSchedulers.io())
-                        .observeOn(ItmSchedulers.mainThread())
-                        .subscribe({ listItem ->
-                            emitter.onSuccess(
-                                FavouriteShoppingListDetailsActivity.createIntent(
-                                    source = activity,
-                                    selectedListId = listId,
-                                    selectedListName = listItem.libelle,
-                                    listSize = listItem.nbProduct
-                                )
-                            )
-                        }, { throwable ->
-                            Timber.e(throwable)
-                            emitter.onSuccess(FavouriteActivity.createIntent(activity))
-                        })
-                }
-            } ?: emitter.onSuccess(FavouriteActivity.createIntent(activity))
-        } else emitter.onError(UserNoAuthenticated(FavouriteActivity.createIntent(activity)))
-    }
-
-    private fun manageFavouriteShoppingListPath(emitter: SingleEmitter<Intent>) {
-        if (userSession.isSignedIn()) {
-            emitter.onSuccess(FavouriteShoppingListsActivity.createIntent(activity))
-        } else emitter.onError(
-            UserNoAuthenticated(
-                FavouriteShoppingListsActivity.createIntent(
-                    activity
-                )
-            )
-        )
-    }
-
-    private fun manageUsualProductsPath(emitter: SingleEmitter<Intent>) {
-        if (userSession.isSignedIn()) {
-            emitter.onSuccess(FavouriteProductsActivity.createIntent(activity))
-        } else emitter.onError(
-            UserNoAuthenticated(FavouriteProductsActivity.createIntent(activity))
-        )
-    }
-
-    private fun manageFavouritePath(emitter: SingleEmitter<Intent>) {
-        emitter.onSuccess(FavouriteActivity.createIntent(activity))
-    }
-
-    private fun manageNavigationToRayon(uri: Uri, emitter: SingleEmitter<Intent>) {
-        uri.pathSegments?.let { pathSegments ->
-            Timber.e(pathSegments.toString())
-            val universeId = pathSegments[1].toIntOrNull()
-            when (pathSegments.size) {
-                2 -> {
-                    if (pathSegments[1] == PROMO) {
-                        galleriesIntent(emitter)
-                    } else {
-                        fetchUniverse(universeId, emitter)
+                    it.matches(SEARCH_PATH_PATTERN.toRegex()) -> runSuspendCatching {
+                        searchIntent(uri)
                     }
+
+                    it.matches(MOBILE_LANDING_PATH.toRegex()) -> mobileLandingIntent(uri)
+
+                    it.matches(DETAILS_PRODUCT_PATH.toRegex()) -> productDetailsIntent(uri)
+
+                    it.matches(FAVOURITE_SHOPPING_LISTS_PATH.toRegex()) -> manageFavouriteShoppingListPath()
+
+                    it.matches(FAVOURITE_USUAL_PRODUCTS_PATH.toRegex()) -> manageUsualProductsPath()
+
+                    it.matches(SHOPS_PATH_PATTERN.toRegex()) -> shopIntent(uri)
+
+                    it.matches(PROSPECTUS_PATH_PATTERN.toRegex()) -> prospectusIntent(uri)
+                    it.matches(ACCOUNT_VALIDATION_PATH.toRegex()) -> Result.success(
+                        EmailActivationActivity.createIntentWithUri(
+                            activity, uri
+                        )
+                    )
+                    it.matches(MKP_RECAP_PATH.toRegex()) -> manageRemainingItmCart()
+                    it.matches(RAYONS_PATH.toRegex()) -> manageNavigationToRayon(uri)
+                    it.matches(OPTIN_USER_PATH.toRegex()) -> manageUserOptin(uri)
+                    it.matches(NOTIFICATION_CENTER_PATH.toRegex()) -> manageNotificationCenter()
+                    it.startsWith(HELP_CENTER_PATH) -> manageHelpCenter(uri)
+                    it.startsWith(SMART_CONSO_RECAP_PATH) -> manageSmartConso()
+                    it.startsWith(EMAIL_REST_PASSWORD) -> manageEmailRestPassword(uri)
+                    it.startsWith(NEW_PASSWORD) -> manageNewPassword(uri)
+
+                    else -> Result.failure(UnknownDeepLinkPath(uri))
                 }
-                3 -> {
-                    val rayonId = pathSegments[2].toIntOrNull()
-                    if (universeId != null && rayonId != null) {
-                        observeProductCategory(universeId, rayonId)
-                            .subscribe({
-                                val universe = it.first
-                                emitter.onSuccess(
+            } ?: Result.failure(NullDeepLinkPath())
+        }
+    }
+
+    private suspend fun manageSmartConso(): Result<Intent> {
+        return withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                if (userSession.isSignedIn()) {
+                    SmartConsoPrefencesRecapActivity.createIntent(activity)
+                } else {
+                    throw UserNoAuthenticated(
+                        SmartConsoPrefencesRecapActivity.createIntent(
+                            activity
+                        )
+                    )
+                }
+            }
+        }
+    }
+
+    private suspend fun manageNewPassword(uri: Uri): Result<Intent> {
+        return withContext(backgroundDispatcher) {
+            Result.success(
+                NewPasswordActivity.createIntent(
+                    activity, uri.getQueryParameter("token"), uri.getQueryParameter("email")
+                )
+            )
+        }
+    }
+
+    private suspend fun manageEmailRestPassword(uri: Uri): Result<Intent> {
+        return withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                PasswordResetRequestActivity.createIntent(
+                    activity, uri.getQueryParameter("email")
+                )
+            }
+        }
+    }
+
+    private suspend fun manageBilanConso(): Result<Intent> {
+        return withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                if (userSession.isSignedIn()) {
+                    AccountConsoMieuxActivity.createIntent(activity)
+                } else {
+                    throw UserNoAuthenticated(AccountConsoMieuxActivity.createIntent(activity))
+                }
+            }
+        }
+    }
+
+    private suspend fun manageHelpCenter(uri: Uri): Result<Intent> {
+        return withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                val pathSegment = uri.pathSegments
+                when (pathSegment.size) {
+                    1 -> AccountHelpActivity.createIntent(
+                        activity, notLogOnUserUi = !userSession.isSignedIn()
+                    )
+
+                    2 -> if (pathSegment[1] == FAQ) AccountFAQActivity.createIntent(
+                        activity
+                    ) else AccountHelpActivity.createIntent(
+                        activity, notLogOnUserUi = !userSession.isSignedIn()
+                    )
+
+                    3 -> if (pathSegment[1] == FAQ) AccountFAQActivity.createIntent(
+                        activity, goToInnitFaq = pathSegment[2] == INNIT
+                    ) else AccountHelpActivity.createIntent(
+                        activity, notLogOnUserUi = !userSession.isSignedIn()
+                    )
+
+                    else -> AccountHelpActivity.createIntent(
+                        activity, notLogOnUserUi = !userSession.isSignedIn()
+                    )
+                }
+            }
+        }
+    }
+
+    private suspend fun manageNotificationCenter(): Result<Intent> {
+        return withContext(backgroundDispatcher) {
+            Result.success(NotificationCenterActivity.createIntent(activity))
+        }
+    }
+
+    private suspend fun manageUserOptin(uri: Uri): Result<Intent> {
+        return withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                if (userSession.isSignedIn()) {
+                    uri.lastPathSegment?.let {
+                        if (it == PUSH) {
+                            NotificationsActivity.createIntent(
+                                source = activity,
+                                forceOptin = !notificationsManager.isSystemNotificationEnabled(),
+                                showAppSettings = !notificationsManager.isSystemNotificationEnabled()
+                            )
+                        } else {
+                            NotificationsActivity.createIntent(source = activity)
+                        }
+                    } ?: NotificationsActivity.createIntent(source = activity)
+                } else {
+                    throw UserNoAuthenticated(NotificationsActivity.createIntent(source = activity))
+                }
+            }
+        }
+    }
+
+    private suspend fun manageLoyalty(uri: Uri): Result<Intent> {
+        return withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                if (uri.lastPathSegment == MAT_PATH) {
+                    if (userSession.isSignedIn() && userProfile.hasLoyaltyCard()) {
+                        DownloadableVouchersActivity.createIntent(activity, false)
+                    } else {
+                        LoyaltyActivity.createIntent(activity)
+                    }
+                } else {
+                    LoyaltyActivity.createIntent(activity)
+                }
+            }
+        }
+    }
+
+    private suspend fun manageFavouriteShoppingListDetailsPath(uri: Uri): Result<Intent> {
+        return withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                if (userSession.isSignedIn()) {
+                    uri.lastPathSegment?.let {
+                        it.toIntOrNull()?.let { listId ->
+                            favouriteListsRepository.getFavouriteShoppingLists(true)
+                                .flatMapObservable { shoppingLists ->
+                                    Observable.fromIterable(shoppingLists)
+                                }.filter { item ->
+                                    item.listId == listId
+                                }.firstOrError().map {
+                                    FavouriteShoppingListDetailsActivity.createIntent(
+                                        source = activity,
+                                        selectedListId = listId,
+                                        selectedListName = it.libelle,
+                                        listSize = it.nbProduct
+                                    )
+                                }.onErrorReturn {
+                                    FavouriteActivity.createIntent(activity)
+                                }.await()
+                        } ?: FavouriteActivity.createIntent(activity)
+                    } ?: FavouriteActivity.createIntent(activity)
+                } else FavouriteActivity.createIntent(activity)
+            }
+        }
+    }
+
+    private suspend fun manageFavouriteShoppingListPath(): Result<Intent> {
+        return withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                if (userSession.isSignedIn()) {
+                    FavouriteShoppingListsActivity.createIntent(activity)
+                } else {
+                    throw UserNoAuthenticated(
+                        FavouriteShoppingListsActivity.createIntent(
+                            activity
+                        )
+                    )
+                }
+            }
+        }
+    }
+
+    private suspend fun manageUsualProductsPath(): Result<Intent> {
+        return withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                if (userSession.isSignedIn()) {
+                    FavouriteProductsActivity.createIntent(activity)
+                } else throw UserNoAuthenticated(FavouriteProductsActivity.createIntent(activity))
+            }
+        }
+    }
+
+    private fun manageFavouritePath(): Result<Intent> {
+        return Result.success(FavouriteActivity.createIntent(activity))
+    }
+
+    @Suppress("ThrowsCount", "ComplexMethod")
+    private suspend fun manageNavigationToRayon(uri: Uri): Result<Intent> {
+        return withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                uri.pathSegments?.let { pathSegments ->
+                    Timber.e(pathSegments.toString())
+                    val universeId = pathSegments[1].toIntOrNull()
+                    when (pathSegments.size) {
+                        2 -> {
+                            if (pathSegments[1] == PROMO) {
+                                galleriesIntent()
+                            } else {
+                                fetchUniverse(universeId)
+                            }
+                        }
+                        3 -> {
+                            val rayonId = pathSegments[2].toIntOrNull()
+                            if (universeId != null && rayonId != null) {
+                                observeProductCategory(universeId, rayonId).await().let {
+                                    ProductFamiliesActivity.createIntent(
+                                        activity, universe = it.first, category = it.second
+                                    )
+                                }
+                            } else {
+                                if (universeId != null) {
+                                    getUniverseById(universeId).await().let {
+                                        ProductShelvesActivity.createIntent(
+                                            activity, it
+                                        )
+                                    }
+                                } else {
+                                    throw UniverseNotFound()
+                                }
+                            }
+                        }
+
+                        4 -> {
+                            val rayonId = pathSegments[2].toIntOrNull()
+                            val familyId = pathSegments[3].toIntOrNull()
+                            if (universeId != null && rayonId != null) {
+                                observeProductCategory(universeId, rayonId).await().let {
                                     ProductFamiliesActivity.createIntent(
                                         activity,
-                                        universe = universe,
-                                        category = it.second
+                                        universe = it.first,
+                                        category = it.second,
+                                        familyId = familyId
                                     )
-                                )
-                            }, {
-                                Timber.e(it.toString())
-                                emitter.onError(it)
-                            })
-                    } else {
-                        if (universeId != null) {
-                            getUniverseById(universeId)
-                                .observeOn(AndroidSchedulers.mainThread())
-                                .subscribe({
-                                    emitter.onSuccess(
-                                        ProductShelvesActivity.createIntent(
-                                            activity,
-                                            it
-                                        )
-                                    )
-                                }, {
-                                    emitter.onError(it)
-                                })
-                        } else {
-                            emitter.onError(UniverseNotFound())
+                                }
+                            } else {
+                                fetchUniverse(universeId)
+                            }
+                        }
+                        else -> {
+                            throw UniverseNotFound()
                         }
                     }
-                }
-
-                4 -> {
-                    val rayonId = pathSegments[2].toIntOrNull()
-                    val familyId = pathSegments[3].toIntOrNull()
-                    if (universeId != null && rayonId != null) {
-                        observeProductCategory(universeId, rayonId)
-                            .subscribe(
-                                { pair ->
-                                    val universe = pair.first
-                                    emitter.onSuccess(
-                                        ProductFamiliesActivity.createIntent(
-                                            activity,
-                                            universe = universe,
-                                            category = pair.second,
-                                            familyId = familyId
-                                        )
-                                    )
-                                },
-                                {
-                                    Timber.e(it.toString())
-                                    emitter.onError(it)
-                                }
-                            )
-                    } else {
-                        fetchUniverse(universeId, emitter)
-                    }
-                }
-                else -> {
-                    emitter.onError(UniverseNotFound())
-                }
+                } ?: throw UniverseNotFound()
             }
         }
     }
 
     @SuppressLint("CheckResult")
-    private fun fetchUniverse(universeId: Int?, emitter: SingleEmitter<Intent>) {
-        if (universeId != null) {
-            getUniverseById(universeId)
-                .observeOn(AndroidSchedulers.mainThread())
-                .subscribe({
-                    emitter.onSuccess(ProductShelvesActivity.createIntent(activity, it))
-                }, {
-                    emitter.onError(it)
-                })
-        } else {
-            emitter.onError(UniverseNotFound())
+    private suspend fun fetchUniverse(universeId: Int?): Intent {
+        return withContext(backgroundDispatcher) {
+            if (universeId != null) {
+                getUniverseById(universeId).await().let {
+                    ProductShelvesActivity.createIntent(activity, it)
+                }
+            } else {
+                throw UniverseNotFound()
+            }
         }
     }
 
-    private fun galleriesIntent(emitter: SingleEmitter<Intent>) {
-        emitter.onSuccess(GalleriesActivity.createIntent(activity))
+    private suspend fun galleriesIntent(): Intent {
+        return GalleriesActivity.createIntent(activity)
     }
 
     private fun getUniverseById(universeId: Int): Single<ProductCategory> {
-        return productCategoryRepository.observeUniverses()
-            .flatMap {
-                return@flatMap Observable.fromIterable(it)
-            }
-            .filter {
-                it.id == universeId
-            }.firstOrError()
-            .subscribeOn(Schedulers.io())
+        return productCategoryRepository.observeUniverses().flatMap {
+            return@flatMap Observable.fromIterable(it)
+        }.filter {
+            it.id == universeId
+        }.firstOrError().subscribeOn(Schedulers.io())
     }
 
     private fun observeProductCategory(
         universeId: Int,
         rayonId: Int
     ): Single<Pair<ProductCategory, ProductCategory>> {
-        return getUniverseById(universeId)
-            .flatMap { productCategory ->
-                val univers = productCategory
-                productCategoryRepository.observeCategories(productCategory)
-                    .flatMap {
-                        Observable.fromIterable(it)
-                    }
-                    .filter {
-                        it.id == rayonId
-                    }.firstOrError()
-                    .map {
-                        Pair(univers, it)
-                    }
-                    .subscribeOn(Schedulers.io())
-                    .observeOn(AndroidSchedulers.mainThread())
-            }
-    }
-
-    @SuppressLint("CheckResult")
-    private fun manageRemainingItmCart(emitter: SingleEmitter<Intent>) {
-        syncer.clearData()
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .doFinally {
-                tagManager.sendSuccessMarketPlaceRecapDisplayTag()
-                emitter.onSuccess(ShoppingCartActivity.createIntent(activity))
-            }
-            .subscribe({}, {
-                Timber.e(it)
-            })
-    }
-
-    private fun shopIntent(uri: Uri, emitter: SingleEmitter<Intent>) {
-        uri.lastPathSegment?.let {
-            emitter.onSuccess(ShopActivity.createIntent(activity, it))
-        } ?: emitter.onSuccess(splashScreenIntent)
-    }
-
-    @SuppressLint("CheckResult")
-    private fun ordersIntent(emitter: SingleEmitter<Intent>) {
-        if (userSession.isSignedIn()) {
-            emitter.onSuccess(AccountOrdersListWithMarketPlaceActivity.createIntent(activity))
-        } else {
-            emitter.onSuccess(AccountActivity.createIntent(activity, true))
+        return getUniverseById(universeId).flatMap { productCategory ->
+            val univers = productCategory
+            productCategoryRepository.observeCategories(productCategory).flatMap {
+                Observable.fromIterable(it)
+            }.filter {
+                it.id == rayonId
+            }.firstOrError().map {
+                Pair(univers, it)
+            }.subscribeOn(Schedulers.io()).observeOn(AndroidSchedulers.mainThread())
         }
     }
 
-    @SuppressLint("CheckResult")
-    private fun receiptsIntent(emitter: SingleEmitter<Intent>) {
-        if (userSession.isSignedIn()) {
-            emitter.onSuccess(OrdersHistoryActivity.createIntent(activity, 1))
-        } else {
-            emitter.onSuccess(AccountActivity.createIntent(activity, true))
+    private suspend fun manageRemainingItmCart(): Result<Intent> {
+        return withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                syncer.clearData().await()
+                ShoppingCartActivity.createIntent(activity)
+            }
         }
     }
 
-    @SuppressLint("CheckResult")
-    private fun productDetailsIntent(uri: Uri, emitter: SingleEmitter<Intent>) {
-        val idProduct = uri.lastPathSegment
-        /*
-          case when the deeplink dont contains only the idProduct
-         */
-        idProduct?.let {
-            if (idProduct.contains("/")) {
-                Timber.e("wrong IdProduct")
-            } else {
-                getProductDetailsInteractor.getProductById(
-                    idProduct,
-                    isMarketPlace = isMarketPlaceContainMkp(uri)
-                )
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe(
-                        {
-                            val productDetails = it.value
-                            if (productDetails != null) {
-                                emitter.onSuccess(
-                                    ProductDetailsActivity.createIntent(
-                                        activity,
-                                        productDetails = productDetails
-                                    )
+    private suspend fun shopIntent(uri: Uri): Result<Intent> {
+        return withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                uri.lastPathSegment?.let {
+                    ShopActivity.createIntent(activity, it)
+                } ?: throw IllegalArgumentException("Path shop null")
+            }
+        }
+    }
+
+    private fun shopPromotionIntent(): Result<Intent> {
+        return Result.success(
+            ShopActivity.createIntent(
+                activity,
+                shopId = com.intermarche.moninter.domain.product.category.PROMO_SHOP_ID,
+                contextType = NavigableActivity.Type.PROMO,
+                displayHome = true
+            )
+        )
+    }
+
+    private suspend fun accountManagement(uri: Uri): Result<Intent> {
+        return withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                if (!userSession.isSignedIn()) {
+                    AccountActivity.createIntent(activity)
+                } else {
+                    uri.lastPathSegment?.let {
+                        when (it) {
+                            "mes-avantages" -> {
+                                if (userProfile.hasLoyaltyCard()) {
+                                    LoyaltyActivity.createIntent(activity)
+                                } else {
+                                    AccountActivity.createIntent(activity)
+                                }
+                            }
+
+                            "mes-courses" -> {
+                                AccountOrdersListWithMarketPlaceActivity.createIntent(
+                                    activity
                                 )
                             }
-                        },
-                        {
-                            Timber.e(it, "get details products by ID failed")
-                            emitter.onSuccess(searchIntent(uri))
+
+                            "conso-mieux" -> {
+                                AccountConsoMieuxActivity.createIntent(
+                                    activity
+                                )
+                            }
+                            "mes-infos" -> {
+                                AccountInfoActivity.createIntent(
+                                    activity
+                                )
+                            }
+                            else -> {
+                                AccountActivity.createIntent(activity)
+                            }
                         }
-                    )
+                    } ?: kotlin.run {
+                        AccountActivity.createIntent(activity)
+                    }
+                }
+            }
+        }
+    }
+
+    private suspend fun ordersIntent(): Result<Intent> {
+        return withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                if (userSession.isSignedIn()) {
+                    AccountOrdersListWithMarketPlaceActivity.createIntent(activity)
+                } else {
+                    AccountActivity.createIntent(activity, true)
+                }
+            }
+        }
+    }
+
+    private suspend fun receiptsIntent(): Result<Intent> {
+        return withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                if (userSession.isSignedIn()) {
+                    OrdersHistoryActivity.createIntent(activity, 1)
+                } else {
+                    throw UserNoAuthenticated(AccountActivity.createIntent(activity, true))
+                }
+            }
+        }
+    }
+
+    @Suppress("TooGenericExceptionThrown")
+    private suspend fun productDetailsIntent(uri: Uri): Result<Intent> {
+        return withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                val idProduct = uri.lastPathSegment
+                idProduct?.let {
+                    if (idProduct.contains("/")) {
+                        throw Throwable("wrong IdProduct")
+                    } else {
+                        getProductDetailsInteractor.getProductById(
+                            idProduct, isMarketPlace = isMarketPlaceContainMkp(uri)
+                        ).map {
+                            val productDetails = it.safeGet()
+                            if (productDetails != null) {
+                                ProductDetailsActivity.createIntent(
+                                    activity, productDetails = productDetails
+                                )
+                            } else {
+                                searchIntent(uri)
+                            }
+                        }.onErrorReturn {
+                            searchIntent(uri)
+                        }
+                    }.await()
+                } ?: searchIntent(uri)
             }
         }
     }
@@ -662,52 +666,32 @@ class UriToIntentMapper(
         return uri.pathSegments.takeLast(2).firstOrNull() == "mkp"
     }
 
-    private fun getHomeShops(storeStatus: StoreStatus): Single<HomeShops> {
-        return when (storeStatus) {
-            is StorePresent -> shopRepository.getHomeShops(storeStatus.store.id)
-            else -> Single.error(StoreNotSelectedException())
-        }
-    }
-
-    @SuppressLint("CheckResult")
-    private fun prospectusIntent(uri: Uri, emitter: SingleEmitter<Intent>) {
-        userStoresManager.observeStoreStatus()
-            .flatMapSingle { storeStatus ->
-                when (storeStatus) {
-                    is StorePresent ->
-                        prospectusProviderUseCase.getHomeProspectuses(storeStatus.store.id)
-                    else -> throw StoreNotSelectedException()
+    private suspend fun prospectusIntent(uri: Uri): Result<Intent> {
+        return withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                userStoresManager.getStoreOrError().await().let {
+                    prospectusProviderUseCase.getHomeProspectuses(it.id).await()
                 }
-            }.subscribe(
-                { handleProspectusLis(uri, it, emitter) },
-                { it.handleStoreNotFoundException(emitter) }
-            )
+            }.mapCatching {
+                handleProspectusLis(uri, it)
+            }.onFailure {
+                exceptionReporter.reportException(
+                    it, "${this::class.java.simpleName} handleProspectusLis()"
+                )
+            }
+        }
     }
 
     private fun handleProspectusLis(
         uri: Uri,
-        list: List<HomeProspectus>,
-        emitter: SingleEmitter<Intent>
-    ) {
-        try {
-            uri.lastPathSegment?.toLongOrNull()?.let {
-                list.findProspectus(it)?.let { prospectus ->
-                    emitter.onSuccess(
-                        FlutterProspectusActivity.createIntent(
-                            activity,
-                            prospectus.name,
-                            it
-                        )
-                    )
-                } ?: emitter.onSuccess(splashScreenIntent)
-            } ?: emitter.onSuccess(splashScreenIntent)
-        } catch (e: Exception) {
-            Timber.e(e)
-            CrashlyticsExceptionReporter.reportNotFatalException(
-                e,
-                "${this::class.java.simpleName} handleProspectusLis()"
+        list: List<HomeProspectus>
+    ): Intent {
+        val id = uri.lastPathSegment?.toLong()
+            ?: throw IllegalArgumentException("Id in deeplink prospectus is null")
+        return list.findProspectus(id).let { prospectus ->
+            FlutterProspectusActivity.createIntent(
+                activity, prospectus.name, id
             )
-            emitter.onSuccess(splashScreenIntent)
         }
     }
 
@@ -722,55 +706,63 @@ class UriToIntentMapper(
 
         return keyword?.let {
             SearchActivity.createIntent(activity, SearchActivity.DeepLinkOptions(it, filters))
-        } ?: splashScreenIntent
+        } ?: throw IllegalArgumentException("keyword null")
     }
 
-    private fun mobileLandingIntent(uri: Uri): Intent {
-        var keyword = uri.lastPathSegment
-        return MobileLandingActivity.createIntent(activity, keyword ?: "")
-    }
-
-    @SuppressLint("CheckResult")
-    private fun storeDetailIntent(emitter: SingleEmitter<Intent>) {
-        userStoresManager.observeStoreStatus()
-            .subscribeOn(ItmSchedulers.io())
-            .subscribe({ storeStatus ->
-                when (storeStatus) {
-                    is StorePresent -> emitter.onSuccess(
-                        StoreDetailsActivityResultContract().createIntent(
-                            activity,
-                            StoreDetailsLauncherParams(StoreType.DRIVE, storeStatus.store)
-                        )
-                    )
-                    else -> emitter.onSuccess(splashScreenIntent)
-                }
-            }, {
-                Timber.e(it)
-                CrashlyticsExceptionReporter.reportNotFatalException(
-                    it,
-                    "${this::class.java.simpleName}.observeStoreStatus()"
-                )
-            })
-    }
-
-    private fun mapWebLinkIntent(uri: Uri): Intent {
-        return when (uri.path) {
-            FEEDBACK_CALLBACK_PATH -> CallbackActivity.createIntent(activity)
-            else -> splashScreenIntent
+    private suspend fun mobileLandingIntent(uri: Uri): Result<Intent> {
+        return withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                MobileLandingActivity.createIntent(activity, uri.lastPathSegment ?: "")
+            }
         }
     }
 
-    private fun HomeShops.getShopImageUrl(storeId: String) =
-        promotionShop?.takeIf { it.shopId == storeId }?.images
-            ?: regularShops.firstOrNull { it.shopId == storeId }?.images
+    @SuppressLint("CheckResult")
+    private suspend fun storeDetailIntent(): Result<Intent> {
+        return withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                userStoresManager.getStoreOrError().await().let {
+                    StoreDetailsActivityResultContract().createIntent(
+                        activity, StoreDetailsLauncherParams(StoreType.DRIVE, it)
+                    )
+                }
+            }
+        }
+    }
+
+    private suspend fun mapWebLinkIntent(uri: Uri): Result<Intent> {
+        val path = uri.path
+        return when {
+            path == FEEDBACK_CALLBACK_PATH -> Result.success(CallbackActivity.createIntent(activity))
+            path?.matches(WEB_ACCOUNT_MANAGEMENT.toRegex()) == true -> accountManagement(uri)
+            path == HOME_PATH -> Result.success(HomeActivity.createIntent(activity))
+            path?.matches(WEB_CART.toRegex()) == true -> Result.success(
+                ShoppingCartActivity.createIntent(
+                    activity
+                )
+            )
+            path?.matches(DETAIL_PRODUCT_WEB_PATH.toRegex()) == true -> productDetailsIntent(uri)
+            path == WEB_PROSPECTUS_HUB -> Result.success(
+                ProspectusListActivity.createIntent(
+                    activity
+                )
+            )
+            path == STORE_DETAIL_WEB_PATH -> storeDetailIntent()
+            path == SHOPS_PROMOS_PATH -> shopPromotionIntent()
+            path?.matches(SHOPS_PATH_PATTERN.toRegex()) == true -> shopIntent(uri)
+            path?.matches(SEARCH_PATH_PATTERN.toRegex()) == true -> runSuspendCatching {
+                searchIntent(uri)
+            }
+            else -> Result.failure(UnknownAppLinkPath(uri))
+        }
+    }
 
     private fun Collection<HomeProspectus>.findProspectus(id: Long) =
-        firstOrNull { prospectus -> prospectus.catalogId == id }
-
-    private fun Throwable.handleStoreNotFoundException(emitter: SingleEmitter<Intent>) {
-        if (this is StoreNotSelectedException) emitter.onSuccess(splashScreenIntent)
-    }
+        first { prospectus -> prospectus.catalogId == id }
 }
 
 class UniverseNotFound : Throwable("Universe not found")
 class UserNoAuthenticated(val intent: Intent) : Throwable("User not connected")
+class UnknownAppLinkPath(uri: Uri) : Throwable("App link unknown $uri")
+class UnknownDeepLinkPath(uri: Uri) : Throwable("Deep link unknown $uri")
+class NullDeepLinkPath : Throwable("Deep link path null")

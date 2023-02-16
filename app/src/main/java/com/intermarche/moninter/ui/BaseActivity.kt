@@ -28,6 +28,7 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.FrameLayout
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.DrawableRes
+import androidx.annotation.Keep
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.app.BaseContextWrappingDelegate
@@ -70,6 +71,7 @@ import com.intermarche.moninter.system.USABILLA_FORM_FEEDBACK_ISSUE_SES_SURVEY
 import com.intermarche.moninter.system.UriToIntentMapper
 import com.intermarche.moninter.system.UriToIntentMapperFactory
 import com.intermarche.moninter.system.UsabillaKeysUtils
+import com.intermarche.moninter.system.UserNoAuthenticated
 import com.intermarche.moninter.tools.NetworkStateMonitor
 import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -175,7 +177,7 @@ abstract class BaseActivity(
     val baseCompositeDisposable = CompositeDisposable()
     val checkVersionCompositeDisposable = CompositeDisposable()
     val uriToIntentMapper by lazy<UriToIntentMapper> {
-        uriToIntentMapperFactory.supply(this, true)
+        uriToIntentMapperFactory.supply(this)
     }
 
     companion object {
@@ -690,10 +692,17 @@ abstract class BaseActivity(
         if (uri.checkIsUrl()) {
             openCustomTab(uri)
         } else {
-            try {
+            lifecycleScope.launch {
                 uriToIntentMapper.dispatchData(uri)
-            } catch (e: IllegalArgumentException) {
-                Timber.e(e, "Invalid deep links")
+                    .onSuccess {
+                        goTo(it)
+                    }.onFailure {
+                        if (it is UserNoAuthenticated) {
+                            requestAuthentication(it.intent)
+                        } else {
+                            exceptionReporter.reportException(FailRedirectUri(it))
+                        }
+                    }
             }
         }
     }
@@ -1106,3 +1115,6 @@ fun BaseFragment.addToShoppingCartList(product: Product) {
         fragmentManager = parentFragmentManager
     )
 }
+
+@Keep
+class FailRedirectUri(throwable: Throwable) : Exception(throwable)

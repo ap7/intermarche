@@ -25,7 +25,9 @@ import com.intermarche.moninter.domain.versionstatus.Configuration
 import com.intermarche.moninter.domain.wording.WordingRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.statup.RemoteConfigSyncerStartWorker
+import com.intermarche.moninter.system.ACCOUNT_VALIDATION_PATH
 import com.intermarche.moninter.system.ShortcutToIntentMapper
+import com.intermarche.moninter.system.UserNoAuthenticated
 import com.intermarche.moninter.system.createIntent
 import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.BaseActivity
@@ -41,9 +43,11 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 
 abstract class BaseAppLauncherActivity(layoutId: Int) :
@@ -187,13 +191,17 @@ abstract class BaseAppLauncherActivity(layoutId: Int) :
         remoteConfigSyncerStartWorker.setup(ProcessLifecycleOwner.get().lifecycle)
 
         viewModel.deepLink?.let {
-            try {
-                uriToIntentMapper.dispatchIntent(Intent(Intent.ACTION_VIEW, it))
-            } catch (e: IllegalArgumentException) {
-                Timber.e(e, "Invalid deep links")
-            } finally {
-                viewModel.deepLink = null
-                finish()
+            lifecycleScope.launch {
+                uriToIntentMapper.dispatchData(it)
+                    .onSuccess {
+                        reachActivity(it)
+                        viewModel.deepLink = null
+                        finish()
+                    }.onFailure {
+                        handleErrorDispatchDeeplink(it)
+                        viewModel.deepLink = null
+                        finish()
+                    }
             }
         } ?: viewModel.shortcut?.let {
             ShortcutToIntentMapper(this, it).redirectionIntent?.let { redirectionIntent ->
@@ -206,7 +214,7 @@ abstract class BaseAppLauncherActivity(layoutId: Int) :
                 viewModel.getAppOnboarding()
                     .onSuccess {
                         when (it) {
-                            is NoOnBoardingToShow -> manageRedirectionWhenNoOnboarding()
+                            is NoOnBoardingToShow -> goTo(manageRedirectionWhenNoOnboarding())
                             is ShowInstallOnBoarding ->
                                 goTo(
                                     OnboardingActivity.createIntent(
@@ -226,10 +234,32 @@ abstract class BaseAppLauncherActivity(layoutId: Int) :
                         }
                         finish()
                     }.onFailure {
-                        manageRedirectionWhenNoOnboarding()
+                        goTo(manageRedirectionWhenNoOnboarding())
                         finish()
                     }
             }
+        }
+    }
+
+    protected fun reachActivity(intent: Intent) {
+        startActivity(
+            intent.apply {
+                // If account validation then don't apply flags.
+                this@BaseAppLauncherActivity.overridePendingTransition(0, 0)
+                if (this.data?.encodedPath?.matches(ACCOUNT_VALIDATION_PATH.toRegex()) == false) {
+                    addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+            }
+        )
+    }
+
+    protected suspend fun handleErrorDispatchDeeplink(throwable: Throwable) {
+        Timber.e(throwable)
+        if (throwable is UserNoAuthenticated) {
+            requestAuthentication(throwable.intent)
+        } else {
+            reachActivity(manageRedirectionWhenNoOnboarding())
         }
     }
 
@@ -242,11 +272,13 @@ abstract class BaseAppLauncherActivity(layoutId: Int) :
         }
     }
 
-    private suspend fun manageRedirectionWhenNoOnboarding() {
-        if (viewModel.isFreshVisitor()) {
-            goTo(WelcomeActivity.createIntent(this))
-        } else {
-            goTo(HomeActivity.createIntent(this))
+    private suspend fun manageRedirectionWhenNoOnboarding(): Intent {
+        return withContext(Dispatchers.IO) {
+            if (viewModel.isFreshVisitor()) {
+                WelcomeActivity.createIntent(this@BaseAppLauncherActivity)
+            } else {
+                HomeActivity.createIntent(this@BaseAppLauncherActivity)
+            }
         }
     }
 

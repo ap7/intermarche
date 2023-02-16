@@ -17,7 +17,6 @@
             android:authorities="${applicationId}.androidx-startup"
             android:exported="false"
             tools:node="merge">
-            <!-- This entry makes ExampleLoggerInitializer discoverable. -->
             <meta-data
                 android:name="com.intermarche.moninter.statup.AppStartUp"
                 android:value="androidx.startup" />
@@ -475,18 +474,48 @@
             android:screenOrientation="sensorPortrait"
             android:theme="@style/AppTheme.DeepLink"
             android:windowSoftInputMode="stateHidden|adjustResize">
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="https" />
+                <data android:scheme="http" />
+                
+                <data
+                    android:host="${domainName}"
+                    android:path="/commandes/panier" />
+                <data
+                    android:host="${domainName}"
+                    android:pathPattern="/recherche/.*" />
+                <data
+                    android:host="${domainName}"
+                    android:pathPattern="/boutique/.*" />
+                <data
+                    android:host="${domainName}"
+                    android:path="/magasin" />
+                <data
+                    android:host="${domainName}"
+                    android:path="/catalogues" />
+                <data
+                    android:host="${domainName}"
+                    android:pathPattern="/gestion-de-compte/.*" />
+                <data
+                    android:host="${domainName}"
+                    android:pathPattern="/produit/.*" />
+                <data
+                    android:host="${domainName}"
+                    android:path="/feedback" />
+
+
+            </intent-filter>
             <intent-filter android:label="@string/app_entry_deeplink_title">
                 <action android:name="android.intent.action.VIEW" />
 
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data
-                    android:path="/feedback"
-                    android:scheme="http" />
-                <data
-                    android:path="/feedback"
-                    android:scheme="https" />
                 <data android:host="${hostName}" />
                 <data android:scheme="${appScheme}" />
                 <data android:path="/accueil" />
@@ -499,7 +528,7 @@
                 <data android:path="/monmagasin" />
                 <data android:path="/commandes" />
                 <data android:pathPattern="/produits/.*" />
-                <data android:pathPattern="/.*" />
+                <data android:pathPattern=".*" />
                 <data android:pathPattern="/recherche/.*" />
                 <data android:pathPattern="/boutique/.*" />
                 <data android:pathPattern="/prospectus/.*" />
@@ -606,15 +635,15 @@
             android:name=".ui.account.management.smartconso.form.recap.ConsoMieuxRecapActivity"
             android:label="@string/score_title"
             android:parentActivityName=".ui.account.consomieux.AccountConsoMieuxActivity"
-            android:theme="@style/AppTheme.SmartConso"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.SmartConso" />
 
         <activity
             android:name=".ui.account.management.smartconso.form.recap.ConsoMieuxRecapActivity"
             android:label="@string/score_title"
             android:parentActivityName=".ui.account.consomieux.AccountConsoMieuxActivity"
-            android:theme="@style/AppTheme.SmartConso"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.SmartConso" />
 
         <activity
             android:name=".ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity"

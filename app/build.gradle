@@ -43,6 +43,8 @@ if (defaultEnvironment == "PREPROD") {
 
 ext.app_scheme = "monintermarche"
 ext.app_host = "intermarche.com"
+ext.domain_fr = "www.intermarche.com"
+ext.domain_pt = "www.loja-online.intermarche.pt"
 
 def releaseCommits = { ->
     def result = new ByteArrayOutputStream()
@@ -92,9 +94,6 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
 
-        manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
-                                appScheme            : "${app_scheme}",
-                                hostName             : "${app_host}"]
 
         ext.betaDistributionGroupAliases = "RED"
 
@@ -187,12 +186,21 @@ android {
         fr {
             dimension "country"
             signingConfig signingConfigs.frRelease
+            manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
+                                    appScheme            : "${app_scheme}",
+                                    hostName             : "${app_host}",
+                                    domainName          : "${domain_fr}"]
+
         }
 
         pt {
             dimension "country"
             applicationId "pt.stime.mcommerce"
             signingConfig signingConfigs.ptRelease
+            manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
+                                    appScheme            : "${app_scheme}",
+                                    hostName             : "${app_host}",
+                                    domainName          : "${domain_pt}"]
         }
     }
 
@@ -415,6 +423,7 @@ private setupDefaultFRBuildConfig(variant) {
     variant.buildConfigField "boolean", "DYNATRACE_ENABLED", "${dynatraceEnabled()}"
     variant.buildConfigField "String", "APP_SCHEME", "\"${ext.app_scheme}\""
     variant.buildConfigField "String", "APP_HOST", "\"${ext.app_host}\""
+    variant.buildConfigField "String", "DOMAIN_NAME", "\"${ext.domain_fr}\""
 
     variant.buildConfigField "String", "PAYMENT_SUCCESS_PATH", "\"/paiement/actionmobile/ok\""
     variant.buildConfigField "String", "PAYMENT_FAIL_PATH", "\"/paiement/actionmobile/ko\""
@@ -472,6 +481,7 @@ private setupDefaultPTBuildConfig(variant) {
     variant.buildConfigField "boolean", "DYNATRACE_ENABLED", "${dynatraceEnabled()}"
     variant.buildConfigField "String", "APP_SCHEME", "\"${ext.app_scheme}\""
     variant.buildConfigField "String", "APP_HOST", "\"${ext.app_host}\""
+    variant.buildConfigField "String", "DOMAIN_NAME", "\"${ext.domain_pt}\""
 
     variant.buildConfigField "String", "PAYMENT_SUCCESS_PATH", "\"/paiement/actionmobile/ok\""
     variant.buildConfigField "String", "PAYMENT_FAIL_PATH", "\"/paiement/actionmobile/ko\""

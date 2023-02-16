@@ -1736,7 +1736,6 @@ class AppModule(private val application: Application) {
     @Suppress("LongParameterList")
     fun provideUriToIntentMapperFactory(
         userStoresManager: UserStoresManager,
-        shopRepository: ShopRepository,
         prospectusProviderUseCase: ProspectusProviderUseCase,
         userSession: UserSession,
         getProductDetailsInteractor: GetProductDetailsInteractor,
@@ -1745,12 +1744,11 @@ class AppModule(private val application: Application) {
         favouriteListsRepository: FavouriteListsRepository,
         userProfile: UserProfile,
         notificationsManager: MobileNotificationsManager,
-        tagManager: TagManager,
-        consentManager: ConsentManager
+        consentManager: ConsentManager,
+        exceptionReporter: ExceptionReporter
     ): UriToIntentMapperFactory {
         return UriToIntentMapperFactory(
             userStoresManager,
-            shopRepository,
             prospectusProviderUseCase,
             userSession,
             getProductDetailsInteractor,
@@ -1759,8 +1757,8 @@ class AppModule(private val application: Application) {
             favouriteListsRepository,
             userProfile,
             notificationsManager,
-            tagManager,
-            consentManager
+            consentManager,
+            exceptionReporter
         )
     }
 

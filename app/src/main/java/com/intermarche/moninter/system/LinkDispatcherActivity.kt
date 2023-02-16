@@ -25,8 +25,6 @@ import timber.log.Timber
 class LinkDispatcherActivity :
     BaseAppLauncherActivity(R.layout.splash_screen_layout) {
 
-    private var finishRequest: Boolean = false
-
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.AppTheme)
         injector.appComponent().inject(this)
@@ -53,8 +51,15 @@ class LinkDispatcherActivity :
                             }
                         }
                     }
-                    uriToIntentMapper.dispatchData(uri)
-                    finishRequest = true
+                    lifecycleScope.launch {
+                        uriToIntentMapper.dispatchData(uri).onSuccess {
+                            reachActivity(it)
+                            finish()
+                        }.onFailure {
+                            handleErrorDispatchDeeplink(it)
+                            finish()
+                        }
+                    }
                 } else {
                     throw Exception("not able to continue application flow")
                 }
@@ -91,13 +96,5 @@ class LinkDispatcherActivity :
 
     override fun onCancel() {
         finish()
-    }
-
-    override fun onPause() {
-        super.onPause()
-        if (finishRequest) {
-            finish()
-            finishRequest = false
-        }
     }
 }

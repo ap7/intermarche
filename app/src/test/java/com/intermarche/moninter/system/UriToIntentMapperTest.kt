@@ -1,6 +1,5 @@
 package com.intermarche.moninter.system
 
-import android.content.Intent
 import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Build
@@ -13,10 +12,11 @@ import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
+import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
-import com.intermarche.moninter.domain.store.shop.ShopRepository
 import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -31,41 +31,41 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
+import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
-import com.intermarche.moninter.ui.splash.view.SplashScreenActivity
 import com.intermarche.moninter.ui.store.Data
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.details.StoreDetailActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
-import com.intermarche.moninter.utils.argThat
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.checkIsUrl
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import io.reactivex.Observable
 import io.reactivex.Single
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
-import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 @RunWith(RobolectricTestRunner::class)
-internal class UriToIntentMapperTest {
+class UriToIntentMapperTest {
 
     @Mock
     private lateinit var userStoreManager: UserStoresManager
-
-    @Mock
-    private lateinit var shopRepository: ShopRepository
 
     @Mock
     private lateinit var prospectusProviderUseCase: ProspectusProviderUseCase
@@ -102,7 +102,6 @@ internal class UriToIntentMapperTest {
 
     private val homeLink = "${BuildConfig.APP_SCHEME}://intermarche.com/accueil"
     private val cartLink = "${BuildConfig.APP_SCHEME}://intermarche.com/panier"
-    private val recapCartLink = "${BuildConfig.APP_SCHEME}://intermarche.com/recap"
     private val loyaltyLink = "${BuildConfig.APP_SCHEME}://intermarche.com/fidelite"
     private val favouriteLink = "${BuildConfig.APP_SCHEME}://intermarche.com/mesproduits"
     private val accountLink = "${BuildConfig.APP_SCHEME}://intermarche.com/moncompte"
@@ -122,7 +121,14 @@ internal class UriToIntentMapperTest {
 
     @Mock
     lateinit var consentManager: ConsentManager
-    private val feedbackCallbackWebLink = "https://intermarche.com/feedback"
+    private val feedbackCallbackWebLink = "https://www.intermarche.com/feedback"
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val testDispatcher = UnconfinedTestDispatcher()
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule(testDispatcher)
 
     @Before
     fun before() {
@@ -133,7 +139,6 @@ internal class UriToIntentMapperTest {
         intentMapper = UriToIntentMapper(
             activity,
             userStoreManager,
-            shopRepository,
             prospectusProviderUseCase,
             userSession,
             getProductDetailsInteractor,
@@ -142,301 +147,306 @@ internal class UriToIntentMapperTest {
             favouriteListsRepository,
             userProfile,
             mock(),
+            consentManager = consentManager,
+            testDispatcher,
             mock(),
-            consentManager = consentManager
         )
     }
 
     @Test
     fun should_dispatch_to_smart_conso_recap() {
-        // given
-        FeatureFlippingLocal.isTesting = true
-        FeatureFlippingLocal.init(mockPreferences)
-        given(mockPreferences.getBoolean("smartconso_qestionnaire", false)).willAnswer { true }
-        given(userSession.isSignedIn()).willAnswer { true }
-        // when
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(smartConsoRecapPathLink))
-        intentMapper.dispatchIntent(intent)
-        // then
-        verify(activity).startActivity(argThat { it.component?.className == SmartConsoPrefencesRecapActivity::class.java.canonicalName })
+        runTest {
+            // given
+            FeatureFlippingLocal.isTesting = true
+            FeatureFlippingLocal.init(mockPreferences)
+            given(mockPreferences.getBoolean("smartconso_qestionnaire", false)).willAnswer { true }
+            given(userSession.isSignedIn()).willAnswer { true }
+            // assert
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(smartConsoRecapPathLink))
+                    .getOrNull()!!.component!!.className
+            ).isEqualTo(SmartConsoPrefencesRecapActivity::class.java.canonicalName)
+        }
     }
 
     @Test
     fun shoudld_dispatch_to_HELP_CENTER() {
-        // given
-        FeatureFlippingLocal.init(mockPreferences)
-        given(userSession.isSignedIn()).willAnswer { true }
-
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(helpPathLink))
-        // when
-        intentMapper.dispatchIntent(intent)
-        // then
-        verify(activity).startActivity(argThat { it.component?.className == AccountHelpActivity::class.java.canonicalName })
+        runTest {
+            FeatureFlippingLocal.init(mockPreferences)
+            given(userSession.isSignedIn()).willAnswer { true }
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(helpPathLink))
+                    .getOrNull()!!.component!!.className
+            ).isEqualTo(AccountHelpActivity::class.java.canonicalName)
+        }
     }
 
     @Test
     fun shoudld_dispatch_to_FAQ() {
-        // given
-        FeatureFlippingLocal.isTesting = true
-        FeatureFlippingLocal.init(mockPreferences)
-        given(userSession.isSignedIn()).willAnswer { true }
+        runTest {
+            // given
+            FeatureFlippingLocal.isTesting = true
+            FeatureFlippingLocal.init(mockPreferences)
+            given(userSession.isSignedIn()).willAnswer { true }
 
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(faqPathLink))
-        // when
-        intentMapper.dispatchIntent(intent)
-        // then
-        verify(activity).startActivity(argThat { it.component?.className == AccountFAQActivity::class.java.canonicalName })
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(faqPathLink))
+                    .getOrNull()!!.component!!.className
+            ).isEqualTo(AccountFAQActivity::class.java.canonicalName)
+        }
     }
 
     @Test
     fun shoudld_dispatch_to_FAQ_INNIT() {
-        // given
-        FeatureFlippingLocal.isTesting = true
-        FeatureFlippingLocal.init(mockPreferences)
-        given(userSession.isSignedIn()).willAnswer { true }
+        runTest {
+            // given
+            FeatureFlippingLocal.isTesting = true
+            FeatureFlippingLocal.init(mockPreferences)
+            given(userSession.isSignedIn()).willAnswer { true }
 
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(faqInnitPathLink))
-        // when
-        intentMapper.dispatchIntent(intent)
-        // then
-        verify(activity).startActivity(argThat { it.component?.className == AccountFAQActivity::class.java.canonicalName })
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(faqInnitPathLink))
+                    .getOrNull()!!.component!!.className
+            ).isEqualTo(AccountFAQActivity::class.java.canonicalName)
+        }
     }
 
     @Test
     fun should_dispatch_link_to_home() {
-        // given
-        FeatureFlippingLocal.init(mockPreferences)
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(homeLink))
-        // when
-        intentMapper.dispatchIntent(intent)
-        // then
-        verify(activity).startActivity(argThat { it.component?.className == HomeActivity::class.java.canonicalName })
+        runTest {
+            // given
+            FeatureFlippingLocal.init(mockPreferences)
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(homeLink)).getOrNull()!!.component!!.className
+            ).isEqualTo(HomeActivity::class.java.canonicalName)
+        }
     }
 
     @Test
     fun should_dispatch_link_to_cart() {
-        // given
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(cartLink))
-        // when
-        intentMapper.dispatchIntent(intent)
-        // then
-        verify(activity).startActivity(argThat { it.component?.className == ShoppingCartActivity::class.java.canonicalName })
+        runTest {
+            // given
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(cartLink)).getOrNull()!!.component!!.className
+            ).isEqualTo(ShoppingCartActivity::class.java.canonicalName)
+        }
     }
 
     @Test
     fun should_dispatch_link_to_loyalty() {
-        // given
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(loyaltyLink))
-        // when
-        intentMapper.dispatchIntent(intent)
-        // then
-        verify(activity).startActivity(argThat { it.component?.className == LoyaltyActivity::class.java.canonicalName })
+        runTest {
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(loyaltyLink))
+                    .getOrNull()!!.component!!.className
+            ).isEqualTo(LoyaltyActivity::class.java.canonicalName)
+        }
     }
 
     @Test
     fun should_dispatch_link_to_Favourite_activity() {
-        // given
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(favouriteLink))
-        // when
-        intentMapper.dispatchIntent(intent)
-        // then
-        verify(activity).startActivity(argThat { it.component?.className == FavouriteActivity::class.java.canonicalName })
+        runTest {
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(favouriteLink))
+                    .getOrNull()!!.component!!.className
+            ).isEqualTo(FavouriteActivity::class.java.canonicalName)
+        }
     }
 
     @Test
     fun should_dispatch_link_to_account() {
-        // given
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(accountLink))
-        // when
-        intentMapper.dispatchIntent(intent)
-        // then
-        verify(activity).startActivity(argThat { it.component?.className == AccountActivity::class.java.canonicalName })
+        runTest {
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(accountLink))
+                    .getOrNull()!!.component!!.className
+            ).isEqualTo(AccountActivity::class.java.canonicalName)
+        }
     }
 
     @Test
     fun should_dispatch_link_to_store() {
-        // given
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(storeLocatorLink))
-        // when
-        intentMapper.dispatchIntent(intent)
-        // then
-        verify(activity).startActivity(argThat { it.component?.className == StoreLocatorActivity::class.java.canonicalName })
+
+        runTest {
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(storeLocatorLink))
+                    .getOrNull()!!.component!!.className
+            ).isEqualTo(StoreLocatorActivity::class.java.canonicalName)
+        }
     }
 
     @Test
     fun should_dispatch_link_to_filtered_search() {
-        // given
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(filteredSearchLink))
-        val expectedOptions = SearchActivity.DeepLinkOptions("pomme", listOf(2465, 5935))
-        // when
-        intentMapper.dispatchIntent(intent)
-        // then
-        verify(activity).startActivity(
-            argThat {
-                it.component?.className == SearchActivity::class.java.canonicalName &&
-                    it.extras?.get("PARAM_SEARCH_DEEP_LINK_OPTIONS") == expectedOptions
-            }
-        )
+        runTest {
+            val expectedOptions = SearchActivity.DeepLinkOptions("pomme", listOf(2465, 5935))
+            val result = intentMapper.dispatchData(Uri.parse(filteredSearchLink)).getOrNull()!!
+            Truth.assertThat(result.component!!.className)
+                .isEqualTo(SearchActivity::class.java.canonicalName)
+            Truth.assertThat(
+                result.extras?.getParcelable<SearchActivity.DeepLinkOptions>(
+                    "PARAM_SEARCH_DEEP_LINK_OPTIONS"
+                )
+            ).isEqualTo(expectedOptions)
+        }
     }
 
     @Test
     fun should_dispatch_link_to_search() {
-        // given
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(searchLink))
-        // when
-        intentMapper.dispatchIntent(intent)
-        // then
-        verify(activity).startActivity(argThat { it.component?.className == SearchActivity::class.java.canonicalName })
+        runTest {
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(searchLink))
+                    .getOrNull()!!.component!!.className
+            ).isEqualTo(SearchActivity::class.java.canonicalName)
+        }
     }
 
     @Test
     fun should_dispatch_link_to_store_detail_when_available() {
-        // given
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(storeDetailLink))
-        given(userStoreManager.observeStoreStatus()).willReturn(Observable.just(storeStatusPresent))
-        // when
-        intentMapper.dispatchIntent(intent)
-        // then
-        verify(activity).startActivity(
-            argThat {
-                it.component?.className == StoreDetailActivity::class.java.canonicalName &&
-                    it.extras?.get("EXTRA_STORE") == storeStatusPresent.store &&
-                    it.extras?.get("storeType") == StoreType.DRIVE.value
-            }
-        )
+        runTest {
+            given(userStoreManager.getStoreOrError()).willReturn(
+                Single.just(
+                    store
+                )
+            )
+            val result = intentMapper.dispatchData(Uri.parse(storeDetailLink)).getOrNull()!!
+
+            Truth.assertThat(
+                result.component!!.className
+            ).isEqualTo(StoreDetailActivity::class.java.canonicalName)
+            Truth.assertThat(result.getParcelableExtra<Store>("EXTRA_STORE"))
+                .isEqualTo(store)
+            Truth.assertThat(result.getSerializableExtra("storeType"))
+                .isEqualTo(StoreType.DRIVE.value)
+        }
     }
 
     @Test
-    fun should_dispatch_link_to_splash_screen_when_detail_not_available() {
-        // given
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(storeDetailLink))
-        given(userStoreManager.observeStoreStatus()).willReturn(Observable.just(UserShouldChoose))
-        // when
-        intentMapper.dispatchIntent(intent)
-        // then
-        verify(activity).startActivity(argThat { it.component?.className == SplashScreenActivity::class.java.canonicalName })
+    fun should_get_exception_when_dispatching_link_and_detail_not_available() {
+
+        runTest {
+            given(userStoreManager.getStoreOrError()).willReturn(
+                Single.error(
+                    StoreStatusException(UserShouldChoose)
+                )
+            )
+            val result = intentMapper.dispatchData(Uri.parse(storeDetailLink))
+
+            Truth.assertThat(
+                result.exceptionOrNull()
+            ).isNotNull()
+        }
     }
 
     @Test
     fun should_dispatch_link_to_shop() {
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(shopLink))
-        // when
-        intentMapper.dispatchIntent(intent)
-        // then
-        verify(activity).startActivity(
-            argThat {
-                it.component?.className == ShopActivity::class.java.canonicalName &&
-                    it.extras?.get("x-shop_id") == "222"
-            }
-        )
+        runTest {
+            val result = intentMapper.dispatchData(Uri.parse(shopLink))
+                .getOrNull()
+            Truth.assertThat(
+                result!!.component!!.className
+            ).isEqualTo(ShopActivity::class.java.canonicalName)
+
+            Truth.assertThat(
+                result!!.getStringExtra("x-shop_id")
+            ).isEqualTo("222")
+        }
     }
 
     @Test
-    fun should_fall_back_to_splash_screen_when_unknown_uri() {
-        // given
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(unkownPathLink))
-        // when
-        intentMapper.dispatchIntent(intent)
+    fun should_get_exception_when_unknown_uri() {
+        runTest {
+            val result = intentMapper.dispatchData(Uri.parse(unkownPathLink))
 
-        verify(activity).startActivity(argThat { it.component?.className == SplashScreenActivity::class.java.canonicalName })
+            Truth.assertThat(
+                result.getOrNull()
+            ).isNull()
+            Truth.assertThat(result.exceptionOrNull()).isNotNull()
+        }
     }
 
     @Test
     fun should_dispatch_feedback_web_link_to_callback() {
-        // given
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(feedbackCallbackWebLink))
-        // when
-        intentMapper.dispatchIntent(intent)
-        // then
-        verify(activity).startActivity(
-            argThat {
-                it.component?.className == CallbackActivity::class.java.canonicalName
-            }
-        )
-    }
-
-    @Test
-    fun should_dispatch_unknown_web_links_to_splash_screen() {
-        // given
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://intermarche.com/unknown"))
-        // when
-        intentMapper.dispatchIntent(intent)
-        // then
-        verify(activity).startActivity(
-            argThat {
-                it.component?.className == SplashScreenActivity::class.java.canonicalName
-            }
-        )
+        runTest {
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(feedbackCallbackWebLink))
+                    .getOrNull()!!.component!!.className
+            ).isEqualTo(CallbackActivity::class.java.canonicalName)
+        }
     }
 
     @Test
     fun should_map_intent_to_prospectus() {
-        // given
-        val prospectus = HomeProspectus(
-            name = "Les 4 semaines les moins chères de France",
-            thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/uploads/catalog/3255/images/3/0.jpg",
-            validityStartDate = mock(),
-            validityEndDate = mock(),
-            catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
-            catalogId = 3605
-        )
-        given(userStoreManager.observeStoreStatus()).willReturn(Observable.just(storeStatusPresent))
-        given(prospectusProviderUseCase.getHomeProspectuses(storeStatusPresent.store.id)).willReturn(
-            Single.just(listOf(prospectus))
-        )
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(prospectusLink))
-        // when
-        intentMapper.dispatchIntent(intent)
-        // then
-        verify(activity).startActivity(
-            argThat {
-                it.component?.className == FlutterProspectusActivity::class.java.canonicalName &&
-                    it.extras?.get("PROSPECTUS_ID") == 3605L &&
-                    it.extras?.get("PROSPECTUS_NAME") == "Les 4 semaines les moins chères de France"
-            }
-        )
+        runTest {
+            // given
+            val prospectus = HomeProspectus(
+                name = "Les 4 semaines les moins chères de France",
+                thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/uploads/catalog/3255/images/3/0.jpg",
+                validityStartDate = mock(),
+                validityEndDate = mock(),
+                catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
+                catalogId = 3605
+            )
+            given(userStoreManager.getStoreOrError()).willReturn(
+                Single.just(store)
+            )
+            given(prospectusProviderUseCase.getHomeProspectuses(storeStatusPresent.store.id)).willReturn(
+                Single.just(listOf(prospectus))
+            )
+            // when
+            val result = intentMapper.dispatchData(Uri.parse(prospectusLink)).getOrNull()!!
+            // then
+            Truth.assertThat(result.component?.className)
+                .isEqualTo(FlutterProspectusActivity::class.java.canonicalName)
+            Truth.assertThat(result.extras!!.getLong("PROSPECTUS_ID")).isEqualTo(3605L)
+            Truth.assertThat(result.getStringExtra("PROSPECTUS_NAME"))
+                .isEqualTo("Les 4 semaines les moins chères de France")
+        }
     }
 
     @Test
-    fun should_dispatch_to_splash_screen_when_prospectus_not_found() {
-        // given
-        val prospectus = HomeProspectus(
-            name = "Les 4 semaines les moins chères de France",
-            thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/uploads/catalog/3255/images/3/0.jpg",
-            validityStartDate = mock(),
-            validityEndDate = mock(),
-            catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
-            catalogId = 36
-        )
-        given(userStoreManager.observeStoreStatus()).willReturn(Observable.just(storeStatusPresent))
-        given(prospectusProviderUseCase.getHomeProspectuses(storeStatusPresent.store.id)).willReturn(
-            Single.just(listOf(prospectus))
-        )
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(prospectusLink))
-        // when
-        intentMapper.dispatchIntent(intent)
-        // then
-        verify(activity).startActivity(
-            argThat {
-                it.component?.className == SplashScreenActivity::class.java.canonicalName
-            }
-        )
+    fun should_get_expetion_when_dispatch_and_prospectus_not_found() {
+        runTest {
+            val prospectus = HomeProspectus(
+                name = "Les 4 semaines les moins chères de France",
+                thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/uploads/catalog/3255/images/3/0.jpg",
+                validityStartDate = mock(),
+                validityEndDate = mock(),
+                catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
+                catalogId = 36
+            )
+
+            given(prospectusProviderUseCase.getHomeProspectuses(storeStatusPresent.store.id)).willReturn(
+                Single.just(listOf(prospectus))
+            )
+            given(userStoreManager.getStoreOrError()).willReturn(
+                Single.just(
+                    store
+                )
+            )
+
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(prospectusLink))
+                    .exceptionOrNull()
+            )
+                .isNotNull()
+        }
     }
 
     @Test
-    fun should_dispatch_prospectus_link_to_splash_screen_when_no_store() {
-        // given
-        given(userStoreManager.observeStoreStatus()).willReturn(Observable.just(UserShouldChoose))
+    fun should_prospectus_link_get_exception_when_no_store() {
+        runTest { // given
+            given(userStoreManager.getStoreOrError()).willReturn(
+                Single.error(
+                    StoreStatusException(
+                        UserShouldChoose
+                    )
+                )
+            )
 
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(prospectusLink))
-        // when
-        intentMapper.dispatchIntent(intent)
-        // then
-        verify(activity).startActivity(
-            argThat {
-                it.component?.className == SplashScreenActivity::class.java.canonicalName
-            }
-        )
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(prospectusLink))
+                    .exceptionOrNull()
+            )
+                .isNotNull()
+        }
     }
 
     @Test
@@ -453,13 +463,38 @@ internal class UriToIntentMapperTest {
     }
 
     @Test
+    fun should_redicrect_to_cart_web() {
+        runTest {
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse("https://www.intermarche.com/commandes/panier"))
+                    .getOrNull()!!.component?.className
+            )
+                .isEqualTo(ShoppingCartActivity::class.java.canonicalName)
+        }
+    }
+
+    @Test
+    fun should_redirect_to_orders_form_web() {
+        runTest {
+            given(userSession.isSignedIn()).willAnswer { true }
+
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse("https://www.intermarche.com/gestion-de-compte/mes-courses"))
+                    .getOrNull()!!.component?.className
+            )
+                .isEqualTo(AccountOrdersListWithMarketPlaceActivity::class.java.canonicalName)
+        }
+    }
+
+    @Test
     fun ensureUriContainMkp() {
         // Given
         val mkpProductLink = "${BuildConfig.APP_SCHEME}://intermarche.com/produits/mkp/" +
             "debd5db9-4233-48de-b3dd-22720a572648"
 
         // Then
-        Truth.assertThat(intentMapper.isMarketPlaceContainMkp(Uri.parse(mkpProductLink))).isTrue()
+        Truth.assertThat(intentMapper.isMarketPlaceContainMkp(Uri.parse(mkpProductLink)))
+            .isTrue()
     }
 
     @Test
@@ -469,6 +504,7 @@ internal class UriToIntentMapperTest {
             "debd5db9-4233-48de-b3dd-22720a572648"
 
         // Then
-        Truth.assertThat(intentMapper.isMarketPlaceContainMkp(Uri.parse(pdvProductLink))).isFalse()
+        Truth.assertThat(intentMapper.isMarketPlaceContainMkp(Uri.parse(pdvProductLink)))
+            .isFalse()
     }
 }

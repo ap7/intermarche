@@ -715,6 +715,7 @@
         <item quantity="other">%d offres de la semaine</item>
     </plurals>
     <string name="advantages_tile_challenges">Mes défis gagnants</string>
+    <string name="advantages_tile_challenges_text">Des économies sur vos produits du quotidien</string>
     <string name="advantages_tile_low_budget">L\'avantage petits budgets</string>
     <string name="advantages_tile_communities">Les communautés</string>
     <string name="advantages_explanation_title">Tout savoir sur mes avantages fidélité</string>

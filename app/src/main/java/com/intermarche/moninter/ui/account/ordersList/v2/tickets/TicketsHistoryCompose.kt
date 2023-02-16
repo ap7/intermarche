@@ -20,7 +20,6 @@ import androidx.compose.material.rememberBottomSheetScaffoldState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.LoyaltyStatus
@@ -30,12 +29,11 @@ import com.intermarche.moninter.ui.account.ordersList.v2.CellOrderHistory
 import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActions
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentMSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
-import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
+import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
-import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.OnBottomReached
+import com.intermarche.moninter.ui.designsystem.utils.htmlRes
 
 @Composable
 fun TicketsHistory(
@@ -54,23 +52,11 @@ fun TicketsHistory(
                         .background(ItmColors.blueGrey)
                 ) {
                     if (orders.cardStatus is LoyaltyStatus.Card) {
-                        Spacer(modifier = Modifier.height(48.dp))
-                        TextTitle2(
-                            labelRes = R.string.account_tickets_no_tickets,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier
-                                .padding(24.dp)
-                                .fillMaxWidth()
-                        )
-                        TextContentMSB(
-                            labelResData = LabelHolder.HtmlStringResData(
-                                R.string.account_tickets_no_tickets_desc,
-                                emptyList()
-                            ),
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier
-                                .padding(24.dp)
-                                .fillMaxWidth()
+                        EmptyState(
+                            titleRes = R.string.account_tickets_no_tickets,
+                            descResData = htmlRes(R.string.account_tickets_no_tickets_desc),
+                            imageRef = R.drawable.ic_contact_receipts,
+                            modifier = Modifier.background(ItmColors.blueGrey)
                         )
                     } else {
                         TicketsHistoryEmptyNoCard(orders.cardStatus, listener)
@@ -84,7 +70,9 @@ fun TicketsHistory(
             ErrorState(
                 titleRef = R.string.error_title,
                 descRef = R.string.error_tech_message,
-                onClickPrimaryAction = { listener.invoke(OrdersHistoryActions.RetryTicketsOrders) }
+                imageRef = null,
+                onClickPrimaryAction = { listener.invoke(OrdersHistoryActions.RetryTicketsOrders) },
+                modifier = Modifier.background(ItmColors.blueGrey)
             )
         }
         is State.Loading -> {
@@ -118,30 +106,14 @@ fun TicketsHistoryEmptyNoCard(
         },
         sheetPeekHeight = 144.dp
     ) {
-        Column(
+        EmptyState(
+            titleRes = R.string.account_tickets_no_tickets_no_card,
+            descResData = htmlRes(R.string.account_tickets_no_tickets_no_card_desc),
+            imageRef = R.drawable.ic_contact_receipts,
             modifier = Modifier
-                .fillMaxSize()
                 .background(ItmColors.blueGrey)
-        ) {
-            Spacer(modifier = Modifier.height(48.dp))
-            TextTitle2(
-                labelRes = R.string.account_tickets_no_tickets_no_card,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .padding(24.dp)
-                    .fillMaxWidth()
-            )
-            TextContentMSB(
-                labelResData = LabelHolder.HtmlStringResData(
-                    R.string.account_tickets_no_tickets_no_card_desc,
-                    emptyList()
-                ),
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .padding(24.dp)
-                    .fillMaxWidth()
-            )
-        }
+                .padding(bottom = 64.dp)
+        )
     }
 }
 

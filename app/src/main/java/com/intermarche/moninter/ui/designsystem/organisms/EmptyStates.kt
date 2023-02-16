@@ -85,7 +85,7 @@ fun EmptyState(
     @StringRes descRes: Int? = null,
     descAnnotatedString: AnnotatedString? = null,
     descResData: LabelHolder? = null,
-    imageRef: Int = R.drawable.img_no_product,
+    imageRef: Int? = R.drawable.img_no_product,
     primaryActionLabelString: String? = null,
     @StringRes primaryActionLabelRes: Int? = null,
     primaryActionLabelAnnotatedString: AnnotatedString? = null,
@@ -125,7 +125,7 @@ fun EmptyState(
 private fun EmptyStateView(
     title: AnnotatedString,
     desc: AnnotatedString?,
-    imageRef: Int,
+    imageRef: Int?,
     primaryActionLabel: AnnotatedString?,
     onClickPrimaryAction: (() -> Unit)?,
     secondaryActionLabel: AnnotatedString?,
@@ -141,8 +141,10 @@ private fun EmptyStateView(
                 .padding(24.dp)
         ) {
             if (this@BoxWithConstraints.minHeight > 350.dp) {
-                Image(painter = painterResource(id = imageRef), contentDescription = "")
-                Spacer(modifier = Modifier.height(40.dp))
+                imageRef?.let {
+                    Image(painter = painterResource(id = it), contentDescription = "")
+                    Spacer(modifier = Modifier.height(40.dp))
+                }
             }
             Text(
                 text = title,
@@ -187,10 +189,11 @@ private fun EmptyStateView(
 fun ErrorState(
     titleRef: Int = R.string.error_unexpected,
     descRef: Int? = null,
-    imageRef: Int = R.drawable.img_warning_connect,
+    imageRef: Int? = R.drawable.img_warning_connect,
     primaryActionLabelRef: Int = R.string.retry,
     onClickPrimaryAction: (() -> Unit),
-    throwable: Throwable? = null
+    throwable: Throwable? = null,
+    modifier: Modifier = Modifier
 ) {
     EmptyStateFromModel(
         EmptyStateModel(
@@ -200,7 +203,8 @@ fun ErrorState(
             imageRef = imageRef,
             primaryAction = onClickPrimaryAction,
             errorThrowable = throwable
-        )
+        ),
+        modifier
     )
 }
 
@@ -227,7 +231,7 @@ data class EmptyStateModel(
     @StringRes val descRes: Int? = null,
     val descAnnotatedString: AnnotatedString? = null,
     val descResData: LabelHolder? = null,
-    val imageRef: Int = R.drawable.img_no_product,
+    val imageRef: Int? = R.drawable.img_no_product,
     val primaryActionLabelString: String? = null,
     @StringRes val primaryActionLabelRes: Int? = null,
     val primaryActionLabelAnnotatedString: AnnotatedString? = null,

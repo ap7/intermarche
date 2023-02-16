@@ -34,9 +34,10 @@ fun OrdersMkpHistory(
                 EmptyState(
                     titleRes = R.string.account_mkp_orders_no_history_main_text,
                     descRes = R.string.account_orders_no_history_desc,
-                    imageRef = R.drawable.img_order,
+                    imageRef = null,
                     primaryActionLabelRes = R.string.account_orders_no_history_button,
                     primaryAction = { listener.invoke(OrdersHistoryActions.SeePromos) },
+                    modifier = Modifier.background(ItmColors.blueGrey)
                 )
             } else {
                 MkpHistoryItmList(ordersReceived, listener)
@@ -46,7 +47,9 @@ fun OrdersMkpHistory(
             ErrorState(
                 titleRef = R.string.error_title,
                 descRef = R.string.error_tech_message,
-                onClickPrimaryAction = { listener.invoke(OrdersHistoryActions.RetryMkpOrders) }
+                imageRef = null,
+                onClickPrimaryAction = { listener.invoke(OrdersHistoryActions.RetryMkpOrders) },
+                modifier = Modifier.background(ItmColors.blueGrey)
             )
         }
         is State.Loading -> {

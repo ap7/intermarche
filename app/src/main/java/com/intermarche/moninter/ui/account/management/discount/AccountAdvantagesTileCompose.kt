@@ -244,7 +244,7 @@ private fun lowBudgetTile(): AccountTileData {
 private fun winningChallengesTile(): AccountTileData {
     return AccountTileData(
         stringResource(id = R.string.advantages_tile_challenges),
-        "",
+        stringResource(id = R.string.advantages_tile_challenges_text),
         R.drawable.ic_winning_challenges
     )
 }

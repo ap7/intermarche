@@ -670,6 +670,7 @@
         <item quantity="other">T_%d offres personnalisées</item>
     </plurals>
   <string name="advantages_tile_challenges">T_Mes défis gagnants</string>
+  <string name="advantages_tile_challenges_text">T_Des économies sur vos produits du quotidien</string>
     <string name="advantages_tile_low_budget">T_L\'avantage petits budgets</string>
     <string name="advantages_explanation_title">T_Tous savoir sur mes avantages fidélité</string>
     <string name="advantages_explanation_text1">T_Des euros à cumuler sur votre cagnotte</string>

@@ -209,7 +209,9 @@ fun TicketDetailDownload(
                 ErrorState(
                     titleRef = R.string.error_title,
                     descRef = R.string.error_tech_message,
-                    onClickPrimaryAction = { listener.invoke(TicketDetailActions.Retry) }
+                    imageRef = null,
+                    onClickPrimaryAction = { listener.invoke(TicketDetailActions.Retry) },
+                    modifier = Modifier.background(ItmColors.blueGrey)
                 )
             }
             is State.Loading -> {

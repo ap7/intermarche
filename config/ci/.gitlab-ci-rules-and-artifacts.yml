@@ -7,11 +7,26 @@
   rules:
     - if: $CI_PIPELINE_SOURCE != "merge_request_event"
 
-.rules_quality:
+.rules_quality_default:
   rules:
     - if: $CI_COMMIT_MESSAGE =~ /-draft$/
       when: never
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+.rules_quality_fr:
+  rules:
+    - if: $CI_COMMIT_MESSAGE =~ /-draft$/
+      when: never
+    - if: $CI_COMMIT_BRANCH =~ /^pt.*/
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+.rules_quality_pt:
+  rules:
+    - if: $CI_COMMIT_MESSAGE =~ /-draft$/
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_COMMIT_BRANCH =~ /^pt.*/
+
 
 .rules_fr_auto:
   rules:

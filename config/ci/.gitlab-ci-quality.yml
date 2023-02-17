@@ -3,7 +3,7 @@ debug_tests_and_sonar:
   interruptible: true
   stage: quality
   extends:
-    - .rules_quality
+    - .rules_quality_fr
     - .rules_tags_large
     - .build_cache_pull
   script:
@@ -32,6 +32,34 @@ debug_tests_and_sonar:
         - domain/build/test-results/testFrDebugUnitTest/TEST-*.xml
         - data/build/test-results/testFrDebugUnitTest/TEST-*.xml
 
+debug_tests_pt:
+  interruptible: true
+  stage: quality
+  extends:
+    - .rules_quality_pt
+    - .rules_tags_large
+    - .build_cache_pull
+  script:
+    - |
+      ./gradlew clean testFrDebugUnitTest testPtDebugUnitTest
+      ./gradlew totalCoverage
+    - ls -R | grep test-results
+  coverage: '/Code coverage:.*?([0-9]{1,2}.?[0-9]{1,20}) %/'
+  artifacts:
+    when: always
+    expire_in: 3 mos
+    paths:
+      - domain/build/coverage-report
+      - data/build/coverage-report
+      - app/build/coverage-report
+    reports:
+      junit:
+        - app/build/test-results/testPtDebugUnitTest/TEST-*.xml
+        - domain/build/test-results/testPtDebugUnitTest/TEST-*.xml
+        - data/build/test-results/testPtDebugUnitTest/TEST-*.xml
+
+
+
 code_analysis:
   interruptible: true
   stage: quality
@@ -43,7 +71,7 @@ code_analysis:
       - data/build/reports/detekt/detekt.xml
       - app/build/reports/detekt/detekt.xml
   extends:
-    - .rules_quality
+    - .rules_quality_default
     - .build_cache_pull
     - .rules_tags_small
   script:
@@ -69,7 +97,7 @@ code_climate:
     reports:
       codequality: gl-code-quality-report.json
   extends:
-    - .rules_quality
+    - .rules_quality_default
     - .build_cache_pull
     - .rules_tags_small
   allow_failure: true

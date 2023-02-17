@@ -4,7 +4,6 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -30,7 +29,7 @@ class SignOutActivity : BaseActivity() {
         }
 
         private fun createAutoCloseIntent(source: Activity) =
-            source.intentFor<ItmConnectActivity>().apply {
+            source.intentFor<SignOutActivity>().apply {
                 addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
                 putExtra(AUTO_CLOSE_MODE, AUTO_CLOSE_MODE)

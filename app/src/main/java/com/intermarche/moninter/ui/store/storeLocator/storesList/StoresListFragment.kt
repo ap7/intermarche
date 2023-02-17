@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.store.storeLocator.storesList
 
-import android.app.Activity.RESULT_OK
+import android.app.Activity
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -48,17 +48,17 @@ class StoresListFragment :
     private val storeLocatorDetailActivityLauncher = registerForActivityResult(
         StoreDetailsActivityResultContract()
     ) {
-        if (searchDelegate.isSocialAccountCompletionFlow()) {
-            goTo(
-                SignUpTypeActivity.createIntent(
-                    requireActivity(),
-                    isAccountIncompleteFlow = true,
-                    isFromStoreLoc = true
+        it?.let {
+            if (searchDelegate.isSocialAccountCompletionFlow()) {
+                goTo(
+                    SignUpTypeActivity.createIntent(
+                        requireActivity(),
+                        isAccountIncompleteFlow = true,
+                        isFromStoreLoc = true
+                    )
                 )
-            )
-        } else {
-            it?.let {
-                requireActivity().setResult(RESULT_OK, it)
+            } else {
+                requireActivity().setResult(Activity.RESULT_OK, it)
                 requireActivity().finish()
             }
         }

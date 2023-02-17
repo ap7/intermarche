@@ -10,6 +10,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ActivitySendMessageSavBinding
 import com.intermarche.moninter.databinding.ErrorSendMessageDialogBinding
 import com.intermarche.moninter.domain.sav.SavTheme
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseEditTextActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.databinding.wording
@@ -63,7 +64,7 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
     var alertDialogError: AlertDialog? = null
     var shouldLoadingButtonPrincipal = true
 
-    lateinit var bindingSav: ActivitySendMessageSavBinding
+    private val bindingSav by bind<ActivitySendMessageSavBinding>(R.id.activity_send_message_sav)
 
     override fun actionValidate() {
         bindingSav.editTextField.validate.isEnabled = false
@@ -108,7 +109,6 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        bindingSav = ActivitySendMessageSavBinding.inflate(layoutInflater)
         injector.appComponent().inject(this)
         viewModel = getViewModel {
             viewModelFactory.supply()

@@ -6,8 +6,8 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.databinding.AccountHelpActivityBinding
-import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.system.createDialerIntent
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.sav.AccountContactFormThemesActivity
@@ -15,7 +15,6 @@ import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import javax.inject.Inject
 
 class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Type.ACCOUNT) {
 
@@ -36,8 +35,7 @@ class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Ty
 
     var alertDialog: androidx.appcompat.app.AlertDialog? = null
 
-    @Inject
-    lateinit var userSession: UserSession
+    private val bindings by bind<AccountHelpActivityBinding>(R.id.account_help_activity)
 
     // ================================================
     // Field
@@ -49,10 +47,7 @@ class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Ty
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val bindings = AccountHelpActivityBinding.inflate(layoutInflater)
         injector.appComponent().inject(this)
-        val notLogOnUserUi =
-            intent?.extras?.getBoolean(NOT_LOGON_USER_UI, false) ?: userSession.isSignedIn()
         val showSuccessPopup =
             intent?.extras?.getBoolean(SHOULD_SHOW_MESSAGE_SUCCESS_SENT_POPUP, false)
                 ?: false
@@ -92,7 +87,8 @@ class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Ty
 
         bindings.accountHelpFaq.setOnClickListener { goTo(AccountFAQActivity.createIntent(this)) }
 
-        bindings.helpVersionText.text = getStringI18N(R.string.app_version, BuildConfig.HEADER_VERSION)
+        bindings.helpVersionText.text =
+            getStringI18N(R.string.app_version, BuildConfig.HEADER_VERSION)
     }
 
     override fun onResume() {

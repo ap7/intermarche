@@ -52,16 +52,16 @@ class StoresMapFragment :
     private val storeLocatorDetailActivityLauncher = registerForActivityResult(
         StoreDetailsActivityResultContract()
     ) {
-        if (searchDelegate.isSocialAccountCompletionFlow()) {
-            goTo(
-                SignUpTypeActivity.createIntent(
-                    requireActivity(),
-                    isAccountIncompleteFlow = true,
-                    isFromStoreLoc = true
+        it?.let {
+            if (searchDelegate.isSocialAccountCompletionFlow()) {
+                goTo(
+                    SignUpTypeActivity.createIntent(
+                        requireActivity(),
+                        isAccountIncompleteFlow = true,
+                        isFromStoreLoc = true
+                    )
                 )
-            )
-        } else {
-            it?.let {
+            } else {
                 requireActivity().setResult(Activity.RESULT_OK, it)
                 requireActivity().finish()
             }

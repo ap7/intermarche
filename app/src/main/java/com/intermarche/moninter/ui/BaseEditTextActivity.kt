@@ -1,11 +1,11 @@
 package com.intermarche.moninter.ui
 
-import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import androidx.core.content.ContextCompat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.LayoutEditextFieldBinding
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.setMaxLength
@@ -20,12 +20,7 @@ abstract class BaseEditTextActivity(layoutId: Int) : BaseActivity(layoutId), Tex
     var isModificationMode = false
     private var isCommentChanged = false
 
-    lateinit var binding: LayoutEditextFieldBinding
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        binding = LayoutEditextFieldBinding.inflate(layoutInflater)
-    }
+    protected val binding by bind<LayoutEditextFieldBinding>(R.id.layout_edittext_field)
 
     override fun afterTextChanged(s: Editable?) {
     }

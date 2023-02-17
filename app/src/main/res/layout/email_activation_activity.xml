@@ -1,106 +1,108 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    tools:context="com.intermarche.moninter.ui.account.activation.EmailActivationActivity"
-    android:id="@+id/email_activation_activity"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/root"
+<layout>
+    <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        xmlns:tools="http://schemas.android.com/tools"
+        tools:context="com.intermarche.moninter.ui.account.activation.EmailActivationActivity"
+        android:id="@+id/email_activation_activity"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:visibility="visible">
+        android:layout_height="match_parent">
 
-        <ImageView
-            android:id="@+id/image"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentTop="true"
-            android:layout_centerHorizontal="true"
-            app:layout_constraintBottom_toTopOf="@+id/principal_action"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_bias="0.3"
-            tools:src="@drawable/img_mail_step_2" />
-
-
-        <TextView
-            android:id="@+id/header"
-            style="?attr/textAppearanceDisplaySmall"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/image"
-            android:layout_centerHorizontal="true"
-            android:layout_marginTop="@dimen/value_32dp"
-            android:layout_marginBottom="@dimen/value_16dp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/image"
-            tools:text="@string/email_activation_header_sucess" />
-
-        <TextView
-            android:id="@+id/body"
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/root"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/header"
-            android:layout_marginStart="@dimen/value_32dp"
-            android:layout_marginEnd="@dimen/value_32dp"
-            android:layout_marginBottom="@dimen/value_8dp"
-            android:textAlignment="center"
-            app:layout_constraintBottom_toTopOf="@+id/principal_action"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.0"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/header"
-            app:layout_constraintVertical_bias="0.1"
-            tools:text="@string/email_activation_body_sucess" />
+            android:layout_height="match_parent"
+            android:visibility="visible">
+
+            <ImageView
+                android:id="@+id/image"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentTop="true"
+                android:layout_centerHorizontal="true"
+                app:layout_constraintBottom_toTopOf="@+id/principal_action"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.3"
+                tools:src="@drawable/img_mail_step_2" />
 
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/principal_action"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_above="@+id/later"
-            android:layout_marginStart="@dimen/value_32dp"
-            android:layout_marginTop="@dimen/value_8dp"
-            android:layout_marginEnd="@dimen/value_32dp"
-            android:layout_marginBottom="@dimen/value_16dp"
-            android:text="@string/email_acitvation_siginup"
-            app:layout_constraintBottom_toTopOf="@id/later"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
+            <TextView
+                android:id="@+id/header"
+                style="?attr/textAppearanceDisplaySmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/image"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="@dimen/value_32dp"
+                android:layout_marginBottom="@dimen/value_16dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/image"
+                tools:text="@string/email_activation_header_sucess" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/later"
-            style="@style/AppTheme.Button.Borderless"
+            <TextView
+                android:id="@+id/body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/header"
+                android:layout_marginStart="@dimen/value_32dp"
+                android:layout_marginEnd="@dimen/value_32dp"
+                android:layout_marginBottom="@dimen/value_8dp"
+                android:textAlignment="center"
+                app:layout_constraintBottom_toTopOf="@+id/principal_action"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.0"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/header"
+                app:layout_constraintVertical_bias="0.1"
+                tools:text="@string/email_activation_body_sucess" />
+
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/principal_action"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_above="@+id/later"
+                android:layout_marginStart="@dimen/value_32dp"
+                android:layout_marginTop="@dimen/value_8dp"
+                android:layout_marginEnd="@dimen/value_32dp"
+                android:layout_marginBottom="@dimen/value_16dp"
+                android:text="@string/email_acitvation_siginup"
+                app:layout_constraintBottom_toTopOf="@id/later"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/later"
+                style="@style/AppTheme.Button.Borderless"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/value_16dp"
+                android:layout_marginBottom="@dimen/value_16dp"
+                android:text="@string/dissmis"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <ProgressBar
+            android:id="@+id/progress"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_16dp"
-            android:layout_marginBottom="@dimen/value_16dp"
-            android:text="@string/dissmis"
+            android:layout_gravity="center"
+            android:layout_marginStart="8dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="8dp"
+            android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <ProgressBar
-        android:id="@+id/progress"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
-        android:layout_marginBottom="8dp"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
 
-</FrameLayout>
+    </FrameLayout>
+</layout>

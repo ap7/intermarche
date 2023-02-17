@@ -14,6 +14,7 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_SUCCES
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.data.network.account.activation.EmailAlreadyActivatedException
 import com.intermarche.moninter.databinding.EmailActivationActivityBinding
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.activation.Step.AccountAlreadyActivatedErrorCase
 import com.intermarche.moninter.ui.account.activation.Step.FirstStep
@@ -68,7 +69,7 @@ class EmailActivationActivity :
     val compositeDisposable = CompositeDisposable()
     var isLsFLowWithCreation: Boolean = false
 
-    private lateinit var bindings: EmailActivationActivityBinding
+    private val bindings by bind<EmailActivationActivityBinding>(R.id.email_activation_activity)
 
     private var step by Delegates.observable<Step>(FirstStep) { _, _, newValue ->
         when (newValue) {
@@ -121,7 +122,6 @@ class EmailActivationActivity :
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        bindings = EmailActivationActivityBinding.inflate(layoutInflater)
         injector.appComponent().inject(this)
         handleIntent(intent)
         bindings.later.setOnClickListener {

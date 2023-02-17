@@ -96,8 +96,6 @@ class DateInputView @JvmOverloads constructor(
 
     init {
         binding = ViewDatePickerBinding.inflate(LayoutInflater.from(context), this)
-        inflate(context, R.layout.view_date_picker, this)
-
         attrs?.let {
             val attributes = context.obtainStyledAttributes(it, R.styleable.DateInputView)
 

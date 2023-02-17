@@ -666,23 +666,29 @@ class UriToIntentMapper(
         return uri.pathSegments.takeLast(2).firstOrNull() == "mkp"
     }
 
-    private suspend fun prospectusIntent(uri: Uri): Result<Intent> {
-        return withContext(backgroundDispatcher) {
+    private suspend fun prospectusIntent(uri: Uri): Result<Intent> =
+        withContext(backgroundDispatcher) {
+            val isHubRedirection =
+                uri.lastPathSegment.orEmpty().contains(PROSPECTUS_PATH_SEGMENT, true)
             runSuspendCatching {
-                userStoresManager.getStoreOrError().await().let {
-                    prospectusProviderUseCase.getHomeProspectuses(it.id).await()
+                userStoresManager.getStoreOrError().await().let { store ->
+                    if (isHubRedirection) {
+                        createProspectusHubIntent()
+                    } else {
+                        prospectusProviderUseCase.getHomeProspectuses(store.id).await().let {
+                            handleProspectusLink(uri, it)
+                        }
+                    }
                 }
-            }.mapCatching {
-                handleProspectusLis(uri, it)
             }.onFailure {
                 exceptionReporter.reportException(
-                    it, "${this::class.java.simpleName} handleProspectusLis()"
+                    it,
+                    "${this::class.java.simpleName} Prospectus deeplink error for uri: $uri"
                 )
             }
         }
-    }
 
-    private fun handleProspectusLis(
+    private fun handleProspectusLink(
         uri: Uri,
         list: List<HomeProspectus>
     ): Intent {
@@ -743,9 +749,7 @@ class UriToIntentMapper(
             )
             path?.matches(DETAIL_PRODUCT_WEB_PATH.toRegex()) == true -> productDetailsIntent(uri)
             path == WEB_PROSPECTUS_HUB -> Result.success(
-                ProspectusListActivity.createIntent(
-                    activity
-                )
+                createProspectusHubIntent()
             )
             path == STORE_DETAIL_WEB_PATH -> storeDetailIntent()
             path == SHOPS_PROMOS_PATH -> shopPromotionIntent()
@@ -756,6 +760,10 @@ class UriToIntentMapper(
             else -> Result.failure(UnknownAppLinkPath(uri))
         }
     }
+
+    private fun createProspectusHubIntent() = ProspectusListActivity.createIntent(
+        activity
+    )
 
     private fun Collection<HomeProspectus>.findProspectus(id: Long) =
         first { prospectus -> prospectus.catalogId == id }

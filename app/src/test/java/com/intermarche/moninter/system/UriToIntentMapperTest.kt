@@ -35,6 +35,7 @@ import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarke
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
+import com.intermarche.moninter.ui.prospectus.prosprectusList.ProspectusListActivity
 import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.store.Data
@@ -112,6 +113,7 @@ class UriToIntentMapperTest {
     private val searchLink = "${BuildConfig.APP_SCHEME}://intermarche.com/recherche/pomme"
     private val shopLink = "${BuildConfig.APP_SCHEME}://intermarche.com/boutique/222"
     private val prospectusLink = "${BuildConfig.APP_SCHEME}://intermarche.com/prospectus/3605"
+    private val prospectusHubLink = "${BuildConfig.APP_SCHEME}://intermarche.com/prospectus"
     private val unkownPathLink = "${BuildConfig.APP_SCHEME}://intermarche.com/unknownPath"
     private val helpPathLink = "${BuildConfig.APP_SCHEME}://intermarche.com/aide"
     private val faqPathLink = "${BuildConfig.APP_SCHEME}://intermarche.com/aide/faq"
@@ -391,7 +393,7 @@ class UriToIntentMapperTest {
                 Single.just(listOf(prospectus))
             )
             // when
-            val result = intentMapper.dispatchData(Uri.parse(prospectusLink)).getOrNull()!!
+            val result = intentMapper.dispatchData(Uri.parse(prospectusLink)).getOrThrow()
             // then
             Truth.assertThat(result.component?.className)
                 .isEqualTo(FlutterProspectusActivity::class.java.canonicalName)
@@ -402,7 +404,7 @@ class UriToIntentMapperTest {
     }
 
     @Test
-    fun should_get_expetion_when_dispatch_and_prospectus_not_found() {
+    fun should_get_exception_when_dispatch_and_prospectus_not_found() {
         runTest {
             val prospectus = HomeProspectus(
                 name = "Les 4 semaines les moins chères de France",
@@ -444,9 +446,39 @@ class UriToIntentMapperTest {
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(prospectusLink))
                     .exceptionOrNull()
-            )
-                .isNotNull()
+            ).isNotNull()
         }
+    }
+
+    @Test
+    fun should_dispatch_prospectusHub_link_to_ProspectusHub_screen_when_store_present() = runTest {
+        // given
+        given(userStoreManager.getStoreOrError()).willReturn(
+            Single.just(
+                store
+            )
+        )
+        // when
+        val result = intentMapper.dispatchData(Uri.parse(prospectusHubLink)).getOrThrow()
+        // then
+        Truth.assertThat(result.component?.className)
+            .isEqualTo(ProspectusListActivity::class.java.canonicalName)
+    }
+
+    @Test
+    fun should_dispatch_prospectusHub_link_to_splash_screen_when_no_store() = runTest {
+        // given
+        given(userStoreManager.getStoreOrError()).willReturn(
+            Single.error(
+                StoreStatusException(
+                    UserShouldChoose
+                )
+            )
+        )
+        // when
+        val result = intentMapper.dispatchData(Uri.parse(prospectusHubLink))
+        // then
+        Truth.assertThat(result.isFailure).isTrue()
     }
 
     @Test

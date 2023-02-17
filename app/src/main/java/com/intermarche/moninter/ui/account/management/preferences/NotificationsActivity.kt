@@ -4,11 +4,11 @@ import android.app.Activity
 import android.os.Bundle
 import android.os.Handler
 import android.view.MenuItem
-import androidx.databinding.DataBindingUtil
 import androidx.lifecycle.Observer
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountPreferencesNotificationsActivityBinding
+import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModel.Listener
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
@@ -20,8 +20,6 @@ import com.intermarche.moninter.utils.goToAppSettings
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.account_preferences_notifications_activity.notifications
-import kotlinx.android.synthetic.main.account_preferences_notifications_activity.notifications_switch
 
 class NotificationsActivity :
     NavigableActivity(R.layout.account_preferences_notifications_activity, Type.ACCOUNT, false),
@@ -36,14 +34,14 @@ class NotificationsActivity :
     /*     Life cycle    */
     /* ***************** */
 
+    private val bindings by bind<AccountPreferencesNotificationsActivityBinding>(R.id.notifications)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
 
         viewModel = getViewModel { viewModelFactory.create() }
-        DataBindingUtil.bind<AccountPreferencesNotificationsActivityBinding>(notifications)?.apply {
-            this.model = viewModel
-        }
+        bindings.model = viewModel
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         intent?.extras?.let {
@@ -84,7 +82,7 @@ class NotificationsActivity :
                     }
                     setNegativeButton(R.string.cancel) { dialog, _ ->
                         dialog.dismiss()
-                        notifications_switch.isChecked = !isChecked
+                        bindings.notificationsSwitch.isChecked = !isChecked
                     }
                 }
             }
@@ -109,7 +107,7 @@ class NotificationsActivity :
         displaySnackbar(
             messageRes = R.string.preferences_notifications_saved,
             duration = Snackbar.LENGTH_SHORT,
-            view = notifications
+            view = bindings.notifications
         )
     }
 
@@ -132,7 +130,7 @@ class NotificationsActivity :
         displaySnackbar(
             messageRes = R.string.preferences_notifications_saved,
             duration = Snackbar.LENGTH_SHORT,
-            view = notifications
+            view = bindings.notifications
         )
         viewModel.refresh(true)
     }

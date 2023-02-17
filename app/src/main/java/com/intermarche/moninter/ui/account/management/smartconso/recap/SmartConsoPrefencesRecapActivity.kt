@@ -47,7 +47,6 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.smartconso_preferences_score_recap_activity.*
 
 class SmartConsoPrefencesRecapActivity :
     NavigableActivity(R.layout.smartconso_preferences_score_recap_activity, Type.ACCOUNT, false) {
@@ -68,7 +67,7 @@ class SmartConsoPrefencesRecapActivity :
             factory.supplyRecapView()
         }
         binding.model = viewModel
-        body_container?.apply {
+        binding.bodyContainer.apply {
             this.post {
                 translationY = this.height.toFloat()
                 val slideUp = ValueAnimator.ofFloat(translationY, 0.0F)
@@ -115,15 +114,15 @@ class SmartConsoPrefencesRecapActivity :
             this,
             Observer { value ->
                 value?.let { it ->
-                    val params = thumb.layoutParams as ConstraintLayout.LayoutParams
+                    val params = binding.thumb.layoutParams as ConstraintLayout.LayoutParams
                     params.horizontalBias = it
-                    thumb.layoutParams = params
+                    binding.thumb.layoutParams = params
                 }
 
                 if (value == 0F) {
-                    thumb.setImageResource(R.drawable.smart_conso_thumb_start)
+                    binding.thumb.setImageResource(R.drawable.smart_conso_thumb_start)
                 } else {
-                    thumb.setImageResource(R.drawable.smart_conso_thumb_progression)
+                    binding.thumb.setImageResource(R.drawable.smart_conso_thumb_progression)
                 }
             }
         )

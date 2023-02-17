@@ -1,10 +1,12 @@
 package com.intermarche.moninter.ui.checkout.delivery
 
 import android.graphics.Rect
+import android.view.LayoutInflater
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
+import com.intermarche.moninter.databinding.DeliverySlotDescBinding
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.checkout.UiDeliverySlotDesc
@@ -15,31 +17,33 @@ import com.intermarche.moninter.utils.collapse
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.expand
 import com.intermarche.moninter.utils.go
-import kotlinx.android.synthetic.main.delivery_slot_desc.view.*
 
 class DeliverySlotDescView(override val view: View) : ViewHolderDelegate<UiDeliverySlotDesc> {
 
+    val binding = DeliverySlotDescBinding.inflate(LayoutInflater.from(view.context))
+
     override fun bindItem(item: UiDeliverySlotDesc) {
-        view.delivery_slot_desc_icon.setImageResource(item.imgRes)
-        view.delivery_slot_desc_title.wording = item.title
+        binding.deliverySlotDescIcon.setImageResource(item.imgRes)
+        binding.deliverySlotDescTitle.wording = item.title
 
         if (item.accessMode == Store.AccessMode.SHIPPING &&
             FeatureFlippingConfig.isLadEnabled() &&
             item.shippingExtraCostViewModel?.isServiceProviderAvailable() == true
         ) {
             item.price?.let {
-                view.delivery_slot_desc_content.wording = view.context.getString(
-                    item.getShippingNewDescRes(true),
-                    PriceFormatter.format(
-                        locale = countryLocale,
-                        currency = currency,
-                        price = item.price ?: 0.0
+                binding.deliverySlotDescContent.wording =
+                    view.context.getString(
+                        item.getShippingNewDescRes(true),
+                        PriceFormatter.format(
+                            locale = countryLocale,
+                            currency = currency,
+                            price = item.price ?: 0.0
+                        )
                     )
-                )
 
-                view.delivery_slot_fee_more_info.wording =
+                binding.deliverySlotFeeMoreInfo.wording =
                     item.getShippingExtraCostLabel(view.context.resources)
-                view.delivery_slot_expand_btn.setupExpandableView(view.delivery_slot_fee_more_info)
+                binding.deliverySlotExpandBtn.setupExpandableView(binding.deliverySlotFeeMoreInfo)
             } ?: run {
                 showOldView(item)
             }
@@ -82,7 +86,7 @@ class DeliverySlotDescView(override val view: View) : ViewHolderDelegate<UiDeliv
     }
 
     private fun showOldView(item: UiDeliverySlotDesc) {
-        view.delivery_slot_more_container.go()
-        view.delivery_slot_desc_content.setText(item.descRes)
+        binding.deliverySlotMoreContainer.go()
+        binding.deliverySlotDescContent.setText(item.descRes)
     }
 }

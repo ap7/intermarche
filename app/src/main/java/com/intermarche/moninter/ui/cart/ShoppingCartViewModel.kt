@@ -130,6 +130,7 @@ class ShoppingCartViewModel(
             val noItm: Boolean,
             val showAlcoholWarning: Boolean
         ) : SingleEvent()
+
         object GoToSubstitution : SingleEvent()
     }
 
@@ -243,7 +244,7 @@ class ShoppingCartViewModel(
                 )
             )
             updateAlertUserSubstitutionTimesCount()
-        }
+        } else { /* mandatory else */ }
     }
 
     @Suppress("ComplexCondition")

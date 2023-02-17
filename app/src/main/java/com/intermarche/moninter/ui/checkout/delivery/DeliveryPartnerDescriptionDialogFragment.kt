@@ -8,10 +8,10 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.DialogFragment
 import com.intermarche.moninter.R
+import com.intermarche.moninter.databinding.PartnerDescriptionDialogLayoutBinding
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ui.shared.views.loadUrl
 import com.intermarche.moninter.ui.utils.requiredArguments
-import kotlinx.android.synthetic.main.partner_description_dialog_layout.*
 
 class DeliveryPartnerDescriptionDialogFragment : DialogFragment() {
 
@@ -33,15 +33,18 @@ class DeliveryPartnerDescriptionDialogFragment : DialogFragment() {
         }
     }
 
+    lateinit var bindings: PartnerDescriptionDialogLayoutBinding
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        val contextThemeWrapper =
-            ContextThemeWrapper(activity, R.style.AppTheme)
-        return inflater.cloneInContext(contextThemeWrapper)
-            .inflate(R.layout.partner_description_dialog_layout, container, false)
+        val contextThemeWrapper = ContextThemeWrapper(activity, R.style.AppTheme)
+        bindings = PartnerDescriptionDialogLayoutBinding.inflate(
+            inflater.cloneInContext(contextThemeWrapper)
+        )
+        return bindings.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -51,12 +54,12 @@ class DeliveryPartnerDescriptionDialogFragment : DialogFragment() {
             deliveryRule = getString(DELIVERY_RULE_ARG)
         }
         pickedPartner?.let {
-            partner_dialog_image.loadUrl(it.image)
-            partner_dialog_desc.text = it.description
+            bindings.partnerDialogImage.loadUrl(it.image)
+            bindings.partnerDialogDesc.text = it.description
             deliveryRule?.let { rule ->
-                delivery_rule_text.text = rule
+                bindings.deliveryRuleText.text = rule
             }
-            close_popup_button.setOnClickListener {
+            bindings.closePopupButton.setOnClickListener {
                 dismiss()
             }
         } ?: dismiss()

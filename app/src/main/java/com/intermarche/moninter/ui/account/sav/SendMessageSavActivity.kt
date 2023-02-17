@@ -3,9 +3,12 @@ package com.intermarche.moninter.ui.account.sav
 import android.app.Activity
 import android.content.Context
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.inputmethod.InputMethodManager
 import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.R
+import com.intermarche.moninter.databinding.ActivitySendMessageSavBinding
+import com.intermarche.moninter.databinding.ErrorSendMessageDialogBinding
 import com.intermarche.moninter.domain.sav.SavTheme
 import com.intermarche.moninter.ui.BaseEditTextActivity
 import com.intermarche.moninter.ui.showAlertDialog
@@ -19,9 +22,6 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.activity_send_message_sav.*
-import kotlinx.android.synthetic.main.error_send_message_dialog.view.*
-import kotlinx.android.synthetic.main.layout_editext_field.*
 import timber.log.Timber
 
 class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_message_sav) {
@@ -62,22 +62,25 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
     var command: String? = null
     var alertDialogError: AlertDialog? = null
     var shouldLoadingButtonPrincipal = true
+
+    lateinit var bindingSav: ActivitySendMessageSavBinding
+
     override fun actionValidate() {
-        validate?.isEnabled = false
+        bindingSav.editTextField.validate.isEnabled = false
         if (shouldLoadingButtonPrincipal) {
-            validate.setLoading(true)
+            bindingSav.editTextField.validate.setLoading(true)
         }
         savTheme?.let { savThemeSafe ->
             compositeDisposable.add(
                 viewModel.sendMessage(
                     objet = savThemeSafe.type,
-                    message = commentField.text.toString(),
+                    message = bindingSav.editTextField.commentField.text.toString(),
                     commandNumber = command
                 )
                     .subscribe(
                         {
                             if (shouldLoadingButtonPrincipal) {
-                                validate.setLoading(false)
+                                bindingSav.editTextField.validate.setLoading(false)
                             }
                             dismissPopUp()
                             setResult(Activity.RESULT_OK)
@@ -85,12 +88,12 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
                         },
                         { throwable ->
                             if (shouldLoadingButtonPrincipal) {
-                                validate.setLoading(false)
+                                bindingSav.editTextField.validate.setLoading(false)
                             }
                             dismissPopUp()
-                            validate?.isEnabled = true
+                            bindingSav.editTextField.validate?.isEnabled = true
                             Timber.e(throwable.toString())
-                            validate.setLoading(false)
+                            bindingSav.editTextField.validate.setLoading(false)
                             showPopError(throwable)
                         }
                     )
@@ -105,6 +108,7 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        bindingSav = ActivitySendMessageSavBinding.inflate(layoutInflater)
         injector.appComponent().inject(this)
         viewModel = getViewModel {
             viewModelFactory.supply()
@@ -112,17 +116,17 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
         savTheme = intent.getParcelableExtra(SAV_THEME)
         command = intent.getStringExtra(COMMAND_NUMBER)
         command?.let {
-            objet_field.wording = getString(
+            bindingSav.objetField.wording = getString(
                 R.string.object_patteren_with_commend,
                 savTheme?.label,
                 it
             ).toHtmlSpanned()
         } ?: kotlin.run {
-            objet_field.wording =
+            bindingSav.objetField.wording =
                 getString(R.string.object_patteren_without_commend, savTheme?.label).toHtmlSpanned()
         }
-        error_length.wording = getString(R.string.limit_caracters)
-        validate.wording = getString(R.string.send_message_sav_button)
+        bindingSav.editTextField.errorLength.wording = getString(R.string.limit_caracters)
+        bindingSav.editTextField.validate.wording = getString(R.string.send_message_sav_button)
         initToolbar()
         displayUpAsBack(true)
         init()
@@ -130,15 +134,15 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
 
     private fun showPopError(throwable: Throwable) {
         val alertDialogBuilder = AlertDialog.Builder(this)
-        val view = layoutInflater.inflate(R.layout.error_send_message_dialog, null, false)
-        alertDialogBuilder.setView(view)
-        view?.title?.wording = getString(throwable.toTitleErrorDialog())
-        view?.message?.wording = getString(throwable.toMessageErrorDialog())
+        val bindingError = ErrorSendMessageDialogBinding.inflate(LayoutInflater.from(this))
+        alertDialogBuilder.setView(bindingError.root)
+        bindingError.title.wording = getString(throwable.toTitleErrorDialog())
+        bindingError.message.wording = getString(throwable.toMessageErrorDialog())
         alertDialogError = alertDialogBuilder.show()
-        view?.cancel?.setOnClickListener {
+        bindingError.cancel.setOnClickListener {
             alertDialogError?.dismiss()
         }
-        view?.retry?.setOnClickListener { buttonRetry ->
+        bindingError.retry.setOnClickListener { buttonRetry ->
             alertDialogError?.setCancelable(false)
             shouldLoadingButtonPrincipal = false
             if (buttonRetry is LoadingButton) {
@@ -149,7 +153,7 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
                 compositeDisposable.add(
                     viewModel.sendMessage(
                         objet = savThemeLocal.type,
-                        message = commentField.text.toString(),
+                        message = bindingSav.editTextField.commentField.text.toString(),
                         commandNumber = command
                     )
                         .subscribe(
@@ -186,7 +190,7 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
 
     override fun finish() {
         val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-        imm.hideSoftInputFromWindow(commentField.windowToken, 0)
+        imm.hideSoftInputFromWindow(bindingSav.editTextField.commentField.windowToken, 0)
         super.finish()
     }
 

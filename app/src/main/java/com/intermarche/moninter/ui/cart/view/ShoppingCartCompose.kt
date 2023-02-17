@@ -54,6 +54,7 @@ import com.intermarche.moninter.databinding.ShoppingCartAnimationsBinding
 import com.intermarche.moninter.databinding.ShoppingCartBenefitsRecyclerLayoutBinding
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.ui.ImageLoadingPlaceholders
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.cart.CartHeaderUiState
 import com.intermarche.moninter.ui.cart.CartUiState
@@ -602,10 +603,11 @@ internal fun CollapsedUnavailableItems(
         productsImages.forEach { imageUrl ->
             LoadImage(
                 imageUrl = imageUrl,
-                placeHolder = R.drawable.bg_product_placeholder,
-                error = R.drawable.ic_product_no_visual,
-                modifier = Modifier.size(48.dp),
-                previewPlaceHolder = R.drawable.ic_product_no_visual
+                imagePlaceholders = ImageLoadingPlaceholders(
+                    previewPlaceHolder = R.drawable.ic_product_no_visual,
+                    error = R.drawable.ic_product_no_visual,
+                ),
+                modifier = Modifier.size(48.dp)
             )
         }
 

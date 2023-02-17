@@ -21,11 +21,13 @@ import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.shop.HomeShop.ShopImages
+import com.intermarche.moninter.ui.ImageLoadingAnimation
+import com.intermarche.moninter.ui.ImageLoadingOptions
+import com.intermarche.moninter.ui.ImageLoadingPlaceholders
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.skydoves.landscapist.CircularReveal
 
 @Composable
 fun ShopListItem(
@@ -48,12 +50,13 @@ fun ShopListItem(
         ) {
             LoadImage(
                 imageUrl = shop.images.mainImageUrl,
-                placeHolder = R.drawable.bg_product_placeholder,
-                error = R.drawable.ic_product_error,
-                modifier = Modifier.size(120.dp),
-                contentScale = ContentScale.Crop,
-                circularReveal = CircularReveal(),
-                previewPlaceHolder = R.drawable.ic_product_error
+                imageOptions = ImageLoadingOptions(contentScale = ContentScale.Crop),
+                imagePlaceholders = ImageLoadingPlaceholders(
+                    previewPlaceHolder = R.drawable.ic_product_error,
+                    error = R.drawable.ic_product_error,
+                ),
+                imageAnimation = ImageLoadingAnimation.CircularReveal(),
+                modifier = Modifier.size(120.dp)
             )
 
             ItmDivider(

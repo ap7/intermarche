@@ -12,7 +12,6 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.activity_tag_debug.*
 
 class TagDebugActivity : BaseActivity(layoutId = R.layout.activity_tag_debug) {
 
@@ -44,7 +43,7 @@ class TagDebugActivity : BaseActivity(layoutId = R.layout.activity_tag_debug) {
 
         toolbar?.setTitle(R.string.analytics_debug_title)
         setSupportActionBar(toolbar)
-        analyticsDebugTab.setupWithViewPager(analyticsDebugPager)
+        bindings.analyticsDebugTab.setupWithViewPager(bindings.analyticsDebugPager)
     }
 
     override fun onBackPressed() {

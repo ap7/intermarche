@@ -15,7 +15,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ui.LoadImage
@@ -37,9 +36,8 @@ fun TensionCartBanner(
         ) {
             LoadImage(
                 imageUrl = it.backgroundUrl,
-                contentScale = ContentScale.Fit,
-
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
                     .aspectRatio(IMAGE_ASPECT_RATIO),
             )
             Row(

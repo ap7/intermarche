@@ -136,6 +136,6 @@ fun SearchDesignSystemScreen(
                     )
                 }
             }
-        }
+        } else { /* mandatory else */ }
     }
 }

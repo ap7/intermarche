@@ -51,6 +51,7 @@ import com.google.accompanist.pager.pagerTabIndicatorOffset
 import com.google.accompanist.pager.rememberPagerState
 import com.intermarche.moninter.R
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.ui.ImageLoadingPlaceholders
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesPlaceholderActivityCompose
@@ -436,10 +437,11 @@ fun CustomOfferCell(
                     Spacer(modifier = Modifier.height(8.dp))
                     LoadImage(
                         imageUrl = offer.image,
-                        placeHolder = R.drawable.bg_product_placeholder,
-                        error = R.drawable.ic_product_error,
-                        modifier = Modifier.width(48.dp),
-                        previewPlaceHolder = R.drawable.ic_product_error
+                        imagePlaceholders = ImageLoadingPlaceholders(
+                            previewPlaceHolder = R.drawable.ic_product_error,
+                            error = R.drawable.ic_product_error,
+                        ),
+                        modifier = Modifier.width(48.dp)
                     )
                 }
                 Column(

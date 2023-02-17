@@ -21,13 +21,15 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
+import com.intermarche.moninter.ui.ImageLoadingAnimation
+import com.intermarche.moninter.ui.ImageLoadingOptions
+import com.intermarche.moninter.ui.ImageLoadingPlaceholders
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.designsystem.atoms.ItmOutlineCard
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSSB
 import com.intermarche.moninter.ui.home.UiHomeProspectus
-import com.skydoves.landscapist.CircularReveal
 
 @Composable
 fun ProspectusItem(
@@ -59,13 +61,14 @@ fun ProspectusImage(uiHomeProspectus: UiHomeProspectus) {
             .height(220.dp)
     ) {
         LoadImage(
-            modifier = Modifier.fillMaxWidth(),
             imageUrl = uiHomeProspectus.thumbnailUrl,
-            placeHolder = R.drawable.bg_product_placeholder,
-            error = R.drawable.ic_product_error,
-            contentScale = ContentScale.Fit,
-            circularReveal = CircularReveal(duration = 800),
-            previewPlaceHolder = R.drawable.ic_product_error
+            imageOptions = ImageLoadingOptions(contentScale = ContentScale.Fit),
+            imagePlaceholders = ImageLoadingPlaceholders(
+                previewPlaceHolder = R.drawable.ic_product_error,
+                error = R.drawable.ic_product_error,
+            ),
+            imageAnimation = ImageLoadingAnimation.CircularReveal(),
+            modifier = Modifier.fillMaxWidth()
         )
     }
 }

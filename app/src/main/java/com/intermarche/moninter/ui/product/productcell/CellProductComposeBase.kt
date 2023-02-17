@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.ui.ImageLoadingPlaceholders
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
@@ -207,7 +208,9 @@ internal fun Pictos(
             url?.let {
                 LoadImage(
                     imageUrl = it,
-                    previewPlaceHolder = R.drawable.ic_qualification_placeholder,
+                    imagePlaceholders = ImageLoadingPlaceholders(
+                        previewPlaceHolder = R.drawable.ic_qualification_placeholder,
+                    ),
                     modifier = Modifier
                         .width(32.dp)
                         .height(CART_PICTO_HEIGHT)

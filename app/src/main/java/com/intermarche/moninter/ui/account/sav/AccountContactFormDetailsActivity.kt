@@ -47,8 +47,6 @@ import java.io.FileNotFoundException
 import java.io.InputStream
 import javax.inject.Inject
 import kotlin.collections.set
-import kotlinx.android.synthetic.main.account_address_billing_edit_activity.*
-import kotlinx.android.synthetic.main.account_sav_contact_form_detail_layout.*
 import org.threeten.bp.LocalDate
 import timber.log.Timber
 
@@ -337,14 +335,14 @@ class AccountContactFormDetailsActivity :
 
     private fun initCityAutoComplete() {
         binding.accountContactFormDetailCityStoreAutoComplete.setAdapter(autoCompleteCityAdapter)
-        account_contact_form_detail_city_store_auto_complete.setOnItemClickListener { parent, view, position, id ->
+        binding.accountContactFormDetailCityStoreAutoComplete.setOnItemClickListener { parent, view, position, id ->
             autoCompleteCityAdapter.getItem(position)?.let { cityName ->
                 placesQueryList[cityName]?.let {
                     autoCompleteCityAdapter.clear()
                     placesQueryList.clear()
                     viewModel.setSelectedStore(it, getShortReadableNameFromAutocomplete(it))
                     hideKeyBoard()
-                    address_billing_auto_complete?.dismissDropDown()
+                    // bindingEdit.addressBillingAutoComplete.dismissDropDown()
                     binding.accountContactFormDetailCityStoreAutoComplete.clearFocus()
                 }
             }
@@ -361,7 +359,7 @@ class AccountContactFormDetailsActivity :
             }
             autoCompleteCityAdapter.stores = listAutocompleteStrings
             autoCompleteCityAdapter.filter.filter(
-                account_contact_form_detail_city_store_auto_complete.text,
+                binding.accountContactFormDetailCityStoreAutoComplete.text,
                 null
             )
         }

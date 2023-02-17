@@ -28,7 +28,6 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.showPopupMenu
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.favourite_shopping_lists_activity.*
 
 class FavouriteShoppingListsActivity :
     NavigableShoppingCartToolbarActivity(
@@ -132,7 +131,7 @@ class FavouriteShoppingListsActivity :
             )
         }
         displaySnackbar(
-            view = shopping_list_layout,
+            view = bindings.shoppingListLayout,
             messageRes = if (popupContext == CREATE_LIST) R.string.add_shopping_list_snackbar_success
             else R.string.rename_shopping_list_snackbar_success,
             duration = Snackbar.LENGTH_LONG
@@ -171,7 +170,7 @@ class FavouriteShoppingListsActivity :
 
     override fun displayErrorSnackBar(it: Throwable) {
         displaySnackbar(
-            view = shopping_list_layout,
+            view = bindings.shoppingListLayout,
             messageString = it.toCommonErrorString(resources),
             actionLabelRes = R.string.retry,
             snackbarType = ERROR,
@@ -180,7 +179,7 @@ class FavouriteShoppingListsActivity :
     }
 
     override fun notifyAdapter() {
-        shopping_list_recycler.adapter?.notifyDataSetChanged()
+        bindings.shoppingListRecycler.adapter?.notifyDataSetChanged()
     }
 
     override fun notifyListAdapter() {
@@ -189,7 +188,7 @@ class FavouriteShoppingListsActivity :
 
     override fun onSuccessfulListDelete() {
         displaySnackbar(
-            view = shopping_list_layout,
+            view = bindings.shoppingListLayout,
             messageRes = R.string.delete_shopping_list_snackbar_success,
             duration = Snackbar.LENGTH_LONG
         )

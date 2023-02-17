@@ -18,6 +18,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.ImageLoadingOptions
+import com.intermarche.moninter.ui.ImageLoadingPlaceholders
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryOutlinedButtonBlack
@@ -62,14 +64,15 @@ fun MkpSellerOfferBaseHeaderCompose(modifier: Modifier = Modifier, sellerInfo: S
     ) {
         LoadImage(
             imageUrl = sellerInfo.image,
-            placeHolder = R.drawable.bg_product_placeholder,
-            error = R.drawable.ic_product_error,
+            imagePlaceholders = ImageLoadingPlaceholders(
+                previewPlaceHolder = R.drawable.ic_product_error,
+                error = R.drawable.ic_product_error,
+            ),
+            imageOptions = ImageLoadingOptions(contentScale = ContentScale.Inside),
             modifier = Modifier
                 .width(200.dp)
                 .aspectRatio(ratio = 1.33F)
-                .border(1.dp, ItmColors.outline, RoundedCornerShape(8.dp)),
-            contentScale = ContentScale.Inside,
-            previewPlaceHolder = R.drawable.ic_product_error
+                .border(1.dp, ItmColors.outline, RoundedCornerShape(8.dp))
         )
         sellerInfo.rate?.let {
             ItmRatingGlobal(

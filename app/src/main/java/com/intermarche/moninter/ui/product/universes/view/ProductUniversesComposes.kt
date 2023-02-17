@@ -25,6 +25,7 @@ import com.google.accompanist.swiperefresh.SwipeRefresh
 import com.google.accompanist.swiperefresh.SwipeRefreshState
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.ui.ImageLoadingPlaceholders
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLB
@@ -142,8 +143,9 @@ fun UniversesItemCompose(
             LoadImage(
                 imageUrl = universeItemViewHolder.imageUrl,
                 modifier = Modifier.size(32.dp),
-                placeHolder = R.drawable.bg_product_placeholder,
-                error = R.drawable.bg_product_placeholder
+                imagePlaceholders = ImageLoadingPlaceholders(
+                    error = R.drawable.bg_product_placeholder
+                )
             )
         } ?: kotlin.run {
             Image(

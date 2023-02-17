@@ -2,16 +2,23 @@ package com.intermarche.moninter.ui.widget
 
 import android.content.Context
 import android.util.AttributeSet
+import android.view.LayoutInflater
 import android.view.animation.Animation
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.TranslateAnimation
 import android.widget.FrameLayout
-import com.intermarche.moninter.R
+import com.intermarche.moninter.databinding.SwipeIndicatorLayoutBinding
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
-import kotlinx.android.synthetic.main.swipe_indicator_layout.view.*
 
 class SwipeIndicator(context: Context, attrs: AttributeSet? = null) : FrameLayout(context, attrs) {
+
+    private val binding: SwipeIndicatorLayoutBinding
+
+    init {
+        binding = SwipeIndicatorLayoutBinding.inflate(LayoutInflater.from(context), this, true)
+    }
+
     private var wasAnimated = false
 
     private val leftAnimation: TranslateAnimation by lazy {
@@ -38,11 +45,11 @@ class SwipeIndicator(context: Context, attrs: AttributeSet? = null) : FrameLayou
         }
 
         override fun onAnimationEnd(p0: Animation?) {
-            left_indicator.go(true)
+            binding.leftIndicator.go(true)
         }
 
         override fun onAnimationStart(p0: Animation?) {
-            left_indicator.show()
+            binding.leftIndicator.show()
         }
     }
 
@@ -51,18 +58,14 @@ class SwipeIndicator(context: Context, attrs: AttributeSet? = null) : FrameLayou
         }
 
         override fun onAnimationEnd(p0: Animation?) {
-            right_indicator.go(true)
-            left_indicator.animation = leftAnimation
-            left_indicator.animate()
+            binding.rightIndicator.go(true)
+            binding.leftIndicator.animation = leftAnimation
+            binding.leftIndicator.animate()
         }
 
         override fun onAnimationStart(p0: Animation?) {
-            right_indicator.show()
+            binding.rightIndicator.show()
         }
-    }
-
-    init {
-        inflate(context, R.layout.swipe_indicator_layout, this)
     }
 
     override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
@@ -70,9 +73,9 @@ class SwipeIndicator(context: Context, attrs: AttributeSet? = null) : FrameLayou
 
         if (!wasAnimated) {
 
-            right_indicator.animation = rightAnimation
+            binding.rightIndicator.animation = rightAnimation
 
-            right_indicator.animate()
+            binding.rightIndicator.animate()
             wasAnimated = true
         }
     }

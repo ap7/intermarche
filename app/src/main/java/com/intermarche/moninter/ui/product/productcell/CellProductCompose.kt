@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
@@ -42,6 +43,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.CurrentlyBenefit
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.details.isAvoidableScore
+import com.intermarche.moninter.ui.ImageLoadingOptions
+import com.intermarche.moninter.ui.ImageLoadingPlaceholders
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.TagDisabled
@@ -299,9 +302,10 @@ internal fun PictosProductCompose(
         pictos.forEach { url ->
             LoadImage(
                 imageUrl = url,
-                previewPlaceHolder = R.drawable.ic_qualification_placeholder,
-                modifier = Modifier
-                    .size(PICTO_SIZE)
+                imagePlaceholders = ImageLoadingPlaceholders(
+                    previewPlaceHolder = R.drawable.ic_qualification_placeholder
+                ),
+                modifier = Modifier.size(PICTO_SIZE)
             )
         }
     }
@@ -364,29 +368,35 @@ fun UnavailableProductText() {
 @ComposePackagePrivate
 @Composable
 fun ProductImage(imageUrl: String?, volumeLabel: String?) {
-    Box(Modifier.width(NEW_IMAGE_SIZE)) {
-        LoadImage(
-            imageUrl = imageUrl,
-            placeHolder = R.drawable.bg_product_placeholder,
-            error = R.drawable.ic_product_no_visual,
-            modifier = Modifier.size(NEW_IMAGE_SIZE),
-            previewPlaceHolder = R.drawable.ic_product_no_visual
-        )
-
-        volumeLabel?.let {
-            Text(
-                text = it,
-                textAlign = TextAlign.Center,
-                fontFamily = intermarcheFont,
-                fontWeight = FontWeight.Normal,
-                fontSize = 10.sp,
-                modifier = Modifier
-                    .width(40.dp)
-                    .align(Alignment.BottomStart)
-                    .border(1.dp, color = defaultTextColor, RoundedCornerShape(4.dp))
-                    .background(color = Color.White)
-                    .padding(vertical = 2.dp)
+    with(LocalDensity.current) {
+        Box(Modifier.width(NEW_IMAGE_SIZE)) {
+            LoadImage(
+                imageUrl = imageUrl,
+                imageOptions = ImageLoadingOptions(
+                    resizeData = Pair(NEW_IMAGE_SIZE.roundToPx(), NEW_IMAGE_SIZE.roundToPx())
+                ),
+                imagePlaceholders = ImageLoadingPlaceholders(
+                    previewPlaceHolder = R.drawable.ic_product_no_visual,
+                    error = R.drawable.ic_product_no_visual,
+                ),
+                modifier = Modifier.size(NEW_IMAGE_SIZE),
             )
+
+            volumeLabel?.let {
+                Text(
+                    text = it,
+                    textAlign = TextAlign.Center,
+                    fontFamily = intermarcheFont,
+                    fontWeight = FontWeight.Normal,
+                    fontSize = 10.sp,
+                    modifier = Modifier
+                        .width(40.dp)
+                        .align(Alignment.BottomStart)
+                        .border(1.dp, color = defaultTextColor, RoundedCornerShape(4.dp))
+                        .background(color = Color.White)
+                        .padding(vertical = 2.dp)
+                )
+            }
         }
     }
 }
@@ -402,10 +412,11 @@ fun CartProductImage(
     Box(contentAlignment = Alignment.Center, modifier = modifier) {
         LoadImage(
             imageUrl = imageUrl,
-            placeHolder = R.drawable.bg_product_placeholder,
-            error = R.drawable.ic_product_no_visual,
+            imagePlaceholders = ImageLoadingPlaceholders(
+                previewPlaceHolder = R.drawable.ic_product_no_visual,
+                error = R.drawable.ic_product_no_visual,
+            ),
             modifier = Modifier.size(size),
-            previewPlaceHolder = R.drawable.ic_product_no_visual
         )
         volumeLabel?.let {
             Text(

@@ -5,6 +5,7 @@ import android.app.DatePickerDialog.OnDateSetListener
 import android.content.Context
 import android.os.Build
 import android.util.AttributeSet
+import android.view.LayoutInflater
 import android.view.View
 import android.view.View.OnClickListener
 import android.view.autofill.AutofillValue
@@ -19,6 +20,7 @@ import androidx.databinding.InverseBindingMethods
 import com.google.android.material.textfield.TextInputLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.style
+import com.intermarche.moninter.databinding.ViewDatePickerBinding
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.Field.DelegatedField
 import com.intermarche.moninter.ui.shared.views.form.FormInputValidator
@@ -29,7 +31,6 @@ import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.setDrawableRight
 import com.intermarche.moninter.utils.toEpochMilli
-import kotlinx.android.synthetic.main.view_date_picker.view.*
 import org.threeten.bp.Instant
 import org.threeten.bp.LocalDate
 
@@ -56,13 +57,15 @@ class DateInputView @JvmOverloads constructor(
 
     var onDateChanged: ((LocalDate?) -> Unit)? = null
 
+    val binding: ViewDatePickerBinding
+
     var date: LocalDate? = null
         set(value) {
             field = value
             if (value == null) {
-                date_text_field.wording = null
+                binding.dateTextField.wording = null
             } else {
-                date_text_field.setText(DateFormatter.format(value))
+                binding.dateTextField.setText(DateFormatter.format(value))
             }
             onDateChanged?.invoke(date)
         }
@@ -92,6 +95,7 @@ class DateInputView @JvmOverloads constructor(
     }
 
     init {
+        binding = ViewDatePickerBinding.inflate(LayoutInflater.from(context), this)
         inflate(context, R.layout.view_date_picker, this)
 
         attrs?.let {
@@ -103,22 +107,22 @@ class DateInputView @JvmOverloads constructor(
                 R.styleable.DateInputView_calendarDrawable,
                 R.drawable.ic_calendar
             )
-            date_text_field.setDrawableRight(calendarView)
+            binding.dateTextField.setDrawableRight(calendarView)
 
             isRequired = attributes.getBoolean(R.styleable.DateInputView_isRequired, false)
 
             attributes.recycle()
         }
 
-        date_text_field.isFocusable = true
-        date_text_field.isFocusableInTouchMode = false
+        binding.dateTextField.isFocusable = true
+        binding.dateTextField.isFocusableInTouchMode = false
 
-        date_text_field.setOnClickListener(this)
+        binding.dateTextField.setOnClickListener(this)
         setOnClickListener(this)
 
         setOnFocusChangeListener { view, hasFocus ->
             if (hasFocus) {
-                date_text_field.requestFocus()
+                binding.dateTextField.requestFocus()
                 onClick(view)
             }
         }

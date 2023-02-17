@@ -25,7 +25,6 @@ import com.intermarche.moninter.utils.isNullOrEmpty
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.activity_home_customisation.recyclerView
 import timber.log.Timber
 
 class HomeCustomisationActivity :
@@ -69,8 +68,8 @@ class HomeCustomisationActivity :
         viewModel = getViewModel { homeCustomisationViewModelFactory.supply() }
         binding.model = viewModel
         viewModel.setHomeCustomisationItems(this)
-        itemTouchHelper.attachToRecyclerView(recyclerView)
-        recyclerView.addItemDecoration(
+        itemTouchHelper.attachToRecyclerView(binding.recyclerView)
+        binding.recyclerView.addItemDecoration(
             DividerItemDecoration(
                 activityContext,
                 DividerItemDecoration.HORIZONTAL

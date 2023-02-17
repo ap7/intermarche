@@ -87,7 +87,6 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Calendar
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.home_activity.*
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
@@ -237,14 +236,14 @@ class HomeActivity :
             redirectToProspectus()
         }
 
-        btnConfigureHome.setOnClickListener {
+        bindings.btnConfigureHome.setOnClickListener {
             goTo(Intent(this, HomeCustomisationActivity::class.java))
         }
         bindings.searchContainer.setOnClickListener {
             goTo(SearchActivity.createIntent(this@HomeActivity))
         }
-        toolbarSearchContainer.setOnClickListener {
-            if (toolbarSearchContainer.visibility == View.VISIBLE) {
+        bindings.toolbarSearchContainer.toolbarSearchContainerView.setOnClickListener {
+            if (bindings.toolbarSearchContainer.toolbarSearchContainerView.visibility == View.VISIBLE) {
                 goTo(SearchActivity.createIntent(this@HomeActivity))
             }
         }
@@ -565,10 +564,10 @@ class HomeActivity :
                     .load(it)
                     .centerCrop()
                     .error(R.drawable.ic_home_background_image)
-                    .into(placeholderParallax)
+                    .into(bindings.placeholderParallax)
             }, {
                 Timber.e(it)
-                placeholderParallax.setImageResource(R.drawable.ic_home_background_image)
+                bindings.placeholderParallax.setImageResource(R.drawable.ic_home_background_image)
             })
     }
 

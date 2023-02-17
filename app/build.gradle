@@ -2,7 +2,7 @@ import com.github.triplet.gradle.androidpublisher.ReleaseStatus
 
 apply plugin: 'com.android.application'
 apply plugin: 'kotlin-android'
-apply plugin: 'kotlin-android-extensions'
+apply plugin: 'kotlin-parcelize'
 apply plugin: 'kotlin-kapt'
 apply plugin: 'com.google.gms.google-services'
 apply plugin: 'com.google.firebase.crashlytics'
@@ -76,6 +76,7 @@ android {
     }
     buildFeatures {
         compose true
+        viewBinding true
     }
     composeOptions {
         kotlinCompilerExtensionVersion kotlin_compiler_extension_version
@@ -228,10 +229,7 @@ android {
 
     buildFeatures {
         dataBinding true
-    }
-    androidExtensions {
-        experimental = true
-        defaultCacheImplementation = "none"
+        viewBinding true
     }
     applicationVariants.all { variant ->
         if (variant.buildType.name != "debug") {
@@ -384,6 +382,7 @@ dependencies {
     implementation "com.google.android.gms:play-services-ads-identifier:$play_services_ads_identifier_version"
 
     implementation "com.github.skydoves:landscapist-glide:$landcapist_version"
+    implementation "com.github.skydoves:landscapist-animation:$landcapist_version"
 
     implementation "androidx.camera:camera-core:$camerax_version"
     implementation "androidx.camera:camera-camera2:$camerax_version"

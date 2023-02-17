@@ -30,7 +30,6 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.vouchers_activity.*
 import timber.log.Timber
 
 class DownloadableVouchersActivity :
@@ -63,6 +62,8 @@ class DownloadableVouchersActivity :
      * *********************************************/
     private val compositeDisposable = CompositeDisposable()
 
+    val binding by bind<VouchersActivityBinding>(R.id.vouchers_activity)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -78,7 +79,6 @@ class DownloadableVouchersActivity :
 
         manageTabsChange()
 
-        val binding by bind<VouchersActivityBinding>(R.id.vouchers_activity)
         binding.model = viewModel
         if (intent.getBooleanExtra(EXTRA_SHOW_LOADED_VOUCHERS, false)) {
             gotoLoaded()
@@ -119,7 +119,7 @@ class DownloadableVouchersActivity :
      * *********************************************/
 
     private fun manageTabsChange() {
-        voucher_tabs.addOnTabSelectedListener(object : OnTabSelectedListener {
+        binding.voucherTabs.addOnTabSelectedListener(object : OnTabSelectedListener {
             override fun onTabReselected(tab: Tab?) {
             }
 
@@ -137,7 +137,7 @@ class DownloadableVouchersActivity :
     }
 
     private fun showAvailableFragment() {
-        val availableTab = voucher_tabs.getTabAt(TAB_AVAILABLE_POSITION)!!
+        val availableTab = binding.voucherTabs.getTabAt(TAB_AVAILABLE_POSITION)!!
         if (!availableTab.isSelected) {
             availableTab.select()
         }
@@ -182,7 +182,7 @@ class DownloadableVouchersActivity :
     }
 
     private fun gotoLoaded() {
-        val loadedTab = voucher_tabs.getTabAt(TAB_LOADED_POSITION)!!
+        val loadedTab = binding.voucherTabs.getTabAt(TAB_LOADED_POSITION)!!
         if (!loadedTab.isSelected) {
             loadedTab.select()
         }
@@ -235,7 +235,6 @@ class DownloadableVouchersActivity :
     override fun onShowDetails(voucher: DownloadableVoucher, voucherView: View) {
         val activityOptions = VoucherDetailsActivity.makeTransitionAnimations(
             this@DownloadableVouchersActivity,
-            voucherView,
             toolbar!!
         )
         this@DownloadableVouchersActivity.window.applyDefaultTransitions()

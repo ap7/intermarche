@@ -1,6 +1,8 @@
 package com.intermarche.moninter.ui
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -9,54 +11,51 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import com.intermarche.moninter.R
-import com.skydoves.landscapist.CircularReveal
-import com.skydoves.landscapist.glide.GlideImage
-import com.skydoves.landscapist.glide.GlideImageState
 
 @Composable
 fun LoadImage(
     imageUrl: String?,
-    @DrawableRes placeHolder: Int?,
-    @DrawableRes error: Int?,
-    contentScale: ContentScale = ContentScale.Fit,
-    modifier: Modifier,
-    colorFilter: ColorFilter? = null,
-    @DrawableRes previewPlaceHolder: Int = R.drawable.bg_product_placeholder,
-    circularReveal: CircularReveal? = null,
+    modifier: Modifier = Modifier,
+    imageOptions: ImageLoadingOptions = ImageLoadingOptions(),
+    imageAnimation: ImageLoadingAnimation? = null,
+    imagePlaceholders: ImageLoadingPlaceholders = ImageLoadingPlaceholders(),
 ) {
-    GlideImage(
-        imageModel = imageUrl,
-        placeHolder = placeHolder?.let { painterResource(id = placeHolder) },
-        error = error?.let { painterResource(id = error) },
-        contentScale = contentScale,
+    LandcapistLoadImage(
+        imageUrl = imageUrl,
         modifier = modifier,
-        colorFilter = colorFilter,
-        previewPlaceholder = previewPlaceHolder,
-        circularReveal = circularReveal
+        imageOptions = imageOptions,
+        imageAnimation = imageAnimation,
+        imagePlaceholders = imagePlaceholders
     )
 }
 
 @Composable
-fun LoadImage(
-    imageUrl: String?,
-    loading: @Composable() (BoxScope.(imageState: GlideImageState.Loading) -> Unit)? = null,
-    failure: @Composable() (BoxScope.(imageState: GlideImageState.Failure) -> Unit)? = null,
-    contentScale: ContentScale = ContentScale.Fit,
-    alignment: Alignment = Alignment.Center,
-    modifier: Modifier,
-    colorFilter: ColorFilter? = null,
-    @DrawableRes previewPlaceHolder: Int = R.drawable.bg_product_placeholder,
-    circularReveal: CircularReveal? = null,
-) {
-    GlideImage(
-        imageModel = imageUrl,
-        loading = loading,
-        failure = failure,
-        contentScale = contentScale,
-        alignment = alignment,
-        colorFilter = colorFilter,
-        circularReveal = circularReveal,
-        modifier = modifier,
-        previewPlaceholder = previewPlaceHolder,
-    )
+fun ImagePlaceholder(imgRes: Int, scope: BoxScope) {
+    scope.apply {
+        Box(modifier = Modifier.matchParentSize()) {
+            Image(
+                painterResource(id = imgRes),
+                null,
+                modifier = Modifier.align(Alignment.Center)
+            )
+        }
+    }
 }
+
+sealed class ImageLoadingAnimation {
+    object None : ImageLoadingAnimation()
+    class CircularReveal(val duration: Int = 350) : ImageLoadingAnimation()
+}
+
+data class ImageLoadingOptions(
+    val contentScale: ContentScale = ContentScale.Fit,
+    val alignment: Alignment = Alignment.Center,
+    val colorFilter: ColorFilter? = null,
+    val resizeData: Pair<Int, Int> = Pair(-1, -1),
+)
+
+data class ImageLoadingPlaceholders(
+    @DrawableRes val placeHolder: Int? = null,
+    @DrawableRes val error: Int? = null,
+    @DrawableRes val previewPlaceHolder: Int = R.drawable.bg_product_placeholder
+)

@@ -28,7 +28,6 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.smartconso_preferences_questionnaire_activity.*
 
 class SmartConsoPreferencesQuestionnaireActivity :
     BaseSmartConsoActivity(R.layout.smartconso_preferences_questionnaire_activity) {
@@ -79,7 +78,7 @@ class SmartConsoPreferencesQuestionnaireActivity :
 
         viewModel.getQuestionnaireData()
 
-        recyclerViewQuestions.attachSnapHelperWithListener(
+        bindings.recyclerViewQuestions.attachSnapHelperWithListener(
             PagerSnapHelper(),
             SnapOnScrollListener.Behavior.NOTIFY_ON_SCROLL_STATE_IDLE,
             object : OnSnapPositionChangeListener {
@@ -127,7 +126,7 @@ class SmartConsoPreferencesQuestionnaireActivity :
                 val position = pairPositionDelay.first
                 val delay = pairPositionDelay.second
                 Handler(mainLooper).postDelayed({
-                    recyclerViewQuestions.smoothScrollToPosition(position)
+                    bindings.recyclerViewQuestions.smoothScrollToPosition(position)
                 }, delay.toLong())
             }
         )
@@ -141,7 +140,7 @@ class SmartConsoPreferencesQuestionnaireActivity :
         viewModel.forceRefreshPosition.observe(
             this,
             Observer {
-                recyclerViewQuestions.adapter?.notifyItemChanged(it)
+                bindings.recyclerViewQuestions.adapter?.notifyItemChanged(it)
             }
         )
         viewModel.endCardButtonLiveData.observe(this, Observer { it.action(this) })
@@ -214,9 +213,9 @@ class SmartConsoPreferencesQuestionnaireActivity :
     }
 
     private fun refreshAfterFiltersChange() {
-        recyclerViewQuestions.layoutManager = viewModel.getLayoutManager(this)
-        recyclerViewQuestions.adapter?.notifyDataSetChanged()
-        recyclerViewQuestions.recycledViewPool.clear()
+        bindings.recyclerViewQuestions.layoutManager = viewModel.getLayoutManager(this)
+        bindings.recyclerViewQuestions.adapter?.notifyDataSetChanged()
+        bindings.recyclerViewQuestions.recycledViewPool.clear()
     }
 
     private fun goBackToRecap() {

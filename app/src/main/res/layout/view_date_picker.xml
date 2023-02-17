@@ -23,5 +23,4 @@
             tools:hint="@string/full_form_field_birthdate" />
 
     </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
-
 </merge>

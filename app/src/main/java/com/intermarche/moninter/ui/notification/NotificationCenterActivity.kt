@@ -27,7 +27,6 @@ import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.activity_notification_center.*
 import timber.log.Timber
 
 class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_center) {
@@ -53,9 +52,9 @@ class NotificationCenterActivity : BaseActivity(R.layout.activity_notification_c
                 },
                 onRightSwipe = {
                     viewModel.markNotificationAsRead(it)
-                    notification_center_list.adapter?.notifyItemChanged(it)
+                    bindings.notificationCenterList.adapter?.notifyItemChanged(it)
                 },
-                swipeRefreshLayout = notification_swipe_refresh
+                swipeRefreshLayout = bindings.notificationSwipeRefresh
             )
         )
     }

@@ -28,7 +28,6 @@ import com.intermarche.moninter.utils.monInterApplication
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.account_address_billing_edit_activity.*
 import timber.log.Timber
 
 /**
@@ -92,7 +91,7 @@ class AccountEditBillingAddressActivity :
         }
 
         bindings.model = viewModel
-        address_billing_auto_complete.setOnItemClickListener { parent, view, position, id ->
+        bindings.addressBillingAutoComplete.setOnItemClickListener { parent, view, position, id ->
             bindings.addressBillingAutoComplete.text.toString().let {
                 Timber.e("selection $it")
                 placesQueryList[it]?.let { placeQuery ->

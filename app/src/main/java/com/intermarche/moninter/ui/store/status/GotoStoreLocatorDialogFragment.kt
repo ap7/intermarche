@@ -5,13 +5,13 @@ import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import androidx.fragment.app.DialogFragment
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
 import com.intermarche.moninter.utils.goTo
-import kotlinx.android.synthetic.main.store_status_goto_locator_dialog.*
 
 class GotoStoreLocatorDialogFragment : DialogFragment() {
     companion object {
@@ -36,7 +36,7 @@ class GotoStoreLocatorDialogFragment : DialogFragment() {
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
-        goto_store_locator.setOnClickListener {
+        view?.findViewById<Button>(R.id.goto_store_locator)?.setOnClickListener {
             gotoStoreLocator()
         }
     }

@@ -13,6 +13,7 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_CONFIR
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_SUCCESS
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.data.network.account.activation.EmailAlreadyActivatedException
+import com.intermarche.moninter.databinding.EmailActivationActivityBinding
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.activation.Step.AccountAlreadyActivatedErrorCase
 import com.intermarche.moninter.ui.account.activation.Step.FirstStep
@@ -32,7 +33,6 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 import kotlin.properties.Delegates
-import kotlinx.android.synthetic.main.email_activation_activity.*
 
 class EmailActivationActivity :
     BaseActivity(R.layout.email_activation_activity),
@@ -68,19 +68,21 @@ class EmailActivationActivity :
     val compositeDisposable = CompositeDisposable()
     var isLsFLowWithCreation: Boolean = false
 
+    private lateinit var bindings: EmailActivationActivityBinding
+
     private var step by Delegates.observable<Step>(FirstStep) { _, _, newValue ->
         when (newValue) {
             is FirstStep -> {
                 setTitle(R.string.email_activation_activity_lablel_step_1)
-                image.setImageResource(R.drawable.img_mail_step_1)
-                header.setText(R.string.signup_success_header)
-                body.text = MonInterApplication.getStringI18N(
+                bindings.image.setImageResource(R.drawable.img_mail_step_1)
+                bindings.header.setText(R.string.signup_success_header)
+                bindings.body.text = MonInterApplication.getStringI18N(
                     if (isLsFLowWithCreation) {
                         R.string.loyalty_success_account_creation_card_attach_message
                     } else R.string.signup_success_body,
                     email
                 ).toHtmlSpanned()
-                with(principal_action) {
+                with(bindings.principalAction) {
                     setText(R.string.go_to_mail_button_label)
                     setOnClickListener(showEmailClients)
                 }
@@ -93,10 +95,10 @@ class EmailActivationActivity :
             }
 
             is AccountAlreadyActivatedErrorCase -> {
-                image.setImageResource(R.drawable.img_mail_step_2)
-                header.setText(R.string.email_activation_header_account_already_activated)
-                body.text = getString(R.string.email_activation_body_already_activated)
-                with(principal_action) {
+                bindings.image.setImageResource(R.drawable.img_mail_step_2)
+                bindings.header.setText(R.string.email_activation_header_account_already_activated)
+                bindings.body.text = getString(R.string.email_activation_body_already_activated)
+                with(bindings.principalAction) {
                     setText(R.string.email_acitvation_siginup)
                     setOnClickListener(connectAction)
                 }
@@ -104,11 +106,11 @@ class EmailActivationActivity :
             }
 
             is OtherErrorCase -> {
-                image.setImageResource(R.drawable.img_error_email)
+                bindings.image.setImageResource(R.drawable.img_error_email)
                 setTitle(R.string.email_activation_activity_lablel_error)
-                header.wording = getString(R.string.email_activation_error_header)
-                body.wording = getString(R.string.email_activation_error_body)
-                with(principal_action) {
+                bindings.header.wording = getString(R.string.email_activation_error_header)
+                bindings.body.wording = getString(R.string.email_activation_error_body)
+                with(bindings.principalAction) {
                     setText(R.string.email_error_rety)
                     setOnClickListener(retryActivation)
                 }
@@ -119,9 +121,10 @@ class EmailActivationActivity :
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        bindings = EmailActivationActivityBinding.inflate(layoutInflater)
         injector.appComponent().inject(this)
         handleIntent(intent)
-        later.setOnClickListener {
+        bindings.later.setOnClickListener {
             setResult(Activity.RESULT_OK)
             handleBack()
         }
@@ -188,32 +191,32 @@ class EmailActivationActivity :
     }
 
     private fun launchActivation() {
-        progress.show()
-        root.go()
+        bindings.progress.show()
+        bindings.root.go()
         compositeDisposable += viewModel.activateEmail(token)
             .subscribe(
                 {
                     setSuccessScreen()
-                    root.show(true)
-                    progress.go(true)
+                    bindings.root.show(true)
+                    bindings.progress.go(true)
                 },
                 {
                     step = when (it) {
                         is EmailAlreadyActivatedException -> AccountAlreadyActivatedErrorCase
                         else -> OtherErrorCase
                     }
-                    progress.go(true)
-                    root.show(true)
+                    bindings.progress.go(true)
+                    bindings.root.show(true)
                 }
             )
     }
 
     private fun setSuccessScreen() {
         setTitle(R.string.email_activation_activity_lablel_step_2)
-        image.setImageResource(R.drawable.img_mail_step_2)
-        header.setText(R.string.email_activation_header_sucess)
-        body.wording = getString(R.string.email_activation_body_sucess)
-        with(principal_action) {
+        bindings.image.setImageResource(R.drawable.img_mail_step_2)
+        bindings.header.setText(R.string.email_activation_header_sucess)
+        bindings.body.wording = getString(R.string.email_activation_body_sucess)
+        with(bindings.principalAction) {
             setText(R.string.email_acitvation_siginup)
             setOnClickListener(connectAction)
         }
@@ -224,7 +227,7 @@ class EmailActivationActivity :
             it.getStringExtra(EMAIL_EXTRAT)?.let { emailExtra ->
                 email = emailExtra
                 isLsFLowWithCreation = it.getBooleanExtra(IS_LS_FLOW_KEY, false)
-                body.wording = getString(R.string.signup_success_body, email)
+                bindings.body.wording = getString(R.string.signup_success_body, email)
                 EmailActivationManager.isUserHasValidateFormActivation = true
                 step = FirstStep
             } ?: run {

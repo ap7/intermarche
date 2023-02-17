@@ -26,7 +26,6 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.smart_conso_on_boarding_activity.*
 import timber.log.Timber
 
 class SmartConsoOnBoardingActivity :
@@ -53,28 +52,28 @@ class SmartConsoOnBoardingActivity :
         initToolbar()
         displayUpAsBack(true)
         adapter = SmartConsoOnBoardingAdapter(this@SmartConsoOnBoardingActivity)
-        with(pager) {
+        with(binding.pager) {
             adapter = this@SmartConsoOnBoardingActivity.adapter
             sendScreenTag()
             clipToPadding = false
             clipChildren = false
             offscreenPageLimit = adapter?.itemCount ?: 3
-            pager.setPageTransformer(
+            binding.pager.setPageTransformer(
                 MarginPageTransformer(
                     this@SmartConsoOnBoardingActivity.convertDpToPixel(
                         8
                     )
                 )
             )
-            indicator.setViewPager2(pager)
+            binding.indicator.setViewPager2(binding.pager)
         }
 
         viewModel.nextClicked.observe(
             this,
             Observer {
-                val nextPosition = pager.currentItem + 1
-                if (nextPosition < (pager?.adapter?.itemCount ?: 0)) {
-                    pager.currentItem = nextPosition
+                val nextPosition = binding.pager.currentItem + 1
+                if (nextPosition < (binding.pager.adapter?.itemCount ?: 0)) {
+                    binding.pager.currentItem = nextPosition
                 } else {
                     goToQuestionnaire()
                 }
@@ -103,7 +102,7 @@ class SmartConsoOnBoardingActivity :
     }
 
     override fun sendScreenTag() {
-        pager?.currentItem?.let {
+        binding.pager.currentItem?.let {
             adapter?.getItem(it)?.screenName?.let { screenName ->
                 Timber.e("tag screen tuto $screenName")
                 tagManager.tagScreenView(screenName)
@@ -113,12 +112,12 @@ class SmartConsoOnBoardingActivity :
 
     override fun onResume() {
         super.onResume()
-        pager.registerOnPageChangeCallback(onPageChangeCallback)
+        binding.pager.registerOnPageChangeCallback(onPageChangeCallback)
     }
 
     override fun onPause() {
         super.onPause()
-        pager.unregisterOnPageChangeCallback(onPageChangeCallback)
+        binding.pager.unregisterOnPageChangeCallback(onPageChangeCallback)
     }
 
     /* ***************** */

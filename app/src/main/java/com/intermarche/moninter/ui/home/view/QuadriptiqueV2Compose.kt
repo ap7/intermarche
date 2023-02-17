@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import com.intermarche.moninter.ui.ImageLoadingOptions
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.buttonShape
@@ -60,7 +61,7 @@ fun QuadriptiqueV2Compose(
             LoadImage(
                 modifier = Modifier.fillMaxSize(),
                 imageUrl = it,
-                contentScale = ContentScale.FillWidth
+                imageOptions = ImageLoadingOptions(contentScale = ContentScale.FillWidth)
             )
         }
         val hasForeground = redirectionUiModel.foregroundImage.isNotBlank()
@@ -113,7 +114,7 @@ fun QuadriptiqueRedirectionBloc(
             LoadImage(
                 modifier = Modifier.fillMaxSize(),
                 imageUrl = uiData.foregroundImage,
-                contentScale = ContentScale.Crop
+                imageOptions = ImageLoadingOptions(contentScale = ContentScale.Crop),
             )
             if (uiData.isRedirectionEnabled) {
                 val colors = if (uiData.redirectionBackground != null &&

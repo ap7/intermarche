@@ -18,7 +18,6 @@ import com.intermarche.moninter.ui.feedback.FeedbackActivity.Companion.FEEDBACK_
 import com.intermarche.moninter.ui.splash.BaseAppLauncherActivity
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
-import kotlinx.android.synthetic.main.splash_screen_layout.*
 import kotlinx.coroutines.launch
 import timber.log.Timber
 

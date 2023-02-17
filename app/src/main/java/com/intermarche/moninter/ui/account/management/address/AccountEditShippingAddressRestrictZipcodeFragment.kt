@@ -13,7 +13,6 @@ import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.management.address.EditCityViewModel.Listener
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
-import kotlinx.android.synthetic.main.account_address_edit_zipcode_fragment.*
 
 class AccountEditShippingAddressRestrictZipcodeFragment : BaseFragment(), Listener {
 
@@ -106,7 +105,7 @@ class AccountEditShippingAddressRestrictZipcodeFragment : BaseFragment(), Listen
 
     override fun onAddressValidated() {
         callbacks?.onZipcodeValidated(
-            account_address_edit_zipcode,
+            binding.accountAddressEditZipcode,
             binding.accountAddressEditZipcode
         )
     }

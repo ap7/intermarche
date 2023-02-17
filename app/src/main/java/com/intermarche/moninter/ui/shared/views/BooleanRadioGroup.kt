@@ -3,9 +3,9 @@ package com.intermarche.moninter.ui.shared.views
 import android.app.Activity
 import android.content.Context
 import android.util.AttributeSet
+import android.view.LayoutInflater
 import android.view.View
 import android.widget.LinearLayout
-import android.widget.RadioButton
 import androidx.core.widget.TextViewCompat
 import androidx.databinding.BindingAdapter
 import androidx.databinding.BindingMethod
@@ -16,6 +16,7 @@ import androidx.databinding.InverseBindingMethods
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.styleable
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.databinding.ViewBooleanRadioGroupBinding
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.Field.DelegatedField
 import com.intermarche.moninter.ui.shared.views.form.FormInputValidator
@@ -26,9 +27,6 @@ import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.view_boolean_radio_group.view.*
-import kotlinx.android.synthetic.main.view_boolean_radio_group.view.error as errorView
-import kotlinx.android.synthetic.main.view_boolean_radio_group.view.title as titleView
 
 @BindingMethods(
     BindingMethod(type = BooleanRadioGroup::class, attribute = "value", method = "setValue"),
@@ -77,9 +75,7 @@ class BooleanRadioGroup @JvmOverloads constructor(
 
     private val listeners = mutableListOf<(Boolean?) -> Unit>()
 
-    private lateinit var yesRadioButton: RadioButton
-    private lateinit var noRadioButton: RadioButton
-
+    private val binding: ViewBooleanRadioGroupBinding
     init {
         if (!::tagManager.isInitialized) {
             if (context is Activity) {
@@ -87,10 +83,7 @@ class BooleanRadioGroup @JvmOverloads constructor(
             }
         }
         orientation = VERTICAL
-        inflate(context, R.layout.view_boolean_radio_group, this)
-
-        yesRadioButton = findViewById(R.id.yes)
-        noRadioButton = findViewById(R.id.no)
+        binding = ViewBooleanRadioGroupBinding.inflate(LayoutInflater.from(context), this)
 
         attrs?.let {
             val attributes = context.obtainStyledAttributes(it, R.styleable.BooleanRadioGroup)
@@ -101,29 +94,29 @@ class BooleanRadioGroup @JvmOverloads constructor(
             val titleTextAppearance =
                 attributes.getResourceId(R.styleable.BooleanRadioGroup_titleTextAppearance, -1)
             if (titleTextAppearance != -1) {
-                TextViewCompat.setTextAppearance(titleView, titleTextAppearance)
+                TextViewCompat.setTextAppearance(binding.title, titleTextAppearance)
             }
 
             val errorTextAppearance =
                 attributes.getResourceId(R.styleable.BooleanRadioGroup_errorTextAppearance, -1)
             if (errorTextAppearance != -1) {
-                TextViewCompat.setTextAppearance(errorView, errorTextAppearance)
+                TextViewCompat.setTextAppearance(binding.error, errorTextAppearance)
             }
 
             val yesId = attributes.getResourceId(R.styleable.BooleanRadioGroup_yesId, -1)
             if (yesId != -1) {
-                yesRadioButton.id = yesId
+                binding.yes.id = yesId
             }
 
             val noId = attributes.getResourceId(R.styleable.BooleanRadioGroup_noId, -1)
             if (noId != -1) {
-                noRadioButton.id = noId
+                binding.no.id = noId
             }
 
             attributes.recycle()
         }
 
-        radio_group.setOnCheckedChangeListener { _, checkedId ->
+        binding.radioGroup.setOnCheckedChangeListener { _, checkedId ->
             val currentValue = checkedId.toBooleanValue()
             listeners.forEach { it(currentValue) }
         }
@@ -133,20 +126,20 @@ class BooleanRadioGroup @JvmOverloads constructor(
         set(value) {
             field = value
             if (value.isNullOrBlank()) {
-                titleView.hide()
+                binding.title.hide()
             } else {
-                titleView.show()
-                titleView.wording = value
+                binding.title.show()
+                binding.title.wording = value
             }
         }
 
     var value: Boolean?
         get() =
-            radio_group.checkedRadioButtonId.toBooleanValue()
+            binding.radioGroup.checkedRadioButtonId.toBooleanValue()
         set(value) {
             when (value) {
-                true -> yesRadioButton.isChecked = true
-                false -> noRadioButton.isChecked = true
+                true -> binding.yes.isChecked = true
+                false -> binding.no.isChecked = true
                 null -> Unit
             }
             gaName?.let { name ->
@@ -171,7 +164,7 @@ class BooleanRadioGroup @JvmOverloads constructor(
     }
 
     override fun isEmpty(): Boolean {
-        return radio_group.checkedRadioButtonId == -1
+        return binding.radioGroup.checkedRadioButtonId == -1
     }
 
     var validator: Field<Boolean?> =
@@ -184,11 +177,11 @@ class BooleanRadioGroup @JvmOverloads constructor(
         }
         validator.validate(value, true).let { (success, error) ->
             if (success || (hideErrorIfEmpty && isEmpty)) {
-                errorView.wording = null
-                errorView.hide()
+                binding.error.wording = null
+                binding.error.hide()
             } else {
-                errorView.setText(error)
-                errorView.show()
+                binding.error.setText(error)
+                binding.error.show()
             }
             return success
         }
@@ -197,7 +190,7 @@ class BooleanRadioGroup @JvmOverloads constructor(
     override fun setEnabled(enabled: Boolean) {
         super.setEnabled(enabled)
         if (!enabled) {
-            errorView.hide()
+            binding.error.hide()
         }
     }
 

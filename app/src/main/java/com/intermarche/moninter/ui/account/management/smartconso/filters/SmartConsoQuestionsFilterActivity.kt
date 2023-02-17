@@ -17,7 +17,6 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.smartconso_preferences_filter_activity.*
 
 class SmartConsoQuestionsFilterActivity :
     BaseActivity(R.layout.smartconso_preferences_filter_activity) {
@@ -80,7 +79,7 @@ class SmartConsoQuestionsFilterActivity :
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             R.id.filter_reset -> {
-                viewModel.resetFilters(this, radio_all_themes, radio_all_questions)
+                viewModel.resetFilters(this, bindings.radioAllThemes, bindings.radioAllQuestions)
             }
         }
         return super.onOptionsItemSelected(item)

@@ -13,7 +13,6 @@ import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.layout_editext_field.*
 
 class CartItemCommentActivity : BaseEditTextActivity(R.layout.activity_cart_item_comment) {
 
@@ -52,7 +51,7 @@ class CartItemCommentActivity : BaseEditTextActivity(R.layout.activity_cart_item
         cartItem?.let {
             initialComment = it.comment ?: ""
             isModificationMode = initialComment.isNotEmpty()
-            commentField.setText(initialComment, TextView.BufferType.EDITABLE)
+            binding.commentField.setText(initialComment, TextView.BufferType.EDITABLE)
         }
     }
 
@@ -79,7 +78,7 @@ class CartItemCommentActivity : BaseEditTextActivity(R.layout.activity_cart_item
 
     override fun actionValidate() {
         cartItem?.let {
-            viewModel.addOrUpdateComment(it.product, commentField.text.toString())
+            viewModel.addOrUpdateComment(it.product, binding.commentField.text.toString())
         }
         finish()
     }
@@ -111,7 +110,7 @@ class CartItemCommentActivity : BaseEditTextActivity(R.layout.activity_cart_item
                 }
                 setPositiveButton(getString(R.string.yes)) { dialogInterface, _ ->
                     dialogInterface.dismiss()
-                    commentField.text.clear()
+                    binding.commentField.text.clear()
                     actionValidate()
                 }
             }

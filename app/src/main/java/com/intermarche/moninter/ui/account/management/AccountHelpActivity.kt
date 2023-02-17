@@ -5,6 +5,7 @@ import android.os.Bundle
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
+import com.intermarche.moninter.databinding.AccountHelpActivityBinding
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.system.createDialerIntent
 import com.intermarche.moninter.ui.NavigableActivity
@@ -15,7 +16,6 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.account_help_activity.*
 
 class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Type.ACCOUNT) {
 
@@ -49,6 +49,7 @@ class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Ty
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val bindings = AccountHelpActivityBinding.inflate(layoutInflater)
         injector.appComponent().inject(this)
         val notLogOnUserUi =
             intent?.extras?.getBoolean(NOT_LOGON_USER_UI, false) ?: userSession.isSignedIn()
@@ -56,9 +57,9 @@ class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Ty
             intent?.extras?.getBoolean(SHOULD_SHOW_MESSAGE_SUCCESS_SENT_POPUP, false)
                 ?: false
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        account_help_call_img.setOnClickListener { makeCall() }
-        phone.setOnClickListener { makeCall() }
-        messenger.setOnClickListener {
+        bindings.accountHelpCallImg.setOnClickListener { makeCall() }
+        bindings.phone.setOnClickListener { makeCall() }
+        bindings.messenger.setOnClickListener {
             tagManager.tagEvent(
                 getString(R.string.interaction_start_chatbot),
                 eventLabel = null
@@ -66,7 +67,7 @@ class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Ty
             tagManager.setStartTimeChatBot()
             openMessenger()
         }
-        form.setOnClickListener {
+        bindings.form.setOnClickListener {
             onlinePreferences.getAuthProfile()?.accountId?.let { rcId ->
                 tagManager.tagEvent(
                     getString(R.string.interaction_open_help_contact),
@@ -75,7 +76,7 @@ class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Ty
             }
             goTo(AccountContactFormThemesActivity.createIntent(this))
         }
-        post.setOnClickListener {
+        bindings.post.setOnClickListener {
             showAlertDialog {
                 setIcon(R.drawable.ic_img_help)
                 setTitle(getStringI18N(R.string.post_address_intermarche_title))
@@ -89,9 +90,9 @@ class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Ty
             showPopUpSucceedMessageSent()
         }
 
-        account_help_faq.setOnClickListener { goTo(AccountFAQActivity.createIntent(this)) }
+        bindings.accountHelpFaq.setOnClickListener { goTo(AccountFAQActivity.createIntent(this)) }
 
-        help_version_text.text = getStringI18N(R.string.app_version, BuildConfig.HEADER_VERSION)
+        bindings.helpVersionText.text = getStringI18N(R.string.app_version, BuildConfig.HEADER_VERSION)
     }
 
     override fun onResume() {

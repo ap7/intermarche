@@ -5,9 +5,10 @@ import android.app.ActivityOptions
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.view.View
+import android.view.LayoutInflater
 import androidx.appcompat.widget.Toolbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.databinding.VoucherAvailableItemBinding
 import com.intermarche.moninter.databinding.VoucherDetailsActivityBinding
 import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
 import com.intermarche.moninter.tools.databinding.bind
@@ -18,7 +19,6 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.into
 import javax.inject.Inject
-import kotlinx.android.synthetic.main.voucher_available_item.view.*
 
 class VoucherDetailsActivity : BaseActivity(R.layout.voucher_details_activity) {
     @Inject
@@ -38,14 +38,14 @@ class VoucherDetailsActivity : BaseActivity(R.layout.voucher_details_activity) {
 
         fun makeTransitionAnimations(
             activity: Activity,
-            view: View,
             toolbar: Toolbar
         ): ActivityOptions {
             return activity.run {
+                val binding = VoucherAvailableItemBinding.inflate(LayoutInflater.from(activity))
                 val transitions = listOf(
-                    view.voucher_item_image into getString(R.string.shared_elt_loyalty_voucher_img),
-                    view.voucher_item_label into getString(R.string.shared_elt_loyalty_voucher_label),
-                    view.voucher_price into getString(R.string.shared_elt_loyalty_voucher_price),
+                    binding.voucherItemImage into getString(R.string.shared_elt_loyalty_voucher_img),
+                    binding.voucherItemLabel into getString(R.string.shared_elt_loyalty_voucher_label),
+                    binding.voucherPrice into getString(R.string.shared_elt_loyalty_voucher_price),
                     toolbar into getString(R.string.shared_elt_toolbar)
                 ).toTypedArray()
                 ActivityOptions.makeSceneTransitionAnimation(this, *transitions)

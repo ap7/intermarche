@@ -1,14 +1,15 @@
 package com.intermarche.moninter.ui
 
+import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import androidx.core.content.ContextCompat
 import com.intermarche.moninter.R
+import com.intermarche.moninter.databinding.LayoutEditextFieldBinding
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.setMaxLength
 import com.intermarche.moninter.utils.show
-import kotlinx.android.synthetic.main.layout_editext_field.*
 
 abstract class BaseEditTextActivity(layoutId: Int) : BaseActivity(layoutId), TextWatcher {
     abstract fun actionValidate()
@@ -19,6 +20,13 @@ abstract class BaseEditTextActivity(layoutId: Int) : BaseActivity(layoutId), Tex
     var isModificationMode = false
     private var isCommentChanged = false
 
+    lateinit var binding: LayoutEditextFieldBinding
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = LayoutEditextFieldBinding.inflate(layoutInflater)
+    }
+
     override fun afterTextChanged(s: Editable?) {
     }
 
@@ -28,7 +36,7 @@ abstract class BaseEditTextActivity(layoutId: Int) : BaseActivity(layoutId), Tex
     override fun onTextChanged(comment: CharSequence?, start: Int, before: Int, count: Int) {
         comment?.let {
             setLengthCommentIndicator(it.length)
-            length_message.wording =
+            binding.lengthMessage.wording =
                 getString(R.string.length_comment, it.length.toString(), maxLength.toString())
             if (initialComment == it.toString()) {
                 isCommentChanged = false
@@ -50,35 +58,35 @@ abstract class BaseEditTextActivity(layoutId: Int) : BaseActivity(layoutId), Tex
     }
 
     private fun enableValidateButton(enable: Boolean) {
-        validate.isEnabled = enable
-        validate.alpha = if (enable) 1f else 0.5f
+        binding.validate.isEnabled = enable
+        binding.validate.alpha = if (enable) 1f else 0.5f
     }
 
     private fun setLengthCommentIndicator(length: Int) {
-        length_message.wording =
+        binding.lengthMessage.wording =
             getString(R.string.length_comment, length.toString(), maxLength.toString())
     }
 
     open fun init() {
-        commentField.setMaxLength(maxLength)
-        commentField.setHint(hint)
-        commentField.addTextChangedListener(this)
+        binding.commentField.setMaxLength(maxLength)
+        binding.commentField.setHint(hint)
+        binding.commentField.addTextChangedListener(this)
         setLengthCommentIndicator(0)
 
-        validate.setOnClickListener {
+        binding.validate.setOnClickListener {
             actionValidate()
         }
     }
 
     private fun dismissError() {
-        error_length.hide(true)
-        length_message.setTextColor(ContextCompat.getColor(this, R.color.default_text_color))
+        binding.errorLength.hide(true)
+        binding.lengthMessage.setTextColor(ContextCompat.getColor(this, R.color.default_text_color))
         isErrorShowing = false
     }
 
     private fun showError() {
-        error_length.show(true)
-        length_message.setTextColor(ContextCompat.getColor(this, R.color.warning_color))
+        binding.errorLength.show(true)
+        binding.lengthMessage.setTextColor(ContextCompat.getColor(this, R.color.warning_color))
         isErrorShowing = true
     }
 

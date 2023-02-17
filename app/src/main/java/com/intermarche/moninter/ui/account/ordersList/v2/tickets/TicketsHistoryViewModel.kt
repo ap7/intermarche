@@ -31,7 +31,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
 
-const val TICKETS_SIZE_REQUEST = 10
+const val TICKETS_SIZE_REQUEST = 100
 
 class TicketsHistoryViewModelFactory(
     val useCase: TicketsUseCase,

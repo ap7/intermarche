@@ -8,7 +8,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.tickets.StoreTicket
-import com.intermarche.moninter.domain.account.tickets.detail.ReceiptType
+import com.intermarche.moninter.domain.account.tickets.detail.TicketDetail
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
@@ -73,30 +73,15 @@ class TicketDetailActivity : BaseActivity(R.layout.generic_activity_nocart_compo
 
     private val ordersAction: (action: TicketDetailActions) -> Unit = {
         when (it) {
-            TicketDetailActions.DownloadCardReceipt -> {
-                viewModel.getUrlForTicket(
-                    ReceiptType.CREDIT_CARD_RECEIPT,
-                    ReceiptType.AMERICAN_EXPRESS_RECEIPT
-                )
-            }
-            TicketDetailActions.DownloadCredit -> {
-                viewModel.getUrlForTicket(ReceiptType.CREDIT_PURCHASE)
-            }
-            TicketDetailActions.DownloadReceipt -> {
-                viewModel.getUrlForTicket(ReceiptType.RECEIPT_TRANSACTION)
-            }
-            TicketDetailActions.DownloadVoucher -> {
-                viewModel.getUrlForTicket(ReceiptType.VOUCHER)
-            }
             TicketDetailActions.Retry -> getTicket()
+            is TicketDetailActions.DownloadTicket -> {
+                viewModel.getUrlForTicket(it.ticket)
+            }
         }
     }
 }
 
 sealed class TicketDetailActions {
-    object DownloadReceipt : TicketDetailActions()
-    object DownloadCredit : TicketDetailActions()
-    object DownloadCardReceipt : TicketDetailActions()
-    object DownloadVoucher : TicketDetailActions()
+    class DownloadTicket(val ticket: TicketDetail) : TicketDetailActions()
     object Retry : TicketDetailActions()
 }

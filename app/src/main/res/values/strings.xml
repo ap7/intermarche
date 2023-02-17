@@ -1839,7 +1839,8 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="account_dashboard_entry_legal_notice">Mentions légales</string>
 
     <string name="account_tickets_return">Ticket retour</string>
-    <string name="account_tickets_return_detail">Mon avoir d\'une valeur de</string>
+    <string name="account_tickets_return_detail">Mon avoir d\'une valeur de %s</string>
+    <string name="account_tickets_return_paid_detail">Votre remboursement de %s</string>
     <string name="account_tickets_no_tickets_no_data">Information non disponible</string>
     <string name="account_tickets_at">%1$s à %2$s</string>
     <string name="account_tickets_no_tickets">Vous n’avez aucun ticket de caisse.</string>
@@ -1861,6 +1862,8 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="account_ticket_download_entry_store_subtitle">Valable uniquement en magasin</string>
     <string name="account_ticket_download_entry_click_detail">Cliquez ici pour voir le ticket</string>
     <string name="account_ticket_download_entry_expire_at">Expire le %s</string>
+    <string name="account_ticket_download_entry_unknown">Ticket de caisse</string>
+    <string name="account_ticket_download_entry_unknown_other">Ticket de caisse %s</string>
 
     <string name="account_addresses_no_delivery_address_title">Vous n\'avez pas encore d\'adresse de livraison</string>
     <string name="account_addresses_no_delivery_address_desc">Allez plus vite dès votre première commande en enregistrant votre adresse.</string>

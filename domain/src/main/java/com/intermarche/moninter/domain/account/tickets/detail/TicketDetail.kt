@@ -29,4 +29,5 @@ enum class ReceiptType {
     CREDIT_CARD_RECEIPT,
     AMERICAN_EXPRESS_RECEIPT,
     VOUCHER,
+    UNKNOWN
 }

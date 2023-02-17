@@ -63,6 +63,7 @@ class TicketsDetailViewModel(
     private var lastInvoiceUri: Uri? = null
 
     private var listTickets: List<TicketDetail>? = null
+    private var unKnownTicketNumber: Int = 0
 
     fun getDetailTicket(ticket: StoreTicket) {
         viewModelScope.launch(backgroundDispatcher) {
@@ -100,41 +101,79 @@ class TicketsDetailViewModel(
         }
     }
 
-    private fun formatTickets(tickets: List<TicketDetail>, priceTicket: Double) {
-        val creditTicket = tickets.firstOrNull { it.type == ReceiptType.CREDIT_PURCHASE }
-        val voucherTicket = tickets.firstOrNull { it.type == ReceiptType.VOUCHER }
-        val creditExpiration = creditTicket?.expirationDate?.let { format(it) } ?: ""
-        val creditAmount = creditTicket?.creditAmount?.let {
-            stringRes(
-                R.string.account_ticket_download_entry_credit_amount,
-                PriceFormatter.format(price = it)
-            )
-        } ?: stringRes(R.string.account_ticket_download_entry_credit)
-
-        val voucherExpiration = voucherTicket?.expirationDate?.let { format(it) } ?: ""
-        val voucherAmount = voucherTicket?.creditAmount?.let {
-            stringRes(
-                R.string.account_ticket_download_entry_voucher_amount,
-                PriceFormatter.format(price = it)
-            )
-        } ?: stringRes(R.string.account_ticket_download_entry_voucher)
-
-        val linksUiState = TicketDetailLinksUiState(
-            cardReceipt = tickets.any {
-                it.type == ReceiptType.CREDIT_CARD_RECEIPT ||
-                    it.type == ReceiptType.AMERICAN_EXPRESS_RECEIPT
-            },
-            creditReceipt = tickets.any {
-                it.type == ReceiptType.CREDIT_PURCHASE
-            },
-            voucherReceipt = tickets.any {
-                it.type == ReceiptType.VOUCHER
-            },
-            creditExpiration = creditExpiration,
-            voucherExpiration = voucherExpiration,
-            creditAmount = creditAmount,
-            voucherAmount = voucherAmount
+    private fun convertTicketDetailToUiState(
+        detail: TicketDetail,
+    ): TicketDetailReceiptUiState {
+        val baseUiState = TicketDetailReceiptUiState(
+            stringRes(R.string.account_ticket_download_entry_receipt), detail
         )
+        return when (detail.type) {
+            ReceiptType.RECEIPT_TRANSACTION -> {
+                baseUiState
+            }
+            ReceiptType.CREDIT_CARD_RECEIPT,
+            ReceiptType.AMERICAN_EXPRESS_RECEIPT -> {
+                baseUiState.copy(name = stringRes(R.string.account_ticket_download_entry_card))
+            }
+            ReceiptType.CREDIT_PURCHASE -> {
+                baseUiState.copy(
+                    name = detail.creditAmount?.let {
+                        stringRes(
+                            R.string.account_ticket_download_entry_credit_amount,
+                            PriceFormatter.format(price = it)
+                        )
+                    } ?: stringRes(R.string.account_ticket_download_entry_credit),
+                    expiration = detail.expirationDate?.let { format(it) }, storeOnly = true
+                )
+            }
+            ReceiptType.VOUCHER -> {
+                baseUiState.copy(
+                    name = detail.creditAmount?.let {
+                        stringRes(
+                            R.string.account_ticket_download_entry_voucher_amount,
+                            PriceFormatter.format(price = it)
+                        )
+                    } ?: stringRes(R.string.account_ticket_download_entry_voucher),
+                    expiration = detail.expirationDate?.let { format(it) }, storeOnly = true
+                )
+            }
+            ReceiptType.UNKNOWN -> {
+                unKnownTicketNumber++
+                val label = if (unKnownTicketNumber < 2) {
+                    stringRes(R.string.account_ticket_download_entry_unknown)
+                } else {
+                    stringRes(
+                        R.string.account_ticket_download_entry_unknown_other,
+                        unKnownTicketNumber
+                    )
+                }
+                baseUiState.copy(name = label)
+            }
+        }
+    }
+
+    private fun formatTickets(tickets: List<TicketDetail>, priceTicket: Double) {
+        val creditDetail = tickets.firstOrNull { it.type == ReceiptType.CREDIT_PURCHASE }
+        val returnType = when {
+            priceTicket < 0 && creditDetail != null -> TicketDetailReturnType.CREDIT
+            priceTicket < 0 && creditDetail == null -> TicketDetailReturnType.PAID
+            else -> TicketDetailReturnType.NONE
+        }
+        val headerDetail = when (returnType) {
+            TicketDetailReturnType.NONE ->
+                tickets.firstOrNull { it.type == ReceiptType.RECEIPT_TRANSACTION }
+            TicketDetailReturnType.CREDIT ->
+                tickets.firstOrNull { it.type == ReceiptType.CREDIT_PURCHASE }
+            TicketDetailReturnType.PAID -> null
+        }?.let {
+            convertTicketDetailToUiState(it)
+        }
+
+        val convertedTickets = tickets.mapNotNull {
+            if (it.type != headerDetail?.source?.type) {
+                convertTicketDetailToUiState(it)
+            } else null
+        }
 
         //region Will be removed in future US
         val contentTicket = tickets.firstOrNull { it.type == ReceiptType.RECEIPT_TRANSACTION }
@@ -147,34 +186,27 @@ class TicketsDetailViewModel(
 
         _ticketDetail.update {
             it.copy(
-                linkDetails = linksUiState,
-                extraDownload = tickets.any {
-                    it.type != ReceiptType.RECEIPT_TRANSACTION
-                },
+                linkDetails = convertedTickets,
+                headerDetail = headerDetail,
                 details = State.Success(tickets),
                 content = cleanedString,
-                isReturn = priceTicket < 0 && creditTicket != null
+                returnType = returnType
             )
         }
     }
 
-    private fun getReceiptByType(vararg type: ReceiptType) =
-        listTickets?.firstOrNull { it.type in type }
-
-    fun getUrlForTicket(vararg types: ReceiptType) {
+    fun getUrlForTicket(ticketDetail: TicketDetail) {
         viewModelScope.launch(backgroundDispatcher) {
-            getReceiptByType(*types)?.let { ticketDetail ->
-                tagManager.tagReceiptDownload(ticketDetail.type)
-                useCase.getReceiptUrl(ticketDetail).onSuccess {
-                    lastInvoiceUri?.let { uri ->
-                        localStorageDelegate.deleteFile(uri)
-                    }
-                    val uri = localStorageDelegate.saveInvoiceFile(
-                        "receipt_${ticketDetail.receiptId}.pdf", it
-                    )
-                    lastInvoiceUri = uri
-                    downloadUri.postValue(uri)
+            tagManager.tagReceiptDownload(ticketDetail.type)
+            useCase.getReceiptUrl(ticketDetail).onSuccess {
+                lastInvoiceUri?.let { uri ->
+                    localStorageDelegate.deleteFile(uri)
                 }
+                val uri = localStorageDelegate.saveInvoiceFile(
+                    "receipt_${ticketDetail.receiptId}.pdf", it
+                )
+                lastInvoiceUri = uri
+                downloadUri.postValue(uri)
             }
         }
     }
@@ -190,6 +222,12 @@ class TicketsDetailViewModel(
     }
 }
 
+enum class TicketDetailReturnType {
+    NONE,
+    CREDIT,
+    PAID
+}
+
 data class TicketDetailStoreUiState(
     val storeLabel: String,
     val storeCity: String,
@@ -197,22 +235,19 @@ data class TicketDetailStoreUiState(
     val storeZipcode: String,
 )
 
-data class TicketDetailLinksUiState(
-    val cardReceipt: Boolean = false,
-    val creditReceipt: Boolean = false,
-    val voucherReceipt: Boolean = false,
-    val creditExpiration: String = "",
-    val voucherExpiration: String = "",
-    val creditAmount: LabelHolder = stringRes(R.string.account_ticket_download_entry_credit),
-    val voucherAmount: LabelHolder = stringRes(R.string.account_ticket_download_entry_voucher)
+data class TicketDetailReceiptUiState(
+    val name: LabelHolder,
+    val source: TicketDetail,
+    val storeOnly: Boolean = false,
+    val expiration: String? = null,
 )
 
 data class TicketDetailUiState(
     val storeDetails: TicketDetailStoreUiState? = null,
     val amount: String? = null,
-    val linkDetails: TicketDetailLinksUiState = TicketDetailLinksUiState(),
-    val extraDownload: Boolean = false,
+    val linkDetails: List<TicketDetailReceiptUiState> = emptyList(),
     val details: State<List<TicketDetail>> = loading(),
-    val isReturn: Boolean = false,
+    val returnType: TicketDetailReturnType = TicketDetailReturnType.NONE,
+    val headerDetail: TicketDetailReceiptUiState? = null,
     val content: String? = ""
 )

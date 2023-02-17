@@ -2034,6 +2034,7 @@ class TagManager(
             ReceiptType.CREDIT_CARD_RECEIPT -> "recu_cb"
             ReceiptType.AMERICAN_EXPRESS_RECEIPT -> "recu_amex"
             ReceiptType.VOUCHER -> "bon_achat"
+            ReceiptType.UNKNOWN -> "inconnu"
         }
         tagEvent(INTERACTION_TICKET_DOWNLOAD, trackingTranslation)
     }

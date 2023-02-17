@@ -330,7 +330,6 @@ class StoreDetailViewModel(
     override fun onCleared() {
         super.onCleared()
         compositeDisposables.clear()
-        gasStationViewModel.onCleared()
     }
 }
 

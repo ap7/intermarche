@@ -8,11 +8,15 @@ import com.intermarche.moninter.domain.gasstation.GasPrice.Type.E10
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.GAZOLE
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP95
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP98
+import com.intermarche.moninter.domain.gasstation.GasPricesForStation
 import com.intermarche.moninter.domain.gasstation.GasStationRepository
 import com.intermarche.moninter.utils.any
-import io.reactivex.observers.TestObserver
 import java.util.Calendar
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockResponse
+import org.junit.Assert
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -21,17 +25,19 @@ import org.mockito.BDDMockito.given
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(MockitoJUnitRunner::class)
 class GasStationRepositoryImpTest {
     @Rule
     @JvmField
     val mockServer = MockServer()
+    private val backgroundDisptacher = UnconfinedTestDispatcher()
 
     private lateinit var gasStationApi: GasStationApi
     private lateinit var httpApiFactory: HttpApiFactory
 
     @Mock
-    lateinit var cache: Cache<List<GasPrice>>
+    lateinit var cache: Cache<GasPricesForStation>
 
     lateinit var repository: GasStationRepository
 
@@ -44,13 +50,14 @@ class GasStationRepositoryImpTest {
     }
 
     @Test
-    fun should_parse_prices() {
+    fun should_parse_prices() = runTest(backgroundDisptacher) {
         // Given
         val storeId = "08139"
         mockServer.setDispatcher {
             MockResponse().setResponseCode(200).setBody(
                 """{
                     "storeId": "08139",
+                    "lastPriceUpdateDate": "2020-09-05",
                     "gasPrices": [{
                         "gasId": 1,
                         "gasName": "E10",
@@ -82,29 +89,23 @@ class GasStationRepositoryImpTest {
         given(cache.get(any())).willReturn(null)
 
         // When
-        val observer = TestObserver<List<GasPrice>>()
-        repository.getPrices(storeId = storeId).subscribe(observer)
+        val res = repository.getPrices(storeId = storeId).getOrNull()
 
         // Then
-        observer.assertValue(gasPrices)
-
-        observer.assertComplete()
-        observer.assertNoErrors()
+        Assert.assertEquals(gasPrices, res)
     }
 
     @Test
-    fun should_use_cache() {
+    fun should_use_cache() = runTest(backgroundDisptacher) {
         // Given
         val storeId = "08139"
-        given(cache.get("GAS_PRICES_08139")).willReturn(gasPrices)
+        given(cache.get("GAS_PRICES_KEY_08139")).willReturn(gasPrices)
 
         // When
-        val res = repository.getPrices(storeId).test()
+        val res = repository.getPrices(storeId).getOrNull()
 
         // Then
-        res.assertValue(gasPrices)
-        res.assertComplete()
-        res.assertNoErrors()
+        Assert.assertEquals(gasPrices, res)
     }
 
     private val cal = Calendar.getInstance()
@@ -121,30 +122,33 @@ class GasStationRepositoryImpTest {
 
     private val date = cal.time
 
-    private val gasPrices = listOf(
-        GasPrice(
-            type = E10,
-            name = "E10",
-            price = 1.275,
-            updateDate = date
-        ),
-        GasPrice(
-            type = SP98,
-            name = "SP98",
-            price = 1.349,
-            updateDate = date
-        ),
-        GasPrice(
-            type = SP95,
-            name = "SP95",
-            price = 1.329,
-            updateDate = date
-        ),
-        GasPrice(
-            type = GAZOLE,
-            name = "Gazole",
-            price = 1.179,
-            updateDate = date
+    private val gasPrices = GasPricesForStation(
+        date,
+        listOf(
+            GasPrice(
+                type = E10,
+                name = "E10",
+                price = 1.275,
+                updateDate = date
+            ),
+            GasPrice(
+                type = SP98,
+                name = "SP98",
+                price = 1.349,
+                updateDate = date
+            ),
+            GasPrice(
+                type = SP95,
+                name = "SP95",
+                price = 1.329,
+                updateDate = date
+            ),
+            GasPrice(
+                type = GAZOLE,
+                name = "Gazole",
+                price = 1.179,
+                updateDate = date
+            )
         )
     )
 }

@@ -3,24 +3,28 @@ package com.intermarche.moninter.ui.store.details
 import android.view.View
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.LoaderAutobindedViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.rxkotlin.plusAssign
+import com.intermarche.moninter.utils.countryLocale
 import java.text.SimpleDateFormat
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class GasStationViewModel(
-    val store: Store,
-    val gasStationUseCase: GasStationUseCase
-) {
+    private val store: Store,
+    private val gasStationUseCase: GasStationUseCase,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) : ViewModel() {
     val isShown = ObservableBoolean(false)
     val isOpen247 = ObservableBoolean(false)
     val hasGasPrices = ObservableBoolean(false)
@@ -35,39 +39,44 @@ class GasStationViewModel(
 
     // Private
 
-    private val compositeDisposable = CompositeDisposable()
     private fun refreshGasPrices() {
         gasPrices.clear()
         hasGasPrices.set(false)
         gasPrices.add(LoaderAutobindedViewModel())
-        compositeDisposable += gasStationUseCase.getPrices(store)
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe({ prices ->
-                gasPrices.clear()
-                hasGasPrices.set(true)
-                // All items have the same updateDate, so just take the first.
-                prices.firstOrNull()?.updateDate?.let {
-                    val formatter = SimpleDateFormat("d MMMM yyyy")
-                    updateDate.set(formatter.format(it))
+        viewModelScope.launch(backgroundDispatcher) {
+            gasStationUseCase.getPrices(store)
+                .map {
+                    it.lastPriceUpdate?.let { date ->
+                        val formatter = SimpleDateFormat("d MMMM yyyy", countryLocale)
+                        updateDate.set(formatter.format(date))
+                    }
+                    it
                 }
-                gasPrices.addAll(prices.map { GasPriceViewModel(it) })
-            }, {
-                gasPrices.clear()
-                gasPrices.add(
-                    EmptyStateViewModel(
-                        titleRes = it.toCommonErrorStringRes(false),
-                        infoRes = R.string.store_detail_gas_prices_error_desc,
-                        actions = listOf(
-                            ActionViewModel(
-                                actionRes = R.string.retry,
-                                isPrimary = true,
-                                onClick = ::refreshGasPrices
+                .onSuccess {
+                    gasPrices.clear()
+                    hasGasPrices.set(true)
+                    gasPrices.addAll(
+                        it.gasPrices?.map { GasPriceViewModel(it) }
+                            ?: emptyList()
+                    )
+                }
+                .onFailure {
+                    gasPrices.clear()
+                    gasPrices.add(
+                        EmptyStateViewModel(
+                            titleRes = it.toCommonErrorStringRes(false),
+                            infoRes = R.string.store_detail_gas_prices_error_desc,
+                            actions = listOf(
+                                ActionViewModel(
+                                    actionRes = R.string.retry,
+                                    isPrimary = true,
+                                    onClick = ::refreshGasPrices
+                                )
                             )
                         )
                     )
-                )
-            })
+                }
+        }
     }
 
     // Lifecycle
@@ -78,9 +87,5 @@ class GasStationViewModel(
             isOpen247.set(gasStationUseCase.getHours(store))
             refreshGasPrices()
         }
-    }
-
-    fun onCleared() {
-        compositeDisposable.clear()
     }
 }

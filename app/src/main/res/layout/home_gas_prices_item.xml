@@ -41,6 +41,6 @@
             android:textSize="13sp"
             android:fontFamily="@font/intermarche_regular"
             android:text="@{model.price}"
-            tools:text="1,535 €/L" />
+            tools:text="1,535 €/L*" />
     </LinearLayout>
 </layout>

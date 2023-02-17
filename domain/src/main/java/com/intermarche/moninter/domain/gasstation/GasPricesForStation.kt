@@ -7,6 +7,13 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 @Keep
+data class GasPricesForStation(
+    val lastPriceUpdate: Date?,
+    var gasPrices: List<GasPrice>?
+) : Parcelable
+
+@Parcelize
+@Keep
 data class GasPrice(
     val type: Type,
     val name: String,

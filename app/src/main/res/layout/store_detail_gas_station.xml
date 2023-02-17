@@ -2,7 +2,6 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android">
 
     <data>
-
         <variable
             name="model"
             type="com.intermarche.moninter.ui.store.details.GasStationViewModel" />
@@ -63,19 +62,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/value_8dp"
-                android:gravity="end"
+                android:gravity="start"
                 android:paddingBottom="@dimen/value_4dp"
-                android:text="@{@string/store_detail_gas_update_date(model.updateDate)}"
-                android:textColor="@color/grey400" />
-
-            <TextView
-                visible="@{model.hasGasPrices}"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="end"
-                android:paddingBottom="@dimen/value_4dp"
-                android:text="@string/store_detail_gas_source"
-                android:textColor="@color/grey400" />
+                android:text="@{@string/store_detail_gas(model.updateDate)}"
+                android:textColor="@color/grey400"/>
 
         </LinearLayout>
 

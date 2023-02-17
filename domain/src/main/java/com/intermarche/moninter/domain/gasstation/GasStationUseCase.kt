@@ -7,7 +7,6 @@ import com.intermarche.moninter.domain.store.containsGasStationServices
 import com.intermarche.moninter.domain.store.hasGasStation24
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import io.reactivex.Single
 
 class GasStationUseCase(
     private val gasStationRepository: GasStationRepository,
@@ -29,22 +28,23 @@ class GasStationUseCase(
         return storeValue.hasGasStation24()
     }
 
-    fun getPrices(store: Store? = null): Single<List<GasPrice>> {
+    suspend fun getPrices(store: Store? = null): Result<GasPricesForStation> {
         val storeValue = store ?: getCurrentStore()
-        if (storeValue == null || !isPresent(storeValue)) {
-            return Single.error(NoDataAvailableException())
+        return if (storeValue == null || !isPresent(storeValue)) {
+            Result.failure(NoDataAvailableException())
         } else {
-            return gasStationRepository.getPrices(storeValue.id)
+            gasStationRepository.getPrices(storeValue.id)
         }
     }
 
-    fun getSortedPrices(): Single<List<GasPrice>> {
-        return getPrices(null).map { prices ->
+    suspend fun getSortedPrices(): Result<GasPricesForStation> {
+        return getPrices(null).map {
             val order = getPersonalizedOrder()
-            prices.sortedBy {
+            val sortedList = it.gasPrices?.sortedBy {
                 val index = order.indexOf(it.type)
                 if (index == -1) Int.MAX_VALUE else index
             }
+            GasPricesForStation(it.lastPriceUpdate, sortedList)
         }
     }
 

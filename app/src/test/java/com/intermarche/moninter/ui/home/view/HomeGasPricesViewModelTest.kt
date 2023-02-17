@@ -26,6 +26,9 @@ import com.intermarche.moninter.ui.store.details.GasTypeViewModel
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.eq
 import io.reactivex.Single
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -41,6 +44,7 @@ import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class HomeGasPricesViewModelTest {
@@ -50,6 +54,7 @@ class HomeGasPricesViewModelTest {
 
     @Mock
     private lateinit var gasStationUseCase: GasStationUseCase
+    private val backgroundDisptacher = UnconfinedTestDispatcher()
 
     @Mock
     private lateinit var getDynamicUiUseCase: GetDynamicUiUseCase
@@ -78,7 +83,7 @@ class HomeGasPricesViewModelTest {
         // Then
         assertFalse(viewModel.isBold.get())
         assertEquals("center", viewModel.textAlignment.get())
-        assertEquals(13, viewModel.textSize.get())
+        assertEquals(12, viewModel.textSize.get())
         assertEquals(Color.parseColor("#FFFFFF"), viewModel.textColor.get())
 
         assertTrue(viewModel.imageUrl.get().isNullOrBlank())
@@ -124,7 +129,7 @@ class HomeGasPricesViewModelTest {
     }
 
     @Test
-    fun should_display_remote_prices() {
+    fun should_display_remote_prices() = runTest(backgroundDisptacher) {
         // Given
         given(
             getDynamicUiUseCase.getCategoryDynamicUi(
@@ -132,10 +137,13 @@ class HomeGasPricesViewModelTest {
             )
         ).willReturn(Single.just(Optional(null)))
 
-        given(gasStationUseCase.getSortedPrices()).willReturn(Single.just(Data().gasPrices))
+        given(gasStationUseCase.getSortedPrices()).willReturn(Result.success(Data().gasPrices))
 
         // When
-        viewModel = HomeGasPricesViewModel(gasStationUseCase, getDynamicUiUseCase)
+        viewModel = HomeGasPricesViewModel(
+            gasStationUseCase, getDynamicUiUseCase,
+            backgroundDispatcher = backgroundDisptacher
+        )
         viewModel.onResume()
 
         // Then
@@ -145,7 +153,7 @@ class HomeGasPricesViewModelTest {
     }
 
     @Test
-    fun should_hide_empty_prices() {
+    fun should_hide_empty_prices() = runTest(backgroundDisptacher) {
         // Given
         given(
             getDynamicUiUseCase.getCategoryDynamicUi(
@@ -153,10 +161,17 @@ class HomeGasPricesViewModelTest {
             )
         ).willReturn(Single.just(Optional(null)))
 
-        given(gasStationUseCase.getSortedPrices()).willReturn(Single.error(NoDataAvailableException()))
+        given(gasStationUseCase.getSortedPrices()).willReturn(
+            Result.failure(
+                NoDataAvailableException()
+            )
+        )
 
         // When
-        viewModel = HomeGasPricesViewModel(gasStationUseCase, getDynamicUiUseCase)
+        viewModel = HomeGasPricesViewModel(
+            gasStationUseCase, getDynamicUiUseCase,
+            backgroundDispatcher = backgroundDisptacher
+        )
 
         viewModel.onResume()
 
@@ -165,7 +180,7 @@ class HomeGasPricesViewModelTest {
     }
 
     @Test
-    fun should_show_open247() {
+    fun should_show_open247() = runTest(backgroundDisptacher) {
         // Given
         given(
             getDynamicUiUseCase.getCategoryDynamicUi(
@@ -173,11 +188,14 @@ class HomeGasPricesViewModelTest {
             )
         ).willReturn(Single.just(Optional(null)))
 
-        given(gasStationUseCase.getSortedPrices()).willReturn(Single.just(Data().gasPrices))
+        given(gasStationUseCase.getSortedPrices()).willReturn(Result.success(Data().gasPrices))
         given(gasStationUseCase.getHours()).willReturn(true)
 
         // When
-        viewModel = HomeGasPricesViewModel(gasStationUseCase, getDynamicUiUseCase)
+        viewModel = HomeGasPricesViewModel(
+            gasStationUseCase, getDynamicUiUseCase,
+            backgroundDispatcher = backgroundDisptacher
+        )
 
         viewModel.onResume()
 
@@ -213,17 +231,20 @@ class HomeGasPricesViewModelTest {
     }
 
     @Test
-    fun should_save_gas_order_on_quit_edit() {
+    fun should_save_gas_order_on_quit_edit() = runTest(backgroundDisptacher) {
         // Given
         given(
             getDynamicUiUseCase.getCategoryDynamicUi(
                 DYNAMIC_UI_GAS_PRICES_ID, DYNAMIC_UI_TYPE.HOME
             )
         ).willReturn(Single.just(Optional(null)))
-        given(gasStationUseCase.getSortedPrices()).willReturn(Single.just(Data().gasPrices))
+        given(gasStationUseCase.getSortedPrices()).willReturn(Result.success(Data().gasPrices))
         given(gasStationUseCase.getHours()).willReturn(true)
 
-        viewModel = HomeGasPricesViewModel(gasStationUseCase, getDynamicUiUseCase)
+        viewModel = HomeGasPricesViewModel(
+            gasStationUseCase, getDynamicUiUseCase,
+            backgroundDispatcher = backgroundDisptacher
+        )
         val order = listOf(GAZOLE, SP95, E85)
         val context = ApplicationProvider.getApplicationContext<Context>()
         viewModel.gasPrices.addAll(order.map { GasTypeViewModel(it, context) })

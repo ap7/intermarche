@@ -576,8 +576,7 @@
     <string name="home_deeplink_title">Accueil</string>
     <string name="home_gas_prices_title">Prix des carburants</string>
     <string name="home_gas_prices_open_247">24h/24 - 7j/7</string>
-    <string name="home_gas_prices_update">Mis à jour le %s</string>
-    <string name="home_gas_prices_source">Source www.prix-carburants.gouv.fr</string>
+    <string name="home_gas_prices">*Prix indicatifs, non contractuels. Seul les prix affichés à la pompe font foi. Source : http://prix-carburants.gouv.fr, le %s</string>
     <string name="home_gas_price_name_E10">E10</string>
     <string name="home_gas_price_name_SP98">SP98</string>
     <string name="home_gas_price_name_SP95">SP95</string>
@@ -1449,8 +1448,7 @@
     <string name="store_detail_exceptional_closing_title">Fermé exceptionnellement</string>
     <string name="store_detail_gas_station">Station service</string>
     <string name="store_detail_gas_title">Carburants</string>
-    <string name="store_detail_gas_update_date">Mis à jour le %s</string>
-    <string name="store_detail_gas_source">Source www.prix-carburants.gouv.fr</string>
+    <string name="store_detail_gas">*Prix indicatifs, non contractuels. Seul les prix affichés à la pompe font foi. Source : http://prix-carburants.gouv.fr, le %s</string>
     <string name="store_detail_gas_prices_error_desc">Nous n’arrivons pas à nous connecter au service du gouvernement pour afficher le prix du carburant.</string>
     <string name="store_detail_gas_open_24_7"><![CDATA[<font color="#26845F"><b>Ouvert</font> 24/24h 7/7j</b>]]></string>
     <string name="store_detail_feedback">Je donne mon avis</string>

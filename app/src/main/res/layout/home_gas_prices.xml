@@ -81,25 +81,12 @@
                 textSize="@{model.textSize}"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/value_4dp"
+                android:layout_marginBottom="@dimen/value_16dp"
                 android:paddingStart="@dimen/value_16dp"
                 android:paddingEnd="@dimen/value_16dp"
-                android:text="@{@string/home_gas_prices_update(model.updateDate)}"
+                android:text="@{@string/home_gas_prices(model.updateDate)}"
                 android:textColor="@{model.textColor}"
-                app:layout_constraintBottom_toTopOf="@+id/home_gas_prices_source" />
-
-            <TextView
-                android:id="@+id/home_gas_prices_source"
-                textAlignment="@{model.textAlignment}"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="@dimen/value_8dp"
-                style="@style/contentSSB"
-                android:paddingStart="@dimen/value_16dp"
-                android:paddingEnd="@dimen/value_16dp"
-                android:text="@string/home_gas_prices_source"
-                android:textColor="@{model.textColor}"
-                app:layout_constraintBottom_toBottomOf="parent" />
+                app:layout_constraintBottom_toBottomOf="parent"/>
 
             <!-- AppBarLayout$ScrollingViewBehavior of parent needs nestedScrollingEnabled=false -->
             <androidx.recyclerview.widget.RecyclerView

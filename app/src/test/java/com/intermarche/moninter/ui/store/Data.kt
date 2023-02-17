@@ -5,6 +5,7 @@ import com.intermarche.moninter.domain.gasstation.GasPrice.Type.E10
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.GAZOLE
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP95
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.SP98
+import com.intermarche.moninter.domain.gasstation.GasPricesForStation
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import java.util.Calendar
@@ -53,30 +54,33 @@ class Data {
     }
 
     val gasPricesUpdateDate = cal.time
-    val gasPrices = listOf(
-        GasPrice(
-            type = E10,
-            name = "E10",
-            price = 1.275,
-            updateDate = gasPricesUpdateDate
-        ),
-        GasPrice(
-            type = SP98,
-            name = "SP98",
-            price = 1.349,
-            updateDate = gasPricesUpdateDate
-        ),
-        GasPrice(
-            type = SP95,
-            name = "SP95",
-            price = 1.329,
-            updateDate = gasPricesUpdateDate
-        ),
-        GasPrice(
-            type = GAZOLE,
-            name = "Gazole",
-            price = 1.179,
-            updateDate = gasPricesUpdateDate
+    val gasPrices = GasPricesForStation(
+        cal.time,
+        listOf(
+            GasPrice(
+                type = E10,
+                name = "E10",
+                price = 1.275,
+                updateDate = gasPricesUpdateDate
+            ),
+            GasPrice(
+                type = SP98,
+                name = "SP98",
+                price = 1.349,
+                updateDate = gasPricesUpdateDate
+            ),
+            GasPrice(
+                type = SP95,
+                name = "SP95",
+                price = 1.329,
+                updateDate = gasPricesUpdateDate
+            ),
+            GasPrice(
+                type = GAZOLE,
+                name = "Gazole",
+                price = 1.179,
+                updateDate = gasPricesUpdateDate
+            )
         )
     )
 }

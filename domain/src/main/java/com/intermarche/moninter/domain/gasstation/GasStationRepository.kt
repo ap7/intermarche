@@ -1,7 +1,5 @@
 package com.intermarche.moninter.domain.gasstation
 
-import io.reactivex.Single
-
 interface GasStationRepository {
-    fun getPrices(storeId: String): Single<List<GasPrice>>
+    suspend fun getPrices(storeId: String): Result<GasPricesForStation>
 }

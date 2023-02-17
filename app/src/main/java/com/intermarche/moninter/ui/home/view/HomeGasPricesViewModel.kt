@@ -7,6 +7,8 @@ import android.view.View
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableInt
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
@@ -23,7 +25,6 @@ import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.domain.home.KeyHomeItems
 import com.intermarche.moninter.domain.home.KeyHomeItems.GAS_PRICES
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.home.HomeItemViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.LoaderAutobindedViewModel
@@ -35,14 +36,18 @@ import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.text.SimpleDateFormat
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class HomeGasPricesViewModel(
     private val gasStationUseCase: GasStationUseCase,
     getDynamicUiUseCase: GetDynamicUiUseCase,
     override val layout: Int = R.layout.home_gas_prices,
     override val variable: Int = BR.model,
-    override val keyCustomisation: KeyHomeItems = GAS_PRICES
-) : HomeItemViewModel {
+    override val keyCustomisation: KeyHomeItems = GAS_PRICES,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) : HomeItemViewModel, ViewModel() {
     val isShown = ObservableBoolean(false)
     val gasPrices = ObservableArrayList<AutobindedViewModel>()
     val updateDate = ObservableString("")
@@ -50,7 +55,7 @@ class HomeGasPricesViewModel(
 
     val isBold = ObservableBoolean(false)
     val textAlignment = ObservableString("center")
-    val textSize = ObservableInt(13)
+    val textSize = ObservableInt(12)
     val textColor = ObservableInt(Color.parseColor("#FFFFFF"))
 
     val imageUrl = ObservableString("")
@@ -129,29 +134,30 @@ class HomeGasPricesViewModel(
         isOpen247.set(gasStationUseCase.getHours())
         gasPrices.clear()
         gasPrices.add(LoaderAutobindedViewModel(backgroundRes = R.color.transparent))
-        compositeDisposable += gasStationUseCase.getSortedPrices()
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe({ prices ->
-                gasPrices.clear()
-                // All items have the same updateDate, so just take the first.
-                prices.firstOrNull()?.updateDate?.let {
-                    val formatter = SimpleDateFormat("d MMMM yyyy", countryLocale)
-                    updateDate.set(formatter.format(it))
-                }
-                gasPrices.addAll(
-                    prices.map {
-                        GasPriceViewModel(
-                            it,
-                            R.layout.home_gas_prices_item
-                        )
+        viewModelScope.launch(backgroundDispatcher) {
+            gasStationUseCase.getSortedPrices()
+                .map {
+                    it.lastPriceUpdate?.let { date ->
+                        val formatter = SimpleDateFormat("d MMMM yyyy", countryLocale)
+                        updateDate.set(formatter.format(date))
                     }
-                )
-                isShown.set(prices.isNotEmpty())
-            }, {
-                gasPrices.clear()
-                isShown.set(false)
-            })
+                    it
+                }.onSuccess { prices ->
+                    gasPrices.clear()
+                    gasPrices.addAll(
+                        prices.gasPrices?.map {
+                            GasPriceViewModel(
+                                it,
+                                R.layout.home_gas_prices_item
+                            )
+                        } ?: emptyList()
+                    )
+                    isShown.set(prices.gasPrices?.isNotEmpty() ?: false)
+                }.onFailure {
+                    gasPrices.clear()
+                    isShown.set(false)
+                }
+        }
     }
 
     private fun onSwipeItem(from: Int, to: Int) {
@@ -189,5 +195,9 @@ class HomeGasPricesViewModel(
 
     fun onResume() {
         refreshGasPrices()
+    }
+
+    override fun onCleared() {
+        super<HomeItemViewModel>.onCleared()
     }
 }

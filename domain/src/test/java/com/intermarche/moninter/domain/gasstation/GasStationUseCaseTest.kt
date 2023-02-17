@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.gasstation
 
 import android.content.SharedPreferences
+import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.NoDataAvailableException
 import com.intermarche.moninter.domain.gasstation.GasPrice.Type.E10
@@ -19,8 +20,10 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
-import io.reactivex.Single
 import java.util.Date
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -32,6 +35,7 @@ import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(MockitoJUnitRunner::class)
 class GasStationUseCaseTest {
     @Mock
@@ -46,6 +50,7 @@ class GasStationUseCaseTest {
     @Mock
     lateinit var sharedPreferences: SharedPreferences
 
+    private val backgroundDisptacher = UnconfinedTestDispatcher()
     lateinit var useCase: GasStationUseCase
 
     @Before
@@ -161,7 +166,7 @@ class GasStationUseCaseTest {
     }
 
     @Test
-    fun should_fetch_prices() {
+    fun should_fetch_prices() = runTest(backgroundDisptacher) {
         // Given
         val storeId = "12345"
         val date = Date()
@@ -170,25 +175,32 @@ class GasStationUseCaseTest {
             services = listOf(Service("ess", ""))
         )
         given(gasStationRepository.getPrices(storeId)).willReturn(
-            Single.just(
-                listOf(
-                    GasPrice(SP95, "SP95", 1.2, date)
+            Result.success(
+                GasPricesForStation(
+                    date,
+                    listOf(
+                        GasPrice(SP95, "SP95", 1.2, date)
+                    )
                 )
+
             )
         )
 
         // When
-        val res = useCase.getPrices(store).test()
+        val res = useCase.getPrices(store).getOrNull()
 
         // Then
-        res.assertValue {
-            it == listOf(GasPrice(SP95, "SP95", 1.2, date))
-        }
+        assertEquals(
+            res,
+            GasPricesForStation(
+                date, listOf(GasPrice(SP95, "SP95", 1.2, date))
+            )
+        )
         verify(gasStationRepository).getPrices(eq(storeId))
     }
 
     @Test
-    fun should_fetch_prices_from_local_store() {
+    fun should_fetch_prices_from_local_store() = runTest(backgroundDisptacher) {
         // Given
         val storeId = "12345"
         val date = Date()
@@ -199,37 +211,48 @@ class GasStationUseCaseTest {
 
         given(storeLocalRepository.getLocalStore()).willReturn(store)
         given(gasStationRepository.getPrices(storeId)).willReturn(
-            Single.just(
-                listOf(
-                    GasPrice(SP95, "SP95", 1.2, date)
+            Result.success(
+                GasPricesForStation(
+                    date,
+                    listOf(
+                        GasPrice(SP95, "SP95", 1.2, date)
+                    )
                 )
             )
         )
 
         // When
-        val res = useCase.getPrices().test()
+        val res = useCase.getPrices().getOrNull()
 
         // Then
-        res.assertValue {
-            it == listOf(GasPrice(SP95, "SP95", 1.2, date))
-        }
+        assertEquals(
+            res,
+            GasPricesForStation(
+                date,
+                listOf(
+                    GasPrice(SP95, "SP95", 1.2, date)
+                )
+            )
+        )
         verify(gasStationRepository).getPrices(eq(storeId))
     }
 
     @Test
-    fun should_say_empty_when_no_store() {
+    fun should_say_empty_when_no_store() = runTest(backgroundDisptacher) {
         // Given
         given(storeLocalRepository.getLocalStore()).willReturn(null)
 
         // When
-        val res = useCase.getPrices().test()
+        val res = useCase.getPrices()
 
         // Then
-        res.assertError(NoDataAvailableException::class.java)
+        Truth.assertThat(res.isFailure).isTrue()
+        Truth.assertThat(res.exceptionOrNull())
+            .isInstanceOf(NoDataAvailableException::class.java)
     }
 
     @Test
-    fun should_customize_gas_order() {
+    fun should_customize_gas_order() = runTest(backgroundDisptacher) {
         // Given
         val storeId = "12345"
         val date = Date()
@@ -240,10 +263,13 @@ class GasStationUseCaseTest {
 
         given(storeLocalRepository.getLocalStore()).willReturn(store)
         given(gasStationRepository.getPrices(storeId)).willReturn(
-            Single.just(
-                listOf(
-                    GasPrice(SP95, "SP95", 1.2, date),
-                    GasPrice(GAZOLE, "Gazole", 1.1, date)
+            Result.success(
+                GasPricesForStation(
+                    date,
+                    listOf(
+                        GasPrice(SP95, "SP95", 1.2, date),
+                        GasPrice(GAZOLE, "Gazole", 1.1, date)
+                    )
                 )
             )
         )
@@ -253,19 +279,23 @@ class GasStationUseCaseTest {
         )
 
         // When
-        val res = useCase.getSortedPrices().test()
+        val res = useCase.getSortedPrices().getOrNull()
 
         // Then
-        res.assertValue {
-            it == listOf(
-                GasPrice(GAZOLE, "Gazole", 1.1, date),
-                GasPrice(SP95, "SP95", 1.2, date)
+        assertEquals(
+            res,
+            GasPricesForStation(
+                date,
+                listOf(
+                    GasPrice(GAZOLE, "Gazole", 1.1, date),
+                    GasPrice(SP95, "SP95", 1.2, date)
+                )
             )
-        }
+        )
     }
 
     @Test
-    fun should_display_unknown_gas_at_end() {
+    fun should_display_unknown_gas_at_end() = runTest(backgroundDisptacher) {
         // Given
         val storeId = "12345"
         val date = Date()
@@ -276,11 +306,14 @@ class GasStationUseCaseTest {
 
         given(storeLocalRepository.getLocalStore()).willReturn(store)
         given(gasStationRepository.getPrices(storeId)).willReturn(
-            Single.just(
-                listOf(
-                    GasPrice(UNKNOWN, "H2", 0.2, date),
-                    GasPrice(SP95, "SP95", 1.2, date),
-                    GasPrice(GAZOLE, "Gazole", 1.1, date)
+            Result.success(
+                GasPricesForStation(
+                    date,
+                    listOf(
+                        GasPrice(UNKNOWN, "H2", 0.2, date),
+                        GasPrice(SP95, "SP95", 1.2, date),
+                        GasPrice(GAZOLE, "Gazole", 1.1, date)
+                    )
                 )
             )
         )
@@ -290,16 +323,20 @@ class GasStationUseCaseTest {
         )
 
         // When
-        val res = useCase.getSortedPrices().test()
+        val res = useCase.getSortedPrices().getOrNull()
 
         // Then
-        res.assertValue {
-            it == listOf(
-                GasPrice(GAZOLE, "Gazole", 1.1, date),
-                GasPrice(SP95, "SP95", 1.2, date),
-                GasPrice(UNKNOWN, "H2", 0.2, date)
+        assertEquals(
+            res,
+            GasPricesForStation(
+                date,
+                listOf(
+                    GasPrice(GAZOLE, "Gazole", 1.1, date),
+                    GasPrice(SP95, "SP95", 1.2, date),
+                    GasPrice(UNKNOWN, "H2", 0.2, date)
+                )
             )
-        }
+        )
     }
 
     @Test

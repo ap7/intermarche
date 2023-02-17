@@ -35,7 +35,7 @@ class GasPriceViewModel(
 ) : GasItemViewModel(gasPrice.type) {
     override val name = gasPrice.name
     override val price: String =
-        "${PriceFormatter.itmPriceFormat(price = gasPrice.price, fractionDigits = 3)}/L"
+        "${PriceFormatter.itmPriceFormat(price = gasPrice.price, fractionDigits = 3)}/L*"
 }
 
 class GasTypeViewModel(type: GasPrice.Type, context: Context) : GasItemViewModel(type) {

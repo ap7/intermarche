@@ -35,7 +35,7 @@
     <ID>FunctionOnlyReturningConstant:StoreRules.kt$fun Store.isPhysical(): Boolean</ID>
     <ID>ImportOrdering:com.intermarche.moninter.domain.account.AccountInteractors.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.domain.cart.SynchronizedItems.kt:3</ID>
-    <ID>ImportOrdering:com.intermarche.moninter.domain.gasstation.GasPrice.kt:3</ID>
+    <ID>ImportOrdering:com.intermarche.moninter.domain.gasstation.GasPricesForStation.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.domain.gasstation.GasStationUseCaseTest.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.domain.order.OrderPlaced.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.domain.order.OrderPlacedTest.kt:3</ID>

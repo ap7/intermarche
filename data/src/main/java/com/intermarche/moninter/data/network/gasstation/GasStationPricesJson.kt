@@ -3,12 +3,14 @@ package com.intermarche.moninter.data.network.gasstation
 import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.gasstation.GasPrice
+import com.intermarche.moninter.domain.gasstation.GasPricesForStation
 import java.util.Date
 
 @Keep
 data class GasStationPricesJson(
-    @SerializedName("storeId") val storeId: String,
-    @SerializedName("gasPrices") val gasPrices: List<GasPriceJson>
+    @SerializedName("storeId") val storeId: String?,
+    @SerializedName("lastPriceUpdateDate") val lastPriceUpdate: Date?,
+    @SerializedName("gasPrices") val gasPrices: List<GasPriceJson>?
 ) {
     @Keep
     data class GasPriceJson(
@@ -19,15 +21,18 @@ data class GasStationPricesJson(
         @SerializedName("fuelDisplayPosition") val fuelDisplayPosition: Int
     )
 
-    fun toDomain(): List<GasPrice> {
-        return gasPrices.sortedBy { it.fuelDisplayPosition }.map {
-            GasPrice(
-                type = gasNameToType(it.gasId),
-                name = it.gasName,
-                price = it.price,
-                updateDate = it.updateDate
-            )
-        }
+    fun toDomain(): GasPricesForStation {
+        return GasPricesForStation(
+            lastPriceUpdate,
+            gasPrices?.sortedBy { it.fuelDisplayPosition }?.map {
+                GasPrice(
+                    type = gasNameToType(it.gasId),
+                    name = it.gasName,
+                    price = it.price,
+                    updateDate = it.updateDate
+                )
+            }
+        )
     }
 
     private fun gasNameToType(gasId: Int): GasPrice.Type {

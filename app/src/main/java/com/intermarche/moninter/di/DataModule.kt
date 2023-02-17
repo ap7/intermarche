@@ -193,7 +193,7 @@ import com.intermarche.moninter.domain.dynamicui.DynamicUiRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.domain.favourite.memo.UserMemoRepository
-import com.intermarche.moninter.domain.gasstation.GasPrice
+import com.intermarche.moninter.domain.gasstation.GasPricesForStation
 import com.intermarche.moninter.domain.gasstation.GasStationRepository
 import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.incidents.IncidentsRepository
@@ -1303,13 +1303,13 @@ class DataModule {
     }
 
     @Provides
-    fun provideGasStationCache(): Cache<List<GasPrice>> = InMemoryCache(TTL.expiringOnNextHour())
+    fun provideGasStationCache(): Cache<GasPricesForStation> = InMemoryCache(TTL.expiringOnNextHour())
 
     @Provides
     @Singleton
     fun provideGasStationRepository(
         gasStationApi: GasStationApi,
-        cache: Cache<List<GasPrice>>
+        cache: Cache<GasPricesForStation>
     ): GasStationRepository {
         return GasStationRepositoryImp(gasStationApi, cache)
     }

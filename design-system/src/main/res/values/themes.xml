@@ -75,7 +75,10 @@
 
 
     <style name="ConstanceSwitch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
-        <item name="materialThemeOverlay">@style/ThemeOverlay.App.CompoundButton</item>
+        <item name="trackTint">@drawable/switch_track_tint</item>
+        <item name="thumbTint">@drawable/switch_thumb_tint</item>
+        <item name="trackDecorationTint">@drawable/switch_track_decoration</item>
+        <item name="android:background">@null</item>
     </style>
 
     <style name="ConstanceCheckbox" parent="Widget.Material3.CompoundButton.CheckBox">

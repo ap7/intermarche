@@ -10,6 +10,7 @@ import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.AddressAutoComplete
 import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.Floor
+import com.intermarche.moninter.domain.account.SupplementScope
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
@@ -236,7 +237,10 @@ class EditShippingAddressViewModel(
 
                 _state.update {
                     it.copy(
-                        supplements = editShippingAddressUseCase.addressSupplements(suggestion),
+                        supplements = editShippingAddressUseCase.addressSupplements(
+                            suggestion,
+                            SupplementScope.ACCOUNT
+                        ),
                         supplement = null,
                     )
                 }

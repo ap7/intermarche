@@ -5,6 +5,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.di.BackgroundDispatcher
+import com.intermarche.moninter.domain.account.SupplementScope
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.SearchStoresUseCase
 import com.intermarche.moninter.domain.store.Store
@@ -282,7 +283,7 @@ class SearchStoreDelegateImpl(
             is StoreLocatorQuery.TextAddress -> if (query.address.latLon == null ||
                 query.address.zipCode.isNullOrBlank()
             ) {
-                geoLocationUsesCase.completeAddress(query.address)
+                geoLocationUsesCase.completeAddress(query.address, SupplementScope.STORE_LOCATOR)
             } else {
                 Result.success(query.address)
             }

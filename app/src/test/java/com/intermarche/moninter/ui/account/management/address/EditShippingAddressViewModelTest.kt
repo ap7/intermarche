@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AddressAutoComplete
 import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.Floor
+import com.intermarche.moninter.domain.account.SupplementScope
 import com.intermarche.moninter.domain.account.addressAutoCompleteFixture
 import com.intermarche.moninter.domain.account.noStreetNumberFixture
 import com.intermarche.moninter.domain.account.streetNumberFixture
@@ -173,7 +174,12 @@ class EditShippingAddressViewModelTest {
         initViewModel()
 
         val suggestion = addressAutoCompleteFixture
-        given(editShippingAddressUseCase.addressSupplements(eq(suggestion)))
+        given(
+            editShippingAddressUseCase.addressSupplements(
+                eq(suggestion),
+                eq(SupplementScope.ACCOUNT)
+            )
+        )
             .willReturn(listOf("Bat A"))
 
         // When
@@ -252,7 +258,7 @@ class EditShippingAddressViewModelTest {
     fun should_save_and_quit() = runTest(testDispatcher) {
         // Given
         initViewModel()
-        given(editShippingAddressUseCase.addressSupplements(any())).willReturn(emptyList())
+        given(editShippingAddressUseCase.addressSupplements(any(), any())).willReturn(emptyList())
         viewModel.onValidate()
 
         // When
@@ -307,8 +313,14 @@ class EditShippingAddressViewModelTest {
         // Then
         viewModel.state.value.apply {
             assertNotNull(addressNotFoundError)
-            assertEquals(R.string.account_address_edit_address_not_found_title, addressNotFoundError?.titleRes)
-            assertEquals(R.string.account_address_edit_address_not_found_message, addressNotFoundError?.messageRes)
+            assertEquals(
+                R.string.account_address_edit_address_not_found_title,
+                addressNotFoundError?.titleRes
+            )
+            assertEquals(
+                R.string.account_address_edit_address_not_found_message,
+                addressNotFoundError?.messageRes
+            )
             assertNotNull(addressNotFoundError?.primaryAction)
             assertNotNull(addressNotFoundError?.secondaryAction)
         }

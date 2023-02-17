@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.checkout.delivery.rectifyaddress
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.AddressAutoComplete
 import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
+import com.intermarche.moninter.domain.account.SupplementScope
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressViewModel
 import kotlinx.coroutines.CoroutineDispatcher
@@ -62,51 +63,55 @@ class RectifyAddressViewModel(
         }
     }
 
-    fun onSelectSuggestion(suggestion: AddressAutoComplete?) = viewModelScope.launch(backgroundDispatcher) {
-        when (suggestion) {
-            EditShippingAddressViewModel.dummyAddressNotFound -> {
-                _state.update {
-                    it?.copy(
-                        selectedAddress = null,
-                        isSuggestionsExpanded = false
-                    )
-                }
-
-                _singleEvent.emit(
-                    SingleEvent.EditAddress(address = _state.value?.invalidAddress)
-                )
-            }
-
-            null -> _state.update { it?.copy(selectedAddress = null) }
-
-            else -> if (suggestion.hasManyStreetNumbers()) {
-                _state.update {
-                    it?.copy(
-                        suggestions = EditShippingAddressViewModel.buildSuggestionsList(
-                            editShippingAddressesUseCase.expandStreetNumbers(suggestion)
+    fun onSelectSuggestion(suggestion: AddressAutoComplete?) =
+        viewModelScope.launch(backgroundDispatcher) {
+            when (suggestion) {
+                EditShippingAddressViewModel.dummyAddressNotFound -> {
+                    _state.update {
+                        it?.copy(
+                            selectedAddress = null,
+                            isSuggestionsExpanded = false
                         )
-                    )
-                }
-            } else {
-                _state.update {
-                    it?.copy(
-                        selectedAddress = suggestion,
-                        addressError = false,
-                        isSuggestionsExpanded = false
+                    }
+
+                    _singleEvent.emit(
+                        SingleEvent.EditAddress(address = _state.value?.invalidAddress)
                     )
                 }
 
-                _state.update {
-                    it?.copy(
-                        supplements = editShippingAddressesUseCase.addressSupplements(suggestion),
-                        supplement = null,
-                        isLoading = false,
-                        isValid = true,
-                    )
+                null -> _state.update { it?.copy(selectedAddress = null) }
+
+                else -> if (suggestion.hasManyStreetNumbers()) {
+                    _state.update {
+                        it?.copy(
+                            suggestions = EditShippingAddressViewModel.buildSuggestionsList(
+                                editShippingAddressesUseCase.expandStreetNumbers(suggestion)
+                            )
+                        )
+                    }
+                } else {
+                    _state.update {
+                        it?.copy(
+                            selectedAddress = suggestion,
+                            addressError = false,
+                            isSuggestionsExpanded = false
+                        )
+                    }
+
+                    _state.update {
+                        it?.copy(
+                            supplements = editShippingAddressesUseCase.addressSupplements(
+                                suggestion,
+                                SupplementScope.ACCOUNT
+                            ),
+                            supplement = null,
+                            isLoading = false,
+                            isValid = true,
+                        )
+                    }
                 }
             }
         }
-    }
 
     fun onSelectSupplement(supplement: String?) {
         _state.update { it?.copy(supplement = supplement) }

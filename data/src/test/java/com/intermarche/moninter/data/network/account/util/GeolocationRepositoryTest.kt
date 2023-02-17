@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.account.util
 
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.GeolocationRepository
+import com.intermarche.moninter.domain.account.SupplementScope
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.eq
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -72,12 +73,13 @@ class GeolocationRepositoryTest {
             geolocationApi.getAddressesSupplements(
                 eq(address.streetNumber),
                 eq(address.streetId),
-                eq(address.country)
+                eq(address.country),
+                eq(SupplementScope.STORE_LOCATOR.name)
             )
         ).willReturn(addressSupplementJson)
 
         // When
-        val res = repository.addressSupplements(address)
+        val res = repository.addressSupplements(address, SupplementScope.STORE_LOCATOR)
 
         // Then
         assertTrue(res.isSuccess)

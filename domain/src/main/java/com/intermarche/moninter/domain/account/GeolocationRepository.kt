@@ -17,9 +17,15 @@ interface GeolocationRepository {
         countryCode: String
     ): Result<List<StoreAutoCompleteAddress>>
 
-    suspend fun addressSupplements(address: AddressAutoComplete): Result<List<String>>
-    suspend fun getLocationForAddress(address: StoreAutoCompleteAddress):
-        Result<StoreAutoCompleteAddress>
+    suspend fun addressSupplements(
+        address: AddressAutoComplete,
+        scope: SupplementScope
+    ): Result<List<String>>
+
+    suspend fun getLocationForAddress(
+        address: StoreAutoCompleteAddress,
+        scope: SupplementScope
+    ): Result<StoreAutoCompleteAddress>
 }
 
 @Keep
@@ -43,4 +49,9 @@ data class AddressAutoComplete(
     fun asOneLine() = "$line3 $postalCode $city"
 
     fun hasManyStreetNumbers() = streetNumberList.size > 1
+}
+
+@Keep
+enum class SupplementScope {
+    STORE_LOCATOR, ACCOUNT
 }

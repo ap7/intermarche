@@ -28,6 +28,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.kotlin.any
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
@@ -67,7 +68,10 @@ class RectifyAddressViewModelTest {
 
             val event = awaitItem()
             assertTrue(event is RectifyAddressViewModel.SingleEvent.EditAddress)
-            assertEquals(invalidAddress, (event as RectifyAddressViewModel.SingleEvent.EditAddress).address)
+            assertEquals(
+                invalidAddress,
+                (event as RectifyAddressViewModel.SingleEvent.EditAddress).address
+            )
         }
     }
 
@@ -98,7 +102,12 @@ class RectifyAddressViewModelTest {
         val suggestions = listOf(suggestion)
         val invalidAddress = userAddressFixture.fixtureInvalid()
 
-        given(editShippingAddressesUseCase.addressSupplements(eq(suggestion)))
+        given(
+            editShippingAddressesUseCase.addressSupplements(
+                eq(suggestion),
+                any()
+            )
+        )
             .willReturn(listOf("Bat A"))
 
         viewModel.startRectifyAddress(invalidAddress, suggestions)

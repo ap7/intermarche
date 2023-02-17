@@ -4,6 +4,7 @@ import com.intermarche.moninter.data.network.executeSafeApiCall
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AddressAutoComplete
 import com.intermarche.moninter.domain.account.GeolocationRepository
+import com.intermarche.moninter.domain.account.SupplementScope
 import com.intermarche.moninter.domain.account.defaultCountry
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.storeLocator.data.StoreAutoCompleteAddress
@@ -36,20 +37,26 @@ class GeolocationRepositoryImpl(
     }
 
     override suspend fun addressSupplements(
-        address: AddressAutoComplete
+        address: AddressAutoComplete,
+        scope: SupplementScope
     ): Result<List<String>> = getAddressesSupplements(
         streetNumber = address.streetNumber,
         streetId = address.streetId,
-        countryCode = address.country
+        countryCode = address.country,
+        scope = scope
     ) {
         it.supplements ?: emptyList()
     }
 
-    override suspend fun getLocationForAddress(address: StoreAutoCompleteAddress):
+    override suspend fun getLocationForAddress(
+        address: StoreAutoCompleteAddress,
+        scope: SupplementScope
+    ):
         Result<StoreAutoCompleteAddress> = getAddressesSupplements(
         streetNumber = address.streetNumber,
         streetId = address.identifier!!,
-        countryCode = defaultCountry.code
+        countryCode = defaultCountry.code,
+        scope = scope
     ) { addressSupplementJson ->
         if (addressSupplementJson.longitude != null && addressSupplementJson.latitude != null) {
             val latLon = LatLon(
@@ -66,13 +73,15 @@ class GeolocationRepositoryImpl(
         streetNumber: String?,
         streetId: String,
         countryCode: String,
+        scope: SupplementScope,
         mapper: (AddressSupplementJson) -> T
     ): Result<T> = withContext(backgroundDispatcher) {
         executeSafeApiCall {
             geolocationApi.getAddressesSupplements(
                 streetNumber = streetNumber,
                 streetId = streetId,
-                countryCode = countryCode
+                countryCode = countryCode,
+                scope = scope.name
             )
         }.mapCatching { mapper.invoke(it) }
     }

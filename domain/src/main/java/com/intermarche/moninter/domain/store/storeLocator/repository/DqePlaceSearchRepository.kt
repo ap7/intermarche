@@ -5,6 +5,7 @@ import com.intermarche.moninter.domain.BusinessException
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.account.GeolocationRepository
+import com.intermarche.moninter.domain.account.SupplementScope
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.storeLocator.StoreSearchAddressRepository
 import com.intermarche.moninter.domain.store.storeLocator.data.StoreAutoCompleteAddress
@@ -16,14 +17,17 @@ class DqePlaceSearchRepository(
 
     private var isDqeInError = false
 
-    override suspend fun enhanceAddress(baseAddress: StoreAutoCompleteAddress):
+    override suspend fun enhanceAddress(
+        baseAddress: StoreAutoCompleteAddress,
+        scope: SupplementScope
+    ):
         Result<StoreAutoCompleteAddress> = if (isDqeInError) {
-        fallbackRepository.enhanceAddress(baseAddress)
+        fallbackRepository.enhanceAddress(baseAddress, scope)
     } else {
-        geolocationRepository.getLocationForAddress(baseAddress).recoverCatching { error ->
+        geolocationRepository.getLocationForAddress(baseAddress, scope).recoverCatching { error ->
             if (error.isDqeServiceInError()) {
                 isDqeInError = true
-                enhanceAddress(baseAddress).getOrThrow()
+                enhanceAddress(baseAddress, scope).getOrThrow()
             } else {
                 throw error
             }

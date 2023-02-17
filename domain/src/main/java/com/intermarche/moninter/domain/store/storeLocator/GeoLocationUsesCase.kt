@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.store.storeLocator
 
+import com.intermarche.moninter.domain.account.SupplementScope
 import com.intermarche.moninter.domain.store.storeLocator.data.StoreAutoCompleteAddress
 import com.intermarche.moninter.domain.utils.LocationSource
 
@@ -17,7 +18,7 @@ class GeoLocationUsesCase(
             }
         }
 
-    suspend fun completeAddress(baseAddress: StoreAutoCompleteAddress):
+    suspend fun completeAddress(baseAddress: StoreAutoCompleteAddress, scope: SupplementScope):
         Result<StoreAutoCompleteAddress> =
-        repository.enhanceAddress(baseAddress)
+        repository.enhanceAddress(baseAddress, scope)
 }

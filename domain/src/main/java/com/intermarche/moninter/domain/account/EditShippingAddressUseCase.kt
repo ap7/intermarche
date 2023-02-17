@@ -55,12 +55,16 @@ class EditShippingAddressUseCase(
         }
     }
 
-    suspend fun addressSupplements(addressAutoComplete: AddressAutoComplete): List<String> {
+    suspend fun addressSupplements(
+        addressAutoComplete: AddressAutoComplete,
+        scope: SupplementScope
+    ): List<String> {
         if (addressAutoComplete.streetId.isBlank()) {
             return emptyList()
         }
 
-        return geolocationRepository.addressSupplements(addressAutoComplete).getOrDefault(emptyList())
+        return geolocationRepository.addressSupplements(addressAutoComplete, scope)
+            .getOrDefault(emptyList())
     }
 
     suspend fun citiesForZipCode(zipCode: String): List<String> {

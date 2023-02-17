@@ -102,11 +102,16 @@ class EditShippingAddressUseCaseTest {
     fun should_fetch_supplements() = runTest {
         // Given
         val addressAutoComplete = Data.addressAutoComplete
-        given(geolocationRepository.addressSupplements(eq(addressAutoComplete)))
+        given(
+            geolocationRepository.addressSupplements(
+                eq(addressAutoComplete),
+                eq(SupplementScope.ACCOUNT)
+            )
+        )
             .willReturn(Result.success(listOf("BAT A", "BAT B")))
 
         // When
-        val res = useCase.addressSupplements(addressAutoComplete)
+        val res = useCase.addressSupplements(addressAutoComplete, SupplementScope.ACCOUNT)
 
         // Then
         assertEquals(listOf("BAT A", "BAT B"), res)
@@ -116,11 +121,16 @@ class EditShippingAddressUseCaseTest {
     fun should_return_empty_list_on_fetch_supplements_error() = runTest {
         // Given
         val addressAutoComplete = Data.addressAutoComplete
-        given(geolocationRepository.addressSupplements(eq(addressAutoComplete)))
+        given(
+            geolocationRepository.addressSupplements(
+                eq(addressAutoComplete),
+                eq(SupplementScope.ACCOUNT)
+            )
+        )
             .willReturn(Result.failure(Exception()))
 
         // When
-        val res = useCase.addressSupplements(addressAutoComplete)
+        val res = useCase.addressSupplements(addressAutoComplete, SupplementScope.ACCOUNT)
 
         // Then
         assertEquals(emptyList<String>(), res)
@@ -132,11 +142,14 @@ class EditShippingAddressUseCaseTest {
         val addressAutoComplete = Data.addressAutoComplete.copy(streetId = "")
 
         // When
-        val res = useCase.addressSupplements(addressAutoComplete)
+        val res = useCase.addressSupplements(addressAutoComplete, SupplementScope.ACCOUNT)
 
         // Then
         assertEquals(emptyList<String>(), res)
-        verify(geolocationRepository, never()).addressSupplements(eq(addressAutoComplete))
+        verify(geolocationRepository, never()).addressSupplements(
+            eq(addressAutoComplete),
+            eq(SupplementScope.ACCOUNT)
+        )
     }
 
     @Test

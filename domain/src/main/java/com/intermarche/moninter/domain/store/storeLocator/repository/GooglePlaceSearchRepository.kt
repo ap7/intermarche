@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.store.storeLocator.repository
 
+import com.intermarche.moninter.domain.account.SupplementScope
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.domain.store.storeLocator.StoreSearchAddressRepository
@@ -21,7 +22,10 @@ class GooglePlaceSearchRepository(
             )
         }
 
-    override suspend fun enhanceAddress(baseAddress: StoreAutoCompleteAddress):
+    override suspend fun enhanceAddress(
+        baseAddress: StoreAutoCompleteAddress,
+        scope: SupplementScope
+    ):
         Result<StoreAutoCompleteAddress> =
         suspendCoroutine {
             it.resume(

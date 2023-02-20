@@ -1151,6 +1151,7 @@
         <item quantity="other">Ver os %s produtos</item>
     </plurals>
     <string name="productsfilters_fab_button_text_zero">Refinar</string>
+    <string name="productsfilters_footer_ok_zero">T_Pas de produits</string>
     <string name="productsfilters_fab_button_text">Refinar (%s)</string>
     <string name="product_Filter_show_results_button_content_desc">ver os produtos</string>
 

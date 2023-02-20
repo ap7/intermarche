@@ -387,20 +387,6 @@
     <string name="delivery_card_drive24_pricing_subtitle">T_Frais de Drive 24</string>
     <string name="delivery_card_drive24_pricing">T_Frais de Drive 24</string>
 
-  <string name="delivery_card_shipping_error_minimum_amount_message">T_Plus que %s d’achats de produits Intermarché pour profiter de la livraison.</string>
-
-  <string name="delivery_card_shipping_error_max_volume_message">T_Votre panier contient plus de %s L. Réduisez les quantités pour bénéficier de la livraison.</string>
-
-  <string name="delivery_card_shipping_error_not_served_message">T_Votre adresse principale n’est pas desservie par votre magasin Intermarché.</string>
-  <string name="delivery_card_shipping_error_not_served_cta">T_Changer d’adresse</string>
-
-  <string name="delivery_card_shipping_error_no_address_title">T_Adresse de livraison non renseignée</string>
-  <string name="delivery_card_shipping_error_no_address_message">T_Vous n’avez pas d’adresse de livraison.</string>
-  <string name="delivery_card_shipping_error_no_address_cta">T_Ajouter une adresse</string>
-
-  <string name="delivery_card_shipping_error_rectification_message">T_Merci de vérifier que votre adresse est correcte.</string>
-  <string name="delivery_card_shipping_error_rectification_cta">T_Vérifier mon adresse</string>
-
 
     <string name="error_service_unavailable">@string/error_ws</string>
     <string name="error_unexpected">Lamentamos, mas não nos foi possível apresentar a informação.</string>
@@ -1716,15 +1702,15 @@
     <string name="account_dashboard_entry_sav_title">T_Aide et contact</string>
     <string name="account_dashboard_entry_legal_notice">T_Mentions légales</string>
 
-  <string name="account_tickets_return">T_Ticket retour</string>
+    <string name="account_tickets_return">T_Ticket retour</string>
   <string name="account_tickets_return_detail">T_Mon avoir d\'une valeur de %s</string>
   <string name="account_tickets_return_paid_detail">T_Votre remboursement de %s</string>
   <string name="account_tickets_no_tickets_no_data">T_Information non disponible</string>
   <string name="account_tickets_at">T_%1$s à %2$s</string>
-  <string name="account_tickets_no_tickets">T_Vous n’avez aucun ticket de caisse.</string>
-  <string name="account_tickets_no_tickets_desc">T_<![CDATA[Pour retrouver tous vos tickets de caisse dans votre compte, pensez à <b>présenter systématiquement votre carte de fidélité</b> lors du passage en caisse.]]></string>
-  <string name="account_tickets_no_tickets_no_card">T_Vous ne voyez pas vos tickets de caisse ?</string>
-  <string name="account_tickets_no_tickets_no_card_desc">T_<![CDATA[Commencez par <b>associer votre carte de fidélité</b> à votre compte Intermarché. Et n’oubliez pas de la présenter lors de vos passages en caisse.]]></string>
+    <string name="account_tickets_no_tickets">T_Vous n’avez aucun ticket de caisse.</string>
+    <string name="account_tickets_no_tickets_desc">T_<![CDATA[Pour retrouver tous vos tickets de caisse dans votre compte, pensez à <b>présenter systématiquement votre carte de fidélité</b> lors du passage en caisse.]]></string>
+    <string name="account_tickets_no_tickets_no_card">T_Vous ne voyez pas vos tickets de caisse ?</string>
+    <string name="account_tickets_no_tickets_no_card_desc">T_<![CDATA[Commencez par <b>associer votre carte de fidélité</b> à votre compte Intermarché. Et n’oubliez pas de la présenter lors de vos passages en caisse.]]></string>
 
     <string name="account_ticket_download_title">T_Mon ticket du</string>
     <string name="account_ticket_download_receipt">T_Télécharger mon ticket de caisse</string>
@@ -1735,7 +1721,7 @@
     <string name="account_ticket_download_entry_card">T_Mon reçu de carte bancaire</string>
     <string name="account_ticket_download_entry_credit">T_Mon avoir</string>
     <string name="account_ticket_download_entry_credit_amount">T_Mon avoir de %s</string>
-  <string name="account_ticket_download_entry_voucher">T_Mon bon d\'achat</string>
+    <string name="account_ticket_download_entry_voucher">T_Mon bon d\'achat</string>
   <string name="account_ticket_download_entry_voucher_amount">T_Mon bon d\'achat de %s</string>
     <string name="account_ticket_download_entry_store_subtitle">T_Valable uniquement en magasin</string>
   <string name="account_ticket_download_entry_click_detail">T_Cliquez ici pour voir le ticket</string>

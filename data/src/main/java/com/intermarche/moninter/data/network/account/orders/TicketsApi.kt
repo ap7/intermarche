@@ -11,13 +11,13 @@ import retrofit2.http.Streaming
 
 interface TicketsApi {
 
-    @POST("customers/{customerId}/transactions")
+    @POST("consommateur/v1/customers/{customerId}/transactions")
     suspend fun getTickets(
         @Path("customerId") userId: String,
         @Body requestJson: TicketsRequestJson
     ): Response<TicketsResponseJson>
 
-    @GET("customers/{customerId}/receipts/{transactionId}/transactions")
+    @GET("consommateur/v1/customers/{customerId}/receipts/{transactionId}/transactions")
     suspend fun getTicketDetails(
         @Path("customerId") userId: String,
         @Path("transactionId") transactionId: String
@@ -25,7 +25,7 @@ interface TicketsApi {
 
     @Headers("accept:application/pdf")
     @Streaming
-    @GET("customers/{customerId}/downloads/{receiptId}/transactions")
+    @GET("consommateur/v1/customers/{customerId}/downloads/{receiptId}/transactions")
     suspend fun getReceiptUrl(
         @Path("customerId") userId: String,
         @Path("receiptId") receiptId: String

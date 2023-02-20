@@ -123,7 +123,7 @@ class UriToIntentMapperTest {
 
     @Mock
     lateinit var consentManager: ConsentManager
-    private val feedbackCallbackWebLink = "https://www.intermarche.com/feedback"
+    private val feedbackCallbackWebLink = "https://${BuildConfig.DOMAIN_NAME}/feedback"
 
     @OptIn(ExperimentalCoroutinesApi::class)
     val testDispatcher = UnconfinedTestDispatcher()
@@ -498,7 +498,7 @@ class UriToIntentMapperTest {
     fun should_redicrect_to_cart_web() {
         runTest {
             Truth.assertThat(
-                intentMapper.dispatchData(Uri.parse("https://www.intermarche.com/commandes/panier"))
+                intentMapper.dispatchData(Uri.parse("https://${BuildConfig.DOMAIN_NAME}/commandes/panier"))
                     .getOrNull()!!.component?.className
             )
                 .isEqualTo(ShoppingCartActivity::class.java.canonicalName)
@@ -511,7 +511,7 @@ class UriToIntentMapperTest {
             given(userSession.isSignedIn()).willAnswer { true }
 
             Truth.assertThat(
-                intentMapper.dispatchData(Uri.parse("https://www.intermarche.com/gestion-de-compte/mes-courses"))
+                intentMapper.dispatchData(Uri.parse("https://${BuildConfig.DOMAIN_NAME}/gestion-de-compte/mes-courses"))
                     .getOrNull()!!.component?.className
             )
                 .isEqualTo(AccountOrdersListWithMarketPlaceActivity::class.java.canonicalName)

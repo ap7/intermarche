@@ -152,7 +152,8 @@ class DiscountViewModelTest {
 
         // Then
         val expected = "Code de réduction valide : 7,29 € de remise immédiate"
-        assertThat(viewModel.validBenefitMessage.get()).isEqualTo(expected)
+        val expectedPt = "Código de desconto válido: 7,29 € de desconto imediato"
+        assertThat(viewModel.validBenefitMessage.get()).isIn(listOf(expected, expectedPt))
     }
 
     @Test
@@ -176,7 +177,8 @@ class DiscountViewModelTest {
 
         // Then
         val expected = "Code de réduction valide : 10% de remise immédiate"
-        assertThat(viewModel.validBenefitMessage.get()).isEqualTo(expected)
+        val expectedPt = "Código de desconto válido: 10% de desconto imediato"
+        assertThat(viewModel.validBenefitMessage.get()).isIn(listOf(expected, expectedPt))
     }
 
     @Test
@@ -198,7 +200,9 @@ class DiscountViewModelTest {
         // Then
         val expected =
             "Code de réduction valide : 7,29 € de réduction sur votre prochaine commande sous forme de bon d'achat"
-        assertThat(viewModel.validBenefitMessage.get()).isEqualTo(expected)
+        val expectedPt =
+            "Código de desconto válido: 7,29 € de desconto na sua próxima encomenda sob a forma de vale de compras"
+        assertThat(viewModel.validBenefitMessage.get()).isIn(listOf(expected, expectedPt))
     }
 
     @Test

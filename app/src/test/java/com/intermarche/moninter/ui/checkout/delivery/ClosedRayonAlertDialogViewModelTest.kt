@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.checkout.delivery
 import android.content.Context
 import android.os.Build
 import com.google.common.truth.Truth
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
@@ -99,8 +100,10 @@ class ClosedRayonAlertDialogViewModelTest {
         val viewModel = ClosedRayonAlertDialogViewModel(mainViewModel = mainViewModel)
 
         // Then
-        Truth.assertThat(viewModel.setupTitle(context)).contains("Un produit")
-        Truth.assertThat(viewModel.setupTitle(context)).contains("du rayon")
+        Truth.assertThat(viewModel.setupTitle(context))
+            .contains(if (BuildConfig.FLAVOR == "fr") "Un produit" else "Um produto")
+        Truth.assertThat(viewModel.setupTitle(context))
+            .contains(if (BuildConfig.FLAVOR == "fr") "du rayon" else "secção")
     }
 
     @Test
@@ -111,8 +114,10 @@ class ClosedRayonAlertDialogViewModelTest {
         val viewModel = ClosedRayonAlertDialogViewModel(mainViewModel = mainViewModel)
 
         // Then
-        Truth.assertThat(viewModel.setupTitle(context)).contains("Des produits")
-        Truth.assertThat(viewModel.setupTitle(context)).contains("du rayon")
+        Truth.assertThat(viewModel.setupTitle(context))
+            .contains(if (BuildConfig.FLAVOR == "fr") "Des produits" else "produtos")
+        Truth.assertThat(viewModel.setupTitle(context))
+            .contains(if (BuildConfig.FLAVOR == "fr") "du rayon" else "secção")
     }
 
     @Test
@@ -123,8 +128,10 @@ class ClosedRayonAlertDialogViewModelTest {
         val viewModel = ClosedRayonAlertDialogViewModel(mainViewModel = mainViewModel)
 
         // Then
-        Truth.assertThat(viewModel.setupTitle(context)).contains("Des produits")
-        Truth.assertThat(viewModel.setupTitle(context)).contains("des rayon")
+        Truth.assertThat(viewModel.setupTitle(context))
+            .contains(if (BuildConfig.FLAVOR == "fr") "Des produits" else "produtos")
+        Truth.assertThat(viewModel.setupTitle(context))
+            .contains(if (BuildConfig.FLAVOR == "fr") "des rayon" else "secções")
         Truth.assertThat(viewModel.setupTitle(context)).contains("pain et poisson")
     }
 
@@ -136,8 +143,10 @@ class ClosedRayonAlertDialogViewModelTest {
         val viewModel = ClosedRayonAlertDialogViewModel(mainViewModel = mainViewModel)
 
         // Then
-        Truth.assertThat(viewModel.setupTitle(context)).contains("Des produits")
-        Truth.assertThat(viewModel.setupTitle(context)).contains("des rayon")
+        Truth.assertThat(viewModel.setupTitle(context))
+            .contains(if (BuildConfig.FLAVOR == "fr") "Des produits" else "produtos")
+        Truth.assertThat(viewModel.setupTitle(context))
+            .contains(if (BuildConfig.FLAVOR == "fr") "des rayon" else "secções")
         Truth.assertThat(viewModel.setupTitle(context)).contains("pain, poisson et viande")
     }
 }

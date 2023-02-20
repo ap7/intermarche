@@ -197,13 +197,14 @@ class StoreExtensionsTest {
 
     @Test
     fun should_map_pickup_delivery_mode_label() {
-        Truth.assertThat(Store.AccessMode.PICKUP.toLabel(stringResource)).isEqualTo("Drive Piéton")
+        Truth.assertThat(Store.AccessMode.PICKUP.toLabel(stringResource))
+            .isIn(listOf("Drive Piéton", "Ponto de Recolha"))
     }
 
     @Test
     fun should_map_shipping_delivery_mode_label() {
         Truth.assertThat(Store.AccessMode.SHIPPING.toLabel(stringResource))
-            .isEqualTo("Livraison à domicile")
+            .isIn(listOf("Livraison à domicile", "Entrega ao domicílio"))
     }
 
     @Test
@@ -352,11 +353,18 @@ class StoreExtensionsTest {
 
         // Tuesday, January 28, 2020 9:00:00 PM GMT+01:00
         Truth.assertThat(store.computeState(1580241600000))
-            .isEqualTo(
-                Triple(
-                    StoreState.CLOSED_WILL_OPEN_NEXT_DAYS,
-                    TimeSlot(_8_00, _12_45),
-                    "mardi"
+            .isIn(
+                listOf(
+                    Triple(
+                        StoreState.CLOSED_WILL_OPEN_NEXT_DAYS,
+                        TimeSlot(_8_00, _12_45),
+                        "mardi"
+                    ),
+                    Triple(
+                        StoreState.CLOSED_WILL_OPEN_NEXT_DAYS,
+                        TimeSlot(_8_00, _12_45),
+                        "terça-feira"
+                    ),
                 )
             )
     }

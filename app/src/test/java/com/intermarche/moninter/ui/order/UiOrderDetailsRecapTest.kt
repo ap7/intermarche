@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.order
 
 import android.os.Build
 import com.google.common.truth.Truth
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.PaymentOption
@@ -56,7 +57,8 @@ class UiOrderDetailsRecapTest {
     fun should_format_terminal_payment_label() {
         // given
         val order = orderPlaced.copy(paymentOption = PaymentOption(Method.CARD, Type.TERMINAL))
-        val expected = "Paiement à la borne"
+        val expected =
+            if (BuildConfig.FLAVOR == "fr") "Paiement à la borne" else "Pagamento no terminal"
 
         // then
         Truth.assertThat(order.toPaymentLabel(resources)).isEqualTo(expected)
@@ -66,7 +68,7 @@ class UiOrderDetailsRecapTest {
     fun should_format_online_payment_label() {
         // given
         val order = orderPlaced.copy(paymentOption = PaymentOption(Method.CARD, Type.ONLINE))
-        val expected = "Paiement en ligne"
+        val expected = if (BuildConfig.FLAVOR == "fr") "Paiement en ligne" else "Pagamento online"
 
         // then
         Truth.assertThat(order.toPaymentLabel(resources)).isEqualTo(expected)
@@ -76,7 +78,8 @@ class UiOrderDetailsRecapTest {
     fun should_format_pickup_payment_label() {
         // given
         val order = orderPlaced.copy(paymentOption = PaymentOption(Method.CARD, Type.PICKUP))
-        val expected = "Paiement à la réception"
+        val expected =
+            if (BuildConfig.FLAVOR == "fr") "Paiement à la réception" else "Pagamento na receção"
 
         // then
         Truth.assertThat(order.toPaymentLabel(resources)).isEqualTo(expected)
@@ -86,7 +89,8 @@ class UiOrderDetailsRecapTest {
     fun should_format_delivery_payment_label() {
         // given
         val order = orderPlaced.copy(paymentOption = PaymentOption(Method.CARD, Type.DELIVERY))
-        val expected = "Paiement à la livraison"
+        val expected =
+            if (BuildConfig.FLAVOR == "fr") "Paiement à la livraison" else "Pagamento na entrega"
 
         // then
         Truth.assertThat(order.toPaymentLabel(resources)).isEqualTo(expected)
@@ -96,7 +100,8 @@ class UiOrderDetailsRecapTest {
     fun should_format_cart_details() {
         // given
         val order = orderPlaced
-        val expected = "10 produits - 35,95 €"
+        val expected =
+            if (BuildConfig.FLAVOR == "fr") "10 produits - 35,95 €" else "10 produtos - 35,95 €"
 
         // then
         Truth.assertThat(order.toUiOrderInformations(resources, Locale.FRANCE)).isEqualTo(expected)

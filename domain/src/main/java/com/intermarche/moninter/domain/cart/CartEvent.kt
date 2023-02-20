@@ -34,8 +34,13 @@ enum class CatalogType {
     PDV, MKP
 }
 
-val defaultCatalogType =
-    if (BuildConfig.FLAVOR == "pt") listOf(CatalogType.PDV) else listOf(
-        CatalogType.PDV,
-        CatalogType.MKP
-    )
+val defaultCatalogType by lazy {
+    if (BuildConfig.FLAVOR == "pt") {
+        listOf(CatalogType.PDV)
+    } else {
+        listOf(
+            CatalogType.PDV,
+            CatalogType.MKP
+        )
+    }
+}

@@ -10,6 +10,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.wording.WordingService
 import com.intermarche.moninter.ui.order.Data
+import com.intermarche.moninter.utils.BuildConfig
 import com.intermarche.moninter.utils.mock
 import java.util.Locale
 import org.junit.Before
@@ -39,10 +40,11 @@ class UiLastOrderTest {
         val order = data.domain.orders[0]
         val expected = UiLastOrder(
             order,
-            title = "Bonjour Jean Michel",
-            pickUpDateTime = "À retirer le 06/03 à 10:00",
+            title = if (BuildConfig.FLAVOR == "fr") "Bonjour Jean Michel" else "Olá, Jean Michel",
+            pickUpDateTime = if (BuildConfig.FLAVOR == "fr")
+                "À retirer le 06/03 à 10:00" else "A recolher a 06/03 às 10:00",
             accessModeImageRes = R.drawable.ic_drive,
-            status = "Confirmée",
+            status = if (BuildConfig.FLAVOR == "fr") "Confirmée" else "Confirmada",
             statusColorRes = androidResources.getColor(
                 com.intermarche.moninter.design_system.R.color.warning_color
             )
@@ -56,10 +58,11 @@ class UiLastOrderTest {
         val order = data.domain.orders[0].copy(deliveryMethod = SHIPPING)
         val expected = UiLastOrder(
             order,
-            title = "Bonjour Jean Michel",
-            pickUpDateTime = "En livraison le 06/03 à 10:00",
+            title = if (BuildConfig.FLAVOR == "fr") "Bonjour Jean Michel" else "Olá, Jean Michel",
+            pickUpDateTime = if (BuildConfig.FLAVOR == "fr")
+                "En livraison le 06/03 à 10:00" else "Em distribuição a 06/03 às 10:00",
             accessModeImageRes = R.drawable.ic_mode_de_livraison,
-            status = "Confirmée",
+            status = if (BuildConfig.FLAVOR == "fr") "Confirmée" else "Confirmada",
             statusColorRes = androidResources.getColor(
                 com.intermarche.moninter.design_system.R.color.warning_color
             )

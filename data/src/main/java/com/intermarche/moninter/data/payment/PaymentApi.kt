@@ -8,6 +8,6 @@ import retrofit2.http.PUT
 
 interface PaymentApi {
 
-    @PUT("validate")
+    @PUT("payment/v1/payments/validate")
     fun getPaymentValidation(@Body orderValidationRequestBody: OrderValidationRequestBody): Single<OrderValidationResponse>
 }

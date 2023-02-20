@@ -8,21 +8,21 @@ import retrofit2.http.Query
 
 interface BilanConsoApi {
 
-    @GET("customers/{accountId}/savings")
+    @GET("consommateur/v1/customers/{accountId}/savings")
     fun getSavings(
         @Path("accountId") accountId: String,
         @Query("previousMonths") previousMonths: Int?,
         @Query("year") year: Int?
     ): Single<BilanConsoSavingsJson>
 
-    @GET("customers/{accountId}/reports")
+    @GET("consommateur/v1/customers/{accountId}/reports")
     fun getReports(
         @Path("accountId") accountId: String,
         @Query("previousMonths") previousMonths: Int?,
         @Query("year") year: Int?
     ): Single<BilanConsoReportsJson>
 
-    @GET("products/customers/{accountId}/alternatives_products")
+    @GET("consommateur/v1/products/customers/{accountId}/alternatives_products")
     fun getProductsByScore(
         @Path("accountId") accountId: String,
         @Query("category") scoreKey: String,

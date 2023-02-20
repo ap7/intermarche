@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.shared.views.benefit
 
 import android.os.Build
 import com.google.common.truth.Truth
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.BenefitType
 import com.intermarche.moninter.domain.product.BundleDiscount
@@ -170,7 +171,8 @@ class MappingTest {
             bundleSize = 3
         )
         val expectedLeftText = "-60%"
-        val expectedRightText = "SUR LE\n3ÈME"
+        val expectedRightText = if (BuildConfig.FLAVOR == "fr") "SUR LE\n3ÈME" else "NO\n" +
+            "3.º"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then
@@ -187,7 +189,8 @@ class MappingTest {
             bundleSize = 3
         )
         val expectedLeftText = "-2,30 €"
-        val expectedRightText = "SUR LE\n3ÈME"
+        val expectedRightText = if (BuildConfig.FLAVOR == "fr") "SUR LE\n3ÈME" else "NO\n" +
+            "3.º"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then
@@ -204,7 +207,7 @@ class MappingTest {
             bundleSize = 5
         )
         val expectedLeftText = "4+1"
-        val expectedRightText = "OFFERT"
+        val expectedRightText = if (BuildConfig.FLAVOR == "fr") "OFFERT" else "OFERECIDO"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then
@@ -221,7 +224,7 @@ class MappingTest {
             bundleSize = 5
         )
         val expectedLeftText = "3+2"
-        val expectedRightText = "OFFERTS"
+        val expectedRightText = if (BuildConfig.FLAVOR == "fr") "OFFERTS" else "OFERECIDOS"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then
@@ -233,7 +236,8 @@ class MappingTest {
     fun should_propectus_benefit_mapped_for_ui() {
         // Given
         val benefit = data.domain.prospectusBenefit
-        val expectedRightText = "En ce moment !"
+        val expectedRightText =
+            if (BuildConfig.FLAVOR == "fr") "En ce moment !" else "Em destaque agora!"
         // When
         val uiBenefit = benefit.toUiBenefit(resources, locale, currency)
         // Then

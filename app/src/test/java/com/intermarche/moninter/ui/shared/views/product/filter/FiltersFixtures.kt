@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.shared.views.product.filter
 
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.domain.product.ProductsFilters
 import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.search.FilterType
@@ -114,33 +115,33 @@ object FixturesFiltersModel {
 
     val sortGroup by lazy {
         ChipsGroupModel(
-            label = "Trier par",
+            label = if (BuildConfig.FLAVOR == "fr") "Trier par" else "Ordenar por",
             type = null,
             expanded = false,
             filters = listOf(
                 SortChipsModel(
                     sort = Sort.DEFAULT,
-                    label = "Pertinence",
+                    label = if (BuildConfig.FLAVOR == "fr") "Pertinence" else "Pertinência",
                     state = Query.FilterState.SELECTED
                 ),
                 SortChipsModel(
                     sort = Sort.PRICE_ASCENDING,
-                    label = "Prix croissant",
+                    label = if (BuildConfig.FLAVOR == "fr") "Prix croissant" else "Preço ascendente",
                     state = Query.FilterState.ENABLED
                 ),
                 SortChipsModel(
                     sort = Sort.PRICE_DESCENDING,
-                    label = "Prix décroissant",
+                    label = if (BuildConfig.FLAVOR == "fr") "Prix décroissant" else "Preço descendente",
                     state = Query.FilterState.ENABLED
                 ),
                 SortChipsModel(
                     sort = Sort.PRICE_PER_KILO_ASCENDING,
-                    label = "Prix KG/L croissant",
+                    label = if (BuildConfig.FLAVOR == "fr") "Prix KG/L croissant" else "Preço KG/L ascendente",
                     state = Query.FilterState.ENABLED
                 ),
                 SortChipsModel(
                     sort = Sort.PRICE_PER_KILO_DESCENDING,
-                    label = "Prix KG/L décroissant",
+                    label = if (BuildConfig.FLAVOR == "fr") "Prix KG/L décroissant" else "Preço KG/L descendente",
                     state = Query.FilterState.ENABLED
                 )
             )
@@ -173,7 +174,7 @@ object FixturesFiltersModel {
 
     val chipsGroup1 by lazy {
         ChipsGroupModel(
-            label = "Catégories",
+            label = if (BuildConfig.FLAVOR == "fr") "Catégories" else "Categorias",
             FilterType.CATEGORY,
             expanded = true,
             filters = listOf(filterChips11, filterChips32)
@@ -182,7 +183,7 @@ object FixturesFiltersModel {
 
     val chipsGroup2 by lazy {
         ChipsGroupModel(
-            label = "Préférences",
+            label = if (BuildConfig.FLAVOR == "fr") "Préférences" else "Preferências",
             FilterType.CRITERIA,
             expanded = false,
             filters = listOf(filterChips12)

@@ -31,63 +31,64 @@ class OrderPlacedExtensionsTest {
     fun should_map_order_pending_validation_status_to_label() {
         given(order.status).willReturn(OrderPlaced.Status.PENDING_VALIDATION)
 
-        Truth.assertThat(order.toStatusLabel(null)).isEqualTo("Enregistrée")
+        Truth.assertThat(order.toStatusLabel(null)).isIn(listOf("Enregistrée", "Registada"))
     }
 
     @Test
     fun should_map_order_confirmed_status_to_label() {
         given(order.status).willReturn(OrderPlaced.Status.CONFIRMED)
 
-        Truth.assertThat(order.toStatusLabel(null)).isEqualTo("Confirmée")
+        Truth.assertThat(order.toStatusLabel(null)).isIn(listOf("Confirmée", "Confirmada"))
     }
 
     @Test
     fun should_map_order_in_preparation_status_to_label() {
         given(order.status).willReturn(OrderPlaced.Status.IN_PREPARATION)
 
-        Truth.assertThat(order.toStatusLabel(null)).isEqualTo("En préparation")
+        Truth.assertThat(order.toStatusLabel(null)).isIn(listOf("En préparation", "Em preparação"))
     }
 
     @Test
     fun should_map_order_ready_status_to_label() {
         given(order.status).willReturn(OrderPlaced.Status.READY)
 
-        Truth.assertThat(order.toStatusLabel(null)).isEqualTo("Préparée")
+        Truth.assertThat(order.toStatusLabel(null)).isIn(listOf("Préparée", "Preparada"))
     }
 
     @Test
     fun should_map_order_in_delivery_status_to_label() {
         given(order.status).willReturn(OrderPlaced.Status.IN_DELIVERY)
 
-        Truth.assertThat(order.toStatusLabel(null)).isEqualTo("En livraison")
+        Truth.assertThat(order.toStatusLabel(null)).isIn(listOf("En livraison", "Em distribuição"))
     }
 
     @Test
     fun should_map_order_delivered_status_to_label() {
         given(order.status).willReturn(OrderPlaced.Status.DELIVERED)
 
-        Truth.assertThat(order.toStatusLabel(null)).isEqualTo("Livrée")
+        Truth.assertThat(order.toStatusLabel(null)).isIn(listOf("Livrée", "Entregue"))
     }
 
     @Test
     fun should_map_order_denied_status_to_label() {
         given(order.status).willReturn(OrderPlaced.Status.DENIED)
 
-        Truth.assertThat(order.toStatusLabel(null)).isEqualTo("Refusée")
+        Truth.assertThat(order.toStatusLabel(null)).isIn(listOf("Refusée", "Recusada"))
     }
 
     @Test
     fun should_map_order_canceled_status_to_label() {
         given(order.status).willReturn(OrderPlaced.Status.CANCELED)
 
-        Truth.assertThat(order.toStatusLabel(null)).isEqualTo("Annulée")
+        Truth.assertThat(order.toStatusLabel(null)).isIn(listOf("Annulée", "Cancelada"))
     }
 
     @Test
     fun should_map_order_contact_store_status_to_label() {
         given(order.status).willReturn(OrderPlaced.Status.CONTACT_STORE)
 
-        Truth.assertThat(order.toStatusLabel(null)).isEqualTo("Contactez votre magasin")
+        Truth.assertThat(order.toStatusLabel(null))
+            .isIn(listOf("Contactez votre magasin", "Contacte a sua loja"))
     }
 
     @Test

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.shared.dialog
 
 import android.os.Build
 import com.google.common.truth.Truth
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.BenefitType
@@ -83,7 +84,8 @@ class QuantityContentTest {
             stock = 12,
             benefits = emptyList()
         )
-        val footerMsg = "Plus que 12 disponibles"
+        val footerMsg =
+            if (BuildConfig.FLAVOR == "pt") "Apenas 12 disponíveis" else "Plus que 12 disponibles"
         val list = quantityContent.getItems(product, locale, offerId = null)
         Truth.assertThat(list.size).isEqualTo(14)
         Truth.assertThat(list.last().label).isEqualTo(footerMsg)
@@ -139,6 +141,7 @@ class QuantityContentTest {
     fun should_last_item_be_benefit_message() {
         // Given
         val expected = "Promotion limitée à 3 produits"
+        val expectedPt = "Promoção limitada a 3 produtos"
         val discount = ImmediateReduction(
             BenefitType.PERCENTAGE,
             50.0,
@@ -154,7 +157,7 @@ class QuantityContentTest {
         // When
         val list = quantityContent.getItems(product, locale, offerId = null)
         // Then
-        Truth.assertThat(list.last().label).isEqualTo(expected)
+        Truth.assertThat(list.last().label).isIn(listOf(expected, expectedPt))
     }
 }
 

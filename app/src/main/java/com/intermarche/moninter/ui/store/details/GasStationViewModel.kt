@@ -16,6 +16,7 @@ import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.countryLocale
 import java.text.SimpleDateFormat
+import java.util.Locale
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -23,7 +24,8 @@ import kotlinx.coroutines.launch
 class GasStationViewModel(
     private val store: Store,
     private val gasStationUseCase: GasStationUseCase,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    private val locale: Locale = countryLocale
 ) : ViewModel() {
     val isShown = ObservableBoolean(false)
     val isOpen247 = ObservableBoolean(false)
@@ -47,7 +49,7 @@ class GasStationViewModel(
             gasStationUseCase.getPrices(store)
                 .map {
                     it.lastPriceUpdate?.let { date ->
-                        val formatter = SimpleDateFormat("d MMMM yyyy", countryLocale)
+                        val formatter = SimpleDateFormat("d MMMM yyyy", locale)
                         updateDate.set(formatter.format(date))
                     }
                     it

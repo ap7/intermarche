@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.product.search
 
 import android.content.SharedPreferences
 import com.google.common.truth.Truth
+import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.product.search.FilterType
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
@@ -196,6 +197,13 @@ class MappingTest {
         val data = Data()
 
         // Then
-        Truth.assertThat(data.domain.query.toJson()).isEqualTo(data.json.queryMkpON)
+        Truth.assertThat(
+            data.domain.query.toJson(
+                catalogTypes = listOf(
+                    CatalogType.PDV,
+                    CatalogType.MKP
+                )
+            )
+        ).isEqualTo(data.json.queryMkpON)
     }
 }

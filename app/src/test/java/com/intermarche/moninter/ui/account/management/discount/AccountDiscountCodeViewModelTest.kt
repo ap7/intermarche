@@ -53,8 +53,18 @@ class AccountDiscountCodeViewModelTest {
         val appPeriod = viewModel.getApplicationPeriod(context)
 
         // Then
-        assertThat(title).isEqualTo("5 € de remise immédiate à partir de 70 € d'achat")
-        assertThat(appPeriod).isEqualTo("du 01/01/2019 au 02/01/2019")
+        assertThat(title).isIn(
+            listOf(
+                "5 € de remise immédiate à partir de 70 € d'achat",
+                "5 € de desconto imediato a partir de 70 € em compras"
+            )
+        )
+        assertThat(appPeriod).isIn(
+            listOf(
+                "du 01/01/2019 au 02/01/2019",
+                "de 01/01/2019 a 02/01/2019"
+            )
+        )
     }
 
     @Test
@@ -82,7 +92,7 @@ class AccountDiscountCodeViewModelTest {
         val appPeriod = viewModel.getApplicationPeriod(context)
 
         // Then
-        assertThat(title).isEqualTo("5 € de remise immédiate")
+        assertThat(title).isIn(listOf("5 € de remise immédiate", "5 € de desconto imediato"))
         assertThat(appPeriod).isNull()
     }
 
@@ -111,8 +121,18 @@ class AccountDiscountCodeViewModelTest {
         val appPeriod = viewModel.getApplicationPeriod(context)
 
         // Then
-        assertThat(title).isEqualTo("5% de remise immédiate à partir de 10 € d'achat")
-        assertThat(appPeriod).isEqualTo("du 01/01/2019 au 02/01/2019")
+        assertThat(title).isIn(
+            listOf(
+                "5% de remise immédiate à partir de 10 € d'achat",
+                "5% de desconto imediato a partir de 10 € em compras"
+            )
+        )
+        assertThat(appPeriod).isIn(
+            listOf(
+                "du 01/01/2019 au 02/01/2019",
+                "de 01/01/2019 a 02/01/2019"
+            )
+        )
     }
 
     @Test
@@ -143,7 +163,14 @@ class AccountDiscountCodeViewModelTest {
         // Then
         val expectedTitle = "5 € de réduction sous forme de bon d'achat à partir de" +
             " 10 € d'achats sur votre prochaine commande"
-        assertThat(title).isEqualTo(expectedTitle)
-        assertThat(appPeriod).isEqualTo("du 01/01/2019 au 02/01/2019")
+        val exepectedPrTitle =
+            "5 € de desconto sob a forma de vale de compras a partir de 10 € em compras na sua próxima encomenda"
+        assertThat(title).isIn(listOf(expectedTitle, exepectedPrTitle))
+        assertThat(appPeriod).isIn(
+            listOf(
+                "du 01/01/2019 au 02/01/2019",
+                "de 01/01/2019 a 02/01/2019"
+            )
+        )
     }
 }

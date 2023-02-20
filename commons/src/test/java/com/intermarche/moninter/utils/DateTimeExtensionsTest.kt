@@ -77,7 +77,8 @@ class DateTimeExtensionsTest {
     fun testShouldFormatStandardDeliveryDateAsExpected() {
         val date = LocalDateTime.of(2077, 5, 13, 0, 0)
         val result = formatStandardDeliveryDate(date)
-        Truth.assertThat(result).isEqualTo("jeudi 13 mai")
+        Truth.assertThat(result)
+            .isEqualTo(if (BuildConfig.FLAVOR == "fr") "jeudi 13 mai" else "quinta-feira 13 maio")
     }
 
     @Test(expected = DateTimeException::class)

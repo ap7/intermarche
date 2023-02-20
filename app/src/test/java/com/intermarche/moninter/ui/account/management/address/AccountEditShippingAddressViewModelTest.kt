@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.account.Floor
 import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.account.defaultCountry
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressViewModel.Listener
@@ -266,7 +267,7 @@ class AccountEditShippingAddressViewModelTest {
 
         // When
         val validate =
-            viewModel.countryValidator.validate(Country(Country.FRANCE_CODE, "France etc..."), true)
+            viewModel.countryValidator.validate(defaultCountry, true)
 
         // Then
         assertThat(validate.value).isTrue()

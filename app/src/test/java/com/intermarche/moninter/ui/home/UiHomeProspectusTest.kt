@@ -5,6 +5,7 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.utils.BuildConfig
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -41,7 +42,7 @@ class UiHomeProspectusTest {
             homeProspectus = prospectus,
             name = "Les 4 semaines les moins chères de France",
             thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/uploads/catalog/3255/images/3/0.jpg",
-            validity = "Du 16/01 au 21/01",
+            validity = if (BuildConfig.FLAVOR == "fr") "Du 16/01 au 21/01" else "De 16/01 a 21/01",
             catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
             catalogId = 17
         )

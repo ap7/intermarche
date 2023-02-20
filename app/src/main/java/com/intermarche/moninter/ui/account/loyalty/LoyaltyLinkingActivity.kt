@@ -3,7 +3,6 @@ package com.intermarche.moninter.ui.account.loyalty
 import android.app.Activity
 import android.app.DatePickerDialog
 import android.app.DatePickerDialog.OnDateSetListener
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
@@ -227,9 +226,11 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                         alertDialog = showAlertDialog {
                             setTitle(R.string.loyalty_form_error_dialog_unkown_title)
                             setMessage(
-                                if (error is LoyaltyException) this@LoyaltyLinkingActivity.getString(
-                                    error.toMessageRes()
-                                ) else error.toMessage(this@LoyaltyLinkingActivity)
+                                this@LoyaltyLinkingActivity.getString(
+                                    if (error is LoyaltyException)
+                                        error.toMessageRes()
+                                    else error.toMessage()
+                                )
                             )
                             setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
                         }
@@ -315,12 +316,10 @@ fun LoyaltyException.toMessageRes(): Int {
     }
 }
 
-internal fun Throwable.toMessage(context: Context): String {
-    return context.getString(
-        when (this) {
-            is LoyaltyException -> this.toMessageRes()
-            is ServiceUnavailableException -> R.string.loyalty_form_error_dialog_verify_msg_unavailable
-            else -> R.string.loyalty_form_error_dialog_verify_msg
-        }
-    )
+internal fun Throwable.toMessage(): Int {
+    return when (this) {
+        is LoyaltyException -> this.toMessageRes()
+        is ServiceUnavailableException -> R.string.loyalty_form_error_dialog_verify_msg_unavailable
+        else -> R.string.loyalty_form_error_dialog_verify_msg
+    }
 }

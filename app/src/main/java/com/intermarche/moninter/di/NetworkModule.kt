@@ -100,6 +100,17 @@ class NetworkModule {
         const val DATADOME_USER_AGENT = "BLOCKUA"
         const val USER_AGENT_HEADER = "User-Agent"
         const val USER_AGENT_ITM = "itm-android"
+
+        const val RETROFIT_ITM_PROVIDER_NAME = "retrofit_itm"
+        const val RETROFIT_CATALINA_PROVIDER_NAME = "retrofit_catalina"
+        const val RETROFIT_LUCKY_CART_PROVIDER_NAME = "retrofit_luckyCart"
+        const val RETROFIT_LUCKY_CART_GAME_PROVIDER_NAME = "retrofit_luckyCart_game"
+        const val RETROFIT_LUCKY_CART_EVENT_SHOPPER_PROVIDER_NAME = "retrofit_event_shopper"
+        const val RETROFIT_LUCKY_CART_EXPERIENCE_SHOPPER_PROVIDER_NAME =
+            "retrofit_lucky_cart_experience_shoper_provider"
+
+        const val Retrofit_DMP_NAME =
+            "retrofit_dmp_name"
     }
 
     @Provides
@@ -147,6 +158,95 @@ class NetworkModule {
                 agent(DATADOME_USER_AGENT)
             }
         }
+    }
+
+    @Provides
+    @Singleton
+    @Named(RETROFIT_ITM_PROVIDER_NAME)
+    fun provideRetrofitItmApi(
+        urlEnvConfig: UrlEnvConfig,
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory
+    ): Retrofit {
+        return buildRetrofit(okHttpClient, urlEnvConfig.baseUrl, gsonConverterFactory)
+    }
+
+    @Provides
+    @Singleton
+    @Named(RETROFIT_CATALINA_PROVIDER_NAME)
+    fun provideRetrofitCatalinaApi(
+        urlEnvConfig: UrlEnvConfig,
+        okHttpClient: OkHttpClient,
+        gsonConverterFactory: GsonConverterFactory
+    ): Retrofit {
+        return buildRetrofit(okHttpClient, urlEnvConfig.catalinaBaseUrl, gsonConverterFactory)
+    }
+
+    @Provides
+    @Singleton
+    @Named(RETROFIT_LUCKY_CART_PROVIDER_NAME)
+    fun provideLuckyCartRetrofit(
+        @Named("defaultHttpClient") okHttpClient: OkHttpClient,
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory
+    ): Retrofit {
+        return buildRetrofit(okHttpClient, urlEnvConfig.luckyCartBaseUrl, gsonConverterFactory)
+    }
+
+    @Provides
+    @Singleton
+    @Named(RETROFIT_LUCKY_CART_GAME_PROVIDER_NAME)
+    fun provideLuckyCartGameRetrofit(
+        @Named("defaultHttpClient") okHttpClient: OkHttpClient,
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory
+    ): Retrofit {
+        return buildRetrofit(okHttpClient, urlEnvConfig.luckyCartGameUrl, gsonConverterFactory)
+    }
+
+    @Provides
+    @Singleton
+    @Named(RETROFIT_LUCKY_CART_EVENT_SHOPPER_PROVIDER_NAME)
+    fun provideLuckyCartShopperEventRetrofit(
+        @Named("defaultHttpClient") okHttpClient: OkHttpClient,
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory
+    ): Retrofit {
+        return buildRetrofit(
+            okHttpClient,
+            urlEnvConfig.luckyCartShopperEventsUrl,
+            gsonConverterFactory
+        )
+    }
+
+    @Provides
+    @Singleton
+    @Named(RETROFIT_LUCKY_CART_EXPERIENCE_SHOPPER_PROVIDER_NAME)
+    fun provideLuckyCartExperienceShopperRetrofit(
+        @Named("defaultHttpClient") okHttpClient: OkHttpClient,
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory
+    ): Retrofit {
+        return buildRetrofit(
+            okHttpClient,
+            urlEnvConfig.luckyCartShopperExperienceUrl,
+            gsonConverterFactory
+        )
+    }
+
+    @Provides
+    @Singleton
+    @Named(Retrofit_DMP_NAME)
+    fun provideDmpRetrofit(
+        @Named("defaultHttpClient") okHttpClient: OkHttpClient,
+        urlEnvConfig: UrlEnvConfig,
+        gsonConverterFactory: GsonConverterFactory
+    ): Retrofit {
+        return buildRetrofit(
+            okHttpClient,
+            urlEnvConfig.dmpBaseUrl,
+            gsonConverterFactory
+        )
     }
 
     @Provides
@@ -215,8 +315,8 @@ class NetworkModule {
 
     @Provides
     @Singleton
-    @Named("LuckyCartHttpClient")
-    fun provideLuckyCartHttpClient(): OkHttpClient {
+    @Named("defaultHttpClient")
+    fun provideDefaultOkHttpClient(): OkHttpClient {
         return OkHttpClient.Builder()
             .connectTimeout(CONNECTION_TIMEOUT, SECONDS)
             .readTimeout(READ_TIMEOUT, SECONDS)
@@ -270,166 +370,94 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideAccountApi(
-        okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory,
-        urlEnvConfig: UrlEnvConfig
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): AccountApi {
-        return buildRetrofit(
-            okHttpClient = okHttpClient,
-            baseUrl = urlEnvConfig.accountApiBaseUrl,
-            gsonConverterFactory = gsonConverterFactory
-        ).create(AccountApi::class.java)
+        return retrofit.create(AccountApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideAccountIdentityApi(
-        okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory,
-        urlEnvConfig: UrlEnvConfig
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): AccountIdentityApi {
-        return buildRetrofit(
-            okHttpClient = okHttpClient,
-            baseUrl = urlEnvConfig.accountApiBaseUrl,
-            gsonConverterFactory = gsonConverterFactory
-        ).create(AccountIdentityApi::class.java)
+        return retrofit.create(AccountIdentityApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideCustomOffersApi(
-        okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory,
-        urlEnvConfig: UrlEnvConfig
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): CustomOffersApi {
-        return buildRetrofit(
-            okHttpClient = okHttpClient,
-            baseUrl = urlEnvConfig.accountApiBaseUrl,
-            gsonConverterFactory = gsonConverterFactory
-        ).create(CustomOffersApi::class.java)
+        return retrofit.create(CustomOffersApi::class.java)
     }
 
     @Provides
     fun provideCommunityApi(
-        okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory,
-        urlEnvConfig: UrlEnvConfig
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): CommunityApi {
-        return buildRetrofit(
-            okHttpClient = okHttpClient,
-            baseUrl = urlEnvConfig.accountApiBaseUrl,
-            gsonConverterFactory = gsonConverterFactory
-        ).create(CommunityApi::class.java)
+        return retrofit.create(CommunityApi::class.java)
     }
 
     @Provides
     fun provideTicketsApi(
-        okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory,
-        urlEnvConfig: UrlEnvConfig
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): TicketsApi {
-        return buildRetrofit(
-            okHttpClient = okHttpClient,
-            baseUrl = urlEnvConfig.consommateurBaseUrl,
-            gsonConverterFactory = gsonConverterFactory
-        ).create(TicketsApi::class.java)
+        return retrofit.create(TicketsApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideGeolocationApi(
-        okHttpClient: OkHttpClient,
-        urlEnvConfig: UrlEnvConfig,
-        gsonConverterFactory: GsonConverterFactory
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): GeolocationApi {
-        return buildRetrofit(
-            okHttpClient = okHttpClient,
-            baseUrl = urlEnvConfig.geolocationApiBaseUrl,
-            gsonConverterFactory = gsonConverterFactory
-        ).create(GeolocationApi::class.java)
+        return retrofit.create(GeolocationApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideProductApi(
-        okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory,
-        urlEnvConfig: UrlEnvConfig
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): ProductSearchApi {
-        return buildRetrofit(
-            okHttpClient = okHttpClient,
-            baseUrl = urlEnvConfig.productApiBaseUrl,
-            gsonConverterFactory = gsonConverterFactory
-        ).create(ProductSearchApi::class.java)
+        return retrofit.create(ProductSearchApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideStoreApi(
-        okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory,
-        urlEnvConfig: UrlEnvConfig
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): StoreApi {
-        return buildRetrofit(
-            okHttpClient = okHttpClient,
-            baseUrl = urlEnvConfig.storeApiBaseUrl,
-            gsonConverterFactory = gsonConverterFactory
-        ).create(StoreApi::class.java)
+        return retrofit.create(StoreApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideCartApi(
-        okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory,
-        urlEnvConfig: UrlEnvConfig
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): CartApi {
-        return buildRetrofit(
-            okHttpClient = okHttpClient,
-            baseUrl = urlEnvConfig.cartApiBaseUrl,
-            gsonConverterFactory = gsonConverterFactory
-        ).create(CartApi::class.java)
+        return retrofit.create(CartApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideCheckoutTunnelApi(
-        okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory,
-        urlEnvConfig: UrlEnvConfig
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): CheckoutTunnelApi {
-        return buildRetrofit(
-            okHttpClient = okHttpClient,
-            baseUrl = urlEnvConfig.checkoutTunnelApiBaseUrl,
-            gsonConverterFactory = gsonConverterFactory
-        ).create(CheckoutTunnelApi::class.java)
+        return retrofit.create(CheckoutTunnelApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideProductCategoryApi(
-        okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory,
-        urlEnvConfig: UrlEnvConfig
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): ProductCategoryApi {
-        return buildRetrofit(
-            okHttpClient = okHttpClient,
-            baseUrl = urlEnvConfig.productCategoryApiBaseUrl,
-            gsonConverterFactory = gsonConverterFactory
-        ).create(ProductCategoryApi::class.java)
+        return retrofit.create(ProductCategoryApi::class.java)
     }
 
     @Provides
     fun provideLoyaltyApi(
-        okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory,
-        urlEnvConfig: UrlEnvConfig
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): LoyaltyApi {
-        return buildRetrofit(
-            okHttpClient = okHttpClient,
-            baseUrl = urlEnvConfig.loyaltyApiBaseUrl,
-            gsonConverterFactory = gsonConverterFactory
-        ).create(LoyaltyApi::class.java)
+        return retrofit.create(LoyaltyApi::class.java)
     }
 
     @Provides
@@ -449,188 +477,126 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideProspectusWsApi(
-        okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory,
-        urlEnvConfig: UrlEnvConfig
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): ProspectusITMApi {
-        return buildRetrofit(
-            okHttpClient = okHttpClient,
-            baseUrl = urlEnvConfig.prospectusWsApi,
-            gsonConverterFactory = gsonConverterFactory
-        ).create(ProspectusITMApi::class.java)
+        return retrofit.create(ProspectusITMApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideOrdersPlacedApi(
-        okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory,
-        urlEnvConfig: UrlEnvConfig
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): OrdersPlacedApi {
-        return buildRetrofit(
-            okHttpClient = okHttpClient,
-            baseUrl = urlEnvConfig.ordersPlacedApiBaseUrl,
-            gsonConverterFactory = gsonConverterFactory
-        ).create(OrdersPlacedApi::class.java)
+        return retrofit.create(OrdersPlacedApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideMkpSellerContactApi(
-        okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory,
-        urlEnvConfig: UrlEnvConfig
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): MkpSellerContactApi {
-        return buildRetrofit(
-            okHttpClient = okHttpClient,
-            baseUrl = urlEnvConfig.dataLayerUrl,
-            gsonConverterFactory = gsonConverterFactory
-        ).create(MkpSellerContactApi::class.java)
+        return retrofit.create(MkpSellerContactApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideDicountCodeApi(
-        okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory,
-        urlEnvConfig: UrlEnvConfig
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): DiscountCodeApi {
-        return buildRetrofit(
-            okHttpClient = okHttpClient,
-            baseUrl = urlEnvConfig.ordersPlacedApiBaseUrl,
-            gsonConverterFactory = gsonConverterFactory
-        ).create(DiscountCodeApi::class.java)
+        return retrofit.create(DiscountCodeApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideCouponApi(
-        okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory,
-        urlEnvConfig: UrlEnvConfig
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): CouponApi {
-        return buildRetrofit(
-            okHttpClient = okHttpClient,
-            baseUrl = urlEnvConfig.couponApiBaseUrl,
-            gsonConverterFactory = gsonConverterFactory
-        ).create(CouponApi::class.java)
+        return retrofit.create(CouponApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideTermsOfServiceApi(
-        okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory,
-        urlEnvConfig: UrlEnvConfig
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): TermsOfServiceApi {
-        return buildRetrofit(
-            okHttpClient = okHttpClient,
-            baseUrl = urlEnvConfig.termsOfServiceUrl,
-            gsonConverterFactory = gsonConverterFactory
-        ).create(TermsOfServiceApi::class.java)
+        return retrofit.create(TermsOfServiceApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideVoucherApi(
-        okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory,
-        urlEnvConfig: UrlEnvConfig
+        @Named(RETROFIT_CATALINA_PROVIDER_NAME) retrofit: Retrofit
     ): VoucherApi {
-        return buildRetrofit(okHttpClient, urlEnvConfig.catalinaBaseUrl, gsonConverterFactory)
+        return retrofit
             .create(VoucherApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideFavouriteListsApi(
-        okHttpClient: OkHttpClient,
-        urlEnvConfig: UrlEnvConfig,
-        gsonConverterFactory: GsonConverterFactory
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): FavouriteListsApi {
-        return buildRetrofit(okHttpClient, urlEnvConfig.favouriteListsUrl, gsonConverterFactory)
+        return retrofit
             .create(FavouriteListsApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideShopAnimationsApi(
-        okHttpClient: OkHttpClient,
-        gsonConverterFactory: GsonConverterFactory,
-        urlEnvConfig: UrlEnvConfig
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): ShopAnimationsApi {
-        return buildRetrofit(okHttpClient, urlEnvConfig.animationsApiBaseUrl, gsonConverterFactory)
+        return retrofit
             .create(ShopAnimationsApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideSavApi(
-        okHttpClient: OkHttpClient,
-        urlEnvConfig: UrlEnvConfig,
-        gsonConverterFactory: GsonConverterFactory
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): SavApi {
-        return buildRetrofit(okHttpClient, urlEnvConfig.accountApiBaseUrl, gsonConverterFactory)
+        return retrofit
             .create(SavApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideDataLayerApi(
-        okHttpClient: OkHttpClient,
-        urlEnvConfig: UrlEnvConfig,
-        gsonConverterFactory: GsonConverterFactory
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): DataLayerApi {
-        return buildRetrofit(okHttpClient, urlEnvConfig.dataLayerUrl, gsonConverterFactory)
+        return retrofit
             .create(DataLayerApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideLuckyCartApi(
-        @Named("LuckyCartHttpClient") okHttpClient: OkHttpClient,
-        urlEnvConfig: UrlEnvConfig,
-        gsonConverterFactory: GsonConverterFactory
+        @Named(RETROFIT_LUCKY_CART_PROVIDER_NAME) retrofit: Retrofit
     ): LuckyCartApi {
-        return buildRetrofit(okHttpClient, urlEnvConfig.luckyCartBaseUrl, gsonConverterFactory)
+        return retrofit
             .create(LuckyCartApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideLuckyCartGameApi(
-        @Named("LuckyCartHttpClient") okHttpClient: OkHttpClient,
-        urlEnvConfig: UrlEnvConfig,
-        gsonConverterFactory: GsonConverterFactory
+        @Named(RETROFIT_LUCKY_CART_GAME_PROVIDER_NAME) retrofit: Retrofit
     ): LuckyCartGameApi {
-        return buildRetrofit(okHttpClient, urlEnvConfig.luckyCartGameUrl, gsonConverterFactory)
+        return retrofit
             .create(LuckyCartGameApi::class.java)
     }
 
     @Provides
     fun provideLuckyCartShopperEventsApi(
-        @Named("LuckyCartHttpClient") okHttpClient: OkHttpClient,
-        urlEnvConfig: UrlEnvConfig,
-        gsonConverterFactory: GsonConverterFactory
+        @Named(RETROFIT_LUCKY_CART_EVENT_SHOPPER_PROVIDER_NAME) retrofit: Retrofit
     ): LuckyCartShopperEventsApi {
-        return buildRetrofit(
-            okHttpClient,
-            urlEnvConfig.luckyCartShopperEventsUrl,
-            gsonConverterFactory
-        ).create(LuckyCartShopperEventsApi::class.java)
+        return retrofit.create(LuckyCartShopperEventsApi::class.java)
     }
 
     @Provides
     fun provideLuckyCartShopperExperienceApi(
-        @Named("LuckyCartHttpClient") okHttpClient: OkHttpClient,
-        urlEnvConfig: UrlEnvConfig,
-        gsonConverterFactory: GsonConverterFactory
+        @Named(RETROFIT_LUCKY_CART_EXPERIENCE_SHOPPER_PROVIDER_NAME) retrofit: Retrofit
     ): LuckyCartShopperExperienceApi {
-        return buildRetrofit(
-            okHttpClient,
-            urlEnvConfig.luckyCartShopperExperienceUrl,
-            gsonConverterFactory
-        ).create(LuckyCartShopperExperienceApi::class.java)
+        return retrofit.create(LuckyCartShopperExperienceApi::class.java)
     }
 
     @Provides
@@ -650,29 +616,17 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideSmartConsoPreferencesApi(
-        okHttpClient: OkHttpClient,
-        urlEnvConfig: UrlEnvConfig,
-        gsonConverterFactory: GsonConverterFactory
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): SmartConsoPreferencesApi {
-        return buildRetrofit(
-            okHttpClient,
-            urlEnvConfig.smartConsoPrefrencesUrl,
-            gsonConverterFactory
-        ).create(SmartConsoPreferencesApi::class.java)
+        return retrofit.create(SmartConsoPreferencesApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideBilanConsoApi(
-        okHttpClient: OkHttpClient,
-        urlEnvConfig: UrlEnvConfig,
-        gsonConverterFactory: GsonConverterFactory
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): BilanConsoApi {
-        return buildRetrofit(
-            okHttpClient,
-            urlEnvConfig.consommateurBaseUrl,
-            gsonConverterFactory
-        ).create(BilanConsoApi::class.java)
+        return retrofit.create(BilanConsoApi::class.java)
     }
 
     @Provides
@@ -698,44 +652,36 @@ class NetworkModule {
     @Provides
     @Singleton
     fun providePaymentApi(
-        okHttpClient: OkHttpClient,
-        urlEnvConfig: UrlEnvConfig,
-        gsonConverterFactory: GsonConverterFactory
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): PaymentApi {
-        return buildRetrofit(okHttpClient, urlEnvConfig.paymentBaseUrl, gsonConverterFactory)
+        return retrofit
             .create(PaymentApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideAppVersionStatusApi(
-        okHttpClient: OkHttpClient,
-        urlEnvConfig: UrlEnvConfig,
-        gsonConverterFactory: GsonConverterFactory
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): VersionStatusApi {
-        return buildRetrofit(okHttpClient, urlEnvConfig.appVersionBaseUrl, gsonConverterFactory)
+        return retrofit
             .create(VersionStatusApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideGasStationApi(
-        okHttpClient: OkHttpClient,
-        urlEnvConfig: UrlEnvConfig,
-        gsonConverterFactory: GsonConverterFactory
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): GasStationApi {
-        return buildRetrofit(okHttpClient, urlEnvConfig.gasStationBaseUrl, gsonConverterFactory)
+        return retrofit
             .create(GasStationApi::class.java)
     }
 
     @Provides
     @Singleton
     fun provideDmpApi(
-        urlEnvConfig: UrlEnvConfig,
-        gsonConverterFactory: GsonConverterFactory,
-        okHttpClient: OkHttpClient
+        @Named(Retrofit_DMP_NAME) retrofit: Retrofit
     ): DmpApi {
-        return buildRetrofit(okHttpClient, urlEnvConfig.dmpBaseUrl, gsonConverterFactory)
+        return retrofit
             .create(DmpApi::class.java)
     }
 
@@ -777,41 +723,23 @@ class NetworkModule {
     @Provides
     @Singleton
     fun provideMkpSellerApi(
-        okHttpClient: OkHttpClient,
-        urlEnvConfig: UrlEnvConfig,
-        gsonConverterFactory: GsonConverterFactory
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): MkpSellerInfoApi {
-        return buildRetrofit(
-            okHttpClient,
-            urlEnvConfig.mkpSellerBaseUrl,
-            gsonConverterFactory = gsonConverterFactory
-        ).create(MkpSellerInfoApi::class.java)
+        return retrofit.create(MkpSellerInfoApi::class.java)
     }
 
     @Provides
     fun provideMkpSellerRatingApi(
-        okHttpClient: OkHttpClient,
-        urlEnvConfig: UrlEnvConfig,
-        gsonConverterFactory: GsonConverterFactory
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): MkpSellerRatingApi {
-        return buildRetrofit(
-            okHttpClient,
-            urlEnvConfig.mkpSellerRatingBaseUrl,
-            gsonConverterFactory
-        ).create(MkpSellerRatingApi::class.java)
+        return retrofit.create(MkpSellerRatingApi::class.java)
     }
 
     @Provides
     fun provideMkpSellerProductApi(
-        okHttpClient: OkHttpClient,
-        urlEnvConfig: UrlEnvConfig,
-        gsonConverterFactory: GsonConverterFactory
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): MkpSellerProductApi {
-        return buildRetrofit(
-            okHttpClient,
-            urlEnvConfig.productApiBaseUrl,
-            gsonConverterFactory
-        ).create(MkpSellerProductApi::class.java)
+        return retrofit.create(MkpSellerProductApi::class.java)
     }
 
     @Provides

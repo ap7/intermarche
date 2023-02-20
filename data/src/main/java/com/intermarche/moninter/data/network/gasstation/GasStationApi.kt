@@ -4,6 +4,6 @@ import retrofit2.http.GET
 import retrofit2.http.Path
 
 interface GasStationApi {
-    @GET("v1/gas_stations/{storeId}/prices")
+    @GET("gasstation/v1/gas_stations/{storeId}/prices")
     suspend fun getPrices(@Path("storeId") storeId: String): GasStationPricesJson
 }

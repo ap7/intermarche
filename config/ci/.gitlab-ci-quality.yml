@@ -41,7 +41,8 @@ debug_tests_pt:
     - .build_cache_pull
   script:
     - |
-      ./gradlew clean testFrDebugUnitTest testPtDebugUnitTest
+      ./gradlew clean testFrDebugUnitTest 
+      ./gradlew clean testPtDebugUnitTest 
       ./gradlew totalCoverage
     - ls -R | grep test-results
   coverage: '/Code coverage:.*?([0-9]{1,2}.?[0-9]{1,20}) %/'

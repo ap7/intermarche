@@ -17,6 +17,7 @@ import com.intermarche.moninter.ui.store.Data
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import java.util.Date
+import java.util.Locale
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -173,7 +174,7 @@ class GasStationViewModelTest {
         given(gasStationUseCase.getPrices(any())).willReturn(Result.success(Data().gasPrices))
 
         // When
-        viewModel = GasStationViewModel(store, gasStationUseCase, backgroundDisptacher)
+        viewModel = GasStationViewModel(store, gasStationUseCase, backgroundDisptacher, Locale.FRANCE)
 
         // Then
         assertEquals("5 septembre 2020", viewModel.updateDate.get())

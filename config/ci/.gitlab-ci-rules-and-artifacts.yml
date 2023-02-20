@@ -17,7 +17,7 @@
   rules:
     - if: $CI_COMMIT_MESSAGE =~ /-draft$/
       when: never
-    - if: $CI_COMMIT_BRANCH =~ /^pt.*/
+    - if: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME =~ /^pt.*/
       when: never
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
@@ -25,7 +25,7 @@
   rules:
     - if: $CI_COMMIT_MESSAGE =~ /-draft$/
       when: never
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_COMMIT_BRANCH =~ /^pt.*/
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME =~ /^pt.*/
 
 
 .rules_fr_auto:

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.order
 
 import android.os.Build
 import com.google.common.truth.Truth
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.order.OrderPlaced
@@ -38,15 +39,18 @@ class OrderViewManagerTest {
         val expected = UiOrderDetailsRecap(
             data.domain.orders[0],
             orderNumber = "orderNumber",
-            statusLabel = "Confirmée",
+            statusLabel = if (BuildConfig.FLAVOR == "fr") "Confirmée" else "Confirmada",
             statusColorRes = resources.getColor(com.intermarche.moninter.design_system.R.color.warning_color),
-            pickUpDateTime = "Lundi 06/03/2017 à 10:00",
+            pickUpDateTime = if (BuildConfig.FLAVOR == "fr")
+                "Lundi 06/03/2017 à 10:00" else "Lundi 06/03/2017 às 10:00",
             accessModeLabel = "Drive",
             accessModeImageRes = R.drawable.ic_drive,
             storeLabel = "Express Bastille",
             storeAddress = "34 rue du chemin pourpre, 75011 Bastille",
-            paymentLabel = "Paiement à la borne",
-            cartDetails = "10 produits - 35,95 €",
+            paymentLabel = if (BuildConfig.FLAVOR == "fr")
+                "Paiement à la borne" else "Pagamento no terminal",
+            cartDetails = if (BuildConfig.FLAVOR == "fr")
+                "10 produits - 35,95 €" else "10 produtos - 35,95 €",
             shouldShowCancellationStatus = true,
             isCancelable = false,
             canHaveEventReminder = true,

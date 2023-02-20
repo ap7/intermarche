@@ -4,6 +4,7 @@ import android.content.res.Resources
 import android.os.Build
 import android.util.SparseArray
 import com.google.common.truth.Truth
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.ui.shared.views.benefit.Data
@@ -53,11 +54,12 @@ class BenefitQuantityContentTest {
     fun should_have_bundle_discount_labels() {
         // Given
         val expected = SparseArray<QuantityContent.Item.Benefit>()
-        expected.put(3, QuantityContent.Item.Benefit("2,50 €\nDE REMISE"))
-        expected.put(6, QuantityContent.Item.Benefit("5 €\nDE REMISE"))
-        expected.put(9, QuantityContent.Item.Benefit("7,50 €\nDE REMISE"))
-        expected.put(12, QuantityContent.Item.Benefit("10 €\nDE REMISE"))
-        expected.put(15, QuantityContent.Item.Benefit("12,50 €\nDE REMISE"))
+        val discountText = if (BuildConfig.FLAVOR == "fr") "DE REMISE" else "DE DESCONTO"
+        expected.put(3, QuantityContent.Item.Benefit("2,50 €\n$discountText"))
+        expected.put(6, QuantityContent.Item.Benefit("5 €\n$discountText"))
+        expected.put(9, QuantityContent.Item.Benefit("7,50 €\n$discountText"))
+        expected.put(12, QuantityContent.Item.Benefit("10 €\n$discountText"))
+        expected.put(15, QuantityContent.Item.Benefit("12,50 €\n$discountText"))
         val benefit = data.domain.bundleDiscount.copy(
             amount = 2.5,
             bundleSize = 3,

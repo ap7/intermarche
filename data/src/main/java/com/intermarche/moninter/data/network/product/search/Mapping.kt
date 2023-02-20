@@ -2,13 +2,16 @@ package com.intermarche.moninter.data.network.product.search
 
 import com.intermarche.moninter.data.network.product.toProducts
 import com.intermarche.moninter.domain.cart.CatalogType
+import com.intermarche.moninter.domain.cart.defaultCatalogType
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.search.FilterType
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.utils.BuildConfig
 
-internal fun Query.toJson(isList: Boolean = false) = ProductSearchRequestJson(
+internal fun Query.toJson(
+    isList: Boolean = false,
+    catalogTypes: List<CatalogType> = defaultCatalogType
+) = ProductSearchRequestJson(
     keyword = if (isList) null else text,
     filters = filters.map { it.toJson() },
     sortCriteria = sortCriteria.toJson(),
@@ -16,14 +19,13 @@ internal fun Query.toJson(isList: Boolean = false) = ProductSearchRequestJson(
     page = pageIndex,
     pageSize = pageSize,
     category = if (isList) null else categoryId,
-    catalog = mapCatalog(isList)
+    catalog = mapCatalog(isList, catalogTypes)
 )
 
-fun Query.mapCatalog(isList: Boolean = false): List<String>? {
+private fun Query.mapCatalog(isList: Boolean = false, catalogTypes: List<CatalogType>): List<String>? {
     return if (isList) null
     else {
-        if (BuildConfig.FLAVOR == "pt") listOf(CatalogType.PDV.name)
-        else catalogType.map { it.name }
+        catalogTypes.map { it.name }
     }
 }
 
@@ -99,12 +101,13 @@ fun ProductSearchFilterJson.toFilter(): Query.Filter? {
     return if (type != null) Query.Filter(id.toString(), type, name, productCount) else null
 }
 
-fun List<String>.itmIdsToRetrieveByIdsRequestJson(): RetrieveByIdsRequestJson = RetrieveByIdsRequestJson(
-    items = map {
-        RetrieveByIdsRequestJson.ProductItemJson(
-            id = it,
-            parentId = null,
-            catalog = CatalogType.PDV.name
-        )
-    }
-)
+fun List<String>.itmIdsToRetrieveByIdsRequestJson(): RetrieveByIdsRequestJson =
+    RetrieveByIdsRequestJson(
+        items = map {
+            RetrieveByIdsRequestJson.ProductItemJson(
+                id = it,
+                parentId = null,
+                catalog = CatalogType.PDV.name
+            )
+        }
+    )

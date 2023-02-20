@@ -13,10 +13,10 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 
 interface FavouriteListsApi {
-    @GET("{rcId}/listes_courses")
+    @GET("consommateur/v1/consommateurs/{rcId}/listes_courses")
     fun getShoppingList(@Path("rcId") rcId: String): Single<ShoppingListJson>
 
-    @POST("{rcId}/listes_courses/{listId}")
+    @POST("consommateur/v1/consommateurs/{rcId}/listes_courses/{listId}")
     fun getShoppingListDetails(
         @Path("rcId") rcId: String,
         @Path("listId") listId: String,
@@ -24,7 +24,7 @@ interface FavouriteListsApi {
         @Body body: ProductSearchRequestJson
     ): Single<ShopJson.CategoryJson>
 
-    @PATCH("{rcId}/listes_courses/{listId}/produits")
+    @PATCH("consommateur/v1/consommateurs/{rcId}/listes_courses/{listId}/produits")
     fun updateShoppingListProducts(
         @Path("rcId") rcId: String,
         @Path("listId") listId: String,
@@ -32,20 +32,20 @@ interface FavouriteListsApi {
         @Body request: ProductListRequestJson
     ): Completable
 
-    @POST("{rcId}/listes_courses")
+    @POST("consommateur/v1/consommateurs/{rcId}/listes_courses")
     fun createNewShoppingList(
         @Path("rcId") rcId: String,
         @Body request: NameShoppingListRequestJson
     ): Single<ShoppingListItemJson>
 
-    @PATCH("{rcId}/listes_courses/{listId}")
+    @PATCH("consommateur/v1/consommateurs/{rcId}/listes_courses/{listId}")
     fun updateShoppingListName(
         @Path("rcId") rcId: String,
         @Path("listId") listId: String,
         @Body request: NameShoppingListRequestJson
     ): Completable
 
-    @DELETE("{rcId}/listes_courses/{listId}")
+    @DELETE("consommateur/v1/consommateurs/{rcId}/listes_courses/{listId}")
     fun deleteShoppingList(
         @Path("rcId") rcId: String,
         @Path("listId") listId: String

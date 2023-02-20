@@ -52,6 +52,7 @@ import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import java.util.Locale
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -101,7 +102,8 @@ class LoyaltyViewModel(
     private val stickersUseCase: StickersUseCase,
     private val storesManager: UserStoresManager,
     private val paramsUseCase: RemoteParamsUseCase,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    private val local: Locale = countryLocale
 ) : LoyaltyInfoViewModel(), DefaultLifecycleObserver {
     companion object {
         const val DEFAULT_VALUE_NUMBER_VISIT_TO_BONUS = 4
@@ -354,7 +356,7 @@ class LoyaltyViewModel(
         )
         _nbVisits.value = info.visitsInProgress
         nbVisitsForBonus.set(info.minVisitsForBonus)
-        updateDate.set(info.dateTime.toLocalDate().formatToSimpleDate())
+        updateDate.set(info.dateTime.toLocalDate().formatToSimpleDate(local))
         updateTime.set(TimeFormatter.format(info.dateTime))
         cardNumber.set(info.loyaltyNumber)
 

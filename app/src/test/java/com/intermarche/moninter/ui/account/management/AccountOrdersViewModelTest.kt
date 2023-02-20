@@ -122,15 +122,15 @@ class AccountOrdersViewModelTest {
         assertThat((viewModel.ordersViewModel[0] as ListHeaderViewModel).title)
             .isEqualTo(R.string.account_orders_ongoing)
         assertThat((viewModel.ordersViewModel[1] as AccountOrderViewModel).orderStatus)
-            .isEqualTo("Préparée")
+            .isIn(listOf("Préparée", "Preparada"))
         assertThat((viewModel.ordersViewModel[2] as AccountOrderViewModel).orderStatus)
-            .isEqualTo("Préparée")
+            .isIn(listOf("Préparée", "Preparada"))
 
         assertThat(viewModel.ordersViewModel[3]).isInstanceOf(ListHeaderViewModel::class.java)
         assertThat((viewModel.ordersViewModel[3] as ListHeaderViewModel).title)
             .isEqualTo(R.string.account_orders_history)
         assertThat((viewModel.ordersViewModel[4] as AccountOrderViewModel).orderStatus)
-            .isEqualTo("Livrée")
+            .isIn(listOf("Livrée", "Entregue"))
 
         assertThat(viewModel.emptyStateViewModel.get()).isNull()
     }

@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.store.delivery.Fee.Type.PREPARATION
 import com.intermarche.moninter.domain.store.delivery.Fee.Type.VOLUME
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.utils.BuildConfig
 import com.intermarche.moninter.utils.mock
 import java.util.Locale
 import org.junit.Before
@@ -47,7 +48,7 @@ class UiFeeTest {
     @Test
     fun should_amount_be_free() {
         Truth.assertThat(Amount(2.2, isFree = true).toLabel(androidResources, locale = locale))
-            .isEqualTo("Offerts")
+            .isEqualTo(if (BuildConfig.FLAVOR == "fr") "Offerts" else "Oferecidos")
     }
 
     @Test
@@ -88,7 +89,7 @@ class UiFeeTest {
     fun should_be_delivery_fee() {
         // Given
         val fee = Fee(DELIVERY, Amount(1.0))
-        val expected = UiFee("Livraison", "+1,00 €")
+        val expected = UiFee(if (BuildConfig.FLAVOR == "fr") "Livraison" else "Entrega", "+1,00 €")
         // Then
         Truth.assertThat(fee.toUiFee(androidResources, locale)).isEqualTo(expected)
     }
@@ -102,8 +103,13 @@ class UiFeeTest {
             "+1,00 €",
             "Parce que plus une commande est lourde, plus on met de temps à la livrer."
         )
+        val expectedPt = UiFee(
+            "Líquidos pesados",
+            "+1,00 €",
+            "Porque quanto mais pesada é uma encomenda, mais tempo levamos a entregá-la."
+        )
         // Then
-        Truth.assertThat(fee.toUiFee(androidResources, locale)).isEqualTo(expected)
+        Truth.assertThat(fee.toUiFee(androidResources, locale)).isIn(listOf(expected, expectedPt))
     }
 
     @Test
@@ -111,8 +117,9 @@ class UiFeeTest {
         // Given
         val fee = Fee(PREPARATION, Amount(1.0, isFree = true))
         val expected = UiFee("Préparation", "Offerts")
+        val expectedPt = UiFee("Preparação", "Oferecidos")
         // Then
-        Truth.assertThat(fee.toUiFee(androidResources, locale)).isEqualTo(expected)
+        Truth.assertThat(fee.toUiFee(androidResources, locale)).isIn(listOf(expected, expectedPt))
     }
 
     @Test
@@ -124,8 +131,13 @@ class UiFeeTest {
             "+1,00 €",
             "Parce que nos livreurs sont à la hauteur, même sans ascenseur."
         )
+        val expectedPt = UiFee(
+            "Andares",
+            "+1,00 €",
+            "Porque as nossas transportadoras estão à altura, mesmo sem elevador."
+        )
         // Then
-        Truth.assertThat(fee.toUiFee(androidResources, locale)).isEqualTo(expected)
+        Truth.assertThat(fee.toUiFee(androidResources, locale)).isIn(listOf(expected, expectedPt))
     }
 
     @Test
@@ -150,9 +162,11 @@ class UiFeeTest {
     fun should_be_preparation_payment_fee() {
         // Given
         val fee = Fee(PREPARATION, Amount(1.0, isFree = true))
-        val expected = UiPaymentFee(fee.type, "Offerts")
+        val expectedFr = UiPaymentFee(fee.type, "Offerts")
+        val expectedPT = UiPaymentFee(fee.type, "Oferecidos")
         // Then
-        Truth.assertThat(fee.toUiPaymentFee(androidResources, locale)).isEqualTo(expected)
+        Truth.assertThat(fee.toUiPaymentFee(androidResources, locale))
+            .isIn(listOf(expectedFr, expectedPT))
     }
 
     @Test

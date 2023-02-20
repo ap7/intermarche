@@ -102,7 +102,6 @@ class LoyaltyViewModelTest {
     @Before
     fun before() {
         ItmSchedulers.initForTests()
-        Locale.setDefault(Locale.FRANCE)
         val account = mock<Account>()
         FeatureFlippingLocal.init(mockPrefs)
         given(userProfile.getAccount()).willReturn(account)
@@ -136,7 +135,8 @@ class LoyaltyViewModelTest {
             userSession,
             stickersUseCase,
             storesManager,
-            paramsUseCase
+            paramsUseCase,
+            local = Locale.FRANCE
         )
     }
 

@@ -77,14 +77,14 @@
     <string name="account_item_stickers_title">Mes vignettes</string>
     <string name="account_item_score_subtitle">Mes préférences alimentaires</string>
     <string name="account_item_consomieux_subtitle">Suivi personnalisé de ma consommation</string>
-    <string name="account_consomieux_incentive_title">Complétez votre profil ConsoMieux.</string>
+    <string name="account_consomieux_incentive_title">Complétez votre profil Mon alimentation.</string>
     <plurals name="account_consomieux_remaining_steps">
         <item quantity="one">%d étape à compléter</item>
         <item quantity="other">%d étapes à compléter</item>
     </plurals>
     <string name="account_consomieux_incentive_desc">En partageant vos préférences alimentaires, bénéficiez de scores personnalisés et de recommandations sur les produits.</string>
     <string name="account_consomieux_incentive_cta">Renseigner mes préférences.</string>
-    <string name="account_item_score_title">ConsoMieux</string>
+    <string name="account_item_score_title">Mon alimentation</string>
     <string name="account_item_beta_test_title">Bêta test</string>
     <string name="account_item_beta_test_subtitle">Commentaires, questions et tutoriels</string>
     <string name="account_item_meansOfPayment_title">Mes moyens de paiement</string>
@@ -196,9 +196,9 @@
     <string name="preferences_form_communication_title">Nous vous informons que vos communications seront susceptibles d’être personnalisées en fonction de vos achats et des préférences renseignées dans votre compte.</string>
     <string name="preferences_form_get_local_offers">Je souhaite recevoir les offres et conseils de la part d’Intermarché :</string>
     <string name="preferences_form_communication_optout_checkbox_text">Je ne souhaite pas que mes communications soient personnalisées.</string>
-    <string name="preferences_form_communication_optout_description">En cochant cette case, vous refusez que vos communications par courrier, email et sms de la part d’Intermarché soient personnalisées en fonction de vos achats et des préférences renseignées dans votre compte. Si vous avez choisi d’utiliser le service ConsoMieux, vous ne bénéficierez plus de la personnalisation inhérente à celui-ci dans vos communications.</string>
+    <string name="preferences_form_communication_optout_description">En cochant cette case, vous refusez que vos communications par courrier, email et sms de la part d’Intermarché soient personnalisées en fonction de vos achats et des préférences renseignées dans votre compte. Si vous avez choisi d’utiliser le service Mon alimentation, vous ne bénéficierez plus de la personnalisation inhérente à celui-ci dans vos communications.</string>
     <string name="preferences_form_navigation_optout_checkbox_text">Je ne souhaite pas que ma navigation digitale soit personnalisée.</string>
-    <string name="preferences_form_navigation_optout_description">En cochant cette case, vous refusez que votre navigation sur le site internet Intermarché ou l’application mobile Intermarché soit personnalisée en fonction de vos achats et des préférences renseignées dans votre compte. Toutefois, si vous avez choisi d’utiliser le service ConsoMieux, vous continuerez à bénéficier de la personnalisation inhérente à celui-ci sur le site internet et l’application mobile Intermarché.</string>
+    <string name="preferences_form_navigation_optout_description">En cochant cette case, vous refusez que votre navigation sur le site internet Intermarché ou l’application mobile Intermarché soit personnalisée en fonction de vos achats et des préférences renseignées dans votre compte. Toutefois, si vous avez choisi d’utiliser le service Mon alimentation, vous continuerez à bénéficier de la personnalisation inhérente à celui-ci sur le site internet et l’application mobile Intermarché.</string>
     <string name="preferences_form_pub_optout_checkbox_text">Je ne souhaite pas que mes données déclaratives soient utilisées à des fins de ciblage publicitaire sur internet.</string>
     <string name="preferences_form_pub_optout_description">En cochant cette case, vous refusez que vos données déclaratives (nom, prénom, adresse, etc.) soient rapprochées d’autres données comportementales issues de votre navigation sur internet (cookies, etc.) pour que Intermarché ou ses partenaires vous adressent des contenus et des publicités personnalisées sur internet.</string>
     <string name="preferences_form_optout_description_content_desc">afficher la description</string>
@@ -1826,7 +1826,7 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="account_dashboard_entry_loyalty_default_desc">Solde de fidélité et bien plus</string>
     <string name="account_dashboard_entry_loyalty_pro_desc">Bons d’achat et codes de réduction</string>
     <string name="account_dashboard_entry_loyalty_desc">Solde de fidélité au %s</string>
-    <string name="account_dashboard_entry_conso_title">CONSOMIEUX</string>
+    <string name="account_dashboard_entry_conso_title">MON ALIMENTATION</string>
     <string name="account_dashboard_entry_conso_default_desc">Suivi personnalisé</string>
     <string name="account_dashboard_entry_conso_desc">€ économisés au %s</string>
     <string name="account_dashboard_entry_time">au %s</string>
@@ -2114,7 +2114,7 @@ en cours</string>
     <string name="new_feature_section_title">Nouveau</string>
 
     <string name="onboarding_update_step1_title">Tout savoir sur ma consommation !</string>
-    <string name="onboarding_update_step1_text">Avec ConsoMieux, personnalisez vos courses et découvrez que Mieux Manger, ça a ses avantages !</string>
+    <string name="onboarding_update_step1_text">Avec Mon alimentation, personnalisez vos courses et découvrez que Mieux Manger, ça a ses avantages !</string>
     <string name="onboarding_update_step1_cta">Je découvre</string>
     <string name="onboarding_update_step1_cta_deeplink">monintermarche://intermarche.com/moncompte/bilanconso</string>
 
@@ -2749,7 +2749,7 @@ en cours</string>
     <string name="smart_progession_text">%1s/%2s questions </string>
     <string name="smart_questionnaire_quitting_title">Êtes-vous sûr de vouloir quitter ?</string>
     <string name="smart_questionnaire_quitting_message">Les 3 premières questions sont nécessaires pour profiter d’un score personnalisé sur les produits.</string>
-    <string name="smart_conso_recap_top_text">Avec ConsoMieux, choisissez les produits qui correspondent le plus à vos attentes. \n\nPour ça, on vous propose de répondre à quelques questions. Elles permettront à Innit, spécialiste indépendant de la nutrition, d’adapter les scores des produits à vos préférences alimentaires.\n\nEt ce n’est pas tout ! En renseignant vos préférences, vous profiterez aussi de recommandations et d’informations personnalisées sur les produits. \n\nComme vos attentes évoluent avec le temps, vous pouvez à tout moment modifier ou compléter vos préférences.</string>
+    <string name="smart_conso_recap_top_text">Avec Mon alimentation, choisissez les produits qui correspondent le plus à vos attentes. \n\nPour ça, on vous propose de répondre à quelques questions. Elles permettront à Innit, spécialiste indépendant de la nutrition, d’adapter les scores des produits à vos préférences alimentaires.\n\nEt ce n’est pas tout ! En renseignant vos préférences, vous profiterez aussi de recommandations et d’informations personnalisées sur les produits. \n\nComme vos attentes évoluent avec le temps, vous pouvez à tout moment modifier ou compléter vos préférences.</string>
     <string name="conset_smart_conso_text">J\'accepte que mes données de préférences alimentaires soient utilisées par Intermarché à des fins de personnalisation de mon expérience client.</string>
     <string name="conset_smart_conso_text_html"><![CDATA[Consultez <font color="#5B8D5E"> <a href="tos"> <b>  les Conditions générales d’utilisation</b></a></font> ainsi que <font color="#5B8D5E"><b><a href="https://www.intermarche.com/informations-legales/donnees-personnelles-et-cookies">la Politique données personnelles et cookies</a></b></font>]]></string>
     <string name="accept">J’accepte</string>
@@ -2779,7 +2779,7 @@ en cours</string>
     <string name="smart_conso_theme">De quoi on parle ?</string>
     <string name="c_est_parti">C’est parti !</string>
     <string name="skip"><u>Passer</u></string>
-    <string name="smart_conso_recap_faq_deeplink"><![CDATA[Vous avez des questions sur ConsoMieux ?\n<b><font color="#EF1033" >Consulter notre FAQ</font></b>]]> </string>
+    <string name="smart_conso_recap_faq_deeplink"><![CDATA[Vous avez des questions sur Mon alimentation ?\n<b><font color="#EF1033" >Consulter notre FAQ</font></b>]]> </string>
     <string name="reset">Reinitialiser</string>
     <string name="faq">Consulter la FAQ</string>
     <string name="scan_history">Historique</string>
@@ -2820,7 +2820,7 @@ en cours</string>
     <string name="questionnaire_completed_title">Toutes vos préférences alimentaires sont prises en compte !​</string>
     <string name="questionnaire_start_title">Renseignez vos préférences alimentaires !</string>
     <string name="questionnaire_end_title">Toutes vos préférences alimentaires sont prises en compte !</string>
-    <string name="questionnaire_fill_incentive">Complétez votre profil ConsoMieux !</string>
+    <string name="questionnaire_fill_incentive">Complétez votre profil Mon alimentation !</string>
     <string name="questionnaire_continue_before_mandatory_title">Continuez à renseigner vos préférences alimentaires !</string>
     <string name="questionnaire_continue_after_mandatory_title">Continuez à renseigner vos préférences alimentaires !</string>
     <string name="questionnaire_continue_title">Continuez à renseigner vos préférences alimentaires !</string>
@@ -2846,8 +2846,8 @@ en cours</string>
     <string name="payment_validation_error_retry">Une erreur est survenue, veuillez réessayer</string>
     <string name="payment_validation_error_drop">Une erreur est survenue</string>
     <string name="usabilla_button_title">Votre avis ?</string>
-    <string name="usabilla_scan_innit_title">Votre avis sur ConsoMieux</string>
-    <string name="usabilla_scan_innit_message">Prenez quelques secondes pour partager votre avis sur ConsoMieux, le service qui vous aide à mieux choisir vos produits.</string>
+    <string name="usabilla_scan_innit_title">Votre avis sur Mon alimentation</string>
+    <string name="usabilla_scan_innit_message">Prenez quelques secondes pour partager votre avis sur Mon alimentation, le service qui vous aide à mieux choisir vos produits.</string>
     <string name="usabilla_scan_innit_later">Plus tard</string>
     <string name="usabilla_scan_innit_okay">Donner mon avis</string>
     <string name="analytics_debug_title">Analytics</string>
@@ -3011,7 +3011,7 @@ en cours</string>
     <string name="cta_change_pdv_force">@string/understood</string>
 
     <!--ConsoMieux Account Entries -->
-    <string name="conso_mieux_description">Avec ConsoMieux, personnalisez vos courses et découvrez que Mieux Manger, ça a ses avantages !</string>
+    <string name="conso_mieux_description">Avec Mon alimentation, personnalisez vos courses et découvrez que Mieux Manger, ça a ses avantages !</string>
     <string name="conso_mieux_prefs">Mes préférences alimentaires</string>
     <string name="conso_mieux_prefs_details">Recommandations et informations personnalisées sur les produits.</string>
     <string name="conso_mieux_savings_card_no_card">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité lors de vos courses en ligne.</string>

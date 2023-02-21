@@ -293,9 +293,6 @@ class AccountConnectedFragment : BaseFragment() {
             {
                 startActivity(AccountActivity.createIntent(activity))
             },
-            {
-                startActivity(AccountActivity.createIntent(activity))
-            },
             BrowserSelector.select(requireContext(), authConfig.browserMatcher)?.packageName
         )
     }

@@ -270,9 +270,6 @@ class AccountConnectedFragmentNew : BaseFragment() {
             {
                 startActivity(AccountActivity.createIntent(activity))
             },
-            {
-                startActivity(AccountActivity.createIntent(activity))
-            },
             BrowserSelector.select(requireContext(), authConfig.browserMatcher)?.packageName
         )
     }
@@ -315,12 +312,11 @@ class AccountConnectedFragmentNew : BaseFragment() {
 }
 
 class CustomTabsLogoutHelper(
-    val activity: FragmentActivity,
+    private val activity: FragmentActivity,
     private val endSessionUrl: String?,
-    val onSuccessCallback: () -> Unit,
-    val onErrorCallback: () -> Unit,
+    private val onFinishCallback: () -> Unit,
     private val browserPackageName: String?,
-    val showOnInit: Boolean = false
+    private val showOnInit: Boolean = false
 ) : DefaultLifecycleObserver {
 
     private lateinit var customTabsServiceConnection: CustomTabsServiceConnection
@@ -364,17 +360,13 @@ class CustomTabsLogoutHelper(
         if (endSessionUrl == null || !customTabsOk) return
 
         val session = customTabsClient.newSession(object : CustomTabsCallback() {
-            var navigationFailed = false
+            var navigationFinished = false
             override fun onNavigationEvent(navigationEvent: Int, extras: Bundle?) {
                 when (navigationEvent) {
-                    NAVIGATION_STARTED -> {
-                        Timber.d("Navigation Started")
-                    }
                     NAVIGATION_FINISHED -> {
-                        Timber.d("Navigation Finished")
+                        navigationFinished = true
                         try {
-                            if (!navigationFailed) onSuccessCallback()
-                            else onErrorCallback()
+                            onFinishCallback()
                         } catch (e: Exception) {
                             CrashlyticsExceptionReporter.reportNotFatalException(
                                 e,
@@ -382,13 +374,17 @@ class CustomTabsLogoutHelper(
                             )
                         }
                     }
-                    NAVIGATION_FAILED -> {
-                        Timber.d("Navigation Failed")
-                        navigationFailed = true
-                    }
-                    NAVIGATION_ABORTED -> {
-                        Timber.d("Navigation Aborted")
-                        navigationFailed = true
+                    TAB_HIDDEN -> {
+                        if (!navigationFinished) {
+                            try {
+                                onFinishCallback()
+                            } catch (e: Exception) {
+                                CrashlyticsExceptionReporter.reportNotFatalException(
+                                    e,
+                                    "${this::class.java.simpleName}.startCustomTabsForLogout()"
+                                )
+                            }
+                        }
                     }
                 }
             }

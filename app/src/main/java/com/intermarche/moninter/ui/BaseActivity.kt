@@ -987,9 +987,6 @@ abstract class BaseActivity(
             {
                 onSignOut()
             },
-            {
-                onSignOut()
-            },
             BrowserSelector.select(this, signOutViewModel.authConfig.browserMatcher)?.packageName,
             true
         )

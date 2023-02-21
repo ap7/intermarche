@@ -40,13 +40,15 @@ class TotalCommandUseCase(
     val sellerCount get() = shoppingCart.getSellerCount()
 
     fun getCartPrice(sellerId: String = ITM_SELLER_ID): Double {
-        return shoppingCart.getCartPrice(sellerId)
+        return checkoutInfosRepository.checkoutData.deliveries.itmDeliveryMethods?.cart?.amount
+            ?.takeIf { sellerId == ITM_SELLER_ID } ?: shoppingCart.getCartPrice(sellerId)
     }
 
     fun Double?.nullIfEqualsZero(): Double? = if (this == 0.0) null else this
 
     fun getProductCount(sellerId: String): Int {
-        return shoppingCart.getItems(sellerId = sellerId).size
+        return checkoutInfosRepository.checkoutData.deliveries.itmDeliveryMethods?.cart?.numberItems
+            ?.takeIf { sellerId == ITM_SELLER_ID } ?: shoppingCart.getItems(sellerId = sellerId).size
     }
 
     @Suppress("NestedBlockDepth", "ComplexMethod")
@@ -55,7 +57,10 @@ class TotalCommandUseCase(
         val total = checkoutData.deliveries.amount + savings
 
         val cashback = - checkoutData.usedLoyalty
-        val discount = - (checkoutData.usedDiscount?.computeImmediateAmount(shoppingCart.totalPriceItm) ?: 0.0)
+        val discount = - (
+            checkoutData.usedDiscount?.computeImmediateAmount(getCartPrice(ITM_SELLER_ID))
+                ?: 0.0
+            )
         val vouchers = - checkoutData.getVouchersAmount()
 
         val shippingCostMKP = checkoutData.pickedPackages.values.flatten().sumOf {

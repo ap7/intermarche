@@ -81,13 +81,16 @@ private fun CartJson.toDomain(metadata: ShoppingCartJson.MetaDataJson?): Cart = 
 
     seller = seller.toDomain(cartType == PDV, cartAmount = amount),
     conflict = metaData?.toCheckoutConflicts(),
-    delivery = delivery?.toDomain(metadata),
+    delivery = delivery?.toDomain(this, metadata),
     volume = volume
 )
 
-private fun DeliveryJson.toDomain(metadata: ShoppingCartJson.MetaDataJson?) = Delivery(
+private fun DeliveryJson.toDomain(
+    cartJson: SynchronizeCartResponseJson.ShoppingCartJson.CartJson,
+    metadata: ShoppingCartJson.MetaDataJson?
+) = Delivery(
     catalog = catalog,
-    timeSlots = timeSlots?.toCheckoutMethods(metadata),
+    timeSlots = timeSlots?.toCheckoutMethods(cartJson, metadata),
     packages = packages?.map { it.toDomain() }
 )
 

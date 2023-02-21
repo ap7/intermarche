@@ -33,6 +33,7 @@ import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
 fun StoreDeliveryJson.toCheckoutMethods(
+    cartJson: SynchronizeCartResponseJson.ShoppingCartJson.CartJson? = null,
     metadata: SynchronizeCartResponseJson.ShoppingCartJson.MetaDataJson? = null
 ): DeliveryMethods {
     return DeliveryMethods(
@@ -45,20 +46,20 @@ fun StoreDeliveryJson.toCheckoutMethods(
             pickup?.let { put(PICKUP, it.toDeliveryMethod(PICKUP, metadata)) }
         }.toMap(),
         shoppingCart = metaData?.invalid?.shoppingCartJson?.toSynchronizedItems(),
-        cart = SynchronizedItems.Cart( // Dummy compatibility value.
+        cart = SynchronizedItems.Cart(
             cartId = null,
             lotProductsList = emptyList(),
             animations = emptyList(),
-            valorization = null,
+            valorization = cartJson?.valorization?.toDomain(),
             items = emptyList(),
             acceptsSubstitution = true,
             cartType = SynchronizedItems.CartType.PDV,
-            amount = 0.0,
-            numberItems = 0,
+            amount = cartJson?.amount ?: 0.0,
+            numberItems = cartJson?.numberItems ?: 0,
             seller = SynchronizedItems.CartSeller(
                 id = ITM_SELLER_ID,
                 name = ITM_SELLER_NAME,
-                amount = 0.0
+                amount = cartJson?.amount ?: 0.0
             ),
             conflict = null,
             delivery = null,

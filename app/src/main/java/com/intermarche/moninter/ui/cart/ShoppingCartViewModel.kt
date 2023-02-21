@@ -254,8 +254,8 @@ class ShoppingCartViewModel(
     ) {
         val animationsViewModel = mapAnimations(filledCart).takeIf { it.hasAnimations }
 
-        val carts = filledCart.carts?.mapIndexed { index, cart ->
-            mapCartUiState(
+        val carts = filledCart.carts?.mapIndexedNotNull { index, cart ->
+            if (cart.items.isEmpty()) null else mapCartUiState(
                 universes = universes,
                 cart = cart,
                 cartNumber = index + 1,

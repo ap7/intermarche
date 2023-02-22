@@ -198,12 +198,12 @@ class MappingTest {
 
         // Then
         Truth.assertThat(
-            data.domain.query.toJson(
-                catalogTypes = listOf(
+            data.domain.query.copy(
+                catalogType = listOf(
                     CatalogType.PDV,
                     CatalogType.MKP
                 )
-            )
+            ).toJson()
         ).isEqualTo(data.json.queryMkpON)
     }
 }

@@ -646,7 +646,7 @@ class SearchViewModelTest {
     @Test
     fun should_searchWithFilter_when_searchQuery_has_filter() {
         // Given
-        val query: Query = Query(text = "query", filters = listOf(QueryFixtures.filter11))
+        val query = Query(text = "query", filters = listOf(QueryFixtures.filter11))
         given(productSearchRepository.getProductByQuery(any(), eq(query), any())).will {
             Single.create<ProductList> { emitter ->
                 emitter.onSuccess(

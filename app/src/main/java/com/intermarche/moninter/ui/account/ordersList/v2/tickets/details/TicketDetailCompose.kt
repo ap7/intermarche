@@ -185,14 +185,13 @@ fun TicketDetailPaidHeader(uiState: TicketDetailUiState) {
                 }
             }
             if (annotatedPdv.text.isNotBlank()) {
-                TextContentMR(labelAnnotatedString = annotatedPdv)
+                TextContentMB(labelAnnotatedString = annotatedPdv)
             }
             if (store.storeCity.isNotBlank()) {
                 TextContentMR(
                     "${store.storeAddress}\n" + "${store.storeZipcode} ${store.storeCity}"
                 )
                 Spacer(modifier = Modifier.height(8.dp))
-                ItmDivider(modifier = Modifier.fillMaxWidth())
             }
         }
     }

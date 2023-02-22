@@ -17,7 +17,7 @@ interface TicketsApi {
         @Body requestJson: TicketsRequestJson
     ): Response<TicketsResponseJson>
 
-    @GET("consommateur/v1/customers/{customerId}/receipts/{transactionId}/transactions")
+    @GET("consommateur/v1/customers/{customerId}/transactions/{transactionId}")
     suspend fun getTicketDetails(
         @Path("customerId") userId: String,
         @Path("transactionId") transactionId: String
@@ -25,7 +25,7 @@ interface TicketsApi {
 
     @Headers("accept:application/pdf")
     @Streaming
-    @GET("consommateur/v1/customers/{customerId}/downloads/{receiptId}/transactions")
+    @GET("consommateur/v1/customers/{customerId}/receipts/{receiptId}")
     suspend fun getReceiptUrl(
         @Path("customerId") userId: String,
         @Path("receiptId") receiptId: String

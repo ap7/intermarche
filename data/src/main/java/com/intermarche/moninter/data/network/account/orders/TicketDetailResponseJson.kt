@@ -36,7 +36,8 @@ fun TicketDetailResponseJson.toDomain() = kotlin.runCatching {
 fun ReceiptDetailJson.toDomain() = kotlin.runCatching {
     TicketDetail(
         receiptId!!,
-        ReceiptType.valueOf(type!!),
+        kotlin.runCatching { type?.let { ReceiptType.valueOf(it) } ?: ReceiptType.UNKNOWN }
+            .getOrNull() ?: ReceiptType.UNKNOWN,
         content,
         fileName!!,
         expirationDate?.toLocalDate(),

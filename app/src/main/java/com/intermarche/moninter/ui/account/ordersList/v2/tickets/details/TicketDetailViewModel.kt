@@ -103,6 +103,7 @@ class TicketsDetailViewModel(
 
     private fun convertTicketDetailToUiState(
         detail: TicketDetail,
+        multipleUnknown: Boolean = false
     ): TicketDetailReceiptUiState {
         val baseUiState = TicketDetailReceiptUiState(
             stringRes(R.string.account_ticket_download_entry_receipt), detail
@@ -139,7 +140,7 @@ class TicketsDetailViewModel(
             }
             ReceiptType.UNKNOWN -> {
                 unKnownTicketNumber++
-                val label = if (unKnownTicketNumber < 2) {
+                val label = if (!multipleUnknown) {
                     stringRes(R.string.account_ticket_download_entry_unknown)
                 } else {
                     stringRes(
@@ -169,9 +170,10 @@ class TicketsDetailViewModel(
             convertTicketDetailToUiState(it)
         }
 
+        val multipleUnknown = tickets.count { detail -> detail.type == ReceiptType.UNKNOWN } > 1
         val convertedTickets = tickets.mapNotNull {
-            if (it.type != headerDetail?.source?.type) {
-                convertTicketDetailToUiState(it)
+            if (it.receiptId != headerDetail?.source?.receiptId) {
+                convertTicketDetailToUiState(it, multipleUnknown)
             } else null
         }
 

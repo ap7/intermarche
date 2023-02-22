@@ -23,6 +23,7 @@ import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.isAvailable
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.cart.decoratePriceBeforeDiscount
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.product.getScoreColor
@@ -205,7 +206,9 @@ fun Product.toCellProductUiState(
         highlightBenefit = highlightBenefit,
         isAddToCartEnabled = isAddToCartEnabled,
         showProspectusMention = showProspectusMention,
-        isSponsored = isSponsored
+        isSponsored = isSponsored,
+        isSimilarProductAllowed = isAddToCartEnabled && marketPlace == null &&
+            FeatureFlippingConfig.isEmerchGlobalEnabled()
     )
 }
 

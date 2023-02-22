@@ -479,6 +479,11 @@
       "name": "Ticket Demat Content",
       "description": "",
       "isEnabled": false
+    },
+    {
+      "id": "emerch_global",
+      "name": "emerch recommendation globale (Portugal off)",
+      "isEnable": true
     }
   ]
 }

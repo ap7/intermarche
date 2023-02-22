@@ -46,7 +46,8 @@ val cellProductFixtureEmpty = CellProductUiState(
     marketPlaceSeller = null,
     marketPlaceDeliveryMinDays = "4",
     collector = null,
-    unitsPerWeight = null
+    unitsPerWeight = null,
+    isSimilarProductAllowed = true
 )
 
 fun CellProductUiState.fixtureBasic() = copy(

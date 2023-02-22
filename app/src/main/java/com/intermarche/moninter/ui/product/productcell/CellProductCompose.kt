@@ -258,7 +258,7 @@ internal fun CellProduct(
                     AlternativeHistoryBlocCompose(model = state, listener = listener)
                 } else {
                     BenefitPrice(state = state, listener = listener)
-                    if (state.isAddToCartEnabled) {
+                    if (state.isSimilarProductAllowed) {
                         SimilarProductCellBlocCompose(
                             modifier = Modifier.fillMaxWidth(),
                             model = state,

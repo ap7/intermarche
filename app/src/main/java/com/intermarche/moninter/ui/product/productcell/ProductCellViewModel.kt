@@ -1,28 +1,13 @@
 package com.intermarche.moninter.ui.product.productcell
 
-import androidx.compose.ui.graphics.Color
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.core.formatQuantity
-import com.intermarche.moninter.core.getUnitsPerWeight
-import com.intermarche.moninter.core.pictosToQuickView
-import com.intermarche.moninter.core.toPricePerUnitLabel
-import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.product.BundleDiscount
-import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.getQuantity
-import com.intermarche.moninter.domain.product.hasBenefit
-import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
-import com.intermarche.moninter.ui.product.getScoreColor
-import com.intermarche.moninter.ui.shared.views.product.formatOrigin
-import com.intermarche.moninter.ui.shared.views.product.getDeliveryLabel
-import com.intermarche.moninter.ui.shared.views.product.getDeliveryMinDays
 import com.intermarche.moninter.utils.PriceFormatter
-import com.intermarche.moninter.utils.countryLocale
 
 class ProductCellViewModel(
     private val product: Product,
@@ -37,6 +22,7 @@ class ProductCellViewModel(
     fun initListener(listenerItem: (CellProductActions, ShoppingCart.Item) -> Unit) {
         this.listenerItem = listenerItem
     }
+
     private val item: ShoppingCart.Item = ShoppingCart.Item(
         product = product,
         quantityIncrementCount = quantity,
@@ -54,54 +40,13 @@ class ProductCellViewModel(
     val state: CellProductUiState
 
     init {
-        with(product) {
-            val pictos = pictosToQuickView()
-
-            state = CellProductUiState(
-                renderingMode = cartRendering,
-                idProduit = idProduit,
-                imageUrl = imageUrl,
-                isAvailable = isAvailable,
-                category = category,
-                volumeLabel = toVolumeLabel(),
-                scoreInnit = getScoreInnit(),
-                scoreColor = getScoreInnit().getScoreColor()?.let { Color(it) },
-                brand = brand,
-                label = label,
-                conditioning = conditioning,
-                productOrigin = productOrigin.formatOrigin(),
-                pictoUrl1 = pictos.getOrNull(0),
-                pictoUrl2 = pictos.getOrNull(1),
-                pictos = pictos,
-                customBanner = customBanner,
-                benefit = benefit,
-                shoppingListAllowed = isShoppingListAllowed(),
-                isMarketPlace = isMarketPlace,
-                hasAlternatives = hasAlternatives ?: false,
-                quantityLabel = buildQuantityLabel(),
-                quantity = quantity,
-                price = if (isAvailable) ProductPriceModel(
-                    hasBenefit = hasBenefit,
-                    price = buildPrice(),
-                    strikeThroughPrice = buildStrikethroughPrice(),
-                    pricePerUnit = toPricePerUnitLabel(countryLocale),
-                    isPriceHighlighted = hasBenefit &&
-                        !(benefit is LoyaltyCardBenefit || benefit is BundleDiscount)
-
-                ) else null,
-                customOffer = false,
-                marketPlaceSeller = marketPlace?.seller?.name,
-                marketPlaceDelivery = getDeliveryLabel(),
-                marketPlaceDeliveryMinDays = getDeliveryMinDays(),
-                collector = collector,
-                unitsPerWeight = getUnitsPerWeight(getQuantity(quantity)),
-                hasComment = false,
-                highlightBenefit = null,
-                isAddToCartEnabled = true,
-                showProspectusMention = false
-            )
-        }
-
+        state = product.toCellProductUiState(
+            cartRendering,
+            buildQuantityLabel(),
+            quantity,
+            price = buildPrice(),
+            strikeThroughPrice = buildStrikethroughPrice()
+        )
         buildOverflowActions()
     }
 

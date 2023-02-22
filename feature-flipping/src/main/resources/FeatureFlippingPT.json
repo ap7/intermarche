@@ -208,7 +208,12 @@
       "id": "poc_emerch",
       "name": "POC E-merch",
       "description": "",
-      "isEnabled": true
+      "isEnabled": false
+    },
+    {
+      "id": "emerch_global",
+      "name": "emerch recommendation globale (Portugal off)",
+      "isEnable": false
     },
     {
       "id": "popup_stock_partiel",

@@ -98,7 +98,7 @@ fun ProductDetailFooterCompose(
             listener = listener
         )
         state?.let {
-            if (it.isAddToCartEnabled) {
+            if (it.isSimilarProductAllowed) {
                 SimilarProductCellBlocCompose(
                     modifier = Modifier.fillMaxWidth(),
                     model = it,

@@ -18,6 +18,7 @@ class UrlEnvConfig private constructor(
     val dmpBaseUrl: String = "https://wamfactory.solution.weborama.fr",
     val xanderApiBaseUrl: String,
     val remoteIncidentDataBaseUrl: String,
+    val baseAuthorizationDomain: String = "intermarche.com"
 ) {
 
     companion object {

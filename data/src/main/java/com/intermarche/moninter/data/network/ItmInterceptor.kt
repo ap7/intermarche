@@ -25,7 +25,7 @@ class ItmInterceptor(
     private val reporter: ExceptionReporter,
     private val onlinePreferences: OnlinePreferences,
     private val uniqueIdGenerator: UniqueIdGenerator,
-    private val authorizationDomain: String = BASE_AUTHORIZATION_DOMAIN
+    private val authorizationDomain: String
 ) : Interceptor {
 
     companion object {
@@ -39,7 +39,6 @@ class ItmInterceptor(
         const val ERROR = "X-Red-Error"
 
         val CODES_NEEDING_REAUTH = arrayOf(401, 403)
-        private const val BASE_AUTHORIZATION_DOMAIN = "intermarche.com"
     }
 
     var trackingHeader: Tracking? = null

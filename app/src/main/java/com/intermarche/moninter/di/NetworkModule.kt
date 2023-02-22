@@ -136,14 +136,16 @@ class NetworkModule {
         tokenProvider: TokenProvider,
         reporter: ExceptionReporter,
         onlinePreferences: OnlinePreferences,
-        uniqueIdGenerator: UniqueIdGenerator
+        uniqueIdGenerator: UniqueIdGenerator,
+        urlEnvConfig: UrlEnvConfig
     ) =
         ItmInterceptor(
             tokenProvider,
             ItmInterceptor.Config(BuildConfig.PLATFORM_ID, BuildConfig.HEADER_VERSION),
             reporter,
             onlinePreferences,
-            uniqueIdGenerator
+            uniqueIdGenerator,
+            urlEnvConfig.baseAuthorizationDomain
         )
 
     @Provides

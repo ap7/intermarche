@@ -15,6 +15,7 @@ class UrlEnvConfig private constructor(
     val dmpBaseUrl: String = STUB_URL,
     val xanderApiBaseUrl: String,
     val remoteIncidentDataBaseUrl: String,
+    val baseAuthorizationDomain: String = "intermarche.pt"
 ) {
 
     companion object {

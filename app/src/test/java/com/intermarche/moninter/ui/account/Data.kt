@@ -130,7 +130,7 @@ object Data {
             isFlat = true,
             isGroundFloor = false,
             building = "Bat G1",
-            country = Country("FRA", "France"),
+            country = Country("FRA", "France Métropolitaine et Corse"),
             mainAddress = "33 rue du chemin vert",
             postBox = "BP 467"
         ),

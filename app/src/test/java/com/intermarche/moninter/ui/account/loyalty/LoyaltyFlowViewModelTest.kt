@@ -93,7 +93,11 @@ class LoyaltyFlowViewModelTest {
         barcodeViewModel =
             BarCodeViewModeSearch(mock(), mock(), mock(), mock())
         verifyLoyaltyCardUseCase = mock()
-        form = FullFormModel("FRA", listOf(Account.Country("FRA", "France")), listOf(), tagManager = mock())
+        form = FullFormModel(
+            "FRA",
+            listOf(Account.Country("FRA", "France Métropolitaine et Corse")),
+            listOf(), tagManager = mock()
+        )
         loyaltyRepository = mock()
         given(userProfile.getAccount()).willReturn(account)
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
@@ -137,7 +141,12 @@ class LoyaltyFlowViewModelTest {
         // Given
         given(onlinePreferences.getAccount()).willReturn(onlineAccount)
         given(onlinePreferences.getLoyaltyStore()).willReturn(store)
-        val formModel = FullFormModel("FRA", listOf(Account.Country("FRA", "France")), listOf(), tagManager = mock())
+        val formModel = FullFormModel(
+            "FRA",
+            listOf(Account.Country("FRA", "France Métropolitaine et Corse")),
+            listOf(Account.Gender(0, "gender")),
+            tagManager = mock()
+        )
         val loyaltyStore = viewModel.observeLoyaltyStore().test()
 
         // When

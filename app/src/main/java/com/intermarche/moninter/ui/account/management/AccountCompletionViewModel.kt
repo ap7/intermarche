@@ -23,14 +23,16 @@ class AccountCompletionViewModel(
                 lastName = account.lastName
                 firstName = account.firstName
                 birthDate = account.birthDate
-                gender = account.gender
+                account.gender?.label?.let {
+                    selectedGender = it
+                }
                 account.address?.let {
                     address = it.address
                     building = it.building
                     sublocality = it.sublocality
                     postCode = it.zipCode
                     city = it.city
-                    country = it.country
+                    countryBindable = it.country.label
                 }
                 email = account.email
                 phone = account.cellPhone ?: account.phone

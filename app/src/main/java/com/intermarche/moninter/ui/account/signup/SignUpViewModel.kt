@@ -67,7 +67,9 @@ class SignUpViewModel(
             onlinePreferences.getAccount()?.let {
                 if (it.type == Account.ProfileType.INCOMPLETE) {
                     withContext(Dispatchers.Main) {
-                        form.gender = it.gender
+                        it.gender?.label?.let {
+                            form.selectedGender = it
+                        }
                         form.email = it.email
                         form.firstName = it.firstName
                         form.lastName = it.lastName
@@ -81,7 +83,7 @@ class SignUpViewModel(
                         form.building = it.address?.building
                         form.sublocality = it.address?.sublocality
                         form.city = it.address?.city
-                        form.country = it.address?.country
+                        form.countryBindable = it.address?.country?.label
                         form.postCode = it.address?.zipCode
                         form.phone = it.phone
                     }

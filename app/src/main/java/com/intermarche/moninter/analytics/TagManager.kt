@@ -2062,6 +2062,14 @@ class TagManager(
         tagEvent(INTERACTION_OPEN_SELLER_RATING_FORM, sellerName)
     }
 
+    fun tagAddressNotFound() {
+        tagEvent("interaction_address_not_found")
+    }
+
+    fun tagValidateAddressRectification() {
+        tagEvent("interaction_validate_address_rectification")
+    }
+
     companion object PDMData {
         const val PDM_FILE_NAME = "tag.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
@@ -2262,6 +2270,9 @@ class TagManager(
         private const val INTERACTION_SEND_MKP_SELLER_RATING_FORM =
             "interaction_send_mkp_seller_rating_form"
         private const val INTERACTION_OPEN_SELLER_RATING_FORM = "interaction_rate_mkp_seller"
+
+        // Tunnel
+        const val SCREEN_ADDRESS_RECTIFICATION = "screen_verification_adresse"
     }
 
     private enum class StoreLocDisplayModes(val value: String) {

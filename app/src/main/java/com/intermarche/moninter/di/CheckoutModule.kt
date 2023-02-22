@@ -391,18 +391,21 @@ class CheckoutModule {
         tagManager = tagManager
     )
 
+    @Suppress("LongParameterList")
     @Provides
     fun provideChooseDeliveryModeViewModelFactory(
         chooseDeliveryUseCase: ChooseDeliveryUseCase,
         checkoutAddressesUseCase: CheckoutAddressesUseCase,
         freeShippingConditionUseCase: FreeShippingConditionUseCase,
         getDeliveriesUseCase: GetDeliveriesUseCase,
-        editShippingAddressUseCase: EditShippingAddressUseCase
+        editShippingAddressUseCase: EditShippingAddressUseCase,
+        tagManager: TagManager
     ) = ChooseDeliveryModeViewModelFactory(
         chooseDeliveryUseCase = chooseDeliveryUseCase,
         checkoutAddressesUseCase = checkoutAddressesUseCase,
         freeShippingConditionUseCase = freeShippingConditionUseCase,
         getDeliveriesUseCase = getDeliveriesUseCase,
         editShippingAddressUseCase = editShippingAddressUseCase,
+        tagManager = tagManager
     )
 }

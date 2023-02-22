@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.checkout.newdelivery.choosedeliverymode
 
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.UnexpectedException
 import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
@@ -22,18 +23,21 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+@Suppress("LongParameterList")
 class ShippingModeViewModel(
     deliveryMethod: DeliveryMethod,
     chooseDeliveryUseCase: ChooseDeliveryUseCase,
     private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
     private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
     editShippingAddressUseCase: EditShippingAddressUseCase,
+    tagManager: TagManager,
     viewModelScope: CoroutineScope,
     backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : DeliveryModeViewModel(deliveryMethod, chooseDeliveryUseCase, viewModelScope) {
 
     val rectifyAddressViewModel = RectifyAddressViewModel(
         editShippingAddressesUseCase = editShippingAddressUseCase,
+        tagManager = tagManager,
         viewModelScope = viewModelScope
     )
 

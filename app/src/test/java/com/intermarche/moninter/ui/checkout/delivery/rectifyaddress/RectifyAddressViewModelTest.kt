@@ -50,6 +50,7 @@ class RectifyAddressViewModelTest {
     fun setup() {
         viewModel = RectifyAddressViewModel(
             editShippingAddressesUseCase,
+            mock(),
             GlobalScope,
             testDispatcher
         )

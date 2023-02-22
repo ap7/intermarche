@@ -34,6 +34,7 @@ class DeliverySlotsShippingViewModel(
 ) : ViewModel() {
     val rectifyAddressViewModel = RectifyAddressViewModel(
         editShippingAddressesUseCase = editShippingAddressesUseCase,
+        tagManager = tagManager,
         viewModelScope = viewModelScope
     )
 

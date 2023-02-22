@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.UserAddress
@@ -33,6 +34,7 @@ class ChooseDeliveryModeViewModel(
     private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
     private val getDeliveriesUseCase: GetDeliveriesUseCase,
     private val editShippingAddressUseCase: EditShippingAddressUseCase,
+    private val tagManager: TagManager,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
 
@@ -115,6 +117,7 @@ class ChooseDeliveryModeViewModel(
                         checkoutAddressesUseCase = checkoutAddressesUseCase,
                         freeShippingConditionUseCase = freeShippingConditionUseCase,
                         editShippingAddressUseCase = editShippingAddressUseCase,
+                        tagManager = tagManager,
                         viewModelScope = viewModelScope
                     )
                 else -> DeliveryModeViewModel(it, chooseDeliveryUseCase, viewModelScope)
@@ -173,6 +176,7 @@ class ChooseDeliveryModeViewModelFactory(
     private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
     private val getDeliveriesUseCase: GetDeliveriesUseCase,
     private val editShippingAddressUseCase: EditShippingAddressUseCase,
+    private val tagManager: TagManager
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ChooseDeliveryModeViewModel(
@@ -181,6 +185,7 @@ class ChooseDeliveryModeViewModelFactory(
             freeShippingConditionUseCase,
             getDeliveriesUseCase,
             editShippingAddressUseCase,
+            tagManager
         ) as T
     }
 }

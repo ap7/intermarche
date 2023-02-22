@@ -1,5 +1,7 @@
 package com.intermarche.moninter.ui.checkout.delivery.rectifyaddress
 
+import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_ADDRESS_RECTIFICATION
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.AddressAutoComplete
 import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
@@ -18,6 +20,7 @@ import kotlinx.coroutines.launch
 
 class RectifyAddressViewModel(
     private val editShippingAddressesUseCase: EditShippingAddressUseCase,
+    private val tagManager: TagManager,
     private val viewModelScope: CoroutineScope,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
@@ -43,6 +46,7 @@ class RectifyAddressViewModel(
         if (suggestions.isEmpty()) {
             _singleEvent.emit(SingleEvent.EditAddress(address = invalidAddress))
         } else {
+            tagManager.tagScreenView(SCREEN_ADDRESS_RECTIFICATION)
             _state.update {
                 RectifyAddressUiState(
                     isLoading = false,
@@ -77,6 +81,7 @@ class RectifyAddressViewModel(
                     _singleEvent.emit(
                         SingleEvent.EditAddress(address = _state.value?.invalidAddress)
                     )
+                    tagManager.tagAddressNotFound()
                 }
 
                 null -> _state.update { it?.copy(selectedAddress = null) }
@@ -132,6 +137,7 @@ class RectifyAddressViewModel(
             val baseAddress = _state.value?.invalidAddress
             val suggestion = _state.value?.selectedAddress
             if (baseAddress != null && suggestion != null) {
+                tagManager.tagValidateAddressRectification()
                 editShippingAddressesUseCase.rectifyAddress(
                     invalidAddress = baseAddress,
                     validAddress = suggestion,

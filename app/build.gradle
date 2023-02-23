@@ -190,7 +190,7 @@ android {
             manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
                                     appScheme            : "${app_scheme}",
                                     hostName             : "${app_host}",
-                                    domainName          : "${domain_fr}"]
+                                    domainName           : "${domain_fr}"]
 
         }
 
@@ -201,7 +201,7 @@ android {
             manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
                                     appScheme            : "${app_scheme}",
                                     hostName             : "${app_host}",
-                                    domainName          : "${domain_pt}"]
+                                    domainName           : "${domain_pt}"]
         }
     }
 
@@ -253,7 +253,7 @@ android.applicationVariants.all { variant ->
         if (variant.buildType.name == "release") {
             setupReleasePTBuildConfig(variant)
         } else {
-            setupDebugPTBuildConfig(variant, defaultEnvironment)
+            setupDebugPTBuildConfig(variant, "PREPROD")
         }
     }
 }

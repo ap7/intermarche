@@ -784,7 +784,7 @@ open class ProductDetailsViewModel(
     }
 
     private fun setAlternativeProducts(productDetails: ProductDetails) {
-        if (productDetails.getScoreInnit() != null) {
+        if (productDetails.getScoreInnit() != null && FeatureFlippingConfig.isGlobalSmartConsoEnabled()) {
             if (productDetails.getScoreInnitType() == STANDARD || productDetails.alternativesProducts.isNotEmpty()) {
                 productAlternativesSectionVisibility.set(true)
                 productAlternativesContentVisibility.set(true)

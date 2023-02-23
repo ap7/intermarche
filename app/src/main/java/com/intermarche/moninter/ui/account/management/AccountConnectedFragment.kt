@@ -46,6 +46,7 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
@@ -126,6 +127,9 @@ class AccountConnectedFragment : BaseFragment() {
         binding.model = connectedViewModel
         binding.executePendingBindings()
         setHasOptionsMenu(true)
+        if (FeatureFlippingConfig.isGlobalSmartConsoEnabled()) {
+            consoMieuxView.hide()
+        }
         initViews()
         if (isAdded) {
             initCustomTabsForLogout()

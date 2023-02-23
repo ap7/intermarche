@@ -484,6 +484,12 @@
       "name": "Ticket Demat Content",
       "description": "",
       "isEnabled": false
+    },
+    {
+      "id": "global_smart_conso",
+      "name": "Smart conso (portugal)",
+      "description": "",
+      "isEnabled": true
     }
   ]
 }

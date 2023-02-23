@@ -61,7 +61,8 @@ class AccountConnectedNewViewModel(
     val ordersState = _ordersState
     private val _loyaltyState = MutableLiveData<DashBoardEntryState>()
     val loyaltyState = _loyaltyState
-    val shouldShowConsoMieux = FeatureFlippingConfig.isEntreeConsomieuxEnabled()
+    val shouldShowConsoMieux =
+        FeatureFlippingConfig.isEntreeConsomieuxEnabled() && FeatureFlippingConfig.isGlobalSmartConsoEnabled()
     private val _consoMieuxState = MutableLiveData<DashBoardEntryState>()
     val consoMieuxState = _consoMieuxState
     private val disposable = CompositeDisposable()

@@ -484,6 +484,12 @@
       "id": "emerch_global",
       "name": "emerch recommendation globale (Portugal off)",
       "isEnable": true
+    },
+    {
+      "id": "global_smart_conso",
+      "name": "Smart conso (portugal)",
+      "description": "",
+      "isEnabled": true
     }
   ]
 }

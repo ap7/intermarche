@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.product.ScoreLevelsContainer
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.ScoreNutritionLevel
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.INNIT_LABELS_REMOTE_KEY
 import com.intermarche.moninter.featureflipping.INNIT_SCORE_LEVELS_REMOTE_KEY
 import com.intermarche.moninter.utils.Optional
@@ -32,10 +33,14 @@ class ScoreLevelsRepositoryImp(private val remoteConfigContract: RemoteConfigCon
     }
 
     override fun getScoreLevels(): Single<List<ScoreLevel>> {
-        return remoteConfigContract.getRemoteConfigString(INNIT_SCORE_LEVELS_REMOTE_KEY)
-            .map {
-                GsonBuilder().create().fromJson(it, ScoreLevelsContainer::class.java).levels
-            }.first(emptyList())
+        return if (FeatureFlippingConfig.isGlobalSmartConsoEnabled()) {
+            Single.just(emptyList())
+        } else {
+            remoteConfigContract.getRemoteConfigString(INNIT_SCORE_LEVELS_REMOTE_KEY)
+                .map {
+                    GsonBuilder().create().fromJson(it, ScoreLevelsContainer::class.java).levels
+                }.first(emptyList())
+        }
     }
 
     override fun getScoreNutritionInitLevel(): Single<List<ScoreNutritionLevel>> {

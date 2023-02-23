@@ -138,7 +138,7 @@ class HomeGasPricesViewModel(
             gasStationUseCase.getSortedPrices()
                 .map {
                     it.lastPriceUpdate?.let { date ->
-                        val formatter = SimpleDateFormat("d MMMM yyyy", countryLocale)
+                        val formatter = SimpleDateFormat("dd/MM/yyyy", countryLocale)
                         updateDate.set(formatter.format(date))
                     }
                     it

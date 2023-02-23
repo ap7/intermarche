@@ -93,19 +93,17 @@ fun WelcomeScreenCompose(
                             color = ItmColors.white,
                             textAlign = TextAlign.Center
                         )
-                        Spacer(modifier = Modifier.height(32.dp))
                         StoreServicesCompose()
-                        Spacer(modifier = Modifier.height(32.dp))
                         DisabledSearchBarCompose(onClick = {
                             onSearchClick.invoke()
                         })
-                        Spacer(modifier = Modifier.height(32.dp))
+                        Spacer(modifier = Modifier.height(16.dp))
                         TextContentMR(
                             labelRes = R.string.welcome_start_shopping_description,
                             color = ItmColors.white,
                             textAlign = TextAlign.Center
                         )
-                        Spacer(modifier = Modifier.height(40.dp))
+                        Spacer(modifier = Modifier.height(16.dp))
                         TextDisplay(
                             labelRes = R.string.or,
                             color = ItmColors.white

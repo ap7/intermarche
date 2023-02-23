@@ -174,10 +174,11 @@ class GasStationViewModelTest {
         given(gasStationUseCase.getPrices(any())).willReturn(Result.success(Data().gasPrices))
 
         // When
-        viewModel = GasStationViewModel(store, gasStationUseCase, backgroundDisptacher, Locale.FRANCE)
+        viewModel =
+            GasStationViewModel(store, gasStationUseCase, backgroundDisptacher, Locale.FRANCE)
 
         // Then
-        assertEquals("5 septembre 2020", viewModel.updateDate.get())
+        assertEquals("05/09/2020", viewModel.updateDate.get())
         assertEquals(4, viewModel.gasPrices.size)
         assertEquals(R.color.gas_SP95_E10, (viewModel.gasPrices[0] as GasPriceViewModel).colorRes)
     }

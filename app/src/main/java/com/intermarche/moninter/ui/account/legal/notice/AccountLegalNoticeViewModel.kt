@@ -38,7 +38,9 @@ class AccountLegalNoticeViewModel(
             val storeId = userStoresManager.getStoreOrError().map { it.id }.onErrorReturnItem("")
                 .await().takeIf { it.isNotBlank() }
             val itmCgvUrl = "${BuildConfig.TOS_BASE_URL}/$storeId"
-            _uiState.value = mapper.map(itmCgvUrl, marketPlaceCguUrl).toState()
+            _uiState.value =
+                mapper.map(itmCgvUrl, if (BuildConfig.FLAVOR == "fr") marketPlaceCguUrl else null)
+                    .toState()
         }
     }
 }

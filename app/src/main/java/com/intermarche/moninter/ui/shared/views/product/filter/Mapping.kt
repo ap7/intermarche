@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.shared.views.product.filter
 
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.product.search.FilterType
@@ -14,13 +15,13 @@ sealed class Mode(
 ) {
     @Keep
     object Search : Mode(
-        showItmOnlyProductFilter = true,
+        showItmOnlyProductFilter = BuildConfig.FLAVOR == "fr",
         sortCriteria = SortCriteria.ALL
     )
 
     @Keep
     data class Category(
-        override val showItmOnlyProductFilter: Boolean = true,
+        override val showItmOnlyProductFilter: Boolean = BuildConfig.FLAVOR == "fr",
         override val sortCriteria: SortCriteria = SortCriteria.ALL
     ) : Mode(showItmOnlyProductFilter, SortCriteria.ALL)
 

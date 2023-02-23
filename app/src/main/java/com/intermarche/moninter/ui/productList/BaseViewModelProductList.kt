@@ -5,6 +5,7 @@ import androidx.annotation.WorkerThread
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.product.ProductListResult
@@ -403,7 +404,7 @@ open class BaseViewModelProductList(
 
     @WorkerThread
     fun getOnlyItmProductOptin() =
-        modeFilter.showItmOnlyProductFilter && localPreferences.getOnlyItmProductOptin()
+        modeFilter.showItmOnlyProductFilter && localPreferences.getOnlyItmProductOptin() && BuildConfig.FLAVOR == "fr"
 
     @WorkerThread
     fun saveOnlyItmProductOptin(optin: Boolean) = localPreferences.saveOnlyItmProductOptin(optin)

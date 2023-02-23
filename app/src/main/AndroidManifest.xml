@@ -54,7 +54,7 @@
             android:screenOrientation="sensorPortrait"
             android:theme="@style/AppTheme.ColorAccent" />
         <activity
-            android:name=".ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity"
+            android:name=".ui.account.ordersList.AccountOrdersListActivity"
             android:label="@string/account_orders"
             android:parentActivityName=".ui.account.management.AccountActivity"
             android:screenOrientation="sensorPortrait" />

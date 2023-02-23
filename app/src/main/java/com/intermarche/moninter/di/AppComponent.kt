@@ -72,7 +72,7 @@ import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.S
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
 import com.intermarche.moninter.ui.account.management.socialAccount.SocialAccountCompletionActivity
-import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
+import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListActivity
 import com.intermarche.moninter.ui.account.ordersList.InterMarcheOrderListFragment
 import com.intermarche.moninter.ui.account.ordersList.MarketPlaceOrdersListFragment
 import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
@@ -304,7 +304,7 @@ interface AppComponent {
     fun inject(fragment: MarketPlaceOrdersListFragment)
     fun inject(fragment: InterMarcheOrderListFragment)
 
-    fun inject(activity: AccountOrdersListWithMarketPlaceActivity)
+    fun inject(activity: AccountOrdersListActivity)
     fun inject(activity: HomeCustomisationActivity)
     fun inject(activity: SignOutActivity)
     fun inject(gaClickListener: GaClickListener)

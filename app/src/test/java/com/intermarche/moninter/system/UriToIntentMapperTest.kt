@@ -31,7 +31,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
-import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
+import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
@@ -514,7 +514,7 @@ class UriToIntentMapperTest {
                 intentMapper.dispatchData(Uri.parse("https://${BuildConfig.DOMAIN_NAME}/gestion-de-compte/mes-courses"))
                     .getOrNull()!!.component?.className
             )
-                .isEqualTo(AccountOrdersListWithMarketPlaceActivity::class.java.canonicalName)
+                .isEqualTo(AccountOrdersListActivity::class.java.canonicalName)
         }
     }
 

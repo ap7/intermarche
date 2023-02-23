@@ -16,7 +16,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 
-class AccountOrdersListWithMarketPlaceActivity :
+class AccountOrdersListActivity :
     NavigableActivity(R.layout.activity_account_orderds_list_with_market_place, Type.ACCOUNT),
     TagManagerInterfaceOrderList {
 
@@ -24,7 +24,7 @@ class AccountOrdersListWithMarketPlaceActivity :
         fun createIntent(source: Context) =
             if (FeatureFlippingConfig.isOrdersHistoryV2Enabled())
                 source.intentFor<OrdersHistoryActivity>() else
-                source.intentFor<AccountOrdersListWithMarketPlaceActivity>()
+                source.intentFor<AccountOrdersListActivity>()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

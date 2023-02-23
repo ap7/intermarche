@@ -37,34 +37,37 @@ sealed class LegalNoticeAction(open val type: WebLegalNoticeType) {
 }
 
 interface LegalNoticeMapper {
-    fun map(itmCgvUrl: String, marketPlaceCguUrl: String): List<LegalNoticeItem>
+    fun map(itmCgvUrl: String, marketPlaceCguUrl: String?): List<LegalNoticeItem>
 }
 
 class LegalNoticeMapperImpl @Inject constructor() : LegalNoticeMapper {
 
-    override fun map(itmCgvUrl: String, marketPlaceCguUrl: String): List<LegalNoticeItem> = listOf(
-        LegalNoticeItem(
-            title = R.string.account_legal_notice_cgv_title,
-            icon = R.drawable.ic_account_legal_notice_form,
-            action = LegalNoticeAction.NavigateToWebTab(
-                itmCgvUrl,
-                LegalNoticeAction.WebLegalNoticeType.ITM
-            )
-        ),
-        LegalNoticeItem(
-            title = R.string.account_legal_notice_market_place_title,
-            icon = R.drawable.ic_account_legal_notice_market_place,
-            action = LegalNoticeAction.NavigateToWebTab(
-                marketPlaceCguUrl,
-                LegalNoticeAction.WebLegalNoticeType.MKP
-            )
-        ),
-        LegalNoticeItem(
-            title = R.string.account_legal_notice_cgu_fid_title,
-            icon = R.drawable.ic_account_legal_notice_fidelity_card,
-            action = LegalNoticeAction.NavigateToCguFid(
-                LegalNoticeAction.WebLegalNoticeType.FID
+    override fun map(itmCgvUrl: String, marketPlaceCguUrl: String?): List<LegalNoticeItem> =
+        listOfNotNull(
+            LegalNoticeItem(
+                title = R.string.account_legal_notice_cgv_title,
+                icon = R.drawable.ic_account_legal_notice_form,
+                action = LegalNoticeAction.NavigateToWebTab(
+                    itmCgvUrl,
+                    LegalNoticeAction.WebLegalNoticeType.ITM
+                )
+            ),
+            marketPlaceCguUrl?.let {
+                LegalNoticeItem(
+                    title = R.string.account_legal_notice_market_place_title,
+                    icon = R.drawable.ic_account_legal_notice_market_place,
+                    action = LegalNoticeAction.NavigateToWebTab(
+                        marketPlaceCguUrl,
+                        LegalNoticeAction.WebLegalNoticeType.MKP
+                    )
+                )
+            },
+            LegalNoticeItem(
+                title = R.string.account_legal_notice_cgu_fid_title,
+                icon = R.drawable.ic_account_legal_notice_fidelity_card,
+                action = LegalNoticeAction.NavigateToCguFid(
+                    LegalNoticeAction.WebLegalNoticeType.FID
+                )
             )
         )
-    )
 }

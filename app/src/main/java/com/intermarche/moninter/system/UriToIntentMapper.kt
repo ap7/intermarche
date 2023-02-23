@@ -34,7 +34,7 @@ import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsA
 import com.intermarche.moninter.ui.account.management.discount.DiscountLegacyFragmentDisplay
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
-import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
+import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListActivity
 import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
 import com.intermarche.moninter.ui.account.resetPassword.NewPasswordActivity
 import com.intermarche.moninter.ui.account.resetPassword.PasswordResetRequestActivity
@@ -582,7 +582,7 @@ class UriToIntentMapper(
                             }
 
                             "mes-courses" -> {
-                                AccountOrdersListWithMarketPlaceActivity.createIntent(
+                                AccountOrdersListActivity.createIntent(
                                     activity
                                 )
                             }
@@ -613,7 +613,7 @@ class UriToIntentMapper(
         return withContext(backgroundDispatcher) {
             runSuspendCatching {
                 if (userSession.isSignedIn()) {
-                    AccountOrdersListWithMarketPlaceActivity.createIntent(activity)
+                    AccountOrdersListActivity.createIntent(activity)
                 } else {
                     AccountActivity.createIntent(activity, true)
                 }

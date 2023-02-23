@@ -52,7 +52,7 @@ class OrdersHistoryViewModel(
     init {
         _ordersHistory.update {
             it.copy(
-                mkpEnabled = BuildConfig.FLAVOR != "pt",
+                mkpEnabled = BuildConfig.FLAVOR == "fr",
                 ticketEnabled = FeatureFlippingConfig.isOrdersTicketsEnabled() &&
                     !itmOrdersUseCase.isUserProfessional()
             )

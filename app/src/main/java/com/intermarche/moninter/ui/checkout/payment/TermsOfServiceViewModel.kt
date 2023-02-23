@@ -69,7 +69,10 @@ class TermsOfServiceViewModel(
     }
 
     fun onMoreMenuClicked(view: View) {
-        view.showMoreMenu(R.menu.cgv_more_menu) { itemId ->
+        view.showMoreMenu(
+            if (BuildConfig.FLAVOR == "fr")
+                R.menu.cgv_more_menu else R.menu.cgv_itm_only_more_menu
+        ) { itemId ->
             when (itemId) {
                 id.cgv_itm -> {
 

@@ -40,7 +40,7 @@ import com.intermarche.moninter.ui.account.management.accountdashboard.AccountDa
 import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivity
 import com.intermarche.moninter.ui.account.management.deletion.AccountDeletionActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
-import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
+import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.usabilla.UsabillaExtendedFabWrapper
 import com.intermarche.moninter.utils.bindView
@@ -84,7 +84,7 @@ class AccountConnectedFragmentNew : BaseFragment() {
             AccountDashboardActions.GoToOrders -> {
                 tagInteractionOnAccountDashboard(InteractionTags.ORDERS)
                 goTo(
-                    AccountOrdersListWithMarketPlaceActivity.createIntent(
+                    AccountOrdersListActivity.createIntent(
                         requireActivity()
                     )
                 )
@@ -183,7 +183,7 @@ class AccountConnectedFragmentNew : BaseFragment() {
         }
         val safeActivity = activity
         if (safeActivity is AccountActivity && safeActivity.openOrdersActivityAfterSignIn) {
-            val intent = AccountOrdersListWithMarketPlaceActivity.createIntent(safeActivity)
+            val intent = AccountOrdersListActivity.createIntent(safeActivity)
             startActivity(intent)
         }
         activityViewModel.actionShowLogoutTab.observe(viewLifecycleOwner) {

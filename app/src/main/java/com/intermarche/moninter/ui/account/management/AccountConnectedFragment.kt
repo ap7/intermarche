@@ -35,7 +35,7 @@ import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoAct
 import com.intermarche.moninter.ui.account.management.deletion.AccountDeletionActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivityLegacy
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
-import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity
+import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.stickers.StickersActivity
@@ -115,7 +115,7 @@ class AccountConnectedFragment : BaseFragment() {
         binding = AccountConnectedFragmentBinding.inflate(inflater, container, false)
         val safeActivity = activity
         if (safeActivity is AccountActivity && safeActivity.openOrdersActivityAfterSignIn) {
-            val intent = AccountOrdersListWithMarketPlaceActivity.createIntent(safeActivity)
+            val intent = AccountOrdersListActivity.createIntent(safeActivity)
             startActivity(intent)
         }
         return binding.root
@@ -225,7 +225,7 @@ class AccountConnectedFragment : BaseFragment() {
             startActivity(AccountInfoActivityLegacy.createIntent(requireActivity()))
         }
         ordersView.setOnClickListener {
-            val intent = AccountOrdersListWithMarketPlaceActivity.createIntent(it.context)
+            val intent = AccountOrdersListActivity.createIntent(it.context)
             startActivity(intent)
         }
         meansOfPaymentGroup.apply {

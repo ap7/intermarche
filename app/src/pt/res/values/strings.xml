@@ -328,6 +328,8 @@
     <string name="delivery_bag_choice_dialog_remember_choice">Lembrar-se da minha escolha para este dispositivo</string>
 
     <!-- New delivery -->
+    <string name="checkout_change_address_cta">T_Changer</string>
+
     <string name="delivery_mode_screen_title">T_Retrait &amp; créneaux</string>
     <string name="delivery_mode_title">T_Choisissez un mode de retrait\npour vos courses</string>
     <string name="delivery_card_title_drive">T_Retrait Drive</string>
@@ -387,8 +389,48 @@
     <string name="delivery_card_drive24_pricing_subtitle">T_Frais de Drive 24</string>
     <string name="delivery_card_drive24_pricing">T_Frais de Drive 24</string>
 
+    <string name="delivery_card_shipping_error_minimum_amount_message">T_Plus que %s d’achats de produits Intermarché pour profiter de la livraison.</string>
 
-    <string name="error_service_unavailable">@string/error_ws</string>
+    <string name="delivery_card_shipping_error_max_volume_message">T_Votre panier contient plus de %s L. Réduisez les quantités pour bénéficier de la livraison.</string>
+
+    <string name="delivery_card_shipping_error_not_served_message">T_Votre adresse principale n’est pas desservie par votre magasin Intermarché.</string>
+    <string name="delivery_card_shipping_error_not_served_cta">T_Changer d’adresse</string>
+
+    <string name="delivery_card_shipping_error_no_address_title">T_Adresse de livraison non renseignée</string>
+    <string name="delivery_card_shipping_error_no_address_message">T_Vous n’avez pas d’adresse de livraison.</string>
+    <string name="delivery_card_shipping_error_no_address_cta">T_Ajouter une adresse</string>
+
+    <string name="delivery_card_shipping_error_rectification_message">T_Merci de vérifier que votre adresse est correcte.</string>
+    <string name="delivery_card_shipping_error_rectification_cta">T_Vérifier mon adresse</string>
+
+
+    <string name="timeslots_drive_label">%1s - %2s</string>
+    <string name="timeslots_drive_screen_title">Retrait Drive</string>
+    <string name="timeslots_drive_title">Sélectionnez un créneau  pour votre retrait Drive</string>
+
+    <string name="timeslots_shipping_screen_title">Livraison</string>
+    <string name="timeslots_shipping_header_address_subtile">Mon adresse de livraison</string>
+    <string name="timeslots_shipping_title">Sélectionnez un créneau  pour votre livraison</string>
+    <string name="timeslots_pickup_screen_title">Drive piéton</string>
+    <string name="timeslots_pickup_title">Sélectionnez un créneau  pour votre retrait Drive piéton</string>
+    <string name="timeslots_drive24_screen_title">Drive 24/24</string>
+    <string name="timeslots_drive24_title">Sélectionnez un créneau  pour votre retrait Drive 24/24</string>
+
+    <string name="timeslots_drive24_same_day">entre %1s et %2s</string>
+    <string name="timeslots_drive24_different_days">Du %1s \nau %2s</string>
+
+    <string name="timeslots_drive24_datetime_formatter">EEEE d MMMM HH\'h\'mm</string>
+
+
+    <string name="timeslots_full">Complet</string>
+
+    <plurals name="timeslots_remainings">
+      <item quantity="one">1 créneau</item>
+      <item quantity="other">%s créneaux</item>
+    </plurals>
+
+
+  <string name="error_service_unavailable">@string/error_ws</string>
     <string name="error_unexpected">Lamentamos, mas não nos foi possível apresentar a informação.</string>
     <string name="error_operation_failed">Lamentamos, mas não nos foi possível efetuar a operação</string>
     <string name="error_no_network">Ligação perdida!\n Tente novamente mais tarde.</string>

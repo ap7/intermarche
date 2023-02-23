@@ -20,7 +20,7 @@ import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.TagAccent
 import com.intermarche.moninter.ui.designsystem.atoms.TagDisabled
 import com.intermarche.moninter.ui.designsystem.atoms.TagPositive
-import com.intermarche.moninter.ui.designsystem.atoms.TagWarrnig
+import com.intermarche.moninter.ui.designsystem.atoms.TagWarning
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
@@ -138,7 +138,7 @@ fun OrderCellHistoryStatus(statusInfos: Pair<CellOrderStatusType, LabelHolder>) 
             TagPositive(statusLabel, Modifier)
         }
         CellOrderStatusType.WARNING -> {
-            TagWarrnig(statusLabel, Modifier)
+            TagWarning(statusLabel, Modifier)
         }
         CellOrderStatusType.ERROR -> {
             TagAccent(statusLabel, Modifier)

@@ -53,6 +53,9 @@ data class Store(
         postCode
             ?: ""
         }  ${townLabel ?: ""}"
+
+        fun asOneLine() =
+            "$address ${additionalAddress ?: ""} ${postCode ?: "" } ${townLabel ?: ""}"
     }
 
     @Parcelize

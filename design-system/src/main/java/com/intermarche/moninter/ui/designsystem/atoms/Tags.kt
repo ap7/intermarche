@@ -61,11 +61,31 @@ fun TagPositive(text: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun TagWarrnig(text: String, modifier: Modifier = Modifier) {
+fun TagWarning(text: String, modifier: Modifier = Modifier) {
     Tag(
         text,
         backgroundColor = ItmColors.warningColor,
         textColor = ItmColors.grey800,
+        modifier = modifier
+    )
+}
+
+@Composable
+fun TagInformation(text: String, modifier: Modifier = Modifier) {
+    Tag(
+        text,
+        backgroundColor = ItmColors.blueGrey,
+        textColor = ItmColors.defaultTextColor,
+        modifier = modifier
+    )
+}
+
+@Composable
+fun TagPromotions(text: String, modifier: Modifier = Modifier) {
+    Tag(
+        text,
+        backgroundColor = ItmColors.benefitColor,
+        textColor = ItmColors.defaultTextColor,
         modifier = modifier
     )
 }
@@ -95,11 +115,13 @@ fun PreviewTags() {
             verticalArrangement = Arrangement.spacedBy(16.dp),
             modifier = Modifier.padding(16.dp)
         ) {
+            TagPositive("Positive")
+            TagWarning("Warning")
+            TagError("Error")
             TagAccent("Accent")
             TagDisabled("Disabled")
-            TagError("Error")
-            TagPositive("Positive")
-            TagWarrnig("Warrnig")
+            TagInformation("Information")
+            TagPromotions("Promotions")
         }
     }
 }

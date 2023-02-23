@@ -9,6 +9,7 @@ import com.intermarche.moninter.ui.checkout.delivery.DeliverySlotsFragment
 import com.intermarche.moninter.ui.checkout.delivery.DeliverySlotsShippingFragment
 import com.intermarche.moninter.ui.checkout.newdelivery.DeliveryActivity
 import com.intermarche.moninter.ui.checkout.newdelivery.choosedeliverymode.ChooseDeliveryModeFragment
+import com.intermarche.moninter.ui.checkout.newdelivery.selecttimeslots.SelectTimeSlotsFragment
 import com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapActivity
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerActivity
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerFragment
@@ -43,6 +44,7 @@ interface CheckoutComponent {
 
     fun inject(activity: DeliveryActivity)
     fun inject(fragment: ChooseDeliveryModeFragment)
+    fun inject(fragment: SelectTimeSlotsFragment)
 
     @dagger.Subcomponent.Builder
     interface Builder {

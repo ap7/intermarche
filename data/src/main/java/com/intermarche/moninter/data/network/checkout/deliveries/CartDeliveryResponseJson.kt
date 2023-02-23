@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.domain.store.delivery.PartnerType
+import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 
 @Keep
@@ -138,6 +139,7 @@ data class CartDeliveryResponseJson(
             @SerializedName("saleDepartments") val saleDepartments: List<DeliveryMethodJson.RayonJson>? = emptyList(),
             @SerializedName("deliveryTimeSlotStartDateTime") val deliveryTimeSlotStartDateTime: String?,
             @SerializedName("deliveryTimeSlotEndDateTime") val deliveryTimeSlotEndDateTime: String?,
+            @SerializedName("deliveryTimeSlotEndDate") val deliveryTimeSlotEndDate: LocalDate?,
             @SerializedName("timeSlotId") val timeSlotId: Int,
             @SerializedName("periodType") val periodType: String?,
             @SerializedName("costs") val costs: Double?,

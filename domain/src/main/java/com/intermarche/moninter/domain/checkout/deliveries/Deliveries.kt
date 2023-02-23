@@ -8,6 +8,8 @@ import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import kotlinx.parcelize.Parcelize
+import org.threeten.bp.LocalDate
+import org.threeten.bp.ZonedDateTime
 
 @Keep
 @Parcelize
@@ -26,6 +28,30 @@ data class Deliveries(
     data class MkpDelivery(
         val cart: SynchronizedItems.Cart,
         val packages: List<SynchronizedItems.Delivery.Package>
+    ) : Parcelable
+
+    @Keep
+    @Parcelize
+    data class Day(val date: LocalDate, val timeSlots: List<TimeSlot>) : Parcelable
+
+    @Keep
+    @Parcelize
+    data class TimeSlot(
+        val start: ZonedDateTime,
+        val end: ZonedDateTime,
+        val id: Int,
+        val minCosts: Double?,
+        val deliveryCosts: List<DeliveryCosts>,
+        val available: Boolean
+    ) : Parcelable
+
+    @Keep
+    @Parcelize
+    data class DeliveryCosts(
+        val cost: Double,
+        val volumeCost: Double?,
+        val housingCost: Double?,
+        val totalCost: Double
     ) : Parcelable
 }
 

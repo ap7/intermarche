@@ -338,6 +338,11 @@
     <string name="delivery_bag_choice_dialog_remember_choice">Se souvenir de mon choix pour cet appareil</string>
 
     <!-- New delivery -->
+
+    <!-- checkout_ : commons string for the whole checkout flow -->
+    <string name="checkout_change_address_cta">Changer</string>
+
+
     <string name="delivery_mode_screen_title">Retrait et créneaux</string>
     <string name="delivery_mode_title">Choisissez un mode de retrait\npour vos courses</string>
     <string name="delivery_mode_shipping_fixed_message">La livraison est maintenant disponible.</string>
@@ -347,7 +352,6 @@
     <string name="delivery_card_title_shipping">Livraison</string>
     <string name="delivery_card_shipping_offered_threshold">Offerte dès %s d’achats</string>
     <string name="delivery_card_shipping_offered">Offerte</string>
-    <string name="delivery_card_change_address_cta">Changer</string>
     <plurals name="delivery_card_timeslots_availables">
         <item quantity="one">%d créneau disponible</item>
         <item quantity="other">%d créneaux disponibles</item>
@@ -430,6 +434,31 @@
     <string name="delivery_card_drive24_error_minimum_amount_message"><![CDATA[Plus que <b>%s</b> d’achats de produits Intermarché pour profiter du Drive 24.]]></string>
 
     <string name="delivery_card_drive24_error_max_volume_message">Votre panier contient plus de %s L. Réduisez les quantités pour bénéficier du Drive 24.</string>
+
+    <string name="timeslots_drive_label">%1s - %2s</string>
+    <string name="timeslots_drive_screen_title">Retrait Drive</string>
+    <string name="timeslots_drive_title">Sélectionnez un créneau  pour votre retrait Drive</string>
+
+    <string name="timeslots_shipping_screen_title">Livraison</string>
+    <string name="timeslots_shipping_header_address_subtile">Mon adresse de livraison</string>
+    <string name="timeslots_shipping_title">Sélectionnez un créneau  pour votre livraison</string>
+    <string name="timeslots_pickup_screen_title">Drive piéton</string>
+    <string name="timeslots_pickup_title">Sélectionnez un créneau  pour votre retrait Drive piéton</string>
+    <string name="timeslots_drive24_screen_title">Drive 24/24</string>
+    <string name="timeslots_drive24_title">Sélectionnez un créneau  pour votre retrait Drive 24/24</string>
+
+    <string name="timeslots_drive24_same_day">entre %1s et %2s</string>
+    <string name="timeslots_drive24_different_days">Du %1s \nau %2s</string>
+
+    <string name="timeslots_drive24_datetime_formatter">EEEE d MMMM HH\'h\'mm</string>
+
+
+    <string name="timeslots_full">Complet</string>
+
+    <plurals name="timeslots_remainings">
+        <item quantity="one">1 créneau</item>
+        <item quantity="other">%s créneaux</item>
+    </plurals>
 
     <string name="error_service_unavailable">@string/error_ws</string>
     <string name="error_unexpected">Nous sommes désolés, nous n\'avons pas pu afficher l\'information.</string>

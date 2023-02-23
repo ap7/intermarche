@@ -5,7 +5,6 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.UnexpectedException
 import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
-import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
@@ -27,7 +26,6 @@ import kotlinx.coroutines.launch
 class ShippingModeViewModel(
     deliveryMethod: DeliveryMethod,
     chooseDeliveryUseCase: ChooseDeliveryUseCase,
-    private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
     private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
     editShippingAddressUseCase: EditShippingAddressUseCase,
     tagManager: TagManager,
@@ -43,18 +41,9 @@ class ShippingModeViewModel(
 
     init {
         viewModelScope.launch(backgroundDispatcher) {
-            (
-                checkoutAddressesUseCase.fetchCandidatesShippingAddresses().getOrNull()
-                    as? CheckoutAddressesUseCase.CandidateShippingAddress.ActiveAddress
-                )?.let { activeAddress ->
-                stateMutable.update {
-                    it.copy(
-                        deliveryAddress = activeAddress.userAddress.asOneLine(),
-                        freeLabel = shippingOfferedLabel()
-                    )
-                }
-            }
+            stateMutable.update { it.copy(freeLabel = shippingOfferedLabel()) }
         }
+
         rectifyAddressViewModel.singleEvent.map { event ->
             val error = deliveryMethod.error?.let {
                 DeliveryActivity.DeliveryError(
@@ -117,6 +106,10 @@ class ShippingModeViewModel(
                 ChooseDeliveryModeViewModel.SingleEvent.SelectShippingAddress()
             )
         }
+    }
+
+    override fun buildDeliveryAddress(): String? {
+        return deliveryMethod.shippingAddress?.asOneLine()
     }
 
     private suspend fun shippingOfferedLabel(): LabelHolder? {

@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
+import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import kotlinx.parcelize.Parcelize
@@ -53,6 +54,7 @@ data class DeliveryMethod(
     val volumeExtraCostAmount: Double,
     val volumeExtraCost: Int,
     val daysList: List<Day>,
+    val days: List<Deliveries.Day>,
     val paymentsList: List<PaymentOption>,
     val exceptionalPayments: List<PaymentOption>? = null,
     val hasMobileParking: Boolean,
@@ -65,6 +67,18 @@ data class DeliveryMethod(
     fun availableTimeslots(): List<TimeSlot> {
         return daysList.flatMap { it.timeSlots }
             .filter { it.status == TimeSlot.Status.AVAILABLE }
+    }
+
+    fun availableTimeslotsCount(): Int {
+        return days.flatMap { it.timeSlots }.count { it.available }
+    }
+
+    fun firstAvailableTimeSlot(): Deliveries.TimeSlot? {
+        return days.flatMap { it.timeSlots }.firstOrNull { it.available }
+    }
+
+    fun lastAvailableTimeSlot(): Deliveries.TimeSlot? {
+        return days.flatMap { it.timeSlots }.lastOrNull { it.available }
     }
 
     @Keep

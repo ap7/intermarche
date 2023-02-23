@@ -108,6 +108,7 @@ internal fun DeliveryMethodJson.toDeliveryMethod(
         volumeExtraCostAmount = volumeExtraCostAmount,
         volumeExtraCost = volumeExtraCost ?: 1,
         daysList = daysList?.map { it.toDay() } ?: listOf(),
+        days = emptyList(),
         paymentsList = paymentsList?.toPaymentOptions() ?: listOf(),
         exceptionalPayments = exceptionalPaymentTypes?.toPaymentOptions(true),
         hasMobileParking = hasMobileParking ?: false,

@@ -173,7 +173,7 @@ private fun DeliveryModeCard(
             )
             .padding(16.dp)
     ) {
-        val showIcon = maxWidth >= DELIVERY_MODE_CART_INNER_WIDTH_BREAKPOINT.dp
+        val showIcon = maxWidth > DELIVERY_MODE_CART_INNER_WIDTH_BREAKPOINT.dp
         Column(
             modifier = Modifier.animateContentSize(
                 finishedListener = { initialValue, targetValue ->
@@ -310,7 +310,7 @@ private fun DeliveryModeMainContent(
             )
             onClickChangeUserAddress?.let {
                 TextButtonS(
-                    labelRes = R.string.delivery_card_change_address_cta,
+                    labelRes = R.string.checkout_change_address_cta,
                     onClick = it
                 )
             }
@@ -429,7 +429,7 @@ val driveDeliveryModeFixture = DeliveryModeUiState(
     accessMode = Store.AccessMode.DRIVE,
     iconRes = R.drawable.ic_drive_pieton,
     titleRes = R.string.delivery_card_title_shipping,
-    deliveryAddress = "Intermarché Super Marseille",
+    deliveryAddress = "Centre Commercial Villevert 6030 Senlis",
     timeslotsCountLabel = quantityStringRes(R.plurals.delivery_card_timeslots_availables, 25, 25),
     timeslotsStartLabel = stringRes(R.string.delivery_card_timeslots_start, "aujourd'hui", "12h00"),
     timeslotsEndLabel = stringRes(R.string.delivery_card_timeslots_end, "vendredi 28 décembre", "20h00"),
@@ -506,7 +506,7 @@ fun DeliveryModeCardErrorPreview() {
             DeliveryModeCard(
                 state = driveDeliveryModeFixture.copy(
                     error = DeliveryModeErrorUiState(
-                        title = LabelHolder.StringData("Temporairement indisponible"),
+                        title = LabelHolder.StringData("Adresse de livraison non renseignée"),
                         message = LabelHolder.StringData("Veuillez utiliser un autre mode de livraison."),
                         cta = R.string.delivery_card_cta,
                         isBlocking = true,

@@ -4,13 +4,13 @@ import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import androidx.navigation.NavDirections
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.UserAddress
 import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
-import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.store.Store
@@ -30,7 +30,6 @@ import kotlinx.coroutines.launch
 
 class ChooseDeliveryModeViewModel(
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
-    private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
     private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
     private val getDeliveriesUseCase: GetDeliveriesUseCase,
     private val editShippingAddressUseCase: EditShippingAddressUseCase,
@@ -56,6 +55,7 @@ class ChooseDeliveryModeViewModel(
         ) : SingleEvent()
         data class ToastPositive(@StringRes val messageRes: Int) : SingleEvent()
         data class ToastError(val throwable: Throwable) : SingleEvent()
+        data class GoTo(val direction: NavDirections) : SingleEvent()
     }
 
     private val _singleEvent = MutableSharedFlow<SingleEvent>()
@@ -114,7 +114,6 @@ class ChooseDeliveryModeViewModel(
                     ShippingModeViewModel(
                         deliveryMethod = it,
                         chooseDeliveryUseCase = chooseDeliveryUseCase,
-                        checkoutAddressesUseCase = checkoutAddressesUseCase,
                         freeShippingConditionUseCase = freeShippingConditionUseCase,
                         editShippingAddressUseCase = editShippingAddressUseCase,
                         tagManager = tagManager,
@@ -145,6 +144,7 @@ class ChooseDeliveryModeViewModel(
             }
             is SingleEvent.ToastError -> _singleEvent.emit(event)
             is SingleEvent.ToastPositive -> _singleEvent.emit(event)
+            is SingleEvent.GoTo -> _singleEvent.emit(event)
         }
     }
 
@@ -172,7 +172,6 @@ class ChooseDeliveryModeViewModel(
 
 class ChooseDeliveryModeViewModelFactory(
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
-    private val checkoutAddressesUseCase: CheckoutAddressesUseCase,
     private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
     private val getDeliveriesUseCase: GetDeliveriesUseCase,
     private val editShippingAddressUseCase: EditShippingAddressUseCase,
@@ -181,7 +180,6 @@ class ChooseDeliveryModeViewModelFactory(
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return ChooseDeliveryModeViewModel(
             chooseDeliveryUseCase,
-            checkoutAddressesUseCase,
             freeShippingConditionUseCase,
             getDeliveriesUseCase,
             editShippingAddressUseCase,

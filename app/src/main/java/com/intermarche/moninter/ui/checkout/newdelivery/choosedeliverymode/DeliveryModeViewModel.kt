@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.checkout.newdelivery.choosedeliverymode
 
 import androidx.compose.ui.text.font.FontWeight
 import com.intermarche.moninter.R
-import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.UnexpectedException
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.store.Store
@@ -14,6 +13,8 @@ import com.intermarche.moninter.ui.designsystem.utils.htmlRes
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringRes
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.formatTime
+import com.intermarche.moninter.utils.formatTodayTomorrowDate
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -23,9 +24,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
-import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
 
 open class DeliveryModeViewModel(
@@ -53,17 +52,17 @@ open class DeliveryModeViewModel(
                 Store.AccessMode.SHIPPING -> R.string.delivery_card_title_shipping
             },
             freeLabel = null,
-            deliveryAddress = deliveryMethod.pickupAddress?.toString(),
+            deliveryAddress = buildDeliveryAddress(),
 
-            timeslotsCountLabel = deliveryMethod.availableTimeslots().size.let {
+            timeslotsCountLabel = deliveryMethod.availableTimeslotsCount().let {
                 quantityStringRes(R.plurals.delivery_card_timeslots_availables, it, it)
             },
             timeslotsStartLabel = buildTimeslotsDateTimeLabel(
-                deliveryMethod.availableTimeslots().firstOrNull()?.start,
+                deliveryMethod.firstAvailableTimeSlot()?.start,
                 R.string.delivery_card_timeslots_start
             ),
             timeslotsEndLabel = buildTimeslotsDateTimeLabel(
-                deliveryMethod.availableTimeslots().lastOrNull()?.start,
+                deliveryMethod.lastAvailableTimeSlot()?.start,
                 R.string.delivery_card_timeslots_end
             ),
             infos = DeliveryModeInfosUiState.empty,
@@ -87,7 +86,15 @@ open class DeliveryModeViewModel(
     open fun onClickSelect() = viewModelScope.launch {
         val error = deliveryMethod.error
         when (error) {
-            null -> {} // TO DO: next US continue to  timeslots
+            null -> {
+                singleEventMutable.emit(
+                    ChooseDeliveryModeViewModel.SingleEvent.GoTo(
+                        ChooseDeliveryModeFragmentDirections.gotoSelectTimeSlotsFragment(
+                            accessMode = deliveryMethod.accessMode.name
+                        )
+                    )
+                )
+            }
             is DeliveryMethod.Error.MinimumOrderAmount,
             is DeliveryMethod.Error.VolumeConflict ->
                 singleEventMutable.emit(
@@ -102,6 +109,10 @@ open class DeliveryModeViewModel(
         }
     }
 
+    protected open fun buildDeliveryAddress(): String? {
+        return deliveryMethod.pickupAddress?.asOneLine()
+    }
+
     private fun buildTimeslotsDateTimeLabel(
         dateTime: ZonedDateTime?,
         labelRes: Int
@@ -109,28 +120,10 @@ open class DeliveryModeViewModel(
         return dateTime?.let {
             stringRes(
                 labelRes,
-                it.toLocalDate().formatForTimeSlotCard(),
-                it.formatTimeForTimeSlotCard()
+                it.toLocalDate().formatTodayTomorrowDate(),
+                it.formatTime()
             )
         } ?: LabelHolder.StringData("")
-    }
-
-    private fun LocalDate.formatForTimeSlotCard(): String {
-        val today = LocalDate.now().toEpochDay()
-
-        return when (toEpochDay()) {
-            today -> getStringI18N(R.string.delivery_card_timeslots_date_today)
-            today + 1 -> getStringI18N(R.string.delivery_card_timeslots_date_tomorrow)
-            else -> format(
-                DateTimeFormatter.ofPattern(
-                    getStringI18N(R.string.delivery_card_timeslots_date_formatter)
-                )
-            )
-        }
-    }
-
-    private fun ZonedDateTime.formatTimeForTimeSlotCard(): String {
-        return format(DateTimeFormatter.ofPattern(getStringI18N(R.string.delivery_card_timeslots_time_formatter)))
     }
 
     protected open fun buildError(): DeliveryModeErrorUiState? {
@@ -140,7 +133,7 @@ open class DeliveryModeViewModel(
             is DeliveryMethod.Error.MinimumOrderAmount -> buildMinimumErrorOrderAmount(error)
             DeliveryMethod.Error.Full -> DeliveryModeErrorUiState(
                 title = stringRes(R.string.delivery_card_error_full_title),
-                message = stringRes(R.string.delivery_card_error_full_message),
+                message = stringRes(R.string.delivery_card_error_full_message)
             )
             is DeliveryMethod.Error.AuthorizedPaymentTypes -> DeliveryModeErrorUiState(
                 title = stringRes(R.string.delivery_card_error_invalid_title),

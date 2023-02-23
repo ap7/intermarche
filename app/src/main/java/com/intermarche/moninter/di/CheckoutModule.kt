@@ -50,6 +50,7 @@ import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsMainViewMode
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryServicesProvidersViewModelFactory
 import com.intermarche.moninter.ui.checkout.delivery.DeliverySlotsShippingViewModelFactory
 import com.intermarche.moninter.ui.checkout.newdelivery.choosedeliverymode.ChooseDeliveryModeViewModelFactory
+import com.intermarche.moninter.ui.checkout.newdelivery.selecttimeslots.SelectTimeSlotsViewModelFactory
 import com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapViewModelFactory
 import com.intermarche.moninter.ui.checkout.packages.PackagesSellerMainViewModelFactory
 import com.intermarche.moninter.ui.checkout.payment.PaymentValidationViewModelFactory
@@ -395,17 +396,22 @@ class CheckoutModule {
     @Provides
     fun provideChooseDeliveryModeViewModelFactory(
         chooseDeliveryUseCase: ChooseDeliveryUseCase,
-        checkoutAddressesUseCase: CheckoutAddressesUseCase,
         freeShippingConditionUseCase: FreeShippingConditionUseCase,
         getDeliveriesUseCase: GetDeliveriesUseCase,
         editShippingAddressUseCase: EditShippingAddressUseCase,
         tagManager: TagManager
     ) = ChooseDeliveryModeViewModelFactory(
         chooseDeliveryUseCase = chooseDeliveryUseCase,
-        checkoutAddressesUseCase = checkoutAddressesUseCase,
         freeShippingConditionUseCase = freeShippingConditionUseCase,
         getDeliveriesUseCase = getDeliveriesUseCase,
         editShippingAddressUseCase = editShippingAddressUseCase,
         tagManager = tagManager
+    )
+
+    @Provides
+    fun provideSelectTimeSlotViewModelFactory(
+        chooseDeliveryUseCase: ChooseDeliveryUseCase,
+    ) = SelectTimeSlotsViewModelFactory(
+        chooseDeliveryUseCase = chooseDeliveryUseCase
     )
 }

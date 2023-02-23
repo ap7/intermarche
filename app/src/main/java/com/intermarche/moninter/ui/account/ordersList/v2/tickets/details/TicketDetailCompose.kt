@@ -30,7 +30,7 @@ import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
-import com.intermarche.moninter.ui.designsystem.atoms.TagWarrnig
+import com.intermarche.moninter.ui.designsystem.atoms.TagWarning
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
@@ -139,7 +139,7 @@ fun TicketDetailCreditHeader(
             )
         }
         uiState.headerDetail?.expiration?.let {
-            TagWarrnig(
+            TagWarning(
                 stringResource(
                     id = R.string.account_ticket_download_entry_expire_at,
                     it
@@ -259,7 +259,7 @@ fun TicketDetailDownloadEntry(
                 TextContentSR(labelRes = R.string.account_ticket_download_entry_store_subtitle)
             }
             if (uiState.expiration?.isNotBlank() == true) {
-                TagWarrnig(
+                TagWarning(
                     stringResource(
                         id = R.string.account_ticket_download_entry_expire_at,
                         uiState.expiration

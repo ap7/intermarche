@@ -29,11 +29,4 @@ class DeliveryActivity : BaseActivity(R.layout.delivery_activity) {
         super.onCreate(savedInstanceState)
         injector.checkoutComponent().inject(this)
     }
-
-    override fun onBackPressed() {
-        injector.releaseCheckoutComponent()
-        setResult(RESULT_CANCELED)
-        finish()
-        super.onBackPressed()
-    }
 }

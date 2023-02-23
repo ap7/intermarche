@@ -159,6 +159,7 @@ class MappingTest {
             volumeExtraCostAmount = 0.0,
             volumeExtraCost = 1,
             daysList = listOf(),
+            days = emptyList(),
             paymentsList = listOf(),
             hasMobileParking = false,
             isMovingForThePlanet = false,

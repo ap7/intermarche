@@ -3,11 +3,10 @@ package com.intermarche.moninter.data.network.checkout.deliveries
 import com.intermarche.moninter.data.network.cart.toDomain
 import com.intermarche.moninter.data.network.store.delivery.toPaymentMethod
 import com.intermarche.moninter.data.network.store.delivery.toPaymentType
-import com.intermarche.moninter.data.network.store.delivery.toRayonTimeSlot
 import com.intermarche.moninter.data.network.store.delivery.toServiceStatus
 import com.intermarche.moninter.data.network.store.delivery.toSlotStatus
-import com.intermarche.moninter.data.network.store.delivery.toSlotType
 import com.intermarche.moninter.domain.cart.SynchronizedItems
+import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.store.Store
@@ -118,7 +117,8 @@ internal fun CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2
         hasVolumeExtraCost = hasPositiveVolumeExtraCost,
         volumeExtraCostAmount = volumeExtraCostAmount,
         volumeExtraCost = extraCostVolume ?: 1,
-        daysList = days?.map { it.toDay() } ?: listOf(),
+        daysList = emptyList(),
+        days = days?.map { it.toDay(this) } ?: listOf(),
         paymentsList = availablePaymentTypes?.toPaymentOptions() ?: listOf(),
         exceptionalPayments = exceptionalPaymentTypes?.toPaymentOptions(true),
         hasMobileParking = parkingMobileEnabled ?: false,
@@ -130,18 +130,23 @@ internal fun CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2
     )
 }
 
-private fun CartDeliveryResponseJson.DeliveryMethodsJson.CreneauxByJourV2Json.toDay(): DeliveryMethod.Day {
+private fun CartDeliveryResponseJson.DeliveryMethodsJson.CreneauxByJourV2Json.toDay(
+    deliveryMethodJson: CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json
+): Deliveries.Day {
     val date = LocalDate.parse(date, DateTimeFormatter.ISO_LOCAL_DATE)
-    return DeliveryMethod.Day(
+    return Deliveries.Day(
         date = date,
-        timeSlots = timeSlots?.map { it.toTimeSlot(date) } ?: listOf()
+        timeSlots = timeSlots?.map { it.toTimeSlot(date, deliveryMethodJson) } ?: listOf()
     )
 }
 
 private val timeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
 private fun CartDeliveryResponseJson.DeliveryMethodsJson.CreneauV2Json
-.toTimeSlot(date: LocalDate): DeliveryMethod.TimeSlot {
+.toTimeSlot(
+    date: LocalDate,
+    deliveryMethodJson: CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json
+): Deliveries.TimeSlot {
     var startSlot = deliveryTimeSlotStartDateTime
     var endSlot = deliveryTimeSlotEndDateTime
     var slotStatus = status.toSlotStatus()
@@ -150,36 +155,61 @@ private fun CartDeliveryResponseJson.DeliveryMethodsJson.CreneauV2Json
         endSlot = "00:00"
         slotStatus = DeliveryMethod.TimeSlot.Status.UNAVAILABLE
     }
-    return DeliveryMethod.TimeSlot(
+
+    return Deliveries.TimeSlot(
         start = ZonedDateTime.of(date, LocalTime.parse(startSlot, timeFormatter), ZONE_ID_PARIS),
-        end = ZonedDateTime.of(date, LocalTime.parse(endSlot, timeFormatter), ZONE_ID_PARIS),
+        end = ZonedDateTime.of(deliveryTimeSlotEndDate ?: date, LocalTime.parse(endSlot, timeFormatter), ZONE_ID_PARIS),
         id = timeSlotId,
-        fees = costs ?: 0.0,
-        minFees = minimumCosts,
-        serviceProviders = deliveryProvider?.mapNotNull { it.toServiceProvider() } ?: emptyList(),
-        type = periodType.toSlotType(),
-        status = slotStatus,
-        freeShipping = costsOffered ?: false,
-        rayonTimeSlots = saleDepartments?.map { it.toRayonTimeSlot() } ?: emptyList()
+        minCosts = minimumCosts,
+        available = slotStatus == DeliveryMethod.TimeSlot.Status.AVAILABLE,
+        deliveryCosts = buildDeliveryCosts(deliveryMethodJson)
     )
 }
 
-private fun CartDeliveryResponseJson.DeliveryMethodsJson.CreneauByHourCarrierDetailsJson.toServiceProvider() =
-    kotlin.runCatching {
-        DeliveryMethod.ServiceProvider(
-            id = deliveryProviderId!!,
-            minFees = null,
-            privateData = privateData,
-            deliveryCost = with(deliveryCost!!) {
-                DeliveryMethod.DeliveryCost(
-                    locationFees = housingExtraTax ?: 0.0,
-                    volumeFees = volumeExtraTax ?: 0.0,
-                    totalCost = totalCost ?: 0.0,
-                    cost = cost ?: 0.0
+private fun CartDeliveryResponseJson.DeliveryMethodsJson.CreneauV2Json.buildDeliveryCosts(
+    deliveryMethodJson: CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json
+): List<Deliveries.DeliveryCosts> {
+    return when (deliveryMethodJson.deliveryType) {
+        DeliveryType.DRIVE24 -> {
+            val cost = costs ?: 0.0
+            listOf(
+                Deliveries.DeliveryCosts(
+                    cost = costs ?: 0.0,
+                    volumeCost = deliveryMethodJson.volumeCosts,
+                    housingCost = null,
+                    totalCost = cost + (deliveryMethodJson.volumeCosts ?: 0.0)
+                )
+            )
+        }
+        DeliveryType.DOMICILE -> {
+            deliveryProvider?.mapNotNull { it.deliveryCost?.toDomain() } ?: run {
+                val cost = costs ?: 0.0
+                val totalCost = (
+                    cost +
+                        (deliveryMethodJson.volumeCosts ?: 0.0) +
+                        (deliveryMethodJson.housingCosts ?: 0.0)
+                    )
+                listOf(
+                    Deliveries.DeliveryCosts(
+                        cost = cost,
+                        volumeCost = deliveryMethodJson.volumeCosts,
+                        housingCost = deliveryMethodJson.housingCosts,
+                        totalCost = totalCost
+                    )
                 )
             }
-        )
-    }.getOrNull()
+        }
+        else -> emptyList()
+    }
+}
+
+private fun CartDeliveryResponseJson.DeliveryMethodsJson.CreneauByHourCarrierDetailsJson
+.DeliveryCostJson.toDomain(): Deliveries.DeliveryCosts = Deliveries.DeliveryCosts(
+    cost = cost ?: 0.0,
+    volumeCost = volumeExtraTax,
+    housingCost = housingExtraTax,
+    totalCost = totalCost ?: 0.0
+)
 
 private fun CartDeliveryResponseJson.DeliveryMethodsJson.CarrierMetaData.toDomain() =
     DeliveryMethod.ServiceProviderMetaData(

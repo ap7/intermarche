@@ -12,7 +12,7 @@ import org.threeten.bp.format.DateTimeFormatter
 private val ZONE_ID_PARIS: ZoneId = ZoneId.of("Europe/Paris")
 private val date3 = LocalDate.parse("2017-11-23", DateTimeFormatter.ISO_LOCAL_DATE)
 
-val timeSlotFixture = DeliveryMethod.TimeSlot(
+val timeSlotFixtureLegacy = DeliveryMethod.TimeSlot(
     start = ZonedDateTime.of(date3, LocalTime.of(8, 30), ZONE_ID_PARIS),
     end = ZonedDateTime.of(date3, LocalTime.of(10, 30), ZONE_ID_PARIS),
     id = 40056,
@@ -22,6 +22,22 @@ val timeSlotFixture = DeliveryMethod.TimeSlot(
     freeShipping = true,
     rayonTimeSlots = emptyList(),
     minFees = null
+)
+
+val timeSlotFixture = Deliveries.TimeSlot(
+    start = ZonedDateTime.of(date3, LocalTime.of(8, 30), ZONE_ID_PARIS),
+    end = ZonedDateTime.of(date3, LocalTime.of(10, 30), ZONE_ID_PARIS),
+    id = 40056,
+    minCosts = null,
+    deliveryCosts = listOf(
+        Deliveries.DeliveryCosts(
+            cost = 3.0,
+            volumeCost = null,
+            housingCost = null,
+            totalCost = 3.0,
+        )
+    ),
+    available = true
 )
 
 val deliveryMethodFixture = DeliveryMethod(
@@ -52,6 +68,12 @@ val deliveryMethodFixture = DeliveryMethod(
     volumeExtraCost = 0,
     daysList = listOf(
         DeliveryMethod.Day(
+            date = LocalDate.now(),
+            timeSlots = listOf(timeSlotFixtureLegacy)
+        )
+    ),
+    days = listOf(
+        Deliveries.Day(
             date = LocalDate.now(),
             timeSlots = listOf(timeSlotFixture)
         )

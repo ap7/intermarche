@@ -45,7 +45,7 @@ class PaymentDeliveryFeesViewModel : AutobindedViewModel {
         }
 
         totalCommand.preparationCost?.let { models.add(PaymentDeliveryFeesLineViewModel(PREPARATION, it)) }
-        totalCommand.shippingCost?.let { models.add(PaymentDeliveryFeesLineViewModel(DELIVERY, it)) }
+        totalCommand.shippingCostItm?.let { models.add(PaymentDeliveryFeesLineViewModel(DELIVERY, it)) }
         totalCommand.volumeCost?.let { models.add(PaymentDeliveryFeesLineViewModel(VOLUME, it)) }
         totalCommand.housingCost?.let { models.add(PaymentDeliveryFeesLineViewModel(LOCATION, it)) }
 

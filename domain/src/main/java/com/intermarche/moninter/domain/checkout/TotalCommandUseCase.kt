@@ -26,7 +26,9 @@ data class TotalCommand(
     val volumeCost: Double? = null,
     val vouchers: Double? = null,
     val discount: Double? = null,
-    val cashback: Double? = null
+    val cashback: Double? = null,
+
+    val shippingCostItm: Double? = null
 )
 
 class TotalCommandUseCase(
@@ -51,7 +53,7 @@ class TotalCommandUseCase(
             ?.takeIf { sellerId == ITM_SELLER_ID } ?: shoppingCart.getItems(sellerId = sellerId).size
     }
 
-    @Suppress("NestedBlockDepth", "ComplexMethod")
+    @Suppress("NestedBlockDepth", "ComplexMethod", "LongMethod")
     private fun computeTotalCommand(checkoutData: CheckoutData): TotalCommand {
         val savings = checkoutData.deliveries.valuations?.totalDiscount ?: 0.0
         val total = checkoutData.deliveries.amount + savings
@@ -116,7 +118,11 @@ class TotalCommandUseCase(
 
             cashback = computeCashbackVisibility(cashback, checkoutData),
             discount = discount.nullIfEqualsZero(),
-            vouchers = vouchers.nullIfEqualsZero()
+            vouchers = vouchers.nullIfEqualsZero(),
+
+            shippingCostItm = shippingCostItm.takeIf {
+                checkoutData.chosenAccessMode == Store.AccessMode.SHIPPING
+            }
         )
     }
 

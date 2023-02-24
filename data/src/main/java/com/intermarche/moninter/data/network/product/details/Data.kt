@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.product.details
 
+import com.intermarche.moninter.data.network.product.CustomBannerJson
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.SimilarOfferJson
 
@@ -159,10 +160,12 @@ object Data {
         isCollectorPartners = false,
         collectorPoint = 0,
         pictograms = emptyList(),
-        customBanner = ProductJson.CustomBannerJson(
+        customBanner = CustomBannerJson(
             backgroundColor = "#FF0000",
             textColor = "#B00020",
-            title = "LE MEILLEUR DU QUOTIDIEN AU MEILLEUR PRIX"
+            title = "LE MEILLEUR DU QUOTIDIEN AU MEILLEUR PRIX",
+            redirectionId = "130589",
+            type = "1332"
         ),
         collectorIcon = "",
         collectorLabel = "",

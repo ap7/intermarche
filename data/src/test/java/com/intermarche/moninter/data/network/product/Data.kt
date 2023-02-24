@@ -435,10 +435,12 @@ class Data {
             idProduitNtf = ""
         )
 
-        val customBannerJson = ProductJson.CustomBannerJson(
+        val customBannerJson = CustomBannerJson(
             backgroundColor = "#000000",
             textColor = "#FFFFFF",
-            title = null
+            title = null,
+            redirectionId = "1332",
+            type = "BOUTIQUE"
         )
     }
 }

@@ -11,8 +11,11 @@ import android.transition.TransitionManager
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.unit.dp
 import androidx.core.widget.NestedScrollView
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.activityViewModels
@@ -606,13 +609,17 @@ open class ProductDetailsFragment : BaseFragment() {
         binding.root.findViewById<ComposeView>(R.id.mdd_shop_redirection)
             .setContent {
                 MonInterTheme {
-                    val shopId = viewModel.shopIdMdd.collectAsState()
-                    shopId.value?.let { id ->
-                        viewModel.product.brand?.let { brand ->
-                            MDDProductShopButton(name = brand, shopId = id, onShopClick = {
-                                tagManager.tagMDDProduct(brand, id)
-                                goTo(ShopActivity.createIntent(requireContext(), id))
-                            })
+                    val state = viewModel.shopSpotLightState.collectAsState()
+                    state.value.let { shops ->
+                        if (shops.isNotEmpty()) {
+                            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                shops.forEach { (label, shopId) ->
+                                    ShopSpotLightButton(name = label, shopId = shopId, onShopClick = {
+                                        tagManager.tagMDDProduct(label, it)
+                                        goTo(ShopActivity.createIntent(requireContext(), it))
+                                    })
+                                }
+                            }
                         }
                     }
                 }

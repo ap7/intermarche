@@ -111,14 +111,23 @@ data class ProductJson(
         @SerializedName("idZone") val idZone: Int,
         @SerializedName("infoBulle") val tooltip: String?
     ) : Parcelable
+}
 
-    @Parcelize
+@Parcelize
+@Keep
+data class CustomBannerJson(
+    @SerializedName("backgroundColor") val backgroundColor: String?,
+    @SerializedName("textColor") val textColor: String?,
+    @SerializedName("title") val title: String?,
+    @SerializedName("redirectionId") val redirectionId: String?,
+    @SerializedName("type") val type: String
+) : Parcelable {
     @Keep
-    data class CustomBannerJson(
-        @SerializedName("backgroundColor") val backgroundColor: String?,
-        @SerializedName("textColor") val textColor: String?,
-        @SerializedName("title") val title: String?
-    ) : Parcelable
+    enum class Type(val key: String) {
+        SHOP("BOUTIQUE"),
+        SHELVE("RAYON"),
+        LIST("LISTE")
+    }
 }
 
 @Parcelize

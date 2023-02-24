@@ -47,7 +47,6 @@ data class ProductDetails(
     override val standardProductScoreInnit: ProductScoreInnit?,
     override val customProductScoreInnit: ProductScoreInnit? = null,
     val isPresentAlcoholProduct: Boolean? = false,
-    val isEverydayProductAtBestPrice: Boolean = false,
     var isFromZoom: Boolean = false,
     val repairIndex: String? = null,
     val energyClass: String? = null,

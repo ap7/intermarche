@@ -246,8 +246,11 @@ open class ProductDetailsViewModel(
     val onRecommendationClick: MutableSharedFlow<Product> = MutableSharedFlow()
     val mentionProspectusVisibility = (product.addToCartRules?.addToCart == false)
     val customOfferData: MutableLiveData<Pair<CustomOfferUIData, String>> = MutableLiveData()
-    private val _shopIdMdd: MutableStateFlow<String?> = MutableStateFlow(productDetails?.shopId)
-    val shopIdMdd: StateFlow<String?> = _shopIdMdd
+
+    private val _shopSpotLightState: MutableStateFlow<List<ShopSpotLightUIData>> =
+        MutableStateFlow(emptyList())
+    val shopSpotLightState: StateFlow<List<ShopSpotLightUIData>> = _shopSpotLightState
+
     val addToCartVisibility: Boolean = if (product.idProduit.isBlank() || customOffer != null) {
         false
     } else {
@@ -480,12 +483,13 @@ open class ProductDetailsViewModel(
         }
 
         val rules = productDetails?.product?.addToCartRules
-
         if ((rules != null && rules.addToCart) || productDetails == null) {
             loadDetails()
             updateScoreInit(product)
+            getShopSpotLightInfo(productDetails)
         } else {
             setDetails(productDetails)
+            getShopSpotLightInfo(productDetails)
         }
     }
 
@@ -515,7 +519,8 @@ open class ProductDetailsViewModel(
                             goToPreferencesNutritionInnitListingObservable.value = true
                         },
                         goToAdditivesExplanation = {
-                            goToAdditivesExplanationObservable.value = baseScoreInnit.getScoreInnit()
+                            goToAdditivesExplanationObservable.value =
+                                baseScoreInnit.getScoreInnit()
                         },
                         tagManager = tagManager
                     )
@@ -700,7 +705,7 @@ open class ProductDetailsViewModel(
                     val productDetails = handleCustomOfferData(it)
                     setDetails(productDetails)
                     isLoading.set(false)
-                    _shopIdMdd.value = productDetails.shopId
+                    getShopSpotLightInfo(productDetails)
                 }
             }, { error ->
                 handler.post {
@@ -713,8 +718,28 @@ open class ProductDetailsViewModel(
                         Timber.w(error)
                         isLoading.set(false)
                     }
+                    // If we have PRODUCT_NOT_FOUND
+                    getShopSpotLightInfo(productDetails)
                 }
             })
+    }
+
+    private fun getShopSpotLightInfo(productDetails: ProductDetails?) {
+        val listOfShop = mutableListOf<ShopSpotLightUIData>()
+        // MDD
+        productDetails?.shopId?.let { shopId ->
+            productDetails.product.brand?.let { brand ->
+                listOfShop.add(ShopSpotLightUIData(brand, shopId))
+            }
+        }
+        // Custom Banner
+        (productDetails?.product?.customBanner ?: product.customBanner)?.let {
+            headBandProduct ->
+            headBandProduct.redirectionId?.takeIf { it.isNotBlank() }?.let { redirectionId ->
+                listOfShop.add(ShopSpotLightUIData(headBandProduct.title, redirectionId))
+            }
+        }
+        _shopSpotLightState.update { listOfShop }
     }
 
     private fun loadProductFromCatalogZero(idProduct: String) {
@@ -1130,12 +1155,11 @@ open class ProductDetailsViewModel(
             productDetails.informations != null || productDetails.origin != null ||
                 productDetails.nutrition != null
         )
-
         showPictograms(productDetails.product.pictograms)
-
         prepareTabsForNavigation()
         liveDataCanDisplayHighlights.value = true
         updatePrivateCopyTax(productDetails.privateCopyTax)
+        getShopSpotLightInfo(productDetails)
     }
 
     // Once every component is loaded,
@@ -1537,3 +1561,8 @@ enum class TaxType(
         actionText = R.string.private_copy_tax_redirection
     )
 }
+
+data class ShopSpotLightUIData(
+    val label: String,
+    val shopId: String
+)

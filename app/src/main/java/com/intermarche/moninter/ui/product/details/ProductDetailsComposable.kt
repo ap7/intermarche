@@ -37,7 +37,7 @@ import com.intermarche.moninter.ui.product.productcell.Quantity
 import com.intermarche.moninter.ui.product.productcell.SimilarProductCellBlocCompose
 
 @Composable
-fun MDDProductShopButton(name: String, shopId: String, onShopClick: (shopId: String) -> Unit) {
+fun ShopSpotLightButton(name: String, shopId: String, onShopClick: (shopId: String) -> Unit) {
     Box(
         modifier = Modifier
             .fillMaxWidth()

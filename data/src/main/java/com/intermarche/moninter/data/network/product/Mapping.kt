@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.product
 
 import com.intermarche.moninter.data.network.checkout.CheckoutRequestJson.CartJson.ItemJson.ItemInfoJson
+import com.intermarche.moninter.data.network.product.CustomBannerJson.Type
 import com.intermarche.moninter.data.network.product.details.toDomain
 import com.intermarche.moninter.domain.product.AdditiveDetail
 import com.intermarche.moninter.domain.product.AdditiveDetailLevel
@@ -353,17 +354,22 @@ private fun TrackingJson.toDomain(): Tracking? {
     return if (code != null && type != null) Tracking(type = type, code = code) else null
 }
 
-fun ProductJson.CustomBannerJson.toDomain(): Product.CustomBanner? {
+fun CustomBannerJson.toDomain(): Product.CustomBanner? {
     return if (this.backgroundColor.isNullOrBlank() ||
         this.textColor.isNullOrBlank() ||
         this.title.isNullOrBlank()
     ) {
         null
     } else {
+        val customBannerType = Type.values().find { it.key == type }
+        val redirectionId = this.redirectionId?.takeIf {
+            CustomBannerJson.Type.SHOP == customBannerType
+        }
         Product.CustomBanner(
             backgroundColor = this.backgroundColor,
             textColor = this.textColor,
-            title = this.title
+            title = this.title,
+            redirectionId = redirectionId
         )
     }
 }

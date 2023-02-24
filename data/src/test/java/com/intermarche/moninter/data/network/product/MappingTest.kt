@@ -566,7 +566,7 @@ class MappingTest {
     }
 
     @Test
-    fun testToDomainReturnCustomBannerObjectWhenAllPropertiesArePresent() {
+    fun testCustomBannerObjectWhenAllPropertiesArePresent() {
         val customBannerJson = data.domain.customBannerJson.copy(
             backgroundColor = "#000000",
             textColor = "#FFFFFF",
@@ -581,7 +581,7 @@ class MappingTest {
     }
 
     @Test
-    fun testToDomainReturnNullBackgroundColorIsMissing() {
+    fun testCustomBannerReturnNullWhenBackgroundColorIsMissing() {
         val customBannerJson = data.domain.customBannerJson.copy(
             backgroundColor = null,
             textColor = "#FFFFFF",
@@ -594,7 +594,7 @@ class MappingTest {
     }
 
     @Test
-    fun testToDomainReturnNullWhenTextColorIsMissing() {
+    fun testCustomBannerReturnNullWhenTextColorIsMissing() {
         val customBannerJson = data.domain.customBannerJson.copy(
             backgroundColor = "#000000",
             textColor = null,
@@ -607,7 +607,7 @@ class MappingTest {
     }
 
     @Test
-    fun testToDomainReturnNullWhenTitleMissing() {
+    fun testCustomBannerReturnNullWhenTitleMissing() {
         val customBannerJson = data.domain.customBannerJson.copy(
             backgroundColor = "#000000",
             textColor = "#FFFFFF",

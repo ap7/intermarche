@@ -125,7 +125,8 @@ data class Product(
     data class CustomBanner(
         val backgroundColor: String,
         val textColor: String,
-        val title: String
+        val title: String,
+        val redirectionId: String?
     ) : Parcelable
 
     @Parcelize

@@ -5,6 +5,7 @@ import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.product.CatalogProduct.MKP
 import com.intermarche.moninter.data.network.product.CatalogProduct.PDV
+import com.intermarche.moninter.data.network.product.CustomBannerJson
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.ProductJson.BenefitJson
 import com.intermarche.moninter.data.network.product.ProductJson.PictogramJson
@@ -40,7 +41,7 @@ data class ProductDetailsJson(
     @SerializedName("idRayon") val shelveId: Int?,
     @SerializedName("idFamille") val familyId: Int?,
     @SerializedName("pictogrammes") val pictograms: List<PictogramJson>?,
-    @SerializedName("customBanner") val customBanner: ProductJson.CustomBannerJson?,
+    @SerializedName("customBanner") val customBanner: CustomBannerJson?,
     @SerializedName("collectorPartenaire") val isCollectorPartners: Boolean = false,
     @SerializedName("libelleVignette") val collectorLabel: String? = null,
     @SerializedName("vignetteCollector") val collectorPoint: Int,

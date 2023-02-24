@@ -4,7 +4,7 @@
       "id": "address_rectification",
       "name": "DQE",
       "description": "",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "anonymous_cart",

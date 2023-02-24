@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.datalayer
 
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.auth.AuthStateRepository
 import com.intermarche.moninter.domain.store.Store
@@ -49,4 +50,5 @@ class FetchDataLayerUseCase(
     }
 }
 
+@Keep
 class DataLayerFetchFail : Throwable("Auth state not null and account Id null")

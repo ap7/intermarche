@@ -175,7 +175,7 @@ private fun String.checkVal(): String {
 
 fun ProductScoreInnitJson?.toDomain(scoreLevels: List<ScoreLevel>? = emptyList()):
     ProductScoreInnit? {
-    if (FeatureFlippingConfig.isGlobalSmartConsoEnabled()) return null
+    if (!FeatureFlippingConfig.isGlobalSmartConsoEnabled()) return null
     return this?.default?.let { score ->
         val qualificationList: MutableList<ProductInnitQualification> = mutableListOf()
         qualificationList.addAll(

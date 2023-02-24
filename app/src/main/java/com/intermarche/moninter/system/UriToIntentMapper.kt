@@ -306,7 +306,7 @@ class UriToIntentMapper(
     private suspend fun manageHelpCenter(uri: Uri): Result<Intent> {
         return withContext(backgroundDispatcher) {
             runSuspendCatching {
-                if (FeatureFlippingConfig.isGlobalHelpCenterEnabled()) {
+                if (!FeatureFlippingConfig.isGlobalHelpCenterEnabled()) {
                     throw IllegalStateException("Deeplink not handled")
                 }
                 val pathSegment = uri.pathSegments

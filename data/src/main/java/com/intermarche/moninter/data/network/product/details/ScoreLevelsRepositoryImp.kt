@@ -33,7 +33,7 @@ class ScoreLevelsRepositoryImp(private val remoteConfigContract: RemoteConfigCon
     }
 
     override fun getScoreLevels(): Single<List<ScoreLevel>> {
-        return if (FeatureFlippingConfig.isGlobalSmartConsoEnabled()) {
+        return if (!FeatureFlippingConfig.isGlobalSmartConsoEnabled()) {
             Single.just(emptyList())
         } else {
             remoteConfigContract.getRemoteConfigString(INNIT_SCORE_LEVELS_REMOTE_KEY)

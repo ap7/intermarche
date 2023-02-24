@@ -21,6 +21,7 @@ import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.consent.Vendors
@@ -44,7 +45,9 @@ import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.details.StoreDetailActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.CoroutinesTestRule
+import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.checkIsUrl
+import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
@@ -57,6 +60,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.MockitoAnnotations
+import org.mockito.kotlin.willReturn
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
@@ -137,6 +141,13 @@ class UriToIntentMapperTest {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
         FeatureFlippingLocal.init(mockPreferences)
+        FeatureFlippingLocal.isTesting = true
+        given(
+            mockPreferences.getBoolean(
+                eq(FeatureFlippingConfig.getGlobalSmartConsoId()),
+                any()
+            )
+        ).willReturn { true }
         given(consentManager.checkVendor(Vendors.Adjust)).willReturn(true)
         intentMapper = UriToIntentMapper(
             activity,
@@ -159,8 +170,6 @@ class UriToIntentMapperTest {
     fun should_dispatch_to_smart_conso_recap() {
         runTest {
             // given
-            FeatureFlippingLocal.isTesting = true
-            FeatureFlippingLocal.init(mockPreferences)
             given(mockPreferences.getBoolean("smartconso_qestionnaire", false)).willAnswer { true }
             given(userSession.isSignedIn()).willAnswer { true }
             // assert
@@ -174,8 +183,13 @@ class UriToIntentMapperTest {
     @Test
     fun shoudld_dispatch_to_HELP_CENTER() {
         runTest {
-            FeatureFlippingLocal.init(mockPreferences)
             given(userSession.isSignedIn()).willAnswer { true }
+            given(
+                mockPreferences.getBoolean(
+                    eq(FeatureFlippingConfig.getGlobalHelpCenterId()),
+                    any()
+                )
+            ).willReturn { true }
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(helpPathLink))
                     .getOrNull()!!.component!!.className
@@ -187,8 +201,12 @@ class UriToIntentMapperTest {
     fun shoudld_dispatch_to_FAQ() {
         runTest {
             // given
-            FeatureFlippingLocal.isTesting = true
-            FeatureFlippingLocal.init(mockPreferences)
+            given(
+                mockPreferences.getBoolean(
+                    eq(FeatureFlippingConfig.getGlobalHelpCenterId()),
+                    any()
+                )
+            ).willReturn { true }
             given(userSession.isSignedIn()).willAnswer { true }
 
             Truth.assertThat(
@@ -202,8 +220,12 @@ class UriToIntentMapperTest {
     fun shoudld_dispatch_to_FAQ_INNIT() {
         runTest {
             // given
-            FeatureFlippingLocal.isTesting = true
-            FeatureFlippingLocal.init(mockPreferences)
+            given(
+                mockPreferences.getBoolean(
+                    eq(FeatureFlippingConfig.getGlobalHelpCenterId()),
+                    any()
+                )
+            ).willReturn { true }
             given(userSession.isSignedIn()).willAnswer { true }
 
             Truth.assertThat(
@@ -217,7 +239,6 @@ class UriToIntentMapperTest {
     fun should_dispatch_link_to_home() {
         runTest {
             // given
-            FeatureFlippingLocal.init(mockPreferences)
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(homeLink)).getOrNull()!!.component!!.className
             ).isEqualTo(HomeActivity::class.java.canonicalName)

@@ -48,6 +48,7 @@ import androidx.lifecycle.LiveData
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardActions
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardEntry
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.DashBoardEntryState
@@ -80,10 +81,13 @@ fun AccountDashboardCompose(
     ordersState: LiveData<DashBoardEntryState>,
     loyaltyState: LiveData<DashBoardEntryState>,
     consoMieuxData: Pair<Boolean, LiveData<DashBoardEntryState>>,
-    actionListener: (AccountDashboardActions) -> Unit
+    actionListener: (AccountDashboardActions) -> Unit,
+    dashBoardEntryTextItemsState: StateFlow<List<AccountConnectedNewViewModel.DashBoardEntryTextItem>>
 ) {
     MonInterTheme {
         val headerStateObserver = accountHeaderState.collectAsState()
+        val dashBoardEntryTextItemsObserver = dashBoardEntryTextItemsState.collectAsState()
+
         val ordersStateObserver =
             ordersState.observeAsState(
                 DashBoardEntryState.INIT(
@@ -161,27 +165,18 @@ fun AccountDashboardCompose(
                         }
                     }
                     Spacer(modifier = Modifier.height(32.dp))
-                    AccountClickableEntryText(
-                        textRes = R.string.account_dashboard_entry_infos_title,
-                        action = {
-                            actionListener(AccountDashboardActions.GoToAccountInformation)
+                    dashBoardEntryTextItemsObserver.value.apply {
+                        this.forEachIndexed { index, dashBoardEntryTextItem ->
+                            AccountClickableEntryText(textRes = dashBoardEntryTextItem.displayName) {
+                                actionListener.invoke(dashBoardEntryTextItem.action)
+                            }
+                            if (index != this.lastIndex) {
+                                Spacer(modifier = Modifier.height(24.dp))
+                            } else {
+                                Spacer(modifier = Modifier.height(72.dp))
+                            }
                         }
-                    )
-                    Spacer(modifier = Modifier.height(24.dp))
-                    AccountClickableEntryText(
-                        textRes = R.string.account_dashboard_entry_sav_title,
-                        action = {
-                            actionListener(AccountDashboardActions.GoToSAV)
-                        }
-                    )
-                    Spacer(modifier = Modifier.height(24.dp))
-                    AccountClickableEntryText(
-                        textRes = R.string.account_dashboard_entry_legal_notice,
-                        action = {
-                            actionListener(AccountDashboardActions.GoToLegalNotice)
-                        }
-                    )
-                    Spacer(modifier = Modifier.height(72.dp))
+                    }
                 }
             }
             AccountDashboardHeader(
@@ -355,7 +350,8 @@ fun AccountDashboardHeader(
                                     )
                                     if (isNotPro && !isActivating) {
                                         Column(
-                                            modifier = Modifier.fillMaxWidth()
+                                            modifier = Modifier
+                                                .fillMaxWidth()
                                                 .padding(top = 24.dp)
                                         ) {
                                             ItmFilledButton(
@@ -420,7 +416,9 @@ fun DashboardEntryCompose(
         }
     ) {
         ConstraintLayout(
-            Modifier.fillMaxWidth().wrapContentHeight()
+            Modifier
+                .fillMaxWidth()
+                .wrapContentHeight()
                 .clickable { action(entryState.accountDashboardEntry.action) }
         ) {
             val (image, state) = createRefs()
@@ -517,7 +515,8 @@ fun DashboardEntryCompose(
                         top.linkTo(parent.top)
                         bottom.linkTo(parent.bottom)
                     }
-                    .fillMaxHeight().padding(end = 16.dp)
+                    .fillMaxHeight()
+                    .padding(end = 16.dp)
             ) {
                 when (entryState) {
                     is DashBoardEntryState.INIT, is DashBoardEntryState.ERROR -> Text(

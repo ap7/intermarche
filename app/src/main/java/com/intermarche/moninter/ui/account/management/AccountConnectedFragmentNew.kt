@@ -169,7 +169,8 @@ class AccountConnectedFragmentNew : BaseFragment() {
                         viewModel.shouldShowConsoMieux,
                         viewModel.consoMieuxState
                     ),
-                    actionListener = eventActionListener
+                    actionListener = eventActionListener,
+                    dashBoardEntryTextItemsState = viewModel.dashBoardEntryTextItems
                 )
             }
         }

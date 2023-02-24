@@ -490,6 +490,12 @@
       "name": "Smart conso (portugal)",
       "description": "",
       "isEnabled": true
+    },
+    {
+      "id": "global_help_center",
+      "name": "Help center (portugal)",
+      "description": "",
+      "isEnabled": true
     }
   ]
 }

@@ -8,6 +8,7 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsActivity
@@ -15,6 +16,7 @@ import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -79,7 +81,13 @@ class LoyaltyAuthenticationActivity :
                 CREDENTIAL_REQUEST_CODE
             )
         }
-        goToHelpButton.setOnClickListener { goTo(AccountHelpActivity.createIntent(this, true)) }
+        if (!FeatureFlippingConfig.isGlobalHelpCenterEnabled()) {
+            goToHelpButton.go()
+        } else {
+            goToHelpButton.setOnClickListener {
+                goTo(AccountHelpActivity.createIntent(this, true))
+            }
+        }
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

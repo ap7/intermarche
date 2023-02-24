@@ -6,18 +6,22 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.view.doOnLayout
 import com.intermarche.moninter.R
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.USABILLA_FORM_ID_SES_SURVEY
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.usabilla.UsabillaViewWrapper
 import com.intermarche.moninter.utils.bindView
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.launchSignInFragment
+import com.intermarche.moninter.utils.show
 import kotlin.math.abs
 
 class AccountNotConnectedFragment : BaseFragment() {
@@ -60,6 +64,14 @@ class AccountNotConnectedFragment : BaseFragment() {
         super.onViewCreated(view, savedInstanceState)
         initViews()
         setHasOptionsMenu(false)
+        view.findViewById<LinearLayout>(R.id.help_center_container).apply {
+            if (!FeatureFlippingConfig.isGlobalHelpCenterEnabled()) {
+                this.go()
+            } else {
+                this.show()
+            }
+        }
+
         usabillaCta.doOnLayout {
             it.apply {
                 rotation = 270.toFloat()

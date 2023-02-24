@@ -489,7 +489,13 @@
       "id": "global_smart_conso",
       "name": "Smart conso (portugal)",
       "description": "",
-      "isEnabled": true
+      "isEnabled": false
+    },
+    {
+      "id": "global_help_center",
+      "name": "Help center (portugal)",
+      "description": "",
+      "isEnabled": false
     }
   ]
 }

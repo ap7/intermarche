@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.product.details.GetProductDetailsInteract
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.consent.Vendors
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -305,6 +306,9 @@ class UriToIntentMapper(
     private suspend fun manageHelpCenter(uri: Uri): Result<Intent> {
         return withContext(backgroundDispatcher) {
             runSuspendCatching {
+                if (FeatureFlippingConfig.isGlobalHelpCenterEnabled()) {
+                    throw IllegalStateException("Deeplink not handled")
+                }
                 val pathSegment = uri.pathSegments
                 when (pathSegment.size) {
                     1 -> AccountHelpActivity.createIntent(

@@ -379,10 +379,6 @@
     <string name="delivery_card_shipping_pricing_threshold_segment">T_de %1$s à %2$s</string>
     <string name="delivery_card_shipping_pricing_threshold_above">T_dès %s</string>
 
-    <string name="delivery_card_shipping_error_minimum_amount_message">T_Plus que %s d’achats de produits Intermarché pour profiter de la livraison.</string>
-
-    <string name="delivery_card_shipping_error_max_volume_message">T_Votre panier contient plus de %s L. Réduisez les quantités pour bénéficier de la livraison.</string>
-
     <string name="delivery_card_drive24_schedule_title">T_Horaires</string>
     <string name="delivery_card_drive24_schedule">T_Accessible 24H/24 7J/7</string>
 

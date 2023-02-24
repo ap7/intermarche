@@ -1,11 +1,13 @@
 package com.intermarche.moninter.ui.account.management
 
+import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
@@ -31,9 +33,14 @@ import com.intermarche.moninter.utils.now
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import net.openid.appauth.AppAuthConfiguration
+import proguard.annotation.Keep
 import timber.log.Timber
 
 @Suppress("LongParameterList")
@@ -45,7 +52,8 @@ class AccountConnectedNewViewModel(
     luckyCartUseCase: LuckyCartUseCase,
     signOutUseCase: SignOutUseCase,
     private val tagManager: TagManager,
-    tagContext: TagContext
+    tagContext: TagContext,
+    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : SignOutViewModel(
     signOutUseCase = signOutUseCase,
     authConfig = appAuthConfiguration,
@@ -66,12 +74,35 @@ class AccountConnectedNewViewModel(
     private val _consoMieuxState = MutableLiveData<DashBoardEntryState>()
     val consoMieuxState = _consoMieuxState
     private val disposable = CompositeDisposable()
+    private val _dashBoardEntryTextItems: MutableStateFlow<List<DashBoardEntryTextItem>> =
+        MutableStateFlow(emptyList())
+    val dashBoardEntryTextItems: StateFlow<List<DashBoardEntryTextItem>> = _dashBoardEntryTextItems
 
     val hasLoyaltyCard = MutableLiveData(false)
 
     init {
         observerLastOrders()
         if (shouldShowConsoMieux) observeSavedAmount()
+        viewModelScope.launch(backgroundDispatcher) {
+            _dashBoardEntryTextItems.update {
+                listOfNotNull(
+                    DashBoardEntryTextItem(
+                        displayName = R.string.account_dashboard_entry_infos_title,
+                        action = AccountDashboardActions.GoToAccountInformation
+                    ),
+                    if (FeatureFlippingConfig.isGlobalHelpCenterEnabled()) {
+                        DashBoardEntryTextItem(
+                            displayName = R.string.account_dashboard_entry_sav_title,
+                            action = AccountDashboardActions.GoToSAV
+                        )
+                    } else null,
+                    DashBoardEntryTextItem(
+                        displayName = R.string.account_dashboard_entry_legal_notice,
+                        action = AccountDashboardActions.GoToLegalNotice
+                    )
+                )
+            }
+        }
     }
 
     private fun observerLastOrders() {
@@ -216,12 +247,18 @@ class AccountConnectedNewViewModel(
         disposable.clear()
         super.onCleared()
     }
-
+    @Keep
     data class DashBoardHeaderAccountDisplay(
         val displayName: String = "",
         val loyaltyStatus: LoyaltyStatus = LoyaltyStatus.None,
         val headerExpandedVisible: Boolean = false,
         val headerOffset: Int = 0
+    )
+
+    @Keep
+    data class DashBoardEntryTextItem(
+        @StringRes val displayName: Int,
+        val action: AccountDashboardActions
     )
 
     sealed class DashBoardEntryState(open val accountDashboardEntry: AccountDashboardEntry) {

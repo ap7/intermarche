@@ -18,6 +18,7 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.SignOutActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
+import com.intermarche.moninter.ui.account.advantages.LoyaltyAdvantagesActivity
 import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
 import com.intermarche.moninter.ui.account.consomieux.BilanConsoReportsActivity
 import com.intermarche.moninter.ui.account.consomieux.BilanConsoReportsFragment
@@ -356,6 +357,7 @@ interface AppComponent {
     fun inject(activity: StickersActivity)
     fun inject(activity: ShareStickersActivity)
     fun inject(activity: AccountConsoMieuxActivity)
+    fun inject(activity: LoyaltyAdvantagesActivity)
     fun inject(activity: BilanConsoSavingsActivity)
     fun inject(activity: BilanConsoSpendableActivity)
     fun inject(activity: BilanConsoReportsActivity)

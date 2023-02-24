@@ -553,6 +553,11 @@
             android:screenOrientation="sensorPortrait" />
 
         <activity
+            android:name=".ui.account.advantages.LoyaltyAdvantagesActivity"
+            android:label="@string/advantages_tile_challenges"
+            android:screenOrientation="sensorPortrait" />
+
+        <activity
             android:name=".ui.cart.cartitemcomment.CartItemCommentActivity"
             android:label="@string/comment_activity"
             android:screenOrientation="sensorPortrait"

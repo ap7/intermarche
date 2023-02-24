@@ -119,14 +119,20 @@ class AccountAdvantagesViewModel(
                 if (FeatureFlippingConfig.isCardVignettesEnabled()) {
                     listTiles.add(AdvantageTileTypeUI.Stickers(tilesDataHolder.stickers))
                 }
-            }
-            if (loyaltyStatus.value is LoyaltyStatus.Card) {
                 if (FeatureFlippingConfig.isCardCommunautesEnabled()) {
                     listTiles.add(AdvantageTileTypeUI.Communities)
                 }
                 if (FeatureFlippingConfig.isCardAvantagesPetitsBudgetsEnabled()) {
                     listTiles.add(AdvantageTileTypeUI.CommunityBudget)
                 }
+                if (FeatureFlippingConfig.isCardMesOffresPersonnaliseesEnabled() && hasCustomOffers) {
+                    listTiles.add(AdvantageTileTypeUI.CustomOffers(tilesDataHolder.customOffers))
+                }
+            }
+            if (loyaltyStatus.value is LoyaltyStatus.None &&
+                FeatureFlippingConfig.isWinningChallengesEnabled()
+            ) {
+                listTiles.add(AdvantageTileTypeUI.WinningChallenges)
             }
             if (FeatureFlippingConfig.isCardBaEnabled()) {
                 listTiles.add(AdvantageTileTypeUI.Vouchers(tilesDataHolder.vouchers))
@@ -134,11 +140,9 @@ class AccountAdvantagesViewModel(
             if (FeatureFlippingConfig.isCardCodeDeReductionEnabled()) {
                 listTiles.add(AdvantageTileTypeUI.DiscountCode(tilesDataHolder.discountCode))
             }
-            if (loyaltyStatus.value is LoyaltyStatus.Card &&
-                FeatureFlippingConfig.isCardMesOffresPersonnaliseesEnabled() &&
-                hasCustomOffers
-            ) {
-                listTiles.add(AdvantageTileTypeUI.CustomOffers(tilesDataHolder.customOffers))
+
+            listTiles.sortedBy {
+                it.order
             }
             _listAdvantagesTiles.emit(listTiles.toList())
         }
@@ -397,14 +401,15 @@ data class VouchersTileUIData(
 
 data class CustomOffersInfosUIData(val nbOffers: Int)
 
-sealed class AdvantageTileTypeUI {
-    class Stickers(var data: StickersInfosUIData? = null) : AdvantageTileTypeUI()
-    object WinningChallenges : AdvantageTileTypeUI()
-    object CommunityBudget : AdvantageTileTypeUI()
-    object Communities : AdvantageTileTypeUI()
-    class Vouchers(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI()
-    class DiscountCode(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI()
-    class CustomOffers(var data: CustomOffersInfosUIData? = null) : AdvantageTileTypeUI()
+@Suppress("MagicNumber")
+sealed class AdvantageTileTypeUI(val order: Int) {
+    class Stickers(var data: StickersInfosUIData? = null) : AdvantageTileTypeUI(10)
+    object WinningChallenges : AdvantageTileTypeUI(1)
+    object CommunityBudget : AdvantageTileTypeUI(21)
+    object Communities : AdvantageTileTypeUI(20)
+    class Vouchers(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI(30)
+    class DiscountCode(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI(31)
+    class CustomOffers(var data: CustomOffersInfosUIData? = null) : AdvantageTileTypeUI(40)
 }
 
 data class AdvantageTiles(

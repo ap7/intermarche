@@ -693,7 +693,7 @@
         <item quantity="other">T_%d offres personnalisées</item>
     </plurals>
     <string name="advantages_tile_challenges">T_Mes défis gagnants</string>
-    <string name="advantages_tile_challenges_text">T_Des économies sur vos produits du quotidien</string>
+    <string name="advantages_tile_challenges_text">T_Des euros à cumuler grâce à vos marques préférées</string>
     <string name="advantages_tile_low_budget">T_L\'avantage petits budgets</string>
     <string name="advantages_explanation_title">T_Tous savoir sur mes avantages fidélité</string>
     <string name="advantages_explanation_text1">T_Des euros à cumuler sur votre cagnotte</string>
@@ -703,6 +703,16 @@
     <string name="advantages_explanation_text5">T_Des offres personnalisées rien que pour vous</string>
     <string name="advantages_explanation_cta">T_Voir mes avantages carte</string>
     <string name="advantages_current_store">T_Dans le magasin sélectionné</string>
+
+  <string name="winning_challenges_no_card_title">T_Des euros à cumuler grâce à vos marques préférées</string>
+  <string name="winning_challenges_no_card_desc1">T_Commencez par</string>
+  <string name="winning_challenges_no_card_desc2">T_créer ou associer votre carte de fidélité</string>
+  <string name="winning_challenges_no_card_desc3">T_à votre compte Intermarché, pour participer !</string>
+  <string name="winning_challenges_no_card_expl">T_Comment ça marche ?</string>
+  <string name="winning_challenges_no_card_expl_1">T_Participez aux défis</string>
+  <string name="winning_challenges_no_card_expl_2">T_Achetez des produits de vos marques préférées</string>
+  <string name="winning_challenges_no_card_expl_3">T_Présentez votre carte de fidélité</string>
+  <string name="winning_challenges_no_card_expl_4">T_Recevez des euros</string>
 
     <plurals name="advantages_v2_explanation_remaining_visits">
         <item quantity="one">T_Plus qu\'</item>

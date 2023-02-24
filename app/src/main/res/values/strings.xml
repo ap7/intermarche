@@ -744,7 +744,7 @@
         <item quantity="other">%d offres de la semaine</item>
     </plurals>
     <string name="advantages_tile_challenges">Mes défis gagnants</string>
-    <string name="advantages_tile_challenges_text">Des économies sur vos produits du quotidien</string>
+    <string name="advantages_tile_challenges_text">Des euros à cumuler grâce à vos marques préférées</string>
     <string name="advantages_tile_low_budget">L\'avantage petits budgets</string>
     <string name="advantages_tile_communities">Les communautés</string>
     <string name="advantages_explanation_title">Tout savoir sur mes avantages fidélité</string>
@@ -764,6 +764,17 @@
         <item quantity="other">%d visites en magasin</item>
     </plurals>
     <string name="advantages_discount_visit_bonus">%d \%% sur tous les fruits et légumes</string>
+
+    <string name="winning_challenges_no_card_title">Des euros à cumuler grâce à vos marques préférées</string>
+    <string name="winning_challenges_no_card_desc1">Commencez par</string>
+    <string name="winning_challenges_no_card_desc2">créer ou associer votre carte de fidélité</string>
+    <string name="winning_challenges_no_card_desc3">à votre compte Intermarché, pour participer !</string>
+    <string name="winning_challenges_no_card_expl">Comment ça marche ?</string>
+    <string name="winning_challenges_no_card_expl_1">Participez aux défis</string>
+    <string name="winning_challenges_no_card_expl_2">Achetez des produits de vos marques préférées</string>
+    <string name="winning_challenges_no_card_expl_3">Présentez votre carte de fidélité</string>
+    <string name="winning_challenges_no_card_expl_4">Recevez des euros</string>
+
 
     <string name="advantages_discount_visit_zero">Dès %1$s ou %2$s, vous bénéficiez de %3$s</string>
     <string name="advantages_discount_visit_regular">Encore %1$s ou %2$s, pour bénéficier de %3$s</string>

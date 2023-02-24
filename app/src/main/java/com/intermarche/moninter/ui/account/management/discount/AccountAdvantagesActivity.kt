@@ -15,6 +15,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.advantages.LoyaltyAdvantagesActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
@@ -89,7 +90,11 @@ class AccountAdvantagesActivity :
                 openCustomTab(urlEnvConfig.loyaltyAdvantagesUrl)
             }
             FidelityActions.WinningChallengesLink -> {
-                openCustomTab(viewModel.winningChallengesUrl)
+                if (viewModel.loyaltyStatus.value is LoyaltyStatus.None) {
+                    goTo(LoyaltyAdvantagesActivity.createIntent(this))
+                } else {
+                    openCustomTab(viewModel.winningChallengesUrl)
+                }
             }
             else -> {
                 it.action(this)

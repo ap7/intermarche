@@ -451,7 +451,7 @@ abstract class BaseActivity(
     ) {
         dialog?.dismiss()
         dialog = showAlertDialog {
-            setTitle(title)
+            title?.let { this.setTitle(it) }
             if (iconId != null) setIcon(iconId)
             if (message != null) setMessage(message)
             setPositiveButton(cta) { dialog, _ -> dialog.dismiss() }

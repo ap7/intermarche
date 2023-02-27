@@ -41,6 +41,7 @@ import com.intermarche.moninter.utils.showDatePicker
 import com.intermarche.moninter.utils.toEpochMilli
 import com.intermarche.moninter.utils.toJavaArrayList
 import com.intermarche.moninter.utils.wording
+import com.usabilla.sdk.ubform.Usabilla.theme
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.io.FileNotFoundException
@@ -79,7 +80,9 @@ class AccountContactFormDetailsActivity :
                 contactFormTypesList.toJavaArrayList()
             )
             putExtra(CONTACT_FORM_TITLE_EXTRA_KEY, title)
-            putExtra(CONTACT_THEME_TYPE_EXTRA_KEY, theme as Parcelable)
+            (theme as? Parcelable)?.let {
+                putExtra(CONTACT_THEME_TYPE_EXTRA_KEY, it)
+            }
         }
     }
 

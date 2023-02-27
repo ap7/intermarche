@@ -97,7 +97,8 @@ class AccountContactFormDetailsViewModel(
     val isThemeTypeOrderNumber =
         theme == SavContactFormThemeType.BasktClick || theme == SavContactFormThemeType.Gift
     val isThemeTypeFID = theme == SavContactFormThemeType.Loyalty ||
-        theme == SavContactFormThemeType.Filters
+        theme == SavContactFormThemeType.Filters ||
+        theme == SavContactFormThemeType.Receipts
     val isThemeTypeOperation = theme == SavContactFormThemeType.Promo
     val isThemeTypeProduct =
         theme == SavContactFormThemeType.Store || theme == SavContactFormThemeType.Conso

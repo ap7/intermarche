@@ -1761,6 +1761,7 @@
     <string name="account_tickets_no_tickets_no_card_desc">T_<![CDATA[Commencez par <b>associer votre carte de fidélité</b> à votre compte Intermarché. Et n’oubliez pas de la présenter lors de vos passages en caisse.]]></string>
 
     <string name="account_ticket_download_title">T_Mon ticket du</string>
+    <string name="account_ticket_download_title_return">T_Mon ticket retour du</string>
     <string name="account_ticket_download_receipt">T_Télécharger mon ticket de caisse</string>
     <string name="account_ticket_download_credit">T_Télécharger mon avoir</string>
     <string name="account_ticket_download_credit_store">T_L’avoir s’utilise dans tous les magasins Intermarché</string>

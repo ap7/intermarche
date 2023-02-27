@@ -22,6 +22,7 @@ import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.DateFormatter.format
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
+import com.intermarche.moninter.utils.runSuspendCatching
 import kotlin.math.absoluteValue
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.DelicateCoroutinesApi
@@ -58,7 +59,7 @@ class TicketsDetailViewModel(
     private val _ticketDetail = MutableStateFlow(TicketDetailUiState())
     val ticketDetail: StateFlow<TicketDetailUiState> = _ticketDetail
 
-    val titleScreen = MutableLiveData("")
+    val titleScreen = MutableLiveData(Pair(-1, ""))
     val downloadUri: MutableLiveData<Uri?> = MutableLiveData(null)
     private var lastInvoiceUri: Uri? = null
 
@@ -67,21 +68,24 @@ class TicketsDetailViewModel(
 
     fun getDetailTicket(ticket: StoreTicket) {
         viewModelScope.launch(backgroundDispatcher) {
-            titleScreen.postValue(
-                ticket.endDate.format(
-                    DateFormatter.formatter.withLocale(countryLocale)
-                )
-            )
-            _ticketDetail.update {
-                it.copy(
-                    storeDetails = TicketDetailStoreUiState(
-                        ticket.storeLabel,
-                        ticket.storeCity,
-                        ticket.storeAddress,
-                        ticket.storePostCode
-                    ),
-                    amount = PriceFormatter.format(price = ticket.priceTicket.absoluteValue)
-                )
+            runSuspendCatching {
+                val endDate =
+                    ticket.endDate.format(DateFormatter.formatter.withLocale(countryLocale))
+                val wordingId = if (ticket.priceTicket < 0)
+                    R.string.account_ticket_download_title_return else
+                    R.string.account_ticket_download_title
+                titleScreen.postValue(Pair(wordingId, endDate))
+                _ticketDetail.update {
+                    it.copy(
+                        storeDetails = TicketDetailStoreUiState(
+                            ticket.storeLabel,
+                            ticket.storeCity,
+                            ticket.storeAddress,
+                            ticket.storePostCode
+                        ),
+                        amount = PriceFormatter.format(price = ticket.priceTicket.absoluteValue)
+                    )
+                }
             }
             val result = useCase.getTicketDetail(ticket.transactionId)
             if (result.isSuccess) {

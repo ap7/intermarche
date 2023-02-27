@@ -1887,6 +1887,7 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="account_tickets_no_tickets_no_card_desc"><![CDATA[Commencez par <b>associer votre carte de fidélité</b> à votre compte Intermarché. Et n’oubliez pas de la présenter lors de vos passages en caisse.]]></string>
 
     <string name="account_ticket_download_title">Mon ticket du</string>
+    <string name="account_ticket_download_title_return">Mon ticket retour du</string>
     <string name="account_ticket_download_receipt">Télécharger mon ticket de caisse</string>
     <string name="account_ticket_download_credit">Télécharger mon avoir</string>
     <string name="account_ticket_download_credit_store">L’avoir s’utilise dans tous les magasins Intermarché</string>

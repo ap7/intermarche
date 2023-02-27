@@ -48,7 +48,9 @@ class TicketDetailActivity : BaseActivity(R.layout.generic_activity_nocart_compo
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         getTicket()
         viewModel.titleScreen.observe(this) {
-            setTitleInToolbar("${getString(R.string.account_ticket_download_title)} $it")
+            if (it.first > 0) {
+                setTitleInToolbar("${getString(it.first)} ${it.second}")
+            }
         }
         viewModel.downloadUri.observe(this) { it?.let { displayPdfFileOrShowError(it) } }
     }

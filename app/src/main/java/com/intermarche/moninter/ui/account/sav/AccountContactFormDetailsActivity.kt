@@ -98,7 +98,7 @@ class AccountContactFormDetailsActivity :
     private val binding by bind<AccountSavContactFormDetailLayoutBinding>(R.id.account_sav_contact_form_details_layout)
 
     private val autoCompleteCityAdapter by lazy {
-        StoreAutocompleteAdapter(this, layout.simple_list_item_1)
+        StoreAutocompleteAdapter(this, R.layout.spinner_text_item)
     }
     private val placesQueryList = mutableMapOf<String, StoreAutocomplete>()
 

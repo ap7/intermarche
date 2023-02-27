@@ -494,7 +494,7 @@ open class ProductDetailsFragment : BaseFragment() {
                             it.product,
                             1,
                             0,
-                            form = SHOPPING_LIST,
+                            from = SHOPPING_LIST,
                             isInDetails = true,
                             productNutrition = it.productNutrition
                         )

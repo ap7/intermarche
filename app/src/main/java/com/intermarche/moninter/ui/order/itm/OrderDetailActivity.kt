@@ -341,7 +341,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                     product = product,
                     newQuantity = quantity,
                     oldQuantity = 0,
-                    form = HISTORIC
+                    from = HISTORIC
                 )
             }
         } catch (e: Exception) {

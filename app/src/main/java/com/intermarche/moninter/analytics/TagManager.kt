@@ -55,7 +55,9 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState.StickersBalance
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.details.ProductNutrition
+import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.getQuantity
+import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
@@ -1175,7 +1177,7 @@ class TagManager(
         product: Product,
         newQuantity: Int,
         oldQuantity: Int,
-        form: ADD_TO_CART_FROM = CLASSIC,
+        from: ADD_TO_CART_FROM = CLASSIC,
         isInDetails: Boolean = false,
         productNutrition: ProductNutrition? = null,
         searchProductData: SearchProductData? = null,
@@ -1202,7 +1204,7 @@ class TagManager(
             )
             updatePageProperties()
             tagEComEvent(
-                appellant = when (form) {
+                appellant = when (from) {
                     CLASSIC -> "ecom_add_to_cart"
                     HISTORIC -> "ecom_add_to_cart_from_order"
                     POP_DISCOUNT -> "ecom_add_to_cart_from_promo_popin"
@@ -1214,6 +1216,7 @@ class TagManager(
                     ADD_TO_CART_FROM.RECOMMENDATION_STEP_1 -> "ecom_add_to_cart_recommandation_step_1"
                     ADD_TO_CART_FROM.HOME_SLIDER_ADD_TO_CART -> "home_slider_add_to_cart"
                     ADS_MARRONNIERS -> "ecom_add_to_cart_from_marronniers"
+                    ADD_TO_CART_FROM.LUCKY_CART -> "interaction_add_to_cart_from_luckycart"
                 },
                 extraBundle = bundleArray,
                 singleElement = true
@@ -1222,7 +1225,7 @@ class TagManager(
             sendRemoveFromCartECom(
                 product,
                 quantityToRemove = oldQuantity - newQuantity,
-                appellant = if (form == AUTO_COMPLETE) {
+                appellant = if (from == AUTO_COMPLETE) {
                     ECOM_REMOVE_FROM_CART_COMPLETION
                 } else {
                     "ecom_remove_from_cart"
@@ -1339,10 +1342,11 @@ class TagManager(
     fun sendProductDetailECom(
         product: Product,
         quantity: Int,
-        productNutrition: ProductNutrition?
+        productNutrition: ProductNutrition?,
+        technicalName: String = "ecom_product_detail"
     ) {
         tagEComEvent(
-            appellant = "ecom_product_detail",
+            appellant = technicalName,
             extraBundle = arrayListOf(
                 product.toBundle(
                     quantity,
@@ -1756,11 +1760,52 @@ class TagManager(
         )
     }
 
+    fun tagEcommerceLuckyCartProductImpression(items: List<Item>) {
+        tagEcommerceProductListImpression(
+            items = items,
+            eventAction = "interaction_cell_product_from_luckycart"
+        )
+    }
+
+    fun tagClickProductDetailsFromLuckyCart(item: Item) {
+        sendProductDetailECom(
+            product = item.product,
+            quantity = item.quantityIncrementCount,
+            productNutrition = null,
+            technicalName = "interaction_product_details_from_luckycart"
+        )
+    }
+
     @OptIn(DelicateCoroutinesApi::class)
     private fun tagEcommerceProductListImpression(
         products: List<Product>,
         firstIndex: Int = 1,
         shoppingCart: ShoppingCart,
+        eventAction: String
+    ) {
+        GlobalScope.launch {
+            withContext(Dispatchers.IO) {
+                tagEcommerceProductListImpression(
+                    items = products.map { product ->
+                        shoppingCart[product.getIdProduct()] ?: Item(
+                            product = product,
+                            quantityIncrementCount = 0,
+                            acceptsSubstitution = true,
+                            isSynced = false,
+                            price = product.price
+                        )
+                    },
+                    firstIndex = firstIndex,
+                    eventAction = eventAction
+                )
+            }
+        }
+    }
+
+    @OptIn(DelicateCoroutinesApi::class)
+    private fun tagEcommerceProductListImpression(
+        items: List<Item>,
+        firstIndex: Int = 1,
         eventAction: String
     ) {
         GlobalScope.launch {
@@ -1784,11 +1829,9 @@ class TagManager(
                 )
                 eComBundle.putParcelableArrayList(
                     FirebaseAnalytics.Param.ITEMS,
-                    products.mapIndexed { index, product ->
-                        product.toBundle(
-                            quantity = product.itemId?.let { itemId ->
-                                shoppingCart[itemId]?.quantityIncrementCount ?: 0
-                            } ?: 0,
+                    items.mapIndexed { index, item ->
+                        item.product.toBundle(
+                            quantity = item.quantityIncrementCount,
                             index = firstIndex + index + 1,
                             keyword = tagContext.getSearchQuery(),
                             isInDetails = false,
@@ -2307,7 +2350,8 @@ class TagManager(
         RECOMMENDATION_UNAVAILABLE,
         RECOMMENDATION_STEP_1,
         HOME_SLIDER_ADD_TO_CART,
-        ADS_MARRONNIERS
+        ADS_MARRONNIERS,
+        LUCKY_CART
     }
 
     enum class BasketType(val value: String) {

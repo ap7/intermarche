@@ -142,7 +142,8 @@ class ShoppingCartViewModel(
     val tensionCartViewModel = TensionCartViewModel(
         tensionCartUseCase = advertisingUseCase,
         viewModelScope = viewModelScope,
-        consentManager = consentManager
+        consentManager = consentManager,
+        tagManager = tagManager
     )
 
     private val commercialGameIds = mutableSetOf<Int>()

@@ -93,7 +93,7 @@ class ShopCategoryFragment :
                     product = model.product,
                     newQuantity = 1,
                     oldQuantity = 0,
-                    form = TagManager.ADD_TO_CART_FROM.ADS_MARRONNIERS
+                    from = TagManager.ADD_TO_CART_FROM.ADS_MARRONNIERS
                 )
             }
 

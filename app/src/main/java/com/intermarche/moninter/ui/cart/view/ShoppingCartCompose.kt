@@ -134,7 +134,8 @@ fun ShoppingCartScreen(
     onClickSearch: () -> Unit,
     onClickBack: () -> Unit,
     onRefresh: () -> Unit,
-    listener: (CellProductActions, ShoppingCart.Item) -> Unit
+    listener: (CellProductActions, ShoppingCart.Item) -> Unit,
+    listenerLuckyCart: (CellProductActions, ShoppingCart.Item) -> Unit
 ) {
     val scope = rememberCoroutineScope()
 
@@ -191,7 +192,8 @@ fun ShoppingCartScreen(
                         onClickFidelityIncentive = onClickFidelityIncentive,
                         onClickDeleteAllUnavailableItems = onClickDeleteAllUnavailableItems,
                         onRefresh = onRefresh,
-                        listener = listener
+                        listener = listener,
+                        listenerLuckyCart = listenerLuckyCart
                     )
                 }
             }
@@ -223,7 +225,8 @@ fun FilledCartView(
     onClickFidelityIncentive: () -> Unit,
     onClickDeleteAllUnavailableItems: () -> Unit,
     onRefresh: () -> Unit,
-    listener: (CellProductActions, ShoppingCart.Item) -> Unit
+    listener: (CellProductActions, ShoppingCart.Item) -> Unit,
+    listenerLuckyCart: (CellProductActions, ShoppingCart.Item) -> Unit
 ) {
     SwipeRefresh(
         state = rememberSwipeRefreshState(isRefreshing),
@@ -331,7 +334,7 @@ fun FilledCartView(
             item(key = "TensionCartBanner") {
                 TensionCartBanner(
                     viewModel = viewModel.tensionCartViewModel,
-                    listener = listener,
+                    listener = listenerLuckyCart,
                     modifier = Modifier.fillMaxWidth()
                 )
             }

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.cart.advertising
 
 import android.graphics.Color.parseColor
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.DisabledException
 import com.intermarche.moninter.domain.advertisement.TensionCartUseCase
 import com.intermarche.moninter.domain.cart.SynchronizedItems
@@ -22,6 +23,7 @@ class TensionCartViewModel(
     private val tensionCartUseCase: TensionCartUseCase,
     private val viewModelScope: CoroutineScope,
     private val consentManager: ConsentManager,
+    private val tagManager: TagManager,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) {
     private val _state = MutableStateFlow<BannerWithProductsUiState?>(null)
@@ -69,6 +71,14 @@ class TensionCartViewModel(
                         )
                     }
                 }
+        }
+    }
+
+    fun onItemsPrinted() {
+        viewModelScope.launch(Dispatchers.IO) {
+            tagManager.tagEcommerceLuckyCartProductImpression(
+                items = state.value?.items?.map { it.item } ?: emptyList()
+            )
         }
     }
 }

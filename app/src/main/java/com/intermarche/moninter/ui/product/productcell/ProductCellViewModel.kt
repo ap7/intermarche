@@ -23,7 +23,7 @@ class ProductCellViewModel(
         this.listenerItem = listenerItem
     }
 
-    private val item: ShoppingCart.Item = ShoppingCart.Item(
+    val item: ShoppingCart.Item = ShoppingCart.Item(
         product = product,
         quantityIncrementCount = quantity,
         acceptsSubstitution = true,

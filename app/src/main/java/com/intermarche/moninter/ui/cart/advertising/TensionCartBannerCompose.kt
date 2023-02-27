@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -29,6 +30,7 @@ fun TensionCartBanner(
     listener: (CellProductActions, ShoppingCart.Item) -> Unit,
     modifier: Modifier = Modifier
 ) {
+
     viewModel.state.collectAsState().value?.let {
         val backgroundColor = Color(it.backgroundColor)
         Column(
@@ -51,6 +53,9 @@ fun TensionCartBanner(
                 it.items.forEach() { cellViewModel ->
                     cellViewModel.initListener(listener)
                     CellProductSlider(viewModel = cellViewModel)
+                }
+                LaunchedEffect(Unit) {
+                    viewModel.onItemsPrinted()
                 }
             }
         }

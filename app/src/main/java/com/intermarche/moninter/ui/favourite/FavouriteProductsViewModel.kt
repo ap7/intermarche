@@ -785,7 +785,7 @@ class FavouriteProductsViewModel(
                     it,
                     itemQuantity + 1,
                     itemQuantity,
-                    form = TagManager.ADD_TO_CART_FROM.SHOPPING_LIST_ALL
+                    from = TagManager.ADD_TO_CART_FROM.SHOPPING_LIST_ALL
                 )
             }
         }

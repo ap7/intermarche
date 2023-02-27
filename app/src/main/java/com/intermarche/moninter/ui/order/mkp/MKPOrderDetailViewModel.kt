@@ -322,7 +322,7 @@ class MKPOrderDetailViewModel(
                         product = product,
                         newQuantity = quantity,
                         oldQuantity = 0,
-                        form = TagManager.ADD_TO_CART_FROM.HISTORIC
+                        from = TagManager.ADD_TO_CART_FROM.HISTORIC
                     )
                 }
                 _onEvent.postValue(TypeEventMKPOrderDetail.ReorderSuccess)

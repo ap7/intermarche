@@ -339,7 +339,7 @@ class ShopActivity :
             newQuantity = 1,
             oldQuantity = 0,
             auctionId = intent.getStringExtra(ARG_AUCTION_ID),
-            form = ADD_TO_CART_FROM.CLASSIC
+            from = ADD_TO_CART_FROM.CLASSIC
         )
     }
 

@@ -72,7 +72,7 @@ fun Context.addToShoppingCart(
                     product,
                     1,
                     0,
-                    form = from,
+                    from = from,
                     isInDetails = isInDetails,
                     productNutrition = productNutrition,
                     searchProductData = searchProductData,
@@ -107,7 +107,7 @@ private fun Context.showBundleDiscountDialog(
             product,
             discount.bundleSize,
             0,
-            form = POP_DISCOUNT,
+            from = POP_DISCOUNT,
             isInDetails = isInDetails,
             productNutrition = productNutrition
         )
@@ -119,7 +119,7 @@ private fun Context.showBundleDiscountDialog(
             product,
             1,
             0,
-            form = POP_DISCOUNT,
+            from = POP_DISCOUNT,
             isInDetails = isInDetails,
             productNutrition = productNutrition
         )

@@ -439,13 +439,13 @@
       "isEnabled": false
     },
     {
-      "id": "tech_orders_history_v2",
+      "id": "orders_history_v2",
       "name": "Historique commandes v2",
       "description": "",
       "isEnabled": false
     },
     {
-      "id": "tech_orders_tickets",
+      "id": "orders_tickets",
       "name": "Tickets Demat",
       "description": "",
       "isEnabled": false
@@ -463,7 +463,7 @@
       "isEnabled": false
     },
     {
-      "id": "tech_winning_challenges",
+      "id": "winning_challenges",
       "name": "Défis gagnants",
       "description": "Affichage des défis gagnants dans avantages",
       "isEnabled": false

@@ -496,6 +496,12 @@
       "name": "Help center (portugal)",
       "description": "",
       "isEnabled": false
+    },
+    {
+      "id": "global_sms_notification",
+      "name": "Sms Notfication (portugal off)",
+      "description": "",
+      "isEnabled": false
     }
   ]
 }

@@ -263,6 +263,7 @@
                 <com.google.android.material.materialswitch.MaterialSwitch
                     android:textAppearance="@style/contentMB"
                     android:layout_width="match_parent"
+                    visible="@{model.isPrepareConfiramationVisibile}"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/value_16dp"
                     android:layout_marginEnd="@dimen/value_16dp"
@@ -277,6 +278,7 @@
                     android:layout_marginStart="@dimen/value_16dp"
                     android:layout_marginTop="@dimen/value_8dp"
                     android:layout_marginEnd="@dimen/value_16dp"
+                    visible="@{model.isPrepareConfiramationVisibile}"
                     android:layout_marginBottom="@dimen/value_8dp"
                     android:text="@string/recap_send_message_confirm_message" />
 

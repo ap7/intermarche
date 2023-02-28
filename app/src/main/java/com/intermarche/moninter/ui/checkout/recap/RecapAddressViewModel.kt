@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.RecapUseCase
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.checkout.orderrecap.toFormattedAddress
@@ -54,7 +55,8 @@ class RecapAddressViewModel(
     // Tracking delivery data
     val deliveryInstructions = ObservableString(recapUseCase.deliveryInstructions ?: "")
     val isDeliveryInstructionsOn = ObservableBoolean(recapUseCase.isDeliveryInstructionsOn)
-    val isPrepareConfirmationOn = ObservableBoolean(getDefaultPrepareOptinValue())
+    val isPrepareConfirmationOn = ObservableBoolean(false)
+    val isPrepareConfiramationVisibile: ObservableBoolean = ObservableBoolean(false)
 
     var shippingAddressValid = false
     var phoneValid = false
@@ -69,6 +71,15 @@ class RecapAddressViewModel(
 
     init {
         checkPhoneField()
+        viewModelScope.launch(backgroundDispatcher) {
+            if (FeatureFlippingConfig.isGlobalSmsNotificationEnabled()) {
+                isPrepareConfiramationVisibile.set(true)
+                isPrepareConfirmationOn.set(getDefaultPrepareOptinValue())
+            } else {
+                isPrepareConfiramationVisibile.set(false)
+                isPrepareConfirmationOn.set(false)
+            }
+        }
         isPrepareConfirmationOn.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
             override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
                 checkPhoneField()

@@ -144,7 +144,7 @@ class OrdersHistoryActivity :
                 goTo(LoyaltyLinkingActivity.createIntent(this))
             }
             OrdersHistoryActions.SeeMoreTicketsOrders -> {
-                viewModelTickets.requestTickets()
+                viewModelTickets.requestTickets(override = false)
             }
         }
     }

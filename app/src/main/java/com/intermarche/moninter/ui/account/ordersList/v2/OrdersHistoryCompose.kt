@@ -11,6 +11,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import com.google.accompanist.pager.ExperimentalPagerApi
 import com.google.accompanist.pager.HorizontalPager
 import com.google.accompanist.pager.pagerTabIndicatorOffset
@@ -55,7 +56,9 @@ fun OrdersHistoryComposeScreen(
                     Modifier.pagerTabIndicatorOffset(pagerState, tabPositions)
                 )
             },
-            modifier = Modifier.fillMaxWidth()
+            // Mandatory +1 zIndex to draw the TabRow above the PullRefreshIndicator
+            // otherwise the indicator is always visible
+            modifier = Modifier.fillMaxWidth().zIndex(1f)
         ) {
             pages.forEachIndexed { index, title ->
                 ItmTab(

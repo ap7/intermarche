@@ -33,6 +33,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 import com.intermarche.moninter.ui.designsystem.utils.OnBottomReached
+import com.intermarche.moninter.ui.designsystem.utils.PullRefreshBox
 import com.intermarche.moninter.ui.designsystem.utils.htmlRes
 
 @Composable
@@ -63,7 +64,14 @@ fun TicketsHistory(
                     }
                 }
             } else {
-                TicketsHistoryList(tickets, listener)
+                PullRefreshBox(
+                    orders.refreshing, {
+                        listener.invoke(OrdersHistoryActions.RetryTicketsOrders)
+                    }, {
+                    TicketsHistoryList(tickets, listener)
+                },
+                    Modifier.fillMaxSize()
+                )
             }
         }
         is State.Error -> {

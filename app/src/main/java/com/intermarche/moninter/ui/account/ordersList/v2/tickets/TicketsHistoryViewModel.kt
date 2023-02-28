@@ -61,6 +61,8 @@ class TicketsHistoryViewModel(
 
     fun getTickets() {
         viewModelScope.launch(backgroundDispatcher) {
+            currentPage = -1
+            _ticketsHistory.update { it.copy(refreshing = true) }
             runSuspendCatching {
                 val loyaltyStatus = advantagesUseCase.getLoyaltyStatus().await()
                 if (loyaltyStatus is LoyaltyStatus.Card) {
@@ -68,31 +70,43 @@ class TicketsHistoryViewModel(
                     requestTickets()
                 } else {
                     _ticketsHistory.update {
-                        it.copy(listTickets = State.Success(emptyMap()), cardStatus = loyaltyStatus)
+                        it.copy(
+                            listTickets = State.Success(emptyMap()),
+                            cardStatus = loyaltyStatus,
+                            refreshing = false
+                        )
                     }
                 }
             }.onFailure { error ->
-                _ticketsHistory.update { it.copy(listTickets = State.Error(error)) }
+                _ticketsHistory.update {
+                    it.copy(listTickets = State.Error(error), refreshing = false)
+                }
             }
         }
     }
 
-    fun requestTickets() {
+    fun requestTickets(override: Boolean = true) {
         viewModelScope.launch(backgroundDispatcher) {
             val request = useCase.getTicketsOrdered(currentPage + 1, TICKETS_SIZE_REQUEST)
             if (request.isSuccess) {
                 currentPage++
                 request.getOrNull()?.let { listTickets ->
                     trackingScreen.postValue(if (listTickets.isEmpty()) 0 else 1)
-                    val newList = getCurrentListTickets() + convertsTickets(listTickets)
+                    val oldList = if (override) emptyList() else getCurrentListTickets()
+                    val newList = oldList + convertsTickets(listTickets)
                     _ticketsHistory.update {
-                        it.copy(listTickets = State.Success(newList.groupBy { it.monthSegment }))
+                        it.copy(
+                            listTickets = State.Success(newList.groupBy { it.monthSegment }),
+                            refreshing = false
+                        )
                     }
                 }
             } else {
                 if (currentPage == -1) {
                     request.exceptionOrNull()?.let { error ->
-                        _ticketsHistory.update { it.copy(listTickets = State.Error(error)) }
+                        _ticketsHistory.update {
+                            it.copy(listTickets = State.Error(error), refreshing = false)
+                        }
                     }
                 }
             }
@@ -144,4 +158,5 @@ data class TicketDetailHistoryUIData(
 data class TicketsHistoryUIData(
     val listTickets: State<Map<String, List<TicketDetailHistoryUIData>>> = loading(),
     val cardStatus: LoyaltyStatus = LoyaltyStatus.None,
+    val refreshing: Boolean = false
 )

@@ -65,16 +65,17 @@ class TicketsDetailViewModel(
 
     private var listTickets: List<TicketDetail>? = null
     private var unKnownTicketNumber: Int = 0
+    private var endDateTicket: String = ""
 
     fun getDetailTicket(ticket: StoreTicket) {
         viewModelScope.launch(backgroundDispatcher) {
             runSuspendCatching {
-                val endDate =
+                endDateTicket =
                     ticket.endDate.format(DateFormatter.formatter.withLocale(countryLocale))
                 val wordingId = if (ticket.priceTicket < 0)
                     R.string.account_ticket_download_title_return else
                     R.string.account_ticket_download_title
-                titleScreen.postValue(Pair(wordingId, endDate))
+                titleScreen.postValue(Pair(wordingId, endDateTicket))
                 _ticketDetail.update {
                     it.copy(
                         storeDetails = TicketDetailStoreUiState(
@@ -209,7 +210,7 @@ class TicketsDetailViewModel(
                     localStorageDelegate.deleteFile(uri)
                 }
                 val uri = localStorageDelegate.saveInvoiceFile(
-                    "receipt_${ticketDetail.receiptId}.pdf", it
+                    "${endDateTicket.replace("/", "-")}_${ticketDetail.fileName}", it
                 )
                 lastInvoiceUri = uri
                 downloadUri.postValue(uri)

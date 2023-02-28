@@ -35,6 +35,7 @@ import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.product.universes.ProductUniversesViewModel
 import com.intermarche.moninter.ui.product.universes.UniversesItemType
 import com.intermarche.moninter.ui.product.universes.UniversesListViewState
+import com.intermarche.moninter.ui.utils.highLightPromotionBackground
 
 @Composable
 fun UniversesScreen(
@@ -157,13 +158,20 @@ fun UniversesItemCompose(
             )
         }
         Spacer(modifier = Modifier.width(16.dp))
+        val titleModifier = if (universeItemViewHolder.showHighLightText) {
+            Modifier.highLightPromotionBackground(color = ItmColors.benefitColor)
+        } else {
+            Modifier
+        }
         if (universeItemViewHolder.isTextBold()) {
             TextContentLB(
+                modifier = titleModifier,
                 labelString = universeItemViewHolder.name,
                 color = universeItemViewHolder.resolveTextColor()
             )
         } else {
             TextContentLSB(
+                modifier = titleModifier,
                 labelString = universeItemViewHolder.name,
                 color = universeItemViewHolder.resolveTextColor()
             )

@@ -7,9 +7,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.SpanStyle
@@ -20,6 +17,7 @@ import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
+import com.intermarche.moninter.ui.utils.highLightPromotionBackground
 
 @Composable
 fun CellPrice(
@@ -49,13 +47,7 @@ fun CellPrice(
 @Composable
 private fun MainPriceText(isHighlighted: Boolean, priceText: String) {
     val modifier = if (isHighlighted) {
-        Modifier.drawBehind {
-            drawRect(
-                color = ItmColors.benefitColor,
-                topLeft = Offset(0F, size.height / 2),
-                size = Size(size.width, size.height / 2)
-            )
-        }
+        Modifier.highLightPromotionBackground(ItmColors.benefitColor)
     } else Modifier
 
     Text(

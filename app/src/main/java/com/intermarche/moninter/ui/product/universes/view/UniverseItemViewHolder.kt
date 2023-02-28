@@ -14,7 +14,8 @@ data class UniverseItemViewHolder(
     private val dynamicUiItem: DynamicUiItem? = null,
     val dynamicUiId: String,
     private val isBold: Boolean = false,
-    private val textColor: Color = ItmColors.defaultTextColor
+    private val textColor: Color = ItmColors.defaultTextColor,
+    val showHighLightText: Boolean = false
 ) {
     fun isTextBold(): Boolean {
         return dynamicUiItem?.isBold ?: isBold

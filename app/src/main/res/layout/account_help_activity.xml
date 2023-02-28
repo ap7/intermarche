@@ -117,7 +117,7 @@
                         android:layout_gravity="center"
                         android:drawableTop="@drawable/ic_help_telephone"
                         android:text="@string/account_help_call_us"
-                        android:textAppearance="@style/buttonM"
+                        android:textAppearance="@style/buttonS"
                         android:textColor="@color/primary" />
 
                 </FrameLayout>
@@ -141,7 +141,7 @@
                         android:layout_gravity="center"
                         android:drawableTop="@drawable/ic_help_mail"
                         android:text="@string/account_help_message_us"
-                        android:textAppearance="@style/buttonM"
+                        android:textAppearance="@style/buttonS"
                         android:textColor="@color/primary" />
 
                 </FrameLayout>
@@ -165,7 +165,7 @@
                         android:layout_gravity="center"
                         android:drawableTop="@drawable/ic_form_sav"
                         android:text="@string/account_help_form"
-                        android:textAppearance="@style/buttonM"
+                        android:textAppearance="@style/buttonS"
                         android:textColor="@color/primary" />
 
                 </FrameLayout>
@@ -190,7 +190,7 @@
                         android:layout_gravity="center"
                         android:drawableTop="@drawable/ic_messenger_sav"
                         android:text="@string/account_help_messenger"
-                        android:textAppearance="@style/buttonM"
+                        android:textAppearance="@style/buttonS"
                         android:textColor="@color/primary" />
 
                 </FrameLayout>

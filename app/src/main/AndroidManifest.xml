@@ -482,6 +482,9 @@
 
                 <data android:scheme="https" />
                 <data android:scheme="http" />
+                <data
+                    android:host="${domainName}"
+                    android:path="/accueil"/>
                 
                 <data
                     android:host="${domainName}"

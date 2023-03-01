@@ -1,9 +1,9 @@
 package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.account.Data as AccountData
-import com.intermarche.moninter.domain.account.UserAddresses
-import com.intermarche.moninter.domain.account.UserAddressesRepository
-import com.intermarche.moninter.domain.account.toUserAddressTemplate
+import com.intermarche.moninter.domain.account.address.UserAddresses
+import com.intermarche.moninter.domain.account.address.UserAddressesRepository
+import com.intermarche.moninter.domain.account.address.toUserAddressTemplate
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.store.City

@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.account.management.address
 
 import android.os.Build
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
+import com.intermarche.moninter.domain.account.address.EditShippingAddressUseCase
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.eq

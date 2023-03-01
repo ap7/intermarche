@@ -1,6 +1,8 @@
-package com.intermarche.moninter.domain.account
+package com.intermarche.moninter.domain.account.address
 
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.account.GeolocationRepository
+import com.intermarche.moninter.domain.account.defaultCountry
 import com.intermarche.moninter.utils.runSuspendCatching
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
@@ -55,16 +57,19 @@ class EditShippingAddressUseCase(
         }
     }
 
-    suspend fun addressSupplements(
-        addressAutoComplete: AddressAutoComplete,
-        scope: SupplementScope
-    ): List<String> {
-        if (addressAutoComplete.streetId.isBlank()) {
-            return emptyList()
+    suspend fun enrichWithSupplements(
+        addressAutoComplete: AddressAutoComplete
+    ): AddressAutoComplete? {
+        return geolocationRepository.addressSupplements(
+            addressAutoComplete, SupplementScope.ACCOUNT
+        ).getOrNull()?.let { addressSupplement ->
+            addressAutoComplete.copy(
+                latitude = addressSupplement.latitude,
+                longitude = addressSupplement.longitude,
+                checksum = addressSupplement.checksum,
+                supplements = addressSupplement.supplements
+            )
         }
-
-        return geolocationRepository.addressSupplements(addressAutoComplete, scope)
-            .getOrDefault(emptyList())
     }
 
     suspend fun citiesForZipCode(zipCode: String): List<String> {

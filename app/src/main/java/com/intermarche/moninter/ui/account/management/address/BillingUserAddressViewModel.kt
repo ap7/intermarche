@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.account.management.address
 import androidx.annotation.VisibleForTesting
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.account.BillingAddress
+import com.intermarche.moninter.domain.account.address.BillingAddress
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
 class BillingUserAddressViewModel(

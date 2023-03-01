@@ -1,15 +1,18 @@
-package com.intermarche.moninter.domain.account
+package com.intermarche.moninter.domain.account.address
 
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.account.Data
+import com.intermarche.moninter.domain.account.GeolocationRepository
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.eq
-import com.intermarche.moninter.utils.never
 import io.reactivex.Completable
 import io.reactivex.Single
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -17,7 +20,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
-import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
@@ -51,14 +53,14 @@ class EditShippingAddressUseCaseTest {
         // Given
         val addressLine = "33 rue du chemin vert 75001 Paris"
         given(geolocationRepository.addressAutoComplete(eq(addressLine), eq(useCase.country)))
-            .willReturn(Result.success(listOf(Data.addressAutoComplete)))
+            .willReturn(Result.success(listOf(addressAutoCompleteFixture)))
 
         // When
         val res = useCase.addressAutoComplete(addressLine)
 
         // Then
         assertTrue(res.isSuccess)
-        assertEquals(listOf(Data.addressAutoComplete), res.getOrNull())
+        assertEquals(listOf(addressAutoCompleteFixture), res.getOrNull())
     }
 
     @Test
@@ -78,10 +80,7 @@ class EditShippingAddressUseCaseTest {
     @Test
     fun should_build_suggestions_list_with_street_numbers() {
         // Given
-        val suggestion = Data.addressAutoComplete.copy(
-            streetNumber = "",
-            streetNumberList = listOf("1", "2", "3")
-        )
+        val suggestion = addressAutoCompleteFixture.noStreetNumberFixture()
 
         // When
         val suggestions = useCase.expandStreetNumbers(suggestion)
@@ -101,26 +100,31 @@ class EditShippingAddressUseCaseTest {
     @Test
     fun should_fetch_supplements() = runTest {
         // Given
-        val addressAutoComplete = Data.addressAutoComplete
+        val addressAutoComplete = addressAutoCompleteFixture
+        val addressSupplement = addressSupplementFixture.copy(checksum = "checksum-test")
         given(
             geolocationRepository.addressSupplements(
                 eq(addressAutoComplete),
                 eq(SupplementScope.ACCOUNT)
             )
         )
-            .willReturn(Result.success(listOf("BAT A", "BAT B")))
+            .willReturn(Result.success(addressSupplement))
 
         // When
-        val res = useCase.addressSupplements(addressAutoComplete, SupplementScope.ACCOUNT)
+        val res = useCase.enrichWithSupplements(addressAutoComplete)
 
         // Then
-        assertEquals(listOf("BAT A", "BAT B"), res)
+        assertNotNull(res)
+        assertEquals(addressSupplement.supplements, res?.supplements)
+        assertEquals(addressSupplement.checksum, res?.checksum)
+        assertEquals(addressSupplement.latitude, res?.latitude)
+        assertEquals(addressSupplement.longitude, res?.longitude)
     }
 
     @Test
-    fun should_return_empty_list_on_fetch_supplements_error() = runTest {
+    fun should_return_null_on_fetch_supplements_error() = runTest {
         // Given
-        val addressAutoComplete = Data.addressAutoComplete
+        val addressAutoComplete = addressAutoCompleteFixture
         given(
             geolocationRepository.addressSupplements(
                 eq(addressAutoComplete),
@@ -130,26 +134,10 @@ class EditShippingAddressUseCaseTest {
             .willReturn(Result.failure(Exception()))
 
         // When
-        val res = useCase.addressSupplements(addressAutoComplete, SupplementScope.ACCOUNT)
+        val res = useCase.enrichWithSupplements(addressAutoComplete)
 
         // Then
-        assertEquals(emptyList<String>(), res)
-    }
-
-    @Test
-    fun should_not_fetch_supplements_for_invalid_address() = runTest {
-        // Given
-        val addressAutoComplete = Data.addressAutoComplete.copy(streetId = "")
-
-        // When
-        val res = useCase.addressSupplements(addressAutoComplete, SupplementScope.ACCOUNT)
-
-        // Then
-        assertEquals(emptyList<String>(), res)
-        verify(geolocationRepository, never()).addressSupplements(
-            eq(addressAutoComplete),
-            eq(SupplementScope.ACCOUNT)
-        )
+        assertNull(res)
     }
 
     @Test
@@ -227,7 +215,7 @@ class EditShippingAddressUseCaseTest {
         val res = useCase.saveAddress(
             id = 2,
             label = "Principal",
-            address = Data.addressAutoComplete.copy(
+            address = addressAutoCompleteFixture.copy(
                 streetNumber = "33",
                 streetName = "rue du chemin vert",
                 postalCode = "75001",
@@ -292,7 +280,7 @@ class EditShippingAddressUseCaseTest {
         val res = useCase.saveAddress(
             id = 2,
             label = "Principal",
-            address = Data.addressAutoComplete.copy(
+            address = addressAutoCompleteFixture.copy(
                 streetNumber = "33",
                 streetName = "rue du chemin vert",
                 postalCode = "75001",
@@ -339,7 +327,7 @@ class EditShippingAddressUseCaseTest {
                 homePhoneNumber = "0100000000"
             )
         )
-        val validAddress = Data.addressAutoComplete.copy(
+        val validAddress = addressAutoCompleteFixture.copy(
             streetNumber = "33",
             streetName = "rue du chemin vert",
             postalCode = "75001",

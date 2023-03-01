@@ -1,4 +1,6 @@
-package com.intermarche.moninter.domain.account
+package com.intermarche.moninter.domain.account.address
+
+import com.intermarche.moninter.domain.account.Account
 
 val userAddressFixture = UserAddress(
     id = 1,

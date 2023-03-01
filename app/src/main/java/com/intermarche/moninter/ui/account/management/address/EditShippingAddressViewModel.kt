@@ -7,11 +7,10 @@ import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.di.BackgroundDispatcher
-import com.intermarche.moninter.domain.account.AddressAutoComplete
-import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
-import com.intermarche.moninter.domain.account.Floor
-import com.intermarche.moninter.domain.account.SupplementScope
-import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.account.address.AddressAutoComplete
+import com.intermarche.moninter.domain.account.address.EditShippingAddressUseCase
+import com.intermarche.moninter.domain.account.address.Floor
+import com.intermarche.moninter.domain.account.address.UserAddress
 import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
@@ -235,14 +234,14 @@ class EditShippingAddressViewModel(
                     )
                 }
 
-                _state.update {
-                    it.copy(
-                        supplements = editShippingAddressUseCase.addressSupplements(
-                            suggestion,
-                            SupplementScope.ACCOUNT
-                        ),
-                        supplement = null,
-                    )
+                editShippingAddressUseCase.enrichWithSupplements(suggestion)?.let { address ->
+                    _state.update {
+                        it.copy(
+                            selectedAddress = address,
+                            supplements = address.supplements,
+                            supplement = null,
+                        )
+                    }
                 }
             }
         }

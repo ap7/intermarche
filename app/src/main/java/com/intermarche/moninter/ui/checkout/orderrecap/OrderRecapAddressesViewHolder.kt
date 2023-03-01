@@ -2,8 +2,8 @@ package com.intermarche.moninter.ui.checkout.orderrecap
 
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.account.BillingAddress
-import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.account.address.BillingAddress
+import com.intermarche.moninter.domain.account.address.UserAddress
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.countryLocale

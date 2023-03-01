@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.checkout.shipping
 
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.account.Floor
+import com.intermarche.moninter.domain.account.address.Floor
 import com.intermarche.moninter.ui.checkout.shipping.Data.address
 import org.junit.Test
 

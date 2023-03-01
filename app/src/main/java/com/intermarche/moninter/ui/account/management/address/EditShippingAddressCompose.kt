@@ -20,10 +20,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -31,8 +29,8 @@ import androidx.compose.ui.focus.onFocusEvent
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.account.AddressAutoComplete
-import com.intermarche.moninter.domain.account.Floor
+import com.intermarche.moninter.domain.account.address.AddressAutoComplete
+import com.intermarche.moninter.domain.account.address.Floor
 import com.intermarche.moninter.ui.designsystem.AutoCompleteOutlinedTextField
 import com.intermarche.moninter.ui.designsystem.ItmDropdownOutlinedField
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider

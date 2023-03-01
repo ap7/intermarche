@@ -5,9 +5,9 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Corporation
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
-import com.intermarche.moninter.domain.account.BillingAddress
-import com.intermarche.moninter.domain.account.Floor.FLOOR_2
 import com.intermarche.moninter.domain.account.UpdateProfileInteractor
+import com.intermarche.moninter.domain.account.address.BillingAddress
+import com.intermarche.moninter.domain.account.address.Floor.FLOOR_2
 import com.intermarche.moninter.ui.account.management.profile.AccountProfileViewModel.FormModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given

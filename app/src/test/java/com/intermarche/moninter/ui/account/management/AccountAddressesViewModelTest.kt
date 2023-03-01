@@ -3,8 +3,8 @@ package com.intermarche.moninter.ui.account.management
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.account.UserAddresses
-import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.account.address.UserAddresses
+import com.intermarche.moninter.domain.account.address.UserAddressesRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.account.Data

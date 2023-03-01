@@ -3,11 +3,11 @@ package com.intermarche.moninter.ui.account
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
-import com.intermarche.moninter.domain.account.BillingAddress
-import com.intermarche.moninter.domain.account.Floor
-import com.intermarche.moninter.domain.account.UserAddress
-import com.intermarche.moninter.domain.account.UserAddressInfo
-import com.intermarche.moninter.domain.account.UserInfo
+import com.intermarche.moninter.domain.account.address.BillingAddress
+import com.intermarche.moninter.domain.account.address.Floor
+import com.intermarche.moninter.domain.account.address.UserAddress
+import com.intermarche.moninter.domain.account.address.UserAddressInfo
+import com.intermarche.moninter.domain.account.address.UserInfo
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.BalanceReset

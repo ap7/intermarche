@@ -1,7 +1,8 @@
-package com.intermarche.moninter.domain.account
+package com.intermarche.moninter.domain.account.address
 
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.Data.authProfile
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests

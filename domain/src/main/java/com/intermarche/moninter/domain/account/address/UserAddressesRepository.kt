@@ -1,4 +1,4 @@
-package com.intermarche.moninter.domain.account
+package com.intermarche.moninter.domain.account.address
 
 import com.intermarche.moninter.domain.store.City
 import io.reactivex.Completable

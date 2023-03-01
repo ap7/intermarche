@@ -3,10 +3,9 @@ package com.intermarche.moninter.ui.checkout.delivery.rectifyaddress
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_ADDRESS_RECTIFICATION
 import com.intermarche.moninter.di.BackgroundDispatcher
-import com.intermarche.moninter.domain.account.AddressAutoComplete
-import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
-import com.intermarche.moninter.domain.account.SupplementScope
-import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.account.address.AddressAutoComplete
+import com.intermarche.moninter.domain.account.address.EditShippingAddressUseCase
+import com.intermarche.moninter.domain.account.address.UserAddress
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -103,16 +102,21 @@ class RectifyAddressViewModel(
                         )
                     }
 
-                    _state.update {
-                        it?.copy(
-                            supplements = editShippingAddressesUseCase.addressSupplements(
-                                suggestion,
-                                SupplementScope.ACCOUNT
-                            ),
-                            supplement = null,
-                            isLoading = false,
-                            isValid = true,
-                        )
+                    editShippingAddressesUseCase.enrichWithSupplements(suggestion)?.let { address ->
+                        _state.update { state ->
+                            state?.copy(
+                                suggestions = state.suggestions?.map { item ->
+                                    if (item.first == suggestion)
+                                        address to item.second
+                                    else item
+                                },
+                                selectedAddress = address,
+                                supplements = address.supplements,
+                                supplement = null,
+                                isLoading = false,
+                                isValid = true,
+                            )
+                        }
                     }
                 }
             }

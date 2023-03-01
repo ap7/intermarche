@@ -1,4 +1,4 @@
-package com.intermarche.moninter.domain.account
+package com.intermarche.moninter.domain.account.address
 
 val addressAutoCompleteFixture = AddressAutoComplete(
     postalCode = "92230",
@@ -19,3 +19,10 @@ fun AddressAutoComplete.noStreetNumberFixture() = copy(
 
 fun AddressAutoComplete.streetNumberFixture(streetNumber: String) =
     copy(streetNumber = streetNumber, streetNumberList = listOf(streetNumber))
+
+val addressSupplementFixture = AddressSupplement(
+    longitude = 2.297966,
+    latitude = 48.805903,
+    supplements = listOf("Bat A", "Bat B"),
+    checksum = "AZERTY="
+)

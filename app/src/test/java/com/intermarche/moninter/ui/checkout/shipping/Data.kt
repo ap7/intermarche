@@ -1,12 +1,12 @@
 package com.intermarche.moninter.ui.checkout.shipping
 
 import com.intermarche.moninter.domain.account.Account.Country
-import com.intermarche.moninter.domain.account.BillingAddress
-import com.intermarche.moninter.domain.account.Floor
-import com.intermarche.moninter.domain.account.Floor.FLOOR_2
-import com.intermarche.moninter.domain.account.UserAddress
-import com.intermarche.moninter.domain.account.UserAddressInfo
-import com.intermarche.moninter.domain.account.UserInfo
+import com.intermarche.moninter.domain.account.address.BillingAddress
+import com.intermarche.moninter.domain.account.address.Floor
+import com.intermarche.moninter.domain.account.address.Floor.FLOOR_2
+import com.intermarche.moninter.domain.account.address.UserAddress
+import com.intermarche.moninter.domain.account.address.UserAddressInfo
+import com.intermarche.moninter.domain.account.address.UserInfo
 
 object Data {
     val address: UserAddress = UserAddress(

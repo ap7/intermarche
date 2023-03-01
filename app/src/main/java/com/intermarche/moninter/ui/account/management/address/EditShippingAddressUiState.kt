@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.account.management.address
 
-import com.intermarche.moninter.domain.account.AddressAutoComplete
-import com.intermarche.moninter.domain.account.Floor
+import com.intermarche.moninter.domain.account.address.AddressAutoComplete
+import com.intermarche.moninter.domain.account.address.Floor
 import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 

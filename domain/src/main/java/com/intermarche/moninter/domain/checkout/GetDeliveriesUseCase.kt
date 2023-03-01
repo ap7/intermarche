@@ -4,8 +4,8 @@ import com.intermarche.moninter.domain.BusinessException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ShoppingCartNotSynced
 import com.intermarche.moninter.domain.account.GeolocationRepository
-import com.intermarche.moninter.domain.account.UserAddress
-import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.account.address.UserAddress
+import com.intermarche.moninter.domain.account.address.UserAddressesRepository
 import com.intermarche.moninter.domain.account.defaultCountry
 import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.CartSnapshot

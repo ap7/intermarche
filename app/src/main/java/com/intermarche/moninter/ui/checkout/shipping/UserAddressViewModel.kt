@@ -3,8 +3,8 @@ package com.intermarche.moninter.ui.checkout.shipping
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.account.Floor
-import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.account.address.Floor
+import com.intermarche.moninter.domain.account.address.UserAddress
 import com.intermarche.moninter.ui.utils.databinding.observe
 import com.intermarche.moninter.utils.nullIfEmpty
 

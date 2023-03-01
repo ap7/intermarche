@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.checkout.shipping
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
+import com.intermarche.moninter.domain.account.address.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests

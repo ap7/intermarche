@@ -1,6 +1,6 @@
 package com.intermarche.moninter.domain.store.storeLocator.repository
 
-import com.intermarche.moninter.domain.account.SupplementScope
+import com.intermarche.moninter.domain.account.address.SupplementScope
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.domain.store.storeLocator.StoreSearchAddressRepository

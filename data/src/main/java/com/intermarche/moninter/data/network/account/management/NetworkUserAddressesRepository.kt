@@ -10,10 +10,10 @@ import com.intermarche.moninter.data.network.store.toDomain
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.account.Account.Country
-import com.intermarche.moninter.domain.account.BillingAddress
-import com.intermarche.moninter.domain.account.UserAddress
-import com.intermarche.moninter.domain.account.UserAddresses
-import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.account.address.BillingAddress
+import com.intermarche.moninter.domain.account.address.UserAddress
+import com.intermarche.moninter.domain.account.address.UserAddresses
+import com.intermarche.moninter.domain.account.address.UserAddressesRepository
 import com.intermarche.moninter.domain.store.City
 import io.reactivex.Completable
 import io.reactivex.Single

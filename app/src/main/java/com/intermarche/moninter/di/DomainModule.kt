@@ -24,7 +24,6 @@ import com.intermarche.moninter.domain.account.AccountIdentityRepository
 import com.intermarche.moninter.domain.account.AccountIdentityUseCases
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.AccountWalletUseCase
-import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.EmailActivationRepository
 import com.intermarche.moninter.domain.account.EmailActivationService
 import com.intermarche.moninter.domain.account.GeolocationRepository
@@ -42,9 +41,10 @@ import com.intermarche.moninter.domain.account.UpdateAccountInformationsUseCase
 import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
 import com.intermarche.moninter.domain.account.UpdateProfileInteractor
 import com.intermarche.moninter.domain.account.UpdateSocialAccountUseCase
-import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
-import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
-import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.account.address.EditShippingAddressUseCase
+import com.intermarche.moninter.domain.account.address.UpdateUserBillingAddressInteractor
+import com.intermarche.moninter.domain.account.address.UpsertShippingAddressInteractor
+import com.intermarche.moninter.domain.account.address.UserAddressesRepository
 import com.intermarche.moninter.domain.account.tickets.TicketsRepository
 import com.intermarche.moninter.domain.account.tickets.TicketsUseCase
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository

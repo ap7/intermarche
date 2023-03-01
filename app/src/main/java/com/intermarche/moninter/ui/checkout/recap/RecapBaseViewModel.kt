@@ -2,8 +2,8 @@ package com.intermarche.moninter.ui.checkout.recap
 
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.account.BillingAddress
-import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.account.address.BillingAddress
+import com.intermarche.moninter.domain.account.address.UserAddress
 import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.ui.checkout.delivery.CheckoutFooterUiState

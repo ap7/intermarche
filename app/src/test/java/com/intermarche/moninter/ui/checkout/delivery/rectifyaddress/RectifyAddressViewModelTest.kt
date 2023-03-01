@@ -3,14 +3,14 @@ package com.intermarche.moninter.ui.checkout.delivery.rectifyaddress
 import android.os.Build
 import app.cash.turbine.test
 import com.intermarche.moninter.app.TestApplication
-import com.intermarche.moninter.domain.account.AddressAutoComplete
-import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
-import com.intermarche.moninter.domain.account.addressAutoCompleteFixture
-import com.intermarche.moninter.domain.account.fixtureInvalid
-import com.intermarche.moninter.domain.account.fixtureSupplement
-import com.intermarche.moninter.domain.account.noStreetNumberFixture
-import com.intermarche.moninter.domain.account.streetNumberFixture
-import com.intermarche.moninter.domain.account.userAddressFixture
+import com.intermarche.moninter.domain.account.address.AddressAutoComplete
+import com.intermarche.moninter.domain.account.address.EditShippingAddressUseCase
+import com.intermarche.moninter.domain.account.address.addressAutoCompleteFixture
+import com.intermarche.moninter.domain.account.address.fixtureInvalid
+import com.intermarche.moninter.domain.account.address.fixtureSupplement
+import com.intermarche.moninter.domain.account.address.noStreetNumberFixture
+import com.intermarche.moninter.domain.account.address.streetNumberFixture
+import com.intermarche.moninter.domain.account.address.userAddressFixture
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -28,7 +28,6 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.kotlin.any
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
@@ -100,16 +99,17 @@ class RectifyAddressViewModelTest {
     fun should_select_rectification_suggestion() = runTest(testDispatcher) {
         // Given
         val suggestion = addressAutoCompleteFixture
+        val enrichAddress = addressAutoCompleteFixture.copy(
+            supplements = listOf("Bat A"),
+            checksum = "new-checksum"
+        )
         val suggestions = listOf(suggestion)
         val invalidAddress = userAddressFixture.fixtureInvalid()
 
         given(
-            editShippingAddressesUseCase.addressSupplements(
-                eq(suggestion),
-                any()
-            )
+            editShippingAddressesUseCase.enrichWithSupplements(eq(suggestion))
         )
-            .willReturn(listOf("Bat A"))
+            .willReturn(enrichAddress)
 
         viewModel.startRectifyAddress(invalidAddress, suggestions)
 
@@ -120,10 +120,11 @@ class RectifyAddressViewModelTest {
         assertNotNull(viewModel.state.value)
         viewModel.state.value?.apply {
             assertFalse(addressError)
-            assertEquals(suggestion, selectedAddress)
+            assertEquals(enrichAddress, selectedAddress)
             assertEquals(listOf("Bat A"), supplements)
             assertFalse(isSuggestionsExpanded)
             assertFalse(isLoading)
+            assertTrue(this.suggestions?.find { it.first == selectedAddress } != null)
         }
     }
 

@@ -1,7 +1,9 @@
 package com.intermarche.moninter.data.network.account.util
 
 import io.reactivex.Single
+import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.POST
 import retrofit2.http.Query
 
 interface GeolocationApi {
@@ -12,6 +14,13 @@ interface GeolocationApi {
         @Query("streetId") streetId: String,
         @Query("country") countryCode: String,
         @Query("scope") scope: String
+    ): AddressSupplementJson
+
+    @POST("geolocalisation/v1/addresses/supplements")
+    suspend fun getAddressesSupplements(
+        @Query("country") countryCode: String,
+        @Query("scope") scope: String,
+        @Body address: AddressJson,
     ): AddressSupplementJson
 
     @GET("geolocalisation/v1/addresses/autocomplete")

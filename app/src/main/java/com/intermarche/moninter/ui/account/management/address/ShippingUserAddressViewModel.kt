@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.account.management.address
 
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.account.address.UserAddress
 import com.intermarche.moninter.ui.checkout.shipping.UserAddressViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 

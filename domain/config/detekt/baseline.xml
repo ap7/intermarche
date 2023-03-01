@@ -111,10 +111,10 @@
     <ID>MaximumLineLength:com.intermarche.moninter.domain.account.UpdateProfileInteractorTest.kt:61</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.domain.account.UpdateProfileInteractorTest.kt:62</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.domain.account.UpdateProfileInteractorTest.kt:99</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor.kt:26</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor.kt:24</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor.kt:47</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.UpsertShippingAddressInteractorTest.kt:36</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.address.UpdateUserBillingAddressInteractor.kt:26</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.address.UpsertShippingAddressInteractor.kt:24</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.address.UpsertShippingAddressInteractor.kt:47</ID>
+    <ID>MaximumLineLength:com.intermarche.moninter.domain.account.address.UpsertShippingAddressInteractorTest.kt:36</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.domain.advertisement.LuckyCartUseCase.kt:32</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.domain.bilanconso.AlternativesProductUseCase.kt:49</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.domain.bilanconso.ReportsUseCase.kt:53</ID>

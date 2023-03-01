@@ -4,7 +4,7 @@ import android.view.View
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.library.baseAdapters.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.account.address.UserAddress
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
 /**

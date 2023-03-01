@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.checkout.delivery.rectifyaddress
 
-import com.intermarche.moninter.domain.account.AddressAutoComplete
-import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.account.address.AddressAutoComplete
+import com.intermarche.moninter.domain.account.address.UserAddress
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 
 data class RectifyAddressUiState(

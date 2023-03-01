@@ -10,9 +10,9 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.Country
-import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
-import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
-import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.account.address.EditShippingAddressUseCase
+import com.intermarche.moninter.domain.account.address.UpsertShippingAddressInteractor
+import com.intermarche.moninter.domain.account.address.UserAddressesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.bagmanagement.OwnBagsChoiceUseCase
 import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase

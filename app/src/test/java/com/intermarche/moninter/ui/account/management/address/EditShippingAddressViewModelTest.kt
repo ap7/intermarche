@@ -5,13 +5,12 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.account.AddressAutoComplete
-import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
-import com.intermarche.moninter.domain.account.Floor
-import com.intermarche.moninter.domain.account.SupplementScope
-import com.intermarche.moninter.domain.account.addressAutoCompleteFixture
-import com.intermarche.moninter.domain.account.noStreetNumberFixture
-import com.intermarche.moninter.domain.account.streetNumberFixture
+import com.intermarche.moninter.domain.account.address.AddressAutoComplete
+import com.intermarche.moninter.domain.account.address.EditShippingAddressUseCase
+import com.intermarche.moninter.domain.account.address.Floor
+import com.intermarche.moninter.domain.account.address.addressAutoCompleteFixture
+import com.intermarche.moninter.domain.account.address.noStreetNumberFixture
+import com.intermarche.moninter.domain.account.address.streetNumberFixture
 import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
@@ -174,13 +173,14 @@ class EditShippingAddressViewModelTest {
         initViewModel()
 
         val suggestion = addressAutoCompleteFixture
-        given(
-            editShippingAddressUseCase.addressSupplements(
-                eq(suggestion),
-                eq(SupplementScope.ACCOUNT)
-            )
+        val expectedAddress = addressAutoCompleteFixture.copy(
+            supplements = listOf("Bat A"),
+            checksum = "new-checksum"
         )
-            .willReturn(listOf("Bat A"))
+        given(
+            editShippingAddressUseCase.enrichWithSupplements(eq(suggestion))
+        )
+            .willReturn(expectedAddress)
 
         // When
         viewModel.onSelectSuggestion(suggestion)
@@ -188,7 +188,7 @@ class EditShippingAddressViewModelTest {
         // Then
         viewModel.state.value.apply {
             assertNull(suggestions)
-            assertEquals(suggestion, selectedAddress)
+            assertEquals(expectedAddress, selectedAddress)
             assertEquals(listOf("Bat A"), supplements)
             assertEquals("123 Avenue de la République\n92230 Châtillon", address)
             assertNull(addressMainErrorMessage)
@@ -258,7 +258,7 @@ class EditShippingAddressViewModelTest {
     fun should_save_and_quit() = runTest(testDispatcher) {
         // Given
         initViewModel()
-        given(editShippingAddressUseCase.addressSupplements(any(), any())).willReturn(emptyList())
+        given(editShippingAddressUseCase.enrichWithSupplements(any())).willReturn(null)
         viewModel.onValidate()
 
         // When

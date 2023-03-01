@@ -51,7 +51,6 @@ import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.AccountWalletUseCase
-import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.EmailActivationService
 import com.intermarche.moninter.domain.account.GetOptInsUseCase
 import com.intermarche.moninter.domain.account.ManageAuthSuccessUseCase
@@ -62,9 +61,10 @@ import com.intermarche.moninter.domain.account.SignOutUseCase
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.account.UpdateAccountInformationsUseCase
 import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
-import com.intermarche.moninter.domain.account.UpdateUserBillingAddressInteractor
-import com.intermarche.moninter.domain.account.UpsertShippingAddressInteractor
-import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.account.address.EditShippingAddressUseCase
+import com.intermarche.moninter.domain.account.address.UpdateUserBillingAddressInteractor
+import com.intermarche.moninter.domain.account.address.UpsertShippingAddressInteractor
+import com.intermarche.moninter.domain.account.address.UserAddressesRepository
 import com.intermarche.moninter.domain.account.tickets.TicketsUseCase
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.advertisement.TensionCartUseCase

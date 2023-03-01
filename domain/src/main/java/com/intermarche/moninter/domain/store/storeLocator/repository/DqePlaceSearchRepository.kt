@@ -5,7 +5,7 @@ import com.intermarche.moninter.domain.BusinessException
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.account.GeolocationRepository
-import com.intermarche.moninter.domain.account.SupplementScope
+import com.intermarche.moninter.domain.account.address.SupplementScope
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.storeLocator.StoreSearchAddressRepository
 import com.intermarche.moninter.domain.store.storeLocator.data.StoreAutoCompleteAddress

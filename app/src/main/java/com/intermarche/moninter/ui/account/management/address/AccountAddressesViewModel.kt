@@ -9,9 +9,9 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.R.drawable
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.account.BillingAddress
-import com.intermarche.moninter.domain.account.UserAddress
-import com.intermarche.moninter.domain.account.UserAddressesRepository
+import com.intermarche.moninter.domain.account.address.BillingAddress
+import com.intermarche.moninter.domain.account.address.UserAddress
+import com.intermarche.moninter.domain.account.address.UserAddressesRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.asError

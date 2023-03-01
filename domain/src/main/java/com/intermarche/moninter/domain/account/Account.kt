@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.account
 
 import android.os.Parcelable
 import androidx.annotation.Keep
+import com.intermarche.moninter.domain.account.address.BillingAddress
 import kotlinx.parcelize.Parcelize
 import org.threeten.bp.LocalDate
 

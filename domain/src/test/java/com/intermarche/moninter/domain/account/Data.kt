@@ -4,6 +4,11 @@ import com.intermarche.moninter.domain.account.Account.Corporation
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.account.Account.OptOuts
+import com.intermarche.moninter.domain.account.address.BillingAddress
+import com.intermarche.moninter.domain.account.address.Floor
+import com.intermarche.moninter.domain.account.address.UserAddress
+import com.intermarche.moninter.domain.account.address.UserAddressInfo
+import com.intermarche.moninter.domain.account.address.UserInfo
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.order.ORDER_STATUS
@@ -136,18 +141,5 @@ object Data {
         brandName = null,
         amount = 50.00,
         status = "itemStatus"
-    )
-
-    val addressAutoComplete = AddressAutoComplete(
-        postalCode = "92230",
-        city = "Châtillon",
-        streetNumber = "123",
-        streetName = "Avenue de la République",
-        country = "FRA",
-        streetId = "1234",
-        longitude = null,
-        latitude = null,
-        checksum = "AZERTY=",
-        streetNumberList = listOf("123")
     )
 }

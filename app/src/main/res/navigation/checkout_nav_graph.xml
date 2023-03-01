@@ -21,21 +21,5 @@
             android:name="accessMode"
             app:argType="string"
             android:defaultValue="DRIVE" />
-        <action
-            android:id="@+id/goToSelectShippingAddressActivity"
-            app:destination="@id/selectShippingAddressActivity" />
     </fragment>
-    <activity
-        android:id="@+id/selectShippingAddressActivity"
-        android:name="com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity"
-        android:label="SelectShippingAddressActivity" >
-        <argument
-            android:name="EXTRA_CURRENT_CHOSEN_ADDRESS"
-            app:argType="com.intermarche.moninter.domain.account.UserAddress"
-            app:nullable="true" />
-        <argument
-            android:name="extra-restricted-to-current-store"
-            app:argType="boolean"
-            android:defaultValue="true" />
-    </activity>
 </navigation>

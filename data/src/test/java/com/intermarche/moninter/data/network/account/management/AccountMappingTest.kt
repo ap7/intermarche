@@ -7,7 +7,7 @@ import com.intermarche.moninter.data.network.account.management.Data.address1Jso
 import com.intermarche.moninter.data.network.account.management.Data.address2Json
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
-import com.intermarche.moninter.domain.account.Floor
+import com.intermarche.moninter.domain.account.address.Floor
 import org.junit.Test
 
 class AccountMappingTest {

@@ -1,6 +1,6 @@
 package com.intermarche.moninter.data.network.account.util
 
-import com.intermarche.moninter.domain.account.AddressAutoComplete
+import com.intermarche.moninter.domain.account.address.AddressAutoComplete
 
 object Data {
     val addressJsonValid = AddressJson(

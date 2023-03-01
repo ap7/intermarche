@@ -8,7 +8,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.account.Floor
+import com.intermarche.moninter.domain.account.address.Floor
 import com.intermarche.moninter.domain.account.asMailInput
 import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.domain.loyalty.LoyaltyActivationOptin

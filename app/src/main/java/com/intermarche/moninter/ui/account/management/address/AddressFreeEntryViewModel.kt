@@ -1,9 +1,8 @@
 package com.intermarche.moninter.ui.account.management.address
 
-import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.di.BackgroundDispatcher
-import com.intermarche.moninter.domain.account.AddressAutoComplete
-import com.intermarche.moninter.domain.account.EditShippingAddressUseCase
+import com.intermarche.moninter.domain.account.address.AddressAutoComplete
+import com.intermarche.moninter.domain.account.address.EditShippingAddressUseCase
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope

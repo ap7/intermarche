@@ -2,10 +2,10 @@ package com.intermarche.moninter.data.network.account.management
 
 import com.intermarche.moninter.data.network.account.management.UserAddressesJson.UserAddressJson
 import com.intermarche.moninter.domain.account.Account.Country
-import com.intermarche.moninter.domain.account.Floor
-import com.intermarche.moninter.domain.account.UserAddress
-import com.intermarche.moninter.domain.account.UserAddressInfo
-import com.intermarche.moninter.domain.account.UserInfo
+import com.intermarche.moninter.domain.account.address.Floor
+import com.intermarche.moninter.domain.account.address.UserAddress
+import com.intermarche.moninter.domain.account.address.UserAddressInfo
+import com.intermarche.moninter.domain.account.address.UserInfo
 
 /**
  * Created by alegianq on 06/03/18.

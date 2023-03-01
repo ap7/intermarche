@@ -2,12 +2,14 @@ package com.intermarche.moninter.data.network.account.util
 
 import com.intermarche.moninter.data.network.executeSafeApiCall
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.account.AddressAutoComplete
 import com.intermarche.moninter.domain.account.GeolocationRepository
-import com.intermarche.moninter.domain.account.SupplementScope
+import com.intermarche.moninter.domain.account.address.AddressAutoComplete
+import com.intermarche.moninter.domain.account.address.AddressSupplement
+import com.intermarche.moninter.domain.account.address.SupplementScope
 import com.intermarche.moninter.domain.account.defaultCountry
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.storeLocator.data.StoreAutoCompleteAddress
+import java.io.InvalidObjectException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -39,13 +41,16 @@ class GeolocationRepositoryImpl(
     override suspend fun addressSupplements(
         address: AddressAutoComplete,
         scope: SupplementScope
-    ): Result<List<String>> = getAddressesSupplements(
-        streetNumber = address.streetNumber,
-        streetId = address.streetId,
-        countryCode = address.country,
-        scope = scope
-    ) {
-        it.supplements ?: emptyList()
+    ): Result<AddressSupplement> = withContext(backgroundDispatcher) {
+        if (address.streetId.isBlank()) {
+            Result.failure(InvalidObjectException("streetId is missing"))
+        } else executeSafeApiCall {
+            geolocationApi.getAddressesSupplements(
+                countryCode = address.country,
+                scope = scope.name,
+                address = address.toAddressJson()
+            ).toDomainUnsafe()
+        }
     }
 
     override suspend fun getLocationForAddress(

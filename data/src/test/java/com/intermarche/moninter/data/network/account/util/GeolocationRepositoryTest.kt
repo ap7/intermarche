@@ -2,7 +2,9 @@ package com.intermarche.moninter.data.network.account.util
 
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.GeolocationRepository
-import com.intermarche.moninter.domain.account.SupplementScope
+import com.intermarche.moninter.domain.account.address.SupplementScope
+import com.intermarche.moninter.domain.account.address.addressAutoCompleteFixture
+import com.intermarche.moninter.domain.account.address.addressSupplementFixture
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.eq
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -63,18 +65,23 @@ class GeolocationRepositoryTest {
     @Test
     fun should_fetch_address_supplements() = runTest(testDispatcher) {
         // Given
-        val address = Data.addressAutoComplete
+        val address = addressAutoCompleteFixture
+
+        val addressSupplement = addressSupplementFixture.copy(
+            checksum = "checksum-test",
+            supplements = listOf("Bat A", "Bat B"),
+        )
         val addressSupplementJson = AddressSupplementJson(
-            longitude = null,
-            latitude = null,
-            supplements = listOf("Bat A", "Bat B")
+            longitude = addressSupplement.longitude,
+            latitude = addressSupplement.latitude,
+            supplements = addressSupplement.supplements,
+            checksum = addressSupplement.checksum
         )
         given(
             geolocationApi.getAddressesSupplements(
-                eq(address.streetNumber),
-                eq(address.streetId),
                 eq(address.country),
-                eq(SupplementScope.STORE_LOCATOR.name)
+                eq(SupplementScope.STORE_LOCATOR.name),
+                eq(address.toAddressJson())
             )
         ).willReturn(addressSupplementJson)
 
@@ -83,7 +90,19 @@ class GeolocationRepositoryTest {
 
         // Then
         assertTrue(res.isSuccess)
-        assertEquals(listOf("Bat A", "Bat B"), res.getOrNull())
+        assertEquals(addressSupplement, res.getOrNull())
+    }
+
+    @Test
+    fun should_not_fetch_supplements_for_invalid_address() = runTest(testDispatcher) {
+        // Given
+        val address = addressAutoCompleteFixture.copy(streetId = "")
+
+        // When
+        val res = repository.addressSupplements(address, SupplementScope.STORE_LOCATOR)
+
+        // Then
+        assertTrue(res.isFailure)
     }
 
     @Test

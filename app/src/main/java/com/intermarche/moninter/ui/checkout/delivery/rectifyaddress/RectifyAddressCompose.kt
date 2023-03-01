@@ -15,11 +15,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.account.AddressAutoComplete
-import com.intermarche.moninter.domain.account.Floor
-import com.intermarche.moninter.domain.account.UserAddress
-import com.intermarche.moninter.domain.account.UserAddressInfo
-import com.intermarche.moninter.domain.account.UserInfo
+import com.intermarche.moninter.domain.account.address.AddressAutoComplete
+import com.intermarche.moninter.domain.account.address.Floor
+import com.intermarche.moninter.domain.account.address.UserAddress
+import com.intermarche.moninter.domain.account.address.UserAddressInfo
+import com.intermarche.moninter.domain.account.address.UserInfo
 import com.intermarche.moninter.ui.designsystem.AutoCompleteOutlinedTextField
 import com.intermarche.moninter.ui.designsystem.ItmDropdownOutlinedField
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton

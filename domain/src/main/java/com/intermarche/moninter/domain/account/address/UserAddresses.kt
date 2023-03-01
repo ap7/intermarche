@@ -1,4 +1,4 @@
-package com.intermarche.moninter.domain.account
+package com.intermarche.moninter.domain.account.address
 
 import android.os.Parcelable
 import androidx.annotation.Keep

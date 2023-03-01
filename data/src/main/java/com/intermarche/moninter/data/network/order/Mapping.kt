@@ -7,9 +7,9 @@ import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.data.network.product.toType
 import com.intermarche.moninter.data.network.store.firstWord
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.account.UserAddress
-import com.intermarche.moninter.domain.account.UserAddressInfo
-import com.intermarche.moninter.domain.account.UserInfo
+import com.intermarche.moninter.domain.account.address.UserAddress
+import com.intermarche.moninter.domain.account.address.UserAddressInfo
+import com.intermarche.moninter.domain.account.address.UserInfo
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.order.ORDER_STATUS
 import com.intermarche.moninter.domain.order.ORDER_STATUS.UNKNOWN

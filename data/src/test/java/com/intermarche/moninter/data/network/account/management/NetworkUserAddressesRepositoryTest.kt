@@ -11,7 +11,7 @@ import com.intermarche.moninter.data.network.store.StoreApi
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
-import com.intermarche.moninter.domain.account.UserAddress
+import com.intermarche.moninter.domain.account.address.UserAddress
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq

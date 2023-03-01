@@ -11,7 +11,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.ApiException
 import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.account.BillingAddress
+import com.intermarche.moninter.domain.account.address.BillingAddress
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.ShoppingCart

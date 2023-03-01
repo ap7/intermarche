@@ -5,6 +5,7 @@ import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.domain.account.Account.Optins
+import com.intermarche.moninter.domain.account.address.Floor
 import com.intermarche.moninter.utils.DateFormatter
 import org.threeten.bp.LocalDate
 

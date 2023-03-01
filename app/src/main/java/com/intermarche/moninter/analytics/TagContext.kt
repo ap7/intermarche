@@ -117,15 +117,26 @@ class TagContext(
 ) {
 
     private var isDataLayerFetchingOngoing = false
-
-    fun isFetchingDataLayer(): Boolean = isDataLayerFetchingOngoing
-
     private val _fetchDataLayerFinished: MutableSharedFlow<Boolean> = MutableSharedFlow()
     val fetchDataLayerFinished: SharedFlow<Boolean> = _fetchDataLayerFinished
+    val screensVariables: MutableMap<String, Any?> = Collections.synchronizedMap(mutableMapOf())
+    val userProperties: MutableMap<String, Any?> = Collections.synchronizedMap(mutableMapOf())
+    val nonNullKeys = listOf(SEARCH_RESULTS_NUMBER_KEY)
+    var dataLayer: DataLayer? = null
+
+    var pdvId: String? = null
+        private set
+    var pdvZipCode: String? = null
+        private set
+    val cartId: String?
+        get() = shoppingCartRepository.cartId
+    var categoriesById: Map<Int, ProductCategory> = HashMap()
+    var updateUserPropertiesListener: UpdateUserPropertiesListener? = null
 
     init {
         observeCategories()
         observeLoyaltyStore()
+
         ProcessLifecycleOwner.get().lifecycleScope.launch {
             onlinePreferences.observeAccountId()
                 .combine(
@@ -171,25 +182,11 @@ class TagContext(
             Timber.e(it.toString())
         })
     }
-
-    var updateUserPropertiesListener: UpdateUserPropertiesListener? = null
-
     // ================================================
 // Exposed data
 // ================================================
-    val screensVariables: MutableMap<String, Any?> = Collections.synchronizedMap(mutableMapOf())
-    val userProperties: MutableMap<String, Any?> = Collections.synchronizedMap(mutableMapOf())
-    val nonNullKeys = listOf(SEARCH_RESULTS_NUMBER_KEY)
-    var dataLayer: DataLayer? = null
 
-    var pdvId: String? = null
-        private set
-    var pdvZipCode: String? = null
-        private set
-    val cartId: String?
-        get() = shoppingCartRepository.cartId
-
-    var categoriesById: Map<Int, ProductCategory> = HashMap()
+    fun isFetchingDataLayer(): Boolean = isDataLayerFetchingOngoing
 
     fun updateProductQuantity(quantity: Int) {
         screensVariables[PRODUCT_QUANTITY_KEY] = quantity.toString()

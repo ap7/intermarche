@@ -369,7 +369,8 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="@dimen/value_8dp"
                             android:layout_marginEnd="@dimen/value_8dp"
-                            android:layout_marginBottom="@dimen/value_8dp" />
+                            android:layout_marginBottom="@dimen/value_8dp"
+                            android:visibility="@{model.alcoholVisible?View.VISIBLE: View.GONE}" />
 
                     </LinearLayout>
                 </androidx.core.widget.NestedScrollView>

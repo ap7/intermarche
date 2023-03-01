@@ -160,13 +160,13 @@
       "id": "lucky_cart_search",
       "name": "lucky Cart dans la recherche",
       "description": "",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "Luckycart_banner",
       "name": "lucky cart banner",
       "description": "",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "luckycart_carts",
@@ -225,7 +225,7 @@
       "id": "quadriptique_helena",
       "name": "Quadriptique Helena",
       "description": "",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "quadriptique_v2",
@@ -405,7 +405,7 @@
       "id": "confirm_MKP_order",
       "name": "Confirmer reception",
       "description": "",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "product_tile_redesign",
@@ -417,13 +417,13 @@
       "id": "seller_offer",
       "name": "Nouvelle page offre vendeur",
       "description": "",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "rate_mkp_seller",
       "name": "evaluer vendeur",
       "description": "",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "ab_test_slider_home_page",
@@ -501,6 +501,26 @@
       "id": "global_sms_notification",
       "name": "Sms Notfication (portugal off)",
       "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "lucky_cart_home",
+      "name": "lucky cart home",
+      "isEnable": false
+    },
+    {
+      "id": "lucky_cart_product_list",
+      "name": "lucky cart listes de produits",
+      "isEnabled": false
+    },
+    {
+      "id": "lucky_cart_game",
+      "name": "lucky cart game",
+      "isEnabled": false
+    },
+    {
+      "id": "retail_media_list",
+      "name": "Retail media (portugal)",
       "isEnabled": false
     }
   ]

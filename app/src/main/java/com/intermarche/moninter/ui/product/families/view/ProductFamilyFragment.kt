@@ -44,6 +44,8 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 import kotlin.properties.Delegates
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Suppress("TooManyFunctions")
 class ProductFamilyFragment :
@@ -293,7 +295,11 @@ class ProductFamilyFragment :
         injector.appComponent().inject(this)
     }
 
-    override fun shouldAddLuckyCart() = true
+    override suspend fun shouldAddLuckyCart(): Boolean {
+        return withContext(Dispatchers.IO) {
+            FeatureFlippingConfig.isLuckyCartProductListEnabled()
+        }
+    }
 
     override fun setCategory() {
         viewModel.setCategory(family.id, universeId)

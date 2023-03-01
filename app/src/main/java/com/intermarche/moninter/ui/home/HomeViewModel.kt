@@ -644,7 +644,15 @@ class HomeViewModel(
     private fun loadLuckyCartBanner(): Observable<Optional<LuckyCartAd>> {
         return observeStore()
             .flatMapSingle {
-                luckyCartUseCase.getLuckyCartAd(PAGE_HOME, null, consentManager.checkVendor(Vendors.Lucky_cart))
+                if (FeatureFlippingConfig.isLuckyCartHomeEnabled()) {
+                    luckyCartUseCase.getLuckyCartAd(
+                        PAGE_HOME,
+                        null,
+                        consentManager.checkVendor(Vendors.Lucky_cart)
+                    )
+                } else {
+                    Single.error(Throwable("Feature off"))
+                }
             }.map {
                 Optional(it)
             }.onErrorReturn {

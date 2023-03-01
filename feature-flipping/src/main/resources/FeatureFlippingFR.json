@@ -502,6 +502,26 @@
       "name": "Sms Notfication (portugal off)",
       "description": "",
       "isEnabled": true
+    },
+    {
+      "id": "lucky_cart_home",
+      "name": "lucky cart home",
+      "isEnabled": true
+    },
+    {
+      "id": "lucky_cart_product_list",
+      "name": "lucky cart listes de produits",
+      "isEnabled": true
+    },
+    {
+      "id": "lucky_cart_game",
+      "name": "lucky cart game",
+      "isEnabled": true
+    },
+    {
+      "id": "retail_media_list",
+      "name": "Retail media (portugal)",
+      "isEnabled": true
     }
   ]
 }

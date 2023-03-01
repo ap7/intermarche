@@ -39,7 +39,7 @@ class ProductReplacementLegacyFragment : BaseListProductFragment<ProductListView
 
     override fun getIdLuckyCart() = ""
 
-    override fun shouldAddLuckyCart() = false
+    override suspend fun shouldAddLuckyCart() = false
 
     override fun setCategory() {
         val product = arguments?.getParcelable<Product>(PRODUCT_TO_REPLACE_KEY)

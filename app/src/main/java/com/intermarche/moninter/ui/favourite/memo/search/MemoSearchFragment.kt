@@ -58,7 +58,7 @@ class MemoSearchFragment :
         return ""
     }
 
-    override fun shouldAddLuckyCart(): Boolean {
+    override suspend fun shouldAddLuckyCart(): Boolean {
         return false
     }
 

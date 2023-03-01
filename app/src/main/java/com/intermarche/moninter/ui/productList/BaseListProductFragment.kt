@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.annotation.LayoutRes
 import androidx.appcompat.app.AlertDialog
 import androidx.compose.ui.platform.ComposeView
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.ProductListResult
@@ -15,6 +16,7 @@ import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
@@ -41,6 +43,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 @Suppress("TooManyFunctions")
@@ -182,7 +185,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
             })
     }
 
-    abstract fun shouldAddLuckyCart(): Boolean
+    abstract suspend fun shouldAddLuckyCart(): Boolean
     abstract fun setCategory()
 
     override fun onResume() {
@@ -208,8 +211,9 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
                     "${this::class.java.simpleName}.productList()"
                 )
             })
-
-        if (shouldAddLuckyCart()) setupBanner()
+        lifecycleScope.launch {
+            if (shouldAddLuckyCart()) setupBanner()
+        }
     }
 
     override fun onPause() {
@@ -245,6 +249,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
     }
 
     open fun manageRetailMedia(selectedFilters: List<Query.Filter>) {
+        if (!FeatureFlippingConfig.isRetailMediaListEnabled()) return
     }
 
     private fun onLoading() {

@@ -40,6 +40,8 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class ShopCategoryFragment :
     BaseListProductFragment<ProductListViewModelShopFactory>(
@@ -141,8 +143,11 @@ class ShopCategoryFragment :
         return parentShopId
     }
 
-    override fun shouldAddLuckyCart(): Boolean {
-        return parentShopId == BaseViewModelProductList.PROMOTIONS_ID
+    override suspend fun shouldAddLuckyCart(): Boolean {
+        withContext(Dispatchers.IO) {
+        }
+        return parentShopId == BaseViewModelProductList.PROMOTIONS_ID &&
+            FeatureFlippingConfig.isLuckyCartProductListEnabled()
     }
 
     override fun setCategory() {
@@ -187,6 +192,7 @@ class ShopCategoryFragment :
     override val recommendationScreenTag: RecommendationScreenTag = RecommendationScreenTag.SHOP
 
     override fun manageRetailMedia(selectedFilters: List<Filter>) {
+        super.manageRetailMedia(selectedFilters)
         if (FeatureFlippingConfig.isLameMarronniersEnabled()) {
             val marroniersAdsRequest = buildRetailMediaRequest(selectedFilters)
             disposables += activityViewModel.fetchRetailMedia(listOf(marroniersAdsRequest))

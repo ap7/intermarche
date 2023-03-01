@@ -54,6 +54,7 @@ import com.intermarche.moninter.ui.checkout.toLabel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
 import com.intermarche.moninter.utils.android.toHtmlSpanned
+import io.reactivex.Maybe
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import java.util.concurrent.TimeUnit.MILLISECONDS
@@ -122,10 +123,14 @@ class OrderRecapViewModel(
                     prepareViews()
                 }
                 .subscribe({ banner ->
-                    luckyCartBannerViewHolder =
-                        LuckyCartBannerViewHolder(banner = banner, onClick = { url ->
-                            luckyCartUrl.postValue(url)
-                        })
+                    banner?.let {
+                        luckyCartBannerViewHolder =
+                            LuckyCartBannerViewHolder(banner = it, onClick = { url ->
+                                luckyCartUrl.postValue(url)
+                            })
+                    } ?: kotlin.run {
+                        luckyCartBannerViewHolder = null
+                    }
                 }, {
                     Timber.e(it)
                 })
@@ -238,15 +243,22 @@ class OrderRecapViewModel(
         )
     }
 
-    fun getLuckyCartGame(): Single<LuckyCartGameAd> {
+    private fun getLuckyCartGame(): Maybe<LuckyCartGameAd> {
         return Single.fromCallable {
-            consentManager.checkVendor(Vendors.Lucky_cart)
-        }.flatMap {
-            luckyCartUseCase.getGameBanner(it)
-        }
-            .delaySubscription(500, MILLISECONDS)
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
+            FeatureFlippingConfig.isLuckyCartGameEnabled()
+        }.subscribeOn(ItmSchedulers.io())
+            .flatMapMaybe {
+                if (it) {
+                    luckyCartUseCase.getGameBanner(
+                        consent =
+                        consentManager.checkVendor(Vendors.Lucky_cart)
+                    )
+                        .toMaybe()
+                        .delaySubscription(500, MILLISECONDS).subscribeOn(ItmSchedulers.io())
+                } else {
+                    Maybe.empty()
+                }
+            }
     }
 
     fun getItmShippingFees(): Double = orderRecap?.itmOrder?.deliveryCost ?: 0.0

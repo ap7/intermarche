@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.product.details
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Mode
+import com.intermarche.moninter.ui.product.productcell.price
 import com.intermarche.moninter.utils.mock
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -32,12 +33,12 @@ class DeliveryModeItemViewModelTest {
 
     @Test
     fun ensureIsFreeWhenDeliveryThresholdAmountIsEqualsToZero() {
-        val viemModel = DeliveryModeItemViewModel(
-            mode = fakeMode.copy(freeDeliveryThresholdAmount = 0.0),
+        val viewModel = DeliveryModeItemViewModel(
+            mode = fakeMode.copy(freeDeliveryThresholdAmount = 0.0, price = null),
             androidResources = mock()
         )
-        assertThat(viemModel.isFree).isTrue()
-        assertThat(viemModel.shouldShowFreeDeliveryThresholdAmount).isFalse()
+        assertThat(viewModel.isFree).isTrue()
+        assertThat(viewModel.shouldShowFreeDeliveryThresholdAmount).isFalse()
     }
 
     @Test

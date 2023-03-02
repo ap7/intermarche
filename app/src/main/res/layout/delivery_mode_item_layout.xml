@@ -14,20 +14,20 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/delivery_mode_info"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingVertical="@dimen/value_8dp">
+        android:layout_height="wrap_content">
 
         <TextView
+            android:paddingTop="@dimen/value_8dp"
             android:id="@+id/labelDeliveryText"
             style="@style/contentLB"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/value_8dp"
+            android:maxLines="2"
             android:text="@{model.mode.label}"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="Livraison à domicile - Standard"
-            app:layout_constraintEnd_toStartOf="@+id/tagStatusText" />
+            tools:text="Livraison au pied du domicile - Standard" />
 
         <TextView
             android:id="@+id/totalDeliveryMinDays"
@@ -67,6 +67,7 @@
             android:paddingTop="@dimen/value_2dp"
             android:paddingRight="@dimen/value_16dp"
             android:paddingBottom="@dimen/value_2dp"
+            android:layout_marginVertical="@dimen/value_8dp"
             android:text="@string/gratuit"
             android:visibility="gone"
             android:textColor="@color/white"
@@ -76,13 +77,32 @@
             tools:text="Gratuit" />
 
 
+        <TextView
+            android:id="@+id/feeDeliveryText"
+            style="@style/contentMB"
+            visible="@{model.shouldShowFeeDelivery}"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingLeft="@dimen/value_16dp"
+            android:paddingTop="@dimen/value_2dp"
+            android:paddingRight="@dimen/value_16dp"
+            android:paddingBottom="@dimen/value_2dp"
+            android:layout_marginVertical="@dimen/value_8dp"
+            android:text="@{model.feeDeliveryFormatted}"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/labelDeliveryText"
+            tools:visibility="visible"
+            tools:text="7,75€" />
+
+
         <androidx.constraintlayout.widget.Barrier
             android:id="@+id/barrier"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:paddingBottom="@dimen/value_16dp"
             app:barrierDirection="bottom"
-            app:constraint_referenced_ids="labelDeliveryText,totalDeliveryMinDays,freeDeliveryThresholdAmountText,tagStatusText" />
+            app:constraint_referenced_ids="labelDeliveryText,totalDeliveryMinDays,freeDeliveryThresholdAmountText,tagStatusText,feeDeliveryText" />
 
 
         <View
@@ -92,6 +112,7 @@
             android:layout_marginStart="@dimen/value_4dp"
             android:layout_marginTop="@dimen/value_16dp"
             backgroundColorRes="@color/grey100"
+            android:paddingTop="@dimen/value_8dp"
             app:layout_constraintTop_toBottomOf="@id/barrier"/>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>

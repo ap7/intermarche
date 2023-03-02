@@ -19,9 +19,11 @@ class DeliveryModeItemViewModel(
     override val variable: Int = BR.model
 ) : AutobindedViewModel {
     var picto =
-        if (mode.code == STORE_MKP_CODE_PDV_DELIVERY_MODE)
-            R.drawable.ic_drive else
+        if (mode.code == STORE_MKP_CODE_PDV_DELIVERY_MODE) {
+            R.drawable.ic_drive
+        } else {
             R.drawable.ic_mode_de_livraison
+        }
 
     val isFree: Boolean = mode.isFree()
     val shouldShowFreeDeliveryThresholdAmount = mode.shouldShowFreeDeliveryThresholdAmount()
@@ -38,14 +40,24 @@ class DeliveryModeItemViewModel(
     val allDeliveryMode = mode.totalDeliveryMinDays?.let {
         mode.formattedStandardDeliveryDate(it)
     }
+
+    val shouldShowFeeDelivery: Boolean by lazy {
+        !mode.shouldShowFreeDeliveryThresholdAmount() && (mode.price ?: 0.0) > 0.0
+    }
+    val feeDeliveryFormatted by lazy {
+        mode.price?.let {
+            PriceFormatter.format(
+                locale = countryLocale,
+                price = it
+            )
+        }
+    }
 }
 
 fun Mode.isFree(): Boolean {
-    return freeDeliveryThresholdAmount == 0.0
+    return freeDeliveryThresholdAmount == 0.0 && (price == 0.0 || price == null)
 }
 
 fun Mode.shouldShowFreeDeliveryThresholdAmount(): Boolean {
-    return if (isFree()) false else {
-        freeDeliveryThresholdAmount != null
-    }
+    return (freeDeliveryThresholdAmount ?: 0.0) > 0.0
 }

@@ -1761,9 +1761,10 @@ class TagManager(
     }
 
     fun tagEcommerceLuckyCartProductImpression(items: List<Item>) {
+
         tagEcommerceProductListImpression(
             items = items,
-            eventAction = "interaction_cell_product_from_luckycart"
+            eventAction = EcommerceEventAction.ECOMMERCE_PRODUCT_IMPRESSION_LUCKYCART
         )
     }
 

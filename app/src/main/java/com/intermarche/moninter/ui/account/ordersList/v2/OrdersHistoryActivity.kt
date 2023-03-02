@@ -16,6 +16,7 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.account.management.OrdersRedirectionType
 import com.intermarche.moninter.ui.account.ordersList.v2.itm.OrdersHistoryViewModel
 import com.intermarche.moninter.ui.account.ordersList.v2.itm.OrdersHistoryViewModelFactory
 import com.intermarche.moninter.ui.account.ordersList.v2.mkp.MkpHistoryViewModel
@@ -31,17 +32,21 @@ import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.valueOf
 import javax.inject.Inject
 
 class OrdersHistoryActivity :
     NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
 
     companion object {
-        const val STARTING_PAGER_INDEX_ORDERS = "starting_pager_index"
+        const val REDIRECTION_PAGE = "redirection_type"
 
-        fun createIntent(source: Context, startPage: Int = -1) =
+        fun createIntent(
+            source: Context,
+            redirection: OrdersRedirectionType = OrdersRedirectionType.NONE
+        ) =
             source.intentFor<OrdersHistoryActivity>().apply {
-                putExtra(STARTING_PAGER_INDEX_ORDERS, startPage)
+                putExtra(REDIRECTION_PAGE, redirection.name)
             }
     }
 
@@ -85,7 +90,9 @@ class OrdersHistoryActivity :
             }
         }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        viewModelItm.updateStartingPage(intent.getIntExtra(STARTING_PAGER_INDEX_ORDERS, -1))
+        viewModelItm.updateStartingPage(
+            valueOf(intent.getStringExtra(REDIRECTION_PAGE), OrdersRedirectionType.NONE)
+        )
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

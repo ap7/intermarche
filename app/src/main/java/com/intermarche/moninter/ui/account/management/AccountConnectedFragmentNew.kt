@@ -182,11 +182,7 @@ class AccountConnectedFragmentNew : BaseFragment() {
         if (isAdded) {
             initCustomTabsForLogout()
         }
-        val safeActivity = activity
-        if (safeActivity is AccountActivity && safeActivity.openOrdersActivityAfterSignIn) {
-            val intent = AccountOrdersListActivity.createIntent(safeActivity)
-            startActivity(intent)
-        }
+        (activity as? AccountActivity)?.redirecToOrdersIfNeeded()
         activityViewModel.actionShowLogoutTab.observe(viewLifecycleOwner) {
             context?.let { customTabsLogoutHelper.startCustomTabsForLogout(it) }
         }

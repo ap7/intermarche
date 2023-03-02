@@ -29,6 +29,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
+import com.intermarche.moninter.ui.account.management.OrdersRedirectionType
 import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivityLegacy
@@ -36,7 +37,6 @@ import com.intermarche.moninter.ui.account.management.discount.DiscountLegacyFra
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListActivity
-import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
 import com.intermarche.moninter.ui.account.resetPassword.NewPasswordActivity
 import com.intermarche.moninter.ui.account.resetPassword.PasswordResetRequestActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
@@ -617,9 +617,9 @@ class UriToIntentMapper(
         return withContext(backgroundDispatcher) {
             runSuspendCatching {
                 if (userSession.isSignedIn()) {
-                    AccountOrdersListActivity.createIntent(activity)
+                    AccountOrdersListActivity.createIntent(activity, OrdersRedirectionType.ORDERS)
                 } else {
-                    AccountActivity.createIntent(activity, true)
+                    AccountActivity.createIntent(activity, OrdersRedirectionType.ORDERS)
                 }
             }
         }
@@ -629,9 +629,9 @@ class UriToIntentMapper(
         return withContext(backgroundDispatcher) {
             runSuspendCatching {
                 if (userSession.isSignedIn()) {
-                    OrdersHistoryActivity.createIntent(activity, 1)
+                    AccountOrdersListActivity.createIntent(activity, OrdersRedirectionType.RECEIPTS)
                 } else {
-                    throw UserNoAuthenticated(AccountActivity.createIntent(activity, true))
+                    AccountActivity.createIntent(activity, OrdersRedirectionType.RECEIPTS)
                 }
             }
         }

@@ -113,11 +113,7 @@ class AccountConnectedFragment : BaseFragment() {
         savedInstanceState: Bundle?
     ): View? {
         binding = AccountConnectedFragmentBinding.inflate(inflater, container, false)
-        val safeActivity = activity
-        if (safeActivity is AccountActivity && safeActivity.openOrdersActivityAfterSignIn) {
-            val intent = AccountOrdersListActivity.createIntent(safeActivity)
-            startActivity(intent)
-        }
+        (activity as? AccountActivity)?.redirecToOrdersIfNeeded()
         return binding.root
     }
 

@@ -21,6 +21,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.USABILLA_FORM_ID_SES_SURVEY
 import com.intermarche.moninter.ui.BottomNavBarHelper
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListActivity
 import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.splash.view.SignInDialog
@@ -32,6 +33,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
+import com.intermarche.moninter.utils.valueOf
 import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -55,9 +57,12 @@ class AccountActivity :
         private const val TAG_FRAGMENT_CONNECTED = "TAG_FRAGMENT_CONNECTED"
         private const val TAG_FRAGMENT_NOT_CONNECTED = "TAG_FRAGMENT_NOT_CONNECTED"
 
-        fun createIntent(source: Context, openOrdersActivityAfterSignIn: Boolean = false) =
+        fun createIntent(
+            source: Context,
+            redirectionType: OrdersRedirectionType = OrdersRedirectionType.NONE
+        ) =
             source.intentFor<AccountActivity>().apply {
-                putExtra(EXTRA_OPEN_ORDER_AFTER_SIGNIN, openOrdersActivityAfterSignIn)
+                putExtra(EXTRA_OPEN_ORDER_AFTER_SIGNIN, redirectionType.name)
             }
     }
 
@@ -75,14 +80,12 @@ class AccountActivity :
     private val storeId
         get() = lastStoreStatus?.let { (it as? StorePresent)?.store?.id }
 
-    internal var openOrdersActivityAfterSignIn: Boolean = false
     private lateinit var toolbarNotification: View
     private lateinit var toolbarNotificationCount: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        openOrdersActivityAfterSignIn = intent.getBooleanExtra(EXTRA_OPEN_ORDER_AFTER_SIGNIN, false)
         toolbarNotification = findViewById(R.id.toolbar_notification)
         toolbarNotificationCount = findViewById(R.id.toolbar_notification_count)
         lifecycleScope.launch {
@@ -268,4 +271,22 @@ class AccountActivity :
                 .commit()
         }
     }
+
+    fun redirecToOrdersIfNeeded() {
+        valueOf(
+            intent.getStringExtra(EXTRA_OPEN_ORDER_AFTER_SIGNIN),
+            OrdersRedirectionType.NONE
+        ).let { type ->
+            if (type != OrdersRedirectionType.NONE) {
+                goTo(AccountOrdersListActivity.createIntent(this, type))
+            }
+        }
+    }
+}
+
+enum class OrdersRedirectionType {
+    ORDERS,
+    RECEIPTS,
+    MKP,
+    NONE
 }

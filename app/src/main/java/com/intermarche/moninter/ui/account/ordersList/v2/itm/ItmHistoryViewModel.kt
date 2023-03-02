@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.isActive
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.account.management.OrdersRedirectionType
 import com.intermarche.moninter.ui.account.ordersList.ItmOrdersFiltersHeaderViewHolder
 import com.intermarche.moninter.ui.account.ordersList.v2.CellOrderDataUi
 import com.intermarche.moninter.ui.account.ordersList.v2.CellOrderStatusType
@@ -180,11 +181,22 @@ class OrdersHistoryViewModel(
         }
     }
 
-    fun updateStartingPage(pos: Int) {
-        if (pos > -1) {
-            _ordersHistory.value = _ordersHistory.value.copy(
-                currentPagerIndex = pos
-            )
+    fun updateStartingPage(redirection: OrdersRedirectionType) {
+        viewModelScope.launch(backgroundDispatcher) {
+            val ticketEnabled = FeatureFlippingConfig.isOrdersTicketsEnabled() &&
+                !itmOrdersUseCase.isUserProfessional()
+            val mkpEnabled = BuildConfig.FLAVOR == "fr"
+            val index = when (redirection) {
+                OrdersRedirectionType.RECEIPTS -> if (ticketEnabled) 1 else 0
+                OrdersRedirectionType.MKP -> if (mkpEnabled) if (ticketEnabled) 2 else 1 else 0
+                OrdersRedirectionType.ORDERS,
+                OrdersRedirectionType.NONE -> 0
+            }
+            if (index > 0) {
+                _ordersHistory.value = _ordersHistory.value.copy(
+                    currentPagerIndex = index
+                )
+            }
         }
     }
 }

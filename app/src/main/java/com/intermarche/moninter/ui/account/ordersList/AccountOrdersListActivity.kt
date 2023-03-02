@@ -11,6 +11,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.account.management.OrdersRedirectionType
 import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -21,9 +22,12 @@ class AccountOrdersListActivity :
     TagManagerInterfaceOrderList {
 
     companion object {
-        fun createIntent(source: Context) =
+        fun createIntent(
+            source: Context,
+            redirection: OrdersRedirectionType = OrdersRedirectionType.NONE
+        ) =
             if (FeatureFlippingConfig.isOrdersHistoryV2Enabled())
-                source.intentFor<OrdersHistoryActivity>() else
+                OrdersHistoryActivity.createIntent(source, redirection) else
                 source.intentFor<AccountOrdersListActivity>()
     }
 

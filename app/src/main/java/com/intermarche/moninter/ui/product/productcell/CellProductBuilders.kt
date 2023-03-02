@@ -193,8 +193,10 @@ fun Product.toCellProductUiState(
             price = price,
             strikeThroughPrice = strikeThroughPrice,
             pricePerUnit = toPricePerUnitLabel(countryLocale),
-            isPriceHighlighted = hasBenefit &&
-                !(benefit is LoyaltyCardBenefit || benefit is BundleDiscount)
+            isPriceHighlighted = (
+                (hasBenefit && !(benefit is LoyaltyCardBenefit || benefit is BundleDiscount)) ||
+                    (cartRendering != CART && strikeThroughPrice != null)
+                )
         ) else null,
         customOffer = customOffer,
         marketPlaceSeller = marketPlace?.seller?.name,

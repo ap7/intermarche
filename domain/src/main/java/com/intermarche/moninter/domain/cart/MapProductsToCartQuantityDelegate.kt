@@ -26,13 +26,15 @@ class MapProductsToCartQuantityDelegate(
         products: List<Product>
     ): List<ShoppingCart.Item> {
         return products.map { product ->
-            localShoppingCartRepository[product.getIdProduct()] ?: ShoppingCart.Item(
-                product = product,
-                quantityIncrementCount = 0,
-                acceptsSubstitution = true,
-                isSynced = false,
-                price = product.price
-            )
+            localShoppingCartRepository[product.getIdProduct()].let { item ->
+                ShoppingCart.Item(
+                    product = product,
+                    quantityIncrementCount = item?.quantityIncrementCount ?: 0,
+                    acceptsSubstitution = item?.acceptsSubstitution ?: true,
+                    isSynced = item?.acceptsSubstitution ?: false,
+                    price = item?.price ?: product.price
+                )
+            }
         }
     }
 }

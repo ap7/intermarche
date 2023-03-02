@@ -49,7 +49,7 @@ class UpdateOptInsUseCaseTest {
             smsPartner = false
         )
         val optOuts = OptOuts()
-        val account = Data.partAccount.copy(optins = optins)
+        val account = accountFixture.copy(optins = optins)
 
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
@@ -85,7 +85,7 @@ class UpdateOptInsUseCaseTest {
             smsItm = false,
             smsPartner = false
         )
-        val account = Data.partAccount.copy(optins = optins)
+        val account = accountFixture.copy(optins = optins)
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("voucher", true)
@@ -129,7 +129,7 @@ class UpdateOptInsUseCaseTest {
             smsItm = false,
             smsPartner = false
         )
-        val account = Data.partAccount.copy(optins = optins)
+        val account = accountFixture.copy(optins = optins)
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("voucher", true)
@@ -165,7 +165,7 @@ class UpdateOptInsUseCaseTest {
             smsPartner = false
         )
         val optOuts = OptOuts()
-        val account = Data.partAccount.copy(optins = optins.copy(sms = false))
+        val account = accountFixture.copy(optins = optins.copy(sms = false))
         given(onlinePreferences.getAccount()).willReturn(account)
         given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
         val newsletterOptions = NewsletterOptions(null, null, null, null)

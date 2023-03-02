@@ -233,7 +233,7 @@ class UseItmReductionsUseCaseTest {
         )
         given(userProfile.getAuthProfile()).willReturn(AuthProfile(accountId))
         given(userProfile.getAccount()).willReturn(
-            com.intermarche.moninter.domain.account.Data.partAccount.copy(storeId = storeId)
+            com.intermarche.moninter.domain.account.accountFixture.copy(storeId = storeId)
         )
         given(couponRepository.getCoupons(accountId)).willReturn(Single.just(couponsResponse))
     }
@@ -357,7 +357,7 @@ class UseItmReductionsUseCaseTest {
     fun should_get_available_balance() {
         // Given
         given(userProfile.getAccount()).willReturn(
-            com.intermarche.moninter.domain.account.Data.partAccount.copy(
+            com.intermarche.moninter.domain.account.accountFixture.copy(
                 loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard.copy()
             )
         )

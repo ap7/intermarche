@@ -2,7 +2,7 @@ package com.intermarche.moninter.domain.loyalty.voucher
 
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
-import com.intermarche.moninter.domain.account.Data
+import com.intermarche.moninter.domain.account.accountFixture
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.any
@@ -38,7 +38,7 @@ class GetUserVouchersInteractorTest {
     fun should_throw_error_when_loyaltyCard_has_no_storeId() {
         // Given
         given(userProfile.getAccount()).willReturn(
-            Data.partAccount.copy(
+            accountFixture.copy(
                 loyaltyCard = LoyaltyCard(
                     "12345",
                     null
@@ -56,7 +56,7 @@ class GetUserVouchersInteractorTest {
     @Test
     fun should_throw_error_when_loyalty_is_absent() {
         // Given
-        given(userProfile.getAccount()).willReturn(Data.partAccount.copy(loyaltyCard = null))
+        given(userProfile.getAccount()).willReturn(accountFixture.copy(loyaltyCard = null))
 
         // When
         val test = interactor.getUserVouchers().test()
@@ -71,7 +71,7 @@ class GetUserVouchersInteractorTest {
         val vouchers = DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())
 
         given(userProfile.getAccount())
-            .willReturn(Data.partAccount.copy(loyaltyCard = LoyaltyCard("12345", "storeId")))
+            .willReturn(accountFixture.copy(loyaltyCard = LoyaltyCard("12345", "storeId")))
 
         given(voucherRepository.getAvailableVouchers(eq("storeId"), eq("12345"), any()))
             .willReturn(Single.just(vouchers))

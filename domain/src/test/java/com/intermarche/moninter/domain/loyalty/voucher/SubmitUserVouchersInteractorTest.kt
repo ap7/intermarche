@@ -2,7 +2,7 @@ package com.intermarche.moninter.domain.loyalty.voucher
 
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
-import com.intermarche.moninter.domain.account.Data
+import com.intermarche.moninter.domain.account.accountFixture
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.eq
@@ -38,7 +38,7 @@ class SubmitUserVouchersInteractorTest {
     fun should_submit_vouchers_when_userProfile_is_full() {
         // Given
         given(userProfile.getAccount()).willReturn(
-            Data.partAccount.copy(
+            accountFixture.copy(
                 loyaltyCard = LoyaltyCard(
                     "12345",
                     "storeId"
@@ -68,7 +68,7 @@ class SubmitUserVouchersInteractorTest {
     fun should_fail_with_an_error_when_email_does_not_exist() {
         // Given
         given(userProfile.getAccount()).willReturn(
-            Data.partAccount.copy(
+            accountFixture.copy(
                 loyaltyCard = LoyaltyCard(
                     "12345",
                     "storeId"
@@ -88,7 +88,7 @@ class SubmitUserVouchersInteractorTest {
     fun should_fail_with_an_error_when_loyalty_has_no_store() {
         // Given
         given(userProfile.getAccount()).willReturn(
-            Data.partAccount.copy(
+            accountFixture.copy(
                 loyaltyCard = LoyaltyCard(
                     "12345",
                     null

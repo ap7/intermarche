@@ -78,7 +78,7 @@ class UpdateProfileInteractorTest {
             Result.success(Unit)
         )
         given(userProfile.getAccount()).willReturn(
-            Data.partAccount.copy(
+            accountFixture.copy(
                 firstName = "SomeFirstName",
                 isLoyaltyPending = false,
                 loyaltyCard = null
@@ -115,7 +115,7 @@ class UpdateProfileInteractorTest {
         // Given
         given(userProfile.getAuthProfile()).willReturn(Data.authProfile)
         given(userProfile.getAccount()).willReturn(
-            Data.partAccount.copy(
+            accountFixture.copy(
                 birthDate = LocalDate.of(
                     2000,
                     1,
@@ -165,7 +165,7 @@ class UpdateProfileInteractorTest {
                 Result.success(Unit)
             )
             given(userProfile.getAccount()).willReturn(
-                Data.partAccount.copy(
+                accountFixture.copy(
                     firstName = "SomeFirstName",
                     isLoyaltyPending = false,
                     loyaltyCard = Data.loyaltyCard
@@ -189,7 +189,7 @@ class UpdateProfileInteractorTest {
             verify(loyaltyRepository).deleteLoyaltyCard(
                 eq(Data.authProfile.accountId),
                 eq("SomeFirstName"),
-                eq(Data.partAccount.lastName),
+                eq(accountFixture.lastName),
                 eq(Data.loyaltyCard.cardNumber)
             )
             verify(accountService).updateAccountNew(

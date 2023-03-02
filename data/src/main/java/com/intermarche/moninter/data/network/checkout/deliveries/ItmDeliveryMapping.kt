@@ -183,20 +183,22 @@ private fun CartDeliveryResponseJson.DeliveryMethodsJson.CreneauV2Json.buildDeli
         }
         DeliveryType.DOMICILE -> {
             deliveryProvider?.mapNotNull { it.deliveryCost?.toDomain() } ?: run {
-                val cost = costs ?: 0.0
-                val totalCost = (
-                    cost +
-                        (deliveryMethodJson.volumeCosts ?: 0.0) +
-                        (deliveryMethodJson.housingCosts ?: 0.0)
+                if (costsOffered == true) emptyList() else {
+                    val cost = costs ?: 0.0
+                    val totalCost = (
+                        cost +
+                            (deliveryMethodJson.volumeCosts ?: 0.0) +
+                            (deliveryMethodJson.housingCosts ?: 0.0)
+                        )
+                    listOf(
+                        Deliveries.DeliveryCosts(
+                            cost = cost,
+                            volumeCost = deliveryMethodJson.volumeCosts,
+                            housingCost = deliveryMethodJson.housingCosts,
+                            totalCost = totalCost
+                        )
                     )
-                listOf(
-                    Deliveries.DeliveryCosts(
-                        cost = cost,
-                        volumeCost = deliveryMethodJson.volumeCosts,
-                        housingCost = deliveryMethodJson.housingCosts,
-                        totalCost = totalCost
-                    )
-                )
+                }
             }
         }
         else -> emptyList()

@@ -35,16 +35,18 @@ class MappingTest {
     @Test
     fun should_map_checkout_response_to_checkout_methods() {
         val checkoutMethods = data.json.responseCheckout.toCheckoutMethods()
-
         Truth.assertThat(checkoutMethods).isEqualTo(
-            deliveriesFixtures.itmDeliveryMethods!!.copy(
-                isDiscountActive = true,
-                isLoyaltyActive = true,
-                deliveryMethods = mapOf(
-                    DRIVE24 to data.domain.drive24Option,
-                    SHIPPING to data.domain.shippingOption
+            deliveriesFixtures.itmDeliveryMethods!!.let {
+                it.copy(
+                    cart = it.cart.copy(amount = 0.0),
+                    isDiscountActive = true,
+                    isLoyaltyActive = true,
+                    deliveryMethods = mapOf(
+                        DRIVE24 to data.domain.drive24Option,
+                        SHIPPING to data.domain.shippingOption
+                    )
                 )
-            )
+            }
         )
     }
 
@@ -57,16 +59,19 @@ class MappingTest {
             drive = data.json.responseDrive24,
             pickup = data.json.responseShipping
         )
-        val expected = deliveriesFixtures.itmDeliveryMethods!!.copy(
-            isDiscountActive = true,
-            isLoyaltyActive = true,
-            deliveryMethods = mapOf(
-                DRIVE24 to data.domain.drive24Option,
-                SHIPPING to data.domain.shippingOption,
-                DRIVE to data.domain.drive24Option.copy(accessMode = DRIVE),
-                PICKUP to data.domain.shippingOption.copy(accessMode = PICKUP)
+        val expected = deliveriesFixtures.itmDeliveryMethods!!.let {
+            it.copy(
+                cart = it.cart.copy(amount = 0.0),
+                isDiscountActive = true,
+                isLoyaltyActive = true,
+                deliveryMethods = mapOf(
+                    DRIVE24 to data.domain.drive24Option,
+                    SHIPPING to data.domain.shippingOption,
+                    DRIVE to data.domain.drive24Option.copy(accessMode = DRIVE),
+                    PICKUP to data.domain.shippingOption.copy(accessMode = PICKUP)
+                )
             )
-        )
+        }
         // Then
         Truth.assertThat(checkoutMethods.toCheckoutMethods()).isEqualTo(expected)
     }
@@ -90,11 +95,14 @@ class MappingTest {
             drive24 = null,
             pickup = null
         )
-        val expected = deliveriesFixtures.itmDeliveryMethods!!.copy(
-            isDiscountActive = false,
-            isLoyaltyActive = false,
-            deliveryMethods = mapOf()
-        )
+        val expected = deliveriesFixtures.itmDeliveryMethods!!.let {
+            it.copy(
+                cart = it.cart.copy(amount = 0.0),
+                isDiscountActive = false,
+                isLoyaltyActive = false,
+                deliveryMethods = mapOf()
+            )
+        }
         // Then
         Truth.assertThat(response.toCheckoutMethods()).isEqualTo(expected)
     }

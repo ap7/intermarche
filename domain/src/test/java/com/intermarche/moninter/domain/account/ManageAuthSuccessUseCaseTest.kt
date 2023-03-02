@@ -42,7 +42,7 @@ class ManageAuthSuccessUseCaseTest {
         given(userLocalStoreRepository.hasLocalStore()).willReturn(false)
 
         // when
-        val res = useCase.execute(Data.partAccount.copy(type = Account.ProfileType.NATURAL))
+        val res = useCase.execute(accountFixture.copy(type = Account.ProfileType.NATURAL))
 
         // then
         assertThat(res).isInstanceOf(ManageAuthSuccessUseCase.Action.ShouldChooseStore::class.java)
@@ -51,7 +51,7 @@ class ManageAuthSuccessUseCaseTest {
     @Test
     fun should_return_redirect_to_account_incomplete_flow() = runTest(testDispatcher) {
         // when
-        val res = useCase.execute(Data.partAccount.copy(type = Account.ProfileType.INCOMPLETE))
+        val res = useCase.execute(accountFixture.copy(type = Account.ProfileType.INCOMPLETE))
 
         // then
         assertThat(res).isInstanceOf(
@@ -63,7 +63,7 @@ class ManageAuthSuccessUseCaseTest {
     fun should_finish_with_success_when_complete_account() = runTest(testDispatcher) {
         // when
         given(userLocalStoreRepository.hasLocalStore()).willReturn(true)
-        val res = useCase.execute(Data.partAccount.copy(type = Account.ProfileType.NATURAL))
+        val res = useCase.execute(accountFixture.copy(type = Account.ProfileType.NATURAL))
 
         // then
         assertThat(res).isInstanceOf(
@@ -76,7 +76,7 @@ class ManageAuthSuccessUseCaseTest {
         runTest(testDispatcher) {
             // when
             given(userLocalStoreRepository.hasLocalStore()).willReturn(false)
-            val res = useCase.execute(Data.partAccount.copy(type = Account.ProfileType.INCOMPLETE))
+            val res = useCase.execute(accountFixture.copy(type = Account.ProfileType.INCOMPLETE))
 
             // then
             assertThat(res).isInstanceOf(

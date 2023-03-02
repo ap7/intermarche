@@ -9,8 +9,10 @@ import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.utils.capture
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import org.junit.Assert.assertEquals
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentCaptor
@@ -22,6 +24,9 @@ import org.threeten.bp.LocalDate
 
 @RunWith(MockitoJUnitRunner::class)
 class ChooseDeliveryUseCaseTest {
+    @get:Rule
+    val coroutinesTestRule = CoroutinesTestRule()
+
     @Mock
     lateinit var checkoutInfosRepository: CheckoutInfosRepository
 

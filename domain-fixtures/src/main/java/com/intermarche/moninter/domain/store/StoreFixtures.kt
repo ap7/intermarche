@@ -1,6 +1,6 @@
 package com.intermarche.moninter.domain.store
 
-val storeFixtureLegacy = Store(
+val storeFixture = Store(
     id = "storeId",
     storeCode = "07655",
     tradeNameLabel = "tradeNameLabel",

@@ -23,6 +23,9 @@ data class Deliveries(
     val defaultPaymentTypes: List<DeliveryMethod.PaymentOption.Type>? = null,
     val conflict: CheckoutConflicts?
 ) : Parcelable {
+    val isNonBlockingConflict: Boolean get() = conflict?.isCommonError == true &&
+        (itmDeliveryMethods != null || mkpDeliveryMethods?.keys?.isNotEmpty() == true)
+
     @Keep
     @Parcelize
     data class MkpDelivery(

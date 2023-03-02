@@ -47,16 +47,18 @@ class DeliveriesRepositoryImpl(
             )
         }.mapCatching { it.toDomain() }
             .recoverCatching { throwable ->
-                throw if (throwable is CommonConflictFoundException) {
-                    DeliveriesConflictFoundException(
-                        deliveries = gson.fromJson(
-                            throwable.errorBody, CartDeliveryResponseJson::class.java
-                        ).toDomain(),
+                if (throwable is CommonConflictFoundException) {
+                    val deliveries = gson.fromJson(
+                        throwable.errorBody, CartDeliveryResponseJson::class.java
+                    ).toDomain()
+                    if (deliveries.isNonBlockingConflict) deliveries
+                    else throw DeliveriesConflictFoundException(
+                        deliveries = deliveries,
                         errorBody = throwable.errorBody,
                         throwable = throwable.cause ?: throwable,
                         message = throwable.message ?: ""
                     )
-                } else throwable
+                } else throw throwable
             }
     }
 

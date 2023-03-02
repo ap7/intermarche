@@ -33,7 +33,7 @@ class GetOptInsUseCasesTest {
     @Test
     fun should_combine_optins_from_account_and_newsletter_when_exists() {
         // Given
-        val account = Data.partAccount.copy(
+        val account = accountFixture.copy(
             optins = Optins(
                 email = true,
                 sms = true,
@@ -74,7 +74,7 @@ class GetOptInsUseCasesTest {
     @Test
     fun should_create_empty_optins_when_account_has_none() {
         // Given
-        val account = Data.partAccount.copy(optins = null)
+        val account = accountFixture.copy(optins = null)
         val driveInfo = NewsletterOption("driveInfo", true)
         val promo = NewsletterOption("promo", true)
         val voucher = NewsletterOption("voucher", true)
@@ -106,7 +106,7 @@ class GetOptInsUseCasesTest {
     @Test
     fun should_get_data_from_accountService_and_force_newsletter_when_force_is_set() {
         // Given
-        val account = Data.partAccount.copy(
+        val account = accountFixture.copy(
             optins = Optins(
                 email = true,
                 sms = true,
@@ -147,7 +147,7 @@ class GetOptInsUseCasesTest {
 
     @Test
     fun should_not_fail_on_newsletter_options_when_email_is_inactive() {
-        val account = Data.partAccount.copy(
+        val account = accountFixture.copy(
             optins = Optins(
                 email = false,
                 sms = true,
@@ -189,7 +189,7 @@ class GetOptInsUseCasesTest {
 
     @Test
     fun should_fail_on_newsletter_options_when_newsletter_call_failed_and_email_is_active() {
-        val account = Data.partAccount.copy(
+        val account = accountFixture.copy(
             optins = Optins(
                 email = true,
                 sms = true,

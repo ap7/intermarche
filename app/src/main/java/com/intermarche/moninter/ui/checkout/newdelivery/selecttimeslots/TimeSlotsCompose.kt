@@ -52,6 +52,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle1
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
+import com.intermarche.moninter.ui.designsystem.utils.toString
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -406,7 +407,8 @@ private fun TimeSlotDrive24(
                 textAlign = TextAlign.Center
             )
             state.cost?.let {
-                TagInformation(com.intermarche.moninter.ui.designsystem.utils.toString(labelResData = it))
+                if (!state.available) TagDisabled(stringResource(R.string.timeslots_full))
+                else TagInformation(toString(labelResData = it))
             }
         }
     }

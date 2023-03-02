@@ -2,8 +2,8 @@ package com.intermarche.moninter.domain.store.user
 
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.account.Data.partAccount
 import com.intermarche.moninter.domain.account.UpdateAccountInformationsUseCase
+import com.intermarche.moninter.domain.account.accountFixture
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.store.Data.store
 import com.intermarche.moninter.domain.store.StoreRepository
@@ -100,7 +100,7 @@ class UserStoresManagerTest {
         given(onlinePreferences.observeAccount()).willReturn(
             Observable.just(
                 some(
-                    partAccount.copy(
+                    accountFixture.copy(
                         storeId = "storeId"
                     )
                 )
@@ -126,7 +126,7 @@ class UserStoresManagerTest {
         given(onlinePreferences.observeAccount()).willReturn(
             Observable.just(
                 some(
-                    partAccount.copy(
+                    accountFixture.copy(
                         storeId = "storeId_1"
                     )
                 )
@@ -155,7 +155,7 @@ class UserStoresManagerTest {
         given(onlinePreferences.observeAccount()).willReturn(
             Observable.just(
                 some(
-                    partAccount.copy(
+                    accountFixture.copy(
                         storeId = "storeId_1"
                     )
                 )
@@ -183,7 +183,7 @@ class UserStoresManagerTest {
         given(onlinePreferences.observeAccount()).willReturn(
             Observable.just(
                 some(
-                    partAccount.copy(
+                    accountFixture.copy(
                         storeId = "storeId_1"
                     )
                 )
@@ -219,7 +219,7 @@ class UserStoresManagerTest {
             (
                 Observable.just(
                     some(
-                        partAccount.copy(
+                        accountFixture.copy(
                             storeId = "driveStoreId"
                         )
                     )
@@ -251,7 +251,7 @@ class UserStoresManagerTest {
             (
                 Observable.just(
                     some(
-                        partAccount.copy(
+                        accountFixture.copy(
                             storeId = null
                         )
                     )
@@ -283,7 +283,7 @@ class UserStoresManagerTest {
         given(userLocalStoreRepository.getLocalStore()).willReturn(store.copy(id = "anotherId"))
         given(storeRepository.getStoreDetails("driveStoreId")).willReturn(Single.just(store))
         given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
-        given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = "driveStoreId"))
+        given(onlinePreferences.getAccount()).willReturn(accountFixture.copy(storeId = "driveStoreId"))
         given(
             updateAccountInformationsUseCase.execute(
                 any()
@@ -291,7 +291,7 @@ class UserStoresManagerTest {
         ).willReturn(Result.success(Unit))
 
         val accountSubject = BehaviorSubject.create<Optional<Account>>()
-        accountSubject.onNext(some(partAccount.copy(storeId = "driveStoreId")))
+        accountSubject.onNext(some(accountFixture.copy(storeId = "driveStoreId")))
         given(onlinePreferences.observeAccount()).willReturn(accountSubject)
 
         // When
@@ -313,7 +313,7 @@ class UserStoresManagerTest {
         given(onlinePreferences.getAuthProfile()).willReturn(
             AuthProfile("accountId")
         )
-        given(onlinePreferences.getAccount()).willReturn(partAccount)
+        given(onlinePreferences.getAccount()).willReturn(accountFixture)
         given(
             updateAccountInformationsUseCase.execute(
                 any()
@@ -338,7 +338,7 @@ class UserStoresManagerTest {
         given(onlinePreferences.getAuthProfile()).willReturn(
             AuthProfile("accountId")
         )
-        given(onlinePreferences.getAccount()).willReturn(partAccount)
+        given(onlinePreferences.getAccount()).willReturn(accountFixture)
         given(updateAccountInformationsUseCase.execute(any())).willReturn(
             Result.failure(
                 RuntimeException("Test error")
@@ -364,7 +364,7 @@ class UserStoresManagerTest {
         given(onlinePreferences.getAuthProfile()).willReturn(
             AuthProfile(accountId = "accountId")
         )
-        given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = "myStoreId"))
+        given(onlinePreferences.getAccount()).willReturn(accountFixture.copy(storeId = "myStoreId"))
         given(userLocalStoreRepository.getLocalStore()).willReturn(myStore)
 
         // When
@@ -397,7 +397,7 @@ class UserStoresManagerTest {
         runTest {
             // Given
             given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
-            given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = "myStoreId"))
+            given(onlinePreferences.getAccount()).willReturn(accountFixture.copy(storeId = "myStoreId"))
             given(
                 updateAccountInformationsUseCase.execute(
                     any()
@@ -420,7 +420,7 @@ class UserStoresManagerTest {
         runTest {
             // Given
             given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
-            given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = "myStoreId"))
+            given(onlinePreferences.getAccount()).willReturn(accountFixture.copy(storeId = "myStoreId"))
             given(
                 updateAccountInformationsUseCase.execute(
                     any()
@@ -443,7 +443,7 @@ class UserStoresManagerTest {
         runTest {
             // Given
             given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
-            given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = null))
+            given(onlinePreferences.getAccount()).willReturn(accountFixture.copy(storeId = null))
             given(
                 updateAccountInformationsUseCase.execute(
                     any()
@@ -465,7 +465,7 @@ class UserStoresManagerTest {
         runTest {
             // Given
             given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
-            given(onlinePreferences.getAccount()).willReturn(partAccount.copy(storeId = null))
+            given(onlinePreferences.getAccount()).willReturn(accountFixture.copy(storeId = null))
             given(
                 updateAccountInformationsUseCase.execute(
                     any()

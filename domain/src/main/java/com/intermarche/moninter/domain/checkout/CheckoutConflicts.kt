@@ -18,7 +18,7 @@ data class CheckoutConflicts(
     val exceededQuantities: List<ShoppingCart.Item> = emptyList(),
     val servicePromoUnavailable: List<String>? = null,
 ) : Parcelable {
-    val isCommonError: Boolean = invalidAdvantagesProducts.isEmpty() &&
+    val isCommonError: Boolean get() = invalidAdvantagesProducts.isEmpty() &&
         unavailableProducts.isEmpty() &&
         noStockProducts.isEmpty() &&
         stockChanged.isEmpty() &&

@@ -80,7 +80,7 @@ class AccountIdentityUseCasesTest {
     @Test
     fun updateEmailShouldReturnErrorWhenMailUnchanged() = runTest {
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("fakeAccountId"))
-        given(userProfile.getAccount()).willReturn(Data.partAccount.copy(email = fakeMail))
+        given(userProfile.getAccount()).willReturn(accountFixture.copy(email = fakeMail))
 
         val result = usesCases.updateEmail(fakeMail.uppercase())
         then(userProfile).should().getAuthProfile()
@@ -93,7 +93,7 @@ class AccountIdentityUseCasesTest {
     @Test
     fun updateEmailShouldReturnErrorWhenRequestFail() = runTest {
         given(userProfile.getAuthProfile()).willReturn(AuthProfile(fakeAccountId))
-        given(userProfile.getAccount()).willReturn(Data.partAccount.copy(email = fakeMail))
+        given(userProfile.getAccount()).willReturn(accountFixture.copy(email = fakeMail))
         given(accountService.updateAccount(eq(fakeAccountId), any())).willReturn(
             Completable.error(
                 IllegalStateException()
@@ -112,7 +112,7 @@ class AccountIdentityUseCasesTest {
     @Test
     fun updateEmailShouldReturnSuccessWhenRequestSuccess() = runTest {
         given(userProfile.getAuthProfile()).willReturn(AuthProfile(fakeAccountId))
-        given(userProfile.getAccount()).willReturn(Data.partAccount.copy(email = fakeMail))
+        given(userProfile.getAccount()).willReturn(accountFixture.copy(email = fakeMail))
         given(accountService.updateAccount(eq(fakeAccountId), any())).willReturn(
             Completable.complete()
         )

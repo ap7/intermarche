@@ -8,7 +8,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 
 val deliveriesFixtures = Deliveries(
-    amount = 0.0,
+    amount = 50.0,
     itemsCount = 0,
     valuations = null,
     itmDeliveryMethods = DeliveryMethods(
@@ -21,7 +21,7 @@ val deliveriesFixtures = Deliveries(
             items = emptyList(),
             acceptsSubstitution = true,
             cartType = SynchronizedItems.CartType.PDV,
-            amount = 0.0,
+            amount = 50.0,
             numberItems = 0,
             seller = SynchronizedItems.CartSeller(
                 id = ITM_SELLER_ID,
@@ -42,5 +42,15 @@ fun Deliveries.setDeliveryMethodFixture(deliveryMethod: DeliveryMethod): Deliver
         deliveryMethods[deliveryMethod.accessMode] = deliveryMethod
 
         copy(itmDeliveryMethods = itmDeliveryMethods?.copy(deliveryMethods = deliveryMethods))
+    } ?: this
+}
+
+fun Deliveries.setItmAmount(amount: Double): Deliveries {
+    return itmDeliveryMethods?.cart?.let { cart ->
+        copy(
+            itmDeliveryMethods = itmDeliveryMethods?.copy(
+                cart = cart.copy(amount = amount)
+            )
+        )
     } ?: this
 }

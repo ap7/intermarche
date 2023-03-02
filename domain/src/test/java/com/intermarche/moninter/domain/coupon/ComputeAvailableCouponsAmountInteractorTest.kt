@@ -2,7 +2,7 @@ package com.intermarche.moninter.domain.coupon
 
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.account.Data
+import com.intermarche.moninter.domain.account.accountFixture
 import com.intermarche.moninter.domain.coupon.CouponStatus.ACTIVE
 import com.intermarche.moninter.domain.coupon.CouponStatus.EXPIRED
 import com.intermarche.moninter.domain.coupon.CouponStatus.IN_CREATION
@@ -51,7 +51,7 @@ class ComputeAvailableCouponsAmountInteractorTest {
     @Test
     fun should_get_amount_when_my_current_store_has_available_coupon() {
         // Given
-        given(userProfile.getAccount()).willReturn(Data.partAccount.copy(storeId = "MyStoreId"))
+        given(userProfile.getAccount()).willReturn(accountFixture.copy(storeId = "MyStoreId"))
         val allCoupons = listOf(
             StoreCoupons(
                 storeId = "MyStoreId",
@@ -75,7 +75,7 @@ class ComputeAvailableCouponsAmountInteractorTest {
     @Test
     fun should_get_null_amount_when_delivery_mode_do_not_match() {
         // Given
-        given(userProfile.getAccount()).willReturn(Data.partAccount.copy(storeId = "MyStoreId"))
+        given(userProfile.getAccount()).willReturn(accountFixture.copy(storeId = "MyStoreId"))
         val allCoupons = listOf(
             StoreCoupons(
                 storeId = "MyStoreId",
@@ -103,7 +103,7 @@ class ComputeAvailableCouponsAmountInteractorTest {
     @Test
     fun should_get_null_amount_when_store_do_not_match() {
         // Given
-        given(userProfile.getAccount()).willReturn(Data.partAccount.copy(storeId = "MyStoreId"))
+        given(userProfile.getAccount()).willReturn(accountFixture.copy(storeId = "MyStoreId"))
         val allCoupons = listOf(
             StoreCoupons(
                 storeId = "SomeOtherStoreId",
@@ -127,7 +127,7 @@ class ComputeAvailableCouponsAmountInteractorTest {
     @Test
     fun should_get_null_amount_when_coupon_is_expired() {
         // Given
-        given(userProfile.getAccount()).willReturn(Data.partAccount.copy(storeId = "MyStoreId"))
+        given(userProfile.getAccount()).willReturn(accountFixture.copy(storeId = "MyStoreId"))
         val allCoupons = listOf(
             StoreCoupons(
                 storeId = "MyStoreId",
@@ -151,7 +151,7 @@ class ComputeAvailableCouponsAmountInteractorTest {
     @Test
     fun should_get_null_amount_when_coupon_status_is_not_available() {
         // Given
-        given(userProfile.getAccount()).willReturn(Data.partAccount.copy(storeId = "MyStoreId"))
+        given(userProfile.getAccount()).willReturn(accountFixture.copy(storeId = "MyStoreId"))
         val allCoupons = listOf(
             StoreCoupons(
                 storeId = "MyStoreId",

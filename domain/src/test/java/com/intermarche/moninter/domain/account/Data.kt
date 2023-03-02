@@ -3,7 +3,6 @@ package com.intermarche.moninter.domain.account
 import com.intermarche.moninter.domain.account.Account.Corporation
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
-import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.domain.account.address.BillingAddress
 import com.intermarche.moninter.domain.account.address.Floor
 import com.intermarche.moninter.domain.account.address.UserAddress
@@ -15,7 +14,6 @@ import com.intermarche.moninter.domain.order.ORDER_STATUS
 import com.intermarche.moninter.domain.order.OrderPlacedPageResult
 import com.intermarche.moninter.domain.order.OrderPlacedV2Created
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
-import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 
 object Data {
@@ -70,26 +68,6 @@ object Data {
         optins = null,
         phone = "0100000000",
         storeId = "StoreId",
-        nif = null
-    )
-
-    val partAccount = Account(
-        isPro = false,
-        email = "part@part.fr",
-        password = "password",
-        gender = Account.Gender(1, "Unknown"),
-        address = billingAddress,
-        birthDate = LocalDate.of(2000, 1, 1),
-        cellPhone = null,
-        corporation = null,
-        firstName = "FirstName",
-        lastName = "LastName",
-        isLoyaltyPending = false,
-        loyaltyCard = null,
-        optins = null,
-        phone = "0100000000",
-        storeId = "StoreId",
-        optOuts = OptOuts(),
         nif = null
     )
 

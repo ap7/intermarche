@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.account.address
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Data
 import com.intermarche.moninter.domain.account.GeolocationRepository
+import com.intermarche.moninter.domain.account.accountFixture
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.eq
 import io.reactivex.Completable
@@ -203,7 +204,7 @@ class EditShippingAddressUseCaseTest {
             .willReturn(Completable.complete())
 
         given(onlinePreferences.getAccount()).willReturn(
-            Data.partAccount.copy(
+            accountFixture.copy(
                 firstName = "Marcèle",
                 lastName = "Michu",
                 cellPhone = "0600000000",
@@ -268,7 +269,7 @@ class EditShippingAddressUseCaseTest {
             .willReturn(Completable.complete())
 
         given(onlinePreferences.getAccount()).willReturn(
-            Data.partAccount.copy(
+            accountFixture.copy(
                 firstName = "Marcèle",
                 lastName = "Michu",
                 cellPhone = "0600000000",

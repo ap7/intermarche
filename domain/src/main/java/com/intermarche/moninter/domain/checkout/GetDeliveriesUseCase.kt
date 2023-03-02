@@ -14,7 +14,6 @@ import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
-import com.intermarche.moninter.domain.checkout.deliveries.DeliveriesConflictFoundException
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
@@ -56,16 +55,7 @@ class GetDeliveriesUseCase(
                 storeId = store.id,
                 cartSnapshot = cartSnapshot
             ).map { enrichDeliveries(it) }
-                .recoverCatching { throwable ->
-                    throw if (throwable is DeliveriesConflictFoundException) {
-                        DeliveriesConflictFoundException(
-                            deliveries = enrichDeliveries(throwable.deliveries),
-                            errorBody = throwable.errorBody,
-                            throwable = throwable.cause ?: throwable,
-                            message = throwable.message ?: ""
-                        )
-                    } else throwable
-                }.getOrThrow()
+                .getOrThrow()
         }
     }
 
@@ -138,8 +128,11 @@ class GetDeliveriesUseCase(
 
     private suspend fun setShippingAddress(shippingMethod: DeliveryMethod): DeliveryMethod {
         var error: DeliveryMethod.Error? = null
-        val shippingAddress: UserAddress? = runSuspendCatching {
-            userAddressesRepository.getUserAddresses(fromCheckout = true).await().shippingAddresses.firstOrNull()
+        var shippingAddress: UserAddress? = null
+
+        shippingAddress = runSuspendCatching {
+            userAddressesRepository.getUserAddresses(fromCheckout = true)
+                .await().shippingAddresses.firstOrNull()
         }.onFailure {
             error = DeliveryMethod.Error.Unavailable
         }.getOrNull()

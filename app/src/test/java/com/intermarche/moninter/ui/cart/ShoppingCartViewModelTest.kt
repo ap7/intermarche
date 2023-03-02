@@ -25,7 +25,7 @@ import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.Store.Address
-import com.intermarche.moninter.domain.store.storeFixtureLegacy
+import com.intermarche.moninter.domain.store.storeFixture
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.system.AndroidResources
@@ -225,7 +225,7 @@ class ShoppingCartViewModelTest {
     fun should_not_fire_sync_when_store_no_ecommerce() = runTest(testDispatcher) {
         // Given
         given(storesManager.getStoreOrError()).willAnswer {
-            Single.just(storeFixtureLegacy.copy(services = emptyList()))
+            Single.just(storeFixture.copy(services = emptyList()))
         }
         // When
         viewModel.refreshCarts()
@@ -244,7 +244,7 @@ class ShoppingCartViewModelTest {
             // Given
             given(storesManager.getStoreOrError()).willReturn(
                 Single.just(
-                    storeFixtureLegacy.copy(
+                    storeFixture.copy(
                         eCommerceServices = listOf(Store.ECommerceService(SHIPPING))
                     )
                 )
@@ -272,7 +272,7 @@ class ShoppingCartViewModelTest {
     fun should_get_snack_bar_state_cart_susbstition() = runTest(testDispatcher) {
         given(storesManager.getStoreOrError()).willReturn(
             Single.just(
-                storeFixtureLegacy.copy(
+                storeFixture.copy(
                     eCommerceServices = listOf(Store.ECommerceService(SHIPPING))
                 )
             )
@@ -305,7 +305,7 @@ class ShoppingCartViewModelTest {
     fun should_get_snack_bar_state_nothing() = runTest(testDispatcher) {
         given(storesManager.getStoreOrError()).willReturn(
             Single.just(
-                storeFixtureLegacy.copy(
+                storeFixture.copy(
                     eCommerceServices = listOf(Store.ECommerceService(SHIPPING))
                 )
             )

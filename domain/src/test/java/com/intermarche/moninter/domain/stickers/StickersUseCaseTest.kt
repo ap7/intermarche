@@ -228,7 +228,7 @@ class StickersUseCaseTest {
             )
 
         given(onlinePreferences.getAccount()).willReturn(
-            com.intermarche.moninter.domain.account.Data.partAccount.copy(
+            com.intermarche.moninter.domain.account.accountFixture.copy(
                 loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard
             )
         )
@@ -262,7 +262,7 @@ class StickersUseCaseTest {
             )
 
         given(onlinePreferences.getAccount()).willReturn(
-            com.intermarche.moninter.domain.account.Data.partAccount.copy(
+            com.intermarche.moninter.domain.account.accountFixture.copy(
                 loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard
             )
         )
@@ -297,7 +297,7 @@ class StickersUseCaseTest {
             .willReturn(Completable.complete())
 
         given(onlinePreferences.getAccount()).willReturn(
-            com.intermarche.moninter.domain.account.Data.partAccount.copy(
+            com.intermarche.moninter.domain.account.accountFixture.copy(
                 loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard.copy(
                     cardNumber = senderCardNumber
                 )
@@ -322,7 +322,7 @@ class StickersUseCaseTest {
         val recipientOptIn = true
 
         given(onlinePreferences.getAccount()).willReturn(
-            com.intermarche.moninter.domain.account.Data.partAccount.copy(
+            com.intermarche.moninter.domain.account.accountFixture.copy(
                 loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard
             )
         )

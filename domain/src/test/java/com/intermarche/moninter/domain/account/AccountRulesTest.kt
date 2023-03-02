@@ -1,7 +1,6 @@
 package com.intermarche.moninter.domain.account
 
 import com.google.common.truth.Truth
-import com.intermarche.moninter.domain.account.Data.partAccount
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import org.junit.Test
@@ -43,11 +42,11 @@ class AccountRulesTest {
     @Test
     fun should_account_be_minimal() {
         // Given
-        val accountWithoutAddress = partAccount.copy(address = null)
-        val accountWithoutPhoneNumber = partAccount.copy(phone = null)
-        val accountWithoutGender = partAccount.copy(gender = null)
-        val accountWithoutFirstName = partAccount.copy(firstName = null)
-        val accountWithoutLastName = partAccount.copy(lastName = null)
+        val accountWithoutAddress = accountFixture.copy(address = null)
+        val accountWithoutPhoneNumber = accountFixture.copy(phone = null)
+        val accountWithoutGender = accountFixture.copy(gender = null)
+        val accountWithoutFirstName = accountFixture.copy(firstName = null)
+        val accountWithoutLastName = accountFixture.copy(lastName = null)
         // Then
         Truth.assertThat(accountWithoutAddress.isMinimal).isTrue()
         Truth.assertThat(accountWithoutPhoneNumber.isMinimal).isTrue()
@@ -59,7 +58,7 @@ class AccountRulesTest {
     @Test
     fun should_account_be_complete() {
         // Given
-        val account = partAccount
+        val account = accountFixture
         // Then
         Truth.assertThat(account.isMinimal).isFalse()
     }

@@ -40,6 +40,8 @@ val timeSlotFixture = Deliveries.TimeSlot(
     available = true
 )
 
+fun Deliveries.TimeSlot.unavailableFixture() = copy(available = false)
+
 val deliveryMethodFixture = DeliveryMethod(
     accessMode = Store.AccessMode.DRIVE,
     deliveryType = DeliveryType.DRIVE,
@@ -92,7 +94,7 @@ val deliveryMethodFixture = DeliveryMethod(
 
 val shippingMethodFixture = deliveryMethodFixture
     .deliveryTypeFixture(DeliveryType.DOMICILE)
-    .minAmountFixture(60.0)
+    .minAmountFixture(40.0)
     .copy(
         smallCartThreshold = 80,
         bigCartThreshold = 180,
@@ -117,10 +119,14 @@ fun DeliveryMethod.deliveryTypeFixture(deliveryType: DeliveryType) = copy(
     accessMode = deliveryType.toAccessMode()
 )
 
-fun DeliveryMethod.daysFixtures(days: List<DeliveryMethod.Day>) =
-    copy(daysList = days)
-
-fun DeliveryMethod.statusFixture(serviceStatus: DeliveryMethod.ServiceStatus) = copy(serviceStatus = serviceStatus)
+fun DeliveryMethod.timeSlotsFixtures(timeSlots: List<Deliveries.TimeSlot>) = copy(
+    days = listOf(
+        Deliveries.Day(
+            date = LocalDate.now(),
+            timeSlots = timeSlots
+        )
+    )
+)
 
 fun DeliveryMethod.housingExtraCostsFixture(
     hasLocationExtraCost: Boolean,

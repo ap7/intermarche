@@ -3,14 +3,31 @@ package com.intermarche.moninter.domain.checkout
 import android.content.SharedPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.GeolocationRepository
+import com.intermarche.moninter.domain.account.accountFixture
+import com.intermarche.moninter.domain.account.address.UserAddresses
 import com.intermarche.moninter.domain.account.address.UserAddressesRepository
+import com.intermarche.moninter.domain.account.address.addressAutoCompleteFixture
+import com.intermarche.moninter.domain.account.address.fixtureInvalid
+import com.intermarche.moninter.domain.account.address.userAddressFixture
+import com.intermarche.moninter.domain.account.address.userAddressesFixture
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
+import com.intermarche.moninter.domain.cart.cartSnapshotFixture
 import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.domain.checkout.deliveries.deliveriesFixtures
 import com.intermarche.moninter.domain.checkout.deliveries.deliveryMethodFixture
+import com.intermarche.moninter.domain.checkout.deliveries.deliveryTypeFixture
 import com.intermarche.moninter.domain.checkout.deliveries.minAmountFixture
 import com.intermarche.moninter.domain.checkout.deliveries.setDeliveryMethodFixture
+import com.intermarche.moninter.domain.checkout.deliveries.setItmAmount
+import com.intermarche.moninter.domain.checkout.deliveries.shippingMethodFixture
+import com.intermarche.moninter.domain.checkout.deliveries.timeSlotFixture
+import com.intermarche.moninter.domain.checkout.deliveries.timeSlotsFixtures
+import com.intermarche.moninter.domain.checkout.deliveries.unavailableFixture
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryType
+import com.intermarche.moninter.domain.store.storeFixture
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -20,8 +37,11 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import io.reactivex.Single
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -48,34 +68,36 @@ class GetDeliveryUseCaseTest {
 
     @Before
     fun setUp() {
-        ItmSchedulers.initForTests()
-        FeatureFlippingLocal.init(sharedPreferences)
-        useCase = GetDeliveriesUseCase(
-            deliveriesRepository,
-            userStoresManager,
-            onlinePreferences,
-            shoppingCartRepository,
-            userAddressRepository,
-            userLocalStoreRepository,
-            geolocationRepository,
-            shoppingCart
-        )
+        runBlocking {
+            ItmSchedulers.initForTests()
+            FeatureFlippingLocal.init(sharedPreferences)
+            useCase = GetDeliveriesUseCase(
+                deliveriesRepository,
+                userStoresManager,
+                onlinePreferences,
+                shoppingCartRepository,
+                userAddressRepository,
+                userLocalStoreRepository,
+                geolocationRepository,
+                shoppingCart
+            )
 
-        given(onlinePreferences.getAuthProfile())
-            .willReturn(com.intermarche.moninter.domain.account.Data.authProfile)
-        given(onlinePreferences.getAccount())
-            .willReturn(com.intermarche.moninter.domain.account.Data.partAccount)
-        given(userStoresManager.getStoreOrError())
-            .willReturn(Single.just(com.intermarche.moninter.domain.store.Data.store))
+            given(onlinePreferences.getAuthProfile())
+                .willReturn(com.intermarche.moninter.domain.account.Data.authProfile)
+            given(onlinePreferences.getAccount())
+                .willReturn(accountFixture)
+            given(userStoresManager.getStoreOrError())
+                .willReturn(Single.just(storeFixture))
+            given(shoppingCartRepository.getCartsSnapshot()).willReturn(
+                cartSnapshotFixture
+            )
+        }
     }
 
     private suspend fun testMinDeliveryValidation(
         minDeliveryAmount: Double,
         productPrice: Double
     ): Result<Deliveries> {
-        given(shoppingCartRepository.getCartsSnapshot()).willReturn(
-            com.intermarche.moninter.domain.cart.Data.cartSnapshot
-        )
         given(deliveriesRepository.getDeliveries(any(), any(), any()))
             .willReturn(
                 Result.success(
@@ -194,5 +216,309 @@ class GetDeliveryUseCaseTest {
         // Then
         assertTrue(res.isFailure)
         assertTrue(res.exceptionOrNull() is AccountIncompleteException)
+    }
+
+    @Test
+    fun should_set_minamount_error() = runTest {
+        // Given
+        val minAmount1 = 30.0
+        val minAmount2 = 60.0
+        val amount = 32.0
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getNewTimeslotsId()), any()))
+            .willReturn(true)
+
+        given(deliveriesRepository.getDeliveries(any(), any(), any())).willReturn(
+            Result.success(
+                deliveriesFixtures.setItmAmount(amount)
+                    .setDeliveryMethodFixture(
+                        deliveryMethodFixture
+                            .deliveryTypeFixture(DeliveryType.DRIVE)
+                            .minAmountFixture(minAmount1)
+                    )
+                    .setDeliveryMethodFixture(
+                        shippingMethodFixture
+                            .minAmountFixture(minAmount2)
+                    )
+            )
+        )
+
+        // When
+        val res = useCase.getDeliveries()
+
+        // then
+        assertTrue(res.isSuccess)
+        assertNull(
+            res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
+                ?.get(Store.AccessMode.DRIVE)?.error
+        )
+
+        val error = (
+            res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
+                ?.get(Store.AccessMode.SHIPPING)?.error as? DeliveryMethod.Error.MinimumOrderAmount
+            )
+
+        assertNotNull(error)
+        error?.let {
+            assertEquals(amount, it.amount, 0.01)
+            assertEquals(minAmount2, it.minimumOrderAmount, 0.01)
+        }
+    }
+
+    @Test
+    fun should_set_delivery_unavailable_error() = runTest {
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getNewTimeslotsId()), any()))
+            .willReturn(true)
+
+        given(deliveriesRepository.getDeliveries(any(), any(), any())).willReturn(
+            Result.success(
+                deliveriesFixtures.setDeliveryMethodFixture(
+                    deliveryMethodFixture
+                        .deliveryTypeFixture(DeliveryType.DRIVE)
+                )
+                    .setDeliveryMethodFixture(
+                        shippingMethodFixture
+                            .copy(serviceStatus = DeliveryMethod.ServiceStatus.TEMPORARILY_UNAVAILABLE)
+                    )
+            )
+        )
+
+        // When
+        val res = useCase.getDeliveries()
+
+        // then
+        assertTrue(res.isSuccess)
+        assertNull(
+            res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
+                ?.get(Store.AccessMode.DRIVE)?.error
+        )
+
+        assertNotNull(
+            res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
+                ?.get(Store.AccessMode.SHIPPING)?.error as? DeliveryMethod.Error.Unavailable
+        )
+    }
+
+    @Test
+    fun should_set_delivery_full_error() = runTest {
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getNewTimeslotsId()), any()))
+            .willReturn(true)
+
+        given(deliveriesRepository.getDeliveries(any(), any(), any())).willReturn(
+            Result.success(
+                deliveriesFixtures.setDeliveryMethodFixture(
+                    deliveryMethodFixture
+                        .deliveryTypeFixture(DeliveryType.DRIVE)
+                )
+                    .setDeliveryMethodFixture(
+                        shippingMethodFixture.timeSlotsFixtures(
+                            listOf(
+                                timeSlotFixture.unavailableFixture()
+                            )
+                        )
+                    )
+            )
+        )
+
+        // When
+        val res = useCase.getDeliveries()
+
+        // then
+        assertTrue(res.isSuccess)
+        assertNull(
+            res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
+                ?.get(Store.AccessMode.DRIVE)?.error
+        )
+
+        assertNotNull(
+            res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
+                ?.get(Store.AccessMode.SHIPPING)?.error as? DeliveryMethod.Error.Full
+        )
+    }
+
+    @Test
+    fun should_set_delivery_mode_pickup_address() = runTest {
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getNewTimeslotsId()), any()))
+            .willReturn(true)
+
+        given(userLocalStoreRepository.getLocalStore()).willReturn(storeFixture)
+        given(deliveriesRepository.getDeliveries(any(), any(), any())).willReturn(
+            Result.success(
+                deliveriesFixtures.setDeliveryMethodFixture(
+                    deliveryMethodFixture.deliveryTypeFixture(DeliveryType.DRIVE)
+                )
+            )
+        )
+
+        // When
+        val res = useCase.getDeliveries()
+
+        // then
+        assertTrue(res.isSuccess)
+        val pickupAddress = res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
+            ?.get(Store.AccessMode.DRIVE)?.pickupAddress
+
+        assertNotNull(pickupAddress)
+        assertEquals(storeFixture.address, pickupAddress)
+    }
+
+    @Test
+    fun should_set_delivery_mode_shipping_address() = runTest {
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getNewTimeslotsId()), any()))
+            .willReturn(true)
+
+        given(userAddressRepository.getUserAddresses(eq(true))).willReturn(
+            Single.just(userAddressesFixture)
+        )
+
+        given(deliveriesRepository.getDeliveries(any(), any(), any())).willReturn(
+            Result.success(
+                deliveriesFixtures.setDeliveryMethodFixture(shippingMethodFixture)
+            )
+        )
+
+        // When
+        val res = useCase.getDeliveries()
+
+        // then
+        assertTrue(res.isSuccess)
+        val shippingAddress = res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
+            ?.get(Store.AccessMode.SHIPPING)?.shippingAddress
+
+        assertNotNull(shippingAddress)
+        assertEquals(userAddressFixture, shippingAddress)
+    }
+
+    @Test
+    fun should_set_delivery_mode_shipping_no_address() = runTest {
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getNewTimeslotsId()), any()))
+            .willReturn(true)
+
+        given(userAddressRepository.getUserAddresses(eq(true))).willReturn(
+            Single.just(UserAddresses(emptyList(), emptyList()))
+        )
+
+        given(deliveriesRepository.getDeliveries(any(), any(), any())).willReturn(
+            Result.success(
+                deliveriesFixtures.setDeliveryMethodFixture(shippingMethodFixture)
+            )
+        )
+
+        // When
+        val res = useCase.getDeliveries()
+
+        // then
+        assertTrue(res.isSuccess)
+        assertNull(
+            res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
+                ?.get(Store.AccessMode.SHIPPING)?.shippingAddress
+        )
+        assertNotNull(
+            res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
+                ?.get(Store.AccessMode.SHIPPING)?.error as? DeliveryMethod.Error.NoShippingAddress
+        )
+    }
+
+    @Test
+    fun should_set_delivery_mode_shipping_address_unavailable() = runTest {
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getNewTimeslotsId()), any()))
+            .willReturn(true)
+
+        given(userAddressRepository.getUserAddresses(eq(true))).willReturn(
+            Single.error(Exception())
+        )
+
+        given(deliveriesRepository.getDeliveries(any(), any(), any())).willReturn(
+            Result.success(
+                deliveriesFixtures.setDeliveryMethodFixture(shippingMethodFixture)
+            )
+        )
+
+        // When
+        val res = useCase.getDeliveries()
+
+        // then
+        assertTrue(res.isSuccess)
+        assertNull(
+            res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
+                ?.get(Store.AccessMode.SHIPPING)?.shippingAddress
+        )
+        assertNotNull(
+            res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
+                ?.get(Store.AccessMode.SHIPPING)?.error as? DeliveryMethod.Error.Unavailable
+        )
+    }
+
+    @Test
+    fun should_set_delivery_mode_shipping_invalid_address() = runTest {
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getNewTimeslotsId()), any()))
+            .willReturn(true)
+
+        given(userAddressRepository.getUserAddresses(eq(true))).willReturn(
+            Single.just(UserAddresses(emptyList(), listOf(userAddressFixture.fixtureInvalid())))
+        )
+
+        given(deliveriesRepository.getDeliveries(any(), any(), any())).willReturn(
+            Result.success(
+                deliveriesFixtures.setDeliveryMethodFixture(shippingMethodFixture)
+            )
+        )
+
+        given(geolocationRepository.addressAutoComplete(any(), any())).willReturn(
+            Result.success(
+                listOf(addressAutoCompleteFixture)
+            )
+        )
+
+        // When
+        val res = useCase.getDeliveries()
+
+        // then
+        assertTrue(res.isSuccess)
+        assertNotNull(
+            res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
+                ?.get(Store.AccessMode.SHIPPING)?.shippingAddress
+        )
+        val error = (
+            res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
+                ?.get(Store.AccessMode.SHIPPING)?.error as? DeliveryMethod.Error.AddressNeedsRectification
+            )
+
+        assertNotNull(error)
+        assertEquals(addressAutoCompleteFixture, error?.suggestions?.first())
+    }
+
+    @Test
+    fun should_set_delivery_mode_shipping_not_served() = runTest {
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getNewTimeslotsId()), any()))
+            .willReturn(true)
+
+        given(deliveriesRepository.getDeliveries(any(), any(), any())).willReturn(
+            Result.success(
+                deliveriesFixtures.setDeliveryMethodFixture(
+                    shippingMethodFixture
+                        .copy(serviceStatus = DeliveryMethod.ServiceStatus.IS_NOT_SERVED)
+                )
+            )
+        )
+
+        given(userAddressRepository.getUserAddresses(eq(true))).willReturn(
+            Single.just(userAddressesFixture)
+        )
+        // When
+        val res = useCase.getDeliveries()
+
+        // then
+        assertTrue(res.isSuccess)
+
+        assertNotNull(
+            res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
+                ?.get(Store.AccessMode.SHIPPING)?.error as? DeliveryMethod.Error.ShippingAddressNotServed
+        )
+
+        val shippingAddress = res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
+            ?.get(Store.AccessMode.SHIPPING)?.shippingAddress
+
+        assertNotNull(shippingAddress)
+        assertEquals(userAddressFixture, shippingAddress)
     }
 }

@@ -5,19 +5,30 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import android.widget.Button
+import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.activity.viewModels
+import androidx.compose.ui.platform.ComposeView
 import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
+import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActionDelegate
+import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActionDelegateImpl
+import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActions
+import com.intermarche.moninter.ui.account.management.offline.OfflineScreenCompose
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpCredentialsActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
+import com.intermarche.moninter.ui.shared.entities.parcelable
+import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -30,7 +41,8 @@ import timber.log.Timber
 
 class AuthenticationActivity :
     BaseActivity(R.layout.account_not_connected_fragment),
-    SignInDialog.Callbacks {
+    SignInDialog.Callbacks,
+    OfflineScreenActionDelegate by OfflineScreenActionDelegateImpl() {
 
     // ================================================
     // Companion object
@@ -53,6 +65,8 @@ class AuthenticationActivity :
     // Fields
     // ================================================
 
+    private val composeContainer by bindView<ComposeView>(R.id.account_not_connected_compose)
+    private val legacyContainer by bindView<LinearLayout>(R.id.account_not_connected_container)
     private val signInButton by bindView<Button>(R.id.sign_in_button)
     private val signUpButton by bindView<Button>(R.id.sign_up_button)
     private val signUpDescription by bindView<TextView>(R.id.sign_up_description)
@@ -60,7 +74,8 @@ class AuthenticationActivity :
     private val goToHelpButton by bindView<Button>(R.id.sign_in_go_to_help_button)
 
     @Inject
-    lateinit var viewModel: CheckoutAuthenticationViewModel
+    lateinit var factory: CheckoutAuthenticationViewModelFactory
+    private val viewModel by viewModels<CheckoutAuthenticationViewModel> { factory }
 
     var disposables = CompositeDisposable()
 
@@ -72,11 +87,9 @@ class AuthenticationActivity :
         super.onCreate(savedInstanceState)
 
         injector.appComponent().inject(this)
-
         // Toolbar
         toolbarVisibility.show()
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-
         initViews()
     }
 
@@ -92,23 +105,38 @@ class AuthenticationActivity :
     // ================================================
 
     private fun initViews() {
-        signUpDescription.setText(R.string.checkout_authentication_sign_up_description)
-        signInButton.setOnClickListener {
-            launchSignInFragment()
+        if (FeatureFlippingConfig.isSocialLoginEnabled()) {
+            composeContainer.show()
+            legacyContainer.go()
+            composeContainer.setContent {
+                OfflineScreenCompose(onUserAction = {
+                    handleActions(this, it, isFromCart = true)
+                    if (it is OfflineScreenActions.CreateAccount) {
+                        finish()
+                    }
+                })
+            }
+        } else {
+            legacyContainer.show()
+            composeContainer.go()
+            signUpDescription.setText(R.string.checkout_authentication_sign_up_description)
+            signInButton.setOnClickListener {
+                launchSignInFragment()
+            }
+            signUpButton.setOnClickListener {
+                goTo(CheckoutSignUpCredentialsActivity.createIntent(this))
+                finish()
+            }
+            goToHelpButton.setOnClickListener { goTo(AccountHelpActivity.createIntent(this, true)) }
         }
-        signUpButton.setOnClickListener {
-            goTo(CheckoutSignUpCredentialsActivity.createIntent(this))
-            finish()
-        }
-        goToHelpButton.setOnClickListener { goTo(AccountHelpActivity.createIntent(this, true)) }
     }
 
     private fun checkForStoreAndCartUpdates() {
         disposables += viewModel.observeShopOrCartUpdates()
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
-            .subscribe({ (hasCartChanged, isStorePresent) ->
-                finishAfterSuccessfulSignIn(hasCartChanged, isStorePresent)
+            .subscribe({ (hasCartChanged, hasStoreChanged) ->
+                finishAfterSuccessfulSignIn(hasCartChanged, hasStoreChanged)
             }, {
                 Timber.e(it)
                 CrashlyticsExceptionReporter.reportNotFatalException(
@@ -118,8 +146,8 @@ class AuthenticationActivity :
             })
     }
 
-    private fun finishAfterSuccessfulSignIn(hasCartChanged: Boolean, isStorePresent: Boolean) {
-        intent?.getParcelableExtra<Intent>(INTENT_AFTER_AUTHENTICATION)?.let {
+    private fun finishAfterSuccessfulSignIn(hasCartChanged: Boolean, hasStoreChanged: Boolean) {
+        intent?.parcelable<Intent>(INTENT_AFTER_AUTHENTICATION)?.let {
             goTo(it)
             finish()
         } ?: let {
@@ -127,7 +155,7 @@ class AuthenticationActivity :
                 RESULT_OK,
                 Intent().apply {
                     putExtra(NEED_CART_CHANGED_NOTIFICATION, hasCartChanged)
-                    putExtra(NEED_STORE_CHANGED, !isStorePresent)
+                    putExtra(NEED_STORE_CHANGED, hasStoreChanged)
                 }
             )
             finish()
@@ -138,7 +166,7 @@ class AuthenticationActivity :
     // SignInFragment Callbacks
     // ================================================
 
-    override fun onSignInSuccess() {
+    override fun onSignInSuccess(loginProvider: LoginProvider) {
         checkForStoreAndCartUpdates()
     }
 

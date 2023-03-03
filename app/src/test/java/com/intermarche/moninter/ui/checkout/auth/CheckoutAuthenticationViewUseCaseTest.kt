@@ -23,9 +23,9 @@ import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
-class CheckoutAuthenticationViewModelTest {
+class CheckoutAuthenticationViewUseCaseTest {
 
-    private lateinit var checkoutAuthenticationViewModel: CheckoutAuthenticationViewModel
+    private lateinit var checkoutAuthenticationUseCase: CheckoutAuthenticationUseCase
 
     @Mock
     private lateinit var storesManager: UserStoresManager
@@ -38,35 +38,36 @@ class CheckoutAuthenticationViewModelTest {
     @Before
     fun setup() {
         ItmSchedulers.initForTests()
-        checkoutAuthenticationViewModel = CheckoutAuthenticationViewModel(
+        checkoutAuthenticationUseCase = CheckoutAuthenticationUseCase(
             shoppingCart = shoppingCart,
             storesManager = storesManager
         )
+
         given(shoppingCart.observeItems(ITM)).willReturn(Observable.just(emptyList()))
     }
 
     @Test
-    fun should_isStorePresent_equal_true_and_hasCartChanged_equal_true_when_storePresent_is_returned_and_cart_has_changed() {
+    fun shouldCartChangedAndNoStoreChange() {
         // Given
         given(storesManager.observeStoreStatus()).willReturn(Observable.just(StorePresent(store)))
         val cart = BehaviorSubject.createDefault<Collection<Item>>(emptyList())
         given(shoppingCart.observeItems(ITM)).willReturn(cart)
 
         // When
-        val test = checkoutAuthenticationViewModel.observeShopOrCartUpdates().test()
+        val test = checkoutAuthenticationUseCase.observeShopOrCartUpdates().test()
         cart.onNext(listOf(Item(Domain().product, 1, false, true)))
 
         // Then
         test.assertNoErrors()
             .assertValueCount(2)
-            .check(1) { (hasCartChanged, isStorePresent) ->
+            .check(1) { (hasCartChanged, hasStoreChanged) ->
                 assertTrue("Cart should have changed", hasCartChanged)
-                assertTrue("Store should be present", isStorePresent)
+                assertFalse("Store should not have changed", hasStoreChanged)
             }
     }
 
     @Test
-    fun should_isStorePresent_equal_false_and_hasCartChanged_equal_false_when_storePresent_is_not_returned_and_cart_has_not_changed() {
+    fun shouldChangeStoreAndNoCartChange() {
         // Given
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
@@ -77,14 +78,14 @@ class CheckoutAuthenticationViewModelTest {
         )
 
         // When
-        val test = checkoutAuthenticationViewModel.observeShopOrCartUpdates().test()
+        val test = checkoutAuthenticationUseCase.observeShopOrCartUpdates().test()
 
         // Then
         test.assertNoErrors()
             .assertValueCount(1)
             .check(0) { (hasCartChanged, hasStoreChanged) ->
                 assertFalse("Cart should not have changed", hasCartChanged)
-                assertFalse("Store should not have changed", hasStoreChanged)
+                assertTrue("Store should have changed", hasStoreChanged)
             }
     }
 }

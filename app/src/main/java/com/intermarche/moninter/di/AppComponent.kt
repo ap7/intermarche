@@ -61,6 +61,7 @@ import com.intermarche.moninter.ui.account.management.discount.AccountDiscountCo
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountCodesFragment
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivityLegacy
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsMainFragment
+import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity
 import com.intermarche.moninter.ui.account.management.smartconso.form.ConsoMieuxPrefsActivity
@@ -243,6 +244,7 @@ interface AppComponent {
     fun inject(fragment: ShoppingListEditTextDialogFragment)
     fun inject(fragment: SmartConsoMilestoneActivity)
     fun inject(activity: AuthenticationActivity)
+    fun inject(activity: OfflineScreenActivity)
     fun inject(activity: CheckoutSignUpSuccessActivity)
     fun inject(fragment: ProductFamilyFragment)
     fun inject(activity: TimeSlotsActivity)

@@ -2,12 +2,17 @@ package com.intermarche.moninter.ui.welcome
 
 import android.app.Activity
 import android.os.Bundle
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.platform.ComposeView
 import com.batch.android.Batch
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
+import com.intermarche.moninter.ui.shared.entities.parcelable
+import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
@@ -35,6 +40,23 @@ class WelcomeActivity :
                 goHomeAndFinish()
             }
         }
+
+    private val offlineScreenActivityResultLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            when (it.resultCode) {
+                RESULT_OK -> {
+                    it.data?.parcelable<LoginProvider>(
+                        OfflineScreenActivity.LOGIN_PROVIDER_KEY
+                    )?.let { provider ->
+                        onSignInSuccess(provider)
+                    } ?: onSignInSuccess(LoginProvider.ITM)
+                }
+                RESULT_CANCELED -> {
+                    onSignInFailure()
+                }
+                else -> Unit
+            }
+        }
     // ================================================
     // Lifecycle
     // ================================================
@@ -56,7 +78,11 @@ class WelcomeActivity :
                 },
                 onLoginClick = {
                     tagManager.tagInteractionLoginOrPdvSelection(true)
-                    launchSignInFragment()
+                    if (FeatureFlippingConfig.isSocialLoginEnabled()) {
+                        offlineScreenActivityResultLauncher.launch(
+                            OfflineScreenActivity.createIntent(this)
+                        )
+                    } else launchSignInFragment()
                 }
             )
         }
@@ -78,9 +104,14 @@ class WelcomeActivity :
     // ================================================
     // SignInFragment Callbacks
     // ================================================
-    override fun onLoginSuccessForFreshVisitor(showAccountCreationSnackbar: Boolean) {
+    override fun onSignInSuccess(loginProvider: LoginProvider) {
         tagManager.sendSignInSuccess()
-        goHomeAndFinish(showAccountCreationSnackbar = showAccountCreationSnackbar)
+        when (loginProvider) {
+            is LoginProvider.Google -> goHomeAndFinish(
+                showAccountCreationSnackbar = loginProvider.isAccountIncompleteCompletion
+            )
+            LoginProvider.ITM -> goHomeAndFinish()
+        }
     }
 
     override fun onSignInFailure() {

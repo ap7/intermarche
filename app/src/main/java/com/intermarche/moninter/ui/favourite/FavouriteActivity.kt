@@ -2,11 +2,16 @@ package com.intermarche.moninter.ui.favourite
 
 import android.app.Activity
 import android.os.Bundle
+import androidx.activity.viewModels
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.FavouriteActivityBinding
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
+import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActionDelegate
+import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActionDelegateImpl
+import com.intermarche.moninter.ui.account.management.offline.OfflineScreenCompose
 import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.favourite.FavouriteCallback.HandleStoreState
 import com.intermarche.moninter.ui.favourite.FavouriteCallback.LaunchFavouriteListsActivity
@@ -21,21 +26,23 @@ import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
-import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
+import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
 class FavouriteActivity :
-    NavigableShoppingCartToolbarActivity(R.layout.favourite_activity, Type.QUICK_SHOPPING, true) {
+    NavigableShoppingCartToolbarActivity(R.layout.favourite_activity, Type.QUICK_SHOPPING, true),
+    OfflineScreenActionDelegate by OfflineScreenActionDelegateImpl() {
 
     @Inject
     lateinit var favouriteViewModelFactory: FavouriteViewModelFactory
 
-    lateinit var favouriteViewModel: FavouriteViewModel
+    private val favouriteViewModel: FavouriteViewModel by viewModels { favouriteViewModelFactory }
 
     var disposable = CompositeDisposable()
 
@@ -48,9 +55,6 @@ class FavouriteActivity :
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        favouriteViewModel = getViewModel {
-            favouriteViewModelFactory.supply()
-        }
         bindings.model = favouriteViewModel
         favouriteViewModel.callback.observe(
             this,
@@ -90,6 +94,23 @@ class FavouriteActivity :
 
     override fun onResume() {
         super.onResume()
-        tagManager.sendFavouritesBottomBarNavigationTag()
+        if (!favouriteViewModel.isConnected) {
+            if (FeatureFlippingConfig.isSocialLoginEnabled()) {
+                bindings.offlineScreenCompose.apply {
+                    setContent {
+                        OfflineScreenCompose(onUserAction = {
+                            handleActions(this@FavouriteActivity, it)
+                        })
+                    }
+                    show()
+                }
+            } else {
+                bindings.offlineScreenCompose.go()
+                favouriteViewModel.showNotConnectedEmptyState()
+            }
+        } else {
+            bindings.offlineScreenCompose.go()
+            favouriteViewModel.observeStoreState()
+        }
     }
 }

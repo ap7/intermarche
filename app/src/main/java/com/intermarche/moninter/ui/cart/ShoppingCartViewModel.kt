@@ -46,6 +46,7 @@ import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.cart.advertising.TensionCartViewModel
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationUseCase
 import com.intermarche.moninter.ui.checkout.delivery.CheckoutFooterUiState
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.checkout.newdelivery.DeliveryActivity
@@ -66,6 +67,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
+import kotlinx.coroutines.rx2.awaitFirst
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 
@@ -80,6 +82,7 @@ class ShoppingCartViewModel(
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val shoppingCartsUseCase: ShoppingCartsUseCase,
     advertisingUseCase: TensionCartUseCase,
+    private val checkoutAuthenticationUseCase: CheckoutAuthenticationUseCase,
     private val tagManager: TagManager,
     private val tagContext: TagContext,
     @BackgroundDispatcher
@@ -132,6 +135,10 @@ class ShoppingCartViewModel(
         ) : SingleEvent()
 
         object GoToSubstitution : SingleEvent()
+        data class SignInSuccess(
+            val hasCartChanged: Boolean,
+            val hasStoreChanged: Boolean
+        ) : SingleEvent()
     }
 
     private val _singleEvent = MutableSharedFlow<SingleEvent>()
@@ -245,7 +252,8 @@ class ShoppingCartViewModel(
                 )
             )
             updateAlertUserSubstitutionTimesCount()
-        } else { /* mandatory else */ }
+        } else { /* mandatory else */
+        }
     }
 
     @Suppress("ComplexCondition")
@@ -863,6 +871,15 @@ class ShoppingCartViewModel(
         }
     }
 
+    fun checkCartAndStoreAfterSignIn() = viewModelScope.launch(backgroundDispatcher) {
+        runSuspendCatching {
+            checkoutAuthenticationUseCase.observeShopOrCartUpdates()
+                .awaitFirst()
+        }.onSuccess {
+            _singleEvent.emit(SingleEvent.SignInSuccess(it.first, it.second))
+        }.onFailure { Timber.e(it) }
+    }
+
     interface Listener : ShoppingCartAnimationsListener
 }
 
@@ -883,6 +900,7 @@ class ShoppingCartViewModelFactory(
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val shoppingCartsUseCase: ShoppingCartsUseCase,
     private val advertisingUseCase: TensionCartUseCase,
+    private val checkoutAuthenticationUseCase: CheckoutAuthenticationUseCase,
     private val tagManager: TagManager,
     private val tagContext: TagContext,
     private val consentManager: ConsentManager
@@ -898,6 +916,7 @@ class ShoppingCartViewModelFactory(
             quantityUpdateUseCase = quantityUpdateUseCase,
             shoppingCartsUseCase = shoppingCartsUseCase,
             advertisingUseCase = advertisingUseCase,
+            checkoutAuthenticationUseCase = checkoutAuthenticationUseCase,
             tagManager = tagManager,
             tagContext = tagContext,
             consentManager = consentManager

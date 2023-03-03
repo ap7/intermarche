@@ -222,7 +222,8 @@ import com.intermarche.moninter.ui.account.sav.SendMessageViewModelFactory
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModelFactory
 import com.intermarche.moninter.ui.cart.cartitemcomment.CartItemCommentViewModelFactory
 import com.intermarche.moninter.ui.cart.recommendation.CartRecommendationViewModelFactory
-import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModel
+import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationUseCase
+import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationViewModelFactory
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictViewModelFactory
 import com.intermarche.moninter.ui.communities.CommunitiesViewModelFactory
 import com.intermarche.moninter.ui.communities.babies.CommunityBabyViewModelFactory
@@ -554,6 +555,7 @@ class AppModule(private val application: Application) {
         quantityUpdateUseCase: QuantityUpdateUseCase,
         advertisingUseCase: TensionCartUseCase,
         shoppingCartsUseCase: ShoppingCartsUseCase,
+        checkoutAuthenticationUseCase: CheckoutAuthenticationUseCase,
         tagManager: TagManager,
         tagContext: TagContext,
         consentManager: ConsentManager
@@ -568,6 +570,7 @@ class AppModule(private val application: Application) {
             quantityUpdateUseCase = quantityUpdateUseCase,
             shoppingCartsUseCase = shoppingCartsUseCase,
             advertisingUseCase = advertisingUseCase,
+            checkoutAuthenticationUseCase = checkoutAuthenticationUseCase,
             tagManager = tagManager,
             tagContext = tagContext,
             consentManager = consentManager
@@ -834,11 +837,10 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideCheckoutAuthenticationViewModel(
-        shoppingCart: ShoppingCart,
-        storesManager: UserStoresManager
-    ): CheckoutAuthenticationViewModel {
-        return CheckoutAuthenticationViewModel(shoppingCart, storesManager)
+    fun provideCheckoutAuthenticationViewModelFactory(
+        checkoutAuthenticationUseCase: CheckoutAuthenticationUseCase
+    ): CheckoutAuthenticationViewModelFactory {
+        return CheckoutAuthenticationViewModelFactory(checkoutAuthenticationUseCase)
     }
 
     @Provides

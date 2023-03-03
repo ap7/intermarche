@@ -46,102 +46,117 @@
 
         </com.google.android.material.appbar.AppBarLayout>
 
-        <LinearLayout
+        <androidx.compose.ui.platform.ComposeView
+            android:id="@+id/account_not_connected_compose"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="5"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/account_not_connected_container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
             android:orientation="vertical"
-            android:gravity="center">
-
-            <ImageView
-                android:id="@+id/sign_up_image"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal|center_vertical"
-                android:layout_marginBottom="@dimen/value_24dp"
-                android:contentDescription="@null"
-                android:src="@drawable/img_create_new_account" />
-
-            <TextView
-                android:id="@+id/sign_up_title"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingLeft="@dimen/form_horizontal_margin"
-                android:paddingRight="@dimen/form_horizontal_margin"
-                android:text="@string/account_register_title"
-                android:textAlignment="center"
-                android:textAppearance="?attr/textAppearanceHeadlineMedium" />
-
-            <TextView
-                android:id="@+id/sign_up_description"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingBottom="@dimen/value_16dp"
-                android:paddingLeft="@dimen/form_horizontal_margin"
-                android:paddingRight="@dimen/form_horizontal_margin"
-                android:paddingTop="@dimen/value_16dp"
-                android:text="@string/account_register_description"
-                android:textAlignment="center" />
-
-            <Button
-                android:id="@+id/sign_up_button"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="@dimen/form_horizontal_margin"
-                android:layout_marginRight="@dimen/form_horizontal_margin"
-                android:layout_marginTop="@dimen/value_8dp"
-                android:text="@string/account_register_connect" />
+            android:baselineAligned="false">
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_horizontal"
-                android:orientation="horizontal">
+                android:layout_height="0dp"
+                android:layout_weight="5"
+                android:orientation="vertical"
+                android:gravity="center">
 
+                <ImageView
+                    android:id="@+id/sign_up_image"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal|center_vertical"
+                    android:layout_marginBottom="@dimen/value_24dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/img_create_new_account" />
 
                 <TextView
-                    android:id="@+id/sign_in_title"
-                    android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:gravity="center"
-                    android:text="@string/account_login_title"
+                    android:id="@+id/sign_up_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingLeft="@dimen/form_horizontal_margin"
+                    android:paddingRight="@dimen/form_horizontal_margin"
+                    android:text="@string/account_register_title"
+                    android:textAlignment="center"
                     android:textAppearance="?attr/textAppearanceHeadlineMedium" />
 
+                <TextView
+                    android:id="@+id/sign_up_description"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingBottom="@dimen/value_16dp"
+                    android:paddingLeft="@dimen/form_horizontal_margin"
+                    android:paddingRight="@dimen/form_horizontal_margin"
+                    android:paddingTop="@dimen/value_16dp"
+                    android:text="@string/account_register_description"
+                    android:textAlignment="center" />
+
                 <Button
-                    android:id="@+id/sign_in_button"
+                    android:id="@+id/sign_up_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/form_horizontal_margin"
+                    android:layout_marginRight="@dimen/form_horizontal_margin"
+                    android:layout_marginTop="@dimen/value_8dp"
+                    android:text="@string/account_register_connect" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="horizontal">
+
+
+                    <TextView
+                        android:id="@+id/sign_in_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="@string/account_login_title"
+                        android:textAppearance="?attr/textAppearanceHeadlineMedium" />
+
+                    <Button
+                        android:id="@+id/sign_in_button"
+                        style="@style/AppTheme.Button.Borderless"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/account_login_connect" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:id="@+id/help_center_container"
+                android:gravity="center"
+                android:background="@color/grey50">
+
+                <TextView
+                    android:id="@+id/sign_in_need_help"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/account_login_help"
+                    android:textAlignment="center"
+                    android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                    android:paddingTop="@dimen/value_12dp" />
+
+                <Button
+                    android:id="@+id/sign_in_go_to_help_button"
                     style="@style/AppTheme.Button.Borderless"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/account_login_connect" />
+                    android:gravity="center"
+                    android:text="@string/account_login_go_to_help" />
+
             </LinearLayout>
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:id="@+id/help_center_container"
-            android:gravity="center"
-            android:background="@color/grey50">
-
-            <TextView
-                android:id="@+id/sign_in_need_help"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/account_login_help"
-                android:textAlignment="center"
-                android:textAppearance="?attr/textAppearanceHeadlineMedium"
-                android:paddingTop="@dimen/value_12dp" />
-
-            <Button
-                android:id="@+id/sign_in_go_to_help_button"
-                style="@style/AppTheme.Button.Borderless"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:text="@string/account_login_go_to_help" />
 
         </LinearLayout>
 

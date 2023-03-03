@@ -281,6 +281,7 @@ fun SecondaryOutlinedButtonBlack(
     enabled: Boolean = true,
     @DrawableRes iconRes: Int? = null,
     ignoreDrawableTint: Boolean = false,
+    isTransparentContainer: Boolean = true,
     modifier: Modifier = Modifier
 ) {
     OutlinedButton(
@@ -290,6 +291,7 @@ fun SecondaryOutlinedButtonBlack(
         shape = buttonShape,
         border = BorderStroke(1.dp, if (enabled) ItmColors.defaultTextColor else ItmColors.grey500),
         colors = ButtonDefaults.outlinedButtonColors(
+            containerColor = if (isTransparentContainer) Color.Transparent else ItmColors.white,
             contentColor = Color.Black,
             disabledContentColor = ItmColors.grey500
         ),

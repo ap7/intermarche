@@ -31,6 +31,7 @@ import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenS
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_NOT_CONNECTED
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
+import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.handleStoreStatus
@@ -89,7 +90,6 @@ class FavouriteProductsActivity :
         super.onResume()
         manageToolbar()
         viewModel.listener = listener
-        tagManager.sendFavouritesBottomBarNavigationTag()
     }
 
     override fun onPause() {
@@ -129,7 +129,7 @@ class FavouriteProductsActivity :
     // SignInFragment Callbacks
     // ================================================
 
-    override fun onSignInSuccess() {
+    override fun onSignInSuccess(loginProvider: LoginProvider) {
         retrieveSignInFragment?.dismiss()
         viewModel.observeProducts()
         tagManager.sendSignInSuccess()

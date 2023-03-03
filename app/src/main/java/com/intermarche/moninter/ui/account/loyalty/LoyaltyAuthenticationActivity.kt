@@ -12,6 +12,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsActivity
+import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
@@ -106,7 +107,7 @@ class LoyaltyAuthenticationActivity :
     // SignInFragment Callbacks
     // ================================================
 
-    override fun onSignInSuccess() {
+    override fun onSignInSuccess(loginProvider: LoginProvider) {
         tagManager.sendSignInSuccess()
         returnToLoyaltyActivity(code = USER_SINGIN_SUCCESS_CODE)
     }

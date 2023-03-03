@@ -20,6 +20,7 @@ import com.intermarche.moninter.ui.account.activation.Step.AccountAlreadyActivat
 import com.intermarche.moninter.ui.account.activation.Step.FirstStep
 import com.intermarche.moninter.ui.account.activation.Step.OtherErrorCase
 import com.intermarche.moninter.ui.account.activation.Step.SecondStep
+import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.android.toHtmlSpanned
@@ -142,7 +143,7 @@ class EmailActivationActivity :
         handleIntent(intent)
     }
 
-    override fun onSignInSuccess() {
+    override fun onSignInSuccess(loginProvider: LoginProvider) {
         setResult(Activity.RESULT_OK)
         handleBack()
     }

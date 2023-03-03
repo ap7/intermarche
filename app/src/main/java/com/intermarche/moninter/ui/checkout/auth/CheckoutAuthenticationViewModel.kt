@@ -1,32 +1,21 @@
 package com.intermarche.moninter.ui.checkout.auth
 
-import com.intermarche.moninter.domain.cart.CartType.ITM
-import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.store.user.StorePresent
-import com.intermarche.moninter.domain.store.user.StoreStatus
-import com.intermarche.moninter.domain.store.user.UserStoresManager
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import io.reactivex.Observable
-import io.reactivex.rxkotlin.Observables
 
 class CheckoutAuthenticationViewModel(
-    private val shoppingCart: ShoppingCart,
-    private val storesManager: UserStoresManager
-) {
+    private val checkoutAuthenticationUseCase: CheckoutAuthenticationUseCase
+) : ViewModel() {
 
-    private fun observeShoppingCartSyncChanges(): Observable<Boolean> =
-        shoppingCart.observeItems(ITM)
-            .distinctUntilChanged()
-            .skip(1) // Ignore first event, which represents the initial state
-            .map { true }
-            .startWith(false)
+    fun observeShopOrCartUpdates(): Observable<Pair<Boolean, Boolean>> =
+        checkoutAuthenticationUseCase.observeShopOrCartUpdates()
+}
 
-    fun observeShopOrCartUpdates(): Observable<Pair<Boolean, Boolean>> = Observables.combineLatest(
-        observeShoppingCartSyncChanges(),
-        storesManager.observeStoreStatus()
-    ) { hasCartChanged: Boolean, storeStatus: StoreStatus ->
-        Pair(
-            hasCartChanged,
-            storeStatus is StorePresent
-        )
+class CheckoutAuthenticationViewModelFactory(
+    private val checkoutAuthenticationUseCase: CheckoutAuthenticationUseCase
+) : ViewModelProvider.Factory {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        return CheckoutAuthenticationViewModel(checkoutAuthenticationUseCase) as T
     }
 }

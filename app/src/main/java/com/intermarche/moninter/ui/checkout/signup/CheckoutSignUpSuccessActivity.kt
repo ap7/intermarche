@@ -7,6 +7,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessBaseActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
@@ -65,7 +66,7 @@ class CheckoutSignUpSuccessActivity :
     // SignInFragment Callbacks
     // ================================================
 
-    override fun onSignInSuccess() {
+    override fun onSignInSuccess(loginProvider: LoginProvider) {
         finishAfterSuccessfulSignIn()
     }
 

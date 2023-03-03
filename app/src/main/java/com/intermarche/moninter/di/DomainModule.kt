@@ -179,6 +179,7 @@ import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.ExceptionReporter
+import com.intermarche.moninter.ui.checkout.auth.CheckoutAuthenticationUseCase
 import dagger.Module
 import dagger.Provides
 import javax.inject.Singleton
@@ -1174,4 +1175,10 @@ class DomainModule {
     ): ManageIncompleteAccountUseCase {
         return ManageIncompleteAccountUseCase(onlinePreferences, userLocalStoreRepository)
     }
+
+    @Provides
+    fun provideCheckoutAuthenticationUseCase(
+        shoppingCart: ShoppingCart,
+        storesManager: UserStoresManager
+    ) = CheckoutAuthenticationUseCase(shoppingCart, storesManager)
 }

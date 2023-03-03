@@ -45,10 +45,10 @@ class Data {
         )
         val driveAnd24ECommerce = ECommerceJson(
             services = listOf(
-                StoreJson.ServiceJson("bou", "Boucherie", url = null),
-                StoreJson.ServiceJson("ess24", "Station service 24/24", url = null),
-                StoreJson.ServiceJson("D", "Drive", url = null),
-                StoreJson.ServiceJson("D24", "Drive 24", url = null)
+                StoreJson.ServiceJson("bou", "Boucherie"),
+                StoreJson.ServiceJson("ess24", "Station service 24/24"),
+                StoreJson.ServiceJson("D", "Drive"),
+                StoreJson.ServiceJson("D24", "Drive 24")
             ),
             deliveryModes = listOf("DRIVE", "CONSIGNE"),
             drive = true,

@@ -32,8 +32,7 @@ data class StoreJson(
     @Keep
     data class ServiceJson(
         @SerializedName("code") val serviceCode: String,
-        @SerializedName("libelle") val serviceName: String,
-        @SerializedName("url") val url: String?
+        @SerializedName("libelle") val serviceName: String
     )
 
     @Keep

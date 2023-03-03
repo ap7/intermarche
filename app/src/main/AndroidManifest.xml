@@ -283,6 +283,10 @@
             android:label="@string/checkout_authentication_title"
             android:screenOrientation="sensorPortrait" />
         <activity
+            android:name=".ui.account.management.offline.OfflineScreenActivity"
+            android:label="@string/checkout_authentication_title"
+            android:screenOrientation="sensorPortrait" />
+        <activity
             android:name=".ui.checkout.shipping.SelectShippingAddressActivity"
             android:label="@string/shipping_addresses_title"
             android:screenOrientation="sensorPortrait" />

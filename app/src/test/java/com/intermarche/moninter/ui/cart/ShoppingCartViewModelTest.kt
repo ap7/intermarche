@@ -146,7 +146,8 @@ class ShoppingCartViewModelTest {
             tagManager = mock(),
             tagContext = mock(),
             backgroundDispatcher = UnconfinedTestDispatcher(),
-            consentManager = mock()
+            consentManager = mock(),
+            checkoutAuthenticationUseCase = mock()
         )
     }
 
@@ -186,7 +187,8 @@ class ShoppingCartViewModelTest {
             tagManager = mock(),
             tagContext = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,
-            consentManager = mock()
+            consentManager = mock(),
+            checkoutAuthenticationUseCase = mock()
         )
         // then
         then(appLifecycleSyncer).should(never())

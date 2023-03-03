@@ -13,7 +13,6 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.data.OrderHistoryAnalyticsKeys.INTERACTION_MORE_MENU_MON_COMPTE
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
@@ -24,6 +23,7 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListActivity
 import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.utils.databinding.wording
@@ -162,9 +162,10 @@ class AccountActivity :
         menuInflater.inflate(menuResources, menu)
         lastStoreStatus?.let {
             if (it is StorePresent && it.store.eCommerceIsAvailable()) {
-                if (BuildConfig.FLAVOR != "pt")
-                    menu.findItem(R.id.account_menu_cgv_mkp)?.isVisible = true
-                menu.findItem(R.id.account_menu_cgv_itm)?.isVisible = true
+                if (BuildConfig.FLAVOR != "pt") {
+                    menu.findItem(MoreMenuItems.CGV_MKP.itemId)?.isVisible = true
+                }
+                menu.findItem(MoreMenuItems.CGV_ITM.itemId)?.isVisible = true
             }
         }
         return super.onCreateOptionsMenu(menu)
@@ -173,40 +174,37 @@ class AccountActivity :
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             MoreMenuItems.CGU.itemId -> {
-                tagMoreMenuInteraction(MoreMenuItems.CGU)
+                tagManager.tagAccountMoreMenuInteraction(MoreMenuItems.CGU.interactionLabel)
                 goToCGU()
             }
             MoreMenuItems.RECALL_PRODUCT.itemId -> {
                 goToRecallProducts()
             }
             MoreMenuItems.PERSONAL_DATA.itemId -> {
-                tagMoreMenuInteraction(MoreMenuItems.PERSONAL_DATA)
+                tagManager.tagAccountMoreMenuInteraction(
+                    MoreMenuItems.PERSONAL_DATA.interactionLabel
+                )
                 goToCookies()
             }
             MoreMenuItems.CGV_MKP.itemId -> {
-                tagMoreMenuInteraction(MoreMenuItems.CGV_MKP)
+                tagManager.tagAccountMoreMenuInteraction(MoreMenuItems.CGV_MKP.interactionLabel)
                 openCustomTab(BuildConfig.TOS_MKP_URL)
             }
             MoreMenuItems.CGV_ITM.itemId -> {
-                tagMoreMenuInteraction(MoreMenuItems.CGV_ITM)
+                tagManager.tagAccountMoreMenuInteraction(MoreMenuItems.CGV_ITM.interactionLabel)
                 openCustomTab("${BuildConfig.TOS_BASE_URL}/$storeId")
             }
             MoreMenuItems.USER_CONSENT.itemId -> {
-                tagMoreMenuInteraction(MoreMenuItems.USER_CONSENT)
+                tagManager.tagAccountMoreMenuInteraction(
+                    MoreMenuItems.USER_CONSENT.interactionLabel
+                )
                 consentManager.showPreferenceNotice(this)
             }
         }
         return super.onOptionsItemSelected(item)
     }
 
-    fun tagMoreMenuInteraction(moreMenuItem: MoreMenuItems) {
-        tagManager.tagEvent(
-            INTERACTION_MORE_MENU_MON_COMPTE,
-            moreMenuItem.interactionLabel
-        )
-    }
-
-    override fun onSignInSuccess() {
+    override fun onSignInSuccess(loginProvider: LoginProvider) {
         tagManager.sendSignInSuccess()
     }
 
@@ -226,7 +224,8 @@ class AccountActivity :
         USER_CONSENT(R.id.account_menu_user_consent_data, "mes_consentements"),
         DISSOCIATE_CARD(R.id.account_menu_dissociate, "supprimer_carte"),
         DELETE_ACCOUNT(R.id.account_menu_delete, "supprimer_mon_compte"),
-        LOGOUT(R.id.account_menu_signout, "déconnexion")
+        LOGOUT(R.id.account_menu_signout, "déconnexion"),
+        SAV(R.id.account_menu_contact_sav, "sav")
     }
 
     /* *********************************************

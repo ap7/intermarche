@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.splash.view
 import android.app.Activity
 import android.content.Context
 import android.os.Bundle
+import android.os.Parcelable
 import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
 import android.view.View
@@ -19,11 +20,15 @@ import com.intermarche.moninter.ui.shared.viewmodel.LoaderAutobindedViewModel
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
+import kotlinx.parcelize.Parcelize
+import proguard.annotation.Keep
 
 class SignInDialog : DialogFragment() {
 
     @Inject
     lateinit var tagManager: TagManager
+
+    private var connectWithGoogle: Boolean = false
 
     companion object {
         fun newInstance(withGoogle: Boolean = false) = SignInDialog().apply {
@@ -42,8 +47,10 @@ class SignInDialog : DialogFragment() {
                 val isSocialLoginSuccess = it?.data?.hasExtra(
                     SocialAccountCompletionActivity.FINISH_SOCIAL_ACCOUNT_COMPLETION_SUCCESS
                 ) == true
-                callbacks?.onLoginSuccessForFreshVisitor(isSocialLoginSuccess)
-                callbacks?.onSignInSuccess()
+                val provider = if (connectWithGoogle) {
+                    LoginProvider.Google(isSocialLoginSuccess)
+                } else LoginProvider.ITM
+                callbacks?.onSignInSuccess(provider)
                 dismiss()
             }
             else -> dismiss()
@@ -61,7 +68,7 @@ class SignInDialog : DialogFragment() {
         super.onAttach(context)
         injector.appComponent().inject(this)
         requiredArguments {
-            val connectWithGoogle = getBoolean(CONNECT_WITH_GOOGLE_KEY, false)
+            connectWithGoogle = getBoolean(CONNECT_WITH_GOOGLE_KEY, false)
             itmConnectLauncherContract.launch(
                 ItmConnectActivity.createIntent(requireActivity(), connectWithGoogle)
             )
@@ -95,8 +102,18 @@ class SignInDialog : DialogFragment() {
     }
 
     interface Callbacks {
-        fun onLoginSuccessForFreshVisitor(showAccountCreationSnackbar: Boolean) = Unit
-        fun onSignInSuccess() = Unit
+        fun onSignInSuccess(loginProvider: LoginProvider)
         fun onSignInFailure()
     }
+}
+
+@Keep
+sealed class LoginProvider : Parcelable {
+    @Keep
+    @Parcelize
+    object ITM : LoginProvider()
+
+    @Keep
+    @Parcelize
+    data class Google(val isAccountIncompleteCompletion: Boolean) : LoginProvider()
 }

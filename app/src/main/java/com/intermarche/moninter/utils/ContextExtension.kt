@@ -28,6 +28,7 @@ import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Lifecycle.State.RESUMED
 import androidx.lifecycle.ProcessLifecycleOwner
 import com.google.android.material.snackbar.Snackbar
@@ -277,6 +278,10 @@ fun Context.showDatePicker(
 
 fun Fragment.launchSignInFragment(withGoogle: Boolean = false) {
     return SignInDialog.newInstance(withGoogle).show(childFragmentManager, "SignInDialog")
+}
+
+fun FragmentActivity.launchSignInFragment(withGoogle: Boolean = false) {
+    return SignInDialog.newInstance(withGoogle).show(supportFragmentManager, "SignInDialog")
 }
 
 fun AppCompatActivity.launchSignInFragment(withGoogle: Boolean = false) {

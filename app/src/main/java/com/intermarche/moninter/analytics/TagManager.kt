@@ -225,9 +225,6 @@ class TagManager(
 
     fun sendAppGoesForegroundTag() = {}
 
-    fun sendAccountAuthenticationViewTag() = {}
-
-    fun sendAccountAuthenticationTouchTag() = {}
     fun sendAccountAddressesViewTag() = {}
     fun sendAccountCredentialsViewTag() = {}
     fun sendAccountOrdersViewTag() = {}
@@ -255,21 +252,6 @@ class TagManager(
         pickupModes: List<Store.AccessMode>
     ) {
         withBatch { storeDetailView() }
-    }
-
-    fun sendStoreBottomBarNavigationTag() {
-    }
-
-    fun sendShelvesBottomBarNavigationTag() {
-    }
-
-    fun sendFavouritesBottomBarNavigationTag() {
-    }
-
-    fun sendLoyaltyBottomBarNavigationTag() {
-    }
-
-    fun sendAccountBottomBarNavigationTag() {
     }
 
     fun sendFirstSignUpCredentialsViewTag() {
@@ -1884,15 +1866,6 @@ class TagManager(
 
     fun tagNavigationTab(type: NavigableActivity.Type) {
         tagEvent(appellant = INTERACTION_NAVIGATION_TAB_BAR, eventLabel = type.tagName)
-        when (type) {
-            NavigableActivity.Type.HOME -> sendStoreBottomBarNavigationTag()
-            NavigableActivity.Type.SHELVES -> sendShelvesBottomBarNavigationTag()
-            NavigableActivity.Type.QUICK_SHOPPING -> sendFavouritesBottomBarNavigationTag()
-            NavigableActivity.Type.LOYALTY -> sendLoyaltyBottomBarNavigationTag()
-            NavigableActivity.Type.ACCOUNT -> sendAccountBottomBarNavigationTag()
-            NavigableActivity.Type.PROMO -> {
-            }
-        }
     }
 
     fun tagInteractionSort(sort: Sort) =
@@ -2069,6 +2042,13 @@ class TagManager(
 
     fun tagOpenProspectusFromShop(shopName: String) {
         tagEvent(INTERACTION_OPEN_PROSPECTUS_FROM_SHOP, shopName)
+    }
+
+    fun tagAccountMoreMenuInteraction(label: String) {
+        tagEvent(
+            INTERACTION_MORE_MENU_MON_COMPTE,
+            label
+        )
     }
 
     fun tagReceiptDownload(type: ReceiptType) {

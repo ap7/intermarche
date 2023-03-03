@@ -94,6 +94,8 @@
     <string name="account_menu_user_consent">Os meus consentimentos</string>
     <string name="account_menu_signout">Terminar sessão</string>
     <string name="account_menu_terms_of_service">Termos e condições gerais de utilização</string>
+    <string name="account_menu_product_recall">T_Rappel produits</string>
+    <string name="account_menu_contact_sav">T_Contacter au SAV</string>
     <string name="account_signout">Terminar sessão</string>
     <string name="account_signout_msg">Pretende terminar sessão na aplicação Intermarché\u00a0?</string>
     <string name="account_signout_title">Confirmar o encerramento da sessão</string>
@@ -3198,5 +3200,13 @@
 
     <string name="standard_delivery_date">T_A partir du %1s</string>
     <string name="delivery_mode">T_Modes de livraisons</string>
+
+    <!-- offline screen -->
+    <string name="offline_screen_connect_with_social_account_title">T_Connectez-vous à votre compte</string>
+    <string name="offline_screen_connect_with_email">T_avec E-mail</string>
+    <string name="offline_screen_connect_with_google">T_avec Google</string>
+    <string name="offline_screen_signup_title">T_Vous n\'avez pas encore de compte ?</string>
+    <string name="offline_screen_signup_description">T_Inscrivez-vous pour profiter de tous les avantages Intermarché, en ligne et en magasin.</string>
+    <string name="offline_screen_signup_button">T_Créer mon compte</string>
 </resources>
 

@@ -81,6 +81,7 @@ import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.CustomTabsLogoutHelper
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
+import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActivity
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity.Companion.REQUEST_SHOW_SAV
 import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
@@ -964,7 +965,27 @@ abstract class BaseActivity(
     }
 
     fun requestAuthentication(intent: Intent? = null) {
-        goTo(AuthenticationActivity.createIntent(this, intent))
+        if (FeatureFlippingConfig.isSocialLoginEnabled()) {
+            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+                when (it.resultCode) {
+                    RESULT_OK -> {
+                        tagManager.sendSignInSuccess()
+                        intent?.let {
+                            goTo(intent)
+                        }
+                    }
+                    RESULT_CANCELED -> {
+                        displaySnackbar(
+                            messageRes = R.string.signin_email_error_dialog_unknown_msg,
+                            duration = Snackbar.LENGTH_LONG
+                        )
+                    }
+                    else -> Unit
+                }
+            }.launch(
+                OfflineScreenActivity.createIntent(this)
+            )
+        } else goTo(AuthenticationActivity.createIntent(this, intent))
     }
 
     fun displayUnsynchronizedCartDialog(onDismiss: (() -> Unit)) {

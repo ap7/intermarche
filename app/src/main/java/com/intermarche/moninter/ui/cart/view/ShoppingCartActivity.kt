@@ -11,6 +11,7 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.lifecycleScope
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
@@ -29,6 +30,7 @@ import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
+import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActivity
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.cart.BenefitItemView
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
@@ -70,6 +72,7 @@ import com.intermarche.moninter.ui.utils.SnackBarComposeDataHolder
 import com.intermarche.moninter.ui.utils.asString
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.ui.utils.toCharSequence
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -188,9 +191,15 @@ class ShoppingCartActivity :
             ShoppingCartViewModel.SingleEvent.GoToFavourite ->
                 goTo(FavouriteActivity.createIntent(this@ShoppingCartActivity))
             ShoppingCartViewModel.SingleEvent.GoToAuthentication ->
-                authenticationLauncher.launch(
-                    AuthenticationActivity.createIntent(this@ShoppingCartActivity)
-                )
+                if (FeatureFlippingConfig.isSocialLoginEnabled()) {
+                    offlineScreenActivityResultLauncher.launch(
+                        OfflineScreenActivity.createIntent(this)
+                    )
+                } else {
+                    authenticationLauncher.launch(
+                        AuthenticationActivity.createIntent(this@ShoppingCartActivity)
+                    )
+                }
             ShoppingCartViewModel.SingleEvent.GoToCompleteAccount ->
                 showAccountCompletionDialog()
             is ShoppingCartViewModel.SingleEvent.GoToCheckoutConflict -> {
@@ -208,6 +217,8 @@ class ShoppingCartActivity :
                 )
             is ShoppingCartViewModel.SingleEvent.GoToSubstitution ->
                 goTo(SubstitutionActivity.createIntent(this))
+            is ShoppingCartViewModel.SingleEvent.SignInSuccess ->
+                onSignInSuccess(singleEvent.hasStoreChanged, singleEvent.hasCartChanged)
         }
     }
 
@@ -242,15 +253,31 @@ class ShoppingCartActivity :
         }
     }
 
-    private val checkoutConflictLauncher = registerForActivityResult(CheckoutConflictActivity.ResultContract()) { forceSync ->
-        forceSync?.let { viewModel.validate(it) }
-    }
+    private val checkoutConflictLauncher =
+        registerForActivityResult(CheckoutConflictActivity.ResultContract()) { forceSync ->
+            forceSync?.let { viewModel.validate(it) }
+        }
+
+    private val offlineScreenActivityResultLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            when (it.resultCode) {
+                RESULT_OK -> {
+                    viewModel.checkCartAndStoreAfterSignIn()
+                }
+                RESULT_CANCELED -> {
+                    displaySnackbar(
+                        messageRes = R.string.signin_email_error_dialog_unknown_msg,
+                        duration = Snackbar.LENGTH_LONG
+                    )
+                }
+                else -> Unit
+            }
+        }
 
     private val authenticationLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
     ) {
         if (it.resultCode == Activity.RESULT_OK) {
-            tagManager.sendSignInSuccess()
             it.data?.let {
                 val hasCartChanged = it.getBooleanExtra(
                     AuthenticationActivity.NEED_CART_CHANGED_NOTIFICATION,
@@ -258,17 +285,21 @@ class ShoppingCartActivity :
                 )
                 val hasToChangeStore =
                     it.getBooleanExtra(AuthenticationActivity.NEED_STORE_CHANGED, false)
-
-                when {
-                    // SOUNDS LIKE THERE IS A BUG WHEN CART HAS CHANGED,
-                    // THIS IS NEVER CALLED
-                    !hasToChangeStore && hasCartChanged -> showCartChangedDialog()
-                    !hasToChangeStore && !hasCartChanged -> {
-                        viewModel.validate(forceSync = true)
-                    }
-                    else -> {}
-                }
+                onSignInSuccess(hasToChangeStore, hasCartChanged)
             }
+        }
+    }
+
+    private fun onSignInSuccess(hasStoreChanged: Boolean, hasCartChanged: Boolean) {
+        tagManager.sendSignInSuccess()
+        when {
+            // SOUNDS LIKE THERE IS A BUG WHEN CART HAS CHANGED,
+            // THIS IS NEVER CALLED
+            !hasStoreChanged && hasCartChanged -> showCartChangedDialog()
+            !hasStoreChanged && !hasCartChanged -> {
+                viewModel.validate(forceSync = true)
+            }
+            else -> {}
         }
     }
 
@@ -571,8 +602,9 @@ class ShoppingCartActivity :
                     onClickChangeSubstitution = viewModel::onClickChangeSubstitution,
                     onClickFidelityIncentive = ::showFidelityIncentiveDialog,
                     onClickDeleteAllUnavailableItems = viewModel::onDeleteUnavailableItems,
-
-                    onClickSearch = { goTo(SearchActivity.createIntent(this@ShoppingCartActivity)) },
+                    onClickSearch = {
+                        goTo(SearchActivity.createIntent(this@ShoppingCartActivity))
+                    },
                     onClickBack = ::onBackPressed,
                     onRefresh = viewModel::refreshCarts,
                     listener = listenerCellActions,
@@ -598,8 +630,16 @@ class ShoppingCartActivity :
                     )
                 }
                 CellProductActions.ADD_CART ->
-                    onQuantityItemPicked(item.product, 1, 0, auctionId = TagManager.ADD_TO_CART_FROM.CLASSIC.name)
-                CellProductActions.ADD_CART_QUANTITY -> showQuantityPicker(item, from = TagManager.ADD_TO_CART_FROM.CLASSIC)
+                    onQuantityItemPicked(
+                        item.product,
+                        1,
+                        0,
+                        auctionId = TagManager.ADD_TO_CART_FROM.CLASSIC.name
+                    )
+                CellProductActions.ADD_CART_QUANTITY -> showQuantityPicker(
+                    item,
+                    from = TagManager.ADD_TO_CART_FROM.CLASSIC
+                )
                 CellProductActions.DELETE -> onDeleteProduct(item)
                 CellProductActions.COMMENT -> onCommentClicked(item)
                 CellProductActions.ALTERNATIVES -> replaceProduct(item)
@@ -630,7 +670,10 @@ class ShoppingCartActivity :
                         item.product, 1, 0,
                         auctionId = TagManager.ADD_TO_CART_FROM.LUCKY_CART.name
                     )
-                CellProductActions.ADD_CART_QUANTITY -> showQuantityPicker(item, from = TagManager.ADD_TO_CART_FROM.LUCKY_CART)
+                CellProductActions.ADD_CART_QUANTITY -> showQuantityPicker(
+                    item,
+                    from = TagManager.ADD_TO_CART_FROM.LUCKY_CART
+                )
                 else -> listenerCellActions(action, item)
             }
         }

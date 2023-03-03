@@ -2,11 +2,10 @@ package com.intermarche.moninter.ui.favourite
 
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
-import androidx.lifecycle.DefaultLifecycleObserver
-import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.drawable
 import com.intermarche.moninter.R.string
@@ -32,7 +31,10 @@ import timber.log.Timber
 class FavouriteViewModel(
     private val storesManager: UserStoresManager,
     private val userSession: UserSession
-) : ViewModel(), DefaultLifecycleObserver {
+) : ViewModel() {
+
+    val isConnected: Boolean
+        get() = userSession.isSignedIn()
 
     private val _callback: MutableLiveData<FavouriteCallback> = MutableLiveData()
 
@@ -60,14 +62,8 @@ class FavouriteViewModel(
 
     private var disposable = CompositeDisposable()
 
-    override fun onResume(owner: LifecycleOwner) {
-        super.onResume(owner)
-        if (!userSession.isSignedIn()) {
-            showNotConnectedEmptyState()
-        } else observeStoreState()
-    }
-
-    private fun observeStoreState() {
+    fun observeStoreState() {
+        disposable.clear()
         disposable += storesManager.observeStoreStatus()
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
@@ -88,8 +84,8 @@ class FavouriteViewModel(
             })
     }
 
-    override fun onStop(owner: LifecycleOwner) {
-        super.onStop(owner)
+    override fun onCleared() {
+        super.onCleared()
         disposable.clear()
     }
 
@@ -112,7 +108,7 @@ class FavouriteViewModel(
         )
     }
 
-    private fun showNotConnectedEmptyState() {
+    fun showNotConnectedEmptyState() {
         emptyStateViewModel.set(
             EmptyStateViewModel(
                 titleRes = R.string.favourite_activity_not_connected_title,
@@ -139,8 +135,10 @@ class FavouriteViewModel(
 class FavouriteViewModelFactory(
     val storesManager: UserStoresManager,
     val userSession: UserSession
-) {
-    fun supply() = FavouriteViewModel(storesManager, userSession = userSession)
+) : ViewModelProvider.Factory {
+    override fun <T : ViewModel> create(modelClass: Class<T>): T {
+        return FavouriteViewModel(storesManager, userSession = userSession) as T
+    }
 }
 
 sealed class FavouriteCallback {

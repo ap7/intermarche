@@ -98,6 +98,7 @@
     <string name="account_menu_signout">Déconnexion</string>
     <string name="account_menu_terms_of_service">Conditions générales d\'utilisation</string>
     <string name="account_menu_product_recall">Rappel produits</string>
+    <string name="account_menu_contact_sav">Contacter au SAV</string>
     <string name="account_signout">Déconnexion</string>
     <string name="account_signout_msg">Souhaitez-vous vous déconnecter de l\'application Intermarché\u00a0?</string>
     <string name="account_signout_title">Confirmer la déconnexion</string>
@@ -3387,5 +3388,13 @@ en cours</string>
 
     <string name="standard_delivery_date">A partir du %1s</string>
     <string name="delivery_mode">Modes de livraisons</string>
+
+    <!-- offline screen -->
+    <string name="offline_screen_connect_with_social_account_title">Connectez-vous à votre compte</string>
+    <string name="offline_screen_connect_with_email">avec E-mail</string>
+    <string name="offline_screen_connect_with_google">avec Google</string>
+    <string name="offline_screen_signup_title">Vous n\'avez pas encore de compte ?</string>
+    <string name="offline_screen_signup_description">Inscrivez-vous pour profiter de tous les avantages Intermarché, en ligne et en magasin.</string>
+    <string name="offline_screen_signup_button">Créer mon compte</string>
 </resources>
 

@@ -233,18 +233,21 @@ class AccountConnectedFragmentNew : BaseFragment() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             AccountActivity.MoreMenuItems.LOGOUT.itemId -> {
-                (requireActivity() as? AccountActivity)?.tagMoreMenuInteraction(
-                    AccountActivity.MoreMenuItems.LOGOUT
+                tagManager.tagAccountMoreMenuInteraction(
+                    AccountActivity.MoreMenuItems.LOGOUT.interactionLabel
                 )
                 showSignOutDialog()
             }
             AccountActivity.MoreMenuItems.DELETE_ACCOUNT.itemId -> context?.let {
-                (requireActivity() as? AccountActivity)?.tagMoreMenuInteraction(
-                    AccountActivity.MoreMenuItems.DELETE_ACCOUNT
+                tagManager.tagAccountMoreMenuInteraction(
+                    AccountActivity.MoreMenuItems.DELETE_ACCOUNT.interactionLabel
                 )
                 goTo(AccountDeletionActivity.createIntent(it))
             }
             AccountActivity.MoreMenuItems.DISSOCIATE_CARD.itemId -> {
+                tagManager.tagAccountMoreMenuInteraction(
+                    AccountActivity.MoreMenuItems.DISSOCIATE_CARD.interactionLabel
+                )
                 activity?.let {
                     startActivity(LoyaltyDeleteActivity.createIntent(it))
                 }

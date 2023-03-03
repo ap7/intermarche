@@ -3,12 +3,6 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <item
-        android:id="@+id/account_menu_product_recall"
-        android:orderInCategory="40"
-        android:title="@string/account_menu_product_recall"
-        app:showAsAction="never" />
-
-    <item
         android:id="@+id/account_menu_legal_notice"
         android:orderInCategory="10"
         android:title="@string/account_menu_terms_of_service"
@@ -23,5 +17,10 @@
         android:id="@+id/account_menu_user_consent_data"
         android:orderInCategory="30"
         android:title="@string/account_menu_user_consent"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/account_menu_product_recall"
+        android:orderInCategory="40"
+        android:title="@string/account_menu_product_recall"
         app:showAsAction="never" />
 </menu>

@@ -1,0 +1,126 @@
+package com.intermarche.moninter.ui.account.management.offline
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Alignment.Companion.CenterHorizontally
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.account.signup.credentials.LoginWithGoogleButton
+import com.intermarche.moninter.ui.designsystem.atoms.SecondaryOutlinedButtonBlack
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.SubtitleB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
+import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
+
+@Composable
+fun OfflineScreenCompose(onUserAction: (OfflineScreenActions) -> Unit) {
+    MonInterTheme {
+        Column(Modifier.fillMaxSize()) {
+            WaysOfLoginSectionCompose(
+                modifier = Modifier.weight(1f)
+            ) {
+                onUserAction(it)
+            }
+            CreateAccountSectionCompose {
+                onUserAction(it)
+            }
+        }
+    }
+}
+
+@Composable
+fun WaysOfLoginSectionCompose(
+    modifier: Modifier = Modifier,
+    onClick: (OfflineScreenActions) -> Unit
+) {
+    Column(
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier.fillMaxWidth()
+            .padding(horizontal = 24.dp, vertical = 0.dp)
+    ) {
+        TextTitle2(
+            labelRes = R.string.offline_screen_connect_with_social_account_title
+        )
+        Spacer(modifier = Modifier.height(48.dp))
+        LoginWithGoogleButton(onClick = { onClick(OfflineScreenActions.ConnectWithGoogle) })
+        Spacer(modifier = Modifier.height(32.dp))
+        LoginWithEmailButton(onClick = { onClick(OfflineScreenActions.ConnectWithEmail) })
+    }
+}
+
+@Composable
+fun LoginWithEmailButton(
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    SecondaryOutlinedButtonBlack(
+        label = stringResource(id = R.string.offline_screen_connect_with_email),
+        iconRes = R.drawable.ic_mail,
+        ignoreDrawableTint = true,
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth()
+    )
+}
+
+@Composable
+fun CreateAccountSectionCompose(
+    modifier: Modifier = Modifier,
+    onClick: (OfflineScreenActions) -> Unit
+) {
+    Column(
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier
+            .fillMaxWidth()
+            .wrapContentHeight()
+            .background(ItmColors.grey900)
+            .padding(horizontal = 24.dp, vertical = 40.dp)
+    ) {
+        SubtitleB(
+            labelRes = R.string.offline_screen_signup_title,
+            color = ItmColors.white
+        )
+        Spacer(modifier = Modifier.height(16.dp))
+        TextContentMR(
+            labelRes = R.string.offline_screen_signup_description,
+            color = ItmColors.white,
+            modifier = Modifier.align(CenterHorizontally)
+        )
+        Spacer(modifier = Modifier.height(32.dp))
+        SecondaryOutlinedButtonBlack(
+            label = stringResource(id = R.string.offline_screen_signup_button),
+            isLarge = true,
+            isTransparentContainer = false,
+            modifier = Modifier.fillMaxWidth(),
+            onClick = {
+                onClick(OfflineScreenActions.CreateAccount)
+            }
+        )
+    }
+}
+
+sealed class OfflineScreenActions {
+    object ConnectWithGoogle : OfflineScreenActions()
+    object ConnectWithEmail : OfflineScreenActions()
+    object CreateAccount : OfflineScreenActions()
+}
+
+@Composable
+@Preview
+fun OfflineScreenComposePreview() {
+    OfflineScreenCompose({})
+}

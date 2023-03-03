@@ -70,6 +70,12 @@
             bind:model="@{model.emptyStateViewModel}"
             bind:visibility="gone" />
 
+        <androidx.compose.ui.platform.ComposeView
+            android:id="@+id/offline_screen_compose"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
         <androidx.core.widget.NestedScrollView
             android:layout_width="match_parent"
             android:layout_height="match_parent"

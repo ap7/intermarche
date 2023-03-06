@@ -190,7 +190,7 @@ fun AccountAdvantagesBottomSheetContent(
                             )
                         } else {
                             ItmFilledButton(
-                                labelRes = R.string.loyalty_setup_linking_cta,
+                                labelRes = R.string.loyalty_setup_linking_cta_primary,
                                 onClick = { listenerAssociate.invoke() }
                             )
                         }
@@ -200,7 +200,7 @@ fun AccountAdvantagesBottomSheetContent(
                     if (!reverseCTA) {
                         R.string.loyalty_setup_linking_cta
                     } else {
-                        R.string.loyalty_create_card
+                        R.string.loyalty_create_card_secondary
                     }
                 } else R.string.loyalty_setup_activating
                 ItmTextButtonBlack(

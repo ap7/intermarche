@@ -670,6 +670,7 @@
     <string name="loyalty_pro_not_available">La carte de fidélité est réservée aux particuliers.</string>
     <string name="loyalty_pro_not_available_explanation">Mais avec votre compte professionnel, profitez de toutes les promotions du moment.</string>
     <string name="loyalty_setup_linking_cta">Associer ma carte</string>
+    <string name="loyalty_setup_linking_cta_primary">Associer ma carte de fidélité</string>
     <string name="loyalty_setup_activating">Votre carte est en cours de création</string>
     <string name="loyalty_setup_text"><![CDATA[Bénéficiez sans plus attendre <a href="https://www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html"> <font color="#EF1033"><b>des avantages exclusifs fidélité</b></font> </a> en associant votre carte à votre compte. Ou créez-la en quelques secondes seulement.]]></string>
     <string name="loyalty_setup_title">A vous les avantages fidélité\u00a0!</string>
@@ -708,6 +709,7 @@
     <string name="loyalty_date_temp_amount">A utiliser avant le %s</string>
     <string name="loyalty_voucher_title">Mes bons d\'achat</string>
     <string name="loyalty_create_card">Créer ma carte de fidélité</string>
+    <string name="loyalty_create_card_secondary">Créer ma carte</string>
     <string name="advantages_tile_vouchers_title_empty">0pérations vignettes</string>
     <string name="advantages_tile_sticker_none">Mes opérations vignettes</string>
     <plurals name="advantages_tile_sticker_operation">

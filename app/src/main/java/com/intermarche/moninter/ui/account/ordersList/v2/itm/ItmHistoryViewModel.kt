@@ -63,14 +63,13 @@ class OrdersHistoryViewModel(
     private val listTemporality by lazy {
         ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters.values().toList()
             .mapIndexed { pos, filter ->
-                val listArgs = when (filter) {
+                when (filter) {
                     ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters.LAST_YEAR,
                     ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters.YEAR_N_MINUS_2,
                     ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters.YEAR_N_MINUS_3 ->
-                        listOf(filter.value)
-                    else -> emptyList()
+                        pos to stringRes(filter.textRes, filter.value)
+                    else -> pos to stringRes(filter.textRes)
                 }
-                pos to stringRes(filter.textRes, listArgs)
             }
     }
 

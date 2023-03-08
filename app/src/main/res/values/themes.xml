@@ -15,7 +15,7 @@
         <!-- progressButtonStyle is used by LoadingButton (custom) -->
         <item name="progressButtonStyle">@style/AppTheme.Button.Loading</item>
 
-        <item name="android:textAppearanceLargePopupMenu">@style/AppTheme.TextAppearance</item>
+        <item name="android:textAppearanceLargePopupMenu">@style/contentMR</item>
         <item name="android:dialogTheme">@style/AppTheme.Dialog</item>
         <item name="android:alertDialogTheme">@style/AppTheme.Dialog.Alert</item>
         <item name="dialogTheme">@style/AppTheme.Dialog</item>

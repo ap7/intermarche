@@ -19,10 +19,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 
-val ELEVATION_XS = 8.dp
-val ELEVATION_SM = 13.dp
-val ELEVATION_MD = 18.dp
-val ELEVATION_LG = 24.dp
+val ELEVATION_XS = 2.dp
+val ELEVATION_SM = 6.dp
+val ELEVATION_MD = 8.dp
+val ELEVATION_LG = 12.dp
 
 @Preview
 @Composable

@@ -87,7 +87,6 @@ fun bindMarroniers(
                 QuadriptiqueV2Compose(
                     redirectionUiModel = viewModel.quadriptiqueRedirectionUiModel,
                     productUiList = productUiState.value,
-                    bannerBackgroundImage = viewModel.bannerBackground,
                     bannerBackgroundColor = viewModel.backgroundColor?.let { Color(it) },
                     onClick = viewModel::onRedirectionClicked
                 )

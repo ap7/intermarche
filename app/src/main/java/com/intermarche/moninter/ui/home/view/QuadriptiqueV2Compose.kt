@@ -5,11 +5,11 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
@@ -44,7 +44,7 @@ import dev.chrisbanes.snapper.ExperimentalSnapperApi
 fun QuadriptiqueV2Compose(
     redirectionUiModel: QuadriptiqueRedirectionUiModel,
     productUiList: List<ProductItemViewModel>,
-    bannerBackgroundImage: String?,
+    bannerBackgroundImage: String? = null,
     bannerBackgroundColor: Color? = null,
     onClick: (() -> Unit)? = null
 ) {
@@ -55,11 +55,11 @@ fun QuadriptiqueV2Compose(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .requiredHeight(QuadriptiqueUiConfig.QUADRIPTIQUE_BLOC_HEIGHT)
+            .defaultMinSize(minHeight = QuadriptiqueUiConfig.QUADRIPTIQUE_BLOC_HEIGHT)
     ) {
         bannerBackgroundImage?.let {
             LoadImage(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxWidth(),
                 imageUrl = it,
                 imageOptions = ImageLoadingOptions(contentScale = ContentScale.FillWidth)
             )
@@ -107,6 +107,7 @@ fun QuadriptiqueRedirectionBloc(
         modifier = Modifier
             .fillMaxHeight()
             .requiredWidth(BRAND_CARD_BLOC_WIDTH),
+        containerColor = Color.Transparent,
         withElevation = true,
         onClick = onClick?.takeIf { uiData.isRedirectionEnabled }
     ) {

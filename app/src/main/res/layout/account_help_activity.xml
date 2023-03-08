@@ -117,8 +117,7 @@
                         android:layout_gravity="center"
                         android:drawableTop="@drawable/ic_help_telephone"
                         android:text="@string/account_help_call_us"
-                        android:textAppearance="@style/buttonS"
-                        android:textColor="@color/primary" />
+                        android:textAppearance="@style/buttonS" />
 
                 </FrameLayout>
 
@@ -141,8 +140,7 @@
                         android:layout_gravity="center"
                         android:drawableTop="@drawable/ic_help_mail"
                         android:text="@string/account_help_message_us"
-                        android:textAppearance="@style/buttonS"
-                        android:textColor="@color/primary" />
+                        android:textAppearance="@style/buttonS" />
 
                 </FrameLayout>
 
@@ -165,8 +163,7 @@
                         android:layout_gravity="center"
                         android:drawableTop="@drawable/ic_form_sav"
                         android:text="@string/account_help_form"
-                        android:textAppearance="@style/buttonS"
-                        android:textColor="@color/primary" />
+                        android:textAppearance="@style/buttonS" />
 
                 </FrameLayout>
 
@@ -190,8 +187,7 @@
                         android:layout_gravity="center"
                         android:drawableTop="@drawable/ic_messenger_sav"
                         android:text="@string/account_help_messenger"
-                        android:textAppearance="@style/buttonS"
-                        android:textColor="@color/primary" />
+                        android:textAppearance="@style/buttonS" />
 
                 </FrameLayout>
 
@@ -217,7 +213,7 @@
                     android:drawablePadding="@dimen/value_16dp"
                     android:ellipsize="end"
                     android:text="@string/account_help_faq_title"
-                    android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                    android:textAppearance="?attr/textAppearanceHeadlineSmall"
                     app:drawableStartCompat="@drawable/ic_faq"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintRight_toRightOf="parent"

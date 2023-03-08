@@ -1882,7 +1882,7 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="account_tickets_return">Ticket retour</string>
     <string name="account_tickets_return_detail">Mon avoir d\'une valeur de %s</string>
     <string name="account_tickets_return_paid_detail">Votre remboursement de %s</string>
-    <string name="account_tickets_no_tickets_no_data">Information non disponible</string>
+    <string name="account_tickets_no_tickets_no_data">Ticket Intermarché</string>
     <string name="account_tickets_at">%1$s à %2$s</string>
     <string name="account_tickets_no_tickets">Vous n’avez aucun ticket de caisse.</string>
     <string name="account_tickets_no_tickets_desc"><![CDATA[Pour retrouver tous vos tickets de caisse dans votre compte, pensez à <b>présenter systématiquement votre carte de fidélité</b> lors du passage en caisse.]]></string>
@@ -1893,7 +1893,7 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="account_ticket_download_title_return">Mon ticket retour du</string>
     <string name="account_ticket_download_receipt">Télécharger mon ticket de caisse</string>
     <string name="account_ticket_download_credit">Télécharger mon avoir</string>
-    <string name="account_ticket_download_credit_store">L’avoir s’utilise dans tous les magasins Intermarché</string>
+    <string name="account_ticket_download_credit_store">L’avoir s’utilise uniquement dans le magasin émetteur</string>
     <string name="account_ticket_download_subtitle">À télécharger :</string>
     <string name="account_ticket_download_entry_receipt">Mon ticket de caisse</string>
     <string name="account_ticket_download_entry_card">Mon reçu de carte bancaire</string>
@@ -1901,7 +1901,7 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="account_ticket_download_entry_credit_amount">Mon avoir de %s</string>
     <string name="account_ticket_download_entry_voucher">Mon bon d\'achat</string>
     <string name="account_ticket_download_entry_voucher_amount">Mon bon d\'achat de %s</string>
-    <string name="account_ticket_download_entry_store_subtitle">Valable uniquement en magasin</string>
+    <string name="account_ticket_download_entry_store_subtitle">Valable uniquement dans le magasin émetteur</string>
     <string name="account_ticket_download_entry_click_detail">Cliquez ici pour voir le ticket</string>
     <string name="account_ticket_download_entry_expire_at">Expire le %s</string>
     <string name="account_ticket_download_entry_unknown">Ticket de caisse</string>
@@ -3325,7 +3325,7 @@ en cours</string>
     <string name="account_orders_no_history_main_text_months">Vous n\'avez passé aucune commande Intermarché au cours des %d derniers mois.</string>
     <string name="account_orders_no_history_main_text_years">Vous n\'avez passé aucune commande Intermarché en %d.</string>
     <string name="account_orders_no_history_desc">Et si vous alliez faire un tour dans nos rayons ?</string>
-    <string name="account_orders_no_history_button">Voir toutes nos promos</string>
+    <string name="account_orders_no_history_button">Voir toutes nos promotions</string>
     <!--MKP Seller-->
     <string name="see_all_review_mkp_seller">Voir les %s avis</string>
     <string name="mkp_seller_country_shipping">Pays d\'expédition :</string>

@@ -83,7 +83,7 @@ class OrdersHistoryViewModel(
             } else itmOrdersUseCase.getItmOrdersForSelectedYear(currentTimeSelected.value)
             runSuspendCatching {
                 val listOrders = request.await()
-                itmOrdersLoaded(listOrders)
+                itmOrdersLoaded(listOrders, currentTimeSelected)
             }.onFailure {
                 _ordersHistory.value = _ordersHistory.value.copy(
                     listOrders = State.Error(
@@ -94,8 +94,16 @@ class OrdersHistoryViewModel(
         }
     }
 
-    private fun itmOrdersLoaded(orders: List<OrderPlaced>) {
+    private fun itmOrdersLoaded(
+        orders: List<OrderPlaced>,
+        time: ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters
+    ) {
         viewModelScope.launch(backgroundDispatcher) {
+            val emptyStateWording = if (time.isMonth) {
+                stringRes(R.string.account_orders_no_history_main_text_months, time.value)
+            } else {
+                stringRes(R.string.account_orders_no_history_main_text_years, time.value)
+            }
             _ordersHistory.value = _ordersHistory.value.copy(
                 listOrders = State.Success(
                     createOrdersSections(
@@ -106,7 +114,8 @@ class OrdersHistoryViewModel(
                         }
                     )
                 ),
-                temporality = listTemporality
+                temporality = listTemporality,
+                emptyStateWording = emptyStateWording
             )
         }
     }
@@ -216,5 +225,6 @@ data class OrdersHistoryUIData(
     val ticketEnabled: Boolean = true,
     val listOrders: State<List<OrderItmSegmentUIData>> = loading(),
     val temporality: List<Pair<Int, LabelHolder>> = emptyList(),
-    val temporalityPosSelected: Int = 0
+    val temporalityPosSelected: Int = 0,
+    val emptyStateWording: LabelHolder = stringRes(R.string.account_orders_no_history_main_text)
 )

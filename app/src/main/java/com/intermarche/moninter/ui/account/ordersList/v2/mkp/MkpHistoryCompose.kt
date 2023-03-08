@@ -34,7 +34,7 @@ fun OrdersMkpHistory(
                 EmptyState(
                     titleRes = R.string.account_mkp_orders_no_history_main_text,
                     descRes = R.string.account_orders_no_history_desc,
-                    imageRef = null,
+                    imageRef = R.drawable.ic_orders_history,
                     primaryActionLabelRes = R.string.account_orders_no_history_button,
                     primaryAction = { listener.invoke(OrdersHistoryActions.SeePromos) },
                     modifier = Modifier.background(ItmColors.blueGrey)

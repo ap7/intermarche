@@ -126,6 +126,7 @@ class OrdersHistoryActivity :
                 viewModelItm.temporalityChanged(it.newPos)
             }
             OrdersHistoryActions.SeePromos -> {
+                tagManager.tagGoToPromosFromEmptyOrderHistory()
                 goTo(
                     ShopActivity.createIntent(this, PROMOTION_SHOP_ID, contextType = Type.ACCOUNT)
                 )

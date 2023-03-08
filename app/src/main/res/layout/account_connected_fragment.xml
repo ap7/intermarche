@@ -466,7 +466,8 @@
                         android:padding="@dimen/value_16dp"
                         android:text="@string/account_signout"
                         android:textAlignment="center"
-                        android:textAppearance="@style/AppTheme.TextAppearance.redBold"
+                        android:textAppearance="@style/contentMB"
+                        android:textColor="@color/primary"
                         app:layout_constraintLeft_toLeftOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/account_item_help" />
                 </androidx.constraintlayout.widget.ConstraintLayout>

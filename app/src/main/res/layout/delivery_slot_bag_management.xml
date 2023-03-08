@@ -28,7 +28,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/value_8dp"
             android:text="@string/delivery_slot_moving_for_the_planet_desc"
-            android:textAppearance="@style/AppTheme.TextAppearance"
+            android:textAppearance="@style/contentMR"
+            android:textColor="@color/text_strong"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@+id/delivery_slot_moving_for_the_planet_illustration"
             app:layout_constraintTop_toTopOf="parent" />

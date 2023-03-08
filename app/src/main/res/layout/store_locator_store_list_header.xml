@@ -50,7 +50,7 @@
         android:textColor="@color/white"
         android:layout_marginEnd="8dp"
         android:gravity="center"
-        android:textAppearance="@style/AppTheme.TextAppearanceWhite"
+        android:textAppearance="@style/contentMB"
         tools:text="5"
         android:visibility="invisible"
         tools:visibility="visible" />

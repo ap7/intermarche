@@ -45,7 +45,8 @@
 
         <TextView
             android:id="@+id/loyalty_balance_value"
-            style="@style/AppTheme.TextAppearanceWhite"
+            style="@style/contentMB"
+            android:textColor="@color/white"
             android:layout_width="wrap_content"
             android:layout_height="@dimen/value_56dp"
             android:text="@{model.balance}"

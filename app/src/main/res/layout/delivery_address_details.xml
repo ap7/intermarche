@@ -141,7 +141,8 @@
             android:checked="@={model.isDeliveryInstructionsOn}"
             android:maxLines="2"
             android:text="@string/delivery_address_message_switch"
-            android:textAppearance="@style/AppTheme.TextAppearance"
+            android:textAppearance="@style/contentMR"
+            android:textColor="@color/text_strong"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/delivery_address_message_separator" />

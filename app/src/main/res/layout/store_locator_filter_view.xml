@@ -23,7 +23,7 @@
         android:gravity="center_vertical|start"
         android:paddingStart="@dimen/value_12dp"
         android:text="@string/store_locator_access_mode"
-        android:textAppearance="@style/AppTheme.TextAppearance.Grey.Bold"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall"
         android:textSize="12sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/store_locator_header_top" />
@@ -68,7 +68,7 @@
         android:gravity="center_vertical|start"
         android:paddingStart="@dimen/value_12dp"
         android:text="@string/store_locator_services"
-        android:textAppearance="@style/AppTheme.TextAppearance.Grey.Bold"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall"
         android:textSize="11sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/store_locator_filter_delivery" />

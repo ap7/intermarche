@@ -130,7 +130,8 @@
                 <!-- ORDER STORE -->
 
                 <TextView
-                    style="@style/AppTheme.TextAppearanceWhite"
+                    style="@style/contentMB"
+                    android:textColor="@color/white"
                     backgroundParsedColorRes="@{viewModel.colorBackgroundTop}"
                     drawableStartRes="@{viewModel.whichIconStatus}"
                     android:drawablePadding="@dimen/value_16dp"
@@ -147,7 +148,8 @@
                     tools:ignore="MissingConstraints" />
 
                 <TextView
-                    style="@style/AppTheme.TextAppearanceWhite"
+                    style="@style/contentMB"
+                    android:textColor="@color/white"
                     backgroundParsedColorRes="@{viewModel.colorBackgroundTop}"
                     getDatePrevision="@{viewModel.dateParcelPrevision}"
                     android:id="@+id/order_detail_status2"

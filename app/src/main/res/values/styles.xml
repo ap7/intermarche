@@ -25,12 +25,6 @@
         <item name="android:textColor">@color/grey500</item>
     </style>
 
-
-    <style name="AppTheme.TextAppearance.Reduction">
-        <item name="android:textStyle">bold</item>
-        <item name="android:textColor">@color/positive_color</item>
-    </style>
-
     <style name="AppTheme.TextAppearence.ProductCell.Description" parent="AppTheme">
         <item name="android:textColor">@color/text_black</item>
         <item name="android:fontFamily">@font/opensans</item>
@@ -397,10 +391,6 @@
         <item name="cardElevation">1dp</item>
     </style>
 
-    <style name="AppTheme.TextAppearanceWhite.Legend">
-        <item name="android:textSize">11sp</item>
-    </style>
-
     <style name="AppTheme.Order.Status" parent="">
         <item name="android:layout_width">@dimen/value_96dp</item>
         <item name="android:layout_height">0dp</item>
@@ -409,7 +399,8 @@
         <item name="android:elevation">@dimen/value_4dp</item>
         <item name="android:gravity">center</item>
         <item name="android:maxLines">3</item>
-        <item name="android:textAppearance">@style/AppTheme.TextAppearanceWhite.Legend</item>
+        <item name="android:textAppearance">@style/contentSB</item>
+        <item name="android:textColor">@color/white</item>
     </style>
 
     <style name="AppTheme.Spinner.Underlined" parent="Widget.AppCompat.Spinner.Underlined">
@@ -609,11 +600,6 @@
 
     <style name="AppTheme.Legend.Black">
         <item name="android:textColor">@color/text_black</item>
-    </style>
-
-    <style name="AppTheme.TextAppearance.Subtitle">
-        <item name="android:textColor">@color/grey500</item>
-        <item name="android:textSize">12sp</item>
     </style>
 
     <style name="AppTheme.TextAppearance.Badge">
@@ -859,12 +845,6 @@
         <item name="android:layout_marginEnd">@dimen/value_16dp</item>
         <item name="android:layout_centerVertical">true</item>
         <item name="android:layout_alignParentEnd">true</item>
-    </style>
-
-    <style name="AppTheme.TextAppearance.redBold">
-        <item name="android:textColor">@color/primary</item>
-        <item name="android:fontFamily">@font/opensans</item>
-        <item name="android:textStyle">bold</item>
     </style>
 
     <style name="butterfly_button_style">

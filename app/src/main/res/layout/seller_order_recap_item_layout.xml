@@ -162,7 +162,8 @@
                     <TextView android:text="@string/checkout_footer_voucher" />
 
                     <TextView
-                        style="@style/AppTheme.TextAppearance.Reduction"
+                        style="@style/contentMB"
+                        android:textColor="@color/positive_color"
                         android:gravity="end"
                         android:text="@{model.couponDiscount}"
                         tools:text="-7 €" />
@@ -175,7 +176,8 @@
                     <TextView android:text="@string/checkout_footer_discount" />
 
                     <TextView
-                        style="@style/AppTheme.TextAppearance.Reduction"
+                        style="@style/contentMB"
+                        android:textColor="@color/positive_color"
                         android:gravity="end"
                         android:text="@{model.discount}"
                         tools:text="-5 €" />
@@ -188,7 +190,8 @@
                     <TextView android:text="@string/checkout_footer_cashback" />
 
                     <TextView
-                        style="@style/AppTheme.TextAppearance.Reduction"
+                        style="@style/contentMB"
+                        android:textColor="@color/positive_color"
                         android:gravity="end"
                         android:text="@{model.loyaltyCashback}"
                         tools:text="-8 €" />
@@ -201,7 +204,8 @@
                     <TextView android:text="@string/checkout_footer_savings" />
 
                     <TextView
-                        style="@style/AppTheme.TextAppearance.Reduction"
+                        style="@style/contentMB"
+                        android:textColor="@color/positive_color"
                         android:gravity="end"
                         android:text="@{model.briAmount}"
                         tools:text="-8.00 €" />

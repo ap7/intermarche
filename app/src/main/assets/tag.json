@@ -14972,7 +14972,7 @@
     },
     {
       "name": "Affichage du screen \"Voir mon ticket\", détail du ticket de caisse",
-      "technicalName": "screen_tickets_details",
+      "technicalName": "TicketDetailActivity",
       "value": {
         "type": "screen",
         "params": [

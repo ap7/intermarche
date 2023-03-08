@@ -22,4 +22,9 @@ class ToSWebView(context: Context, attrs: AttributeSet? = null) : WebView(contex
             scrollListener?.onBottomReached()
         }
     }
+
+    fun goToBottom() {
+        pageDown(true)
+        scrollListener?.onBottomReached()
+    }
 }

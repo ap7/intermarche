@@ -11,6 +11,7 @@ import android.webkit.WebViewClient
 import android.widget.LinearLayout
 import android.widget.ProgressBar
 import androidx.fragment.app.Fragment
+import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.layout
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -27,6 +28,7 @@ abstract class BaseTosFragment<T : TosViewModel> : Fragment() {
     private val webView by bindView<ToSWebView>(R.id.loyalty_tos_webview)
     private val errorLayout by bindView<LinearLayout>(R.id.loyalty_tos_error_layout)
     private val loader by bindView<ProgressBar>(R.id.loyalty_tos_loader)
+    private val fabScroll by bindView<FloatingActionButton>(R.id.fab_scroll)
 
     abstract val viewModel: T
     private val compositeDisposable = CompositeDisposable()
@@ -70,6 +72,7 @@ abstract class BaseTosFragment<T : TosViewModel> : Fragment() {
         webView.settings.javaScriptEnabled = true
         loadTermsOfUse()
         errorLayout.setOnClickListener { loadTermsOfUse() }
+        fabScroll.setOnClickListener { webView.goToBottom() }
     }
 
     private fun loadTermsOfUse() {

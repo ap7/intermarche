@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
+import com.intermarche.moninter.domain.cart.ShoppingCartsUseCase
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.domain.checkout.isNull
@@ -39,6 +40,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
+@Suppress("LongParameterList")
 class CheckoutConflictViewModel(
     private val shoppingCart: ShoppingCart,
     private val androidResources: AndroidResources,
@@ -47,6 +49,7 @@ class CheckoutConflictViewModel(
     tagContext: TagContext,
     private val conflict: CheckoutConflicts,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
+    private val shoppingCartsUseCase: ShoppingCartsUseCase,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext), LifecycleObserver {
 
@@ -97,16 +100,8 @@ class CheckoutConflictViewModel(
         } else {
             unavailableProductsList.value = productsList
 
-            val balance = shoppingCart.getTotalCartsPrice()
-            val savings = shoppingCart.lastGlobalCartValorisation?.totalDiscount ?: 0.0
-
             _state.update {
-                it.copy(
-                    itemsCount = shoppingCart.getTotalItemsCount(),
-                    balance = balance,
-                    savings = - savings,
-                    total = balance + savings
-                )
+                it.copyTotalCommand(shoppingCartsUseCase.getTotalCommand(null))
             }
         }
     }
@@ -186,6 +181,7 @@ class CheckoutConflictViewModelFactory(
     private val shoppingCart: ShoppingCart,
     private val resources: AndroidResources,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
+    private val shoppingCartsUseCase: ShoppingCartsUseCase,
     private val locale: Locale = countryLocale
 ) {
 
@@ -200,7 +196,8 @@ class CheckoutConflictViewModelFactory(
         deliveries = deliveries,
         conflict = conflicts,
         tagContext = tagContext,
-        quantityUpdateUseCase = quantityUpdateUseCase
+        quantityUpdateUseCase = quantityUpdateUseCase,
+        shoppingCartsUseCase = shoppingCartsUseCase
     )
 }
 

@@ -23,6 +23,8 @@ interface UserShoppingCartRepository {
      */
     val changes: PublishSubject<Optional<SynchronizedItems>>
 
+    val carts: SynchronizedItems.FilledSynchronizedItems?
+
     /**
      * Get the current contents of the snapshot (the contents of the basket that are currently
      * synchronized with server.

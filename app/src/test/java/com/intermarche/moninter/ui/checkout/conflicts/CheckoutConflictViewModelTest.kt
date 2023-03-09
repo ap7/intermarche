@@ -5,6 +5,7 @@ import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.cart.ShoppingCartsUseCase
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.deliveries.deliveriesFixtures
@@ -28,6 +29,8 @@ class CheckoutConflictViewModelTest {
     @Mock lateinit var shoppingCart: ShoppingCart
     @Mock
     private lateinit var quantityUpdateUseCase: QuantityUpdateUseCase
+    @Mock
+    private lateinit var shoppingCartsUseCase: ShoppingCartsUseCase
     private lateinit var resources: AndroidResources
     private val locale = Locale.FRANCE
 
@@ -51,7 +54,8 @@ class CheckoutConflictViewModelTest {
             shoppingCart, resources, locale, deliveries,
             tagContext = mock(),
             conflict = checkoutConflicts,
-            quantityUpdateUseCase = quantityUpdateUseCase
+            quantityUpdateUseCase = quantityUpdateUseCase,
+            shoppingCartsUseCase = shoppingCartsUseCase
         )
     }
 

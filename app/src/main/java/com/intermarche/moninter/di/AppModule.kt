@@ -1601,12 +1601,14 @@ class AppModule(private val application: Application) {
         shoppingCart: ShoppingCart,
         resources: AndroidResources,
         quantityUpdateUseCase: QuantityUpdateUseCase,
+        shoppingCartsUseCase: ShoppingCartsUseCase,
         locale: Locale
     ): CheckoutConflictViewModelFactory {
         return CheckoutConflictViewModelFactory(
             shoppingCart = shoppingCart,
             resources = resources,
             quantityUpdateUseCase = quantityUpdateUseCase,
+            shoppingCartsUseCase = shoppingCartsUseCase,
             locale = locale
         )
     }

@@ -255,7 +255,7 @@ class ShoppingCartActivity :
 
     private val checkoutConflictLauncher =
         registerForActivityResult(CheckoutConflictActivity.ResultContract()) { forceSync ->
-            forceSync?.let { viewModel.validate(it) }
+            viewModel.onCheckoutConflictResult(forceSync)
         }
 
     private val offlineScreenActivityResultLauncher =

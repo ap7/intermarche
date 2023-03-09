@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.cart
 
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.checkout.TotalCommand
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -65,6 +66,19 @@ class ShoppingCartsUseCase(
         return cartsSyncerJobsRepository.runSync(valuationNeeded = true).mapCatching { filledCart ->
             sortItems(filledCart) to productCategoryRepository.observeUniverses().awaitFirst()
         }
+    }
+
+    fun getTotalCommand(carts: SynchronizedItems.FilledSynchronizedItems?): TotalCommand {
+        return (carts ?: shoppingCartRepository.carts)?.let { filledCart ->
+            val balance = filledCart.amount
+            val savings = filledCart.carts?.sumOf { it.valorization?.totalDiscount ?: 0.0 } ?: 0.0
+            TotalCommand(
+                balance = balance,
+                itemsCount = filledCart.itemsCount,
+                total = balance + savings,
+                savings = - savings,
+            )
+        } ?: TotalCommand()
     }
 
     private fun sortItems(

@@ -272,9 +272,6 @@ class ShoppingCartViewModel(
             )
         } ?: emptyList()
 
-        val balance = filledCart.amount
-        val savings = filledCart.carts?.sumOf { it.valorization?.totalDiscount ?: 0.0 } ?: 0.0
-
         _state.update { s ->
             s.copy(
                 exceededItems = shoppingCartsUseCase.popExceededQuantities().ifEmpty {
@@ -297,13 +294,9 @@ class ShoppingCartViewModel(
                         }
                     }
                 ) else null,
-                footerUiState = s.footerUiState.copy(
-                    itemsCount = filledCart.itemsCount,
-                    balance = balance,
-                    savings = -savings,
-                    total = balance + savings,
-                    isLoading = false
-                ),
+                footerUiState = s.footerUiState
+                    .copyTotalCommand(shoppingCartsUseCase.getTotalCommand(carts = filledCart))
+                    .copy(isLoading = false),
                 cartsCount = filledCart.carts?.size ?: 0,
                 stockChangedItems = shoppingCartsUseCase.getStockChangedItems()
                     .ifEmpty { s.stockChangedItems },
@@ -646,6 +639,12 @@ class ShoppingCartViewModel(
     }
 
     private val hasItmCart get() = state.value.carts.any { it.sellerId == ITM_SELLER_ID }
+
+    fun onCheckoutConflictResult(forceSync: Boolean?) {
+        forceSync?.let { validate(it) } ?: run {
+            deliveries = null
+        }
+    }
 
     fun signOut() = userSession.signOut()
 

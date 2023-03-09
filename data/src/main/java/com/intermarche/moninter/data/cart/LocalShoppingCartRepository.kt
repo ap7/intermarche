@@ -80,6 +80,9 @@ class LocalShoppingCartRepository(
     private var lastStateOfUser = isUserConnectedInit
     private var firstInit = true
 
+    override var carts: FilledSynchronizedItems? = null
+        private set
+
     /**
      * Subscribe to this observable to be notified when data changed
      */
@@ -752,6 +755,7 @@ class LocalShoppingCartRepository(
                 cartId = cartId,
                 isPresentAlcoholProduct = synchronizedItems.isPresentAlcoholProduct
             ).andThen(reloadDataCompletable(true, synchronizedItems)).await()
+            carts = synchronizedItems
             onChange.onNext(some(synchronizedItems))
         }
     }

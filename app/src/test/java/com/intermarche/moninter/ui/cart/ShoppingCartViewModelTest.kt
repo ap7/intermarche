@@ -20,6 +20,7 @@ import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCartsUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
+import com.intermarche.moninter.domain.checkout.TotalCommand
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
@@ -149,6 +150,7 @@ class ShoppingCartViewModelTest {
             consentManager = mock(),
             checkoutAuthenticationUseCase = mock()
         )
+        given(shoppingCartsUseCase.getTotalCommand(any())).willReturn(TotalCommand())
     }
 
     @Test

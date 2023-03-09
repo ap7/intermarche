@@ -7,8 +7,8 @@ import androidx.activity.result.contract.ActivityResultContract
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
-import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_INCOMPLETE_ACCOUNT_FLOW
 import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_STORE
+import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_STORE_LOC_FLOW_TYPE
 import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_STORE_TYPE
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.utils.intentFor
@@ -24,7 +24,7 @@ class StoreLocatorActivityResultContract :
         return if (FeatureFlippingConfig.isStoreLocatorEnabled()) {
             context.intentFor<StoreLocatorActivityV2>().apply {
                 putExtra(EXTRA_STORE_TYPE, input.storeType)
-                putExtra(EXTRA_INCOMPLETE_ACCOUNT_FLOW, input.isAccountIncompleteFlow)
+                putExtra(EXTRA_STORE_LOC_FLOW_TYPE, input.flowType)
             }
         } else {
             context.intentFor<StoreLocatorActivity>().apply {
@@ -40,5 +40,5 @@ class StoreLocatorActivityResultContract :
 @Keep
 class StoreLocatorLauncherParams(
     val storeType: StoreType,
-    val isAccountIncompleteFlow: Boolean = false
+    val flowType: StoreLocFlowType = StoreLocFlowType.USUAL_FLOW
 )

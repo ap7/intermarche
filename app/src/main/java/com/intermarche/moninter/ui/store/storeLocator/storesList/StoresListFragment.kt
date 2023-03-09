@@ -36,7 +36,7 @@ class StoresListFragment :
     @Inject
     lateinit var searchDelegateFactory: StoreSearchDelegateFactoryProvider
     private val searchDelegate: SearchStoreDelegate by activityViewModels<SearchStoreDelegateImpl> {
-        searchDelegateFactory.create(args.isIncompleteAccountFlow)
+        searchDelegateFactory.create(args.flowType)
     }
 
     @Inject
@@ -116,7 +116,9 @@ class StoresListFragment :
                         currentSearchState = searchDelegate.currentUserSearch(),
                         currentFiltersState = searchDelegate.currentFilters(),
                         userHasLocalStore = searchDelegate.userHasLocalStore(),
-                        isAccountIncompleteFlow = searchDelegate.isSocialAccountCompletionFlow(),
+                        showAccountCreationSection =
+                        searchDelegate.isSocialAccountCompletionFlow() ||
+                            searchDelegate.isAccountCreationFlow(),
                         storesListActions = storesListActionListener,
                         onBackPressed = {
                             if (searchDelegate.isSocialAccountCompletionFlow()) {
@@ -128,7 +130,7 @@ class StoresListFragment :
                                 .navigate(
                                     StoresListFragmentDirections.goToAddressSearch(
                                         args.storeType,
-                                        isIncompleteAccountFlow = args.isIncompleteAccountFlow
+                                        flowType = args.flowType
                                     )
                                 )
                         },
@@ -144,7 +146,7 @@ class StoresListFragment :
                             findNavController().navigate(
                                 StoresListFragmentDirections.goToSearchMapResult(
                                     args.storeType,
-                                    isIncompleteAccountFlow = args.isIncompleteAccountFlow
+                                    flowType = args.flowType
                                 )
                             )
                         }

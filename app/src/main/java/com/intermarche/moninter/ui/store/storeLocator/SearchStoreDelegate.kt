@@ -62,6 +62,7 @@ interface SearchStoreDelegate {
 
     fun userHasLocalStore(): StateFlow<Boolean>
     fun isSocialAccountCompletionFlow(): Boolean
+    fun isAccountCreationFlow(): Boolean
 }
 
 class SearchStoreDelegateImpl(
@@ -69,7 +70,7 @@ class SearchStoreDelegateImpl(
     private val searchStoresUseCase: SearchStoresUseCase,
     private val changeStoreManager: ChangeStoreManager,
     private val savedStateHandle: SavedStateHandle,
-    private val isIncompleteAccountFlow: Boolean,
+    private val flowType: StoreLocFlowType,
     @BackgroundDispatcher val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel(), SearchStoreDelegate {
 
@@ -126,7 +127,11 @@ class SearchStoreDelegateImpl(
 
     override fun userHasLocalStore(): StateFlow<Boolean> = _userHasLocalStore
 
-    override fun isSocialAccountCompletionFlow(): Boolean = isIncompleteAccountFlow
+    override fun isSocialAccountCompletionFlow(): Boolean =
+        flowType == StoreLocFlowType.SOCIAL_ACCOUNT_INCOMPLETE
+
+    override fun isAccountCreationFlow(): Boolean =
+        flowType == StoreLocFlowType.ACCOUNT_CREATION
 
     override fun searchStores(position: LatLon, zipCode: String, city: String) {
         executeStoreSearch(
@@ -384,8 +389,7 @@ class SearchStoreDelegateImpl(
 
 @AssistedFactory
 interface StoreSearchDelegateFactoryProvider {
-    fun create(isIncompleteAccountFlow: Boolean = false):
-        StoreSearchDelegateFactory
+    fun create(flowType: StoreLocFlowType? = null): StoreSearchDelegateFactory
 }
 
 @Suppress("UNCHECKED_CAST")
@@ -393,7 +397,7 @@ class StoreSearchDelegateFactory @AssistedInject constructor(
     private val geoLocationUsesCase: GeoLocationUsesCase,
     private val searchStoresUseCase: SearchStoresUseCase,
     private val changeStoreManager: ChangeStoreManager,
-    @Assisted private val isIncompleteAccountFlow: Boolean
+    @Assisted private val flowType: StoreLocFlowType
 ) : AbstractSavedStateViewModelFactory() {
     override fun <T : ViewModel?> create(
         key: String,
@@ -405,7 +409,7 @@ class StoreSearchDelegateFactory @AssistedInject constructor(
             searchStoresUseCase,
             changeStoreManager,
             handle,
-            isIncompleteAccountFlow
+            flowType
         ) as T
     }
 }

@@ -15,6 +15,7 @@ import com.intermarche.moninter.ui.account.signup.SignUpTypeActivity
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.store.data.StoreType
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocFlowType
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
 import com.intermarche.moninter.utils.goTo
@@ -95,7 +96,10 @@ class SocialAccountCompletionActivity : BaseActivity(R.layout.generic_compose_vi
                             goTo(
                                 StoreLocatorActivityResultContract().createIntent(
                                     this@SocialAccountCompletionActivity,
-                                    StoreLocatorLauncherParams(StoreType.DRIVE, true)
+                                    StoreLocatorLauncherParams(
+                                        StoreType.DRIVE,
+                                        flowType = StoreLocFlowType.SOCIAL_ACCOUNT_INCOMPLETE
+                                    )
                                 )
                             )
                         }

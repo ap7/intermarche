@@ -40,7 +40,7 @@ class StoresMapFragment :
     @Inject
     lateinit var searchDelegateFactory: StoreSearchDelegateFactoryProvider
     private val searchDelegate: SearchStoreDelegate by activityViewModels<SearchStoreDelegateImpl> {
-        searchDelegateFactory.create(args.isIncompleteAccountFlow)
+        searchDelegateFactory.create(args.flowType)
     }
 
     @Inject
@@ -122,7 +122,9 @@ class StoresMapFragment :
                         currentSearchState = viewModel.currentUserSearch(),
                         currentFiltersState = viewModel.currentFilters(),
                         userHasLocalStore = viewModel.userHasLocalStore(),
-                        isAccountIncompleteFlow = searchDelegate.isSocialAccountCompletionFlow(),
+                        showAccountCreationSection =
+                        searchDelegate.isSocialAccountCompletionFlow() ||
+                            searchDelegate.isAccountCreationFlow(),
                         actions = storesListActionListener,
                         onBackPressed = {
                             if (searchDelegate.isSocialAccountCompletionFlow()) {
@@ -134,7 +136,7 @@ class StoresMapFragment :
                                 .navigate(
                                     goToAddressSearch(
                                         storeType = args.storeType,
-                                        isIncompleteAccountFlow = args.isIncompleteAccountFlow,
+                                        flowType = args.flowType,
                                         goToMap = true
                                     )
                                 )
@@ -151,7 +153,7 @@ class StoresMapFragment :
                             findNavController().navigate(
                                 goToSearchResult(
                                     storeType = args.storeType,
-                                    isIncompleteAccountFlow = args.isIncompleteAccountFlow
+                                    flowType = args.flowType
                                 )
                             )
                         },

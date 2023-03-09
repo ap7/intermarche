@@ -265,10 +265,12 @@ class ShoppingCartActivity :
                     viewModel.checkCartAndStoreAfterSignIn()
                 }
                 RESULT_CANCELED -> {
-                    displaySnackbar(
-                        messageRes = R.string.signin_email_error_dialog_unknown_msg,
-                        duration = Snackbar.LENGTH_LONG
-                    )
+                    if (it.data?.hasExtra(OfflineScreenActivity.LOGIN_FAILURE_KEY) == true) {
+                        displaySnackbar(
+                            messageRes = R.string.signin_email_error_dialog_unknown_msg,
+                            duration = Snackbar.LENGTH_LONG
+                        )
+                    }
                 }
                 else -> Unit
             }

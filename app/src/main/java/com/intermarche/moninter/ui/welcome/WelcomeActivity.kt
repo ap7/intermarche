@@ -10,6 +10,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActivity
+import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActivity.Companion.LOGIN_FAILURE_KEY
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.shared.entities.parcelable
 import com.intermarche.moninter.ui.splash.view.LoginProvider
@@ -52,7 +53,9 @@ class WelcomeActivity :
                     } ?: onSignInSuccess(LoginProvider.ITM)
                 }
                 RESULT_CANCELED -> {
-                    onSignInFailure()
+                    if (it.data?.hasExtra(LOGIN_FAILURE_KEY) == true) {
+                        onSignInFailure()
+                    }
                 }
                 else -> Unit
             }

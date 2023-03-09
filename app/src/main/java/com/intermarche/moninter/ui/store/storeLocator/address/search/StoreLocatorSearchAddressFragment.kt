@@ -50,7 +50,7 @@ class StoreLocatorSearchAddressFragment :
     lateinit var searchDelegateFactory: StoreSearchDelegateFactoryProvider
 
     private val searchDelegate: SearchStoreDelegate by activityViewModels<SearchStoreDelegateImpl> {
-        searchDelegateFactory.create(args.isIncompleteAccountFlow)
+        searchDelegateFactory.create(args.flowType)
     }
 
     @Inject
@@ -94,7 +94,9 @@ class StoreLocatorSearchAddressFragment :
                             .background(ItmColors.blueGrey)
                             .fillMaxSize()
                     ) {
-                        if (searchDelegate.isSocialAccountCompletionFlow()) {
+                        if (searchDelegate.isSocialAccountCompletionFlow() ||
+                            searchDelegate.isAccountCreationFlow()
+                        ) {
                             AccountCreationInformationCompose()
                         }
                         val uiState = viewModel.addressSearchState.collectAsState()
@@ -159,13 +161,13 @@ class StoreLocatorSearchAddressFragment :
             StoreLocatorSearchAddressFragmentDirections
                 .goToSearchMapResult(
                     storeType = args.storeType,
-                    isIncompleteAccountFlow = args.isIncompleteAccountFlow
+                    flowType = args.flowType
                 )
         } else {
             StoreLocatorSearchAddressFragmentDirections
                 .goToSearchResult(
                     storeType = args.storeType,
-                    isIncompleteAccountFlow = args.isIncompleteAccountFlow
+                    flowType = args.flowType
                 )
         }
         findNavController().navigate(directions)

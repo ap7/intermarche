@@ -15,6 +15,7 @@ import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegate
 import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegateImpl
 import com.intermarche.moninter.ui.account.signup.SignUpTypeActivity
 import com.intermarche.moninter.ui.loadingDialog
+import com.intermarche.moninter.ui.shared.entities.serializable
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.SaveStoreITMCartNotEmptyException
 import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant
@@ -27,6 +28,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 import kotlinx.coroutines.launch
+import proguard.annotation.Keep
 import timber.log.Timber
 
 class StoreLocatorActivityV2 :
@@ -39,9 +41,8 @@ class StoreLocatorActivityV2 :
     lateinit var searchDelegateFactory: StoreSearchDelegateFactoryProvider
     private val searchDelegate: SearchStoreDelegate by viewModels<SearchStoreDelegateImpl> {
         searchDelegateFactory.create(
-            intent.getBooleanExtra(
-                StoreLocatorNavConstant.EXTRA_INCOMPLETE_ACCOUNT_FLOW,
-                false
+            intent.serializable(
+                StoreLocatorNavConstant.EXTRA_STORE_LOC_FLOW_TYPE
             )
         )
     }
@@ -60,7 +61,7 @@ class StoreLocatorActivityV2 :
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        storeType = intent.getSerializableExtra(EXTRA_STORE_TYPE) as StoreType
+        storeType = intent.serializable<StoreType>(EXTRA_STORE_TYPE) as StoreType
         navHostFragment.navController
             .setGraph(R.navigation.store_locator_nav_graph, intent.extras)
         if (searchDelegate.isSocialAccountCompletionFlow()) {
@@ -153,4 +154,9 @@ class StoreLocatorActivityV2 :
             finish()
         }
     }
+}
+
+@Keep
+enum class StoreLocFlowType {
+    SOCIAL_ACCOUNT_INCOMPLETE, ACCOUNT_CREATION, USUAL_FLOW
 }

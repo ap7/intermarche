@@ -4,18 +4,26 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
+import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.FragmentActivity
+import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpCredentialsActivity
 import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.ui.splash.view.SignInDialog
+import com.intermarche.moninter.ui.store.data.StoreType
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocFlowType
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
+import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 class OfflineScreenActivity :
     BaseActivity(R.layout.generic_activity_nocart_compose),
@@ -24,8 +32,23 @@ class OfflineScreenActivity :
 
     companion object {
         const val LOGIN_PROVIDER_KEY = "LOGIN_PROVIDER_KEY"
+        const val LOGIN_FAILURE_KEY = "LOGIN_FAILURE_KEY"
         fun createIntent(source: Activity) = source.intentFor<OfflineScreenActivity>()
     }
+
+    private val storeLocLauncher = registerForActivityResult(StoreLocatorActivityResultContract()) {
+        it?.let {
+            handleActions(
+                this@OfflineScreenActivity,
+                OfflineScreenActions.CreateAccount,
+                isFreshVisitor = true
+            )
+        }
+    }
+
+    @Inject
+    lateinit var factory: OfflineScreenViewModelFactory
+    private val viewModel by viewModels<OfflineScreenViewModel> { factory }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,8 +56,20 @@ class OfflineScreenActivity :
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         findViewById<ComposeView>(R.id.generic_compose_view).apply {
             setContent {
-                OfflineScreenCompose(onUserAction = {
-                    handleActions(this@OfflineScreenActivity, it)
+                OfflineScreenCompose(onUserAction = { action ->
+                    if (action is OfflineScreenActions.CreateAccount) {
+                        lifecycleScope.launch {
+                            val isFreshVisitor = viewModel.isFreshVisitor()
+                            if (isFreshVisitor) {
+                                storeLocLauncher.launch(
+                                    StoreLocatorLauncherParams(
+                                        StoreType.DRIVE,
+                                        flowType = StoreLocFlowType.ACCOUNT_CREATION
+                                    )
+                                )
+                            } else handleActions(this@OfflineScreenActivity, action)
+                        }
+                    } else handleActions(this@OfflineScreenActivity, action)
                 })
             }
         }
@@ -56,7 +91,12 @@ class OfflineScreenActivity :
     }
 
     override fun onSignInFailure() {
-        setResult(RESULT_CANCELED)
+        setResult(
+            RESULT_CANCELED,
+            Intent().putExtra(
+                LOGIN_FAILURE_KEY, LOGIN_FAILURE_KEY
+            )
+        )
         finish()
     }
 }
@@ -65,7 +105,8 @@ interface OfflineScreenActionDelegate {
     fun handleActions(
         activity: FragmentActivity,
         offlineScreenAction: OfflineScreenActions,
-        isFromCart: Boolean = false
+        isFromCart: Boolean = false,
+        isFreshVisitor: Boolean = false
     )
 }
 
@@ -73,7 +114,8 @@ class OfflineScreenActionDelegateImpl : OfflineScreenActionDelegate {
     override fun handleActions(
         activity: FragmentActivity,
         offlineScreenAction: OfflineScreenActions,
-        isFromCart: Boolean
+        isFromCart: Boolean,
+        isFreshVisitor: Boolean
     ) {
         when (offlineScreenAction) {
             OfflineScreenActions.ConnectWithEmail -> {
@@ -89,7 +131,8 @@ class OfflineScreenActionDelegateImpl : OfflineScreenActionDelegate {
                     )
                 } else activity.goTo(
                     SignUpCredentialsActivity.createIntent(
-                        activity
+                        activity,
+                        isFirstStartup = isFreshVisitor
                     )
                 )
             }

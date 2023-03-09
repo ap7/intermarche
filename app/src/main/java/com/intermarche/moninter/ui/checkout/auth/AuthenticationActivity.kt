@@ -13,14 +13,11 @@ import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActionDelegate
 import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActionDelegateImpl
-import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActions
-import com.intermarche.moninter.ui.account.management.offline.OfflineScreenCompose
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpCredentialsActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.shared.entities.parcelable
@@ -105,30 +102,17 @@ class AuthenticationActivity :
     // ================================================
 
     private fun initViews() {
-        if (FeatureFlippingConfig.isSocialLoginEnabled()) {
-            composeContainer.show()
-            legacyContainer.go()
-            composeContainer.setContent {
-                OfflineScreenCompose(onUserAction = {
-                    handleActions(this, it, isFromCart = true)
-                    if (it is OfflineScreenActions.CreateAccount) {
-                        finish()
-                    }
-                })
-            }
-        } else {
-            legacyContainer.show()
-            composeContainer.go()
-            signUpDescription.setText(R.string.checkout_authentication_sign_up_description)
-            signInButton.setOnClickListener {
-                launchSignInFragment()
-            }
-            signUpButton.setOnClickListener {
-                goTo(CheckoutSignUpCredentialsActivity.createIntent(this))
-                finish()
-            }
-            goToHelpButton.setOnClickListener { goTo(AccountHelpActivity.createIntent(this, true)) }
+        legacyContainer.show()
+        composeContainer.go()
+        signUpDescription.setText(R.string.checkout_authentication_sign_up_description)
+        signInButton.setOnClickListener {
+            launchSignInFragment()
         }
+        signUpButton.setOnClickListener {
+            goTo(CheckoutSignUpCredentialsActivity.createIntent(this))
+            finish()
+        }
+        goToHelpButton.setOnClickListener { goTo(AccountHelpActivity.createIntent(this, true)) }
     }
 
     private fun checkForStoreAndCartUpdates() {

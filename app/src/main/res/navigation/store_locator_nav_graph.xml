@@ -11,9 +11,8 @@
             android:name="storeType"
             app:argType="com.intermarche.moninter.ui.store.data.StoreType" />
         <argument
-            android:name="isIncompleteAccountFlow"
-            app:argType="boolean"
-            android:defaultValue="false" />
+            android:name="flowType"
+            app:argType="com.intermarche.moninter.ui.store.storeLocator.StoreLocFlowType" />
         <argument
             android:name="goToMap"
             app:argType="boolean"
@@ -39,9 +38,8 @@
             android:name="storeType"
             app:argType="com.intermarche.moninter.ui.store.data.StoreType" />
         <argument
-            android:name="isIncompleteAccountFlow"
-            app:argType="boolean"
-            android:defaultValue="false" />
+            android:name="flowType"
+            app:argType="com.intermarche.moninter.ui.store.storeLocator.StoreLocFlowType" />
         <action
             android:id="@+id/go_to_address_search"
             app:destination="@+id/store_locator_address_search_fragment"
@@ -64,9 +62,8 @@
             android:name="storeType"
             app:argType="com.intermarche.moninter.ui.store.data.StoreType" />
         <argument
-            android:name="isIncompleteAccountFlow"
-            app:argType="boolean"
-            android:defaultValue="false" />
+            android:name="flowType"
+            app:argType="com.intermarche.moninter.ui.store.storeLocator.StoreLocFlowType" />
         <action
             android:id="@+id/go_to_address_search"
             app:destination="@+id/store_locator_address_search_fragment"

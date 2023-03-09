@@ -200,6 +200,7 @@ import com.intermarche.moninter.ui.account.management.address.EditShippingAddres
 import com.intermarche.moninter.ui.account.management.deletion.AccountDeletionViewModelFactory
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesViewModelFactory
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
+import com.intermarche.moninter.ui.account.management.offline.OfflineScreenViewModelFactory
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModelFactory
 import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterViewModelFactory
 import com.intermarche.moninter.ui.account.management.smartconso.form.ConsoMieuxPrefsViewModelFactory
@@ -2220,4 +2221,9 @@ class AppModule(private val application: Application) {
     ): SocialAccountCompletionViewModelFactory = SocialAccountCompletionViewModelFactory(
         manageIncompleteAccountUseCase
     )
+
+    @Provides
+    fun provideOfflineScreenViewModelFactory(
+        isFreshVisitorUseCase: IsFreshVisitorUseCase
+    ): OfflineScreenViewModelFactory = OfflineScreenViewModelFactory(isFreshVisitorUseCase)
 }

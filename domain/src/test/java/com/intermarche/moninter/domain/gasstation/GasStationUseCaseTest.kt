@@ -59,7 +59,7 @@ class GasStationUseCaseTest {
         FeatureFlippingLocal.init(sharedPreferences)
         given(
             sharedPreferences.getBoolean(
-                eq(FeatureFlippingConfig.getFicheCarburantId()),
+                eq(FeatureFlippingConfig.getGasStationId()),
                 any()
             )
         ).willReturn(true)
@@ -72,7 +72,7 @@ class GasStationUseCaseTest {
         // Given
         given(
             sharedPreferences.getBoolean(
-                eq(FeatureFlippingConfig.getFicheCarburantId()),
+                eq(FeatureFlippingConfig.getGasStationId()),
                 any()
             )
         ).willReturn(false)

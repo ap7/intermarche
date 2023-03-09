@@ -64,7 +64,7 @@
                 android:layout_marginTop="@dimen/value_8dp"
                 android:gravity="start"
                 android:paddingBottom="@dimen/value_4dp"
-                android:text="@{@string/store_detail_gas(model.updateDate)}"
+                textUrlSpan="@{@string/store_detail_gas(model.updateDate)}"
                 android:textColor="@color/grey400"/>
 
         </LinearLayout>

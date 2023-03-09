@@ -57,7 +57,7 @@ class GasStationViewModelTest {
 
         given(
             sharedPreferences.getBoolean(
-                eq(FeatureFlippingConfig.getFicheCarburantId()),
+                eq(FeatureFlippingConfig.getGasStationId()),
                 any()
             )
         ).willReturn(true)

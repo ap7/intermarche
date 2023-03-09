@@ -15,7 +15,7 @@ object HomeCustomisation {
         val mutableList = mutableListOf<KeyHomeItems>()
         mutableList.add(PROMO_SHOPS)
         mutableList.add(GALLERIES)
-        if (FeatureFlippingConfig.isFicheCarburantEnabled()) {
+        if (FeatureFlippingConfig.isGasStationEnabled()) {
             mutableList.add(GAS_PRICES)
         }
         mutableList.add(SHOPANIMATION)

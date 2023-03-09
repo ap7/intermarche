@@ -121,8 +121,8 @@
       "isEnabled": true
     },
     {
-      "id": "fiche_carburant",
-      "name": "Fiche carburant",
+      "id": "gas_station",
+      "name": "Gas station",
       "description": "",
       "isEnabled": true
     },

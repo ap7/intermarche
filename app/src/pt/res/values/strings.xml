@@ -561,7 +561,7 @@
     <string name="home_deeplink_title">Página inicial</string>
     <string name="home_gas_prices_title">Preço dos combustíveis</string>
     <string name="home_gas_prices_open_247">24h por dia - 7 dias por semana</string>
-    <string name="home_gas_prices">T_*Prix indicatifs, non contractuels. Seuls les prix affichés à la pompe font foi. Source : http://prix-carburants.gouv.fr, le %s</string>
+    <string name="home_gas_prices">T_*Prix des carburants mis a jour le %s. Source : &lt;a href="https://www.prix-carburants.gouv.fr">prix-carburants.gouv.fr&lt;/a></string>
     <string name="home_gas_price_name_E10">E10</string>
     <string name="home_gas_price_name_SP98">SP98</string>
     <string name="home_gas_price_name_SP95">SP95</string>
@@ -1385,7 +1385,7 @@
     <string name="store_detail_exceptional_closing_title">Fechado excecionalmente</string>
     <string name="store_detail_gas_station">Posto de combustível</string>
     <string name="store_detail_gas_title">Combustíveis</string>
-    <string name="store_detail_gas">T_*Prix indicatifs, non contractuels. Seuls les prix affichés à la pompe font foi. Source : http://prix-carburants.gouv.fr, le %s</string>
+    <string name="store_detail_gas">T_*Prix des carburants mis a jour le %s. Source : &lt;a href="https://www.prix-carburants.gouv.fr">prix-carburants.gouv.fr&lt;/a></string>
     <string name="store_detail_gas_prices_error_desc">Não estamos a conseguir ligar-nos ao serviço do governo para mostrar o preço do combustível.</string>
     <string name="store_detail_gas_open_24_7"><![CDATA[<font color="#56A559"><b>Aberto</font> 24h por dia e 7 dias por semana</b>]]></string>
     <string name="store_detail_feedback">Quero dar a minha opinião</string>

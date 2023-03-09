@@ -84,7 +84,7 @@
                 android:layout_marginBottom="@dimen/value_16dp"
                 android:paddingStart="@dimen/value_16dp"
                 android:paddingEnd="@dimen/value_16dp"
-                android:text="@{@string/home_gas_prices(model.updateDate)}"
+                textUrlSpan="@{@string/home_gas_prices(model.updateDate)}"
                 android:textColor="@{model.textColor}"
                 app:layout_constraintBottom_toBottomOf="parent"/>
 

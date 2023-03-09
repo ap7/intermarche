@@ -15,7 +15,7 @@ class GasStationUseCase(
 ) {
 
     fun isPresent(store: Store): Boolean {
-        return FeatureFlippingConfig.isFicheCarburantEnabled() &&
+        return FeatureFlippingConfig.isGasStationEnabled() &&
             store.containsGasStationServices()
     }
 

@@ -2335,6 +2335,14 @@
     <string name="marketplace_state_refurbished_good_description">Designa os produtos que apresentam leves arranhões nas partes frontal e traseira. Equivale ao Grade B ou "Silver".</string>
     <string name="marketplace_state_refurbished_fair_title">Recondicionado - Estado funcional</string>
     <string name="marketplace_state_refurbished_fair_description">Designa os produtos que apresentam sinais de desgaste evidentes, entre os quais pequenas lascas de tinta e arranhões visíveis. Equivale ao Grade C ou "Bronze/Stallone".</string>
+    <string name="market_place_state_product">T_État:</string>
+    <string name="market_place_state_new_product_state">T_Neuf</string>
+    <string name="marketplace_state_reconditioned_correct_condition">T_Reconditionné - Etat correct</string>
+    <string name="marketplace_state_used_as_new_condition">T_Occasion - Comme neuf</string>
+    <string name="marketplace_state_used_very_good_condition">T_Occasion - Très bon état</string>
+    <string name="marketplace_state_used_as_new_explanation">T_Désigne un produit qui fonctionne parfaitement compte tenu d\'une utilisation très limitée.</string>
+    <string name="marketplace_state_used_very_good_explanation">T_Désigne un produit qui fonctionne très bien mais qui peut présenter de légers signes d\'usure.</string>
+    <string name="marketplace_state_used_good_explanation">T_Désigne un produit qui fonctionne correctement malgré des signes d\'usure.</string>
 
     <string name="states_popup_title">Guia sobre os estados</string>
     <string name="about_seller_title">Sobre o vendedor parceiro</string>

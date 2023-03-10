@@ -47,6 +47,7 @@ import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Pictogram
 import com.intermarche.moninter.domain.product.Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER
+import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.QualityLabel
 import com.intermarche.moninter.domain.product.ScoreLevelsRepository
 import com.intermarche.moninter.domain.product.Seller
@@ -88,6 +89,8 @@ import com.intermarche.moninter.ui.product.ProductInfoUnavailableType.PRODUCT_NO
 import com.intermarche.moninter.ui.product.ProductInfoUnavailableType.PRODUCT_STOCK_ZERO
 import com.intermarche.moninter.ui.product.ScoreInnitViewModel
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROSPECTUS
+import com.intermarche.moninter.ui.product.details.stateproduct.StateProductUIData
+import com.intermarche.moninter.ui.product.details.stateproduct.mapStateProductUIData
 import com.intermarche.moninter.ui.product.productInfoUnavailableType
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
 import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
@@ -276,6 +279,9 @@ open class ProductDetailsViewModel(
     val importantPictoViewModel: ImportantPictoViewModel? =
         product.chooseImportantPictoAsViewModel()
 
+    private val _stateProduct: MutableStateFlow<StateProductUIData?> = MutableStateFlow(null)
+    val stateProduct: StateFlow<StateProductUIData?> = _stateProduct
+
     private fun manageLotProductsDisplay(productDetails: ProductDetails) {
         val lotProductsList = if (productDetails.product.productsLotList.isNullOrEmpty()) {
             productDetails.productHeterogeneous
@@ -324,6 +330,7 @@ open class ProductDetailsViewModel(
     val brand = product.brand
     val description = product.label
     val conditioning = product.conditioning
+    val isConditioningVisible = !conditioning.isNullOrBlank()
     val productFullDescription = product.description ?: ""
     val productFullDescriptionVisibility = productFullDescription.isNotBlank()
 
@@ -426,7 +433,7 @@ open class ProductDetailsViewModel(
     /* ****************************************
      * Exposed events (user interactions)
      * ****************************************/
-    @Suppress("LongMethod")
+    @Suppress("LongMethod", "ComplexMethod")
     fun initViewModel() {
         generateProductUiState()
         bindBenefits(product.benefitList)
@@ -486,11 +493,11 @@ open class ProductDetailsViewModel(
         if ((rules != null && rules.addToCart) || productDetails == null) {
             loadDetails()
             updateScoreInit(product)
-            getShopSpotLightInfo(productDetails)
         } else {
             setDetails(productDetails)
-            getShopSpotLightInfo(productDetails)
         }
+        getShopSpotLightInfo(productDetails)
+        productDetails?.product?.marketPlace?.let { updateStateProduct(it) }
     }
 
     private fun updateScoreInit(baseScoreInnit: BaseScoreInnitObject) {
@@ -586,10 +593,6 @@ open class ProductDetailsViewModel(
             offerId = currentOfferId
 
         )
-    }
-
-    fun onShowStatePopupClicked() {
-        onShowStatePopup.value = Unit
     }
 
     fun onAddToListCLickListener() {
@@ -706,6 +709,7 @@ open class ProductDetailsViewModel(
                     setDetails(productDetails)
                     isLoading.set(false)
                     getShopSpotLightInfo(productDetails)
+                    productDetails.product.marketPlace?.let { productMkp -> updateStateProduct(productMkp) }
                 }
             }, { error ->
                 handler.post {
@@ -742,6 +746,10 @@ open class ProductDetailsViewModel(
         _shopSpotLightState.update { listOfShop }
     }
 
+    private fun updateStateProduct(product: ProductMarketPlace) {
+        val stateProductUIData = product.state?.let { mapStateProductUIData(resources, it) }
+        _stateProduct.update { stateProductUIData }
+    }
     private fun loadProductFromCatalogZero(idProduct: String) {
         viewModelScope.launch(Dispatchers.IO) {
             runSuspendCatching {

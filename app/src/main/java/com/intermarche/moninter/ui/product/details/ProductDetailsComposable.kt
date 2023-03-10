@@ -11,9 +11,18 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material.Icon
 import androidx.compose.material.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.TransformOrigin
@@ -22,11 +31,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.product.productcell.BenefitCard
 import com.intermarche.moninter.ui.product.productcell.CellPrice
@@ -211,5 +222,76 @@ private fun FooterBenefitsListCompose(modifier: Modifier, benefits: List<Benefit
                 }
             }
         }
+    }
+}
+
+@Composable
+fun StateProductCompose(
+    stateProduct: String,
+    stateExplanation: String,
+    showExplanation: Boolean = false
+) {
+    var expanded by remember { mutableStateOf(showExplanation) }
+
+    Column(
+        Modifier
+            .clickable { expanded = !expanded }
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            Text(
+                modifier = Modifier.weight(1f),
+                text = buildAnnotatedString {
+                    withStyle(ItmTextStyles.contentLR.toSpanStyle()) {
+                        append(stringResource(R.string.market_place_state_product))
+                        withStyle(ItmTextStyles.contentLSB.toSpanStyle()) {
+                            append(" $stateProduct")
+                        }
+                    }
+                }
+            )
+            Icon(
+                modifier = Modifier.size(16.dp),
+                imageVector = if (expanded) Icons.Default.KeyboardArrowUp else {
+                    Icons.Default.KeyboardArrowDown
+                },
+                contentDescription = null
+            )
+        }
+        if (expanded) {
+            TextContentSR(
+                modifier = Modifier.fillMaxWidth(),
+                labelString = stateExplanation
+            )
+        }
+    }
+}
+
+@Preview
+@Composable
+fun StateProductPreview() {
+    val stateProduct = "Reconditionné - Etat correct"
+    val stateExplanation = "Désigne des produits qui comportent des traces d’utilisation minime." +
+        "Il n’y a aucune trace d’utilisation sur la face avant ou l'écran. La face arrière ainsi" +
+        " que les tranches peuvent comporter des micros-rayures superficielles. C’est l'équivalent" +
+        "du grade A ou “Or”."
+    MonInterTheme {
+        StateProductCompose(stateProduct, stateExplanation)
+    }
+}
+
+@Preview
+@Composable
+fun StateProductIsOpenPreview() {
+    val stateProduct = "Reconditionné - Etat correct"
+    val stateExplanation = "Désigne les produits qui présentent des marques d'usures évidentes" +
+        "dont de légers éclats de peintures, des rayures visibles. C'est l'équivalent du grade" +
+        "C ou « Bronze/Stallone »."
+    MonInterTheme {
+        StateProductCompose(stateProduct, stateExplanation, showExplanation = true)
     }
 }

@@ -624,6 +624,19 @@ open class ProductDetailsFragment : BaseFragment() {
                     }
                 }
             }
+
+        binding.root.findViewById<ComposeView>(R.id.state_product)
+            .setContent {
+                MonInterTheme {
+                    val state = viewModel.stateProduct.collectAsState()
+                    state.value?.let { stateProduct ->
+                        StateProductCompose(
+                            stateProduct = stateProduct.state,
+                            stateExplanation = stateProduct.stateExplanation
+                        )
+                    }
+                }
+            }
     }
     //endregion
 

@@ -55,10 +55,30 @@ abstract class BaseFormViewManager(
 
         firstNameView.applyWithoutHintAnimation {
             wording = form.firstName
+            if (form.hasLoyaltyCard == false) {
+                validator = Field.FirstNameField::validate
+                isEnabled = true
+                textChangeListener = {
+                    if (it.isNotEmpty()) {
+                        form.firstName = it
+                        showSubmitButton()
+                    }
+                }
+            }
         }
 
         lastNameView.applyWithoutHintAnimation {
             wording = form.lastName
+            if (form.hasLoyaltyCard == false) {
+                validator = Field.LastNameField::validate
+                isEnabled = true
+                textChangeListener = {
+                    if (it.isNotEmpty()) {
+                        form.lastName = it
+                        showSubmitButton()
+                    }
+                }
+            }
         }
 
         val phonesValidation: (String?) -> Boolean =

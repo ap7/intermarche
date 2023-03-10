@@ -7,6 +7,7 @@ import android.text.method.LinkMovementMethod
 import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
+import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.UpdateProfileInteractor.WarningOnLostLoyaltyException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -24,6 +25,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Locale
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activity, Type.ACCOUNT) {
@@ -68,6 +70,24 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
         tagManager.tagAccountProfileScreen()
         viewModel = getViewModel { factory.supply() }
 
+        lifecycleScope.launch {
+            viewModel.initForm()
+            initDisplay()
+        }
+    }
+
+    private fun showProfileModificationAlert() {
+        alertDialog = showAlertDialog {
+            setTitle(R.string.account_profile_modification_alert_dialog_title)
+            setIcon(R.drawable.ic_modif_profile)
+            val message = getText(R.string.account_profile_modification_alert_dialog_message)
+            setMessage(message, LinkMovementMethod.getInstance())
+            setPositiveButton(R.string.validate) { _, _ -> }
+        }
+    }
+
+    private fun initDisplay() {
+
         val rootView = findViewById<View>(R.id.account_profil_container).apply {
             inflateStub<View>(
                 if (viewModel.form.isProfessionnal) R.id.account_profil_pro_stub
@@ -99,16 +119,8 @@ class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activi
                 shouldTagScreenModification = false
             }
         }
-        showProfileModificationAlert()
-    }
-
-    private fun showProfileModificationAlert() {
-        alertDialog = showAlertDialog {
-            setTitle(R.string.account_profile_modification_alert_dialog_title)
-            setIcon(R.drawable.ic_modif_profile)
-            val message = getText(R.string.account_profile_modification_alert_dialog_message)
-            setMessage(message, LinkMovementMethod.getInstance())
-            setPositiveButton(R.string.validate) { _, _ -> }
+        if (viewModel.form.hasLoyaltyCard == true) {
+            showProfileModificationAlert()
         }
     }
 

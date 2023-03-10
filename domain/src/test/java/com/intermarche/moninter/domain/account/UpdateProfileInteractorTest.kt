@@ -47,6 +47,8 @@ class UpdateProfileInteractorTest {
 
         // When
         val test = interactor.doUpdate(
+            lastName = "Smith",
+            firstName = "John",
             gender = Gender(0, "H"),
             phone = "PHONE",
             cellPhone = "CELLPHONE",
@@ -87,6 +89,8 @@ class UpdateProfileInteractorTest {
 
         // When
         val test = interactor.doUpdate(
+            lastName = "Smith",
+            firstName = "John",
             gender = Gender(0, "H"),
             phone = "PHONE",
             cellPhone = "CELLPHONE",
@@ -127,6 +131,8 @@ class UpdateProfileInteractorTest {
 
         // When
         val test = interactor.doUpdate(
+            lastName = "Smith",
+            firstName = "John",
             gender = Gender(0, "H"),
             phone = "PHONE",
             cellPhone = "CELLPHONE",
@@ -174,6 +180,8 @@ class UpdateProfileInteractorTest {
 
             // When
             val test = interactor.doUpdate(
+                lastName = "Smith",
+                firstName = "John",
                 gender = Gender(0, "H"),
                 phone = "PHONE",
                 cellPhone = "CELLPHONE",

@@ -6,6 +6,9 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.UpdateProfileInteractor
 import io.reactivex.Completable
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.threeten.bp.LocalDate
 
 class AccountProfileViewModelFactory(
@@ -19,27 +22,36 @@ class AccountProfileViewModelFactory(
 class AccountProfileViewModel(
     private val updateProfileInteractor: UpdateProfileInteractor,
     val userProfile: UserProfile,
-    val genders: List<Gender>
+    val genders: List<Gender>,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
+    lateinit var form: FormModel
 
-    val form = userProfile.getAccount().let { account ->
-        FormModel(
-            isProfessionnal = account?.isPro ?: false,
-            gender = account?.gender,
-            lastName = account?.lastName,
-            firstName = account?.firstName,
-            phone = account?.phone,
-            cellPhone = account?.cellPhone,
-            birthDate = account?.birthDate,
-            companyName = account?.corporation?.companyName,
-            companyId = account?.corporation?.companyId,
-            country = account?.address?.country,
-            nif = account?.nif
-        )
+    suspend fun initForm() {
+        withContext(backgroundDispatcher) {
+            userProfile.getAccount().let { account ->
+                form = FormModel(
+                    isProfessionnal = account?.isPro ?: false,
+                    gender = account?.gender,
+                    lastName = account?.lastName,
+                    firstName = account?.firstName,
+                    phone = account?.phone,
+                    cellPhone = account?.cellPhone,
+                    birthDate = account?.birthDate,
+                    companyName = account?.corporation?.companyName,
+                    companyId = account?.corporation?.companyId,
+                    country = account?.address?.country,
+                    nif = account?.nif,
+                    hasLoyaltyCard = account?.loyaltyCard != null
+                )
+            }
+        }
     }
 
     fun updateAccount(removeLoyaltyOnConflict: Boolean = false): Completable {
         return updateProfileInteractor.doUpdate(
+            lastName = form.lastName,
+            firstName = form.firstName,
             gender = form.gender ?: return missingField("gender"),
             phone = form.phone,
             cellPhone = form.cellPhone,
@@ -58,14 +70,15 @@ class AccountProfileViewModel(
     data class FormModel(
         var isProfessionnal: Boolean,
         var gender: Gender? = null,
-        val firstName: String? = null,
-        val lastName: String? = null,
+        var firstName: String? = null,
+        var lastName: String? = null,
         var phone: String? = null,
         var cellPhone: String? = null,
         var birthDate: LocalDate? = null,
         var companyName: String? = null,
         var companyId: String? = null,
         var country: Account.Country? = null,
-        var nif: String? = null
+        var nif: String? = null,
+        val hasLoyaltyCard: Boolean? = false
     )
 }

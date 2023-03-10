@@ -13,6 +13,7 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
+import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
@@ -37,24 +38,29 @@ class AccountProfileViewModelTest {
     }
 
     @Test
-    fun should_not_return_missing_info_when_account_is_pro_and_no_birthdate() {
+    fun should_not_return_missing_info_when_account_is_pro_and_no_birthdate() = runTest {
         // Given
         given(userProfile.getAccount()).willReturn(proAccount("012345678"))
         val model = AccountProfileViewModel(interactor, userProfile, genders)
+
+        model.initForm()
 
         // When
         model.updateAccount(false)
 
         // Then
-        verify(interactor, once()).doUpdate(any(), any(), any(), any(), any(), any(), any(), any())
+        verify(interactor, once()).doUpdate(
+            any(), any(), any(), any(), any(), any(), any(), any(), any(), any()
+        )
     }
 
     @Test
-    fun should_return_missingField_when_is_perso_and_no_birthdate() {
+    fun should_return_missingField_when_is_perso_and_no_birthdate() = runTest {
         // Given
         // Given
         given(userProfile.getAccount()).willReturn(persoAccount(null))
         val model = AccountProfileViewModel(interactor, userProfile, genders)
+        model.initForm()
         // When
         val test = model.updateAccount(false).test()
 
@@ -62,7 +68,7 @@ class AccountProfileViewModelTest {
         test.assertError() {
             it is IllegalStateException
         }
-        verify(interactor, never()).doUpdate(any(), any(), any(), any(), any(), any(), any(), any())
+        verify(interactor, never()).doUpdate(any(), any(), any(), any(), any(), any(), any(), any(), any(), any())
     }
 
     fun persoAccount(birthDate: LocalDate? = null) = Account(

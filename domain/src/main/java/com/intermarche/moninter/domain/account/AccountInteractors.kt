@@ -54,6 +54,8 @@ class UpdateProfileInteractor(
 ) {
     @Suppress("ReturnCount")
     fun doUpdate(
+        lastName: String?,
+        firstName: String?,
         gender: Gender,
         phone: String?,
         cellPhone: String?,
@@ -80,6 +82,8 @@ class UpdateProfileInteractor(
 
         return rxCompletable {
             val accountRequest = AccountRequestBuilder.createAccountRequest {
+                this.firstName = firstName
+                this.lastName = lastName
                 this.gender = gender
                 this.phone = phone
                 this.cellPhone = cellPhone

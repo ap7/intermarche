@@ -213,7 +213,8 @@
     {
       "id": "emerch_global",
       "name": "emerch recommendation globale (Portugal off)",
-      "isEnable": false
+      "description": "emerch recommendation globale (Portugal off)",
+      "isEnabled": false
     },
     {
       "id": "popup_stock_partiel",
@@ -506,7 +507,7 @@
     {
       "id": "lucky_cart_home",
       "name": "lucky cart home",
-      "isEnable": false
+      "isEnabled": false
     },
     {
       "id": "lucky_cart_product_list",

@@ -483,7 +483,8 @@
     {
       "id": "emerch_global",
       "name": "emerch recommendation globale (Portugal off)",
-      "isEnable": true
+      "description": "emerch recommendation globale (Portugal off)",
+      "isEnabled": true
     },
     {
       "id": "global_smart_conso",

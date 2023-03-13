@@ -1376,6 +1376,7 @@
     <string name="signup_email_error_dialog_inactive_account_message">Saisissez une autre adresse ou activez le compte en cliquant sur le lien reçu dans l\'email de confirmation.</string>
     <string name="signup_email_error_dialog_inactive_account_title">Cette adresse email est déjà associée à un compte.</string>
     <string name="signup_email_error_dialog_unkown_title">@string/error_ws</string>
+    <string name="signup_email_domain_not_accepted">Adresse e-mail non autorisée. Merci d’utiliser une adresse de type Gmail, Hotmail, Yahoo, etc.</string>
     <string name="signup_email_title">Créer mon compte</string>
     <string name="signup_error_address">38 caractères maximum (lettres et chiffres)</string>
     <string name="signup_error_building">38 caractères maximum (lettres et chiffres)</string>

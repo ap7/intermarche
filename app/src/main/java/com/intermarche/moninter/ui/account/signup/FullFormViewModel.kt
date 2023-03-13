@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.EmailDomainNotAcceptedException
 import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -129,26 +130,32 @@ abstract class FullFormViewModel(
             }
         }
         return sendRequest(account)
-            .onErrorResumeNext(this::handleError)
+            .onErrorResumeNext {
+                val throwable = handleError(it)
+                Completable.error(throwable)
+            }
     }
 
-    protected fun handleError(t: Throwable): Completable {
+    protected fun handleError(t: Throwable): Throwable {
         return when (t) {
             is NetworkAccountService.FieldValidationException -> {
                 when (t.code) {
                     EMAIL_ALREADY_USED_ERROR_CODE -> {
-                        Completable.error(EmailAlreadyExistException())
+                        EmailAlreadyExistException()
                     }
                     InvalidEmailException.ERROR_CODE -> {
-                        Completable.error(InvalidEmailException())
+                        InvalidEmailException()
                     }
                     NOT_ACTIVE_ACCOUNT_ERROR_CODE, USER_NOT_ACTIVATED_ERROR_CODE -> {
-                        Completable.error(InactiveAccountException())
+                        InactiveAccountException()
                     }
-                    else -> Completable.error(UnexpectedAccountException())
+                    EmailDomainNotAcceptedException.ERROR_CODE -> {
+                        EmailDomainNotAcceptedException()
+                    }
+                    else -> UnexpectedAccountException()
                 }
             }
-            else -> Completable.error(UnexpectedAccountException())
+            else -> UnexpectedAccountException()
         }
     }
 }

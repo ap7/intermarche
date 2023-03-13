@@ -8,6 +8,7 @@ import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.EmailUnchangedError
 import com.intermarche.moninter.domain.account.AccountIdentityUseCases
 import com.intermarche.moninter.domain.account.AlreadyUsedEmailException
+import com.intermarche.moninter.domain.account.EmailDomainNotAcceptedException
 import com.intermarche.moninter.domain.account.asMailInput
 import com.intermarche.moninter.ui.account.management.credential.ui.AccountChangeMailForm
 import com.intermarche.moninter.utils.Either
@@ -87,6 +88,14 @@ class AccountChangeMailViewModel(
                         hasGlobalError = false,
                         showUsedEmailErrorDialog = true
                     )
+                    is EmailDomainNotAcceptedException ->
+                        it.copy(
+                            isLoading = false,
+                            hasGlobalError = false,
+                            errorMessage = R.string.signup_email_domain_not_accepted,
+                            isInputValid = false,
+                            showUsedEmailErrorDialog = false
+                        )
                     else -> it.copy(
                         isLoading = false,
                         hasGlobalError = true,

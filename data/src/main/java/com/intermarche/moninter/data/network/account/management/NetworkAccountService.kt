@@ -18,6 +18,7 @@ import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.AlreadyUsedEmailException
+import com.intermarche.moninter.domain.account.EmailDomainNotAcceptedException
 import com.intermarche.moninter.domain.account.InvalidCardException
 import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.account.MeansOfPaymentResponse
@@ -73,7 +74,10 @@ class NetworkAccountService(
     }
 
     override fun createAccount(account: AccountRequest): Completable {
-        return accountApi.createAccount(account.toJson()).onErrorResumeNext(this::handleError)
+        return accountApi.createAccount(account.toJson()).onErrorResumeNext {
+            val throwable = handleAccountCreationError(it)
+            Completable.error(throwable)
+        }
     }
 
     override fun updateAccount(accountId: String, accountRequest: AccountRequest): Completable {
@@ -156,6 +160,9 @@ class NetworkAccountService(
                     InvalidEmailException.ERROR_EMAIL_ALREADY_USED_CODE -> {
                         AlreadyUsedEmailException()
                     }
+                    EmailDomainNotAcceptedException.ERROR_CODE -> {
+                        EmailDomainNotAcceptedException()
+                    }
                     else -> UpdateAccountException(
                         apiErrorMessage = errorJson.message ?: "",
                         apiErrorCode = errorJson.code ?: "",
@@ -167,9 +174,12 @@ class NetworkAccountService(
         } ?: throwable
     }
 
-    override fun validateFields(account: AccountRequest, recaptchaToken: String?): Completable {
-        return accountApi.validateFields(account.toJson(), recaptchaToken)
-            .onErrorResumeNext(this::handleError)
+    override suspend fun validateEmail(email: String, recaptchaToken: String?): Result<Unit> {
+        return executeNoBodyApiResponse {
+            accountApi.validateEmail(email, recaptchaToken)
+        }.recoverCatching {
+            throw handleAccountCreationError(it)
+        }
     }
 
     override suspend fun delete(accountId: String): Result<Unit> {
@@ -178,20 +188,20 @@ class NetworkAccountService(
         }
     }
 
-    private fun handleError(t: Throwable): Completable {
-        return when (t) {
+    private fun handleAccountCreationError(throwable: Throwable): Throwable {
+        return when (throwable) {
             is BadRequestException -> {
                 try {
-                    val errorJson = gson.fromJson(t.errorBody, ErrorJson::class.java)
+                    val errorJson = gson.fromJson(throwable.errorBody, ErrorJson::class.java)
                     val exception = errorJson?.errors?.firstOrNull()?.code?.let {
                         FieldValidationException(it)
                     }
-                    Completable.error(exception ?: UnexpectedException(t))
+                    exception ?: UnexpectedException(throwable)
                 } catch (e: Exception) {
-                    Completable.error(UnexpectedException(e))
+                    UnexpectedException(e)
                 }
             }
-            else -> Completable.error(t)
+            else -> throwable
         }
     }
 

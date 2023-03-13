@@ -24,11 +24,11 @@ import retrofit2.http.Query
 
 interface AccountApi {
 
-    @POST("gestiondecompte/v2/moncompte/validation")
-    fun validateFields(
-        @Body fields: AccountJson,
+    @GET("/auth/v2/identity/verify_email")
+    suspend fun validateEmail(
+        @Query("email", encoded = true) email: String,
         @Header(CAPTCHA_HEADER_KEY) captchaToken: String?
-    ): Completable
+    ): Response<Unit>
 
     @POST("gestiondecompte/v1/moncompte")
     fun createAccount(@Body account: AccountJson): Completable

@@ -6,7 +6,7 @@ import io.reactivex.Completable
 import io.reactivex.Single
 
 interface AccountService {
-    fun validateFields(account: AccountRequest, recaptchaToken: String?): Completable
+    suspend fun validateEmail(email: String, recaptchaToken: String?): Result<Unit>
     fun createAccount(account: AccountRequest): Completable
     fun updateAccount(accountId: String, accountRequest: AccountRequest): Completable
     suspend fun updateAccountNew(
@@ -43,6 +43,12 @@ class InvalidEmailException : Exception() {
     companion object {
         const val ERROR_CODE = "erreur.email.valide"
         const val ERROR_EMAIL_ALREADY_USED_CODE = "EMAIL_ALREADY_USED"
+    }
+}
+
+class EmailDomainNotAcceptedException : Exception() {
+    companion object {
+        const val ERROR_CODE = "DISPOSABLE_EMAIL_NOT_ALLOWED"
     }
 }
 

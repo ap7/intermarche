@@ -26,6 +26,7 @@ import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
+import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockResponse
 import org.junit.After
 import org.junit.Before
@@ -68,7 +69,7 @@ class NetworkAccountServiceTest {
     }
 
     @Test
-    fun should_parse_bad_request_errors() {
+    fun should_parse_bad_request_errors() = runTest {
         mockServer.setDispatcher {
             MockResponse().setResponseCode(400).setBody(
                 "{\n" + "\t\"errors\": [{\n" +
@@ -77,17 +78,15 @@ class NetworkAccountServiceTest {
                     "\t}]\n" + "}"
             )
         }
-        val observer = TestObserver<Unit>()
-        accountService.validateFields(AccountRequestBuilder.createAccountRequest { }, "recaptcha")
-            .subscribe(observer)
-        observer.assertError(FieldValidationException::class.java)
-        observer.assertError {
-            it is FieldValidationException && it.code == "EMAIL_ALREADY_USED"
-        }
+        val res = accountService.validateEmail("email", "recaptcha")
+        assertThat(res.isFailure).isTrue()
+        assertThat(res.exceptionOrNull()).isInstanceOf(FieldValidationException::class.java)
+        assertThat((res.exceptionOrNull() as FieldValidationException).code)
+            .isEqualTo("EMAIL_ALREADY_USED")
     }
 
     @Test
-    fun should_throw_unexpected_exception_when_parsing_fail() {
+    fun should_throw_unexpected_exception_when_parsing_fail() = runTest {
         mockServer.setDispatcher {
             MockResponse().setResponseCode(400).setBody(
                 """
@@ -100,20 +99,16 @@ class NetworkAccountServiceTest {
             """
             )
         }
-        val observer = TestObserver<Unit>()
-        accountService.validateFields(AccountRequestBuilder.createAccountRequest { }, "recpatcha")
-            .subscribe(observer)
-        observer.assertError(UnexpectedException::class.java)
+        val res = accountService.validateEmail("email", "recaptcha")
+        assertThat(res.isFailure).isTrue()
+        assertThat(res.exceptionOrNull()).isInstanceOf(UnexpectedException::class.java)
     }
 
     @Test
-    fun should_complete_when_request_successful() {
+    fun should_complete_when_request_successful() = runTest {
         mockServer.setDispatcher { MockResponse().setResponseCode(200) }
-        val observer = TestObserver<Unit>()
-        accountService.validateFields(AccountRequestBuilder.createAccountRequest { }, "recaptcha")
-            .subscribe(observer)
-        observer.assertNoErrors()
-        observer.assertComplete()
+        val res = accountService.validateEmail("email", "recaptcha")
+        assertThat(res.isSuccess).isTrue()
     }
 
     @Test

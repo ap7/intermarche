@@ -1271,6 +1271,7 @@
     <string name="signup_email_error_dialog_inactive_account_message">Introduza outro endereço ou ative a conta clicando na ligação recebida no e-mail de confirmação.</string>
     <string name="signup_email_error_dialog_inactive_account_title">T_Cette adresse email est déjà associée à un compte.</string>
     <string name="signup_email_error_dialog_unkown_title">@string/error_ws</string>
+    <string name="signup_email_domain_not_accepted">T_Adresse e-mail non autorisée. Merci d’utiliser une adresse de type Gmail, Hotmail, Yahoo, etc.</string>
     <string name="signup_email_title">T_Créer mon compte</string>
     <string name="signup_error_address">38 carateres no máximo (letras e algarismos)</string>
     <string name="signup_error_building">38 carateres no máximo (letras e algarismos)</string>

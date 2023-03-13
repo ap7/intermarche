@@ -21,6 +21,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SignupEmailActivityBinding
+import com.intermarche.moninter.domain.account.EmailDomainNotAcceptedException
 import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreNotSelectedException
@@ -261,26 +262,8 @@ abstract class SignUpCredentialsBaseActivity :
         } else if (formValidator.validateForm()) {
             bindings.signupEmailLayout.clearFocus()
             checkRecpatcha {
-                disposable += viewModel.validateCredentials(it)
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .doOnSubscribe { progressButton.startAnimation() }
-                    .doOnTerminate {
-                        progressButton.revertAnimation()
-                    }
-                    .subscribe(
-                        {
-                            tagManager.apply {
-                                if (isFirstStartup) {
-                                    sendFirstValidSignUpCredentialsViewTag()
-                                } else {
-                                    sendValidSignUpCredentialsViewTag()
-                                }
-                            }
-                            onValidationCallback()
-                        },
-                        { error -> handleError(error) }
-                    )
+                progressButton.startAnimation()
+                viewModel.validateEmail(it)
             }
         }
     }
@@ -316,6 +299,9 @@ abstract class SignUpCredentialsBaseActivity :
                     setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
                 }
             }
+            is EmailDomainNotAcceptedException -> {
+                emailInputLayout.error = getString(R.string.signup_email_domain_not_accepted)
+            }
             is InactiveAccountException -> {
                 alertDialog = showAlertDialog {
                     setTitle(R.string.signup_email_error_dialog_inactive_account_title)
@@ -348,8 +334,28 @@ abstract class SignUpCredentialsBaseActivity :
 
     private suspend fun collectEvents() {
         viewModel.singleEvent.collect {
-            handleNewActivationMailResponseEvent(this, it) {
-                viewModel.requestNewActivationLink()
+            when (it) {
+                is SignUpViewModel.SingleEvent.EmailValidationError -> {
+                    progressButton.revertAnimation()
+                    handleError(it.throwable)
+                }
+                SignUpViewModel.SingleEvent.EmailValidationSuccess -> {
+                    progressButton.revertAnimation()
+                    tagManager.apply {
+                        if (isFirstStartup) {
+                            sendFirstValidSignUpCredentialsViewTag()
+                        } else {
+                            sendValidSignUpCredentialsViewTag()
+                        }
+                    }
+                    onValidationCallback()
+                }
+                is SignUpViewModel.SingleEvent.ShowResendActivationMailError,
+                SignUpViewModel.SingleEvent.ShowResendActivationMailSuccess -> {
+                    handleNewActivationMailResponseEvent(this, it) {
+                        viewModel.requestNewActivationLink()
+                    }
+                }
             }
         }
     }

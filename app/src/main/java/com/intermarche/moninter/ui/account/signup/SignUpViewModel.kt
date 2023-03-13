@@ -6,9 +6,9 @@ import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountRequest
-import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.EmailActivationService
+import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.account.UpdateSocialAccountUseCase
 import com.intermarche.moninter.domain.account.asMailInput
 import com.intermarche.moninter.domain.store.Store
@@ -53,13 +53,21 @@ class SignUpViewModel(
         .toMaybe()
         .onErrorComplete()
 
-    fun validateCredentials(captchaToken: String?): Completable {
-        val account = AccountRequestBuilder.createAccountRequest {
-            email = form.email?.asMailInput()
-            password = form.password
+    fun validateEmail(captchaToken: String?) {
+        viewModelScope.launch(backgroundDispatcher) {
+            form.email?.asMailInput()?.let {
+                accountService.validateEmail(it, captchaToken)
+                    .onSuccess {
+                        _singleEvent.emit(SingleEvent.EmailValidationSuccess)
+                    }
+                    .onFailure { throwable ->
+                        val error = handleError(throwable)
+                        _singleEvent.emit(
+                            SingleEvent.EmailValidationError(error)
+                        )
+                    }
+            } ?: _singleEvent.emit(SingleEvent.EmailValidationError(InvalidEmailException()))
         }
-        return accountService.validateFields(account, captchaToken)
-            .onErrorResumeNext(this::handleError)
     }
 
     fun fillFormWithAccountInfo() {
@@ -119,5 +127,11 @@ class SignUpViewModel(
 
         @Keep
         data class ShowResendActivationMailError(val throwable: Throwable) : SingleEvent()
+
+        @Keep
+        object EmailValidationSuccess : SingleEvent()
+
+        @Keep
+        data class EmailValidationError(val throwable: Throwable) : SingleEvent()
     }
 }

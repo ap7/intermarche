@@ -1,8 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <style name="AppTheme.TextAppearance">
+    <style name="AppTheme.TextAppearance" parent="contentMR">
         <item name="android:textColor">@color/text_strong</item>
-        <item name="android:textAppearance">@style/contentMR</item>
     </style>
 
     <style name="AppTheme.WarningTextAppearance" parent="contentMR">
@@ -11,14 +10,12 @@
         <item name="android:drawablePadding">@dimen/value_8dp</item>
     </style>
 
-    <style name="AppTheme.ErrorTextAppearance">
+    <style name="AppTheme.ErrorTextAppearance" parent="contentSR">
         <item name="android:textColor">?attr/colorError</item>
-        <item name="android:textAppearance">@style/contentSR</item>
     </style>
 
-    <style name="AppTheme.TextAppearanceWhite">
+    <style name="AppTheme.TextAppearanceWhite" parent="contentMB">
         <item name="android:textColor">@color/white</item>
-        <item name="android:textAppearance">@style/contentMB</item>
     </style>
 
     <style name="AppTheme.TextAppearanceWhite.Center">
@@ -31,13 +28,13 @@
         <item name="android:importantForAutofill" tools:targetApi="26">noExcludeDescendants</item>
     </style>
 
-    <style name="AppTheme.Legend">
+    <style name="AppTheme.Legend" parent="contentSR">
         <item name="android:textAppearance">?attr/textAppearanceBodySmall</item>
         <item name="android:textColor">@color/grey400</item>
     </style>
 
 
-    <style name="AppTheme.LinkTextAppearance">
+    <style name="AppTheme.LinkTextAppearance" parent="@style/buttonM">
         <item name="android:textAppearance">@style/buttonM</item>
         <item name="android:textColor">?attr/colorPrimary</item>
     </style>

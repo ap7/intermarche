@@ -12,7 +12,8 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="80dp"
+        android:layout_height="wrap_content"
+        android:minHeight="@dimen/value_80dp"
         android:background="@color/grey50"
         android:padding="@dimen/value_8dp"
         tools:showIn="@layout/payment_activity">

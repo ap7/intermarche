@@ -53,6 +53,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.defaultTex
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey400
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.grey600
 import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentLB
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.organisms.MoreMenu
@@ -203,6 +204,13 @@ internal fun CellProduct(
                                 state.label,
                                 style = description
                             )
+
+                            marketPlaceStateProduct?.let {
+                                TextContentLB(
+                                    labelString = it,
+                                    color = ItmColors.grey500
+                                )
+                            }
 
                             category?.let {
                                 Text(
@@ -377,9 +385,9 @@ fun ProductImage(imageUrl: String?, volumeLabel: String?) {
                 ),
                 imagePlaceholders = ImageLoadingPlaceholders(
                     previewPlaceHolder = R.drawable.ic_product_no_visual,
-                    error = R.drawable.ic_product_no_visual,
+                    error = R.drawable.ic_product_no_visual
                 ),
-                modifier = Modifier.size(NEW_IMAGE_SIZE),
+                modifier = Modifier.size(NEW_IMAGE_SIZE)
             )
 
             volumeLabel?.let {
@@ -414,9 +422,9 @@ fun CartProductImage(
             imageUrl = imageUrl,
             imagePlaceholders = ImageLoadingPlaceholders(
                 previewPlaceHolder = R.drawable.ic_product_no_visual,
-                error = R.drawable.ic_product_no_visual,
+                error = R.drawable.ic_product_no_visual
             ),
-            modifier = Modifier.size(size),
+            modifier = Modifier.size(size)
         )
         volumeLabel?.let {
             Text(

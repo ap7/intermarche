@@ -202,6 +202,7 @@ fun Product.toCellProductUiState(
         marketPlaceSeller = marketPlace?.seller?.name,
         marketPlaceDelivery = getDeliveryLabel(),
         marketPlaceDeliveryMinDays = getDeliveryMinDays(),
+        marketPlaceStateProduct = marketPlace?.state,
         collector = collector,
         unitsPerWeight = getUnitsPerWeight(getQuantity(quantity)),
         hasComment = hasComment,

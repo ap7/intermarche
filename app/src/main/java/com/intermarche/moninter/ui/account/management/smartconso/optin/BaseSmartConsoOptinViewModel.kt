@@ -18,6 +18,7 @@ import io.reactivex.disposables.CompositeDisposable
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 abstract class BaseBetaSmartConsoViewModel : ViewModel()
 
@@ -58,7 +59,9 @@ abstract class BaseSmartConsoOptinViewModel(
                     onOptinUpdateComplete(optin)
                 }
                 .onFailure {
-                    onOptinUpdateFailed(optin, it)
+                    withContext(Dispatchers.Main) {
+                        onOptinUpdateFailed(optin, it)
+                    }
                 }
         }
     }

@@ -2060,7 +2060,7 @@ aux frais d’expédition de ce vendeur partenaire.</string>
         <item quantity="other">EN AVANTAGE\nCARTE</item>
     </plurals>
 
-    <string name="benefit_bundle_discount_text"><![CDATA[SUR LE<br /><font color="#fff35f">%1$sÈME</font>]]></string>
+    <string name="benefit_bundle_discount_text"><![CDATA[SUR LE<br /><font color="#1D1D1D">%1$sÈME</font>]]></string>
     <string name="benefit_bundle_discount_unit_text"><![CDATA[<font color="#fff35f">OFFERT</font>]]></string>
     <string name="benefit_bundle_discount_unit_plurals_text"><![CDATA[<font color="#fff35f">OFFERTS</font>]]></string>
 

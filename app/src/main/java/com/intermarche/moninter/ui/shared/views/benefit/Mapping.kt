@@ -118,7 +118,7 @@ fun Benefit.toFlutterLegacy(
         )
 
         is BundleDiscount -> BenefitUiFlutterLegacy(
-            background = resources.getString(R.color.bundle_benefit_color),
+            background = resources.getString(R.color.benefit_color),
             leftText = toLeftText(resources, locale, currency).toFlutterMultiFontColor(15.0),
             rightText = toRightText(resources).toFlutterMultiFontColor(10.0)
         )
@@ -139,7 +139,7 @@ fun Benefit.toUiBenefit(
     currency: Currency
 ): UiBenefit = when (this) {
     is ImmediateReduction -> UiBenefit(
-        backgroundTint = resources.getColor(R.color.primary),
+        backgroundTint = resources.getColor(R.color.benefit_color),
         leftText = toLeftText(resources, locale, currency).toHtmlSpanned(),
         rightText = getStringI18N(R.string.benefit_immediate_reduction_text).toHtmlSpanned(),
         endIcon = R.drawable.ic_bri_end,
@@ -158,7 +158,7 @@ fun Benefit.toUiBenefit(
     )
 
     is BundleDiscount -> UiBenefit(
-        backgroundTint = resources.getColor(R.color.bundle_benefit_color),
+        backgroundTint = resources.getColor(R.color.benefit_color),
         leftText = toLeftText(resources, locale, currency).toHtmlSpanned(),
         rightText = toRightText(resources, false).toHtmlSpanned(),
         endIcon = R.drawable.ic_bundle_end,

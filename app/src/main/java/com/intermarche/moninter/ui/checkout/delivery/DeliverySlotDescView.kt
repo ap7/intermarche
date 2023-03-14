@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.checkout.delivery
 
 import android.graphics.Rect
-import android.view.LayoutInflater
 import android.view.View
 import android.widget.TextView
 import com.intermarche.moninter.R
@@ -20,7 +19,7 @@ import com.intermarche.moninter.utils.go
 
 class DeliverySlotDescView(override val view: View) : ViewHolderDelegate<UiDeliverySlotDesc> {
 
-    val binding = DeliverySlotDescBinding.inflate(LayoutInflater.from(view.context))
+    val binding = DeliverySlotDescBinding.bind(view)
 
     override fun bindItem(item: UiDeliverySlotDesc) {
         binding.deliverySlotDescIcon.setImageResource(item.imgRes)

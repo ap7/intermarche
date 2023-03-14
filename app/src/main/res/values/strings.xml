@@ -45,6 +45,9 @@
 
     <string name="error_ws">Une erreur est survenue</string>
     <string name="dialog_error_support_code">Code erreur : %s</string>
+
+    <string name="time_standalone_formatter">HH\':\'mm</string>
+
     <string name="account_deletion_warning">Attention\u00a0!</string>
     <string name="account_deletion_1">Vous êtes sur le point de supprimer votre compte\u00a0!</string>
     <string name="account_deletion_2">Vous ne pourrez plus profiter des offres, services et avantages réservés aux titulaires d\'un compte.</string>
@@ -368,8 +371,8 @@
     <string name="delivery_card_timeslots_time_formatter">HH\'h\'mm</string>
 
     <string name="delivery_card_infos_conditions_title">Conditions</string>
-    <string name="delivery_card_infos_conditions_no_min_amount">• Pas de minimum de commande</string>
-    <string name="delivery_card_infos_conditions_min_amount">• Minimum de commande : %s</string>
+    <string name="delivery_card_infos_conditions_no_min_amount">Pas de minimum de commande</string>
+    <string name="delivery_card_infos_conditions_min_amount">Minimum de commande : %s</string>
     <string name="delivery_card_infos_payment_modes_title">Modes de paiement</string>
     <string name="delivery_card_infos_payment_modes_online">Paiement en ligne : carte bancaire uniquement</string>
 
@@ -378,6 +381,10 @@
     <string name="delivery_card_infos_payment_modes_delivery">Paiement à la livraison : %s</string>
 
     <string name="delivery_card_infos_pricing_title">Tarifs</string>
+
+    <string name="delivery_card_infos_pricing_dialog_title">À quoi correspondent les frais de préparation ?</string>
+    <string name="delivery_card_infos_pricing_dialog_message">Ce sont les frais qui couvrent le travail effectué par notre équipe Intermarché pour assurer la préparation de votre commande : récupérer les produits en rayons, les mettre dans des sacs, les entreposer, etc.</string>
+    <string name="delivery_card_infos_pricing_dialog_cta">J\'ai compris</string>
 
     <string name="delivery_card_error_unavailable_title">Temporairement indisponible</string>
     <string name="delivery_card_error_unavailable_message">Veuillez utiliser un autre mode de livraison.</string>
@@ -403,7 +410,7 @@
     <string name="delivery_card_drive_error_minimum_amount_message"><![CDATA[Plus que <b>%s</b> d’achats de produits Intermarché pour profiter du Drive.]]></string>
     <string name="delivery_card_pickup_error_minimum_amount_message"><![CDATA[Plus que <b>%s</b> d’achats de produits Intermarché pour profiter du Drive Piéton.]]></string>
 
-    <string name="delivery_card_shipping_conditions_max_volume">• Limitée à %s L de liquides lourds (lait, eau, lessive...) maximum par commande</string>
+    <string name="delivery_card_shipping_conditions_max_volume">Limitée à %s L de liquides lourds (lait, eau, lessive...) maximum par commande</string>
 
     <string name="delivery_card_shipping_pricing_subtitle">Frais de livraison :</string>
     <string name="delivery_card_shipping_pricing">Frais de livraison</string>

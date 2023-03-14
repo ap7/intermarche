@@ -1,16 +1,21 @@
 package com.intermarche.moninter.ui.checkout.newdelivery.choosedeliverymode
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.design_system.R as DSR
 import com.intermarche.moninter.ui.designsystem.PricingDetailRow
 import com.intermarche.moninter.ui.designsystem.PricingDetailRowUiState
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
@@ -20,8 +25,10 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentLB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
+import com.intermarche.moninter.ui.designsystem.showDrivePricingInfosOnClick
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
+import com.intermarche.moninter.ui.designsystem.utils.toString
 
 @Composable
 fun CardInfos(
@@ -48,7 +55,13 @@ fun CardInfos(
             }
 
             TextContentLB(labelRes = R.string.delivery_card_infos_conditions_title)
-            state.conditions.forEach { TextContentMR(labelResData = it) }
+            state.conditions.forEach {
+                TextContentMR(
+                    labelString = toString(labelResData = it).let { label ->
+                        if (state.conditions.size > 1) "• $label" else label
+                    }
+                )
+            }
 
             Spacer(Modifier)
             TextContentLB(labelRes = R.string.delivery_card_infos_payment_modes_title)
@@ -60,10 +73,29 @@ fun CardInfos(
             TextContentLB(labelRes = R.string.delivery_card_infos_pricing_title)
             state.deliveryCostSubtitle?.let {
                 Spacer(Modifier)
-                TextContentSB(labelRes = it)
+                Row(
+                    horizontalArrangement = spacedBy(4.dp),
+                    modifier = Modifier.showDrivePricingInfosOnClick(state.hasDeliveryPricingHelp)
+                ) {
+                    TextContentSB(labelRes = it)
+                    if (state.hasDeliveryPricingHelp) {
+                        Icon(
+                            painterResource(id = DSR.drawable.ic_question_filled),
+                            null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
+                }
             }
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                state.deliveryCost.forEach { PricingDetailRow(it) }
+                state.deliveryCost.forEach {
+                    PricingDetailRow(
+                        state = it,
+                        hasDeliveryPricingHelp = (
+                            state.hasDeliveryPricingHelp && state.deliveryCostSubtitle == null
+                            )
+                    )
+                }
             }
         }
     }
@@ -114,7 +146,8 @@ private fun PreviewShippingCardInfos() {
                         amount = LabelHolder.StringData("9,90 €"),
                         amountColor = ItmColors.defaultTextColor
                     )
-                )
+                ),
+                hasDeliveryPricingHelp = false
             )
         )
     }
@@ -145,7 +178,8 @@ private fun PreviewDriveCardInfos() {
                         amount = stringRes(R.string.given_fee),
                         amountColor = ItmColors.positiveColor
                     )
-                )
+                ),
+                hasDeliveryPricingHelp = true
             )
         )
     }
@@ -165,7 +199,8 @@ internal val mockDeliveryInfoShipping = DeliveryModeInfosUiState(
             amount = stringRes(R.string.given_fee),
             amountColor = ItmColors.positiveColor
         )
-    )
+    ),
+    hasDeliveryPricingHelp = true
 )
 
 @Preview

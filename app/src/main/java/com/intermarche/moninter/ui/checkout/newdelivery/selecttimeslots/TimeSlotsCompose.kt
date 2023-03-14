@@ -18,12 +18,15 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.Text
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalMinimumTouchTargetEnforcement
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -32,9 +35,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.checkout.newdelivery.selecttimeslots.DayUiState
@@ -51,7 +56,9 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle1
+import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
+import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 import com.intermarche.moninter.ui.designsystem.utils.toString
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -76,12 +83,13 @@ fun SelectTimeSlotsScreen(
                 }
             }
         },
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize()
     ) { paddingValues ->
         LazyColumn(
             modifier = Modifier
-                .padding(paddingValues)
-                .background(ItmColors.blueGrey),
+                .fillMaxSize()
+                .background(ItmColors.blueGrey)
+                .padding(paddingValues),
             contentPadding = PaddingValues(24.dp),
             verticalArrangement = spacedBy(16.dp)
         ) {
@@ -225,6 +233,7 @@ fun Day(
 
 private const val DRIVE_COLUMNS_COUNT = 3
 private const val SHIPPING_COLUMNS_COUNT = 2
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DayExpandedContent(
     accessMode: Store.AccessMode,
@@ -232,29 +241,31 @@ fun DayExpandedContent(
     onClickTimeSlot: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    if (accessMode == Store.AccessMode.DRIVE24) {
-        Column(
-            verticalArrangement = spacedBy(16.dp),
-            modifier = modifier.fillMaxWidth()
-        ) {
-            state.timeSlots.forEach {
-                TimeSlotDrive24(
-                    state = it,
-                    onClickTimeSlot = onClickTimeSlot,
-                    modifier = Modifier.fillMaxWidth()
-                )
+    CompositionLocalProvider(LocalMinimumTouchTargetEnforcement provides false) {
+        if (accessMode == Store.AccessMode.DRIVE24) {
+            Column(
+                verticalArrangement = spacedBy(16.dp),
+                modifier = modifier.fillMaxWidth()
+            ) {
+                state.timeSlots.forEach {
+                    TimeSlotDrive24(
+                        state = it,
+                        onClickTimeSlot = onClickTimeSlot,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
             }
+        } else {
+            Grid(
+                items = state.timeSlots,
+                itemComposable = if (accessMode == Store.AccessMode.SHIPPING) { t, m ->
+                    TimeSlotShipping(t, onClickTimeSlot, m)
+                } else { t, m -> TimeSlotDrive(t, onClickTimeSlot, m) },
+                columnCount = if (accessMode == Store.AccessMode.SHIPPING)
+                    SHIPPING_COLUMNS_COUNT else DRIVE_COLUMNS_COUNT,
+                modifier = modifier.fillMaxWidth()
+            )
         }
-    } else {
-        Grid(
-            items = state.timeSlots,
-            itemComposable = if (accessMode == Store.AccessMode.SHIPPING) { t, m ->
-                TimeSlotShipping(t, onClickTimeSlot, m)
-            } else { t, m -> TimeSlotDrive(t, onClickTimeSlot, m) },
-            columnCount = if (accessMode == Store.AccessMode.SHIPPING)
-                SHIPPING_COLUMNS_COUNT else DRIVE_COLUMNS_COUNT,
-            modifier = modifier.fillMaxWidth()
-        )
     }
 }
 
@@ -291,10 +302,10 @@ private fun <T> Grid(
                 horizontalArrangement = spacedBy(16.dp),
             ) {
                 itemsRow.forEach { item ->
-                    item?.let {
-                        itemComposable(item, Modifier.weight(1f))
-                    } ?: run {
+                    if (item == null) {
                         Spacer(Modifier.weight(1f))
+                    } else {
+                        itemComposable(item, Modifier.weight(1f))
                     }
                 }
             }
@@ -323,7 +334,6 @@ private fun TimeSlotCard(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun TimeSlotDrive(
     state: TimeSlotUiState,
@@ -333,15 +343,19 @@ private fun TimeSlotDrive(
     TimeSlotCard(
         available = state.available,
         onClick = { onClickTimeSlot(state.id) },
-        modifier = modifier,
+        modifier = modifier
     ) {
-        TextContentMR(
-            labelResData = state.label,
+        Text(
+            text = toAnnotatedString(labelResData = state.label),
+            fontFamily = opensansFont,
+            fontWeight = FontWeight.Normal,
+            fontSize = 13.sp,
+            lineHeight = 20.sp,
             color = if (state.available) ItmColors.defaultTextColor else ItmColors.grey300,
             textAlign = TextAlign.Center,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(8.dp)
+                .padding(vertical = 10.dp, horizontal = 4.dp)
         )
     }
 }

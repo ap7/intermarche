@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.checkout.delivery.rectifyaddress.RectifyAddressViewModel
 import com.intermarche.moninter.ui.checkout.newdelivery.DeliveryActivity
@@ -29,9 +30,10 @@ class ShippingModeViewModel(
     private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
     editShippingAddressUseCase: EditShippingAddressUseCase,
     tagManager: TagManager,
+    resources: AndroidResources,
     viewModelScope: CoroutineScope,
     backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
-) : DeliveryModeViewModel(deliveryMethod, chooseDeliveryUseCase, viewModelScope) {
+) : DeliveryModeViewModel(deliveryMethod, chooseDeliveryUseCase, resources, viewModelScope) {
 
     val rectifyAddressViewModel = RectifyAddressViewModel(
         editShippingAddressesUseCase = editShippingAddressUseCase,

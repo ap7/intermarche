@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.UnexpectedException
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.newdelivery.DeliveryActivity
 import com.intermarche.moninter.ui.checkout.newdelivery.choosedeliverymode.infoscard.DeliveryModeInfosCardBuilder
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
@@ -30,6 +31,7 @@ import timber.log.Timber
 open class DeliveryModeViewModel(
     protected val deliveryMethod: DeliveryMethod,
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
+    private val resources: AndroidResources,
     protected val viewModelScope: CoroutineScope,
     backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) {
@@ -120,8 +122,8 @@ open class DeliveryModeViewModel(
         return dateTime?.let {
             stringRes(
                 labelRes,
-                it.toLocalDate().formatTodayTomorrowDate(),
-                it.formatTime()
+                it.toLocalDate().formatTodayTomorrowDate(resources),
+                it.formatTime(resources)
             )
         } ?: LabelHolder.StringData("")
     }

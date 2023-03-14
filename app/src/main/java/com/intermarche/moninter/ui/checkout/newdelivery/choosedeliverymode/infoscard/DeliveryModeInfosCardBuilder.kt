@@ -38,7 +38,8 @@ class DeliveryModeInfosCardBuilder(
             conditions = buildConditions(),
             paymentModes = buildPaymentModes(),
             deliveryCostSubtitle = deliveryCostSubtitle,
-            deliveryCost = deliveryCosts
+            deliveryCost = deliveryCosts,
+            hasDeliveryPricingHelp = deliveryMethod.accessMode != Store.AccessMode.SHIPPING
         )
     }
 

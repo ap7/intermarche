@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.newdelivery.DeliveryActivity
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 import kotlinx.coroutines.CoroutineDispatcher
@@ -34,6 +35,7 @@ class ChooseDeliveryModeViewModel(
     private val getDeliveriesUseCase: GetDeliveriesUseCase,
     private val editShippingAddressUseCase: EditShippingAddressUseCase,
     private val tagManager: TagManager,
+    private val resources: AndroidResources,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
 
@@ -117,9 +119,10 @@ class ChooseDeliveryModeViewModel(
                         freeShippingConditionUseCase = freeShippingConditionUseCase,
                         editShippingAddressUseCase = editShippingAddressUseCase,
                         tagManager = tagManager,
+                        resources = resources,
                         viewModelScope = viewModelScope
                     )
-                else -> DeliveryModeViewModel(it, chooseDeliveryUseCase, viewModelScope)
+                else -> DeliveryModeViewModel(it, chooseDeliveryUseCase, resources, viewModelScope)
             }
         }
         deliveryModes.forEach {
@@ -175,6 +178,7 @@ class ChooseDeliveryModeViewModelFactory(
     private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
     private val getDeliveriesUseCase: GetDeliveriesUseCase,
     private val editShippingAddressUseCase: EditShippingAddressUseCase,
+    private val resources: AndroidResources,
     private val tagManager: TagManager
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -183,7 +187,8 @@ class ChooseDeliveryModeViewModelFactory(
             freeShippingConditionUseCase,
             getDeliveriesUseCase,
             editShippingAddressUseCase,
-            tagManager
+            tagManager,
+            resources
         ) as T
     }
 }

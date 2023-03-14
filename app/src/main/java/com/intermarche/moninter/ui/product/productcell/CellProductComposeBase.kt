@@ -23,7 +23,6 @@ import androidx.compose.ui.composed
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -266,7 +265,7 @@ internal fun PictoCollector(collector: Product.Collector, modifier: Modifier = M
 @Suppress("UnnecessaryComposedModifier")
 internal fun Modifier.leftRectBorder(
     sizeStroke: Dp,
-    brush: Brush = SolidColor(Color.Black)
+    brush: Brush = SolidColor(ItmColors.defaultTextColor)
 ): Modifier = composed(factory = {
     this.then(
         Modifier.drawWithCache {

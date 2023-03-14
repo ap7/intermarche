@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -31,7 +30,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment.Companion.CenterVertically
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
@@ -44,6 +42,7 @@ import com.intermarche.moninter.design_system.R as DSR
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.checkout.delivery.rectifyaddress.RectifyAddressDialog
 import com.intermarche.moninter.ui.designsystem.TextButtonS
+import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButtonBlack
@@ -62,6 +61,8 @@ import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringRes
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
+import com.intermarche.moninter.ui.designsystem.utils.toString
+import com.intermarche.moninter.ui.designsystem.warningUnderline
 import com.intermarche.moninter.ui.utils.ItmSnackbarHost
 import com.intermarche.moninter.ui.utils.SnackBarComposeDataHolder
 import kotlinx.coroutines.flow.Flow
@@ -106,7 +107,7 @@ fun ChooseDeliveryModeContent(
             Column(
                 modifier = modifier
                     .fillMaxSize()
-                    .background(color = ItmColors.grey50)
+                    .background(color = ItmColors.blueGrey)
                     .verticalScroll(rememberScrollState())
                     .padding(16.dp),
                 verticalArrangement = spacedBy(16.dp)
@@ -164,46 +165,44 @@ private fun DeliveryModeCard(
     val autoScroller = remember { BringIntoViewRequester() }
     var expanded by remember { mutableStateOf(false) }
 
-    BoxWithConstraints(
-        modifier = modifier
-            .bringIntoViewRequester(autoScroller)
-            .clip(shape = RoundedCornerShape(8.dp))
-            .background(
-                color = if (state.error?.isBlocking == true) ItmColors.grey100 else ItmColors.white
-            )
-            .padding(16.dp)
+    ItmCard(
+        modifier = modifier.bringIntoViewRequester(autoScroller),
+        withElevation = !(state.error?.isBlocking == true),
+        containerColor = if (state.error?.isBlocking == true) ItmColors.grey100 else ItmColors.white
     ) {
-        val showIcon = maxWidth > DELIVERY_MODE_CART_INNER_WIDTH_BREAKPOINT.dp
-        Column(
-            modifier = Modifier.animateContentSize(
-                finishedListener = { initialValue, targetValue ->
-                    if (initialValue.height < targetValue.height) scope.launch {
-                        autoScroller.bringIntoView()
+        BoxWithConstraints(modifier = Modifier.padding(16.dp)) {
+            val showIcon = maxWidth > DELIVERY_MODE_CART_INNER_WIDTH_BREAKPOINT.dp
+            Column(
+                modifier = Modifier.animateContentSize(
+                    finishedListener = { initialValue, targetValue ->
+                        if (initialValue.height < targetValue.height) scope.launch {
+                            autoScroller.bringIntoView()
+                        }
                     }
-                }
-            )
-        ) {
-            Row(horizontalArrangement = spacedBy(12.dp)) {
-                if (showIcon) {
-                    Icon(
-                        painterResource(state.iconRes),
-                        contentDescription = "",
-                        modifier = Modifier.size(40.dp),
-                        tint = ItmColors.defaultTextColor
+                )
+            ) {
+                Row(horizontalArrangement = spacedBy(12.dp)) {
+                    if (showIcon) {
+                        Icon(
+                            painterResource(state.iconRes),
+                            contentDescription = "",
+                            modifier = Modifier.size(40.dp),
+                            tint = ItmColors.defaultTextColor
+                        )
+                    }
+                    DeliveryModeContent(
+                        state = state,
+                        expanded = expanded,
+                        onClickExpand = { expanded = !expanded },
+                        onClickSelect = onClickSelect,
+                        onClickChangeUserAddress = onClickChangeUserAddress
                     )
                 }
-                DeliveryModeContent(
-                    state = state,
-                    expanded = expanded,
-                    onClickExpand = { expanded = !expanded },
-                    onClickSelect = onClickSelect,
-                    onClickChangeUserAddress = onClickChangeUserAddress
-                )
-            }
 
-            if (expanded) {
-                Spacer(modifier = Modifier.height(16.dp))
-                CardInfos(state = state.infos)
+                if (expanded) {
+                    Spacer(modifier = Modifier.height(16.dp))
+                    CardInfos(state = state.infos)
+                }
             }
         }
     }
@@ -223,13 +222,7 @@ private fun DeliveryModeContent(
             verticalSpacing = 4.dp,
             leftContent = { TextTitle2(labelRes = state.titleRes) },
             rightContent = state.freeLabel?.let {
-                {
-                    TagPositive(
-                        com.intermarche.moninter.ui.designsystem.utils.toString(
-                            labelResData = it
-                        )
-                    )
-                }
+                { TagPositive(toString(labelResData = it)) }
             }
         )
 
@@ -240,7 +233,12 @@ private fun DeliveryModeContent(
                     onClickChangeUserAddress = onClickChangeUserAddress
                 )
             state.error.isAddressError ->
-                DeliveryModeAddressErrorContent(state = state.error)
+                DeliveryModeAddressErrorContent(
+                    state = state.error,
+                    modifier = Modifier.let {
+                        if (state.freeLabel != null) it.padding(top = 8.dp) else it
+                    }
+                )
             else ->
                 DeliveryModeErrorContent(state = state.error)
         }
@@ -298,7 +296,7 @@ private fun DeliveryModeContent(
 @Composable
 private fun DeliveryModeMainContent(
     state: DeliveryModeUiState,
-    onClickChangeUserAddress: (() -> Unit)?,
+    onClickChangeUserAddress: (() -> Unit)?
 ) {
     with(state) {
         Row(verticalAlignment = CenterVertically) {
@@ -345,9 +343,13 @@ private fun DeliveryModeErrorContent(
 
 @Composable
 private fun DeliveryModeAddressErrorContent(
-    state: DeliveryModeErrorUiState
+    state: DeliveryModeErrorUiState,
+    modifier: Modifier = Modifier
 ) {
-    Row(horizontalArrangement = spacedBy(2.dp)) {
+    Row(
+        modifier = modifier,
+        horizontalArrangement = spacedBy(2.dp)
+    ) {
         if (!state.isAddressRectificationError) {
             Icon(
                 painterResource(id = R.drawable.ic_location_warning),
@@ -361,6 +363,7 @@ private fun DeliveryModeAddressErrorContent(
             labelResData = state.title,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.warningUnderline()
         )
     }
     Spacer(Modifier.height(12.dp))

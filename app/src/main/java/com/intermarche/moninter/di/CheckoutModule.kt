@@ -399,19 +399,23 @@ class CheckoutModule {
         freeShippingConditionUseCase: FreeShippingConditionUseCase,
         getDeliveriesUseCase: GetDeliveriesUseCase,
         editShippingAddressUseCase: EditShippingAddressUseCase,
+        resources: AndroidResources,
         tagManager: TagManager
     ) = ChooseDeliveryModeViewModelFactory(
         chooseDeliveryUseCase = chooseDeliveryUseCase,
         freeShippingConditionUseCase = freeShippingConditionUseCase,
         getDeliveriesUseCase = getDeliveriesUseCase,
         editShippingAddressUseCase = editShippingAddressUseCase,
+        resources = resources,
         tagManager = tagManager
     )
 
     @Provides
     fun provideSelectTimeSlotViewModelFactory(
         chooseDeliveryUseCase: ChooseDeliveryUseCase,
+        resources: AndroidResources
     ) = SelectTimeSlotsViewModelFactory(
-        chooseDeliveryUseCase = chooseDeliveryUseCase
+        chooseDeliveryUseCase = chooseDeliveryUseCase,
+        resources = resources
     )
 }

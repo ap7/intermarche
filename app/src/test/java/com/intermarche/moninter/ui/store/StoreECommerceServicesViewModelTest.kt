@@ -7,6 +7,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.Store.ECommerceService
+import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -35,6 +36,7 @@ class StoreECommerceServicesViewModelTest {
         val context = mock<Context>()
         val resources = mock<Resources>()
         given(context.resources).willReturn(resources)
+        given(resources.getResourceEntryName(any())).willReturn("")
         given(resources.getString(eq(R.string.delivery_access_mode_shipping))).willReturn("shippingLabel")
 
         // When

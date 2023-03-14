@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.account.address.UserAddress
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringRes
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
@@ -18,6 +19,7 @@ import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.capitalize
 import com.intermarche.moninter.utils.formatDateTimeWeekDay
 import com.intermarche.moninter.utils.formatTime
+import com.intermarche.moninter.utils.formatTimeStandalone
 import com.intermarche.moninter.utils.formatTodayTomorrowDate
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -26,6 +28,7 @@ import kotlinx.coroutines.launch
 class SelectTimeSlotsViewModel(
     private val accessMode: Store.AccessMode,
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
+    private val resources: AndroidResources
 ) : ViewModel() {
 
     val state = TimeSlotsUiState(
@@ -78,7 +81,7 @@ class SelectTimeSlotsViewModel(
         return chooseDeliveryUseCase.getMethod(accessMode)?.days?.map { day ->
             val remainingSlots = day.timeSlots.count { it.available }
             DayUiState(
-                label = day.date.formatTodayTomorrowDate().capitalize(),
+                label = day.date.formatTodayTomorrowDate(resources).capitalize(),
                 remainingSlots = if (remainingSlots <= 2) quantityStringRes(
                     R.plurals.timeslots_remainings,
                     remainingSlots,
@@ -93,8 +96,8 @@ class SelectTimeSlotsViewModel(
     private fun buildDriveTimeSlotLabel(timeSlot: Deliveries.TimeSlot): LabelHolder {
         return return stringRes(
             R.string.timeslots_drive_label,
-            timeSlot.start.formatTime(),
-            timeSlot.end.formatTime()
+            timeSlot.start.formatTimeStandalone(resources),
+            timeSlot.end.formatTimeStandalone(resources)
         )
     }
 
@@ -102,14 +105,14 @@ class SelectTimeSlotsViewModel(
         return if (timeSlot.start.toLocalDate() == timeSlot.end.toLocalDate()) {
             stringRes(
                 R.string.timeslots_drive24_same_day,
-                timeSlot.start.formatTime(),
-                timeSlot.end.formatTime()
+                timeSlot.start.formatTime(resources),
+                timeSlot.end.formatTime(resources)
             )
         } else {
             stringRes(
                 R.string.timeslots_drive24_different_days,
-                timeSlot.start.formatDateTimeWeekDay(),
-                timeSlot.end.formatDateTimeWeekDay()
+                timeSlot.start.formatDateTimeWeekDay(resources),
+                timeSlot.end.formatDateTimeWeekDay(resources)
             )
         }
     }
@@ -149,6 +152,7 @@ class SelectTimeSlotsViewModel(
 @Suppress("TooGenericExceptionCaught", "SwallowedException")
 class SelectTimeSlotsViewModelFactory(
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
+    private val resources: AndroidResources
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>, creationExtras: CreationExtras): T {
         return SelectTimeSlotsViewModel(
@@ -160,7 +164,8 @@ class SelectTimeSlotsViewModelFactory(
             } catch (e: Exception) {
                 Store.AccessMode.DRIVE
             },
-            chooseDeliveryUseCase = chooseDeliveryUseCase
+            chooseDeliveryUseCase = chooseDeliveryUseCase,
+            resources = resources
         ) as T
     }
 }

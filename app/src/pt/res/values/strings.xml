@@ -46,7 +46,9 @@
 
     <string name="error_ws">Ocorreu um erro</string>
 
-    <string name="account_deletion_warning">Atenção\u00a0!</string>
+    <string name="time_standalone_formatter">HH\':\'mm</string>
+
+  <string name="account_deletion_warning">Atenção\u00a0!</string>
     <string name="account_deletion_1">Está prestes a eliminar a sua conta\u00a0!</string>
     <string name="account_deletion_2">Deixará de poder usufruir das ofertas, serviços e vantagens reservadas aos titulares de contas.</string>
     <string name="account_deletion_3">Se já encomendou online</string>

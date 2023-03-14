@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.R
+import com.intermarche.moninter.design_system.R as DSR
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
@@ -151,7 +152,7 @@ fun CustomOfferDetail(
                     .clickable { listener.invoke(CustomOfferProductsAction.SeeCGU) }
             ) {
                 Image(
-                    painter = painterResource(id = R.drawable.ic_offers_question_cgu),
+                    painter = painterResource(id = DSR.drawable.ic_question_filled),
                     contentDescription = null,
                     modifier = Modifier.size(16.dp)
                 )

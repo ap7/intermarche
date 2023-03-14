@@ -582,7 +582,6 @@ class HomeViewModel(
         .observeOn(ItmSchedulers.mainThread())
 
     private fun doShowRedoOrderSection(orderPlaced: OrderPlaced, numberOfDays: Long): Boolean {
-        if (!FeatureFlippingConfig.isCoursesMinuteEnabled()) return false
 
         val nowDate = ZonedDateTime.now()
         return when (orderPlaced.status) {

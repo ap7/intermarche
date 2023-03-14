@@ -12,7 +12,7 @@
     </data>
 
     <LinearLayout
-        visible="@{model.loyaltyAdvantagesSectionVisibility &amp;&amp; ! model.isFidOptimEnabled}"
+        visible="@{model.loyaltyAdvantagesSectionVisibility}"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/white"

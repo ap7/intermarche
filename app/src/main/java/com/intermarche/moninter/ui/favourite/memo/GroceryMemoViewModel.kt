@@ -17,7 +17,6 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.favourite.memo.MemoItem
 import com.intermarche.moninter.domain.favourite.memo.UserMemoCrudUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.favourite.memo.State.MemoState
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -40,7 +39,6 @@ class GroceryMemoViewModel(
     private val userProfile: UserProfile,
     private val userMemoCrudUseCase: UserMemoCrudUseCase
 ) : ViewModel() {
-    val isFeatFlipplingIsEnabled = FeatureFlippingConfig.isOcrEnabled()
 
     private val _state = MutableLiveData<State>()
     val state: LiveData<State> = _state

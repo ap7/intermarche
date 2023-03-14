@@ -15,11 +15,8 @@ import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesViewModel
-import com.intermarche.moninter.utils.any
-import com.intermarche.moninter.utils.eq
 import kotlinx.coroutines.test.TestCoroutineDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert
@@ -76,13 +73,6 @@ class AccountAdvantagesViewModelTest {
         ItmSchedulers.initForTests()
         MockitoAnnotations.initMocks(this)
         FeatureFlippingLocal.init(sharedPreferences)
-
-        given(
-            sharedPreferences.getBoolean(
-                eq(FeatureFlippingConfig.getOffresPersonnaliseesId()),
-                any()
-            )
-        ).willReturn(true)
     }
 
     private suspend fun prepareUsecase() {

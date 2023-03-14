@@ -50,11 +50,9 @@ import com.google.accompanist.pager.PagerState
 import com.google.accompanist.pager.pagerTabIndicatorOffset
 import com.google.accompanist.pager.rememberPagerState
 import com.intermarche.moninter.R
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.ImageLoadingPlaceholders
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesPlaceholderActivityCompose
 import com.intermarche.moninter.ui.account.management.smartconso.questions.ALPHA_DISABLED
 import com.intermarche.moninter.ui.account.management.smartconso.questions.ALPHA_ENABLED
 import com.intermarche.moninter.ui.designsystem.ItmTab
@@ -250,30 +248,22 @@ fun CustomOffersList(
             listenerCustomOffers.invoke(CustomOffersAction.SeenLastOffer)
         }
     } else {
-        if (FeatureFlippingConfig.isMatEnVacancesEnabled()) {
-            AccountAdvantagesPlaceholderActivityCompose(offers, {
-                listenerCustomOffers.invoke(CustomOffersAction.ChangedPrefs)
-            }, {
-                listenerCustomOffers.invoke(CustomOffersAction.SeePromotions)
-            })
-        } else {
-            Box(modifier = Modifier.fillMaxSize()) {
-                val redirectWording =
-                    if (offers.onlineStore) R.string.custom_offers_empty_cta_message else null
-                EmptyStateFromModel(
-                    EmptyStateModel(
-                        titleRes = R.string.custom_offers_empty_title,
-                        descRes = R.string.custom_offers_empty_message,
-                        imageRef = R.drawable.ic_custom_offers_empty,
-                        primaryActionLabelRes = redirectWording,
-                        primaryAction = {
-                            listenerCustomOffers.invoke(
-                                CustomOffersAction.SeePromotions
-                            )
-                        }
-                    )
+        Box(modifier = Modifier.fillMaxSize()) {
+            val redirectWording =
+                if (offers.onlineStore) R.string.custom_offers_empty_cta_message else null
+            EmptyStateFromModel(
+                EmptyStateModel(
+                    titleRes = R.string.custom_offers_empty_title,
+                    descRes = R.string.custom_offers_empty_message,
+                    imageRef = R.drawable.ic_custom_offers_empty,
+                    primaryActionLabelRes = redirectWording,
+                    primaryAction = {
+                        listenerCustomOffers.invoke(
+                            CustomOffersAction.SeePromotions
+                        )
+                    }
                 )
-            }
+            )
         }
     }
 }

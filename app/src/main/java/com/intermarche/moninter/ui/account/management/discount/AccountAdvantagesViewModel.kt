@@ -111,9 +111,7 @@ class AccountAdvantagesViewModel(
         viewModelScope.launch(backgroundDispatcher) {
             val listTiles = arrayListOf<AdvantageTileTypeUI>()
             if (loyaltyStatus.value is LoyaltyStatus.Card) {
-                if (FeatureFlippingConfig.isWinningChallengesEnabled() &&
-                    winningChallengesUrl.isNotBlank()
-                ) {
+                if (winningChallengesUrl.isNotBlank()) {
                     listTiles.add(AdvantageTileTypeUI.WinningChallenges)
                 }
                 if (FeatureFlippingConfig.isCardVignettesEnabled()) {
@@ -122,24 +120,16 @@ class AccountAdvantagesViewModel(
                 if (FeatureFlippingConfig.isCardCommunautesEnabled()) {
                     listTiles.add(AdvantageTileTypeUI.Communities)
                 }
-                if (FeatureFlippingConfig.isCardAvantagesPetitsBudgetsEnabled()) {
-                    listTiles.add(AdvantageTileTypeUI.CommunityBudget)
-                }
+                listTiles.add(AdvantageTileTypeUI.CommunityBudget)
                 if (FeatureFlippingConfig.isCardMesOffresPersonnaliseesEnabled() && hasCustomOffers) {
                     listTiles.add(AdvantageTileTypeUI.CustomOffers(tilesDataHolder.customOffers))
                 }
             }
-            if (loyaltyStatus.value is LoyaltyStatus.None &&
-                FeatureFlippingConfig.isWinningChallengesEnabled()
-            ) {
+            if (loyaltyStatus.value is LoyaltyStatus.None) {
                 listTiles.add(AdvantageTileTypeUI.WinningChallenges)
             }
-            if (FeatureFlippingConfig.isCardBaEnabled()) {
-                listTiles.add(AdvantageTileTypeUI.Vouchers(tilesDataHolder.vouchers))
-            }
-            if (FeatureFlippingConfig.isCardCodeDeReductionEnabled()) {
-                listTiles.add(AdvantageTileTypeUI.DiscountCode(tilesDataHolder.discountCode))
-            }
+            listTiles.add(AdvantageTileTypeUI.Vouchers(tilesDataHolder.vouchers))
+            listTiles.add(AdvantageTileTypeUI.DiscountCode(tilesDataHolder.discountCode))
 
             listTiles.sortedBy {
                 it.order
@@ -179,35 +169,19 @@ class AccountAdvantagesViewModel(
     }
 
     fun getCustomOffers(card: LoyaltyStatus.Card) {
-        if (FeatureFlippingConfig.isOffresPersonnaliseesEnabled()) {
-            viewModelScope.launch(backgroundDispatcher) {
-                val userId = customOffersUseCase.getAccountID()
-                val cardId = card.account.loyaltyCard?.cardNumber
+        viewModelScope.launch(backgroundDispatcher) {
+            val userId = customOffersUseCase.getAccountID()
+            val cardId = card.account.loyaltyCard?.cardNumber
 
-                if (userId != null && cardId != null) {
-                    val customOffers = customOffersUseCase.getCustomOffers(userId, cardId)
-                    val offersNb = customOffers.map { it.offersTotalNumber }.getOrDefault(0)
-                    hasCustomOffers = customOffers.getOrNull()?.offers?.any {
-                        it.getUnavailabilityType() == CustomOfferUnavailabilityType.AVAILABLE
-                    } ?: false
-                    tilesDataHolder.customOffers = CustomOffersInfosUIData(offersNb.toInt())
-                    updateTiles()
-                }
+            if (userId != null && cardId != null) {
+                val customOffers = customOffersUseCase.getCustomOffers(userId, cardId)
+                val offersNb = customOffers.map { it.offersTotalNumber }.getOrDefault(0)
+                hasCustomOffers = customOffers.getOrNull()?.offers?.any {
+                    it.getUnavailabilityType() == CustomOfferUnavailabilityType.AVAILABLE
+                } ?: false
+                tilesDataHolder.customOffers = CustomOffersInfosUIData(offersNb.toInt())
+                updateTiles()
             }
-        } else {
-            compositeDisposable += useCase
-                .getUserVoucherNumber()
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(
-                    {
-                        tilesDataHolder.customOffers = CustomOffersInfosUIData(it)
-                        updateTiles()
-                    },
-                    {
-                        Timber.e("Error while fetching custom offers")
-                    }
-                )
         }
     }
 

@@ -16,9 +16,7 @@ class SmartConsoRefreshStrategy(
 ) : RxStartAppWorker() {
 
     override fun startupWork() {
-        if (FeatureFlippingConfig.isEntreeConsomieuxEnabled() &&
-            FeatureFlippingConfig.isGlobalSmartConsoEnabled()
-        ) {
+        if (FeatureFlippingConfig.isGlobalSmartConsoEnabled()) {
             compositeDisposable.add(
                 Maybe.fromCallable {
                     userProfile.getAuthProfile()?.accountId

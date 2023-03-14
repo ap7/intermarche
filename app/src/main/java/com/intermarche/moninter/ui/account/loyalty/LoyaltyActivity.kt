@@ -15,7 +15,6 @@ import androidx.compose.material.ExperimentalMaterialApi
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.LoyaltyActivityBinding
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.BottomNavBarHelper
@@ -127,14 +126,12 @@ class LoyaltyActivity : NavigableActivity(R.layout.loyalty_activity, Type.LOYALT
         viewModel = getViewModel { viewModelFactory.supply() }
         bindings.model = viewModel
         bindings.lifecycleOwner = this
-        if (FeatureFlippingConfig.isOptimFidEnabled()) {
-            bindings.composeLoyalty.setContent {
-                LoyaltyInfo(
-                    viewModel,
-                    onClickDiscount = { showAdvantages() },
-                    onLowBudgetClicked = { openCustomTab(Uri.parse(getString(R.string.loyalty_low_budget_url))) }
-                )
-            }
+        bindings.composeLoyalty.setContent {
+            LoyaltyInfo(
+                viewModel,
+                onClickDiscount = { showAdvantages() },
+                onLowBudgetClicked = { openCustomTab(Uri.parse(getString(R.string.loyalty_low_budget_url))) }
+            )
         }
         if (viewModel.shouldShowFullScreenCardOnCreate(isLandscape)) {
             tagManager.tagEvent(

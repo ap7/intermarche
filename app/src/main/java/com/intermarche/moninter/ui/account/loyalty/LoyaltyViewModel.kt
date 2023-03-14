@@ -34,7 +34,6 @@ import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.domain.store.delivery.formatToSimpleDate
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.event.EmptyLiveEvent
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -119,7 +118,6 @@ class LoyaltyViewModel(
     val actionGoToCreateLoyalty = EmptyLiveEvent()
     val actionShowFullScreenCard = EmptyLiveEvent()
     val actionDataChanged = LiveEvent<Boolean>()
-    val isFidOptimEnabled = FeatureFlippingConfig.isOptimFidEnabled()
 
     // (showLoadedVouchers: Boolean, isPressOnZone: Boolean)
     val actionGotoVouchers = LiveEvent<Pair<Boolean, Boolean>>()

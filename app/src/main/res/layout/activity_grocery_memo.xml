@@ -78,31 +78,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
 
-                <FrameLayout
-                    android:id="@+id/separator_scan"
-                    visible="@{model.isFeatFlipplingIsEnabled}"
-                    android:layout_width="@dimen/value_1dp"
-                    android:layout_height="@dimen/value_0dp"
-                    android:layout_marginTop="@dimen/value_4dp"
-                    android:layout_marginBottom="@dimen/value_4dp"
-                    android:background="@color/outline"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintHorizontal_bias="0.825"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-
-                <ImageButton
-                    android:id="@+id/iconOCR"
-                    style="@style/scan_icon_home"
-                    visible="@{model.isFeatFlipplingIsEnabled}"
-                    android:onClick="@{() -> model.onOCRClicked()}"
-                    android:src="@drawable/ic_scan_search"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@+id/separator_scan"
-                    app:layout_constraintTop_toTopOf="parent" />
-
                 <ImageView
                     android:id="@+id/imageView8"
                     android:layout_width="wrap_content"

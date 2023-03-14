@@ -266,7 +266,7 @@ class AccountConnectedFragment : BaseFragment() {
             startActivity(AccountDiscountsActivityLegacy.createIntent(it.context))
         }
         helpView.setOnClickListener { startActivity(AccountHelpActivity.createIntent(it.context)) }
-        if (!FeatureFlippingConfig.isEntreeConsomieuxEnabled()) {
+        if (!FeatureFlippingConfig.isGlobalSmartConsoEnabled()) {
             consoMieuxGroup.go()
         }
         consoMieuxView.setOnClickListener {

@@ -37,24 +37,6 @@
       "isEnabled": true
     },
     {
-      "id": "card_avantages_petits_budgets",
-      "name": "Avantages petits budgets",
-      "description": "",
-      "isEnabled": true
-    },
-    {
-      "id": "card_ba",
-      "name": "Card BA",
-      "description": "",
-      "isEnabled": true
-    },
-    {
-      "id": "card_code_de_reduction",
-      "name": "Code de réduction",
-      "description": "",
-      "isEnabled": true
-    },
-    {
       "id": "card_mes_offres_personnalisees",
       "name": "Card Mes offres personnalisées",
       "description": "",
@@ -67,21 +49,9 @@
       "isEnabled": true
     },
     {
-      "id": "consomieux_spendable_money",
-      "name": "Euros à dépenser",
-      "description": "",
-      "isEnabled": true
-    },
-    {
       "id": "contact_mkp_seller",
       "name": "mkp contact vendeur",
       "description": "mkp contact vendeur",
-      "isEnabled": true
-    },
-    {
-      "id": "courses_minute",
-      "name": "Courses minute",
-      "description": "Nouvelle page Courses Minute depuis la home",
       "isEnabled": true
     },
     {
@@ -115,12 +85,6 @@
       "isEnabled": false
     },
     {
-      "id": "entree_consomieux",
-      "name": "Entrée Consomieux",
-      "description": "",
-      "isEnabled": true
-    },
-    {
       "id": "gas_station",
       "name": "Gas station",
       "description": "",
@@ -135,12 +99,6 @@
     {
       "id": "full_investi",
       "name": "Full Investi",
-      "description": "",
-      "isEnabled": true
-    },
-    {
-      "id": "intercalaire_consomieux",
-      "name": "Intercalaire ConsoMieux",
       "description": "",
       "isEnabled": true
     },
@@ -183,18 +141,6 @@
     {
       "id": "nps_faq",
       "name": "NPS FAQ",
-      "description": "",
-      "isEnabled": true
-    },
-    {
-      "id": "ocr",
-      "name": "Intégration OCR",
-      "description": "Ajout de mémos à partir d'une liste de course papier scanner",
-      "isEnabled": false
-    },
-    {
-      "id": "optim_fid",
-      "name": "optim_fid",
       "description": "",
       "isEnabled": true
     },
@@ -283,12 +229,6 @@
       "isEnabled": true
     },
     {
-      "id": "add_to_wallet",
-      "name": "Ajout Wallet",
-      "description": "",
-      "isEnabled": false
-    },
-    {
       "id": "tech_cacom_is_enabled",
       "name": "Cacom (Prospectus)",
       "description": "",
@@ -298,12 +238,6 @@
       "id": "tech_long_request_timeout",
       "name": "30s request timeout",
       "description": "Pour le debug uniquement, allongement du timeout des requêtes à 30 secondes.",
-      "isEnabled": false
-    },
-    {
-      "id": "offres_personnalisees",
-      "name": "Offres personnalisées",
-      "description": "",
       "isEnabled": false
     },
     {
@@ -349,12 +283,6 @@
       "isEnabled": false
     },
     {
-      "id": "consomieux_periode",
-      "name": "Consomieux période",
-      "description": "",
-      "isEnabled": true
-    },
-    {
       "id": "wording_avantages_carte",
       "name": "Wording avantages carte",
       "description": "",
@@ -377,12 +305,6 @@
       "name": "new store locator zoned search",
       "description": "",
       "isEnabled": false
-    },
-    {
-      "id": "mat_en_vacances",
-      "name": "MAT Vacances",
-      "description": "",
-      "isEnabled": true
     },
     {
       "id": "communaute_petits_budgets",
@@ -466,12 +388,6 @@
       "id": "tech_social_login",
       "name": "Social Login",
       "description": "Affichage du bouton création de compte avec google et écran intermédiaire",
-      "isEnabled": false
-    },
-    {
-      "id": "winning_challenges",
-      "name": "Défis gagnants",
-      "description": "Affichage des défis gagnants dans avantages",
       "isEnabled": false
     },
     {

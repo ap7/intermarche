@@ -22,7 +22,6 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
-import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.communities.CommunitiesActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
@@ -255,11 +254,7 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
 
     object CustomOffersLink : FidelityActions(true) {
         override fun action(activity: Activity) {
-            if (FeatureFlippingConfig.isOffresPersonnaliseesEnabled()) {
-                activity.goTo(CustomOffersActivity.createIntent(activity))
-            } else {
-                activity.goTo(DownloadableVouchersActivity.createIntent(activity, false))
-            }
+            activity.goTo(CustomOffersActivity.createIntent(activity))
         }
 
         override fun tracking(activity: Activity, tagManager: TagManager) {

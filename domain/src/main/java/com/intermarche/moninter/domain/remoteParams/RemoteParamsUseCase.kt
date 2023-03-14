@@ -1,6 +1,5 @@
 package com.intermarche.moninter.domain.remoteParams
 
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Single
 
 class RemoteParamsUseCase(private val remoteParamsRepository: RemoteParamsRepository) {
@@ -26,12 +25,12 @@ class RemoteParamsUseCase(private val remoteParamsRepository: RemoteParamsReposi
     }
 
     fun getRemoteNumberVisitToBonus(): Single<Int> {
-        return if (FeatureFlippingConfig.isOptimFidEnabled()) remoteParamsRepository.getRemoteParams()
+        return remoteParamsRepository.getRemoteParams()
             .map {
                 it.getInt(VISIT_COUNT_BEFORE_BONUS_KEY)
             }.onErrorReturn {
                 3
-            } else Single.just(3)
+            }
     }
 
     fun getRemoteCartSubstitutionCount(): Single<Int> {

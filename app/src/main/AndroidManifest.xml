@@ -441,8 +441,7 @@
             android:theme="@style/AppTheme.Callback" />
         <activity
             android:name=".ui.account.loyalty.FullScreenLoyaltyCardActivity"
-            android:screenOrientation="sensorLandscape"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+            android:screenOrientation="sensorLandscape" />
         <activity
             android:name=".ui.onboarding.OnboardingActivity"
             android:screenOrientation="sensorPortrait" />

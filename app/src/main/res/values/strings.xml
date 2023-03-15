@@ -2857,7 +2857,7 @@ en cours</string>
     <string name="smart_conso_start_questionnaire">Commencer</string>
 
     <string name="consomieux_recap_title">Faire vos courses n\'a jamais été aussi simple</string>
-    <string name="consomieux_recap_questions_bold">Répondez à ces questions</string>
+    <string name="consomieux_recap_questions_bold">Répondez à ces 5 questions</string>
     <string name="consomieux_recap_questions_regular">\nsur vos habitudes alimentaires</string>
     <string name="consomieux_recap_shelves_bold">Parcourez les rayons</string>
     <string name="consomieux_recap_shelves_regular">\nou scannez directement les produits.</string>

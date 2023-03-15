@@ -77,7 +77,7 @@ class ConsoMieuxPrefsActivity :
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             android.R.id.home -> {
-                viewModel.backReceived(true)
+                viewModel.backReceived()
                 true
             }
             else -> super.onOptionsItemSelected(item)

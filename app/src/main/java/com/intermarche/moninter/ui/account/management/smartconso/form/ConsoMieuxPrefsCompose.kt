@@ -286,6 +286,7 @@ fun SmartConsoQuestionnaireQuestionBuilder(
     ) {
         when (question.style) {
             SmartConsoPreferencesQuestionStyleType.DATEPICKER -> {
+                TextContentLR(question.label)
                 val answer = (
                     answers.asIterable().firstOrNull { it.first == question.questionId }
                         ?.second as String?

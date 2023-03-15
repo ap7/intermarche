@@ -2694,7 +2694,20 @@
     <string name="questionnaire_continue_before_mandatory_title">Continue a introduzir as suas preferências alimentares!</string>
     <string name="questionnaire_continue_after_mandatory_title">Continue a introduzir as suas preferências alimentares!</string>
     <string name="questionnaire_continue_title">Continue a introduzir as suas preferências alimentares!</string>
-    <!-- Optins-->
+
+  <string name="consomieux_recap_title">T_Faire vos courses n\'a jamais été aussi simple</string>
+  <string name="consomieux_recap_questions_bold">T_Répondez à ces 5 questions</string>
+  <string name="consomieux_recap_questions_regular">T_\nsur vos habitudes alimentaires</string>
+  <string name="consomieux_recap_shelves_bold">T_Parcourez les rayons</string>
+  <string name="consomieux_recap_shelves_regular">T_\nou scannez directement les produits.</string>
+  <string name="consomieux_recap_score_bold">T_Bénéficiez de scores personnalisés</string>
+  <string name="consomieux_recap_score_regular">T_\net de recommandations pour mieux choisir vos produits.</string>
+  <string name="consomieux_recap_faq">T_Consultez notre FAQ</string>
+  <string name="consomieux_recap_cgu">T_Conditions générales d’utilisation</string>
+  <string name="consomieux_recap_cookies">T_Politique données personnelles et cookies</string>
+  <string name="consomieux_recap_optin">T_J’accepte que mes données de préférences alimentaires soient utilisées par Intermarché à des fins de personnalisation de mon expérience client.</string>
+
+  <!-- Optins-->
     <!-- Account creation -->
     <string name="optin_account_creation_form_title">Usufrua de ofertas e novidades</string>
     <string name="optin_account_creation_form_accept_message_itm">Quero receber ofertas e dicas do Intermarché:</string>

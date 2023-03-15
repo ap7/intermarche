@@ -25,8 +25,6 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
-import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.OrdersRedirectionType
@@ -177,7 +175,7 @@ class UriToIntentMapper(
                     it.startsWith(CART_PATH, ignoreCase = true) -> Result.success(
                         ShoppingCartActivity.createIntent(activity)
                     )
-                    it.startsWith(LOYALTY_PATH, ignoreCase = true) -> manageLoyalty(uri)
+                    it.startsWith(LOYALTY_PATH, ignoreCase = true) -> manageLoyalty()
                     it.startsWith(CHALLENGES_PATH, ignoreCase = true) -> Result.success(
                         AccountAdvantagesActivity.createIntent(activity, true)
                     )
@@ -363,18 +361,10 @@ class UriToIntentMapper(
         }
     }
 
-    private suspend fun manageLoyalty(uri: Uri): Result<Intent> {
+    private suspend fun manageLoyalty(): Result<Intent> {
         return withContext(backgroundDispatcher) {
             runSuspendCatching {
-                if (uri.lastPathSegment == MAT_PATH) {
-                    if (userSession.isSignedIn() && userProfile.hasLoyaltyCard()) {
-                        DownloadableVouchersActivity.createIntent(activity, false)
-                    } else {
-                        LoyaltyActivity.createIntent(activity)
-                    }
-                } else {
-                    LoyaltyActivity.createIntent(activity)
-                }
+                AccountAdvantagesActivity.createIntent(activity)
             }
         }
     }
@@ -579,7 +569,7 @@ class UriToIntentMapper(
                         when (it) {
                             "mes-avantages" -> {
                                 if (userProfile.hasLoyaltyCard()) {
-                                    LoyaltyActivity.createIntent(activity)
+                                    AccountAdvantagesActivity.createIntent(activity)
                                 } else {
                                     AccountActivity.createIntent(activity)
                                 }

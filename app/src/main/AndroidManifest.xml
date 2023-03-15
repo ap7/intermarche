@@ -210,11 +210,6 @@
             android:launchMode="singleTask"
             android:theme="@style/AppTheme.Callback" />
         <activity
-            android:name=".ui.account.loyalty.LoyaltyActivity"
-            android:label="@string/loyalty_title"
-            android:launchMode="singleTask"
-            android:theme="@style/AppTheme.NavigableActivity" />
-        <activity
             android:name=".ui.account.loyalty.LoyaltyAuthenticationActivity"
             android:label="@string/loyalty_title"
             android:launchMode="singleTask"
@@ -235,18 +230,18 @@
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.account.loyalty.LoyaltyLinkingActivity"
-            android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"
+            android:parentActivityName=".ui.account.management.discount.AccountAdvantagesActivity"
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.account.loyalty.LoyaltyStoreActivity"
             android:label="@string/loyalty_store_title"
             android:launchMode="singleTop"
-            android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"
+            android:parentActivityName=".ui.account.management.discount.AccountAdvantagesActivity"
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.account.loyalty.LoyaltySuccessActivity"
             android:label="@string/loyalty_success_title"
-            android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"
+            android:parentActivityName=".ui.account.management.discount.AccountAdvantagesActivity"
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.account.loyalty.LoyaltyTosActivity"
@@ -456,17 +451,7 @@
             android:label="@string/feedback_title"
             android:screenOrientation="sensorPortrait"
             android:theme="@style/AppTheme" />
-        <activity
-            android:name=".ui.account.loyalty.voucher.DownloadableVouchersActivity"
-            android:label="@string/vouchers_activity"
-            android:parentActivityName=".ui.account.loyalty.LoyaltyActivity"
-            android:screenOrientation="sensorPortrait" />
         <activity android:name="com.CritizrSDK.CritizrActivity" />
-        <activity
-            android:name=".ui.account.loyalty.voucher.VoucherDetailsActivity"
-            android:label="@string/vouchers_activity"
-            android:parentActivityName=".ui.account.loyalty.voucher.DownloadableVouchersActivity"
-            android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.checkout.conflicts.CheckoutConflictActivity"
             android:label="@string/checkout_conflict_activity"

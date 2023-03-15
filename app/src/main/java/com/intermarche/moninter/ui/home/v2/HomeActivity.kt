@@ -37,10 +37,8 @@ import com.intermarche.moninter.system.ShortcutFactory
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.LuckyCartBannerCompose
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel.Listener
-import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegate
 import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegateImpl
 import com.intermarche.moninter.ui.addToShoppingCartList
@@ -103,7 +101,6 @@ class HomeActivity :
         Type.HOME,
         true
     ),
-    Listener,
     QuantityPickerDialog.OnDialogInteractionListener,
     ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback,
     SocialAccountSignoutDelegate by SocialAccountSignoutDelegateImpl() {
@@ -324,7 +321,7 @@ class HomeActivity :
                     goTo(AccountActivity.createIntent(this@HomeActivity))
                 },
                 onClickLoyatyOk = {
-                    goTo(LoyaltyActivity.createIntent(this@HomeActivity))
+                    goTo(AccountAdvantagesActivity.createIntent(this@HomeActivity))
                 }
             )
         }
@@ -635,18 +632,6 @@ class HomeActivity :
             }
         }
         return super.dispatchTouchEvent(ev)
-    }
-
-    /* *********************************************
-     * ViewModel listener
-     * *********************************************/
-    override fun onShowMore(isMaximumReached: Boolean, isPressOnZone: Boolean) {
-        goTo(
-            DownloadableVouchersActivity.createIntent(
-                context = this,
-                showLoadedVouchers = isMaximumReached
-            )
-        )
     }
 
 // ================================================

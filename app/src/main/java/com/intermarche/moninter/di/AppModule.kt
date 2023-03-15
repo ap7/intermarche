@@ -95,9 +95,6 @@ import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.incidents.IncidentsUseCase
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
-import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
-import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInteractor
-import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
 import com.intermarche.moninter.domain.mkpsellerinfo.GetMkpSellerEvaluationsUseCase
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.offers.CustomOffersUseCase
@@ -184,9 +181,6 @@ import com.intermarche.moninter.ui.account.consomieux.bilanconso.BilanConsoProdu
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailViewModelFactory
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardViewModelFactory
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModelFactory
-import com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelFactory
-import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountConnectedViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
@@ -1175,31 +1169,6 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideLoyaltyViewModelFactory(
-        loyaltyRepository: LoyaltyRepository,
-        userProfile: UserProfile,
-        accountService: AccountService,
-        getUserVouchersInteractor: GetUserVouchersInteractor,
-        localPreferences: LocalPreferences,
-        userSession: UserSession,
-        stickersUseCase: StickersUseCase,
-        storesManager: UserStoresManager,
-        paramsUseCase: RemoteParamsUseCase
-    ): LoyaltyViewModelFactory {
-        return LoyaltyViewModelFactory(
-            loyaltyRepository,
-            userProfile,
-            accountService,
-            getUserVouchersInteractor,
-            localPreferences,
-            userSession,
-            stickersUseCase,
-            storesManager,
-            paramsUseCase = paramsUseCase
-        )
-    }
-
-    @Provides
     fun provideScanHistoryViewModelFactory(
         useCase: ScanHistoryUseCase,
         shoppingCart: ShoppingCart,
@@ -1411,24 +1380,6 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideTagTasks(storesManager: UserStoresManager, tagManager: TagManager): TagTasks {
         return TagTasks(storesManager, tagManager)
-    }
-
-    @Provides
-    @Singleton
-    fun provideVouchersViewModelFactory(
-        getUserVouchersInteractor: GetUserVouchersInteractor,
-        voucherFilteringRules: VoucherFilteringRules,
-        submitUserVouchersInteractor: SubmitUserVouchersInteractor
-    ): UserVouchersViewModelFactory {
-        return UserVouchersViewModelFactory(
-            getUserVouchersInteractor, voucherFilteringRules, submitUserVouchersInteractor
-        )
-    }
-
-    @Provides
-    @Singleton
-    fun provideVoucherDetailsViewModelFactory(): VoucherDetailsViewModelFactory {
-        return VoucherDetailsViewModelFactory()
     }
 
     @Provides
@@ -1645,7 +1596,6 @@ class AppModule(private val application: Application) {
         loyaltyRepository: LoyaltyRepository,
         storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
         getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
-        getUserVouchersInteractor: GetUserVouchersInteractor,
         userSession: UserSession,
         syncAccountInteractor: SyncAccountInteractor,
         androidResources: AndroidResources,
@@ -1679,7 +1629,6 @@ class AppModule(private val application: Application) {
             storeNextTimeSlotInteractor = storeNextTimeSlotInteractor,
             getHomeGalleriesInteractor = getHomeGalleriesInteractor,
             userSession = userSession,
-            getUserVoucherInteractor = getUserVouchersInteractor,
             syncAccountInteractor = syncAccountInteractor,
             androidResources = androidResources,
             userLocalStoreRepository = userLocalStoreRepo,

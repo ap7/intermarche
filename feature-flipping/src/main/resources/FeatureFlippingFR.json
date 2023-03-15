@@ -274,7 +274,7 @@
       "id": "card_communautes",
       "name": "Cartes Communautés",
       "description": "",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "wording_avantages_carte",

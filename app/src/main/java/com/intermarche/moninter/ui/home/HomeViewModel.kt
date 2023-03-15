@@ -40,9 +40,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.INELIGIBLE
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NO_LOYALTY
-import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
 import com.intermarche.moninter.domain.loyalty.toLoyaltyIdentifiers
-import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrderPlaced.Status.CANCELED
 import com.intermarche.moninter.domain.order.OrderPlaced.Status.CONTACT_STORE
@@ -87,7 +85,6 @@ import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.consent.Vendors
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel
 import com.intermarche.moninter.ui.account.management.discount.formatVisitsInfos
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.home.v2.HomeActivity
@@ -163,7 +160,6 @@ class HomeViewModel(
     private val loyaltyRepository: LoyaltyRepository,
     private val storeNextTimeSlotInteractor: StoreNextTimeSlotInteractor,
     private val getHomeGalleriesInteractor: GetHomeGalleriesInteractor,
-    private val getUserVoucherInteractor: GetUserVouchersInteractor,
     private val userSession: UserSession,
     private val syncAccountInteractor: SyncAccountInteractor,
     private val androidResources: AndroidResources,
@@ -232,10 +228,6 @@ class HomeViewModel(
     val showAccountIncompleteFlow: SharedFlow<Boolean> = _showAccountIncompleteFlow
 
     private var fetchHomeShopProductListJob: Job? = null
-
-    val vouchers by lazy {
-        LoyaltyDownloadableVouchersViewModel(getUserVoucherInteractor)
-    }
 
     private val homePromoShopsViewModel by lazy {
         HomePromoShopsViewModel(onShopRedirection = { homeShop ->
@@ -541,11 +533,6 @@ class HomeViewModel(
                                 forceLoad = force
                             ).toObservable()
                         }
-                    }
-                }
-                .doOnNext {
-                    if (it.status == OK) {
-                        vouchers.load(force)
                     }
                 }
         }.doOnSubscribe { loyaltyRetry.onNext(false) }

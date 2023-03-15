@@ -100,10 +100,6 @@ import com.intermarche.moninter.data.network.home.TGTGRepositoryImplLegacy
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
 import com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepository
 import com.intermarche.moninter.data.network.loyalty.NetworkStickersOperationsRepository
-import com.intermarche.moninter.data.network.loyalty.voucher.CatalinaEncrypter
-import com.intermarche.moninter.data.network.loyalty.voucher.NetworkVoucherRepository
-import com.intermarche.moninter.data.network.loyalty.voucher.UserVouchersStatus
-import com.intermarche.moninter.data.network.loyalty.voucher.VoucherApi
 import com.intermarche.moninter.data.network.mkp.seller.offer.MkpSellerOfferRepository
 import com.intermarche.moninter.data.network.mkp.seller.offer.MkpSellerProductApi
 import com.intermarche.moninter.data.network.notification.NotificationRepositoryImpl
@@ -199,9 +195,6 @@ import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.incidents.IncidentsRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
-import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVoucher
-import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilter
-import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
 import com.intermarche.moninter.domain.mkpsellerinfo.MkpSellerInfoRepository
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.domain.offers.CustomOffersRepository
@@ -850,40 +843,6 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideVoucherCache(
-        gson: Gson,
-        diskLruCache: DiskLruCache
-    ): Cache<Array<DownloadableVoucher>> {
-        return LRUPersistentCache(
-            gson,
-            Array<DownloadableVoucher>::class.java,
-            diskLruCache,
-            TTL.expiringTomorrow()
-        )
-    }
-
-    @Provides
-    @Singleton
-    fun provideVoucherStatusCache(): Cache<UserVouchersStatus> {
-        return InMemoryCache(TTL.expiringTomorrow())
-    }
-
-    @Provides
-    @Singleton
-    fun provideVoucherFiltersCache(
-        gson: Gson,
-        diskLruCache: DiskLruCache
-    ): Cache<Array<VoucherFilter>> {
-        return LRUPersistentCache(
-            gson,
-            Array<VoucherFilter>::class.java,
-            diskLruCache,
-            TTL.expiringTomorrow()
-        )
-    }
-
-    @Provides
-    @Singleton
     fun provideProductsSearchResponseJson(
         gson: Gson,
         diskLruCache: DiskLruCache
@@ -893,30 +852,6 @@ class DataModule {
             ProductsSearchResponseJson::class.java,
             diskLruCache,
             TTL.expiringAfter(Duration.of(30, ChronoUnit.MINUTES))
-        )
-    }
-
-    @Provides
-    @Singleton
-    fun provideCatalinaEncrypter(urlEnvConfig: UrlEnvConfig): CatalinaEncrypter {
-        return CatalinaEncrypter(urlEnvConfig.catalinaKey)
-    }
-
-    @Provides
-    @Singleton
-    fun provideVoucherRepository(
-        voucherApi: VoucherApi,
-        voucherCache: Cache<Array<DownloadableVoucher>>,
-        voucherStatusCache: Cache<UserVouchersStatus>,
-        voucherBrandsCache: Cache<Array<VoucherFilter>>,
-        catalinaEncrypter: CatalinaEncrypter
-    ): VoucherRepository {
-        return NetworkVoucherRepository(
-            voucherApi = voucherApi,
-            voucherCache = voucherCache,
-            voucherStatusCache = voucherStatusCache,
-            voucherFiltersCache = voucherBrandsCache,
-            catalinaEncrypter = catalinaEncrypter
         )
     }
 

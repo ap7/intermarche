@@ -34,7 +34,6 @@ import com.intermarche.moninter.data.network.dmp.DmpRepositoryImp
 import com.intermarche.moninter.data.network.favourite.FavouriteListsApi
 import com.intermarche.moninter.data.network.gasstation.GasStationApi
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
-import com.intermarche.moninter.data.network.loyalty.voucher.VoucherApi
 import com.intermarche.moninter.data.network.mkp.seller.offer.MkpSellerProductApi
 import com.intermarche.moninter.data.network.offers.CustomOffersApi
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
@@ -522,15 +521,6 @@ class NetworkModule {
         @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): TermsOfServiceApi {
         return retrofit.create(TermsOfServiceApi::class.java)
-    }
-
-    @Provides
-    @Singleton
-    fun provideVoucherApi(
-        @Named(RETROFIT_CATALINA_PROVIDER_NAME) retrofit: Retrofit
-    ): VoucherApi {
-        return retrofit
-            .create(VoucherApi::class.java)
     }
 
     @Provides

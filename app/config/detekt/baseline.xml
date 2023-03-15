@@ -73,7 +73,6 @@
     <ID>EmptyDefaultConstructor:RecyclerViewIsNotEmpty.kt$RecyclerViewIsNotEmpty$()</ID>
     <ID>EmptyDefaultConstructor:State.kt$State.Loading$()</ID>
     <ID>EmptyDefaultConstructor:TagDebugDetailViewModel.kt$TagDebugDetailViewModelFactory$()</ID>
-    <ID>EmptyDefaultConstructor:VoucherDetailsViewModel.kt$VoucherDetailsViewModelFactory$()</ID>
     <ID>EmptyFunctionBlock:AccountCredentialsActivity.kt$AccountCredentialsActivity.&lt;no name provided&gt;${ }</ID>
     <ID>EmptyFunctionBlock:AccountCredentialsActivity.kt$AccountCredentialsActivity.&lt;no name provided&gt;${}</ID>
     <ID>EmptyFunctionBlock:AccountEditBillingAddressActivity.kt$AccountEditBillingAddressActivity${ }</ID>
@@ -187,8 +186,6 @@
     <ID>ImportOrdering:com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.account.loyalty.LoyaltySuccessActivity.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity.kt:3</ID>
-    <ID>ImportOrdering:com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity.kt:3</ID>
-    <ID>ImportOrdering:com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsActivity.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.account.management.AccountActivity.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.account.management.AccountConnectedFragment.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.account.management.AccountHelpActivity.kt:3</ID>
@@ -1157,9 +1154,6 @@
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.consomieux.BilanConsoSpendableViewModel.kt:126</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.consomieux.bilanconso.AlternativesProductActivity.kt:48</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.consomieux.bilanconso.BilanConsoProductByScoreActivity.kt:51</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity.kt:123</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity.kt:168</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity.kt:191</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.LoyaltyCompose.kt:155</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.LoyaltyCompose.kt:235</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.LoyaltyCompose.kt:260</ID>
@@ -1192,17 +1186,9 @@
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity.kt:240</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity.kt:254</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity.kt:267</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.kt:244</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.LoyaltyViewModel.kt:335</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.OngoingVisitsView.kt:140</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.OngoingVisitsView.kt:148</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.OngoingVisitsView.kt:179</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity.kt:166</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity.kt:174</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity.kt:194</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity.kt:273</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModel.kt:118</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModel.kt:204</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelTest.kt:108</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelTest.kt:135</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelTest.kt:136</ID>
@@ -1225,7 +1211,6 @@
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelTest.kt:275</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelTest.kt:313</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.voucher.UserVouchersViewModelTest.kt:503</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsActivity.kt:47</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.management.AccountActivity.kt:207</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.management.AccountAddressesViewModelTest.kt:103</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.management.AccountAddressesViewModelTest.kt:106</ID>
@@ -2050,7 +2035,6 @@
     <ID>SpreadOperator:TagDebugViewModel.kt$TagDebugViewModel$(*tagDebug.toTypedArray())</ID>
     <ID>SpreadOperator:TextViewExtensions.kt$(stringRes, *args)</ID>
     <ID>SpreadOperator:TextViewExtensions.kt$(stringRes, getQuantity, *args)</ID>
-    <ID>SpreadOperator:VoucherDetailsActivity.kt$VoucherDetailsActivity.Companion$(this, *transitions)</ID>
     <ID>SwallowedException:AuthStateManager.kt$AuthStateManager$e: Exception</ID>
     <ID>SwallowedException:BarcodeView.kt$BarcodeView$e: IllegalArgumentException</ID>
     <ID>SwallowedException:BaseActivity.kt$BaseActivity$e: ActivityNotFoundException</ID>
@@ -2486,6 +2470,5 @@
     <ID>WildcardImport:SplashScreenActivity.kt$import kotlinx.android.synthetic.main.splash_screen_layout.*</ID>
     <ID>WildcardImport:SwipeIndicator.kt$import kotlinx.android.synthetic.main.swipe_indicator_layout.view.*</ID>
     <ID>WildcardImport:TagDebugActivity.kt$import kotlinx.android.synthetic.main.activity_tag_debug.*</ID>
-    <ID>WildcardImport:VoucherDetailsActivity.kt$import kotlinx.android.synthetic.main.voucher_available_item.view.*</ID>
   </CurrentIssues>
 </SmellBaseline>

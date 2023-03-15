@@ -447,10 +447,8 @@
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepositoryTest.kt:204</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepositoryTest.kt:227</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.loyalty.NetworkLoyaltyRepositoryTest.kt:231</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.data.network.loyalty.voucher.NetworkVoucherRepository.kt:104</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.loyalty.voucher.NetworkVoucherRepositoryTest.kt:47</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.loyalty.voucher.NetworkVoucherRepositoryTest.kt:90</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.data.network.loyalty.voucher.VoucherApi.kt:19</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.notification.NotificationRepositoryImpl.kt:16</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.notification.NotificationRepositoryImpl.kt:33</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.data.network.order.Mapping.kt:138</ID>

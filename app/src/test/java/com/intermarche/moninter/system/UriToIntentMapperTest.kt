@@ -28,9 +28,9 @@ import com.intermarche.moninter.tools.consent.Vendors
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
+import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
@@ -261,7 +261,7 @@ class UriToIntentMapperTest {
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(loyaltyLink))
                     .getOrNull()!!.component!!.className
-            ).isEqualTo(LoyaltyActivity::class.java.canonicalName)
+            ).isEqualTo(AccountAdvantagesActivity::class.java.canonicalName)
         }
     }
 

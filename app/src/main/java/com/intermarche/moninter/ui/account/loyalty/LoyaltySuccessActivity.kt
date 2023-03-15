@@ -103,8 +103,6 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
         injector.releaseSignUpComponent()
         if (BottomNavBarHelper.isRubricageCompteEnabled) {
             goTo(AccountActivity.createIntent(this))
-        } else {
-            goTo(LoyaltyActivity.createIntent(this, viewModel.customContext))
         }
         finish()
     }

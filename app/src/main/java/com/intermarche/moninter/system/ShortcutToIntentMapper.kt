@@ -2,7 +2,7 @@ package com.intermarche.moninter.system
 
 import android.app.Activity
 import android.content.Intent
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
+import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
@@ -23,7 +23,7 @@ class ShortcutToIntentMapper(val activity: Activity, val shortcut: String?) {
             return when (shortcut) {
                 SHORTCUT_ACTION_LOYALTY -> {
                     Timber.i("loyalty")
-                    return LoyaltyActivity.createIntent(activity)
+                    return AccountAdvantagesActivity.createIntent(activity)
                 }
                 SHORTCUT_ACTION_SHELF -> {
                     Timber.i("shelf")

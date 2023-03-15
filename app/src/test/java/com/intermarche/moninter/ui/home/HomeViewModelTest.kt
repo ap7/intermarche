@@ -24,8 +24,6 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.INELIGIBLE
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NO_LOYALTY
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
-import com.intermarche.moninter.domain.loyalty.voucher.DownloadableVouchers
-import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
@@ -75,7 +73,6 @@ import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
-import org.mockito.kotlin.verifyNoInteractions
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
@@ -110,9 +107,6 @@ class HomeViewModelTest {
 
     @Mock
     private lateinit var storesManager: UserStoresManager
-
-    @Mock
-    private lateinit var getVouchersInteractor: GetUserVouchersInteractor
 
     @Mock
     private lateinit var shopAnimationsRepository: ShopAnimationsRepository
@@ -171,11 +165,6 @@ class HomeViewModelTest {
         shoppingCart = mock()
         luckyCartUseCase = mock()
         tgtgRepository = mock()
-        given(getVouchersInteractor.getUserVouchers(any())).willReturn(
-            Single.just(
-                DownloadableVouchers(emptyList(), emptyList(), emptyList(), emptyList())
-            )
-        )
 
         given(getDynamicUiUseCase.getCategoryDynamicUi(any(), any())).willReturn(
             Single.just(
@@ -192,7 +181,6 @@ class HomeViewModelTest {
             loyaltyRepository = loyaltyRepository,
             storeNextTimeSlotInteractor = sotreNextTimeSlotInteractor,
             getHomeGalleriesInteractor = homeGalleriesInteractor,
-            getUserVoucherInteractor = getVouchersInteractor,
             userSession = userSession,
             syncAccountInteractor = syncInteractor,
             androidResources = AndroidResources(RuntimeEnvironment.application),
@@ -406,7 +394,6 @@ class HomeViewModelTest {
             // Then
             .assertValue { loyaltyState -> loyaltyState.status == OK }
             .assertNoErrors()
-        verify(getVouchersInteractor).getUserVouchers(any())
     }
 
     @Test
@@ -420,7 +407,6 @@ class HomeViewModelTest {
             // Then
             .assertValue { loyaltyState -> loyaltyState.status == NO_LOYALTY }
             .assertNoErrors()
-        verifyNoInteractions(getVouchersInteractor)
     }
 
     @Test
@@ -432,7 +418,6 @@ class HomeViewModelTest {
             // Then
             .assertValue { loyaltyState -> loyaltyState.status == NOT_CONNECTED }
             .assertNoErrors()
-        verifyNoInteractions(getVouchersInteractor)
     }
 
     @Test

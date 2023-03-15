@@ -10,7 +10,7 @@ import com.intermarche.moninter.databinding.BilanSpendableActivityBinding
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
+import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -51,7 +51,7 @@ class BilanConsoSpendableActivity :
                             )
                         }
                         SavingsRedirection.FID -> {
-                            goTo(LoyaltyActivity.createIntent(this, Type.ACCOUNT))
+                            goTo(AccountAdvantagesActivity.createIntent(this))
                         }
                         SavingsRedirection.QUESTIONNAIRE -> Unit
                     }

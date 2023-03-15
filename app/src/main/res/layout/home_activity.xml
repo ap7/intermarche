@@ -9,11 +9,6 @@
         <import type="android.view.View" />
 
         <variable
-            name="vouchersViewModel"
-            type="com.intermarche.moninter.ui.account.loyalty.LoyaltyDownloadableVouchersViewModel" />
-
-
-        <variable
             name="onSearch"
             type="android.view.View.OnClickListener" />
 

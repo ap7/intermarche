@@ -96,10 +96,6 @@ import com.intermarche.moninter.domain.incidents.IncidentsUseCase
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
-import com.intermarche.moninter.domain.loyalty.voucher.GetUserVouchersInteractor
-import com.intermarche.moninter.domain.loyalty.voucher.SubmitUserVouchersInteractor
-import com.intermarche.moninter.domain.loyalty.voucher.VoucherFilteringRules
-import com.intermarche.moninter.domain.loyalty.voucher.VoucherRepository
 import com.intermarche.moninter.domain.mkpsellerinfo.GetMkpSellerEvaluationsUseCase
 import com.intermarche.moninter.domain.mkpsellerinfo.GetMkpSellerInfoUseCase
 import com.intermarche.moninter.domain.mkpsellerinfo.MkpSellerInfoRepository
@@ -407,30 +403,6 @@ class DomainModule {
             onlinePreferences,
             updateAccountInformationsUseCase
         )
-    }
-
-    @Provides
-    @Singleton
-    fun provideGetUserVouchersInteractor(
-        voucherRepository: VoucherRepository,
-        userProfile: UserProfile
-    ): GetUserVouchersInteractor {
-        return GetUserVouchersInteractor(voucherRepository, userProfile)
-    }
-
-    @Provides
-    @Singleton
-    fun provideSubmitUserVouchersInteractor(
-        voucherRepository: VoucherRepository,
-        userProfile: UserProfile
-    ): SubmitUserVouchersInteractor {
-        return SubmitUserVouchersInteractor(voucherRepository, userProfile)
-    }
-
-    @Provides
-    @Singleton
-    fun provideVoucherFilteringRules(): VoucherFilteringRules {
-        return VoucherFilteringRules()
     }
 
     @Provides
@@ -916,7 +888,6 @@ class DomainModule {
         loyaltyRepository: LoyaltyRepository,
         couponsInteractor: GetUserCouponsInteractor,
         discountCodeInteractor: GetUserDiscountCodesInteractor,
-        userVouchers: GetUserVouchersInteractor,
         userProfile: UserProfile,
         accountService: AccountService,
         remoteParamsRepository: RemoteParamsRepository,
@@ -925,7 +896,6 @@ class DomainModule {
         loyaltyRepository,
         couponsInteractor,
         discountCodeInteractor,
-        userVouchers,
         userProfile,
         accountService,
         remoteParamsRepository,

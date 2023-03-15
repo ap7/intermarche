@@ -29,16 +29,9 @@ import com.intermarche.moninter.ui.account.consomieux.bilanconso.BilanConsoProdu
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
 import com.intermarche.moninter.ui.account.loyalty.SimpleBarCodeScannerActivity
-import com.intermarche.moninter.ui.account.loyalty.voucher.AvailableVouchersFragment
-import com.intermarche.moninter.ui.account.loyalty.voucher.DownloadableVouchersActivity
-import com.intermarche.moninter.ui.account.loyalty.voucher.LoadedVouchersFragment
-import com.intermarche.moninter.ui.account.loyalty.voucher.VoucherDetailsActivity
-import com.intermarche.moninter.ui.account.loyalty.voucher.VouchersFiltersFragment
-import com.intermarche.moninter.ui.account.loyalty.voucher.VouchersFiltersListFragment
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.AccountConnectedFragment
@@ -217,7 +210,6 @@ interface AppComponent {
     fun inject(fragment: StoresListFragment)
     fun inject(fragment: StoresMapFragment)
     fun inject(activity: SearchActivity)
-    fun inject(activity: LoyaltyActivity)
     fun inject(activity: LoyaltyAuthenticationActivity)
     fun inject(activity: LoyaltyDeleteActivity)
     fun inject(activity: AccountActivity)
@@ -277,12 +269,6 @@ interface AppComponent {
     fun inject(activity: ProductDetailsActivity)
     fun inject(fragment: ChooseBetweenStoresDialogFragment)
     fun inject(activity: SocialAccountCompletionActivity)
-    fun inject(fragment: AvailableVouchersFragment)
-    fun inject(fragment: LoadedVouchersFragment)
-    fun inject(fragment: VouchersFiltersFragment)
-    fun inject(fragment: VouchersFiltersListFragment)
-    fun inject(activity: DownloadableVouchersActivity)
-    fun inject(activity: VoucherDetailsActivity)
     fun inject(substitutionActivity: SubstitutionActivity)
     fun inject(linkDispatcherActivity: LinkDispatcherActivity)
     fun inject(activity: AccountCompletionActivity)

@@ -1,12 +1,10 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -19,10 +17,8 @@ import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.Surface
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
@@ -39,8 +35,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
 import com.intermarche.moninter.R
-import com.intermarche.moninter.app.MonInterApplication
-import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
@@ -116,74 +110,6 @@ fun VisitLoyaltyCounter(visitInProgress: Int, totalVisitToBonus: Int) {
         items(totalVisitToBonus) { index ->
             VisitLoyaltyItem(selected = index < visitInProgress, index = index + 1)
         }
-    }
-}
-
-@ExperimentalMaterialApi
-@Composable
-fun LoyaltyInfo(
-    viewModel: LoyaltyInfoViewModel,
-    onClickDiscount: () -> Unit,
-    onLowBudgetClicked: () -> Unit
-) {
-    val visitInProgress = viewModel.nbVisits.observeAsState()
-    val discount = viewModel.loyaltyDiscountPercent.observeAsState()
-    val numberVisitToBonus = viewModel.numberVisitToBonus.observeAsState()
-    val isOnError = viewModel.isLoyaltyInfoOnError.observeAsState()
-
-    val visitInProgressValue = visitInProgress.value
-    val numberVisitToBonusValue = numberVisitToBonus.value
-    val discountValue = discount.value
-    val isOnErrorValue = isOnError.value ?: false
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(all = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        if (visitInProgressValue != null && numberVisitToBonusValue != null && !isOnErrorValue) {
-            Text(
-                text = MonInterApplication.getStringI18N(
-                    R.string.home_loyltiy_title_optim_fid,
-                    MonInterApplication.getCurrentMonthLabel().lowercase()
-                ),
-                fontFamily = intermarcheFont,
-                fontWeight = FontWeight.Bold
-            )
-            VisitLoyaltyCounter(
-                visitInProgress = visitInProgressValue,
-                totalVisitToBonus = numberVisitToBonusValue
-            )
-            Text(
-                text = getLoyaltyMessageByVisitRemaining(
-                    if (numberVisitToBonusValue - visitInProgressValue < 0) 0 else {
-                        numberVisitToBonusValue - visitInProgressValue
-                    },
-                    color = ItmColors.loyaltyColor
-                )
-            )
-        }
-        if (discountValue != null) {
-            DiscountLoyalty(discount = discountValue, onClick = onClickDiscount)
-        }
-        ItmDivider()
-        Text(
-            text = MonInterApplication.getStringI18N(R.string.loylty_low_budget_title_optim_fid),
-            fontFamily = intermarcheFont,
-            fontWeight = FontWeight.Bold
-        )
-        Image(
-            painter = painterResource(id = R.drawable.bg_low_budget_loyalty),
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(4.dp))
-                .aspectRatio(1.9F)
-                .clickable {
-                    onLowBudgetClicked()
-                },
-            contentDescription = "",
-            contentScale = ContentScale.Crop
-        )
     }
 }
 

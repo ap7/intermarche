@@ -34,6 +34,7 @@ import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.NavigableActivity.Type
+import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
@@ -293,7 +294,7 @@ abstract class NavigableActivity(
             drawable = R.drawable.ic_loyalty,
             actionSelection = { source ->
                 source.goTo(
-                    com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity.createIntent(
+                    AccountAdvantagesActivity.createIntent(
                         source
                     )
                 )

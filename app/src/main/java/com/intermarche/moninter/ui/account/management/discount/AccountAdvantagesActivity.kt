@@ -17,7 +17,6 @@ import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.advantages.LoyaltyAdvantagesActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
@@ -39,6 +38,7 @@ class AccountAdvantagesActivity :
     NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
 
     companion object {
+        const val DELETE_REQUEST_CODE = 1
         const val CHALLENGE_REDIRECTION_KEY = "challenge_redirection_key"
         fun createIntent(source: Context, redirectChallenges: Boolean = false) =
             source.intentFor<AccountAdvantagesActivity>().apply {
@@ -122,7 +122,7 @@ class AccountAdvantagesActivity :
             R.id.loyalty_delete_menu_item_delete -> {
                 startActivityForResult(
                     LoyaltyDeleteActivity.createIntent(this),
-                    LoyaltyActivity.DELETE_REQUEST_CODE
+                    DELETE_REQUEST_CODE
                 )
                 true
             }

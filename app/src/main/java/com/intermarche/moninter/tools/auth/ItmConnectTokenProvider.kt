@@ -32,6 +32,12 @@ class ItmConnectTokenProvider(
         authStateManager.currentState.isAuthorized
     }
 
+    override fun hasInvalidTokens(): Boolean = lock.withLock {
+        authStateManager.currentState.accessToken.isNullOrBlank() &&
+            authStateManager.currentState.idToken.isNullOrBlank() &&
+            authStateManager.currentState.refreshToken.isNullOrBlank()
+    }
+
     override fun getRefreshToken(forceRefresh: Boolean, traceId: String?, rcId: String?): String? {
         lock.withLock {
             if (forceRefresh) {
@@ -58,7 +64,7 @@ class ItmConnectTokenProvider(
             authStateManager.currentState.accessToken
         }
 
-    private fun signOut(): Unit = lock.withLock {
+    override fun signOut(): Unit = lock.withLock {
         authStateManager.currentState.needsTokenRefresh = false
         authStateManager.removeAuthState()
         numberOfFail.set(0)

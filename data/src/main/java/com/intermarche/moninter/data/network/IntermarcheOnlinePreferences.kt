@@ -52,13 +52,15 @@ class IntermarcheOnlinePreferences(
         MutableSharedFlow(extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
 
     override fun getAuthProfile(): AuthProfile? {
-        return kotlin.runCatching {
-            val authProfile = preferencesStorage.get(AUTH_PROFILE_KEY)
-            authProfile?.let { gson.fromJson(it, AuthProfile::class.java) }
-        }.onFailure {
-            exceptionReporter.reportException(FailedGettingAuthProfile(it))
-            signOut()
-        }.getOrNull()
+        synchronized(this) {
+            return kotlin.runCatching {
+                val authProfile = preferencesStorage.get(AUTH_PROFILE_KEY)
+                authProfile?.let { gson.fromJson(it, AuthProfile::class.java) }
+            }.onFailure {
+                exceptionReporter.reportException(FailedGettingAuthProfile(it))
+                signOut()
+            }.getOrNull()
+        }
     }
 
     override fun saveAuthProfile(authProfile: AuthProfile) {

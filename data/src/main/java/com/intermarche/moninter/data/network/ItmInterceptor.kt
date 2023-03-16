@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network
 
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.product.Tracking
@@ -17,7 +18,6 @@ import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
-import timber.log.Timber
 
 class ItmInterceptor(
     private val tokenProvider: TokenProvider,
@@ -68,7 +68,9 @@ class ItmInterceptor(
                     } api:${chain.request().url}"
                 )
             )
-            Timber.e("Fake Response")
+            if (tokenProvider.hasInvalidTokens()) {
+                tokenProvider.signOut()
+            }
             return Response.Builder()
                 .addHeader("content-type", "text")
                 .body("test".toResponseBody("text".toMediaTypeOrNull()))
@@ -162,8 +164,15 @@ class ItmInterceptor(
         ): String?
 
         abstract fun isAuthorized(): Boolean
+
+        abstract fun hasInvalidTokens(): Boolean
+
+        abstract fun signOut()
     }
 }
 
+@Keep
 class ITMConnectAccessTokenIsNull(message: String) : Throwable(message)
+
+@Keep
 class ITMServiceUnauthorizedError(message: String) : Throwable(message)

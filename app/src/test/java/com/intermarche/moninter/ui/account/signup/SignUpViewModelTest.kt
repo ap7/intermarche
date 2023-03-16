@@ -23,6 +23,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.mockito.ArgumentMatchers
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnit
 import org.mockito.junit.MockitoJUnitRunner
@@ -76,10 +77,16 @@ class SignUpViewModelTest {
 
     @Test
     fun should_complete_when_no_errors() = runTest(testDispatcher) {
-        given(mockedAccountService.validateEmail(eq(email), eq(tokenRecapatcha))).willReturn(
+        given(
+            mockedAccountService.validateCredentials(
+                eq(email),
+                ArgumentMatchers.isNull(),
+                eq(tokenRecapatcha)
+            )
+        ).willReturn(
             Result.success(Unit)
         )
-        viewModel.validateEmail(tokenRecapatcha)
+        viewModel.validateCredentials(tokenRecapatcha)
         viewModel.singleEvent.test {
             val item = awaitItem()
             Assert.assertTrue(item is SignUpViewModel.SingleEvent.EmailValidationSuccess)
@@ -88,10 +95,16 @@ class SignUpViewModelTest {
 
     @Test
     fun should_fail_if_email_already_exists() = runTest(testDispatcher) {
-        given(mockedAccountService.validateEmail(eq(email), eq(tokenRecapatcha))).willReturn(
+        given(
+            mockedAccountService.validateCredentials(
+                eq(email),
+                ArgumentMatchers.isNull(),
+                eq(tokenRecapatcha)
+            )
+        ).willReturn(
             Result.failure(FieldValidationException(code = "EMAIL_ALREADY_USED"))
         )
-        viewModel.validateEmail(tokenRecapatcha)
+        viewModel.validateCredentials(tokenRecapatcha)
         viewModel.singleEvent.test {
             val item = awaitItem()
             Assert.assertTrue(item is SignUpViewModel.SingleEvent.EmailValidationError)
@@ -104,10 +117,15 @@ class SignUpViewModelTest {
 
     @Test
     fun should_fail_if_account_is_inactive() = runTest(testDispatcher) {
-        given(mockedAccountService.validateEmail(eq(email), eq(tokenRecapatcha))).willReturn(
+        given(
+            mockedAccountService.validateCredentials(
+                eq(email),
+                ArgumentMatchers.isNull(), eq(tokenRecapatcha)
+            )
+        ).willReturn(
             Result.failure(FieldValidationException(code = "erreur.compte.inactif"))
         )
-        viewModel.validateEmail(tokenRecapatcha)
+        viewModel.validateCredentials(tokenRecapatcha)
         viewModel.singleEvent.test {
             val item = awaitItem()
             Assert.assertTrue(item is SignUpViewModel.SingleEvent.EmailValidationError)
@@ -120,11 +138,17 @@ class SignUpViewModelTest {
 
     @Test
     fun should_handle_unexpected_error() = runTest(testDispatcher) {
-        given(mockedAccountService.validateEmail(eq(email), eq(tokenRecapatcha))).willReturn(
+        given(
+            mockedAccountService.validateCredentials(
+                eq(email),
+                ArgumentMatchers.isNull(),
+                eq(tokenRecapatcha)
+            )
+        ).willReturn(
             Result.failure(Exception())
         )
 
-        viewModel.validateEmail(tokenRecapatcha)
+        viewModel.validateCredentials(tokenRecapatcha)
         viewModel.singleEvent.test {
             val item = awaitItem()
             Assert.assertTrue(item is SignUpViewModel.SingleEvent.EmailValidationError)

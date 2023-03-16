@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountRequest
+import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.AlreadyUsedEmailException
 import com.intermarche.moninter.domain.account.EmailDomainNotAcceptedException
@@ -24,8 +25,12 @@ import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.account.MeansOfPaymentResponse
 import com.intermarche.moninter.domain.account.UpdateAccountException
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Completable
 import io.reactivex.Single
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 
 class NetworkAccountService(
@@ -34,7 +39,8 @@ class NetworkAccountService(
     private val saveLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor,
     private val genders: List<Gender>,
     private val countries: List<Country>,
-    private val gson: Gson
+    private val gson: Gson,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : AccountService {
 
     companion object {
@@ -174,11 +180,25 @@ class NetworkAccountService(
         } ?: throwable
     }
 
-    override suspend fun validateEmail(email: String, recaptchaToken: String?): Result<Unit> {
-        return executeNoBodyApiResponse {
-            accountApi.validateEmail(email, recaptchaToken)
-        }.recoverCatching {
-            throw handleAccountCreationError(it)
+    override suspend fun validateCredentials(
+        email: String,
+        password: String?,
+        recaptchaToken: String?
+    ): Result<Unit> {
+        return withContext(backgroundDispatcher) {
+            executeNoBodyApiResponse {
+                if (!FeatureFlippingConfig.isValidationMailEnabled()) {
+                    val account = AccountRequestBuilder.createAccountRequest {
+                        this.email = email
+                        this.password = password
+                    }
+                    accountApi.validateFields(account.toJson(), captchaToken = recaptchaToken)
+                } else {
+                    accountApi.validateEmail(email, recaptchaToken)
+                }
+            }.recoverCatching {
+                throw handleAccountCreationError(it)
+            }
         }
     }
 

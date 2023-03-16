@@ -53,10 +53,10 @@ class SignUpViewModel(
         .toMaybe()
         .onErrorComplete()
 
-    fun validateEmail(captchaToken: String?) {
+    fun validateCredentials(captchaToken: String?) {
         viewModelScope.launch(backgroundDispatcher) {
             form.email?.asMailInput()?.let {
-                accountService.validateEmail(it, captchaToken)
+                accountService.validateCredentials(it, form.password, captchaToken)
                     .onSuccess {
                         _singleEvent.emit(SingleEvent.EmailValidationSuccess)
                     }

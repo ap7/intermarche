@@ -439,6 +439,11 @@
       "id": "retail_media_list",
       "name": "Retail media (portugal)",
       "isEnabled": false
+    },
+    {
+      "id": "validation_mail",
+      "name": "validation mail api (portugal off)",
+      "isEnabled": false
     }
   ]
 }

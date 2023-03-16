@@ -266,7 +266,7 @@ abstract class SignUpCredentialsBaseActivity :
             bindings.signupEmailLayout.clearFocus()
             checkRecpatcha {
                 progressButton.startAnimation()
-                viewModel.validateEmail(it)
+                viewModel.validateCredentials(it)
             }
         }
     }

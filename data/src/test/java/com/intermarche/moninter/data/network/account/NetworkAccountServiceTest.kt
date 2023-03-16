@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.account
 
+import android.content.SharedPreferences
 import com.google.common.truth.Truth.assertThat
 import com.google.gson.Gson
 import com.intermarche.moninter.data.network.HttpApiFactory
@@ -17,6 +18,8 @@ import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.UpdateAccountException
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
@@ -26,16 +29,21 @@ import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.TestDispatcher
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockResponse
 import org.junit.After
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(MockitoJUnitRunner::class)
 class NetworkAccountServiceTest {
 
@@ -51,6 +59,15 @@ class NetworkAccountServiceTest {
     @Mock
     private lateinit var saveLoyaltyStoreInteractor: SaveUserLoyaltyStoreInteractor
 
+    private val testDispatcher: TestDispatcher = UnconfinedTestDispatcher()
+
+    @ExperimentalCoroutinesApi
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule(testDispatcher)
+
+    @Mock
+    private lateinit var featureFlippingSharedPreferences: SharedPreferences
+
     @Before
     fun before() {
         mockServer = MockServer().apply { start() }
@@ -58,8 +75,15 @@ class NetworkAccountServiceTest {
         onLinePreferences = IntermarcheOnlinePreferences(prefsStorage, Gson(), mock())
         accountApi = httpApiFactory.createHttpAPi()
         accountService = NetworkAccountService(
-            accountApi, onLinePreferences, saveLoyaltyStoreInteractor, listOf(), listOf(), Gson()
+            accountApi,
+            onLinePreferences,
+            saveLoyaltyStoreInteractor,
+            listOf(),
+            listOf(),
+            Gson(),
+            testDispatcher
         )
+        FeatureFlippingLocal.init(featureFlippingSharedPreferences)
     }
 
     @After
@@ -78,7 +102,7 @@ class NetworkAccountServiceTest {
                     "\t}]\n" + "}"
             )
         }
-        val res = accountService.validateEmail("email", "recaptcha")
+        val res = accountService.validateCredentials("email", null, "recaptcha")
         assertThat(res.isFailure).isTrue()
         assertThat(res.exceptionOrNull()).isInstanceOf(FieldValidationException::class.java)
         assertThat((res.exceptionOrNull() as FieldValidationException).code)
@@ -99,7 +123,7 @@ class NetworkAccountServiceTest {
             """
             )
         }
-        val res = accountService.validateEmail("email", "recaptcha")
+        val res = accountService.validateCredentials("email", null, "recaptcha")
         assertThat(res.isFailure).isTrue()
         assertThat(res.exceptionOrNull()).isInstanceOf(UnexpectedException::class.java)
     }
@@ -107,7 +131,7 @@ class NetworkAccountServiceTest {
     @Test
     fun should_complete_when_request_successful() = runTest {
         mockServer.setDispatcher { MockResponse().setResponseCode(200) }
-        val res = accountService.validateEmail("email", "recaptcha")
+        val res = accountService.validateCredentials("email", null, "recaptcha")
         assertThat(res.isSuccess).isTrue()
     }
 

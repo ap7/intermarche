@@ -6,7 +6,12 @@ import io.reactivex.Completable
 import io.reactivex.Single
 
 interface AccountService {
-    suspend fun validateEmail(email: String, recaptchaToken: String?): Result<Unit>
+    suspend fun validateCredentials(
+        email: String,
+        password: String?,
+        recaptchaToken: String?
+    ): Result<Unit>
+
     fun createAccount(account: AccountRequest): Completable
     fun updateAccount(accountId: String, accountRequest: AccountRequest): Completable
     suspend fun updateAccountNew(

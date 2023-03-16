@@ -30,6 +30,12 @@ interface AccountApi {
         @Header(CAPTCHA_HEADER_KEY) captchaToken: String?
     ): Response<Unit>
 
+    @POST("gestiondecompte/v2/moncompte/validation")
+    suspend fun validateFields(
+        @Body fields: AccountJson,
+        @Header(CAPTCHA_HEADER_KEY) captchaToken: String?
+    ): Response<Unit>
+
     @POST("gestiondecompte/v1/moncompte")
     fun createAccount(@Body account: AccountJson): Completable
 

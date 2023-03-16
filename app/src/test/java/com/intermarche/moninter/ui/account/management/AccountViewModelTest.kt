@@ -44,7 +44,7 @@ class AccountViewModelTest {
         viewModel = AccountViewModel(
             userSession, userProfile, storesManager,
             syncAccountInteractor, mock(), mock(), mock(),
-            adsFactory, mock(), mock()
+            adsFactory, mock()
         )
     }
 

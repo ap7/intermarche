@@ -5,7 +5,6 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModel
 import com.dynatrace.android.agent.Dynatrace
-import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.account.SignOutInfos
 import com.intermarche.moninter.domain.account.SignOutUseCase
@@ -22,7 +21,6 @@ open class SignOutViewModel(
     val authConfig: AppAuthConfiguration,
     private val luckyCartUseCase: LuckyCartUseCase,
     private val tagManager: TagManager,
-    private val tagContext: TagContext,
 ) : ViewModel(), DefaultLifecycleObserver {
     protected val compositeDisposable = CompositeDisposable()
 
@@ -74,7 +72,7 @@ open class SignOutViewModel(
         luckyCartUseCase.clear()
         tagManager.resetUsabillaCustomVariables()
         tagManager.removeStickersBalances(signOutInfos.stickersBalances)
-        tagContext.resetBatchAttributesOnSignOut()
+        tagManager.tagContext.resetBatchAttributesOnSignOut()
     }
 }
 
@@ -83,13 +81,11 @@ class SignOutViewModelFactory(
     private val authConfig: AppAuthConfiguration,
     private val luckyCartUseCase: LuckyCartUseCase,
     private val tagManager: TagManager,
-    private val tagContext: TagContext,
 ) {
     fun supply(): SignOutViewModel = SignOutViewModel(
         signOutUseCase = signOutUseCase,
         authConfig = authConfig,
         luckyCartUseCase = luckyCartUseCase,
-        tagManager = tagManager,
-        tagContext = tagContext
+        tagManager = tagManager
     )
 }

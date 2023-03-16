@@ -49,4 +49,8 @@ interface OnlinePreferences {
 
     fun clearSmartConsoPrefences()
     fun reset()
+
+    fun getAuthProvider(): String?
+    fun saveAuthProvider(provider: String)
+    fun resetAuthProvider()
 }

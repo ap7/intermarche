@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.account.management
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
@@ -32,14 +31,12 @@ class AccountViewModel(
     signOutUseCase: SignOutUseCase,
     appAuthConfiguration: AppAuthConfiguration,
     luckyCartUseCase: LuckyCartUseCase,
-    tagManager: TagManager,
-    tagContext: TagContext
+    tagManager: TagManager
 ) : SignOutViewModel(
     signOutUseCase = signOutUseCase,
     authConfig = appAuthConfiguration,
     luckyCartUseCase = luckyCartUseCase,
-    tagManager = tagManager,
-    tagContext = tagContext
+    tagManager = tagManager
 ) {
 
     val isConnected: Boolean
@@ -69,8 +66,7 @@ class AccountViewModelFactory(
     private val luckyCartUseCase: LuckyCartUseCase,
     private val accountWalletUseCase: AccountWalletUseCase,
     private val signOutUseCase: SignOutUseCase,
-    private val tagManager: TagManager,
-    private val tagContext: TagContext
+    private val tagManager: TagManager
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return AccountViewModel(
@@ -82,8 +78,7 @@ class AccountViewModelFactory(
             signOutUseCase,
             appAuthConfiguration,
             luckyCartUseCase,
-            tagManager,
-            tagContext
+            tagManager
         ) as T
     }
 }

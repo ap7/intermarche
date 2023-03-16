@@ -102,10 +102,7 @@ class SignUpTypeProFragment :
 
     override fun onAccountCreated() {
         if (isAdded) {
-            tagManager.tagEvent(
-                appellant = getString(R.string.interaction_account_creation_identity_create),
-                eventLabel = getString(R.string.event_label_succes)
-            )
+            tagManager.tagAccountCreationStatus(true)
         }
         onSuccessValidation()
         requireActivity().injector.releaseSignUpComponent()
@@ -113,10 +110,7 @@ class SignUpTypeProFragment :
 
     override fun onError(error: Throwable) {
         if (isAdded) {
-            tagManager.tagEvent(
-                appellant = getString(R.string.interaction_account_creation_identity_create),
-                eventLabel = getString(R.string.event_label_fail)
-            )
+            tagManager.tagAccountCreationStatus(false)
         }
 
         when (error) {

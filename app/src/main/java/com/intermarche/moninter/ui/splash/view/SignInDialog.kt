@@ -10,6 +10,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.DialogFragment
+import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.CommonsLoaderBinding
@@ -20,6 +21,7 @@ import com.intermarche.moninter.ui.shared.viewmodel.LoaderAutobindedViewModel
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 import kotlinx.parcelize.Parcelize
 import proguard.annotation.Keep
 
@@ -49,7 +51,10 @@ class SignInDialog : DialogFragment() {
                 ) == true
                 val provider = if (connectWithGoogle) {
                     LoginProvider.Google(isSocialLoginSuccess)
-                } else LoginProvider.ITM
+                } else LoginProvider.ITM()
+                lifecycleScope.launch {
+                    tagManager.tagContext.updateUserProvider(provider.trackingLabel)
+                }
                 callbacks?.onSignInSuccess(provider)
                 dismiss()
             }
@@ -108,12 +113,15 @@ class SignInDialog : DialogFragment() {
 }
 
 @Keep
-sealed class LoginProvider : Parcelable {
+sealed class LoginProvider(open val trackingLabel: String) : Parcelable {
     @Keep
     @Parcelize
-    object ITM : LoginProvider()
+    data class ITM(override val trackingLabel: String = "itm") : LoginProvider(trackingLabel)
 
     @Keep
     @Parcelize
-    data class Google(val isAccountIncompleteCompletion: Boolean) : LoginProvider()
+    data class Google(
+        val isAccountIncompleteCompletion: Boolean = false,
+        override val trackingLabel: String = "google"
+    ) : LoginProvider(trackingLabel)
 }

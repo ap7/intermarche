@@ -99,7 +99,10 @@ class FavouriteActivity :
                 bindings.offlineScreenCompose.apply {
                     setContent {
                         OfflineScreenCompose(onUserAction = {
-                            handleActions(this@FavouriteActivity, it)
+                            handleActions(
+                                this@FavouriteActivity, it,
+                                tagManager = tagManager
+                            )
                         })
                     }
                     show()

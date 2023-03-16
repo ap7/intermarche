@@ -137,6 +137,9 @@ abstract class SignUpCredentialsBaseActivity :
             if (FeatureFlippingConfig.isSocialLoginEnabled()) {
                 setContent {
                     SignUpCredentialsScreenCompose {
+                        tagManager.tagInteractionSignUpWithProvider(
+                            LoginProvider.Google().trackingLabel
+                        )
                         launchSignInFragment(withGoogle = true)
                     }
                 }

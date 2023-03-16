@@ -2094,6 +2094,25 @@ class TagManager(
         tagEvent("interaction_validate_address_rectification")
     }
 
+    fun tagInteractionSignInWithProvider(label: String) {
+        tagEvent(INTERACTION_SIGN_IN_WITH_PROVIDER, label)
+    }
+
+    fun tagInteractionSignUpWithProvider(label: String) {
+        tagEvent(INTERACTION_SIGN_UP_WITH_PROVIDER, label)
+    }
+
+    fun tagAccountCreationStatus(isSuccess: Boolean) {
+        GlobalScope.launch(Dispatchers.IO) {
+            val status = if (isSuccess) "success" else "error"
+            val provider = onlinePreferences.getAuthProvider() ?: "itm"
+            tagEvent(
+                appellant = INTERACTION_CREATE_ACCOUNT,
+                eventLabel = "$status::$provider"
+            )
+        }
+    }
+
     companion object PDMData {
         const val PDM_FILE_NAME = "tag.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
@@ -2297,6 +2316,12 @@ class TagManager(
 
         // Tunnel
         const val SCREEN_ADDRESS_RECTIFICATION = "screen_verification_adresse"
+
+        // Social Login
+        private const val INTERACTION_SIGN_IN_WITH_PROVIDER = "interaction_sign_in_with_provider"
+        private const val INTERACTION_SIGN_UP_WITH_PROVIDER = "interaction_sign_up_with_provider"
+        private const val INTERACTION_CREATE_ACCOUNT =
+            "interaction_account_creation_identity_create"
     }
 
     private enum class StoreLocDisplayModes(val value: String) {

@@ -49,6 +49,7 @@ import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.datalayer.DataLayer
@@ -103,6 +104,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.asFlow
+import kotlinx.coroutines.withContext
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
 
@@ -147,6 +149,7 @@ class TagContext(
                     dataLayer = null
                     isDataLayerFetchingOngoing = true
                     val account = onlinePreferences.getAccount()
+                    checkUserProvider(account)
                     fetchDataLayerUseCase.execute(
                         store,
                         accountId,
@@ -266,6 +269,31 @@ class TagContext(
     fun updateUserConsoMieuxProperties(flag: Boolean) {
         userProperties[USER_CONSOMIEUX_OPTIN] = flag.toFormattedIntGa()
         updateUserPropertiesListener?.onUpdateUserProperties()
+    }
+
+    private suspend fun checkUserProvider(account: Account?) {
+        withContext(backgroundDispatcher) {
+            account?.let {
+                onlinePreferences.getAuthProvider()?.let {
+                    updateUserProvider(it)
+                }
+            } ?: kotlin.run {
+                updateUserProvider(null)
+            }
+        }
+    }
+
+    suspend fun updateUserProvider(provider: String?) {
+        withContext(backgroundDispatcher) {
+            provider?.let {
+                userProperties[USER_LOGIN_PROVIDER_KEY] = provider
+                onlinePreferences.saveAuthProvider(provider)
+            } ?: kotlin.run {
+                userProperties.remove(USER_LOGIN_PROVIDER_KEY)
+                onlinePreferences.resetAuthProvider()
+            }
+            updateUserPropertiesListener?.onUpdateUserProperties()
+        }
     }
 
     fun updateShopProprieties(shop: HomeShop, postion: Int, fromHome: Boolean) {
@@ -645,6 +673,7 @@ class TagContext(
         const val USER_CONTACTCHAN_OPT_KEY = "user_contactchan_opt"
         const val USER_CARD_HOLDER_KEY = "user_card_holder"
         const val USER_DELIVERY_PARTNER_KEY = "user_delivery_partner"
+        const val USER_LOGIN_PROVIDER_KEY = "user_provider"
         const val GALLERY_FROM_HOME = "homepage::slider"
         const val GALLERY_FROM_RAYON = "rayon::tuile"
         const val MARKETPLACE = "marketplace"

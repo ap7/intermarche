@@ -9,6 +9,7 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpCredentialsActivity
@@ -41,7 +42,8 @@ class OfflineScreenActivity :
             handleActions(
                 this@OfflineScreenActivity,
                 OfflineScreenActions.CreateAccount,
-                isFreshVisitor = true
+                isFreshVisitor = true,
+                tagManager = tagManager
             )
         }
     }
@@ -67,9 +69,15 @@ class OfflineScreenActivity :
                                         flowType = StoreLocFlowType.ACCOUNT_CREATION
                                     )
                                 )
-                            } else handleActions(this@OfflineScreenActivity, action)
+                            } else handleActions(
+                                this@OfflineScreenActivity, action,
+                                tagManager = tagManager
+                            )
                         }
-                    } else handleActions(this@OfflineScreenActivity, action)
+                    } else handleActions(
+                        this@OfflineScreenActivity, action,
+                        tagManager = tagManager
+                    )
                 })
             }
         }
@@ -106,7 +114,8 @@ interface OfflineScreenActionDelegate {
         activity: FragmentActivity,
         offlineScreenAction: OfflineScreenActions,
         isFromCart: Boolean = false,
-        isFreshVisitor: Boolean = false
+        isFreshVisitor: Boolean = false,
+        tagManager: TagManager
     )
 }
 
@@ -115,13 +124,16 @@ class OfflineScreenActionDelegateImpl : OfflineScreenActionDelegate {
         activity: FragmentActivity,
         offlineScreenAction: OfflineScreenActions,
         isFromCart: Boolean,
-        isFreshVisitor: Boolean
+        isFreshVisitor: Boolean,
+        tagManager: TagManager
     ) {
         when (offlineScreenAction) {
             OfflineScreenActions.ConnectWithEmail -> {
+                tagManager.tagInteractionSignInWithProvider(LoginProvider.ITM().trackingLabel)
                 activity.launchSignInFragment()
             }
             OfflineScreenActions.ConnectWithGoogle -> {
+                tagManager.tagInteractionSignInWithProvider(LoginProvider.Google().trackingLabel)
                 activity.launchSignInFragment(withGoogle = true)
             }
             OfflineScreenActions.CreateAccount -> {

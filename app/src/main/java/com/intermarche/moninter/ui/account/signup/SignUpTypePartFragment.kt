@@ -9,7 +9,6 @@ import android.view.ViewGroup
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.management.socialAccount.SocialAccountCompletionActivity
 import com.intermarche.moninter.utils.goTo
@@ -54,10 +53,7 @@ class SignUpTypePartFragment : FullFormFragment() {
 
     override fun onAccountCreated() {
         if (isAdded) {
-            tagManager.tagEvent(
-                appellant = getString(R.string.interaction_account_creation_identity_create),
-                eventLabel = getString(R.string.event_label_succes)
-            )
+            tagManager.tagAccountCreationStatus(true)
         }
         if (viewModel.isSocialAccountCompletion) {
             requireActivity().goTo(
@@ -81,10 +77,7 @@ class SignUpTypePartFragment : FullFormFragment() {
 
     override fun onError(error: Throwable) {
         if (isAdded) {
-            tagManager.tagEvent(
-                appellant = getString(R.string.interaction_account_creation_identity_create),
-                eventLabel = getString(R.string.event_label_fail)
-            )
+            tagManager.tagAccountCreationStatus(false)
         }
         super.onError(error)
     }

@@ -36,6 +36,7 @@ class IntermarcheOnlinePreferences(
     companion object {
         private const val LOYALTY_STORE_KEY = "loyalty_selected_store"
         private const val AUTH_PROFILE_KEY = "auth_profile"
+        private const val AUTH_PROVIDER_KEY = "auth_provider"
         private const val USER_ACCOUNT_KEY = "user_account"
         private const val ANIMATION_CONSENT_KEY = "animation_consent_key"
         private const val ANIMATION_CONSENT_KEY_DELIMITER = "."
@@ -307,6 +308,16 @@ class IntermarcheOnlinePreferences(
     override fun reset() {
         accountObservable.onNext(empty())
         loyaltyStoreSaveObservable = PublishSubject.create<StoreStatus>()
+    }
+
+    override fun saveAuthProvider(provider: String) {
+        preferencesStorage.save(AUTH_PROVIDER_KEY, provider)
+    }
+
+    override fun getAuthProvider(): String? = preferencesStorage.get(AUTH_PROVIDER_KEY)
+
+    override fun resetAuthProvider() {
+        preferencesStorage.remove(AUTH_PROVIDER_KEY)
     }
 }
 

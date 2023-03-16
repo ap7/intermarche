@@ -12,6 +12,7 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.network.account.management.AccountNotFoundException
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.NetworkUnavailableException
+import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.TechnicalException
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.ManageAuthSuccessUseCase
@@ -28,6 +29,7 @@ import com.intermarche.moninter.ui.account.management.ItmConnectActivity.Compani
 import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringRes
+import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.runSuspendCatching
@@ -57,6 +59,7 @@ class ItmConnectViewModel(
     private val mergeCartsOnAuthUseCase: MergeCartsOnAuthUseCase,
     private val manageAuthSuccessUseCase: ManageAuthSuccessUseCase,
     private val isConnectWithGoogleFlow: Boolean,
+    private val onlinePreferences: OnlinePreferences,
     private val tagManager: TagManager,
     @BackgroundDispatcher private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
@@ -296,6 +299,7 @@ class ItmConnectViewModel(
     private suspend fun manageAuthSuccess() {
         withContext(backgroundDispatcher) {
             fetchedAccount?.let {
+                tagAuthProvider()
                 when (manageAuthSuccessUseCase.execute(it)) {
                     ManageAuthSuccessUseCase.Action.FinishWithSuccess ->
                         _singleEvent.emit(SingleEvent.FinishWithSuccess)
@@ -306,6 +310,18 @@ class ItmConnectViewModel(
                 }
             }
         }
+    }
+
+    private suspend fun tagAuthProvider() {
+        val provider = if (isConnectWithGoogleFlow) {
+            LoginProvider.Google().trackingLabel
+        } else {
+            LoginProvider.ITM().trackingLabel
+        }
+        tagManager.tagContext.updateUserProvider(
+            provider
+        )
+        onlinePreferences.saveAuthProvider(provider)
     }
 
     private suspend fun handleCarts() {
@@ -446,6 +462,7 @@ class ItmConnectViewModelFactory(
     private val crashlyticsExceptionReporter: ExceptionReporter,
     private val mergeCartsOnAuthUseCase: MergeCartsOnAuthUseCase,
     private val manageAuthSuccessUseCase: ManageAuthSuccessUseCase,
+    private val onlinePreferences: OnlinePreferences,
     private val tagManager: TagManager
 ) : Factory {
 
@@ -457,6 +474,7 @@ class ItmConnectViewModelFactory(
             crashlyticsExceptionReporter,
             mergeCartsOnAuthUseCase,
             manageAuthSuccessUseCase,
+            onlinePreferences = onlinePreferences,
             isConnectWithGoogleFlow = extras[DEFAULT_ARGS_KEY]
                 ?.getBoolean(CONNECT_WITH_GOOGLE_KEY, false) ?: false,
             tagManager = tagManager

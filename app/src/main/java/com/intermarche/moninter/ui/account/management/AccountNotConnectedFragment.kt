@@ -129,7 +129,7 @@ class AccountNotConnectedFragment :
             legacyContainer.go()
             composeContainer.setContent {
                 OfflineScreenCompose(onUserAction = {
-                    handleActions(requireActivity(), it)
+                    handleActions(requireActivity(), it, tagManager = tagManager)
                 })
             }
         } else {

@@ -112,6 +112,7 @@ class ItmConnectViewModelTest {
             mergeCartsOnAuthUseCase,
             mock(),
             false,
+            mock(),
             tagManager,
             testDispatcher
         )

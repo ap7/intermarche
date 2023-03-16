@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="interaction_account_creation_identity_create">interaction_account_creation_identity_create</string>
     <string name="interaction_store_locator_detail_choose">interaction_store_locator_detail_choose</string>
     <string name="interaction_store_locator_list_choose">interaction_store_locator_list_choose</string>
     <string name="interaction_search_product_completion">interaction_search_product_completion</string>

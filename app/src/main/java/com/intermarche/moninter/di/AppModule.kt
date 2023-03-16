@@ -598,8 +598,7 @@ class AppModule(private val application: Application) {
         luckyCartUseCase: LuckyCartUseCase,
         accountWalletUseCase: AccountWalletUseCase,
         signOutUseCase: SignOutUseCase,
-        tagManager: TagManager,
-        tagContext: TagContext
+        tagManager: TagManager
     ): AccountViewModelFactory {
         return AccountViewModelFactory(
             userSession = userSession,
@@ -610,8 +609,7 @@ class AppModule(private val application: Application) {
             luckyCartUseCase = luckyCartUseCase,
             accountWalletUseCase = accountWalletUseCase,
             signOutUseCase = signOutUseCase,
-            tagManager = tagManager,
-            tagContext = tagContext
+            tagManager = tagManager
         )
     }
 
@@ -752,6 +750,7 @@ class AppModule(private val application: Application) {
         exceptionReporter: ExceptionReporter,
         mergeCartsOnAuthUseCase: MergeCartsOnAuthUseCase,
         manageAuthSuccessUseCase: ManageAuthSuccessUseCase,
+        onlinePreferences: OnlinePreferences,
         tagManager: TagManager
     ): ItmConnectViewModelFactory {
         return ItmConnectViewModelFactory(
@@ -761,6 +760,7 @@ class AppModule(private val application: Application) {
             crashlyticsExceptionReporter = exceptionReporter,
             mergeCartsOnAuthUseCase = mergeCartsOnAuthUseCase,
             manageAuthSuccessUseCase = manageAuthSuccessUseCase,
+            onlinePreferences = onlinePreferences,
             tagManager = tagManager
         )
     }
@@ -1663,15 +1663,13 @@ class AppModule(private val application: Application) {
         signOutUseCase: SignOutUseCase,
         appAuthConfiguration: AppAuthConfiguration,
         luckyCartUseCase: LuckyCartUseCase,
-        tagManager: TagManager,
-        tagContext: TagContext
+        tagManager: TagManager
     ): SignOutViewModelFactory {
         return SignOutViewModelFactory(
             signOutUseCase = signOutUseCase,
             authConfig = appAuthConfiguration,
             luckyCartUseCase = luckyCartUseCase,
-            tagManager = tagManager,
-            tagContext = tagContext
+            tagManager = tagManager
         )
     }
 
@@ -1971,8 +1969,7 @@ class AppModule(private val application: Application) {
         appAuthConfiguration: AppAuthConfiguration,
         luckyCartUseCase: LuckyCartUseCase,
         signOutUseCase: SignOutUseCase,
-        tagManager: TagManager,
-        tagContext: TagContext
+        tagManager: TagManager
     ) = AccountConnectedNewViewModelFactory(
         itmOrdersUseCase = itmOrdersUseCase,
         advantagesUseCase = advantagesUseCase,
@@ -1980,8 +1977,7 @@ class AppModule(private val application: Application) {
         signOutUseCase = signOutUseCase,
         appAuthConfiguration = appAuthConfiguration,
         luckyCartUseCase = luckyCartUseCase,
-        tagManager = tagManager,
-        tagContext = tagContext
+        tagManager = tagManager
     )
 
     @Provides

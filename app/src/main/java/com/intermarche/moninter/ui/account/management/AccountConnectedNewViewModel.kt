@@ -9,7 +9,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
@@ -52,14 +51,12 @@ class AccountConnectedNewViewModel(
     luckyCartUseCase: LuckyCartUseCase,
     signOutUseCase: SignOutUseCase,
     private val tagManager: TagManager,
-    tagContext: TagContext,
     val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : SignOutViewModel(
     signOutUseCase = signOutUseCase,
     authConfig = appAuthConfiguration,
     luckyCartUseCase = luckyCartUseCase,
-    tagManager = tagManager,
-    tagContext = tagContext
+    tagManager = tagManager
 ) {
     private val _accountHeaderState = MutableStateFlow<State<DashBoardHeaderAccountDisplay>>(
         loading()
@@ -360,8 +357,7 @@ class AccountConnectedNewViewModelFactory(
     val appAuthConfiguration: AppAuthConfiguration,
     val luckyCartUseCase: LuckyCartUseCase,
     val signOutUseCase: SignOutUseCase,
-    val tagManager: TagManager,
-    val tagContext: TagContext
+    val tagManager: TagManager
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return AccountConnectedNewViewModel(
@@ -371,8 +367,7 @@ class AccountConnectedNewViewModelFactory(
             signOutUseCase = signOutUseCase,
             appAuthConfiguration = appAuthConfiguration,
             luckyCartUseCase = luckyCartUseCase,
-            tagManager = tagManager,
-            tagContext = tagContext
+            tagManager = tagManager
         ) as T
     }
 }

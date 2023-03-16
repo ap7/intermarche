@@ -50,7 +50,7 @@ class WelcomeActivity :
                         OfflineScreenActivity.LOGIN_PROVIDER_KEY
                     )?.let { provider ->
                         onSignInSuccess(provider)
-                    } ?: onSignInSuccess(LoginProvider.ITM)
+                    } ?: onSignInSuccess(LoginProvider.ITM())
                 }
                 RESULT_CANCELED -> {
                     if (it.data?.hasExtra(LOGIN_FAILURE_KEY) == true) {
@@ -113,7 +113,7 @@ class WelcomeActivity :
             is LoginProvider.Google -> goHomeAndFinish(
                 showAccountCreationSnackbar = loginProvider.isAccountIncompleteCompletion
             )
-            LoginProvider.ITM -> goHomeAndFinish()
+            is LoginProvider.ITM -> goHomeAndFinish()
         }
     }
 

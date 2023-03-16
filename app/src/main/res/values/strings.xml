@@ -2041,7 +2041,7 @@ aux frais d’expédition de ce vendeur partenaire.</string>
 
     <!-- Benefits -->
     <string name="benefit_percentage_format">"%s%%"</string>
-    <string name="benefit_unit_format"><![CDATA[%1$s+<font color="#fff35f">%2$s</font>]]></string>
+    <string name="benefit_unit_format"><![CDATA[%1$s+<font color="#1D1D1D">%2$s</font>]]></string>
     <string name="benefit_immediate_reduction_text">DE REMISE\nIMMÉDIATE</string>
     <string name="benefit_immediate_reduction_percentage_description">Soit %1$s de remise immédiate jusqu’au %2$s. Le prix affiché tient compte de la réduction.</string>
     <string name="benefit_immediate_reduction_percentage_description_without_end_date">Soit %s de remise immédiate. Le prix affiché tient compte de la réduction.</string>
@@ -2061,8 +2061,8 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     </plurals>
 
     <string name="benefit_bundle_discount_text"><![CDATA[SUR LE<br /><font color="#1D1D1D">%1$sÈME</font>]]></string>
-    <string name="benefit_bundle_discount_unit_text"><![CDATA[<font color="#fff35f">OFFERT</font>]]></string>
-    <string name="benefit_bundle_discount_unit_plurals_text"><![CDATA[<font color="#fff35f">OFFERTS</font>]]></string>
+    <string name="benefit_bundle_discount_unit_text"><![CDATA[<font color="#1D1D1D">OFFERT</font>]]></string>
+    <string name="benefit_bundle_discount_unit_plurals_text"><![CDATA[<font color="#1D1D1D">OFFERTS</font>]]></string>
 
     <string name="benefit_bundle_discount_right1">SUR LE\n</string>
     <string name="benefit_bundle_discount_right2">ÈME</string>

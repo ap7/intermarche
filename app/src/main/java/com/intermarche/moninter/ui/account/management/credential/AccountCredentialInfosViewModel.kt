@@ -7,6 +7,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountIdentityUseCases
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.management.credential.ui.AccountCredentialInfosAction
 import com.intermarche.moninter.ui.account.management.credential.ui.AccountCredentialItem
@@ -40,34 +41,39 @@ class AccountCredentialInfosViewModel(
     private fun generateContent() {
         viewModelScope.launch(backgroundDispatcher) {
             val email = userProfile.getAccount()?.email ?: ""
-            accountIdentityUseCases.verifyPasswordUpdatable()
-                .onSuccess {
-                    _uiState.value = listOf(
-                        AccountCredentialItem(
-                            title = R.string.account_creadential_infos_email_title,
-                            description = email,
-                            actionLabel = R.string.account_creadential_infos_email_cta_label,
-                            actionType = AccountCredentialInfosAction.NavigateToChangeMail
-                        ),
-                        AccountCredentialItem(
-                            title = R.string.account_creadential_infos_password_title,
-                            description = PASSWORD_MASK_CHAR.repeat(PASSWORD_HINT_SIZE),
-                            actionLabel = R.string.account_creadential_infos_password_cta_label,
-                            actionType = AccountCredentialInfosAction.NavigateToChangePassword
-                        )
-                    ).toState()
-                }
-                .onFailure {
-                    _uiState.value = listOf(
-                        AccountCredentialItem(
-                            title = R.string.account_creadential_infos_email_title,
-                            description = email,
-                            actionLabel = R.string.account_creadential_infos_email_cta_label,
-                            actionType = AccountCredentialInfosAction.NavigateToChangeMail
-                        )
-                    ).toState()
-                }
+            if (FeatureFlippingConfig.isSocialLoginEnabled()) {
+                accountIdentityUseCases.verifyPasswordUpdatable()
+                    .onSuccess {
+                        updateState(email, true)
+                    }
+                    .onFailure {
+                        updateState(email, false)
+                    }
+            } else {
+                updateState(email, true)
+            }
         }
+    }
+
+    private fun updateState(email: String, showPassword: Boolean) {
+        val state = listOfNotNull(
+            AccountCredentialItem(
+                title = R.string.account_creadential_infos_email_title,
+                description = email,
+                actionLabel = R.string.account_creadential_infos_email_cta_label,
+                actionType = AccountCredentialInfosAction.NavigateToChangeMail
+            ),
+            if (showPassword)
+                AccountCredentialItem(
+                    title = R.string.account_creadential_infos_password_title,
+                    description = PASSWORD_MASK_CHAR.repeat(
+                        PASSWORD_HINT_SIZE
+                    ),
+                    actionLabel = R.string.account_creadential_infos_password_cta_label,
+                    actionType = AccountCredentialInfosAction.NavigateToChangePassword
+                ) else null
+        ).toState()
+        _uiState.value = state
     }
 }
 

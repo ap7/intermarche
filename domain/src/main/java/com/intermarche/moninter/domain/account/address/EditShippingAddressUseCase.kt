@@ -145,7 +145,7 @@ class EditShippingAddressUseCase(
     ): Result<Unit> {
         return runSuspendCatching {
             onlinePreferences.getAuthProfile()?.let { authProfile ->
-                userAddressesRepository.deleteShippingAddress(authProfile.accountId, id).await()
+                userAddressesRepository.deleteShippingAddress(authProfile.accountId, id)
             }
         }
     }

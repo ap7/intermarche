@@ -83,11 +83,11 @@ interface AccountApi {
         @Body userAddress: UserAddressJson
     ): Completable
 
-    @DELETE("gestiondecompte/v1/moncompte/{accountId}/adresses/{addressId}")
-    fun deleteUserAddress(
+    @DELETE("profile/v1/profiles/{accountId}/addresses/{addressId}")
+    suspend fun deleteUserAddress(
         @Path("accountId") accountId: String,
         @Path("addressId") addressId: Int
-    ): Completable
+    ): Response<Unit>
 
     /* *****************************************************
      * Favorite pdvs

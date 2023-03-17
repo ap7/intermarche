@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.management.address
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.address.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.address.Floor
 import com.intermarche.moninter.domain.account.address.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.address.UserAddress
@@ -45,6 +46,9 @@ class AccountEditShippingAddressViewModelTest {
 
     @Mock
     private lateinit var userAddressesRepository: UserAddressesRepository
+
+    @Mock
+    private lateinit var editShippingAddressUseCase: EditShippingAddressUseCase
 
     private val countries = listOf(
         Country("FRA", "France"),
@@ -292,6 +296,7 @@ class AccountEditShippingAddressViewModelTest {
             initialAddress = initialAddress,
             validator = formValidator,
             upsertShippingAddressInteractor = upsertShippingAddressInteractor,
+            editShippingAddressUseCase = editShippingAddressUseCase,
             userAddressesRepository = userAddressesRepository,
             forceFavorite = forceFavorite,
             restrictToStore = false,

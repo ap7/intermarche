@@ -368,7 +368,7 @@ class EditShippingAddressUseCaseTest {
         given(onlinePreferences.getAuthProfile()).willReturn(Data.authProfile)
         given(userAddressesRepository.deleteShippingAddress(eq("accountId"), eq(2)))
             .willReturn(
-                Completable.complete()
+                Result.success(Unit)
             )
 
         // When

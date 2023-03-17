@@ -19,14 +19,20 @@ import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Completable
 import io.reactivex.Single
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
+import retrofit2.Response
 
 @RunWith(MockitoJUnitRunner::class)
+@OptIn(ExperimentalCoroutinesApi::class)
 class NetworkUserAddressesRepositoryTest {
 
     @Mock
@@ -225,20 +231,20 @@ class NetworkUserAddressesRepositoryTest {
     }
 
     @Test
-    fun should_delete_call_api() {
+    fun should_delete_call_api() = runTest {
         // Given
         val accountId = "accountId"
         val addressId = 1
 
         given(accountApi.deleteUserAddress(eq(accountId), eq(addressId)))
-            .willReturn(Completable.complete())
+            .willReturn(Response.success(Unit))
 
         // When
-        val test = userAddressesRepository.deleteShippingAddress(accountId, addressId).test()
+        val test = userAddressesRepository.deleteShippingAddress(accountId, addressId)
 
         // Then
-        test.assertComplete()
-            .assertNoErrors()
+        assertTrue(test.isSuccess)
+        assertFalse(test.isFailure)
     }
 }
 

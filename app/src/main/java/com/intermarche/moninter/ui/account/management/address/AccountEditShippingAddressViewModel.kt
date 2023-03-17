@@ -7,8 +7,10 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.address.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.address.Floor
 import com.intermarche.moninter.domain.account.address.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.address.UserAddress
@@ -35,11 +37,18 @@ import io.reactivex.Maybe
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.launch
+import proguard.annotation.Keep
 import timber.log.Timber
 
 data class EditShippingAddressAssets(
     val countries: List<Country>,
     val upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
+    val editShippingAddressUseCase: EditShippingAddressUseCase,
     val userAddressesRepository: UserAddressesRepository
 )
 
@@ -56,6 +65,7 @@ class AccountEditShippingAddressViewModelPlacesFactory(
         return AccountEditShippingAddressViewModel(
             editShippingAddressAssets.countries,
             editShippingAddressAssets.upsertShippingAddressInteractor,
+            editShippingAddressAssets.editShippingAddressUseCase,
             editShippingAddressAssets.userAddressesRepository,
             initialAddress,
             forceFavorite,
@@ -74,6 +84,7 @@ class AccountEditShippingAddressViewModelPlacesFactory(
 class AccountEditShippingAddressViewModel(
     private val countries: List<Country>,
     private val upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
+    private val editShippingAddressUseCase: EditShippingAddressUseCase,
     userAddressesRepository: UserAddressesRepository,
     val initialAddress: UserAddress?,
     val forceFavorite: Boolean,
@@ -81,13 +92,17 @@ class AccountEditShippingAddressViewModel(
     val validator: FormValidator = FormValidator(),
     placeSearch: PlaceSearch,
     locationSource: LocationSource,
-    private val floors: Map<Floor?, String>
+    private val floors: Map<Floor?, String>,
+    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : PlacesViewModel(
     placeSearch,
     locationSource
 ) {
 
     private val disposables = CompositeDisposable()
+
+    private val _singleEvent = MutableSharedFlow<SingleEvent>()
+    val singleEvent: SharedFlow<SingleEvent> = _singleEvent
 
     /* *********************************************
      * Exposed
@@ -267,36 +282,15 @@ class AccountEditShippingAddressViewModel(
     /**
      * delete Adress if it's not a principal adress.
      */
-    fun deleteAdress() {
-        if (!validator.validateForm()) return
-        disposables += upsertShippingAddressInteractor.deleteAddress(
-            id = initialAddress?.id,
-            label = label.get(),
-            isMainAddress = forceFavorite || isFavorite.get(),
-            addressInfo = UserAddressInfo(
-                floor = if (isFlat.get()) floorSelected else null,
-                building = building.get().nullIfEmpty(),
-                mainAddress = mainAddress.get(),
-                postBox = postBox.get().nullIfEmpty(),
-                cityName = cityViewModel.city.get()!!,
-                country = country,
-                isGroundFloor = !isFlat.get() || floorSelected == Floor.GROUND,
-                isFlat = isFlat.get(),
-                adviceForDeliveryMan = advice.get().nullIfEmpty(),
-                hasElevator = hasElevator.get(),
-                digiCode = digicode.get().nullIfEmpty(),
-                zipCode = cityViewModel.zipCode.get()!!
-            )
-        )
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe(
-                { listener?.onAddressDeleted() },
-                { throwable ->
-                    Timber.e(throwable, "deleting address failed")
-                    listener?.onDeleteFailed(throwable)
-                }
-            )
+    fun deleteAddress() {
+        viewModelScope.launch(backgroundDispatcher) {
+            if (validator.validateForm()) {
+                editShippingAddressUseCase.deleteAddress(
+                    id = initialAddress?.id ?: UserAddress.ID_ADDRESS_IN_CREATION
+                ).onSuccess { _singleEvent.emit(SingleEvent.OnDeleteSuccess) }
+                    .onFailure { _singleEvent.emit(SingleEvent.OnDeleteFailure(it)) }
+            }
+        }
     }
 
     /* *********************************************
@@ -320,8 +314,6 @@ class AccountEditShippingAddressViewModel(
         fun onAddressSaved()
         fun onSaveFailed(throwable: Throwable)
         fun onEditRestrictedPart()
-        fun onAddressDeleted()
-        fun onDeleteFailed(throwable: Throwable)
     }
 
     override fun onCleared() {
@@ -330,8 +322,13 @@ class AccountEditShippingAddressViewModel(
         cityViewModel.onCleared()
     }
 
-    fun setSecondAddressText(secondeAddressText: String) {
-        getPlacesAutoComplete = false
-        mainAddress.set(secondeAddressText)
+    @Keep
+    sealed class SingleEvent {
+
+        @Keep
+        object OnDeleteSuccess : SingleEvent()
+
+        @Keep
+        data class OnDeleteFailure(val throwable: Throwable) : SingleEvent()
     }
 }

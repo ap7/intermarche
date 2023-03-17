@@ -3,7 +3,6 @@ package com.intermarche.moninter.domain.account.address
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.Account
 import io.reactivex.Completable
-import io.reactivex.Single
 
 /**
  * Update user's shipping address
@@ -34,28 +33,6 @@ class UpsertShippingAddressInteractor(
                 isMainAddress = isMainAddress
             )
         )
-    }
-
-    /**
-     * delete a user address
-     */
-    @Suppress("UnusedPrivateMember")
-    fun deleteAddress(
-        id: Int?,
-        label: String,
-        isMainAddress: Boolean,
-        addressInfo: UserAddressInfo
-    ): Completable {
-        return Single.fromCallable {
-            onlinePreferences.getAuthProfile() ?: throw IllegalStateException(
-                "Missing account data that should be present at that point !"
-            )
-        }.flatMapCompletable { authProfile ->
-            userAddressesRepository.deleteShippingAddress(
-                authProfile.accountId,
-                id ?: UserAddress.ID_ADDRESS_IN_CREATION
-            )
-        }
     }
 }
 

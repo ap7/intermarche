@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.account.management
 
 import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
+import com.intermarche.moninter.data.network.executeNoBodyApiResponse
 import com.intermarche.moninter.data.network.executeSafeApiCall
 import com.intermarche.moninter.data.network.store.GetCitiesShippedByStoreRequestJson
 import com.intermarche.moninter.data.network.store.ShippedCityJson
@@ -54,8 +55,11 @@ class NetworkUserAddressesRepository(
         }
             ?: Completable.error(IllegalStateException("An auth profile should be defined to fetch user addresses."))
 
-    override fun deleteShippingAddress(accountId: String, addressId: Int): Completable =
-        accountApi.deleteUserAddress(accountId, addressId)
+    override suspend fun deleteShippingAddress(accountId: String, addressId: Int): Result<Unit> {
+        return executeNoBodyApiResponse {
+            accountApi.deleteUserAddress(accountId, addressId)
+        }
+    }
 
     override fun isAvailableForCurrentStore(cityName: String, zipcode: String): Single<Boolean> {
         return onlinePreferences.getAccount()?.storeId

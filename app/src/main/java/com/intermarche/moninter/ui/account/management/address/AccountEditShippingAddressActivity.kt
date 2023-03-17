@@ -140,19 +140,6 @@ class AccountEditShippingAddressActivity :
         finish()
     }
 
-    override fun onAddressDeleted() {
-        tagManager.sendDeleteShippingAddress()
-        setResult(Activity.RESULT_OK)
-        finish()
-    }
-
-    override fun onDeleteFailed(throwable: Throwable) {
-        displaySnackbar(
-            messageString = throwable.toCommonErrorString(resources, isWriteOperation = true),
-            duration = Snackbar.LENGTH_LONG
-        )
-    }
-
     override fun onBackToZipcodeRestrictedPart() {
         supportFragmentManager.popBackStack()
     }

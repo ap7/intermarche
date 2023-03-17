@@ -21,7 +21,7 @@ interface UserAddressesRepository {
     /**
      * delete a user address
      */
-    fun deleteShippingAddress(accountId: String, addressId: Int): Completable
+    suspend fun deleteShippingAddress(accountId: String, addressId: Int): Result<Unit>
 
     /**
      * Check if the provided address is available for current store.

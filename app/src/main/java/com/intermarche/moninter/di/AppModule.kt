@@ -843,10 +843,11 @@ class AppModule(private val application: Application) {
     fun provideEditShippingAddressViewModelFactory(
         countries: List<Country>,
         upsertShippingAddressInteractor: UpsertShippingAddressInteractor,
+        editShippingAddressUseCase: EditShippingAddressUseCase,
         userAddressesRepository: UserAddressesRepository
     ): EditShippingAddressAssets {
         return EditShippingAddressAssets(
-            countries, upsertShippingAddressInteractor, userAddressesRepository
+            countries, upsertShippingAddressInteractor, editShippingAddressUseCase, userAddressesRepository
         )
     }
 

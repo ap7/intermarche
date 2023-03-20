@@ -42,6 +42,11 @@ class FireBaseTagManager(
         PreferenceManager.getDefaultSharedPreferences(context).getString(CONSENT_KEY, null)
     private var userProperties = Collections.synchronizedMap(mutableMapOf<String, Any?>())
 
+    private val queueTag = Collections.synchronizedList(mutableListOf<EventTrace>())
+    private val dmpTagQueue = Collections.synchronizedList(mutableListOf<EventTrace>())
+    var userPropertiesTrace: MutableMap<String, String> =
+        Collections.synchronizedMap(mutableMapOf())
+
     private val screenDebug = object : TagDebug<Pair<String, Bundle>>() {
         override val debugger: String = "screen"
         override fun Pair<String, Bundle>.format(): Pair<String, List<String>> {
@@ -249,10 +254,6 @@ class FireBaseTagManager(
         }
         sendDmpTag(name, orderBundle)
     }
-
-    val queueTag = mutableListOf<EventTrace>()
-    val dmpTagQueue = mutableListOf<EventTrace>()
-    var userPropertiesTrace: MutableMap<String, String> = mutableMapOf()
 }
 
 data class EventTrace(val name: String, val bundle: Bundle)

@@ -13,6 +13,7 @@ import com.intermarche.moninter.analytics.TagDebug
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.consent.Vendors
+import java.util.Collections
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
@@ -57,6 +58,12 @@ class AdjustTagManager(
     }
 
     fun getDebugger() = tagDebug
+
+    private val queueEvents = Collections.synchronizedList(mutableListOf<AdjustEvent>())
+
+    var adjustProspectusTagAlreadySent = false
+
+    var adjustInitialized: Boolean = false
 
     private suspend fun initAdjust() {
         // for Didomi
@@ -103,10 +110,6 @@ class AdjustTagManager(
         override val debugger = "ADJUST"
         override fun Pair<String, List<String>>.format(): Pair<String, List<String>> = this
     }
-
-    var adjustProspectusTagAlreadySent = false
-
-    var adjustInitialized: Boolean = false
 
     fun orderRecap(amount: Double, orderId: String) {
         trackEvent(
@@ -230,6 +233,4 @@ class AdjustTagManager(
             }
         }
     }
-
-    private val queueEvents = ArrayList<AdjustEvent>()
 }

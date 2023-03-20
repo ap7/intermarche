@@ -82,6 +82,7 @@ import com.intermarche.moninter.utils.toJavaArrayList
 import com.usabilla.sdk.ubform.Usabilla
 import io.reactivex.Observable
 import io.reactivex.rxkotlin.plusAssign
+import java.util.Collections
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
@@ -166,7 +167,8 @@ class TagManager(
         }
     }
 
-    val screenQueue: MutableList<Triple<String, String?, String?>> = mutableListOf()
+    val screenQueue: MutableList<Triple<String, String?, String?>> =
+        Collections.synchronizedList(mutableListOf())
 
     init {
         tagContext.fetchDataLayerFinished.onEach {

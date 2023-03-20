@@ -27,6 +27,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SubstitutionUseCase
 import com.intermarche.moninter.domain.cart.isSubstituteAll
 import com.intermarche.moninter.domain.cart.substitutables
+import com.intermarche.moninter.domain.product.CurrentlyBenefit
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
@@ -355,8 +356,11 @@ class SubstitutableProductViewModel(
     } else null
 
     val pricePerUnit: CharSequence? = product.toPricePerUnitLabel(locale)
-    val benefit: UiBenefit? = product.benefit?.toUiBenefit(resources, locale, currency)
-    val hasBenefit: Boolean = product.benefit != null
+    val benefit: UiBenefit? = when (product.benefit) {
+        is CurrentlyBenefit -> null
+        else -> product.benefit?.toUiBenefit(resources, locale, currency)
+    }
+    val hasBenefit: Boolean by lazy { benefit != null }
     val imageUrl: String? = product.imageUrl
     val volume: String? = product.toVolumeLabel()
     val hasVolume: Boolean = !product.toVolumeLabel().isNullOrEmpty()

@@ -1,5 +1,9 @@
 package com.intermarche.moninter.ui.shared.views.benefit
 
+import android.text.Spannable
+import android.text.SpannableStringBuilder
+import android.text.style.ForegroundColorSpan
+import androidx.annotation.ColorInt
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import com.intermarche.moninter.R
@@ -148,11 +152,11 @@ fun Benefit.toUiBenefit(
 
     is LoyaltyCardBenefit -> UiBenefit(
         backgroundTint = resources.getColor(R.color.loyalty_color),
-        leftText = toLeftText(resources, locale, currency).toHtmlSpanned(),
+        leftText = toLeftText(resources, locale, currency).toColorSpan(resources.getColor(R.color.white)),
         rightText = getQuantityStringI18N(
             R.plurals.benefit_loyalty_card_text,
             amount.toInt()
-        ).toHtmlSpanned(),
+        ).toColorSpan(resources.getColor(R.color.white)),
         endIcon = R.drawable.ic_loyalty_card_benefit_end,
         leftTextWidth = resources.getDimension(R.dimen.benefit_text_left_width_loyalty_card)
     )
@@ -325,4 +329,10 @@ fun String.toFlutterMultiFontColor(
         }
     }
     return arrayListStrings.map { it.copy(text = it.text) }.toList()
+}
+
+private fun String.toColorSpan(@ColorInt color: Int): Spannable {
+    val spannable = SpannableStringBuilder(this)
+    spannable.setSpan(ForegroundColorSpan(color), 0, this.length, Spannable.SPAN_EXCLUSIVE_INCLUSIVE)
+    return spannable
 }

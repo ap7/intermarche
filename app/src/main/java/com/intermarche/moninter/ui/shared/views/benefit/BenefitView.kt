@@ -41,15 +41,7 @@ open class BenefitView : LinearLayout {
     }
 
     open fun bindBenefit(benefit: UiBenefit) {
-        val loyaltyCardText = resources.getQuantityString(R.plurals.benefit_loyalty_card_text, 1)
         bindBenefitBackground(benefit)
-        val colorId = if (benefit.rightText.toString() == loyaltyCardText) {
-            R.color.white
-        } else {
-            R.color.black
-        }
-        leftView.setTextColor(ContextCompat.getColor(context, colorId))
-        rightView.setTextColor(ContextCompat.getColor(context, colorId))
         if (benefit.leftText == null) {
             rightView.go()
             leftView.go()

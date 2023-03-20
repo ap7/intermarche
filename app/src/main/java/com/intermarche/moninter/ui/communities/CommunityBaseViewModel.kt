@@ -65,6 +65,9 @@ open class CommunityBaseViewModel(
         cursor?.use {
             if (it.moveToFirst()) {
                 val name: String = it.getString(it.getColumnIndex(OpenableColumns.DISPLAY_NAME))
+                    // Slash in files (allowed on some versions of Android) breaks the API
+                    // To remove once API sanitizes the uploads
+                    .replace("/", "_")
                 val sizeIndex: Int = it.getColumnIndex(OpenableColumns.SIZE)
                 val size: Int = if (!it.isNull(sizeIndex)) {
                     var sizeInt: Int = it.getString(sizeIndex).toIntOrNull() ?: 1

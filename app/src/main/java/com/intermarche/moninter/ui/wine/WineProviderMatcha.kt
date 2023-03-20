@@ -171,18 +171,20 @@ class WineProviderMatcha(
     }
 
     override fun trackPurchaseEnds(orderPurchaseTag: OrderPurchaseTag) {
-        scope.launch(backgroundDispatcher) {
-            runSuspendCatching {
-                orderPurchaseTag.toClientKartData().takeIf { it.kartProducts.isNotEmpty() }
-                    ?.let { data ->
-                        withContext(uiDispatcher) {
-                            MatchaAdvisor.trackShoppingCart(context, data)
+        if (isWineProviderEnabled) {
+            scope.launch(backgroundDispatcher) {
+                runSuspendCatching {
+                    orderPurchaseTag.toClientKartData().takeIf { it.kartProducts.isNotEmpty() }
+                        ?.let { data ->
+                            withContext(uiDispatcher) {
+                                MatchaAdvisor.trackShoppingCart(context, data)
+                            }
                         }
-                    }
-            }.onFailure {
-                CrashlyticsExceptionReporter.reportNotFatalException(
-                    MatchaTrackShoppingCartError(cause = it)
-                )
+                }.onFailure {
+                    CrashlyticsExceptionReporter.reportNotFatalException(
+                        MatchaTrackShoppingCartError(cause = it)
+                    )
+                }
             }
         }
     }

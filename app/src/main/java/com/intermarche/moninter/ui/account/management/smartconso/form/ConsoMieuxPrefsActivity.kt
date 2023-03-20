@@ -3,8 +3,10 @@ package com.intermarche.moninter.ui.account.management.smartconso.form
 import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
+import android.widget.NumberPicker
 import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestion
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionAnswer
@@ -84,6 +86,22 @@ class ConsoMieuxPrefsActivity :
         }
     }
 
+    private fun handleDateQuestion(question: SmartConsoPreferencesQuestion) {
+        val dateInfos = viewModel.dateInfos
+        val dialogBuilder = MaterialAlertDialogBuilder(this)
+        val nb = NumberPicker(this)
+        nb.minValue = dateInfos.first
+        nb.maxValue = dateInfos.second
+        nb.value = dateInfos.third
+        dialogBuilder.setView(nb)
+        dialogBuilder.setPositiveButton(android.R.string.ok) { dialog, _ ->
+            viewModel.updateDateAnswer(question, nb.value.toString())
+            dialog.dismiss()
+        }
+        val newDialog = dialogBuilder.create()
+        newDialog.show()
+    }
+
     private val listener: (action: QuestionnaireActions) -> Unit = {
         when (it) {
             QuestionnaireActions.ClickNext -> {
@@ -92,9 +110,7 @@ class ConsoMieuxPrefsActivity :
             is QuestionnaireActions.AnswerClicked -> {
                 viewModel.updateAnswer(it.question, it.suggestionId)
             }
-            is QuestionnaireActions.DateChanged -> {
-                viewModel.updateDateAnswer(it.question, it.value)
-            }
+            is QuestionnaireActions.DateChanged -> { handleDateQuestion(it.question) }
             QuestionnaireActions.ClickEnd -> {
                 viewModel.tagFormStats(true)
                 goTo(ProductUniversesActivity.createIntent(this))
@@ -110,7 +126,7 @@ sealed class QuestionnaireActions {
     object ClickNext : QuestionnaireActions()
     object ClickEnd : QuestionnaireActions()
     class InfosClicked(val answer: SmartConsoPreferencesQuestionAnswer) : QuestionnaireActions()
-    class DateChanged(val question: SmartConsoPreferencesQuestion, val value: String) :
+    class DateChanged(val question: SmartConsoPreferencesQuestion) :
         QuestionnaireActions()
 
     class AnswerClicked(val question: SmartConsoPreferencesQuestion, val suggestionId: Int) :

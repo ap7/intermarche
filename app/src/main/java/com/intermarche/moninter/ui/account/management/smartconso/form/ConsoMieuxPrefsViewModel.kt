@@ -16,6 +16,10 @@ import com.intermarche.moninter.domain.score.areQuestionsAnswered
 import com.intermarche.moninter.domain.score.isStepAnswered
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesUseCase
+import com.intermarche.moninter.domain.utils.Now
+import com.intermarche.moninter.ui.account.management.smartconso.answers.MIN_AGE
+import com.intermarche.moninter.ui.account.management.smartconso.answers.YEAR_DEFAULT
+import com.intermarche.moninter.ui.account.management.smartconso.answers.YEAR_SUB_MINI
 import com.intermarche.moninter.ui.account.management.smartconso.optin.BaseBetaSmartConsoViewModel
 import io.reactivex.disposables.CompositeDisposable
 import kotlinx.coroutines.CoroutineDispatcher
@@ -30,9 +34,10 @@ import timber.log.Timber
 class ConsoMieuxPrefsViewModelFactory(
     val smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase,
     val tagManager: TagManager,
+    val now: Now
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return ConsoMieuxPrefsViewModel(smartConsoPreferencesUseCase, tagManager) as T
+        return ConsoMieuxPrefsViewModel(smartConsoPreferencesUseCase, tagManager, now) as T
     }
 }
 
@@ -40,8 +45,8 @@ class ConsoMieuxPrefsViewModelFactory(
 class ConsoMieuxPrefsViewModel(
     private val smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase,
     private val tagManager: TagManager,
-    @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val now: Now,
+    @BackgroundDispatcher private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : BaseBetaSmartConsoViewModel(), LifecycleObserver {
 
     val compositeDisposable = CompositeDisposable()
@@ -51,6 +56,8 @@ class ConsoMieuxPrefsViewModel(
 
     val navigationReceived = MutableLiveData<ConsoMieuxFormNavigation>()
 
+    var dateInfos: Triple<Int, Int, Int> = updateDateInfos()
+
     fun getQuestionnaireData(smartConsoPreferences: SmartConsoPreferences?) {
         viewModelScope.launch(backgroundDispatcher) {
             val formResponse = smartConsoPreferencesUseCase.getForm()
@@ -58,8 +65,7 @@ class ConsoMieuxPrefsViewModel(
                 formResponse.getOrNull()?.let { questionnaire ->
                     _formUiState.update {
                         it.copy(
-                            totalSteps = questionnaire.steps.size,
-                            questionnaire = questionnaire
+                            totalSteps = questionnaire.steps.size, questionnaire = questionnaire
                         )
                     }
                     setQuestionsSelection(smartConsoPreferences, questionnaire)
@@ -84,11 +90,13 @@ class ConsoMieuxPrefsViewModel(
                     previousAnswers.add(Pair(question.questionId, answerId))
                 }
             }
+            it.answers?.let { restoreDateIfFound(it, questionnaire) }
             var newIndex = -1
             questionnaire.steps.forEachIndexed { index, consoMieuxFormStep ->
                 if (consoMieuxFormStep.isStepAnswered(smartConsoPreferences)) newIndex = index
             }
-            if (newIndex + 1 < questionnaire.steps.size) newIndex++
+            if (newIndex + 1 == questionnaire.steps.size) newIndex = 0
+            else if (newIndex + 1 < questionnaire.steps.size) newIndex++
             _formUiState.update { uiState ->
                 uiState.copy(
                     answers = previousAnswers,
@@ -96,6 +104,19 @@ class ConsoMieuxPrefsViewModel(
                     currentPosition = newIndex,
                     stepProgression = (newIndex) * (1f / (questionnaire.steps.size - 1f)),
                 )
+            }
+        }
+    }
+
+    private fun restoreDateIfFound(
+        answers: List<SmartConsoPreferencesAnsweredValue>,
+        questionnaire: ConsoMieuxForm
+    ) {
+        questionnaire.steps.firstNotNullOfOrNull {
+            it.questions.firstOrNull { it.style == SmartConsoPreferencesQuestionStyleType.DATEPICKER }
+        }?.let { dateQuestion ->
+            answers.firstOrNull { it.questionId == dateQuestion.questionId }?.let {
+                it.text?.toIntOrNull()?.let { dateInfos = updateDateInfos(it) }
             }
         }
     }
@@ -155,6 +176,7 @@ class ConsoMieuxPrefsViewModel(
                     it.copy(
                         currentPosition = it.currentPosition - 1,
                         stepProgression = (it.currentPosition - 1) * (1f / (it.totalSteps - 1f)),
+                        bottomsheetData = null
                     )
                 }
             }
@@ -184,22 +206,21 @@ class ConsoMieuxPrefsViewModel(
         viewModelScope.launch(backgroundDispatcher) {
             val answer = Pair(question.questionId, suggestionId)
             val oldAnswers = _formUiState.value.answers.toMutableList()
-            val newAnswers =
-                if (question.style == SmartConsoPreferencesQuestionStyleType.RADIO) {
-                    val tempAnswers = oldAnswers.filter {
-                        it.first != question.questionId
-                    }.toMutableList()
-                    tempAnswers.add(answer)
-                    tempAnswers
+            val newAnswers = if (question.style == SmartConsoPreferencesQuestionStyleType.RADIO) {
+                val tempAnswers = oldAnswers.filter {
+                    it.first != question.questionId
+                }.toMutableList()
+                tempAnswers.add(answer)
+                tempAnswers
+            } else {
+                val index = oldAnswers.indexOf(answer)
+                if (index != -1) {
+                    oldAnswers.removeAt(index)
                 } else {
-                    val index = oldAnswers.indexOf(answer)
-                    if (index != -1) {
-                        oldAnswers.removeAt(index)
-                    } else {
-                        oldAnswers.add(answer)
-                    }
-                    oldAnswers
+                    oldAnswers.add(answer)
                 }
+                oldAnswers
+            }
             _formUiState.update {
                 it.copy(
                     answers = newAnswers.toList(),
@@ -217,11 +238,19 @@ class ConsoMieuxPrefsViewModel(
             answers.add(Pair(question.questionId, value))
             _formUiState.update {
                 it.copy(
-                    answers = answers.toList(),
-                    nextAllowed = isNextStepAllowed(answers)
+                    answers = answers.toList(), nextAllowed = isNextStepAllowed(answers)
                 )
             }
+            value.toIntOrNull()?.let {
+                dateInfos = updateDateInfos(it)
+            }
         }
+    }
+
+    private fun updateDateInfos(defaultDate: Int = YEAR_DEFAULT): Triple<Int, Int, Int> {
+        return Triple(
+            now.localDate().year - YEAR_SUB_MINI, now.localDate().year - MIN_AGE, defaultDate
+        )
     }
 
     private fun isNextStepAllowed(answers: List<Pair<Int, Any>>): Boolean {

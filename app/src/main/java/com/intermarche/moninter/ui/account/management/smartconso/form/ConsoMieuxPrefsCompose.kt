@@ -294,10 +294,13 @@ fun SmartConsoQuestionnaireQuestionBuilder(
                 ItmOutlinedTextField(
                     value = answer ?: "",
                     onValueChange = {
-                        listener.invoke(QuestionnaireActions.DateChanged(question, it))
                     },
+                    readOnly = true,
                     labelRes = R.string.score_form_birth_date,
                     keyboardType = KeyboardType.Number,
+                    onClick = {
+                        listener.invoke(QuestionnaireActions.DateChanged(question))
+                    },
                     modifier = Modifier.fillMaxWidth()
                 )
             }

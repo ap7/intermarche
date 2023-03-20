@@ -34,18 +34,21 @@ class FullScreenLoyaltyCardViewModel(
 
     fun getUserAccountInfos() {
         viewModelScope.launch(backgroundDispatcher) {
-            val account = userProfile.getAccount()
-            val card = account?.loyaltyCard
-
-            if (account != null && card != null) {
-                userData.postValue(
-                    FullScreenCardLoyaltyInfos(
-                        account.firstName ?: "",
-                        account.lastName ?: "",
-                        card.cardNumber
+            kotlin.runCatching {
+                val account = userProfile.getAccount()
+                val cardNumber = account?.loyaltyCard?.cardNumber
+                if (account != null && cardNumber != null) {
+                    userData.postValue(
+                        FullScreenCardLoyaltyInfos(
+                            account.firstName ?: "",
+                            account.lastName ?: "",
+                            cardNumber
+                        )
                     )
-                )
-            } else {
+                } else {
+                    finishScreen.postValue(true)
+                }
+            }.onFailure {
                 finishScreen.postValue(true)
             }
         }

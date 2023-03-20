@@ -88,7 +88,7 @@
       "id": "gas_station",
       "name": "Gas station",
       "description": "",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "filter_ui_v2",
@@ -292,7 +292,7 @@
       "id": "store_locator_DQE_search",
       "name": "use DQE for store locator address search",
       "description": "",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "tech_store_locator_zoned_search",
@@ -382,6 +382,12 @@
       "id": "tech_social_login",
       "name": "Social Login",
       "description": "Affichage du bouton création de compte avec google et écran intermédiaire",
+      "isEnabled": false
+    },
+    {
+      "id": "winning_challenges",
+      "name": "Défis gagnants",
+      "description": "Affichage des défis gagnants dans avantages",
       "isEnabled": false
     },
     {

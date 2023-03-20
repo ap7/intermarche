@@ -280,7 +280,9 @@ class LoyaltyFlowViewModel(
     }
 
     fun verifyLoyaltyCard(): Single<LoyaltyState> {
-        return verifyLoyaltyCardUseCase.execute(formToQuadruplet(form))
+        return Single.fromCallable {
+            formToQuadruplet(form)
+        }.flatMap { loyaltyIdentifiers -> verifyLoyaltyCardUseCase.execute(loyaltyIdentifiers) }
     }
 
     fun userHasCardNumber(): Boolean {

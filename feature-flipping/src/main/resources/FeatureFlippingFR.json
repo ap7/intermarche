@@ -379,7 +379,7 @@
       "isEnabled": false
     },
     {
-      "id": "tech_social_login",
+      "id": "social_login",
       "name": "Social Login",
       "description": "Affichage du bouton création de compte avec google et écran intermédiaire",
       "isEnabled": false

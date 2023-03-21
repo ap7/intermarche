@@ -47,6 +47,7 @@ class SignUpTypeProFragment :
 
     private fun onSuccessValidation() {
         if (viewModel.isSocialAccountCompletion) {
+            viewModel.syncCart()
             requireActivity().goTo(
                 SocialAccountCompletionActivity.finishSocialAccountCompletion(
                     requireActivity(),

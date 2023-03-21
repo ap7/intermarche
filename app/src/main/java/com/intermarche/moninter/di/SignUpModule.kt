@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.account.UpdateProfileInteractor
 import com.intermarche.moninter.domain.account.UpdateSocialAccountUseCase
 import com.intermarche.moninter.domain.account.address.UserAddressesRepository
 import com.intermarche.moninter.domain.account.defaultCountry
+import com.intermarche.moninter.domain.cart.CartsSyncerUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -41,6 +42,7 @@ class SignUpModule {
         emailActivationService: EmailActivationService,
         updateSocialAccountUseCase: UpdateSocialAccountUseCase,
         onlinePreferences: OnlinePreferences,
+        cartsSyncerUseCase: CartsSyncerUseCase,
         countries: List<Country>,
         genders: List<Gender>,
         tagManager: TagManager
@@ -56,7 +58,8 @@ class SignUpModule {
             accountService, storesManager, form, emailActivationService,
             updateSocialAccountUseCase,
             onlinePreferences,
-            shouldResetSignUpFlow = true
+            shouldResetSignUpFlow = true,
+            cartsSyncerUseCase = cartsSyncerUseCase
         )
     }
 

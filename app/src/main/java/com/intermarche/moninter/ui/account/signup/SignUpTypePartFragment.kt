@@ -56,6 +56,7 @@ class SignUpTypePartFragment : FullFormFragment() {
             tagManager.tagAccountCreationStatus(true)
         }
         if (viewModel.isSocialAccountCompletion) {
+            viewModel.syncCart()
             requireActivity().goTo(
                 SocialAccountCompletionActivity.finishSocialAccountCompletion(
                     requireActivity(),

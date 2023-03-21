@@ -68,6 +68,7 @@ class SignUpViewModelTest {
             mock(),
             shouldResetSignUpFlow = true,
             onlinePreferences = mock(),
+            cartsSyncerUseCase = mock(),
             backgroundDispatcher = testDispatcher
         )
         viewModel.form.email = email

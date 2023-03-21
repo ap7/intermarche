@@ -20,7 +20,7 @@ class ManageIncompleteAccountUseCase(
         val account = runSuspendCatching {
             onlinePreferences.getAccount()
         }.getOrNull()
-        if (account?.type == Account.ProfileType.INCOMPLETE) {
+        if (account?.isAccountIncomplete() == true) {
             if (!userHasLocalStore) {
                 Action.ShouldChooseStore
             } else Action.ShouldShowAccountIncompleteForm

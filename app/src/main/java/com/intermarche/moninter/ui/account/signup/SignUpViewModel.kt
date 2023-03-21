@@ -4,13 +4,14 @@ import androidx.annotation.Keep
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.EmailActivationService
 import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.account.UpdateSocialAccountUseCase
 import com.intermarche.moninter.domain.account.asMailInput
+import com.intermarche.moninter.domain.account.isAccountIncomplete
+import com.intermarche.moninter.domain.cart.CartsSyncerUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -32,6 +33,7 @@ class SignUpViewModel(
     private val emailActivationService: EmailActivationService,
     private val updateSocialAccountUseCase: UpdateSocialAccountUseCase,
     private val onlinePreferences: OnlinePreferences,
+    private val cartsSyncerUseCase: CartsSyncerUseCase,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
     var shouldResetSignUpFlow: Boolean
 ) : FullFormViewModel(accountService, form) {
@@ -70,10 +72,16 @@ class SignUpViewModel(
         }
     }
 
+    fun syncCart() {
+        viewModelScope.launch(backgroundDispatcher) {
+            cartsSyncerUseCase.runSync(false)
+        }
+    }
+
     fun fillFormWithAccountInfo() {
         viewModelScope.launch(backgroundDispatcher) {
             onlinePreferences.getAccount()?.let {
-                if (it.type == Account.ProfileType.INCOMPLETE) {
+                if (it.isAccountIncomplete()) {
                     withContext(Dispatchers.Main) {
                         it.gender?.label?.let {
                             form.selectedGender = it

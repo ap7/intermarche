@@ -20,9 +20,6 @@ class SignUpCredentialsActivity : SignUpCredentialsBaseActivity() {
         ) = source.intentFor<SignUpCredentialsActivity>().apply {
             putExtra(ARG_IS_FIRST_STARTUP, isFirstStartup)
             putExtra(ARG_FROM_LOYALTY, isFromLoyalty)
-            if (!isFromLoyalty) {
-                addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT)
-            }
         }
     }
 

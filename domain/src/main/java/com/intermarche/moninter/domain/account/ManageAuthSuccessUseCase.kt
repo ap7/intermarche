@@ -18,8 +18,7 @@ class ManageAuthSuccessUseCase(
             val userHasLocalPdv = runSuspendCatching {
                 userLocalStoreRepository.hasLocalStore()
             }.getOrDefault(false)
-            val isAccountIncomplete = account.type == Account.ProfileType.INCOMPLETE
-            if (isAccountIncomplete) {
+            if (account.isAccountIncomplete()) {
                 Action.ShouldShowAccountIncompleteFlow
             } else if (!userHasLocalPdv) Action.ShouldChooseStore
             else Action.FinishWithSuccess

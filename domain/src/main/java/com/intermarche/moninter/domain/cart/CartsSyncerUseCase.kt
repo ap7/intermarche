@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.cart
 
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.TechnicalException
+import com.intermarche.moninter.domain.account.isAccountIncomplete
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -97,6 +98,10 @@ class CartsSyncerUseCase(
         valuationNeeded: Boolean,
         isRedo: Boolean = false
     ): Result<SynchronizedItems.FilledSynchronizedItems> = runSuspendCatching {
+        val isAccountIncomplete = onlinePreferences.getAccount()?.isAccountIncomplete() ?: false
+        if (isAccountIncomplete) {
+            throw SocialAccountIncompleteException()
+        }
         val rcId = onlinePreferences.getAuthProfile()?.accountId
         val anonymousCartId = cartRepository.serverCartId?.takeIf { rcId == null }
 
@@ -127,3 +132,5 @@ class CartsSyncerUseCase(
         }.getOrThrow()
     }
 }
+
+class SocialAccountIncompleteException : Exception()

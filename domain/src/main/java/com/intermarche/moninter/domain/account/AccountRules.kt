@@ -42,6 +42,8 @@ fun Account.hasMobilePhone(): Boolean = when {
     else -> false
 }
 
+fun Account.isAccountIncomplete() = type == Account.ProfileType.INCOMPLETE
+
 @JvmName("asMailInputOrNull")
 fun String?.asMailInput(): String? = this?.trim()?.lowercase()
 fun String.asMailInput(): String = this.trim().lowercase()

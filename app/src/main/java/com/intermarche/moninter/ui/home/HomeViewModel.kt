@@ -16,8 +16,8 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
-import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.account.isAccountIncomplete
 import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_HOME
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
@@ -294,7 +294,7 @@ class HomeViewModel(
                     )
                 }
                 viewModelScope.launch {
-                    if (account?.type == Account.ProfileType.INCOMPLETE) {
+                    if (account?.isAccountIncomplete() == true) {
                         _showAccountIncompleteFlow.emit(true)
                     }
                 }

@@ -9,10 +9,12 @@ import com.intermarche.moninter.data.network.cart.toSynchronizedItems
 import com.intermarche.moninter.data.network.checkout.toJson
 import com.intermarche.moninter.domain.NetworkInfoStream
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.account.isAccountIncomplete
 import com.intermarche.moninter.domain.cart.CartEvent
 import com.intermarche.moninter.domain.cart.CartSnapshot
 import com.intermarche.moninter.domain.cart.ElementsForSync
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
+import com.intermarche.moninter.domain.cart.SocialAccountIncompleteException
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SyncingCartRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -108,8 +110,10 @@ class NetworkShoppingCartSyncer(
 
     internal fun forceSyncNow(valorisationNeeded: Boolean): Single<SynchronizedItems> {
         val isUserConnected = onlinePreferences.getAuthProfile() != null
-
-        return getElementsForSync(
+        val isAccountIncomplete = onlinePreferences.getAccount()?.isAccountIncomplete() ?: false
+        return if (isAccountIncomplete) Single.error(
+            SocialAccountIncompleteException()
+        ) else getElementsForSync(
             isAlreadyPersistedCart = (
                 isUserConnected ||
                     (cartRepository.isAnonymousCartEnabled && cartRepository.serverCartId != null)

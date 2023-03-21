@@ -181,12 +181,6 @@
       "isEnabled": false
     },
     {
-      "id": "recap_section_packages",
-      "name": "section de récap avec colis",
-      "description": "",
-      "isEnabled": false
-    },
-    {
       "id": "reCaptcha",
       "name": "captcha création de compte",
       "description": "",

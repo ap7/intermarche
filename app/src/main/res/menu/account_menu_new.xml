@@ -9,9 +9,9 @@
         app:showAsAction="never" />
 
     <item
-        android:id="@+id/account_menu_personal_data"
+        android:id="@+id/account_menu_cookies"
         android:orderInCategory="20"
-        android:title="@string/account_menu_personal_data"
+        android:title="@string/account_menu_cookies"
         app:showAsAction="never" />
     <item
         android:id="@+id/account_menu_user_consent_data"

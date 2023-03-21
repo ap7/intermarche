@@ -499,7 +499,7 @@ abstract class BaseActivity(
     }
 
     fun goToCookies() {
-        openCustomTab(Uri.parse(BuildConfig.PERSONAL_DATA_URL))
+        openCustomTab(Uri.parse(BuildConfig.COOKIES_URL))
     }
 
     fun goToCGU() {

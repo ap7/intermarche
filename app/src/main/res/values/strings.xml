@@ -96,7 +96,7 @@
     <string name="account_menu_delete">Supprimer mon compte</string>
     <string name="account_menu_general_sales_conditions_itm">CGV Intermarché</string>
     <string name="account_menu_general_sales_conditions_mkp">CG Marketplace</string>
-    <string name="account_menu_personal_data">Données personnelles</string>
+    <string name="account_menu_cookies">Politique de cookies</string>
     <string name="account_menu_user_consent">Mes consentements</string>
     <string name="account_menu_signout">Déconnexion</string>
     <string name="account_menu_terms_of_service">Conditions générales d\'utilisation</string>

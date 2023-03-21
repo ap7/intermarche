@@ -440,7 +440,7 @@ private setupDefaultFRBuildConfig(variant) {
     variant.buildConfigField "String", "LEGAL_MENTIONS_URL", "\"https://www.intermarche.com/informations-legales/mentions-legales\""
     variant.buildConfigField "String", "RECALL_PRODUCTS_URL", "\"https://www.intermarche.com/rappel-produits\""
 
-    variant.buildConfigField "String", "PERSONAL_DATA_URL", "\"https://www.intermarche.com/informations-legales/donnees-personnelles-et-cookies\""
+    variant.buildConfigField "String", "COOKIES_URL", "\"https://www.intermarche.com/informations-legales/politique-cookies\""
 
     variant.buildConfigField "String", "FEEDBACK_URL", "\"https://fr.surveymonkey.com/r\""
 
@@ -495,7 +495,7 @@ private setupDefaultPTBuildConfig(variant) {
     variant.buildConfigField "String", "LEGAL_MENTIONS_URL", "\"https://www.intermarche.com/informations-legales/mentions-legales\""
     variant.buildConfigField "String", "RECALL_PRODUCTS_URL", "\"https://www.intermarche.com/rappel-produits\""
 
-    variant.buildConfigField "String", "PERSONAL_DATA_URL", "\"https://www.intermarche.com/informations-legales/donnees-personnelles-et-cookies\""
+    variant.buildConfigField "String", "COOKIES_URL", "\"https://www.intermarche.com/informations-legales/politique-cookies\""
 
     variant.buildConfigField "String", "FEEDBACK_URL", "\"https://fr.surveymonkey.com/r\""
 

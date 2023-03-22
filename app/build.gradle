@@ -20,6 +20,8 @@ ext.versionClassifier = ""
 /* API KEYS */
 ext.batch_dev_api_key = "5DD2C2471B6F675D2395EAAD38C4AB"
 ext.batch_live_api_key = "5D678497DF84D1C462285830939A8A"
+ext.batch_pt_dev_api_key = "DEV64186A64151D30079823380BA7F"
+ext.batch_pt_live_api_key = "641B07AA1A3C96A08C56F7A57C9AE8"
 ext.google_places_api_key = "AIzaSyCOPGWZUbfUiPwM8YYSu5HFfn2afrGPpO8"
 ext.lucky_cart_dev_site_key = "hVLP2b2E"
 ext.lucky_cart_live_site_key = "hpiU7HUV"
@@ -562,7 +564,7 @@ private setupDebugPTBuildConfig(variant, defaultEnvironment) {
 
     variant.buildConfigField "String", "ADJUST_TOKEN", "\"adjustTokenPtDebug\""
     variant.buildConfigField "Boolean", "CRASHLYTICS_ENABLED", "false"
-    variant.buildConfigField "String", "BATCH_API_KEY", "\"${ext.batch_dev_api_key}\""
+    variant.buildConfigField "String", "BATCH_API_KEY", "\"${ext.batch_pt_dev_api_key}\""
     variant.buildConfigField "String", "DATA_DOME_API_KEY", "\"${ext.data_dome_dev_api_key}\""
     variant.buildConfigField "Boolean", "ADJUST_PRODUCTION_ENABLED", "false"
 
@@ -617,7 +619,7 @@ private setupReleasePTBuildConfig(variant) {
     variant.buildConfigField "Integer", "AT_SITE_ID", "599091"
     variant.buildConfigField "String", "AT_LOG", "\"logc410\""
     variant.buildConfigField "String", "AT_SECURED_LOG", "\"logs1409\""
-    variant.buildConfigField "String", "BATCH_API_KEY", "\"${ext.batch_live_api_key}\""
+    variant.buildConfigField "String", "BATCH_API_KEY", "\"${ext.batch_pt_live_api_key}\""
     variant.buildConfigField "String", "DATA_DOME_API_KEY", "\"${ext.data_dome_prod_api_key}\""
     variant.buildConfigField "String", "CRITIZR_KEY", "\"b0838318040e151e2bf189b12a86c7c5\""
     variant.buildConfigField "String", "RETAIL_NAME_CRITEO", "\"intermarche_app\""

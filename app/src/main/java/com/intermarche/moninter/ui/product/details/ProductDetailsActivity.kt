@@ -155,7 +155,7 @@ class ProductDetailsActivity :
     private var familyName: String? = null
     private var customOffer: CustomOffer? = null
     private var sendTag = false
-    override val bindings by bind<ProductDetailsActivityBinding>(R.id.product_details_activity)
+    val bindings by bind<ProductDetailsActivityBinding>(R.id.product_details_activity)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         this.window.applyDefaultTransitions()
@@ -228,6 +228,7 @@ class ProductDetailsActivity :
             OpenedFrom.FROM_CART, OpenedFrom.FROM_FLAGSHIP, OpenedFrom.FROM_PROSPECTUS,
             OpenedFrom.FROM_CUSTOM_OFFERS, null -> Unit
         }
+        setTitleInToolbar(viewModel.brand.orEmpty())
     }
 
     override fun handleBack(intent: Intent) {

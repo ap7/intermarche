@@ -54,7 +54,7 @@ class ProductShelvesActivity :
 
     private val disposables = CompositeDisposable()
     private lateinit var parentCategory: ProductCategory
-    override val bindings by bind<ProductShelvesActivityBinding>(R.id.root_shelves)
+    val bindings by bind<ProductShelvesActivityBinding>(R.id.root_shelves)
 
     /* ***************** */
     /*     Life cycle    */

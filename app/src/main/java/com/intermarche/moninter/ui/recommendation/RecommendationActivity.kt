@@ -96,7 +96,7 @@ class RecommendationActivity :
         )
     }
 
-    override val bindings: ActivityRecommendationBinding by bind(R.id.recommendation_root)
+    val bindings: ActivityRecommendationBinding by bind(R.id.recommendation_root)
 
     var isReplaceScope: Boolean = false
     lateinit var productUnavailable: Product

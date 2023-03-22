@@ -17,7 +17,6 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.batch.android.Batch
-import com.bumptech.glide.Glide
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
@@ -31,6 +30,9 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.StoreStatusException
+import com.intermarche.moninter.domain.store.user.StoreStatusUnknown
+import com.intermarche.moninter.domain.store.user.UserShouldChoose
+import com.intermarche.moninter.domain.store.user.UserShouldChooseBetween
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.ShortcutFactory
@@ -46,7 +48,6 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
-import com.intermarche.moninter.ui.goToScanActivity
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.v3.homepromotion.HomePromotionSliderComposable
 import com.intermarche.moninter.ui.home.v3.homepromotion.HomeTileProspectusComposable
@@ -57,7 +58,6 @@ import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.prospectus.prosprectusList.ProspectusListActivity
 import com.intermarche.moninter.ui.quickShopping.QuickShoppingActivity
-import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
@@ -72,7 +72,6 @@ import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResult
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
 import com.intermarche.moninter.ui.utils.clickhandler.handleLuckyCartClick
 import com.intermarche.moninter.ui.utils.clickhandler.onGallerieSelected
-import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.displaySnackbar
@@ -83,7 +82,6 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.util.Calendar
 import javax.inject.Inject
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -164,7 +162,7 @@ class HomeActivity :
     @Inject
     lateinit var homeCustomisationViewModelFactory: HomeCustomisationViewModelFactory
     private lateinit var homeCustomisationViewModel: HomeCustomisationViewModel
-    override val bindings by bind<HomeActivityBinding>(R.id.cl_root_content)
+    val bindings by bind<HomeActivityBinding>(R.id.cl_root_content)
     private val storeLocatorActivityResultLauncher =
         registerForActivityResult(StoreLocatorActivityResultContract()) { result ->
             result?.let {
@@ -233,26 +231,6 @@ class HomeActivity :
             redirectToProspectus()
         }
 
-        bindings.btnConfigureHome.setOnClickListener {
-            goTo(Intent(this, HomeCustomisationActivity::class.java))
-        }
-        bindings.searchContainer.setOnClickListener {
-            goTo(SearchActivity.createIntent(this@HomeActivity))
-        }
-        bindings.toolbarSearchContainer.toolbarSearchContainerView.setOnClickListener {
-            if (bindings.toolbarSearchContainer.toolbarSearchContainerView.visibility == View.VISIBLE) {
-                goTo(SearchActivity.createIntent(this@HomeActivity))
-            }
-        }
-        bindings.homeScanToolbar.setOnClickListener { scanIcon ->
-            scanIcon?.visibility.let {
-                if (it == View.VISIBLE) {
-                    goToScanActivity()
-                }
-            }
-        }
-
-        handleScanProduct()
         homeCustomisationViewModel = getViewModel { homeCustomisationViewModelFactory.supply() }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
@@ -261,19 +239,6 @@ class HomeActivity :
                 }
             }
         }
-        lifeTimeDisposables += viewModel.observeSearchType()
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .distinctUntilChanged()
-            .subscribe(
-                {
-                    bindings.stuffContainer.searchType = it
-                    viewModel.searchAvailable.set(it.isTextAvailable || it.isScanAvailable)
-                    viewModel.scanOnly.set(!it.isTextAvailable && it.isScanAvailable)
-                    viewModel.searchTextMode.set(it.isTextAvailable && it.isScanAvailable)
-                },
-                { error -> Timber.w(error) }
-            )
 
         lifecycleScope.launchWhenStarted {
             viewModel.singleEvent.collect {
@@ -421,7 +386,6 @@ class HomeActivity :
 
     override fun onNewIntent(intent: Intent?) {
         super.onNewIntent(intent)
-        handleScanProduct()
         intent?.let {
             if (it.getBooleanExtra(SHOW_POP_UP_LOGOUT_EXTRA, false)) {
                 showLogoutPopup()
@@ -452,15 +416,6 @@ class HomeActivity :
         }
     }
 
-    private fun handleScanProduct() {
-        bindings.icnSearchWithScan.setOnClickListener {
-            goToScanActivity()
-        }
-        bindings.scanOnlyContainer.setOnClickListener {
-            goToScanActivity(false)
-        }
-    }
-
     override fun onResume() {
         super.onResume()
         if (ActivityCompat.shouldShowRequestPermissionRationale(
@@ -471,7 +426,6 @@ class HomeActivity :
             Batch.Push.requestNotificationPermission(this)
         }
         manageInAppBatch()
-        loadHeaderRemoteImage()
         storeDisposable += viewModel.observeStore()
             .distinctUntilChanged()
             .subscribeOn(ItmSchedulers.io())
@@ -484,29 +438,6 @@ class HomeActivity :
                 }
                 Timber.e(it)
             })
-
-        disposables += viewModel.requestAccountSync()
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe(
-                {
-                    val welcomeMsg = viewModel.getWelcomeMsg(
-                        viewModel.userFirstName,
-                        this.applicationContext,
-                        Calendar.getInstance()
-                    )
-                    bindings.txtUserName.wording = welcomeMsg
-                },
-                { Timber.e(it, "Account sync failed") }
-            )
-
-        val welcomeMsg = viewModel.getWelcomeMsg(
-            viewModel.userFirstName,
-            this.applicationContext,
-            Calendar.getInstance()
-        )
-
-        bindings.txtUserName.wording = welcomeMsg
     }
 
     private fun syncWithRemoteConfig() {
@@ -553,21 +484,6 @@ class HomeActivity :
             })
     }
 
-    private fun loadHeaderRemoteImage() {
-        disposables += viewModel.loadHomeHeaderImage()
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe({
-                Glide.with(this@HomeActivity)
-                    .load(it)
-                    .centerCrop()
-                    .error(R.drawable.ic_home_background_image)
-                    .into(bindings.placeholderParallax)
-            }, {
-                Timber.e(it)
-                bindings.placeholderParallax.setImageResource(R.drawable.ic_home_background_image)
-            })
-    }
-
     private fun trackRemoteRowClick(eventName: String) {
         tagManager.tagEvent(
             appellant = eventName,
@@ -584,16 +500,13 @@ class HomeActivity :
                 val isStoreEcom = storeStatus.store.eCommerceIsAvailable()
                 if (isStoreEcom) {
                     contentSquareScreenName = Home_SCREEN_NAME_TAG_ECOM
-                    //   manageNextTimeSlot()
                 } else {
                     contentSquareScreenName = Home_SCREEN_NAME_TAG_NOT_ECOM
-                    // homeStoreLayout.hideNextTimeSlot()
                 }
                 BatchTagSender.saveAttribute(BATCH_ECOM_ATTRIBUTE_NAME, isStoreEcom)
                 tagManager.tagScreenView(screenName, contentSquareScreenName)
             }
-            else -> {
-            }
+            is StoreStatusUnknown, UserShouldChoose, is UserShouldChooseBetween -> Unit
         }
     }
 
@@ -639,7 +552,7 @@ class HomeActivity :
 // ================================================
 
     private fun onRefreshAll() {
-        viewModel.apply {
+        viewModel.run {
             retryLoyalty()
             retryPendingOrders()
             retryShopAnimationsLoad()
@@ -653,8 +566,8 @@ class HomeActivity :
                 }, {
                     Timber.e(it)
                 })
+            loadHomeHeaderImage()
         }
-        loadHeaderRemoteImage()
         swipeRefresh.isRefreshing = false
     }
 

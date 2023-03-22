@@ -18,8 +18,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.Surface
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
@@ -62,7 +60,8 @@ fun WelcomeScreenCompose(
             modifier = Modifier.fillMaxSize()
         ) {
             Box(
-                modifier = Modifier.fillMaxSize()
+                modifier = Modifier
+                    .fillMaxSize()
                     .padding(top = it.calculateTopPadding())
             ) {
                 Image(
@@ -111,7 +110,8 @@ fun WelcomeScreenCompose(
                         Spacer(modifier = Modifier.height(24.dp))
                         ItmFilledButton(
                             labelRes = R.string.welcome_signin_cta,
-                            modifier = Modifier.padding(horizontal = 8.dp)
+                            modifier = Modifier
+                                .padding(horizontal = 8.dp)
                                 .fillMaxWidth(),
                             onClick = { onLoginClick.invoke() }
                         )
@@ -143,14 +143,15 @@ fun DisabledSearchBarCompose(onClick: () -> Unit) {
         ) {
             Spacer(modifier = Modifier.width(24.dp))
             Icon(
-                imageVector = Icons.Filled.Search,
+                painter = painterResource(R.drawable.ic_search_filled),
                 contentDescription = null,
                 modifier = Modifier.align(CenterVertically)
             )
             Spacer(modifier = Modifier.width(8.dp))
             TextContentMR(
                 labelRes = R.string.store_locator_search_address_hint,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier
+                    .weight(1f)
                     .padding(vertical = 16.dp),
                 color = ItmColors.grey400
             )

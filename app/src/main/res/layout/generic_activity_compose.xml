@@ -1,17 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:bind="http://schemas.android.com/tools">
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <data>
-        <variable
-            name="shoppingCartToolbarViewModel"
-            type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
     </data>
-<androidx.coordinatorlayout.widget.CoordinatorLayout
-    android:id="@+id/generic_layout_compose"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/generic_layout_compose"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
     android:clipChildren="false"
     android:transitionGroup="false">
 
@@ -28,23 +25,12 @@
             android:transitionGroup="true"
             android:transitionName="@string/shared_elt_toolbar"
             app:navigationIcon="@drawable/ic_arrow_back">
-
-            <androidx.constraintlayout.widget.ConstraintLayout
+            <androidx.compose.ui.platform.ComposeView
+                android:id="@+id/toolbar_compose_content"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
-                android:layout_gravity="end">
+                android:layout_gravity="end|center_vertical" />
 
-                <!-- Shopping Cart -->
-                <include
-                    android:id="@+id/cart"
-                    layout="@layout/toolbar_shopping_cart_summary"
-                    android:layout_width="@dimen/width_shooping_cart_toolbar"
-                    bind:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}"
-                    android:layout_height="match_parent"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
 
         </androidx.appcompat.widget.Toolbar>
 

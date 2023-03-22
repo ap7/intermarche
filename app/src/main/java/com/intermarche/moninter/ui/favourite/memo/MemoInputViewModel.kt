@@ -63,7 +63,7 @@ class MemoInputViewModel(
             )
             .subscribe({ keyWord ->
                 if (keyWord.length > 2) {
-                    observerStoreId()
+                    compositeDisposable += observerStoreId()
                         .flatMap { storeId ->
                             autoCompleteUseCase.execute(storeId = storeId, keyWord = keyWord)
                         }
@@ -149,11 +149,11 @@ class MemoInputViewModel(
         object Empty : State(false, emptyList())
     }
 
-    sealed class UserIntent() {
+    sealed class UserIntent {
         data class AutoComlepteRequest(val keyword: String) : UserIntent()
     }
 
-    sealed class UserEvent() {
+    sealed class UserEvent {
         data class ClickAutoComlepteItem(val text: String) : UserEvent()
     }
 }

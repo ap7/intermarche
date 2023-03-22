@@ -5,7 +5,7 @@
     <item
         android:id="@+id/empty_cart"
         android:contentDescription="@string/shopping_cart_menu_empty"
-        android:icon="@drawable/ic_trash_query"
+        android:icon="@drawable/ic_trash_filled"
         android:title="@null"
         app:showAsAction="always" />
 

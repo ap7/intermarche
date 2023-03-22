@@ -50,7 +50,7 @@ class FavouriteActivity :
         fun createIntent(source: Activity) = source.intentFor<FavouriteActivity>()
     }
 
-    override val bindings by bind<FavouriteActivityBinding>(R.id.favourite_activity_layout)
+    val bindings by bind<FavouriteActivityBinding>(R.id.favourite_activity_layout)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

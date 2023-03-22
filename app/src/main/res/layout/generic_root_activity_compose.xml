@@ -1,17 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layout>
-
-    <data>
-
-        <variable
-            name="shoppingCartToolbarViewModel"
-            type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
-
-    </data>
-
     <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
-        xmlns:tools="http://schemas.android.com/tools"
         android:id="@+id/root_compose_activity"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
@@ -24,30 +14,12 @@
                 android:id="@id/toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/toolbar_shopping_cart_summary_height"
-                android:paddingStart="@dimen/value_16dp"
-                app:navigationIcon="@drawable/ic_logo_intermarche">
+                app:contentInsetStart="0dp">
 
-                <LinearLayout
+                <androidx.compose.ui.platform.ComposeView
+                    android:id="@+id/toolbar_compose_content"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <!-- View (fake one to fill space and push search and shopping cart to right) -->
-                    <androidx.legacy.widget.Space
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        android:layout_weight="1.0" />
-                    <!-- Search View -->
-                    <include
-                        layout="@layout/toolbar_search"
-                        tools:model="@{shoppingCartToolbarViewModel}" />
-                    <!-- Shopping Cart -->
-                    <include
-                        layout="@layout/toolbar_shopping_cart_summary"
-                        tools:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}" />
-                </LinearLayout>
-
+                    android:layout_height="match_parent" />
             </androidx.appcompat.widget.Toolbar>
         </com.google.android.material.appbar.AppBarLayout>
 

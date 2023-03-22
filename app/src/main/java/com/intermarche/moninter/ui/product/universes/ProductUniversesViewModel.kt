@@ -121,7 +121,7 @@ class ProductUniversesViewModel(
                             imageRes = R.drawable.bg_rayon_promo_grille,
                             dynamicUiId = DYNAMIC_UI_PROMO_ID,
                             isBold = true,
-                            textColor = ItmColors.primary,
+                            textColor = ItmColors.defaultTextColor,
                             showHighLightText = true
                         )
                     )

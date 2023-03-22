@@ -149,7 +149,7 @@ fun ShoppingCartScreen(
                 TopAppBarBack(
                     titleRes = R.string.shopping_cart_title,
                     onBack = onClickBack,
-                    actionIcon = if (state.eCommerceAvailable) R.drawable.ic_search else null,
+                    actionIcon = if (state.eCommerceAvailable) R.drawable.ic_search_filled else null,
                     actionContentDescription = R.string.search,
                     onClickAction = onClickSearch
                 )

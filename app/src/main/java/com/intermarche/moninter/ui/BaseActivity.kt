@@ -207,7 +207,9 @@ abstract class BaseActivity(
     var currentAccel = SensorManager.GRAVITY_EARTH
     var lastAccel = SensorManager.GRAVITY_EARTH
     val sensorListener = object : SensorEventListener {
-        override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {}
+        override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) {
+            /* Do Nothing */
+        }
 
         override fun onSensorChanged(event: SensorEvent) {
             val y = event.values[1]
@@ -491,8 +493,8 @@ abstract class BaseActivity(
                     )
                 }
             }
-            setNegativeButton(getString(R.string.rating_dialog_dissmis)) { DialogInterface, Int ->
-                DialogInterface.dismiss()
+            setNegativeButton(getString(R.string.rating_dialog_dissmis)) { dialogInterface, _ ->
+                dialogInterface.dismiss()
                 showReviewDialog()
             }
         }
@@ -785,7 +787,9 @@ abstract class BaseActivity(
                         }
                     }
 
-                    override fun mainButtonTextUpdated(p0: String?) {}
+                    override fun mainButtonTextUpdated(p0: String?) {
+                        /* Do Nothing */
+                    }
 
                     override fun formLoadFail() {
                         Timber.e("Usabilla formLoadFail")
@@ -871,6 +875,7 @@ abstract class BaseActivity(
     }
 
     fun showTitle(isEnabled: Boolean) {
+
         supportActionBar?.setDisplayShowTitleEnabled(isEnabled)
     }
 
@@ -896,7 +901,7 @@ abstract class BaseActivity(
                         dialog.dismiss()
                         nextStepAction?.invoke()
                     }
-                    LINK -> setPositiveButton(button.label) { dialog, _ ->
+                    LINK -> setPositiveButton(button.label) { _, _ ->
                         startActivity(
                             Intent(Intent.ACTION_VIEW).apply {
                                 data = Uri.parse(button.value)
@@ -1013,7 +1018,9 @@ abstract class BaseActivity(
         )
     }
 
-    open fun onSignOut() {}
+    open fun onSignOut() {
+        /* Do Nothing */
+    }
 
     fun openEmailsApps() {
         val intent = Intent(Intent.ACTION_MAIN)

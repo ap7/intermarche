@@ -42,6 +42,7 @@ import com.intermarche.moninter.tools.consent.Vendors
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.designsystem.organisms.topappbar.CartSummaryUiState
 import com.intermarche.moninter.ui.product.Data as ProductData
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.Search
@@ -454,11 +455,11 @@ class SearchViewModelTest {
     fun should_emit_last_results_whenever_an_observer_subscribes() = runTest {
         // Given
         // When
-        val res = searchViewModel.toolbarShoppingCartSummary.first()
+        val res = searchViewModel.cartSummaryUiState.first()
 
         // Then
         assertEquals(
-            com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary.Model.EmptyCart,
+            CartSummaryUiState(),
             res
         )
     }

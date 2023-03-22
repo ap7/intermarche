@@ -1,12 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layout xmlns:bind="http://schemas.android.com/tools">
+<layout>
 
-    <data>
-
-        <variable
-            name="shoppingCartToolbarViewModel"
-            type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
-    </data>
+    <data />
 
     <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
         xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -31,21 +26,11 @@
                 android:elevation="0dp"
                 android:transitionName="@string/shared_elt_toolbar">
 
-                <LinearLayout
+                <androidx.compose.ui.platform.ComposeView
+                    android:id="@+id/toolbar_compose_content"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
-                    android:layout_gravity="center_vertical|end"
-                    android:orientation="horizontal">
-                    <!-- Search View -->
-                    <include
-                        layout="@layout/toolbar_search"
-                        bind:model="@{shoppingCartToolbarViewModel}" />
-                    <!-- Shopping Cart -->
-                    <include
-                        layout="@layout/toolbar_shopping_cart_summary"
-                        bind:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}" />
-                </LinearLayout>
-
+                    android:layout_gravity="end|center_vertical" />
             </androidx.appcompat.widget.Toolbar>
 
             <!-- Tab Bar -->

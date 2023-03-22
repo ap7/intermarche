@@ -34,7 +34,7 @@ class MemoSearchActivity :
         }
     }
 
-    override val bindings: ActivityMemoSearchBinding by bind(R.id.memo_search_activity)
+    val bindings: ActivityMemoSearchBinding by bind(R.id.memo_search_activity)
     lateinit var adapter: MemoSearchAdapter
     lateinit var viewPager: ViewPager
 

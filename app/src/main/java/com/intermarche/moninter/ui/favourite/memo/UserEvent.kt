@@ -7,13 +7,13 @@ import com.intermarche.moninter.utils.goTo
 
 sealed class UserEvent {
     abstract fun action(context: Activity)
-    class GoToSearch(private val memos: List<String>) : UserEvent() {
+    data class GoToSearch(private val memos: List<String>) : UserEvent() {
         override fun action(context: Activity) {
             context.goTo(MemoSearchActivity.createIntent(context, memos = memos))
         }
     }
 
-    class MemoInputRequest(private val memoItem: MemoItem?) : UserEvent() {
+    data class MemoInputRequest(private val memoItem: MemoItem?) : UserEvent() {
         override fun action(context: Activity) {
             context.goTo(
                 MemoInputActivity.createIntent(context, memoItem = memoItem),

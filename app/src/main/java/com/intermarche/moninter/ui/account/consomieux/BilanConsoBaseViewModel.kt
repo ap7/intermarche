@@ -16,6 +16,7 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.logic.observeSearchType
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
+import com.intermarche.moninter.utils.safeGet
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -94,7 +95,7 @@ abstract class BilanConsoBaseViewModel(
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
-                    isEcommerce.set(it == SearchType.TEXT_AND_SCAN)
+                    isEcommerce.set(it.safeGet() == SearchType.TEXT_AND_SCAN)
                 }, { error -> Timber.w(error) })
         }
     }

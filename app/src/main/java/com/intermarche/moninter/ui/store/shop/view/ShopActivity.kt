@@ -92,7 +92,7 @@ class ShopActivity :
     lateinit var viewModelFactory: ShopViewModelFactory
     val viewModel by viewModels<ShopViewModel> { viewModelFactory }
 
-    override val bindings by bind<ProductShopActivityBinding>(R.id.product_shop_activity)
+    val bindings by bind<ProductShopActivityBinding>(R.id.product_shop_activity)
     private val viewManager by unsafeLazy {
         ShopViewManager(
             rootView,
@@ -114,7 +114,9 @@ class ShopActivity :
     private val disposables = CompositeDisposable()
     private lateinit var shopId: String
     private var shopImageUrl: String? = null
-    private var showHomeAsUp: Boolean? = null
+    private val showHomeAsUp: Boolean by lazy {
+        intent.extras?.getBoolean(DISPLAY_HOME) ?: false
+    }
     /* ***************** */
     /*     Life cycle    */
     /* ***************** */
@@ -129,9 +131,10 @@ class ShopActivity :
         injector.appComponent().inject(this)
         shopId = intent.extras?.getString(ARG_SHOP_ID) ?: ""
         shopImageUrl = intent.extras?.getString(ARG_SHOP_IMAGE_URL)
-        showHomeAsUp = intent.extras?.getBoolean(DISPLAY_HOME)
         bindings.model = viewModel
         bindings.noEcommerceViewHolder = noEcommerceViewHolder
+        shoppingCartToolbarViewModel.setUpSearchToolbar(isExpanded = showHomeAsUp)
+        // handle here the appBar dispolay
         when (showHomeAsUp) {
             true -> {
                 setDisplayHomeAsUpEnabled(false)

@@ -36,13 +36,12 @@ class TagDebugActivity : BaseActivity(layoutId = R.layout.activity_tag_debug) {
             this,
             Observer {
                 it?.let {
-                    toolbar?.setTitle(it)
-                } ?: run { toolbar?.setTitle(R.string.analytics_debug_title) }
+                    setTitleInToolbar(it)
+                } ?: run { setTitleInToolbar(getString(R.string.analytics_debug_title)) }
             }
         )
 
-        toolbar?.setTitle(R.string.analytics_debug_title)
-        setSupportActionBar(toolbar)
+        setTitleInToolbar(getString(R.string.analytics_debug_title))
         bindings.analyticsDebugTab.setupWithViewPager(bindings.analyticsDebugPager)
     }
 

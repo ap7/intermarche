@@ -5,10 +5,7 @@ import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
-import android.widget.ImageButton
 import android.widget.ProgressBar
-import android.widget.TextView
-import androidx.appcompat.widget.SearchView
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
 import androidx.recyclerview.widget.RecyclerView
@@ -17,12 +14,10 @@ import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
-import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.filter.FabMiddleScreenButton
-import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.hide
@@ -30,27 +25,30 @@ import com.intermarche.moninter.utils.hideKeyboard
 import com.intermarche.moninter.utils.inflateStub
 import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.unsafeLazy
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 
 @SuppressLint("ClickableViewAccessibility")
-@Suppress("TooManyFunctions")
+@SuppressWarnings("TooManyFunctions", "LongParameterList")
 class SearchViewManager(
     rootView: View,
     callbacks: ProductListViewManager.Callbacks,
-    private val initalQuery: String = "",
-    private val firstSubmit: Boolean = true,
+    initalQuery: String = "",
     isUserConnected: Boolean,
     private val tagManager: TagManager,
+    private val coroutineScope: CoroutineScope,
     luckyCartClickListener: ProductListAdapter.LuckyCartClickListener?,
-    private val listener: (CellProductActions, CellProductModel) -> Unit
+    private val listener: (CellProductActions, CellProductModel) -> Unit,
 ) {
 
-    private val searchView by rootView.bindView<SearchView>(R.id.search_toolbar_searchview)
-    private val shoppingCartView by rootView.bindView<ToolbarShoppingCartSummary>(
-        R.id.toolbar_shopping_cart_summary
-    )
-    private val searchTermsView by rootView.bindView<TextView>(R.id.search_terms)
     private val completionLayout by rootView.bindView<RecyclerView>(R.id.search_completion_layout)
-    private val searchButton by rootView.bindView<ImageButton>(R.id.search_toggle_button)
     private val recyclerView by rootView.bindView<RecyclerView>(R.id.search_recyclerview)
     private val emptyView by rootView.bindView<View>(R.id.search_emptyview)
     private val headerView by rootView.bindView<View>(R.id.product_list_header)
@@ -58,16 +56,20 @@ class SearchViewManager(
     private val fabFilter by rootView.bindView<ComposeView>(R.id.fab_filter)
     private val fabAllResult by rootView.bindView<ComposeView>(R.id.fab_all_result)
 
-    var isSearchMode = true
-    var searchTerms = ""
+    private val _searchUiState =
+        MutableStateFlow(SearchToolBarUiState(currentSearchInput = initalQuery))
+    val searchUiState: StateFlow<SearchToolBarUiState> = _searchUiState
+
+    private val _searchActionFlow: MutableSharedFlow<SearchEvent> = MutableSharedFlow()
+    val searchActionFlow: SharedFlow<SearchEvent> = _searchActionFlow
 
     val productListViewManager by unsafeLazy {
         ProductListViewManager(
-            recyclerView,
-            emptyView,
-            headerView,
-            progressBar,
-            callbacks,
+            recyclerView = recyclerView,
+            emptyView = emptyView,
+            headerView = headerView,
+            progressBar = progressBar,
+            callbacks = callbacks,
             tagManager = tagManager,
             isUserConnected = isUserConnected,
             luckyCartClickListener = luckyCartClickListener,
@@ -82,51 +84,75 @@ class SearchViewManager(
         }
     }
 
+    val shouldDisplayResultMode: Boolean
+        get() = _searchUiState.value.run {
+            isSearchMode && searchTerms.isNotBlank()
+        }
+
     init {
-        searchButton.setOnClickListener { setSearchMode() }
         completionLayout.setOnTouchListener { _, _ ->
-            searchView.clearFocus()
+            completionLayout.hideKeyboard()
             false
+        }
+        observeEvents()
+    }
+
+    private fun handleTextInputChange(inputText: String) {
+        _searchUiState.update { it.copy(currentSearchInput = inputText) }
+        if (inputText.isBlank()) {
+            fabAllResult.go()
+        } else {
+            if (!fabAllResult.hasComposition) {
+                fabAllResult.setContent {
+                    FabMiddleScreenButton(
+                        onClick = {
+                            val currentQuery = _searchUiState.value.currentSearchInput
+                            if (currentQuery.isNotBlank()) {
+                                tagManager.tagEvent(
+                                    appellant = TagContext.INTERACTION_BUTTON_SEE_ALL_RESULT_SEARCH,
+                                    eventLabel = inputText
+                                )
+                                setQuery(currentQuery)
+                            }
+                        },
+                        label = LocalContext.current.getString(R.string.see_all_products_fab_cta),
+                        icon = null
+                    )
+                }
+            }
+            fabAllResult.show()
+        }
+    }
+
+    private fun observeEvents() {
+        coroutineScope.launch {
+            searchActionFlow.onEach {
+                when (it) {
+                    is SearchInputChangeEvent -> handleTextInputChange(it.text)
+                    is SubmitSearchEvent -> Unit
+                }
+            }.launchIn(coroutineScope)
         }
     }
 
     fun shouldRunSearch(currentTerms: String, forceReload: Boolean) =
-        forceReload || currentTerms != searchTerms
-
-    fun setOnQueryTextListener(onQueryTextListener: SearchView.OnQueryTextListener) {
-        searchView.setOnQueryTextListener(onQueryTextListener)
-        if (this.initalQuery.isNotEmpty()) {
-            searchView.setQuery(initalQuery, firstSubmit)
-        } else {
-            searchView.requestFocus()
-        }
-    }
+        forceReload || currentTerms != _searchUiState.value.searchTerms
 
     /* *********************************************
      * Search mode
      * *********************************************/
 
     fun setSearchMode() {
-        isSearchMode = true
-        searchView.show()
-        searchView.setQuery(searchTerms, false)
-        searchTermsView.go()
-        shoppingCartView.go()
-        searchButton.go()
+        _searchUiState.update { it.copy(isSearchMode = true) }
         completionLayout.show(true)
         fabFilter.go()
     }
 
     fun updateResultMode(currentTerms: String) {
-        isSearchMode = false
-        searchTerms = currentTerms
+        _searchUiState.update {
+            it.copy(isSearchMode = false, searchTerms = currentTerms, isEcommerceAvailable = true)
+        }
         completionLayout.go()
-        searchView.clearFocus()
-        searchTermsView.wording = "\"$currentTerms\""
-        searchView.go()
-        searchTermsView.show()
-        shoppingCartView.show()
-        searchButton.show()
         fabFilter.show()
         fabAllResult.go(true)
     }
@@ -136,7 +162,9 @@ class SearchViewManager(
     }
 
     fun setQuery(suggestion: String) {
-        searchView.setQuery(suggestion, true)
+        coroutineScope.launch {
+            _searchActionFlow.emit(SubmitSearchEvent(query = suggestion))
+        }
     }
 
     fun onSaveInstanceState(outState: Bundle) {
@@ -166,43 +194,15 @@ class SearchViewManager(
 
     fun onLoading() = productListViewManager.onLoading()
 
-    fun updateCartView(shoppingCartInfo: ToolbarShoppingCartSummary.Model) =
-        shoppingCartView.update(shoppingCartInfo)
-
-    fun onQueryTextChanged(query: String) {
-        if (query.isBlank()) {
-            fabAllResult.go()
-        } else {
-            if (!fabAllResult.hasComposition) {
-                fabAllResult.setContent {
-                    FabMiddleScreenButton(
-                        onClick = {
-                            val currentQuery = searchView.query.toString()
-                            if (currentQuery.isNotBlank()) {
-                                tagManager.tagEvent(
-                                    appellant = TagContext.INTERACTION_BUTTON_SEE_ALL_RESULT_SEARCH,
-                                    eventLabel = query
-                                )
-                                setQuery(searchView.query.toString())
-                            }
-                        },
-                        label = LocalContext.current.getString(R.string.see_all_products_fab_cta),
-                        icon = null
-                    )
-                }
-            }
-            fabAllResult.show()
+    fun onQueryTextChanged(inputText: String) {
+        coroutineScope.launch {
+            _searchActionFlow.emit(SearchInputChangeEvent(text = inputText))
         }
     }
 
     fun setNotEcommerce() {
-        // productListViewManager.setNotECommerce()
         noStoreView.show()
-        isSearchMode = false
-        searchView.go()
-        searchButton.go()
-        searchTermsView.go()
-        shoppingCartView.go()
+        _searchUiState.update { it.copy(isSearchMode = false, isEcommerceAvailable = false) }
         completionLayout.hide(false)
         fabFilter.go(true)
     }
@@ -212,8 +212,19 @@ class SearchViewManager(
     fun onRestoreInstanceState(savedInstanceState: Bundle) =
         productListViewManager.onRestoreInstanceState(savedInstanceState)
 
-    fun hideKeyboard() = searchView.hideKeyboard()
-
-    val shouldDisplayResultMode: Boolean
-        get() = isSearchMode && searchTerms.isNotBlank()
+    fun updateSearchState(searchMode: Boolean, query: String) {
+        _searchUiState.update { it.copy(isSearchMode = searchMode, searchTerms = query) }
+    }
 }
+
+data class SearchToolBarUiState(
+    val isSearchMode: Boolean = true,
+    val isEcommerceAvailable: Boolean = true,
+    val searchTerms: String = "",
+    val requestFocus: Boolean = true,
+    val currentSearchInput: String = ""
+)
+
+sealed class SearchEvent
+data class SubmitSearchEvent(val query: String) : SearchEvent()
+data class SearchInputChangeEvent(val text: String) : SearchEvent()

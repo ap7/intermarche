@@ -5,7 +5,9 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Parcelable
 import android.view.View
-import androidx.appcompat.widget.SearchView.OnQueryTextListener
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
@@ -39,6 +41,8 @@ import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
+import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
@@ -86,7 +90,6 @@ import com.intermarche.moninter.utils.getXanderUserAgent
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
-import com.intermarche.moninter.utils.inputMethodManager
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.show
 import io.reactivex.disposables.CompositeDisposable
@@ -96,6 +99,8 @@ import kotlinx.android.parcel.Parcelize
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
@@ -180,7 +185,7 @@ class SearchActivity :
             searchViewManager.productListViewManager.fullScrolled = false
         }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        var initialQuery = intent.getStringExtra(ARG_QUERY) ?: ""
+        val initialQuery = intent.getStringExtra(ARG_QUERY) ?: ""
 
         var showScan = true
         if (intent.hasExtra(PARAM_SHOULD_SHOW_SCAN_BAR)) {
@@ -207,11 +212,12 @@ class SearchActivity :
         })
 
         searchViewManager = SearchViewManager(
-            rootView,
-            this,
-            initialQuery,
+            rootView = rootView,
+            callbacks = this,
+            initalQuery = initialQuery,
             isUserConnected = viewModel.userSession.isSignedIn(),
             tagManager = tagManager,
+            coroutineScope = lifecycleScope,
             luckyCartClickListener = object : ProductListAdapter.LuckyCartClickListener {
                 override fun onAdClicked(luckyCartAd: LuckyCartAd) {
                     this@SearchActivity.handleLuckyCartClick(luckyCartAd)
@@ -291,40 +297,8 @@ class SearchActivity :
             bindings.scanDivider.go()
         }
         initEventTechnicalName()
-        searchViewManager.setOnQueryTextListener(object : OnQueryTextListener {
-            override fun onQueryTextSubmit(text: String): Boolean {
-                searchViewManager.productListViewManager.fullScrolled = false
-                tagManager.sendProductSearch()
-                tagContext.updateSearchKeyword(text)
-                tagContext.updateListName(text)
-                if (::eventTechnicalName.isInitialized) {
-                    tagManager.tagEvent(eventTechnicalName, eventLabel = text)
-                }
-                initEventTechnicalName()
-                autocompleteViewModel.saveLastQuery(text)
-                setResultsMode(text)
-                return true
-            }
-
-            override fun onQueryTextChange(text: String): Boolean {
-                if (initialQuery.isEmpty()) {
-                    autocompleteViewModel.terms = text
-                } else {
-                    initialQuery = ""
-                }
-                if (text.isNotEmpty()) {
-                    bindings.scan.go(true)
-                    bindings.searchLastLayout.go(true)
-                    bindings.scanDivider.go(true)
-                } else {
-                    bindings.scan.show(true)
-                    bindings.searchLastLayout.show(false)
-                    bindings.scanDivider.show(true)
-                }
-                searchViewManager.onQueryTextChanged(text)
-                return true
-            }
-        })
+        initToolbarContent()
+        observeSearchEvents()
 
         setUpDisplayMode(savedInstanceState)
 
@@ -358,9 +332,68 @@ class SearchActivity :
                 )
             }
         }
-
-        setUpObserver()
         addSuggestionTagHandler()
+    }
+
+    private fun initToolbarContent() {
+        bindings.toolbarComposeContent.setContent {
+            MonInterTheme {
+                val searchState = searchViewManager.searchUiState.collectAsState()
+                val cartState = viewModel.cartSummaryUiState.collectAsState()
+                SearchInteractiveTopAppBar(
+                    modifier = Modifier.fillMaxWidth(),
+                    searchState = searchState.value,
+                    cartSummaryUiState = cartState.value,
+                    onQuerySubmit = { text ->
+                        searchViewManager.setQuery(text)
+                    },
+                    onQueryTextChange = { text ->
+                        searchViewManager.onQueryTextChanged(inputText = text)
+                    },
+                    onOpenSearchInput = { searchViewManager.setSearchMode() },
+                    onCartClickListener = {
+                        goTo(ShoppingCartActivity.createIntent(this@SearchActivity))
+                    }
+                )
+            }
+        }
+    }
+
+    private fun observeSearchEvents() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(state = Lifecycle.State.RESUMED) {
+                searchViewManager.searchActionFlow.onEach {
+                    when (it) {
+                        is SearchInputChangeEvent -> {
+                            val text = it.text
+                            autocompleteViewModel.terms = text
+                            if (text.isNotEmpty()) {
+                                bindings.scan.go(true)
+                                bindings.searchLastLayout.go(true)
+                                bindings.scanDivider.go(true)
+                            } else {
+                                bindings.scan.show(true)
+                                bindings.searchLastLayout.show(false)
+                                bindings.scanDivider.show(true)
+                            }
+                        }
+                        is SubmitSearchEvent -> {
+                            val text = it.query
+                            searchViewManager.productListViewManager.fullScrolled = false
+                            tagManager.sendProductSearch()
+                            tagContext.updateSearchKeyword(text)
+                            tagContext.updateListName(text)
+                            if (::eventTechnicalName.isInitialized) {
+                                tagManager.tagEvent(eventTechnicalName, eventLabel = text)
+                            }
+                            initEventTechnicalName()
+                            autocompleteViewModel.saveLastQuery(text)
+                            setResultsMode(text)
+                        }
+                    }
+                }.launchIn(lifecycleScope)
+            }
+        }
     }
 
     private fun addSuggestionTagHandler() {
@@ -372,14 +405,6 @@ class SearchActivity :
                         shoppingCart = viewModelFactory.shoppingCart
                     )
                 }
-            }
-        }
-    }
-
-    private fun setUpObserver() {
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                viewModel.toolbarShoppingCartSummary.collect(searchViewManager::updateCartView)
             }
         }
     }
@@ -465,9 +490,10 @@ class SearchActivity :
                 true
             )
         ) {
-            searchViewManager.isSearchMode = false
-            searchViewManager.searchTerms = savedInstanceState.getString(ARG_CURRENT_TERMS) ?: ""
-            setResultsMode(searchViewManager.searchTerms)
+
+            val searchTerms = savedInstanceState.getString(ARG_CURRENT_TERMS) ?: ""
+            searchViewManager.updateSearchState(false, searchTerms)
+            setResultsMode(searchTerms)
         } else {
             val options =
                 intent.extras?.getParcelable<DeepLinkOptions>(PARAM_SEARCH_DEEP_LINK_OPTIONS)
@@ -592,7 +618,7 @@ class SearchActivity :
         autocompleteViewModel.listener = this
 
         tagContext.updatePageSort(viewModel.currentSort)
-        if (searchViewManager.isSearchMode) {
+        if (searchViewManager.searchUiState.value.isSearchMode) {
             tagManager.tagSearchAutoCompleteOverLay()
         } else {
             tagManager.tagScreenView(screenName)
@@ -639,6 +665,7 @@ class SearchActivity :
             }
 
             override fun onRecommendationClick(product: Product) {
+                // nothing to do.
             }
 
             override fun onShowDetails(
@@ -766,7 +793,7 @@ class SearchActivity :
         disposables.clear()
         dialog?.dismiss()
         dialog = null
-        searchViewManager.hideKeyboard()
+        hideKeyBoard()
         autocompleteViewModel.listener = null
         if (isFinishing) {
             searchViewManager.productListViewManager.clearTimersFlashSale()
@@ -794,8 +821,9 @@ class SearchActivity :
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         searchViewManager.onSaveInstanceState(outState)
-        outState.putBoolean(ARG_IS_SEARCH_MODE, searchViewManager.isSearchMode)
-        outState.putString(ARG_CURRENT_TERMS, searchViewManager.searchTerms)
+        val state = searchViewManager.searchUiState.value
+        outState.putBoolean(ARG_IS_SEARCH_MODE, state.isSearchMode)
+        outState.putString(ARG_CURRENT_TERMS, state.searchTerms)
     }
 
     override fun onRestoreInstanceState(savedInstanceState: Bundle) {
@@ -813,7 +841,7 @@ class SearchActivity :
             bindings.searchLastLayout.go()
         }
         if (searchViewManager.shouldDisplayResultMode) setResultsMode(
-            searchViewManager.searchTerms,
+            searchViewManager.searchUiState.value.searchTerms,
             forceReload = false
         )
         else super.onBackPressed()
@@ -830,6 +858,7 @@ class SearchActivity :
     override fun onSuggestionChosen(suggestion: String) {
         eventTechnicalName = getString(R.string.interaction_search_product_completion)
         tagContext.updateSearchKeyword(suggestion)
+        // here add a query State!
         searchViewManager.setQuery(suggestion)
     }
 
@@ -873,7 +902,7 @@ class SearchActivity :
             viewModel.setSearchQuery(currentTerms, filters)
         }
 
-        currentFocus?.windowToken?.let { inputMethodManager.hideSoftInputFromWindow(it, 0) }
+        hideKeyBoard()
         searchViewManager.updateResultMode(currentTerms)
         viewModel.emptyResultText.set(
             resources.getString(

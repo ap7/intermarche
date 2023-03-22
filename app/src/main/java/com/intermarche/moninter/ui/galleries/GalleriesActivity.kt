@@ -27,7 +27,7 @@ class GalleriesActivity : NavigableShoppingCartToolbarActivity(
     lateinit var viewModelFactory: GalleriesViewModelFactory
     lateinit var viewModel: GalleriesViewModel
 
-    override val bindings by bind<GenericActivityComposeBinding>(R.id.generic_layout_compose)
+    val bindings by bind<GenericActivityComposeBinding>(R.id.generic_layout_compose)
 
     companion object {
         fun createIntent(context: Context): Intent =
@@ -41,6 +41,7 @@ class GalleriesActivity : NavigableShoppingCartToolbarActivity(
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         showTitle(true)
         viewModel = getViewModel { viewModelFactory.supply() }
+        shoppingCartToolbarViewModel.setUpSearchToolbar(isEnabled = false)
         bindings.genericComposeView.setContent {
             MonInterTheme {
                 ShopListScreen(viewModel, onItemShopClicked = { shopItemClicked: HomeShop ->

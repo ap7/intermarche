@@ -3,14 +3,18 @@ package com.intermarche.moninter.ui.home.view
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -20,9 +24,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
@@ -31,6 +40,9 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.ui.ImageLoadingOptions
+import com.intermarche.moninter.ui.ImageLoadingPlaceholders
+import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.account.management.discount.HomeLoyaltyNoCard
 import com.intermarche.moninter.ui.account.management.discount.HomeLoyaltyVisitCounter
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
@@ -38,6 +50,7 @@ import com.intermarche.moninter.ui.designsystem.atoms.TagAccent
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.home.HomeUiState
 import kotlinx.coroutines.flow.StateFlow
 
@@ -55,62 +68,103 @@ fun StoreAndLastOrderCompose(
 ) {
     val currentState = state.collectAsState()
 
-    currentState.value.apply {
+    currentState.value.run {
         MonInterTheme {
-            Column(
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 8.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                    .background(ItmColors.white)
             ) {
-                NextTimeSlotView(
-                    store = store,
-                    driveTimeSlot = driveTimeSlot,
-                    ladTimeSlot = ladTimeSlot,
-                    onClick = onClickStoreDetails,
-                    onClickChangeStore = onClickChangeStore,
-                    onClickTimeSlots = onClickTimeSlots
+                // Background Image
+                LoadImage(
+                    imageUrl = headerState.backgroundUrl.orEmpty(),
+                    imagePlaceholders = ImageLoadingPlaceholders(
+                        error = R.drawable.ic_home_background_image,
+                    ),
+                    imageOptions = ImageLoadingOptions(contentScale = ContentScale.FillWidth),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .defaultMinSize(minHeight = 142.dp),
                 )
-
-                storeMessage?.let {
-                    StoreMessageCompose(message = it)
-                }
-
-                when (isRedoOrder) {
-                    true -> RedoOrderCompose(
-                        onRedoOrderClick = onRedoOrderClick
-                    )
-                    false -> orderInfo?.let {
-                        LastOrderSection(
-                            orderInfo = it,
-                            onOrderClick = onOrderClick
-                        )
-                    }
-                    else -> {
-                    }
-                }
-                loyaltyState?.let { (loyaltyState, uiData) ->
-                    loyaltyState?.status?.let { status ->
-                        when (status) {
-                            LoyaltyState.Status.NO_LOYALTY, LoyaltyState.Status.NOT_CONNECTED -> {
-                                HomeLoyaltyNoCard {
-                                    onClickNoLoyalty()
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 8.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        modifier = Modifier
+                            .padding(24.dp)
+                            .fillMaxWidth(),
+                        text = buildAnnotatedString {
+                            withStyle(
+                                style = MaterialTheme.typography.bodyMedium.copy(
+                                    fontFamily = intermarcheFont,
+                                    color = ItmColors.grey800
+                                ).toSpanStyle()
+                            ) {
+                                append(stringResource(headerState.titlePrefixRes))
+                            }
+                            headerState.titleText?.let {
+                                withStyle(
+                                    style = SpanStyle(color = ItmColors.grey800)
+                                ) {
+                                    append(" $it")
                                 }
                             }
-                            LoyaltyState.Status.OK -> {
-                                uiData?.let {
-                                    HomeLoyaltyVisitCounter(it) {
-                                        onClickLoyatyOk()
+                        },
+                        style = MaterialTheme.typography.headlineSmall,
+                        textAlign = TextAlign.Center
+                    )
+
+                    NextTimeSlotView(
+                        store = store,
+                        driveTimeSlot = driveTimeSlot,
+                        ladTimeSlot = ladTimeSlot,
+                        onClick = onClickStoreDetails,
+                        onClickChangeStore = onClickChangeStore,
+                        onClickTimeSlots = onClickTimeSlots
+                    )
+
+                    storeMessage?.let {
+                        StoreMessageCompose(message = it)
+                    }
+
+                    when (isRedoOrder) {
+                        true -> RedoOrderCompose(
+                            onRedoOrderClick = onRedoOrderClick
+                        )
+                        false -> orderInfo?.let {
+                            LastOrderSection(
+                                orderInfo = it,
+                                onOrderClick = onOrderClick
+                            )
+                        }
+                        else -> Unit
+                    }
+                    loyaltyState?.let { (loyaltyState, uiData) ->
+                        loyaltyState?.status?.let { status ->
+                            when (status) {
+                                LoyaltyState.Status.NO_LOYALTY, LoyaltyState.Status.NOT_CONNECTED -> {
+                                    HomeLoyaltyNoCard {
+                                        onClickNoLoyalty()
                                     }
                                 }
+                                LoyaltyState.Status.OK -> {
+                                    uiData?.let {
+                                        HomeLoyaltyVisitCounter(it) {
+                                            onClickLoyatyOk()
+                                        }
+                                    }
+                                }
+                                else -> {
+                                    // Display nothing
+                                }
                             }
-                            else -> {
-                                // Display nothing
+                        } ?: kotlin.run {
+                            HomeLoyaltyNoCard {
+                                onClickNoLoyalty()
                             }
-                        }
-                    } ?: kotlin.run {
-                        HomeLoyaltyNoCard {
-                            onClickNoLoyalty()
                         }
                     }
                 }

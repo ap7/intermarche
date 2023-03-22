@@ -50,7 +50,7 @@ class ProductFamiliesActivity :
         return viewManager.currentFragment
     }
 
-    override val bindings by bind<ProductFamiliesActivityBinding>(R.id.root_families)
+    val bindings by bind<ProductFamiliesActivityBinding>(R.id.root_families)
 
     private val viewManager by unsafeLazy {
         ProductFamiliesViewManager(

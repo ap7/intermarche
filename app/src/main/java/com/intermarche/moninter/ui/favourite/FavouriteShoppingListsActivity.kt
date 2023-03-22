@@ -42,7 +42,7 @@ class FavouriteShoppingListsActivity :
 
     private lateinit var favouriteListsViewModel: FavouriteListsViewModel
 
-    override val bindings by bind<com.intermarche.moninter.databinding.FavouriteShoppingListsActivityBinding>(
+    val bindings by bind<com.intermarche.moninter.databinding.FavouriteShoppingListsActivityBinding>(
         R.id.shopping_list_layout
     )
 

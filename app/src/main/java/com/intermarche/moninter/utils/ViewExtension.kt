@@ -20,7 +20,6 @@ import android.view.ViewStub
 import android.view.animation.Animation
 import android.view.animation.Animation.AnimationListener
 import android.view.animation.Transformation
-import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
 import android.widget.RadioButton
 import android.widget.RadioGroup
@@ -50,13 +49,6 @@ const val DEBOUNCE_CLICK = 1000
 // View
 fun View.hideKeyboard() {
     context.inputMethodManager.hideSoftInputFromWindow(windowToken, 0)
-}
-
-fun View.showKeyboard() {
-    context.inputMethodManager.toggleSoftInput(
-        InputMethodManager.SHOW_FORCED,
-        InputMethodManager.HIDE_IMPLICIT_ONLY
-    )
 }
 
 fun View.removeOnClickListener() = setOnClickListener(null)
@@ -189,9 +181,11 @@ fun View.expand(then: (() -> Unit)? = null) {
     a.duration = 300
     a.setAnimationListener(object : Animation.AnimationListener {
         override fun onAnimationStart(animation: Animation?) {
+            /* Do Nothing */
         }
 
         override fun onAnimationRepeat(animation: Animation?) {
+            /* Do Nothing */
         }
 
         override fun onAnimationEnd(animation: Animation?) {
@@ -222,9 +216,11 @@ fun View.collapse(then: (() -> Unit)? = null) {
     a.duration = 300
     a.setAnimationListener(object : AnimationListener {
         override fun onAnimationRepeat(animation: Animation?) {
+            /* Do Nothing */
         }
 
         override fun onAnimationStart(animation: Animation?) {
+            /* Do Nothing */
         }
 
         override fun onAnimationEnd(animation: Animation?) {

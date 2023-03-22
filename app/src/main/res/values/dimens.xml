@@ -56,8 +56,6 @@
     <dimen name="top_head_background_height">160dp</dimen>
     <dimen name="default_collapsed_padding">220dp</dimen>
     <dimen name="default_expanded_padding">0dp</dimen>
-    <dimen name="default_collapsed_image_size">55dp</dimen>
-    <dimen name="default_expanded_image_size">120dp</dimen>
     <dimen name="default_collapsed_text_size">4dp</dimen>
     <dimen name="default_expanded_text_size">11dp</dimen>
     <dimen name="width_home_category">120dp</dimen>

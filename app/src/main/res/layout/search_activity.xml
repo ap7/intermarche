@@ -34,52 +34,13 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/toolbar_shopping_cart_summary_height"
             android:elevation="2dp"
+            bind:contentInsetStart="0dp"
             android:transitionName="@string/shared_elt_toolbar">
 
-            <LinearLayout
+            <androidx.compose.ui.platform.ComposeView
+                android:id="@+id/toolbar_compose_content"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="horizontal">
-
-                <androidx.appcompat.widget.SearchView
-                    android:id="@+id/search_toolbar_searchview"
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/value_40dp"
-                    android:layout_gravity="center"
-                    android:layout_weight="1"
-                    compat:iconifiedByDefault="false"
-                    compat:queryBackground="@color/transparent"
-                    compat:queryHint="@string/search_query_hint"
-                    compat:searchHintIcon="@null"
-                    compat:searchIcon="@null"
-                    compat:submitBackground="@color/transparent" />
-
-                <TextView
-                    android:id="@+id/search_terms"
-                    style="?attr/textAppearanceDisplaySmall"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
-                    android:ellipsize="end"
-                    android:gravity="start|center_vertical"
-                    android:singleLine="true"
-                    tools:text='"Choucroute"' />
-
-                <ImageButton
-                    android:id="@+id/search_toggle_button"
-                    style="@style/AppTheme.ImageButton.NoBg"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_margin="@dimen/value_8dp"
-                    android:contentDescription="@string/search"
-                    android:importantForAccessibility="yes"
-                    android:src="@drawable/ic_search" />
-
-                <include layout="@layout/toolbar_shopping_cart_summary" />
-
-            </LinearLayout>
-
+                android:layout_height="match_parent" />
         </androidx.appcompat.widget.Toolbar>
 
         <androidx.coordinatorlayout.widget.CoordinatorLayout

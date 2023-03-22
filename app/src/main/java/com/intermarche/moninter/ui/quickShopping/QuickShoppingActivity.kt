@@ -41,10 +41,11 @@ class QuickShoppingActivity :
     lateinit var factory: QuickShoppingViewModelFactory
     private val viewModel by viewModels<QuickShoppingViewModel> { factory }
 
-    override val bindings by bind<QuickShoppingActivityBinding>(R.id.quick_shopping_layout)
+    val bindings by bind<QuickShoppingActivityBinding>(R.id.quick_shopping_layout)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
+        shoppingCartToolbarViewModel.setUpSearchToolbar(isEnabled = false)
         super.onCreate(savedInstanceState)
         bindings.model = viewModel
         onStartRequest()

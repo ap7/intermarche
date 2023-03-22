@@ -1,24 +1,32 @@
 package com.intermarche.moninter.ui
 
-import androidx.databinding.ObservableField
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
 import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.R.drawable
 import com.intermarche.moninter.domain.cart.CartsState
 import com.intermarche.moninter.domain.cart.CartsStateUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.ui.designsystem.organisms.topappbar.CartSummaryUiState
+import com.intermarche.moninter.ui.designsystem.organisms.topappbar.ToolbarSearchUiState
 import com.intermarche.moninter.ui.shared.logic.SearchType
-import com.intermarche.moninter.ui.shared.logic.SearchType.NOT_AVAILABLE
-import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
+import com.intermarche.moninter.ui.shared.logic.SearchType.SCAN_ONLY
+import com.intermarche.moninter.ui.shared.logic.observeSearchType
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.safeGet
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
@@ -37,15 +45,26 @@ class ShoppingCartToolbarViewModel(
 ) : ViewModel(), DefaultLifecycleObserver {
     private val disposables = CompositeDisposable()
     private var updateCartsStateJob: Job? = null
-    val shoppingCartToolbarModel = ObservableField<ToolbarShoppingCartSummary.Model>()
+    private val _cartSummaryState = MutableStateFlow(CartSummaryUiState())
+    val cartSummaryUiState: StateFlow<CartSummaryUiState> = _cartSummaryState
+
     val searchClicked = MutableLiveData<SearchType>()
-    val searchType = ObservableField<SearchType>()
+
+    private val _searchUiStateFlow = MutableStateFlow(ToolbarSearchUiState())
+    val searchUiStateFlow: StateFlow<ToolbarSearchUiState> = _searchUiStateFlow
+
     fun onSearchClicked() {
-        searchType.get()?.let {
-            if (it != NOT_AVAILABLE) {
-                searchClicked.value = it
-            }
+        searchUiStateFlow.value.type?.let {
+            searchClicked.value = it
         }
+    }
+
+    fun onScanClicked() {
+        searchClicked.value = SCAN_ONLY
+    }
+
+    fun setUpSearchToolbar(isExpanded: Boolean = false, isEnabled: Boolean = true) {
+        _searchUiStateFlow.update { it.copy(isExpanded = isExpanded, isEnabled = isEnabled) }
     }
 
     override fun onResume(owner: LifecycleOwner) {
@@ -55,21 +74,20 @@ class ShoppingCartToolbarViewModel(
 
     fun updateToolbar() {
         updateCartsStateJob = viewModelScope.launch {
-            cartsStateUseCase.cartsState.map { it.toUiModel() }
-                .collect { shoppingCartToolbarModel.set(it) }
+            cartsStateUseCase.cartsState.map { it.toUiModel() }.onEach { model ->
+                _cartSummaryState.update { model }
+            }.launchIn(viewModelScope)
         }
 
-        disposables += observeSearchAvailability()
-            .subscribeOn(ItmSchedulers.io())
+        disposables += observeSearchAvailability().subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
-            .subscribe(
-                {
-                    searchType.set(it)
-                },
-                { error ->
-                    Timber.w(error)
+            .subscribe({ response ->
+                response.safeGet()?.let { type ->
+                    _searchUiStateFlow.update { it.copy(type = type) }
                 }
-            )
+            }, { error ->
+                Timber.w(error)
+            })
     }
 
     override fun onPause(owner: LifecycleOwner) {
@@ -88,17 +106,16 @@ class ShoppingCartToolbarViewModel(
         super.onCleared()
     }
 
-    private fun observeSearchAvailability() =
-        com.intermarche.moninter.ui.shared.logic.observeSearchType(storesManager)
+    private fun observeSearchAvailability() = observeSearchType(storesManager)
 }
 
-fun CartsState.toUiModel(): ToolbarShoppingCartSummary.Model {
+fun CartsState.toUiModel(): CartSummaryUiState {
     return when (this) {
-        is CartsState.EmptyCart -> ToolbarShoppingCartSummary.Model.EmptyCart
-        is CartsState.UnavailableCart -> ToolbarShoppingCartSummary.Model.UnavailableCart
-        is CartsState.FilledCart -> ToolbarShoppingCartSummary.Model.FilledCart(
-            price = PriceFormatter.itmPriceFormat(price = balance),
-            productCount = itemsCount
+        is CartsState.EmptyCart -> CartSummaryUiState()
+        is CartsState.UnavailableCart -> CartSummaryUiState(cartIcon = drawable.ic_cart_summary_unavailable)
+        is CartsState.FilledCart -> CartSummaryUiState(
+            amount = PriceFormatter.itmPriceFormat(price = balance),
+            badgeText = "$itemsCount"
         )
     }
 }

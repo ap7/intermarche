@@ -8,11 +8,30 @@ import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.annotation.Keep
-import androidx.databinding.library.baseAdapters.BR
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.material.Icon
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalMinimumTouchTargetEnforcement
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.intermarche.moninter.R
+import com.intermarche.moninter.R.drawable
 import com.intermarche.moninter.databinding.ScanBarcodeActivityBinding
 import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.ServiceNotFoundException
@@ -25,6 +44,10 @@ import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.CornerStatus
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModel
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
+import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.organisms.topappbar.CartComposeWithBadge
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.scan.ScanHistoryActivity
 import com.intermarche.moninter.ui.search.scanResult.ProductQuickViewFragment
@@ -35,7 +58,6 @@ import com.intermarche.moninter.utils.android.vibratePhone
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.show
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.android.schedulers.AndroidSchedulers
@@ -87,10 +109,14 @@ class SearchBarCodeScannerActivity :
         displayUpAsBack(true)
         showTitle(true)
         this.lifecycle.addObserver(shoppingCartToolbarViewModel)
-        bindings.setVariable(BR.shoppingCartToolbarViewModel, shoppingCartToolbarViewModel)
-        bindings.historyScan.show()
-        bindings.historyScan.setOnClickListener {
-            goTo(ScanHistoryActivity.createIntent(this))
+
+        bindings.toolbarComposeContent.setContent {
+            updateToolbarContent(
+                onHistoryScanClickListener = {
+                    goTo(ScanHistoryActivity.createIntent(this))
+                },
+                onCartClickListener = { goTo(ShoppingCartActivity.createIntent(source = this)) }
+            )
         }
     }
 
@@ -293,6 +319,46 @@ class SearchBarCodeScannerActivity :
             }
         } else {
             super.onBackPressed()
+        }
+    }
+
+    @OptIn(ExperimentalMaterial3Api::class)
+    @Composable
+    private fun updateToolbarContent(
+        onHistoryScanClickListener: () -> Unit = {},
+        onCartClickListener: () -> Unit = {}
+    ) {
+        MonInterTheme {
+            val cartUiState = shoppingCartToolbarViewModel.cartSummaryUiState.collectAsState()
+            Box(
+                modifier = Modifier
+                    .wrapContentWidth()
+                    .height(56.dp)
+                    .background(ItmColors.white),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxHeight(),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    CompositionLocalProvider(LocalMinimumTouchTargetEnforcement provides false) {
+                        IconButton(
+                            onClick = onHistoryScanClickListener
+                        ) {
+                            Icon(
+                                painter = painterResource(drawable.ic_scan_history),
+                                contentDescription = null,
+                                modifier = Modifier.size(24.dp)
+                            )
+                        }
+                    }
+                    CartComposeWithBadge(
+                        cartState = cartUiState.value,
+                        onCartClickListener = onCartClickListener
+                    )
+                }
+            }
         }
     }
 }

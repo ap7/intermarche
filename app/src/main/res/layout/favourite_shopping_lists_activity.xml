@@ -10,10 +10,6 @@
         <variable
             name="model"
             type="com.intermarche.moninter.ui.favourite.FavouriteListsViewModel" />
-
-        <variable
-            name="shoppingCartToolbarViewModel"
-            type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
     </data>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout android:id="@+id/shopping_list_layout"
@@ -35,31 +31,11 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:navigationIcon="@drawable/ic_arrow_back">
-
-                <androidx.constraintlayout.widget.ConstraintLayout
+                <androidx.compose.ui.platform.ComposeView
+                    android:id="@+id/toolbar_compose_content"
+                    android:layout_gravity="end|center_vertical"
                     android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="end">
-
-                    <!-- Search View -->
-                    <include
-                        layout="@layout/toolbar_search"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        bind:model="@{shoppingCartToolbarViewModel}"
-                        app:layout_constraintEnd_toStartOf="@+id/toolbar_shopping_cart_summary"
-                        app:layout_constraintTop_toTopOf="parent" />
-                    <!-- Shopping Cart -->
-                    <include
-                        layout="@layout/toolbar_shopping_cart_summary"
-                        android:layout_width="@dimen/width_shooping_cart_toolbar"
-                        android:layout_height="match_parent"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        bind:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}"
-                        app:layout_constraintTop_toTopOf="parent" />
-                </androidx.constraintlayout.widget.ConstraintLayout>
+                    android:layout_height="wrap_content" />
 
             </androidx.appcompat.widget.Toolbar>
 

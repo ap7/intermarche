@@ -11,10 +11,6 @@
         <variable
             name="model"
             type="com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel" />
-
-        <variable
-            name="shoppingCartToolbarViewModel"
-            type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
     </data>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -33,32 +29,11 @@
             android:transitionName="@string/shared_elt_toolbar"
             app:navigationIcon="@drawable/ic_arrow_back">
 
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="wrap_content"
+            <androidx.compose.ui.platform.ComposeView
+                android:id="@+id/toolbar_compose_content"
                 android:layout_height="match_parent"
-                android:layout_gravity="end">
-
-                <!-- Search View -->
-                <include
-                    layout="@layout/toolbar_search"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toStartOf="@+id/cart"
-                    app:layout_constraintTop_toTopOf="parent"
-                    bind:model="@{shoppingCartToolbarViewModel}" />
-                <!-- Shopping Cart -->
-                <include
-                    android:id="@+id/cart"
-                    layout="@layout/toolbar_shopping_cart_summary"
-                    android:layout_width="@dimen/width_shooping_cart_toolbar"
-                    android:layout_height="match_parent"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    bind:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}" />
-            </androidx.constraintlayout.widget.ConstraintLayout>
-
+                android:layout_width="wrap_content"
+                android:layout_gravity="end|center_vertical" />
         </com.google.android.material.appbar.MaterialToolbar>
 
 

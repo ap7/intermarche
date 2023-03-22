@@ -58,7 +58,7 @@ class FavouriteShoppingListDetailsActivity :
 
     lateinit var viewModel: FavouriteProductsViewModel
 
-    override val bindings by bind<FavouriteListDetailsActivityBinding>(R.id.favourite_list_products)
+    val bindings by bind<FavouriteListDetailsActivityBinding>(R.id.favourite_list_products)
 
     companion object {
         const val SELECTED_LIST_ID_KEY = "SELECTED_LIST_ID_KEY"

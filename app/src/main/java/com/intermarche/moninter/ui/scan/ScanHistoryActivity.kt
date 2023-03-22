@@ -33,11 +33,12 @@ class ScanHistoryActivity :
     lateinit var factory: ScanHistoryViewModelFactory
     private val viewModel by viewModels<ScanHistoryViewModel> { factory }
 
-    override val bindings by bind<GenericActivityComposeBinding>(R.id.generic_layout_compose)
+    val bindings by bind<GenericActivityComposeBinding>(R.id.generic_layout_compose)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
+        shoppingCartToolbarViewModel.setUpSearchToolbar(isEnabled = false)
         bindings.genericComposeView.setContent {
             ScanHistoryActivityList(viewModel, listenerDeleteAll, listenerCellActions)
         }

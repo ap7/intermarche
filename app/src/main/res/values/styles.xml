@@ -877,8 +877,10 @@
     </style>
 
     <style name="AppTheme.TextAppearance.NotificatonIconStyle">
-        <item name="android:textSize">8sp</item>
+        <item name="android:textSize">10sp</item>
         <item name="android:gravity">center</item>
+        <item name="android:fontFamily">@font/intermarche</item>
+        <item name="android:textStyle">bold</item>
     </style>
 
     <style name="number_image_style">

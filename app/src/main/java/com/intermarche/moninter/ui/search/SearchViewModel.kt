@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.search
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.product.addPage
@@ -33,6 +34,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.tools.log.ExceptionReporter
+import com.intermarche.moninter.ui.designsystem.organisms.topappbar.CartSummaryUiState
 import com.intermarche.moninter.ui.home.view.HomeGalleryViewModel
 import com.intermarche.moninter.ui.productList.BaseViewModelProductList
 import com.intermarche.moninter.ui.productList.QueryParamsSearch
@@ -48,7 +50,12 @@ import io.reactivex.rxkotlin.plusAssign
 import java.util.Locale
 import kotlin.math.max
 import kotlin.properties.Delegates
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.update
 import timber.log.Timber
 
 @Suppress("LongParameterList")
@@ -118,9 +125,9 @@ class SearchViewModel(
     val onlinePreferences: OnlinePreferences,
     val tagManager: TagManager,
     quantityUpdateUseCase: QuantityUpdateUseCase,
-    private val cartsStateUseCase: CartsStateUseCase,
-    private val getShopUseCase: GetShopUseCase,
-    private val consentManager: ConsentManager
+    cartsStateUseCase: CartsStateUseCase,
+    getShopUseCase: GetShopUseCase,
+    consentManager: ConsentManager
 ) : BaseViewModelProductList(
     productListRepository = productSearchRepository,
     shoppingCart = shoppingCart,
@@ -143,28 +150,22 @@ class SearchViewModel(
     private val _luckyCartAd: MutableLiveData<LuckyCartAd?> = MutableLiveData()
     val luckyCartAd: LiveData<LuckyCartAd?> = _luckyCartAd
     private var lucyCartCategorySearchId by Delegates.observable("") { _, _, newValue ->
-        if (FeatureFlippingConfig.isLuckyCartSearchEnabled()) {
-            if (newValue.isNotBlank()) {
-                luckyCartDisposable.clear()
-                luckyCartDisposable += loadLuckyCartBanner(newValue)
-                    .subscribeOn(ItmSchedulers.io())
-                    .observeOn(ItmSchedulers.mainThread())
-                    .subscribe({
-                        _luckyCartAd.value = it
-                    }, {
-                        Timber.e(it)
-                        _luckyCartAd.value = null
-                    })
-            }
+        if (FeatureFlippingConfig.isLuckyCartSearchEnabled() && newValue.isNotBlank()) {
+            luckyCartDisposable.clear()
+            luckyCartDisposable += loadLuckyCartBanner(newValue)
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                    _luckyCartAd.value = it
+                }, {
+                    Timber.e(it)
+                    _luckyCartAd.value = null
+                })
         }
     }
 
-    override fun onProductListUpdated(productList: ProductList): ProductList {
-        productList.luckyCartSearchCategoryId?.let {
-            lucyCartCategorySearchId = it
-        }
-        return lastProductList.addPage(productList, exceptionReporter)
-    }
+    private val _cartSummaryState = MutableStateFlow(CartSummaryUiState())
+    val cartSummaryUiState: StateFlow<CartSummaryUiState> = _cartSummaryState
 
     var currentSearchKeyWord = ""
     var lastRetailMediaSearchKeyWordSent = ""
@@ -177,6 +178,19 @@ class SearchViewModel(
     val emptyResultText = ObservableString("")
 
     var onShelvesClick = MutableLiveData<Unit>()
+
+    init {
+        cartsStateUseCase.cartsState.map { it.toUiModel() }.onEach { model ->
+            _cartSummaryState.update { model }
+        }.launchIn(viewModelScope)
+    }
+
+    override fun onProductListUpdated(productList: ProductList): ProductList {
+        productList.luckyCartSearchCategoryId?.let {
+            lucyCartCategorySearchId = it
+        }
+        return lastProductList.addPage(productList, exceptionReporter)
+    }
 
     fun goToShelves() {
         onShelvesClick.value = Unit
@@ -255,8 +269,6 @@ class SearchViewModel(
 
     fun getMKPCartItem(idPdrouct: String, offerId: String): ShoppingCart.Item? =
         shoppingCart[idPdrouct, offerId]
-
-    val toolbarShoppingCartSummary = cartsStateUseCase.cartsState.map { it.toUiModel() }
 
     fun observeEcommerceAvailability() = observeSearchTextAvailability(storesManager)
     override fun onCleared() {

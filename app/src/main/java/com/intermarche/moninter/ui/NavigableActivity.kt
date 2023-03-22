@@ -54,7 +54,7 @@ const val CUSTOM_CONTEXT = "custom_context_key"
 abstract class NavigableActivity(
     private val layoutId: Int,
     protected var type: Type,
-    private var isRootActivity: Boolean = false,
+    var isRootActivity: Boolean = false,
     private val useNavigableCoordinatorLayout: Boolean = true
 ) : BaseActivity(R.layout.navigable_activity),
     OnTabSelectedListener {

@@ -3,12 +3,16 @@ package com.intermarche.moninter.ui
 import android.app.Activity
 import android.os.Bundle
 import androidx.activity.viewModels
-import androidx.databinding.ViewDataBinding
-import androidx.databinding.library.baseAdapters.BR
-import androidx.lifecycle.Observer
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.ComposeView
+import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.organisms.topappbar.ShoppingCartTopAppBarContent
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.logic.SearchType
-import com.intermarche.moninter.ui.shared.logic.SearchType.NOT_AVAILABLE
 import com.intermarche.moninter.ui.shared.logic.SearchType.SCAN_ONLY
 import com.intermarche.moninter.ui.shared.logic.SearchType.TEXT_AND_SCAN
 import com.intermarche.moninter.utils.goTo
@@ -18,29 +22,43 @@ import javax.inject.Inject
 abstract class BaseShoppingCartToolbarActivity(layoutId: Int) : BaseActivity(layoutId) {
     @Inject
     lateinit var shoppingCartToolbarViewModelFactory: ShoppingCartToolbarViewModelFactory
-    private val shoppingCartToolbarViewModel by viewModels<ShoppingCartToolbarViewModel> {
+    protected val shoppingCartToolbarViewModel by viewModels<ShoppingCartToolbarViewModel> {
         shoppingCartToolbarViewModelFactory
     }
-    abstract val bindings: ViewDataBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         this.lifecycle.addObserver(shoppingCartToolbarViewModel)
-        shoppingCartToolbarViewModel.searchClicked.observe(
-            this,
-            Observer { searchType ->
-                searchType?.let {
-                    when (it) {
-                        SCAN_ONLY -> goToScanActivity()
-                        TEXT_AND_SCAN -> goTo(SearchActivity.createIntent(this))
-                        NOT_AVAILABLE -> {
-                        }
-                    }
+        shoppingCartToolbarViewModel.searchClicked.observe(this) { searchType ->
+            handleSearchType(searchType)
+        }
+        shoppingCartToolbarViewModel.setUpSearchToolbar(isExpanded = false)
+        findViewById<ComposeView>(R.id.toolbar_compose_content)?.apply {
+            setContent {
+                MonInterTheme {
+                    updateToolbarContent()
                 }
             }
+        }
+    }
+
+    @Composable
+    open fun updateToolbarContent() {
+        val searchState = shoppingCartToolbarViewModel.searchUiStateFlow.collectAsState()
+        val cartUiState = shoppingCartToolbarViewModel.cartSummaryUiState.collectAsState()
+        ShoppingCartTopAppBarContent(
+            modifier = Modifier,
+            cartSummaryUiState = cartUiState.value,
+            searchState = searchState.value,
+            onScanBarCodeRequest = { shoppingCartToolbarViewModel.onScanClicked() },
+            onSearchRequest = { shoppingCartToolbarViewModel.onSearchClicked() },
+            onCartClickListener = {
+                goTo(
+                    ShoppingCartActivity.createIntent(source = this)
+                )
+            }
         )
-        bindings.setVariable(BR.shoppingCartToolbarViewModel, shoppingCartToolbarViewModel)
     }
 }
 
@@ -58,32 +76,51 @@ abstract class NavigableShoppingCartToolbarActivity(
 
     @Inject
     lateinit var shoppingCartToolbarViewModelFactory: ShoppingCartToolbarViewModelFactory
-    private val shoppingCartToolbarViewModel by viewModels<ShoppingCartToolbarViewModel> {
+    protected val shoppingCartToolbarViewModel by viewModels<ShoppingCartToolbarViewModel> {
         shoppingCartToolbarViewModelFactory
     }
-    abstract val bindings: ViewDataBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         this.lifecycle.addObserver(shoppingCartToolbarViewModel)
-        shoppingCartToolbarViewModel.searchClicked.observe(
-            this,
-            { searchType ->
-                handleSearchType(searchType)
+        shoppingCartToolbarViewModel.searchClicked.observe(this) { searchType ->
+            handleSearchType(searchType)
+        }
+        shoppingCartToolbarViewModel.setUpSearchToolbar(isExpanded = isRootActivity)
+
+        findViewById<ComposeView>(R.id.toolbar_compose_content)?.apply {
+            setContent {
+                MonInterTheme {
+                    updateToolbarContent()
+                }
+            }
+        }
+    }
+
+    @Composable
+    open fun updateToolbarContent() {
+        val searchState = shoppingCartToolbarViewModel.searchUiStateFlow.collectAsState()
+        val cartUiState = shoppingCartToolbarViewModel.cartSummaryUiState.collectAsState()
+        ShoppingCartTopAppBarContent(
+            modifier = Modifier,
+            cartSummaryUiState = cartUiState.value,
+            searchState = searchState.value,
+            onScanBarCodeRequest = shoppingCartToolbarViewModel::onScanClicked,
+            onSearchRequest = shoppingCartToolbarViewModel::onSearchClicked,
+            onCartClickListener = {
+                goTo(
+                    ShoppingCartActivity.createIntent(source = this)
+                )
             }
         )
-        bindings.setVariable(BR.shoppingCartToolbarViewModel, shoppingCartToolbarViewModel)
     }
 }
-
 fun Activity.handleSearchType(searchType: SearchType?) {
     searchType?.let {
         when (it) {
             SCAN_ONLY -> goToScanActivity()
             TEXT_AND_SCAN -> goTo(SearchActivity.createIntent(this))
-            NOT_AVAILABLE -> {
-            }
         }
     }
 }

@@ -2,6 +2,7 @@ package com.intermarche.moninter
 
 import android.content.SharedPreferences
 import com.google.common.truth.Truth
+import com.intermarche.moninter.R.drawable
 import com.intermarche.moninter.domain.cart.CartsState
 import com.intermarche.moninter.domain.cart.CartsStateUseCase
 import com.intermarche.moninter.domain.store.user.StorePresent
@@ -10,9 +11,10 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModel
+import com.intermarche.moninter.ui.designsystem.organisms.topappbar.CartSummaryUiState
+import com.intermarche.moninter.ui.designsystem.organisms.topappbar.ToolbarSearchUiState
 import com.intermarche.moninter.ui.shared.logic.SearchType.SCAN_ONLY
 import com.intermarche.moninter.ui.shared.logic.SearchType.TEXT_AND_SCAN
-import com.intermarche.moninter.ui.shared.views.ToolbarShoppingCartSummary
 import com.intermarche.moninter.ui.store.Data
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.given
@@ -80,8 +82,9 @@ class ShoppingCartToolbarViewModelTest {
         viewModel.updateToolbar()
 
         // Then
-        Truth.assertThat(viewModel.searchType.get()).isEqualTo(TEXT_AND_SCAN)
-        Truth.assertThat(viewModel.searchType.get()?.visibleToolbar).isTrue()
+        Truth.assertThat(viewModel.searchUiStateFlow.value).isEqualTo(
+            ToolbarSearchUiState(type = TEXT_AND_SCAN)
+        )
     }
 
     @Test
@@ -101,8 +104,8 @@ class ShoppingCartToolbarViewModelTest {
         viewModel.updateToolbar()
 
         // Then
-        Truth.assertThat(viewModel.searchType.get()).isEqualTo(SCAN_ONLY)
-        Truth.assertThat(viewModel.searchType.get()?.visibleToolbar).isTrue()
+        Truth.assertThat(viewModel.searchUiStateFlow.value)
+            .isEqualTo(ToolbarSearchUiState(type = SCAN_ONLY))
     }
 
     @Test
@@ -113,8 +116,8 @@ class ShoppingCartToolbarViewModelTest {
         // when
         viewModel.updateToolbar()
         // then
-        Truth.assertThat(viewModel.shoppingCartToolbarModel.get())
-            .isEqualTo(ToolbarShoppingCartSummary.Model.EmptyCart)
+        Truth.assertThat(viewModel.cartSummaryUiState.value)
+            .isEqualTo(CartSummaryUiState())
     }
 
     @Test
@@ -125,8 +128,8 @@ class ShoppingCartToolbarViewModelTest {
         // when
         viewModel.updateToolbar()
         // then
-        Truth.assertThat(viewModel.shoppingCartToolbarModel.get())
-            .isEqualTo(ToolbarShoppingCartSummary.Model.UnavailableCart)
+        Truth.assertThat(viewModel.cartSummaryUiState.value)
+            .isEqualTo(CartSummaryUiState(cartIcon = drawable.ic_cart_summary_unavailable))
     }
 
     @Test
@@ -134,17 +137,16 @@ class ShoppingCartToolbarViewModelTest {
         // Given
         cartsState.emit(CartsState.FilledCart(itemsCount = 3, balance = 3.4))
 
+        val expectedCartSummaryUiState = CartSummaryUiState(
+            cartIcon = drawable.ic_cart_summary_filled,
+            badgeText = "3",
+            amount = "3,40 €"
+        )
+
         // when
         viewModel.updateToolbar()
 
         // then
-        Truth.assertThat(
-            viewModel.shoppingCartToolbarModel.get() is ToolbarShoppingCartSummary.Model.FilledCart
-        ).isTrue()
-
-        (viewModel.shoppingCartToolbarModel.get() as? ToolbarShoppingCartSummary.Model.FilledCart)?.let { model ->
-            assertEquals(3, model.productCount)
-            assertEquals("3,40 €", model.price)
-        }
+        assertEquals(expectedCartSummaryUiState, viewModel.cartSummaryUiState.value)
     }
 }

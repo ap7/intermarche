@@ -145,7 +145,6 @@ import com.intermarche.moninter.ui.quickShopping.QuickShoppingActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationProductListFragment
 import com.intermarche.moninter.ui.scan.ScanHistoryActivity
-import com.intermarche.moninter.ui.search.ScanStoreNoEcommerceEmptyStateActivity
 import com.intermarche.moninter.ui.search.SearchBarCodeScannerActivity
 import com.intermarche.moninter.ui.search.scanResult.ProductQuickViewFragment
 import com.intermarche.moninter.ui.search.scanResult.ScanEmptyFragment
@@ -336,7 +335,6 @@ interface AppComponent {
     fun inject(preferencesNutritionInnitListingActivity: PreferencesNutritionInnitListingActivity)
     fun inject(tosFragment: TosFragment)
     fun inject(tosActivity: TosActivity)
-    fun inject(activity: ScanStoreNoEcommerceEmptyStateActivity)
     fun inject(productQuickViewFragment: ProductQuickViewFragment)
     fun inject(productDetailsFragment: ProductDetailsFragment)
     fun inject(productDetailsFragment: ScanProductDetailsFragment)

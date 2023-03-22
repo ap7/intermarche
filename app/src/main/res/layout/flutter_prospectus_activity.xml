@@ -4,11 +4,6 @@
     xmlns:bind="http://schemas.android.com/tools">
 
     <data>
-
-        <variable
-            name="shoppingCartToolbarViewModel"
-            type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
-
         <variable
             name="model"
             type="com.intermarche.moninter.ui.prospectus.ProspectusViewModel" />
@@ -47,23 +42,11 @@
                 android:layout_width="match_parent"
                 app:title="@{model.title}"
                 android:layout_height="?attr/actionBarSize">
-
-                <LinearLayout
+                <androidx.compose.ui.platform.ComposeView
+                    android:id="@+id/toolbar_compose_content"
                     android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
-                    android:layout_gravity="center_vertical|end"
-                    android:orientation="horizontal">
-
-                    <!-- View (fake one to fill space and push search and shopping cart to right) -->
-                    <androidx.legacy.widget.Space
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        android:layout_weight="1.0" />
-                    <!-- Shopping Cart -->
-                    <include
-                        layout="@layout/toolbar_shopping_cart_summary"
-                        bind:model="@{shoppingCartToolbarViewModel.shoppingCartToolbarModel}" />
-                </LinearLayout>
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_vertical|end" />
 
             </androidx.appcompat.widget.Toolbar>
         </com.google.android.material.appbar.AppBarLayout>

@@ -7,10 +7,6 @@
             name="model"
             type="com.intermarche.moninter.ui.account.consomieux.bilanconso.BilanConsoProductByScoreViewModel" />
 
-        <variable
-            name="shoppingCartToolbarViewModel"
-            type="com.intermarche.moninter.ui.ShoppingCartToolbarViewModel" />
-
     </data>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -32,7 +28,7 @@
                 android:layout_height="?attr/actionBarSize"
                 android:transitionGroup="true"
                 android:transitionName="@string/shared_elt_toolbar"
-                app:navigationIcon="@drawable/ic_arrow_back"></androidx.appcompat.widget.Toolbar>
+                app:navigationIcon="@drawable/ic_arrow_back" />
 
         </com.google.android.material.appbar.AppBarLayout>
 

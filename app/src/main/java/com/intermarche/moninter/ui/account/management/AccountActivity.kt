@@ -4,9 +4,33 @@ import android.content.Context
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
-import android.view.View
-import android.widget.TextView
 import androidx.activity.viewModels
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Badge
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -21,24 +45,26 @@ import com.intermarche.moninter.system.USABILLA_FORM_ID_SES_SURVEY
 import com.intermarche.moninter.ui.BottomNavBarHelper
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListActivity
-import com.intermarche.moninter.ui.notification.NotificationCenterActivity
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.molecule.SearchUiConfig
+import com.intermarche.moninter.ui.designsystem.organisms.topappbar.ItmAppBarStyles
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.handleStoreStatus
-import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.displaySnackbar
-import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.valueOf
 import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
@@ -79,20 +105,79 @@ class AccountActivity :
     private var lastStoreStatus: StoreStatus? = null
     private val storeId
         get() = lastStoreStatus?.let { (it as? StorePresent)?.store?.id }
-
-    private lateinit var toolbarNotification: View
-    private lateinit var toolbarNotificationCount: TextView
+    private val notificationState = MutableStateFlow(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        toolbarNotification = findViewById(R.id.toolbar_notification)
-        toolbarNotificationCount = findViewById(R.id.toolbar_notification_count)
+        initToolbarContent()
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 consentManager.onUserConsentChanged().collectLatest {
                     if (it) {
                         displaySnackbar(R.string.account_consent_update_infos_message)
+                    }
+                }
+            }
+        }
+    }
+
+    @OptIn(ExperimentalMaterial3Api::class)
+    private fun initToolbarContent() {
+        findViewById<ComposeView>(R.id.toolbar_compose_content).setContent {
+            val state = notificationState.collectAsState()
+            MonInterTheme {
+                Row(
+                    modifier = Modifier
+                        .wrapContentWidth()
+                        .height(SearchUiConfig.TOP_APPBAR_HEIGHT_SIZE)
+                        .background(ItmColors.white),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+
+                    IconButton(onClick = { }) {
+                        Box(
+                            modifier = Modifier.wrapContentSize(),
+                        ) {
+                            Icon(
+                                modifier = Modifier
+                                    .align(Alignment.Center)
+                                    .size(24.dp),
+                                painter = painterResource(id = R.drawable.ic_notification_filled),
+                                tint = ItmColors.grey900,
+                                contentDescription = null,
+                            )
+                            if (state.value > 0) {
+                                Box(
+                                    modifier = Modifier
+                                        .wrapContentSize()
+                                        .align(Alignment.BottomEnd)
+                                        .padding(start = 18.dp, bottom = 12.dp)
+                                        .clip(CircleShape)
+                                        .border(
+                                            width = 2.dp,
+                                            color = Color.White,
+                                            shape = CircleShape
+                                        ),
+                                ) {
+                                    Badge(
+                                        modifier = Modifier
+                                            .padding(2.dp)
+                                            .aspectRatio(1f),
+                                        containerColor = MaterialTheme.colorScheme.primary,
+                                        contentColor = ItmColors.white,
+                                    ) {
+                                        Text(
+                                            text = "${state.value}",
+                                            style = ItmAppBarStyles.badgeStyle,
+                                            modifier = Modifier
+                                                .align(Alignment.CenterVertically)
+                                        )
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -137,15 +222,7 @@ class AccountActivity :
     private fun updateNotificationBell() {
         val unreadNotificationCount = notificationRepository.getAvailableNotifications()
             .count { it.isUnread }
-        if (unreadNotificationCount == 0) {
-            toolbarNotificationCount.go()
-        } else {
-            toolbarNotificationCount.show()
-            toolbarNotificationCount.wording = unreadNotificationCount.toString()
-        }
-        toolbarNotification.setOnClickListener {
-            goTo(NotificationCenterActivity.createIntent(this))
-        }
+        notificationState.update { unreadNotificationCount }
     }
 
     override fun onPause() {

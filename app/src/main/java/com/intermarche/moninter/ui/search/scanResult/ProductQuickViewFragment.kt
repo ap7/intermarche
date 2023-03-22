@@ -10,6 +10,11 @@ import android.view.ViewGroup
 import android.view.ViewGroup.MarginLayoutParams
 import android.widget.FrameLayout
 import android.widget.LinearLayout
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.ComposeView
 import androidx.core.view.get
 import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
@@ -30,6 +35,8 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModel
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
 import com.intermarche.moninter.ui.addToShoppingCartList
+import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.handleSearchType
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROSPECTUS
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -138,7 +145,9 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                 false
             )
         binding.setVariable(BR.model, viewModel)
-        binding.setVariable(BR.shoppingCartToolbarViewModel, shoppingCartToolbarViewModel)
+        binding.root.findViewById<ComposeView>(R.id.toolbar_compose_content).setContent {
+            drawToolbarContentCompose()
+        }
 
         dialog?.setOnShowListener {
             (it as? BottomSheetDialog)?.behavior?.let { bottomSheetBehavior ->
@@ -226,7 +235,8 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                                         newState
                                     )
                                     if (previousState == STATE_EXPANDED) {
-                                        bottomSheet.findViewById<View>(R.id.app_bar_layout).collapse()
+                                        bottomSheet.findViewById<View>(R.id.app_bar_layout)
+                                            .collapse()
                                     }
                                     previousState = newState
                                 }
@@ -241,6 +251,27 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
             viewModel.checkFeedbackAvailability()
         }
         return binding.root
+    }
+
+    @Composable
+    private fun drawToolbarContentCompose() {
+        MonInterTheme {
+            val searchState = shoppingCartToolbarViewModel.searchUiStateFlow.collectAsState()
+            val cartUiState = shoppingCartToolbarViewModel.cartSummaryUiState.collectAsState()
+            ProductQuickViewTopAppbarContent(
+                modifier = Modifier.fillMaxSize(),
+                title = viewModel.brand.orEmpty(),
+                cartSummaryUiState = cartUiState.value,
+                searchState = searchState.value,
+                onScanBarCodeRequest = shoppingCartToolbarViewModel::onScanClicked,
+                onSearchRequest = shoppingCartToolbarViewModel::onSearchClicked,
+                onCartClickListener = {
+                    goTo(
+                        ShoppingCartActivity.createIntent(source = requireActivity())
+                    )
+                }
+            )
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -267,11 +298,11 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                 tagManager.sendAddToCartFromProductDetails(addToCartParams.product)
             }
         )
-        viewModel.onTrackingProductReady.observe(viewLifecycleOwner, { value ->
-            activity?.let { context ->
+        viewModel.onTrackingProductReady.observe(viewLifecycleOwner) { value ->
+            activity?.let { _ ->
                 tagManager.tagScreenView(value)
             }
-        })
+        }
         viewModel.onShowDetails.observe(
             viewLifecycleOwner,
             Observer { productLocal ->

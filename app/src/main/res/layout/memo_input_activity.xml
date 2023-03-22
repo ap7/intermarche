@@ -24,29 +24,13 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/toolbar_shopping_cart_summary_height"
             android:elevation="2dp"
+            compat:contentPadding="0dp"
             android:transitionName="@string/shared_elt_toolbar">
 
-            <LinearLayout
+            <androidx.compose.ui.platform.ComposeView
+                android:id="@+id/toolbar_compose_content"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="horizontal">
-
-                <androidx.appcompat.widget.SearchView
-                    android:id="@+id/search_toolbar_searchview"
-                    android:layout_width="0dp"
-                    android:layout_height="@dimen/value_40dp"
-                    android:layout_gravity="center"
-                    android:layout_weight="1"
-                    compat:iconifiedByDefault="false"
-                    compat:queryBackground="@color/transparent"
-                    compat:queryHint="@string/memo_query_hint"
-                    compat:searchHintIcon="@null"
-                    compat:searchIcon="@null"
-                    compat:submitBackground="@color/transparent" />
-
-
-            </LinearLayout>
-
+                android:layout_height="match_parent" />
         </androidx.appcompat.widget.Toolbar>
 
         <androidx.coordinatorlayout.widget.CoordinatorLayout

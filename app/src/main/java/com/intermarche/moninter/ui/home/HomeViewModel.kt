@@ -1,9 +1,8 @@
 package com.intermarche.moninter.ui.home
 
-import android.content.Context
 import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.databinding.ObservableArrayList
-import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
@@ -182,23 +181,23 @@ class HomeViewModel(
     quantityUpdateUseCase: QuantityUpdateUseCase,
     private val abTest: ABTest,
     private val consentManager: ConsentManager,
-    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    val calendar: Calendar = Calendar.getInstance(),
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
     DefaultLifecycleObserver,
     ProductRegularListener {
     companion object {
         const val SIZE_OF_PRODUCT_SHOP_SLIDER = 5
+        private const val HOME_IMAGE_PATH = "home/newheader.png"
     }
 
     val viewModelItems: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
     val disposables = CompositeDisposable()
-    private val loyaltyLastOrderDisposable = CompositeDisposable()
     private val homeShopsDisposables = CompositeDisposable()
     private val remoteEditoDisposables = CompositeDisposable()
+
+    private val uiLifeCycleDisposable = CompositeDisposable()
     private val homeShopAnimationDisposable = CompositeDisposable()
-    private val luckyCartCompositeDisposable = CompositeDisposable()
-    private val storeCompositeDisposable = CompositeDisposable()
-    private val tgtgCompositeDisposable = CompositeDisposable()
     val onAddToShoppingCart: MutableLiveData<Triple<CellProductModel, Boolean, String?>> =
         MutableLiveData()
     val onShowProductDetails: MutableLiveData<Product> =
@@ -217,9 +216,6 @@ class HomeViewModel(
 
     var isRearranging = false
     var quadriptiqueViewModel: QuadriptiqueViewModel? = null
-    val searchTextMode: ObservableBoolean = ObservableBoolean(false)
-    val scanOnly: ObservableBoolean = ObservableBoolean(false)
-    val searchAvailable: ObservableBoolean = ObservableBoolean(false)
     val onProspectusItemTitleClicked: LiveEvent<Unit> = LiveEvent()
     private val _homePromotionSliderState: MutableStateFlow<HomePromotionSliderState> =
         MutableStateFlow(homePromotionSliderEmptyState())
@@ -337,7 +333,7 @@ class HomeViewModel(
     override fun onResume(owner: LifecycleOwner) {
         super.onResume(owner)
         gasPricesViewModel.onResume()
-        storeCompositeDisposable += observeStore()
+        uiLifeCycleDisposable += observeStore()
             .replayWhen(nextSlotRetry)
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
@@ -346,12 +342,12 @@ class HomeViewModel(
             }, {
                 Timber.e(it)
             })
-        luckyCartCompositeDisposable += loadLuckyCartBanner().subscribe({
+        uiLifeCycleDisposable += loadLuckyCartBanner().subscribe({
             luckyCartAd.value = it.safeGet()
         }, {
             luckyCartAd.value = null
         })
-        loyaltyLastOrderDisposable += loyaltyLastOrderZip
+        uiLifeCycleDisposable += loyaltyLastOrderZip
             .distinctUntilChanged()
             .subscribe({ (lastOrder, loyaltyState, numberVisitToBonus) ->
                 updateFidAndLastOrderUi(
@@ -367,21 +363,43 @@ class HomeViewModel(
                     "${HomeActivity::class.java.simpleName}OnResume"
                 )
             })
-        tgtgCompositeDisposable += tgtgDisposable()
+        uiLifeCycleDisposable += tgtgDisposable()
+
+        uiLifeCycleDisposable += requestAccountSync()
+            .subscribeOn(ItmSchedulers.io())
+            .observeOn(ItmSchedulers.mainThread())
+            .subscribe(
+                {
+                    updateUserWelcomeMessage()
+                },
+                { Timber.e(it, "Account sync failed") }
+            )
+        updateUserWelcomeMessage()
+        loadHomeHeaderImage()
+    }
+
+    private fun updateUserWelcomeMessage() {
+        val userFirstName: String? = userProfile.getAccount()?.firstName
+        val welcomeMsgRes = getWelcomeMsg()
+        _state.update {
+            it.copy(
+                headerState = it.headerState.copy(
+                    titleText = userFirstName,
+                    titlePrefixRes = welcomeMsgRes
+                )
+            )
+        }
     }
 
     override fun onPause(owner: LifecycleOwner) {
         super.onPause(owner)
-        loyaltyLastOrderDisposable.clear()
-        luckyCartCompositeDisposable.clear()
-        storeCompositeDisposable.clear()
-        tgtgCompositeDisposable.clear()
+        uiLifeCycleDisposable.clear()
     }
 
     fun shopAnimations(animations: List<ShopAnimation>, listener: HomeShopAnimationsListener) =
         HomeShopAnimationsViewModel(animations, listener)
 
-    fun observeSearchType(): Observable<SearchType> = observeSearchType(storesManager)
+    fun observeSearchType(): Observable<Optional<SearchType>> = observeSearchType(storesManager)
 
     fun observeStore(): Observable<StoreStatus> {
         val observable = storesManager.observeStoreStatus(false, updateStoreDetails)
@@ -606,20 +624,15 @@ class HomeViewModel(
             }
     }
 
-    fun getWelcomeMsg(userName: String?, context: Context, currentTime: Calendar): String {
-        var msgTime = ""
-        val currentHourIn24Format = currentTime.get(Calendar.HOUR_OF_DAY)
-        if (currentHourIn24Format in 3..18) {
-            msgTime = context.getString(R.string.bonjour_home_screen)
+    @StringRes
+    fun getWelcomeMsg(): Int {
+        val currentHourIn24Format = calendar.get(Calendar.HOUR_OF_DAY)
+        return if (currentHourIn24Format in 3..18) {
+            R.string.bonjour_home_screen
         } else {
-            msgTime = context.getString(R.string.bonsoir_home_screen)
+            R.string.bonsoir_home_screen
         }
-        userName?.let { return "$msgTime $it" }
-        return msgTime
     }
-
-    val userFirstName: String?
-        get() = userProfile.getAccount()?.firstName
 
     fun requestAccountSync(): Completable = syncAccountInteractor.doSync()
 
@@ -689,14 +702,14 @@ class HomeViewModel(
         onlinePreferences.hideHomeRemoteRow(id)
     }
 
-    fun loadHomeHeaderImage(): Observable<Uri> {
-        return loadRemoteAsset("home/header.png")
+    fun loadHomeHeaderImage() {
+        uiLifeCycleDisposable += remoteAssetsRepo.fetchRemoteAsset(HOME_IMAGE_PATH)
             .subscribeOn(ItmSchedulers.io())
-    }
-
-    private fun loadRemoteAsset(path: String): Observable<Uri> {
-        return remoteAssetsRepo.fetchRemoteAsset(path)
-            .subscribeOn(ItmSchedulers.io())
+            .subscribe { uri ->
+                _state.update {
+                    it.copy(headerState = it.headerState.copy(backgroundUrl = uri.toString()))
+                }
+            }
     }
 
     fun observeRemoteActions(): Single<Triple<RemoteActions, String, Boolean>> {
@@ -744,7 +757,7 @@ class HomeViewModel(
                 tgtgLink?.let {
                     homeTgTgViewModel.tgtgLink.set(it)
                 }
-            }, { error ->
+            }, {
                 homeTgTgViewModel.tgtgLink.set(null)
             })
     }
@@ -970,8 +983,8 @@ class HomeViewModel(
     override fun onCleared() {
         super.onCleared()
         disposables.clear()
+        uiLifeCycleDisposable.clear()
         remoteEditoDisposables.clear()
-        luckyCartCompositeDisposable.clear()
         homeShopsDisposables.clear()
         homeShopAnimationDisposable.clear()
         quadriptiqueViewModel?.dispose()

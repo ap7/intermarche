@@ -37,7 +37,7 @@ class ProductUniversesActivity :
     val viewModel: ProductUniversesViewModel by viewModels {
         productUniversesViewModelFactory
     }
-    override val bindings by bind<ProductUniversesActivityBinding>(R.id.root_unvierses)
+    val bindings by bind<ProductUniversesActivityBinding>(R.id.root_unvierses)
     private val storeLocatorActivityResultLauncher =
         registerForActivityResult(StoreLocatorActivityResultContract()) { result ->
             result?.let {

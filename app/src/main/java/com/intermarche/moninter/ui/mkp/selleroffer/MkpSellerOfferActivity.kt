@@ -59,13 +59,13 @@ class MkpSellerOfferActivity :
         viewModelFactoryProvider.create(sellerId)
     }
 
-    override val bindings by bind<SellerOfferActivityBinding>(R.id.seller_offer_activity)
+    val bindings by bind<SellerOfferActivityBinding>(R.id.seller_offer_activity)
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         intent.getParcelableExtra<Seller>(SELLER_EXTRA_KEY)?.let { seller ->
-            bindings.title.text = seller.name
+            setTitleInToolbar(seller.name.orEmpty())
             findViewById<ComposeView>(R.id.seller_header_info).setContent {
                 MonInterTheme {
                     val sellerScreenState = viewModel.state.collectAsState()

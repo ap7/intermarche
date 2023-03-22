@@ -680,9 +680,6 @@
             android:label="Retrait et créneaux"
             android:screenOrientation="sensorPortrait" />
         <activity
-            android:name=".ui.search.ScanStoreNoEcommerceEmptyStateActivity"
-            android:screenOrientation="sensorPortrait" />
-        <activity
             android:name=".ui.mobileLanding.MobileLandingActivity"
             android:label="@string/recap_address_title"
             android:screenOrientation="sensorPortrait"
@@ -735,6 +732,7 @@
             android:name=".ui.favourite.memo.MemoInputActivity"
             android:parentActivityName=".ui.favourite.memo.GroceryMemoActivity"
             android:screenOrientation="sensorPortrait"
+            android:windowSoftInputMode="adjustPan"
             android:theme="@style/AppTheme" />
         <activity
             android:name=".ui.favourite.memo.search.MemoSearchActivity"

@@ -42,6 +42,9 @@
         <item name="colorPrimaryDark">@color/default_text_color</item>
         <item name="android:navigationBarColor">@color/grey700</item>
 
+        <item name="android:windowLightStatusBar" tools:targetApi="26">true</item>
+        <item name="android:statusBarColor">@color/white</item>
+
         <item name="materialButtonStyle">@style/ItmFieldButton</item>
         <item name="borderlessButtonStyle">@style/ItmTextButton</item>
 

@@ -1,5 +1,7 @@
 package com.intermarche.moninter.ui.home
 
+import androidx.annotation.StringRes
+import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
@@ -13,5 +15,12 @@ data class HomeUiState(
     val isRedoOrder: Boolean? = null,
     val isRedoOrderNewFeatureVisible: Boolean = false,
     val orderInfo: UiLastOrder? = null,
-    val loyaltyState: Pair<LoyaltyState?, VisitDiscountUIData?>? = null
+    val loyaltyState: Pair<LoyaltyState?, VisitDiscountUIData?>? = null,
+    val headerState: HomeHeaderState = HomeHeaderState()
+)
+
+data class HomeHeaderState(
+    val backgroundUrl: String? = null,
+    val titleText: String? = null,
+    @StringRes val titlePrefixRes: Int = R.string.bonjour_home_screen
 )

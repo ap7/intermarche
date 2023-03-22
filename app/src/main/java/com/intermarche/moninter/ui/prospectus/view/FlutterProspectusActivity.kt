@@ -80,7 +80,7 @@ class FlutterProspectusActivity :
     // ================================================
     // Fields
     // ================================================
-    override val bindings by bind<FlutterProspectusActivityBinding>(R.id.flutter_prospectus_activty)
+    val bindings by bind<FlutterProspectusActivityBinding>(R.id.flutter_prospectus_activty)
 
     @Inject
     lateinit var viewModelFactory: ProspectusViewModelFactory
@@ -102,6 +102,7 @@ class FlutterProspectusActivity :
         }
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+        shoppingCartToolbarViewModel.setUpSearchToolbar(isEnabled = false)
         val prospectusId: Long = intent.getLongExtra(PROSPECTUS_ID_EXTRA, -1L)
             .takeIf { it != 1L } ?: return finish()
         val prospectusName = intent.getStringExtra(PROSPECTUS_NAME_EXTRA) ?: ""
@@ -235,7 +236,7 @@ class FlutterProspectusActivity :
                 MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL_CONFIG)
 
             prospectusChannel.invokeMethod(RESET_DATA_METHOD, "")
-            analyticsChannel.setMethodCallHandler { call, result ->
+            analyticsChannel.setMethodCallHandler { call, _ ->
                 when (call.method) {
                     TAG_SCREEN_METHOD -> {
                         call.argument<String>(SCREEN_NAME_ARG)?.let { screenName ->
@@ -244,7 +245,7 @@ class FlutterProspectusActivity :
                     }
                 }
             }
-            prospectusChannel.setMethodCallHandler { call, result ->
+            prospectusChannel.setMethodCallHandler { call, _ ->
                 when (call.method) {
                     CLICK_PRODUCT_METHOD -> {
                         call.argument<Number>(ARGUMENT_ID)?.let {
@@ -289,7 +290,7 @@ class FlutterProspectusActivity :
                     IS_USER_SIGN_IN_METHOD -> result.success(viewModel.isUserSignIn())
                 }
             }
-            cartChannel.setMethodCallHandler { call, result ->
+            cartChannel.setMethodCallHandler { call, _ ->
                 if (call.method == ADD_TO_CART_METHOD) {
                     call.argument<String>("itemId")?.let {
                         val lastQuantity = call.argument<Int>("lastQuantity") ?: 0

@@ -29,7 +29,7 @@ class GroceryMemoActivity : NavigableShoppingCartToolbarActivity(
     @Inject
     lateinit var viewModelViewModelFactory: GroceryMemoViewModelViewModelFactory
     val viewModel by viewModels<GroceryMemoViewModel> { viewModelViewModelFactory }
-    override val bindings: ActivityGroceryMemoBinding by bind(R.id.grocery_memo_root)
+    val bindings: ActivityGroceryMemoBinding by bind(R.id.grocery_memo_root)
 
     /**
      * Help to swipe to the left or the right to edit or delete memo item.

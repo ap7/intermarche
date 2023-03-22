@@ -64,7 +64,7 @@ class FavouriteProductsActivity :
     lateinit var vmFactory: FavouriteProductsViewModelFactory
 
     lateinit var viewModel: FavouriteProductsViewModel
-    override val bindings by bind<FavouriteProductsActivityBinding>(R.id.usual_products)
+    val bindings by bind<FavouriteProductsActivityBinding>(R.id.usual_products)
 
     private val coordinator by bindView<CoordinatorLayout>(R.id.usual_products)
 
@@ -100,9 +100,8 @@ class FavouriteProductsActivity :
     }
 
     private fun manageToolbar() {
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
         toolbar?.setNavigationIcon(R.drawable.ic_arrow_back)
-        toolbar?.setTitle(R.string.favourite_activity_product_title)
+        setTitleInToolbar(getString(R.string.favourite_activity_product_title))
     }
 
     private fun showQuantityPicker(product: Product) {
@@ -205,6 +204,7 @@ class FavouriteProductsActivity :
         }
 
         override fun onQuickViewClose(productId: String) {
+            // do nothing.
         }
 
         override fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {

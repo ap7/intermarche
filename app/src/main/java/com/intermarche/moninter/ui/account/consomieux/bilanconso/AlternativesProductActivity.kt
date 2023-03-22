@@ -47,7 +47,7 @@ class AlternativesProductActivity :
     lateinit var factory: AlternativesProductViewModelFactory
     private val viewModel by viewModels<AlternativesProductViewModel> { factory }
 
-    override val bindings by bind<AlternativesProductActivityBinding>(R.id.alternative_product_layout)
+    val bindings by bind<AlternativesProductActivityBinding>(R.id.alternative_product_layout)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
@@ -140,8 +140,7 @@ class AlternativesProductActivity :
                         )
                     )
                 }
-                else -> {
-                }
+                else -> Unit
             }
         }
     //endregion

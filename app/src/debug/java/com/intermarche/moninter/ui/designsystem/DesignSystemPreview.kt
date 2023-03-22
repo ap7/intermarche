@@ -59,7 +59,7 @@ fun MainDesignSystemView(
         ) {
             TopAppBarBack(
                 onBack = { (view.parent as ViewGroup).removeView(view) },
-                actionIcon = R.drawable.ic_search,
+                actionIcon = R.drawable.ic_search_filled,
                 onClickAction = {
                     view.setContent {
                         MonInterTheme {

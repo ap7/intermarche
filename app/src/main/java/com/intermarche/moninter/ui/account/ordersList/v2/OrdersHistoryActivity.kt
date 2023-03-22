@@ -13,8 +13,8 @@ import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFormActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.OrdersRedirectionType
 import com.intermarche.moninter.ui.account.ordersList.v2.itm.OrdersHistoryViewModel
@@ -146,7 +146,7 @@ class OrdersHistoryActivity :
                 openCustomTab(urlEnvConfig.loyaltyAdvantagesUrl)
             }
             OrdersHistoryActions.CardCreate -> {
-                goTo(LoyaltyStoreActivity.createIntent(this, flowExpress = true))
+                goTo(LoyaltyFormActivity.createIntent(this, flowExpress = true))
             }
             OrdersHistoryActions.CardLink -> {
                 goTo(LoyaltyLinkingActivity.createIntent(this))

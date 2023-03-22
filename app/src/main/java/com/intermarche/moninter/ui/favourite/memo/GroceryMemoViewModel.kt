@@ -220,10 +220,6 @@ class GroceryMemoViewModel(
         }
     }
 
-    fun onOCRClicked() {
-        _event.value = UserEvent.OCRRequest()
-    }
-
     override fun onCleared() {
         compositeDisposable.clear()
         super.onCleared()

@@ -376,8 +376,6 @@ dependencies {
 
     implementation "com.google.android.gms:play-services-safetynet:$safetynet_version"
 
-    implementation "com.google.mlkit:text-recognition:$mlkit_version"
-
     implementation 'com.xandr.pixie:pixie-sdk:[1,2)'
     implementation "com.google.android.gms:play-services-ads-identifier:$play_services_ads_identifier_version"
 

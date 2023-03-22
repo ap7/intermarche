@@ -199,7 +199,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                             goTo(LoyaltyFormActivity.createIntent(this))
                         } else {
                             if (viewModel.flowType is LS_CARD_FLOW) goTo(
-                                LoyaltyStoreActivity.createIntent(
+                                LoyaltyFormActivity.createIntent(
                                     this
                                 )
                             ) else goTo(LoyaltyTosActivity.createIntent(this))

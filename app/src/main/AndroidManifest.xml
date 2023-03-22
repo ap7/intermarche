@@ -233,12 +233,6 @@
             android:parentActivityName=".ui.account.management.discount.AccountAdvantagesActivity"
             android:screenOrientation="sensorPortrait" />
         <activity
-            android:name=".ui.account.loyalty.LoyaltyStoreActivity"
-            android:label="@string/loyalty_store_title"
-            android:launchMode="singleTop"
-            android:parentActivityName=".ui.account.management.discount.AccountAdvantagesActivity"
-            android:screenOrientation="sensorPortrait" />
-        <activity
             android:name=".ui.account.loyalty.LoyaltySuccessActivity"
             android:label="@string/loyalty_success_title"
             android:parentActivityName=".ui.account.management.discount.AccountAdvantagesActivity"
@@ -749,10 +743,6 @@
             android:screenOrientation="sensorPortrait"
             android:theme="@style/AppTheme" />
         <activity
-            android:name=".ui.favourite.ocr.OCRActivity"
-            android:label="@string/ocr_bar_title"
-            android:screenOrientation="fullSensor" />
-        <activity
             android:name="io.flutter.embedding.android.FlutterFragmentActivity"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
             android:hardwareAccelerated="true"
@@ -847,9 +837,6 @@
         <meta-data
             android:name="com.google.android.gms.vision.DEPENDENCIES"
             android:value="barcode" />
-        <meta-data
-            android:name="com.google.mlkit.vision.DEPENDENCIES"
-            android:value="ocr" />
 
         <uses-library
             android:name="org.apache.http.legacy"

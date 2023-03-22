@@ -3,7 +3,6 @@ package com.intermarche.moninter.di
 import com.intermarche.moninter.ui.account.legal.notice.AccountLegalNoticeActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFormActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltySuccessActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosFragment
@@ -31,7 +30,6 @@ interface SignUpComponent {
     fun inject(fragment: SignUpTypeProFragment)
     fun inject(fragment: SignUpTypePartFragment)
 
-    fun inject(activity: LoyaltyStoreActivity)
     fun inject(activity: LoyaltyLinkingActivity)
     fun inject(activity: LoyaltyFormActivity)
     fun inject(activity: LoyaltyTosActivity)

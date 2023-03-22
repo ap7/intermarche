@@ -33,8 +33,8 @@ import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
 import com.intermarche.moninter.ui.account.legal.notice.AccountLegalNoticeActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFormActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardActions
 import com.intermarche.moninter.ui.account.management.accountdashboard.AccountDashboardCompose
 import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivity
@@ -140,7 +140,7 @@ class AccountConnectedFragmentNew : BaseFragment() {
                     getString(R.string.op_card),
                     eventPageName = getString(R.string.screen_sscard_has_card_choice)
                 )
-                goTo(LoyaltyStoreActivity.createIntent(requireActivity(), flowExpress = true))
+                goTo(LoyaltyFormActivity.createIntent(requireActivity(), flowExpress = true))
             }
             AccountDashboardActions.GoToLinkCard -> {
                 tagManager.tagEvent(

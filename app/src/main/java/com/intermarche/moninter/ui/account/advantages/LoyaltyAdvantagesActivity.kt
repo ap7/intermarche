@@ -7,8 +7,8 @@ import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyFormActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.loyalty.GenericAdvantagesScreen
 import com.intermarche.moninter.ui.openCustomTab
@@ -34,7 +34,7 @@ class LoyaltyAdvantagesActivity : BaseActivity(R.layout.generic_activity_nocart_
         findViewById<ComposeView>(R.id.generic_compose_view).setContent {
             MonInterTheme {
                 GenericAdvantagesScreen({
-                    goTo(LoyaltyStoreActivity.createIntent(this, flowExpress = true))
+                    goTo(LoyaltyFormActivity.createIntent(this, flowExpress = true))
                 }, {
                     goTo(LoyaltyLinkingActivity.createIntent(this))
                 }, {

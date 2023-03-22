@@ -3020,21 +3020,6 @@
     <string name="new_password_token_invalid_msg">O prazo para repor a palavra-passe expirou; clique abaixo para receber uma nova ligação</string>
     <string name="request_new_token_pwd">Enviar ligação</string>
     <string name="memo_text">Item anotação</string>
-    <!-- OCR -->
-    <string name="ocr_bar_title">Digitalize a sua lista de compras</string>
-    <string name="ocr_permission_required">A aplicação precisa de aceder à câmara do seu telemóvel.</string>
-    <string name="ocr_permission_refused">O acesso à câmara foi recusado.</string>
-    <string name="ocr_permission_granted">A aplicação pode aceder à câmara do seu telemóvel.</string>
-    <string name="hello_blank_fragment">Olá, fragmento em branco</string>
-    <string name="no_text_found">Não foi encontrado texto</string>
-    <string name="retake_picture">Voltar a tirar</string>
-    <string name="use_picture">Utilizar</string>
-    <string name="capture_image">Tirar uma foto</string>
-    <string name="ocr_text">Texto OCR</string>
-    <string name="add_to_memo">Adicionar à sua lista de compras</string>
-    <string name="ocr_permission_granted_text">Permissão concedida</string>
-    <string name="ocr_permission_granted_requested_text">Permissão pedida</string>
-    <string name="ocr_permission_granted_refused_text">Permissão recusada</string>
 
     <!--  Prospectus (sent to Flutter module)  -->
     <string name="prospectus_product">produto</string>

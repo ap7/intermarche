@@ -235,7 +235,6 @@ import com.intermarche.moninter.ui.favourite.memo.GroceryMemoViewModelViewModelF
 import com.intermarche.moninter.ui.favourite.memo.MemoInputViewModelFactory
 import com.intermarche.moninter.ui.favourite.memo.search.MemoSearchListViewModelFactory
 import com.intermarche.moninter.ui.favourite.memo.search.MemoSearchViewModelFactory
-import com.intermarche.moninter.ui.favourite.ocr.OCRViewModelFactory
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
@@ -1885,15 +1884,6 @@ class AppModule(private val application: Application) {
         storesManager: UserStoresManager
     ): MemoInputViewModelFactory {
         return MemoInputViewModelFactory(autoCompleteUseCase, storesManager)
-    }
-
-    @Provides
-    @Singleton
-    fun provideOCRViewModelFactory(
-        userProfile: UserProfile,
-        userMemoCrudUseCase: UserMemoCrudUseCase
-    ): OCRViewModelFactory {
-        return OCRViewModelFactory(userProfile, userMemoCrudUseCase)
     }
 
     @Provides

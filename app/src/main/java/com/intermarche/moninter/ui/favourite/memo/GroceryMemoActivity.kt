@@ -13,7 +13,6 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.favourite.memo.MemoInputActivity.Companion.MEMO_KEY
 import com.intermarche.moninter.ui.favourite.memo.MemoInputActivity.Companion.MEMO_QUERY_KEY
-import com.intermarche.moninter.ui.favourite.ocr.OCRActivity
 import com.intermarche.moninter.ui.utils.SwipeLeftRightCallbacks
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -84,8 +83,6 @@ class GroceryMemoActivity : NavigableShoppingCartToolbarActivity(
             }
             itemTouchHelper.attachToRecyclerView(null)
             itemTouchHelper.attachToRecyclerView(bindings.items)
-        } else if (requestCode == OCRActivity.REQUEST_OCR && resultCode == RESULT_OK) {
-            viewModel.dispatchUserIntent(UserIntent.LoadMemo)
         }
     }
 }

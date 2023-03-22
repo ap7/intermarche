@@ -183,7 +183,6 @@
     <ID>ImportOrdering:com.intermarche.moninter.ui.account.consomieux.BilanConsoSpendableViewModel.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity.kt:3</ID>
-    <ID>ImportOrdering:com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.account.loyalty.LoyaltySuccessActivity.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.account.management.AccountActivity.kt:3</ID>
@@ -235,7 +234,6 @@
     <ID>ImportOrdering:com.intermarche.moninter.ui.favourite.FavouriteProductsViewModelTest.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.favourite.FavouriteShoppingListsActivity.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.favourite.memo.MemoInputViewModel.kt:3</ID>
-    <ID>ImportOrdering:com.intermarche.moninter.ui.favourite.ocr.OCRActivity.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.home.HomeViewModel.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.home.HomeViewModelTest.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.home.UiLastOrder.kt:3</ID>
@@ -1180,7 +1178,6 @@
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivityTest.kt:36</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivityTest.kt:42</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivityTest.kt:48</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.LoyaltyStoreActivity.kt:105</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.LoyaltySuccessActivity.kt:67</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity.kt:209</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity.kt:240</ID>
@@ -1767,10 +1764,6 @@
     <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.InnitGaugeView.kt:63</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.OptionalSpinner.kt:127</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.OptionalSpinner.kt:46</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.StoreInfoViewManager.kt:19</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.StoreInfoViewManager.kt:21</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.StoreInfoViewManager.kt:22</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.StoreInfoViewManager.kt:23</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.benefit.BenefitView.kt:97</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.benefit.Mapping.kt:186</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.shared.views.benefit.Mapping.kt:32</ID>

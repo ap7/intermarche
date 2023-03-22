@@ -49,8 +49,8 @@ import com.intermarche.moninter.ui.checkout.newdelivery.selecttimeslots.TimeSlot
 import com.intermarche.moninter.ui.designsystem.TextButtonS
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.TagDisabled
-import com.intermarche.moninter.ui.designsystem.atoms.TagInformation
-import com.intermarche.moninter.ui.designsystem.atoms.TagPositive
+import com.intermarche.moninter.ui.designsystem.atoms.TagLightenInformation
+import com.intermarche.moninter.ui.designsystem.atoms.TagLightenPositive
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
@@ -385,12 +385,8 @@ private fun TimeSlotShipping(
             )
             when {
                 !state.available -> TagDisabled(stringResource(R.string.timeslots_full))
-                state.offered -> TagPositive(stringResource(R.string.given_fee))
-                else -> TagInformation(
-                    com.intermarche.moninter.ui.designsystem.utils.toString(
-                        labelResData = state.cost
-                    )
-                )
+                state.offered -> TagLightenPositive(stringResource(R.string.given_fee))
+                else -> TagLightenInformation(toString(labelResData = state.cost))
             }
         }
     }
@@ -422,7 +418,7 @@ private fun TimeSlotDrive24(
             )
             state.cost?.let {
                 if (!state.available) TagDisabled(stringResource(R.string.timeslots_full))
-                else TagInformation(toString(labelResData = it))
+                else TagLightenInformation(toString(labelResData = it))
             }
         }
     }

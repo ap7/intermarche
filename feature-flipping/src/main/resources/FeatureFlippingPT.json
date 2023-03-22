@@ -355,13 +355,13 @@
       "isEnabled": true
     },
     {
-      "id": "tech_consomieux_form_v2",
+      "id": "consomieux_form_v2",
       "name": "ConsoMieux Form V2",
       "description": "",
       "isEnabled": false
     },
     {
-      "id": "tech_consomieux_data_legacy",
+      "id": "consomieux_data_legacy",
       "name": "ConsoMieux Form Data Legacy",
       "description": "",
       "isEnabled": false

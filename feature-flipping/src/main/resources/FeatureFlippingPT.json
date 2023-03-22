@@ -370,7 +370,7 @@
       "id": "orders_history_v2",
       "name": "Historique commandes v2",
       "description": "",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "orders_tickets",
@@ -394,7 +394,7 @@
       "id": "winning_challenges",
       "name": "Défis gagnants",
       "description": "Affichage des défis gagnants dans avantages",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "tech_matcha",

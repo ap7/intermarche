@@ -44,7 +44,7 @@ class ConsoMieuxRecapActivity :
                             goToCGU()
                         }
                         RecapPrefsActions.ClickCookies -> {
-                            goToCookies()
+                            goToPersonalData()
                         }
                         RecapPrefsActions.ClickFAQ -> {
                             goTo(AccountFAQActivity.createIntent(this, true, true))
@@ -127,7 +127,7 @@ class ConsoMieuxRecapActivity :
                 true
             }
             R.id.cookies -> {
-                goToCookies()
+                goToPersonalData()
                 true
             }
             R.id.cgu -> {

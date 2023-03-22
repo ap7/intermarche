@@ -124,7 +124,7 @@ class CommunityBabyActivity : CommunityBaseActivity() {
                 goTo(LoyaltyTosActivity.createIntent(this, true))
             }
             CommunityBabyAction.ExtendConditionsText -> viewModel.updateBabyConditionsVisibility()
-            CommunityBabyAction.ClickConditionsLink -> goToCookies()
+            CommunityBabyAction.ClickConditionsLink -> goToPersonalData()
         }
     }
 

@@ -94,7 +94,7 @@ class MobileLandingActivity : BaseActivity(R.layout.account_mobile_landing_activ
                         goToCGU()
                     }
                     value.endsWith(DATA_PATH) -> {
-                        goToCookies()
+                        goToPersonalData()
                     }
                     else -> {
                         redirect(Uri.parse(it))

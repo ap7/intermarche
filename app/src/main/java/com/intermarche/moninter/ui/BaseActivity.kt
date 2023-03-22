@@ -500,6 +500,10 @@ abstract class BaseActivity(
         }
     }
 
+    fun goToPersonalData() {
+        openCustomTab(Uri.parse(BuildConfig.PERSONAL_DATA_URL))
+    }
+
     fun goToCookies() {
         openCustomTab(Uri.parse(BuildConfig.COOKIES_URL))
     }

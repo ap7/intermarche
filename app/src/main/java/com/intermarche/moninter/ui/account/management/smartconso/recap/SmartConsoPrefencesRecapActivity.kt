@@ -350,7 +350,7 @@ class SmartConsoPrefencesRecapActivity :
                 true
             }
             R.id.cookies -> {
-                goToCookies()
+                goToPersonalData()
                 true
             }
             R.id.cgu -> {

@@ -99,7 +99,7 @@ class CommunityFamilyAttachmentActivity : CommunityBaseActivity() {
                 goTo(LoyaltyTosActivity.createIntent(this, true))
             }
             CommunityFamilyAttachmentAction.ExtendConditionsText -> viewModel.updateTextConditionsVisibility()
-            CommunityFamilyAttachmentAction.SeeConditionsLink -> goToCookies()
+            CommunityFamilyAttachmentAction.SeeConditionsLink -> goToPersonalData()
         }
     }
 

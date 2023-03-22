@@ -101,7 +101,7 @@ class CommunityBudgetActivity : CommunityBaseActivity() {
             is CommunityBudgetAction.SeeFile -> openFileFromUri(viewModel.getAttachment(it.pos))
             CommunityBudgetAction.UploadFile -> addAttachment()
             CommunityBudgetAction.ExtendConditionsText -> viewModel.updateTextConditionsVisibility()
-            CommunityBudgetAction.ClickConditionsLink -> goToCookies()
+            CommunityBudgetAction.ClickConditionsLink -> goToPersonalData()
         }
     }
 

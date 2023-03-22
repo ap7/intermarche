@@ -9,18 +9,23 @@
         app:showAsAction="never" />
 
     <item
-        android:id="@+id/account_menu_cookies"
+        android:id="@+id/account_menu_personal_data"
         android:orderInCategory="20"
+        android:title="@string/account_menu_personal_data"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/account_menu_cookies"
+        android:orderInCategory="30"
         android:title="@string/account_menu_cookies"
         app:showAsAction="never" />
     <item
         android:id="@+id/account_menu_user_consent_data"
-        android:orderInCategory="30"
+        android:orderInCategory="40"
         android:title="@string/account_menu_user_consent"
         app:showAsAction="never" />
     <item
         android:id="@+id/account_menu_product_recall"
-        android:orderInCategory="40"
+        android:orderInCategory="50"
         android:title="@string/account_menu_product_recall"
         app:showAsAction="never" />
 </menu>

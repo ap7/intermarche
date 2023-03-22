@@ -31,7 +31,7 @@ abstract class BaseSmartConsoActivity(@LayoutRes val layoutRes: Int) :
                 true
             }
             R.id.cookies -> {
-                goToCookies()
+                goToPersonalData()
                 true
             }
             R.id.cgu -> {

@@ -44,7 +44,7 @@ class UrlEnvConfig private constructor(
                 "realms/$REALM_ITM_CONNECT_DEFAULT",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
-            remoteIncidentDataBaseUrl = "https://int-incidents-intermarche.europe-west1.firebasedatabase.app/"
+            remoteIncidentDataBaseUrl = "https://int-incidents-intermarche.europe-west1.firebasedatabase.app"
         )
 
         val PREPROD = wsConfig(

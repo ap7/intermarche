@@ -31,7 +31,7 @@ class UrlEnvConfig private constructor(
                 "realms/$REALM_ITM_CONNECT_POST_PROD",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
-            remoteIncidentDataBaseUrl = "https://qua-incidents-intermarche.europe-west1.firebasedatabase.app"
+            remoteIncidentDataBaseUrl = "https://intermarche-pt-dev-default-rtdb.europe-west1.firebasedatabase.app"
         )
 
         val INTEG = wsConfig(
@@ -41,7 +41,7 @@ class UrlEnvConfig private constructor(
                 "realms/$REALM_ITM_CONNECT_DEFAULT",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
-            remoteIncidentDataBaseUrl = "https://int-incidents-intermarche.europe-west1.firebasedatabase.app/"
+            remoteIncidentDataBaseUrl = "https://intermarche-pt-dev-default-rtdb.europe-west1.firebasedatabase.app"
         )
 
         val PREPROD = wsConfig(
@@ -51,7 +51,7 @@ class UrlEnvConfig private constructor(
                 "realms/$REALM_ITM_CONNECT_DEFAULT",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
-            remoteIncidentDataBaseUrl = "https://ppr-incidents-intermarche.europe-west1.firebasedatabase.app"
+            remoteIncidentDataBaseUrl = "https://intermarche-pt-recette-default-rtdb.europe-west1.firebasedatabase.app"
         )
 
         val HOMOLOGATION = wsConfig(
@@ -61,7 +61,7 @@ class UrlEnvConfig private constructor(
                 "realms/$REALM_ITM_CONNECT_HOMOLOGATION",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
-            remoteIncidentDataBaseUrl = "https://hml-incidents-intermarche.europe-west1.firebasedatabase.app"
+            remoteIncidentDataBaseUrl = "https://intermarche-pt-recette-default-rtdb.europe-west1.firebasedatabase.app"
         )
 
         // For partners whitelisted (hml-api.internal only accessible by vpn)
@@ -72,7 +72,7 @@ class UrlEnvConfig private constructor(
                 "realms/$REALM_ITM_CONNECT_HOMOLOGATION",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
-            remoteIncidentDataBaseUrl = "https://hml-incidents-intermarche.europe-west1.firebasedatabase.app"
+            remoteIncidentDataBaseUrl = "https://intermarche-pt-recette-default-rtdb.europe-west1.firebasedatabase.app"
         )
         val POSTPROD = wsConfig(
             baseUrl = "https://postprod-api.dev.intermarche.pt",
@@ -81,7 +81,7 @@ class UrlEnvConfig private constructor(
                 "realms/$REALM_ITM_CONNECT_DEFAULT",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
-            remoteIncidentDataBaseUrl = "https://prd-incidents.europe-west1.firebasedatabase.app"
+            remoteIncidentDataBaseUrl = "https://intermarche-pt-prod-default-rtdb.europe-west1.firebasedatabase.app"
         )
 
         val PROD = wsConfig(
@@ -91,7 +91,7 @@ class UrlEnvConfig private constructor(
                 "realms/$REALM_ITM_CONNECT_DEFAULT",
             catalinaUrl = "https://www.bons.intermarche.com",
             catalinaKey = catalinaKey,
-            remoteIncidentDataBaseUrl = "https://prd-incidents-intermarche.europe-west1.firebasedatabase.app"
+            remoteIncidentDataBaseUrl = "https://intermarche-pt-prod-default-rtdb.europe-west1.firebasedatabase.app"
         )
 
         private fun wsConfig(

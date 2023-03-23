@@ -12,6 +12,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.checkout.delivery.rectifyaddress.RectifyAddressViewModel
 import com.intermarche.moninter.ui.checkout.newdelivery.DeliveryActivity
+import com.intermarche.moninter.ui.checkout.newdelivery.choosedeliverymode.infoscard.DeliveryModeInfosCardBuilder
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.utils.PriceFormatter
@@ -42,9 +43,7 @@ class ShippingModeViewModel(
     )
 
     init {
-        viewModelScope.launch(backgroundDispatcher) {
-            stateMutable.update { it.copy(freeLabel = shippingOfferedLabel()) }
-        }
+        viewModelScope.launch(backgroundDispatcher) { asynchronousInit() }
 
         rectifyAddressViewModel.singleEvent.map { event ->
             val error = deliveryMethod.error?.let {
@@ -70,6 +69,20 @@ class ShippingModeViewModel(
                     ChooseDeliveryModeViewModel.SingleEvent.ToastError(event.throwable)
             }
         }.launchIn(viewModelScope)
+    }
+
+    override suspend fun asynchronousInit() {
+        stateMutable.update {
+            it.copy(
+                freeLabel = shippingOfferedLabel(),
+                infos = DeliveryModeInfosCardBuilder(
+                    deliveryMethod = deliveryMethod,
+                    chooseDeliveryUseCase = chooseDeliveryUseCase,
+                    firstDeliveryOfferedThreshold = freeShippingConditionUseCase
+                        .getFirstDeliveryOfferedThresholdAmount()
+                ).buildInfos()
+            )
+        }
     }
 
     override fun onClickSelect() = viewModelScope.launch {

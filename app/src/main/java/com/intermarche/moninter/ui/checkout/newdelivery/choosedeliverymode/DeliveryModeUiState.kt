@@ -33,7 +33,8 @@ data class DeliveryModeInfosUiState(
     val paymentModes: List<LabelHolder>,
     @StringRes val deliveryCostSubtitle: Int?,
     val hasDeliveryPricingHelp: Boolean,
-    val deliveryCost: List<PricingDetailRowUiState>
+    val deliveryCost: List<PricingDetailRowUiState>,
+    val deliveryCostsConditions: Boolean
 ) {
     companion object {
         val empty = DeliveryModeInfosUiState(
@@ -43,7 +44,8 @@ data class DeliveryModeInfosUiState(
             paymentModes = emptyList(),
             deliveryCostSubtitle = null,
             deliveryCost = emptyList(),
-            hasDeliveryPricingHelp = false
+            hasDeliveryPricingHelp = false,
+            deliveryCostsConditions = false
         )
     }
 }

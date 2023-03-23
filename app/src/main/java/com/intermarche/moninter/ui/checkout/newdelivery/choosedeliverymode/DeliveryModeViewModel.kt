@@ -30,7 +30,7 @@ import timber.log.Timber
 
 open class DeliveryModeViewModel(
     protected val deliveryMethod: DeliveryMethod,
-    private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
+    protected val chooseDeliveryUseCase: ChooseDeliveryUseCase,
     private val resources: AndroidResources,
     protected val viewModelScope: CoroutineScope,
     backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
@@ -82,6 +82,16 @@ open class DeliveryModeViewModel(
                     ).buildInfos()
                 )
             }
+        }
+    }
+
+    protected open suspend fun asynchronousInit() {
+        stateMutable.update {
+            it.copy(
+                infos = DeliveryModeInfosCardBuilder(
+                    deliveryMethod, chooseDeliveryUseCase
+                ).buildInfos()
+            )
         }
     }
 

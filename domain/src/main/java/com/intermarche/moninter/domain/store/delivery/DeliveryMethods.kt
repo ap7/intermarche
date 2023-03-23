@@ -53,6 +53,7 @@ data class DeliveryMethod(
     val hasVolumeExtraCost: Boolean,
     val volumeExtraCostAmount: Double,
     val volumeExtraCost: Int,
+    @Deprecated("Replaced by propertie 'days' with FF new_timeslots")
     val daysList: List<Day>,
     val days: List<Deliveries.Day>,
     val paymentsList: List<PaymentOption>,

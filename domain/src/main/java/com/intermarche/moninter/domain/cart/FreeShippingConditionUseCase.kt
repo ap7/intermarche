@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import kotlinx.coroutines.rx2.awaitFirst
 
 class FreeShippingConditionUseCase(
@@ -57,11 +58,7 @@ class FreeShippingConditionUseCase(
     suspend fun getThresholdForFreeShipping(
         shippingDeliveryMethod: DeliveryMethod
     ): Double? {
-        return if (
-            shippingDeliveryMethod.locationFees == 0.0 &&
-            shippingDeliveryMethod.volumeFees == 0.0 &&
-            shippingDeliveryMethod.availableTimeslots().all { it.freeShipping || it.fees == 0.0 }
-        ) {
+        return if (allTimeslotsFree(shippingDeliveryMethod)) {
             0.0
         } else {
             getNextLADTimeSlot()?.freeDeliveryThresholdAmount?.let { threshold ->
@@ -70,6 +67,24 @@ class FreeShippingConditionUseCase(
                     ?: REMAINING_AMOUNT_MAX_DIFF
                 threshold.takeIf { diff > 0 && diff <= maxDiff }
             }
+        }
+    }
+
+    private fun allTimeslotsFree(shippingDeliveryMethod: DeliveryMethod): Boolean {
+        return if (FeatureFlippingConfig.isNewTimeslotsEnabled()) {
+            shippingDeliveryMethod.days.flatMap { it.timeSlots }
+                .filter { it.available }
+                .all { it.deliveryCosts.firstOrNull()?.let { it.totalCost == 0.0 } ?: true }
+        } else {
+            shippingDeliveryMethod.locationFees == 0.0 &&
+                shippingDeliveryMethod.volumeFees == 0.0 &&
+                shippingDeliveryMethod.availableTimeslots().all { it.freeShipping || it.fees == 0.0 }
+        }
+    }
+
+    suspend fun getFirstDeliveryOfferedThresholdAmount(): Double? {
+        return getNextLADTimeSlot()?.let { nextTimeSlot ->
+            nextTimeSlot.freeDeliveryThresholdAmount?.takeIf { nextTimeSlot.firstOrderFreeDelivery }
         }
     }
 }

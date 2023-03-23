@@ -14,7 +14,6 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseFragment
-import com.intermarche.moninter.ui.checkout.newdelivery.SelectTimeSlotsScreen
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.injector

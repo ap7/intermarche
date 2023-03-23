@@ -25,6 +25,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentLB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.showDrivePricingInfosOnClick
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
@@ -96,6 +97,9 @@ fun CardInfos(
                             )
                     )
                 }
+                if (state.deliveryCostsConditions) {
+                    TextContentSR(labelRes = R.string.delivery_card_shipping_pricing_conditions)
+                }
             }
         }
     }
@@ -147,7 +151,8 @@ private fun PreviewShippingCardInfos() {
                         amountColor = ItmColors.defaultTextColor
                     )
                 ),
-                hasDeliveryPricingHelp = false
+                hasDeliveryPricingHelp = false,
+                deliveryCostsConditions = true
             )
         )
     }
@@ -179,7 +184,8 @@ private fun PreviewDriveCardInfos() {
                         amountColor = ItmColors.positiveColor
                     )
                 ),
-                hasDeliveryPricingHelp = true
+                hasDeliveryPricingHelp = true,
+                deliveryCostsConditions = false
             )
         )
     }
@@ -200,7 +206,8 @@ internal val mockDeliveryInfoShipping = DeliveryModeInfosUiState(
             amountColor = ItmColors.positiveColor
         )
     ),
-    hasDeliveryPricingHelp = true
+    hasDeliveryPricingHelp = true,
+    deliveryCostsConditions = false
 )
 
 @Preview

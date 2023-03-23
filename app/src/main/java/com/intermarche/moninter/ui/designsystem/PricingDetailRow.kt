@@ -31,8 +31,8 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentMSB
 import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
+import com.intermarche.moninter.ui.designsystem.utils.toString
 import com.intermarche.moninter.utils.PriceFormatter
-
 @Composable
 fun PricingDetailRow(
     state: PricingDetailRowUiState,
@@ -58,7 +58,7 @@ fun PricingDetailRow(
                 .padding(bottom = 2.dp)
         )
         TextContentMSB(
-            labelResData = state.amount,
+            labelString = toString(labelResData = state.amount).let { if (state.priceConditions)"$it*" else it },
             color = state.amountColor
         )
     }
@@ -67,7 +67,8 @@ fun PricingDetailRow(
 data class PricingDetailRowUiState(
     val label: LabelHolder,
     val amount: LabelHolder,
-    val amountColor: Color
+    val amountColor: Color,
+    val priceConditions: Boolean = false
 ) {
     companion object {
         fun computeOfferableAmountColor(amount: Double): Color {

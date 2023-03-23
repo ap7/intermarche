@@ -377,7 +377,8 @@
 
     <string name="delivery_card_shipping_pricing_threshold_segment">de %1$s a %2$s</string>
     <string name="delivery_card_shipping_pricing_threshold_above">a partir de %s</string>
-
+    <string name="delivery_card_shipping_pricing_threshold_below">T_jusqu\'à %s</string>
+    <string name="delivery_card_shipping_pricing_conditions">T_*Frais susceptibles de varier suivant le créneau choisi lors de la commande.</string>
     <string name="delivery_card_shipping_error_minimum_amount_message">Mais do que %s em compras de produtos Intermarché para usufruir da entrega.</string>
 
     <string name="delivery_card_shipping_error_max_volume_message">O seu carrinho contém mais de %s&#160;L. Reduza as quantidades para usufruir da entrega.</string>

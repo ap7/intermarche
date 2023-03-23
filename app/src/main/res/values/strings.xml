@@ -418,6 +418,8 @@
 
     <string name="delivery_card_shipping_pricing_threshold_segment">de %1$s à %2$s</string>
     <string name="delivery_card_shipping_pricing_threshold_above">dès %s</string>
+    <string name="delivery_card_shipping_pricing_threshold_below">jusqu\'à %s</string>
+    <string name="delivery_card_shipping_pricing_conditions">*Frais susceptibles de varier suivant le créneau choisi lors de la commande.</string>
 
     <string name="delivery_card_shipping_error_minimum_amount_message"><![CDATA[Plus que <b>%s</b> d’achats de produits Intermarché pour profiter de la livraison.]]></string>
 

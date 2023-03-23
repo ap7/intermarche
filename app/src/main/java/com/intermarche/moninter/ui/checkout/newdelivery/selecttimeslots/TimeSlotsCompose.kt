@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.checkout.newdelivery
+package com.intermarche.moninter.ui.checkout.newdelivery.selecttimeslots
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -42,10 +42,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.ui.checkout.newdelivery.selecttimeslots.DayUiState
-import com.intermarche.moninter.ui.checkout.newdelivery.selecttimeslots.SelectTimeSlotsViewModel
-import com.intermarche.moninter.ui.checkout.newdelivery.selecttimeslots.TimeSlotUiState
-import com.intermarche.moninter.ui.checkout.newdelivery.selecttimeslots.TimeSlotsUiState
 import com.intermarche.moninter.ui.designsystem.TextButtonS
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.TagDisabled
@@ -69,7 +65,7 @@ fun SelectTimeSlotsScreen(
     val state: TimeSlotsUiState = viewModel.state
     Scaffold(
         topBar = {
-            Column {
+            Column(modifier = Modifier.background(ItmColors.white)) {
                 TopAppBarBack(
                     onBack = viewModel::onClickBack,
                     titleRes = state.screenTitle
@@ -101,6 +97,8 @@ fun SelectTimeSlotsScreen(
                 )
             }
 
+            var firstDayCard = true
+
             items(state.days) { day ->
                 if (day.full) {
                     DayFull(
@@ -112,8 +110,10 @@ fun SelectTimeSlotsScreen(
                         state = day,
                         accessMode = state.accessMode,
                         modifier = Modifier.fillMaxWidth(),
-                        onClickTimeSlot = viewModel::onClickTimeSlot
+                        onClickTimeSlot = viewModel::onClickTimeSlot,
+                        initialExpandedState = firstDayCard
                     )
+                    firstDayCard = false
                 }
             }
         }

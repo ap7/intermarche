@@ -450,6 +450,11 @@
       "id": "validation_mail",
       "name": "validation mail api (portugal off)",
       "isEnabled": true
+    },
+    {
+      "id": "splited_univers",
+      "name": "splited univers screen (portugal off)",
+      "isEnabled": true
     }
   ]
 }

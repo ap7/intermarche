@@ -17,6 +17,7 @@ import com.intermarche.moninter.domain.product.category.NEWS_SHOP_IDS
 import com.intermarche.moninter.domain.store.NotECommerceStoreException
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.event.EmptyLiveEvent
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
@@ -28,6 +29,7 @@ import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 
 @Suppress("UNCHECKED_CAST")
 class ProductUniversesViewModelFactory(
@@ -56,7 +58,7 @@ class ProductUniversesViewModel(
     private var isRequestOngoing: Boolean = false
 
     private val _state: MutableStateFlow<UniversesListViewState> =
-        MutableStateFlow(UniversesListViewState.Loading(null))
+        MutableStateFlow(UniversesListViewState.Init)
     val state: StateFlow<UniversesListViewState> = _state
     override fun onCreate(owner: LifecycleOwner) {
         super.onCreate(owner)
@@ -82,9 +84,28 @@ class ProductUniversesViewModel(
             .observeOn(ItmSchedulers.mainThread())
             .doOnSubscribe {
                 isRequestOngoing = true
-                val currentState = _state.value
-                if (currentState !is UniversesListViewState.Loading) {
-                    _state.value = UniversesListViewState.Loading(currentState.universesItemMap)
+                when (val currentState = _state.value) {
+                    is UniversesListViewState.EmptyState -> {
+                        _state.update {
+                            currentState.copy(true)
+                        }
+                    }
+                    is UniversesListViewState.ListState -> {
+                        _state.update {
+                            currentState.copy(isLoading = true)
+                        }
+                    }
+                    UniversesListViewState.Init -> {
+                        // Nothing to do
+                    }
+                    UniversesListViewState.NoEcommerce -> {
+                        // Nothing to do
+                    }
+                    is UniversesListViewState.SplitListState -> {
+                        _state.update {
+                            currentState.copy(isLoading = true)
+                        }
+                    }
                 }
             }
             .subscribe({
@@ -93,7 +114,7 @@ class ProductUniversesViewModel(
                         _state.value = UniversesListViewState.NoEcommerce
                     }
                     is StoreStatusExceptionResult -> {
-                        _state.value = UniversesListViewState.ListState(null)
+                        _state.value = UniversesListViewState.EmptyState(false)
                         handleStoreStatus.pushEvent(it.storeStatusException)
                     }
                     is SuccessResult -> {
@@ -102,7 +123,7 @@ class ProductUniversesViewModel(
                 }
                 isRequestOngoing = false
             }, {
-                _state.value = UniversesListViewState.ListState(emptyMap())
+                _state.value = UniversesListViewState.EmptyState(false)
                 isRequestOngoing = false
             })
     }
@@ -155,17 +176,27 @@ class ProductUniversesViewModel(
                         Pair(it.toList().filterNotNull(), result.second)
                     }
             }.map {
-                val mutableMap: MutableMap<UniversesItemType, List<UniverseItemViewHolder>> =
-                    mutableMapOf()
-                mutableMap[UniversesItemType.Unmissable] = it.first.take(NUMBER_OF_UNMISSABLE)
-                mutableMap[UniversesItemType.Universes] = it.first.drop(NUMBER_OF_UNMISSABLE)
-                Pair(mutableMap, it.second)
+                if (it.first.isEmpty()) {
+                    Pair(UniversesListViewState.EmptyState(false), it.second)
+                } else {
+                    if (FeatureFlippingConfig.isSplitedUniversEnabled()) {
+                        val mutableMap: MutableMap<UniversesItemType, List<UniverseItemViewHolder>> =
+                            mutableMapOf()
+                        mutableMap[UniversesItemType.Unmissable] =
+                            it.first.take(NUMBER_OF_UNMISSABLE)
+                        mutableMap[UniversesItemType.Universes] =
+                            it.first.drop(NUMBER_OF_UNMISSABLE)
+                        Pair(UniversesListViewState.SplitListState(false, mutableMap), it.second)
+                    } else {
+                        Pair(UniversesListViewState.ListState(false, it.first), it.second)
+                    }
+                }
             }
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe(
                 {
-                    _state.value = UniversesListViewState.ListState(it.first)
+                    _state.value = it.first
                     if (it.second) {
                         onFailedToRefresh.pushEvent()
                     }
@@ -176,7 +207,7 @@ class ProductUniversesViewModel(
                             _state.value =
                                 UniversesListViewState.NoEcommerce
                         is StoreStatusException -> {
-                            _state.value = UniversesListViewState.ListState(null)
+                            _state.value = UniversesListViewState.EmptyState(false)
                             handleStoreStatus.pushEvent(it)
                         }
                         else -> onFailedToRefresh.pushEvent()

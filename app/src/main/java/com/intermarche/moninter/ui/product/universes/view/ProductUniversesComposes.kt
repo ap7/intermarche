@@ -7,13 +7,15 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.Divider
+import androidx.compose.material.ExperimentalMaterialApi
+import androidx.compose.material.pullrefresh.PullRefreshIndicator
+import androidx.compose.material.pullrefresh.pullRefresh
+import androidx.compose.material.pullrefresh.rememberPullRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
@@ -21,12 +23,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-import com.google.accompanist.swiperefresh.SwipeRefresh
-import com.google.accompanist.swiperefresh.SwipeRefreshState
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.ImageLoadingPlaceholders
 import com.intermarche.moninter.ui.LoadImage
+import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLSB
@@ -37,6 +39,7 @@ import com.intermarche.moninter.ui.product.universes.UniversesItemType
 import com.intermarche.moninter.ui.product.universes.UniversesListViewState
 import com.intermarche.moninter.ui.utils.highLightPromotionBackground
 
+@OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun UniversesScreen(
     productUniversesViewModel: ProductUniversesViewModel,
@@ -45,34 +48,23 @@ fun UniversesScreen(
     onChangeStore: () -> Unit
 ) {
     val state = productUniversesViewModel.state.collectAsState()
-
+    val pullRefreshState = rememberPullRefreshState(state.value.isLoading, { onReload() })
     when (val stateValue = state.value) {
-        is UniversesListViewState.ListState, is UniversesListViewState.Loading -> {
-            SwipeRefresh(
-                state = SwipeRefreshState(stateValue.isLoading),
-                swipeEnabled = !stateValue.isLoading,
-                onRefresh = {
-                    onReload()
-                }
+        is UniversesListViewState.SplitListState -> {
+            val universesItemMap = stateValue.map
+            Box(
+                modifier = Modifier
+                    .pullRefresh(state = pullRefreshState)
+                    .fillMaxSize()
             ) {
-                val universesItemMap = stateValue.universesItemMap
-                if (universesItemMap != null) {
-                    if (universesItemMap.isEmpty()) {
-                        Box(Modifier.fillMaxSize()) {
-                            TextTitle1(
-                                labelRes = R.string.universes_empty,
-                                modifier = Modifier.align(
-                                    Alignment.Center
-                                )
-                            )
-                        }
-                    } else {
-                        UniversesListViewComposable(universesItemMap, onUniversesItemClicked)
-                    }
-                }
+                UniversesSplitListViewComposable(universesItemMap, onUniversesItemClicked)
+                PullRefreshIndicator(
+                    state.value.isLoading,
+                    pullRefreshState,
+                    Modifier.align(Alignment.TopCenter)
+                )
             }
         }
-
         UniversesListViewState.NoEcommerce -> {
             EmptyState(
                 titleRes = R.string.not_an_ecommerce_store,
@@ -82,11 +74,64 @@ fun UniversesScreen(
                 primaryAction = onChangeStore
             )
         }
+        is UniversesListViewState.ListState -> {
+            Box(
+                modifier = Modifier
+                    .pullRefresh(pullRefreshState)
+                    .fillMaxSize()
+            ) {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize(),
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp)
+                ) {
+                    stateValue.list.forEachIndexed { index, universeItemViewHolder ->
+                        item {
+                            ItmDivider()
+                            UniversesItemCompose(
+                                universeItemViewHolder = universeItemViewHolder,
+                                onUniversesItemClicked = onUniversesItemClicked
+                            )
+                            if (index == stateValue.list.lastIndex) {
+                                ItmDivider()
+                            }
+                        }
+                    }
+                }
+                PullRefreshIndicator(
+                    state.value.isLoading,
+                    pullRefreshState,
+                    Modifier.align(Alignment.TopCenter)
+                )
+            }
+        }
+        is UniversesListViewState.EmptyState -> {
+            Box(
+                Modifier
+                    .pullRefresh(pullRefreshState)
+                    .fillMaxSize()
+            ) {
+                TextTitle1(
+                    labelRes = R.string.universes_empty,
+                    modifier = Modifier.align(
+                        Alignment.Center
+                    )
+                )
+                PullRefreshIndicator(
+                    state.value.isLoading,
+                    pullRefreshState,
+                    Modifier.align(Alignment.TopCenter)
+                )
+            }
+        }
+        is UniversesListViewState.Init -> {
+            ItmLoaderLarge()
+        }
     }
 }
 
 @Composable
-fun UniversesListViewComposable(
+fun UniversesSplitListViewComposable(
     models: Map<UniversesItemType, List<UniverseItemViewHolder>>,
     onUniversesItemClicked: (ProductCategory?) -> Unit
 ) {
@@ -98,27 +143,22 @@ fun UniversesListViewComposable(
             item(key = entry.key) {
                 TextTitle1(
                     labelRes = entry.key.title,
-                    modifier = Modifier.padding(top = if (index > 0) 48.dp else 0.dp, bottom = 12.dp)
+                    modifier = Modifier.padding(
+                        top = if (index > 0) 48.dp else 0.dp,
+                        bottom = 12.dp
+                    )
                 )
             }
             itemsIndexed(items = entry.value, key = { _: Int, item: UniverseItemViewHolder ->
                 item.name
             }) { index: Int, item ->
-                Divider(
-                    color = ItmColors.outline,
-                    thickness = 1.dp,
-                    modifier = Modifier.fillMaxWidth()
-                )
+                ItmDivider()
                 UniversesItemCompose(
                     universeItemViewHolder = item,
                     onUniversesItemClicked = onUniversesItemClicked
                 )
                 if (index == entry.value.lastIndex) {
-                    Divider(
-                        color = ItmColors.outline,
-                        thickness = 1.dp,
-                        modifier = Modifier.fillMaxWidth()
-                    )
+                    ItmDivider()
                 }
             }
         }

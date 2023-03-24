@@ -3134,5 +3134,13 @@
 
     <string name="standard_delivery_date">T_A partir du %1s</string>
     <string name="delivery_mode">T_Modes de livraisons </string>
+
+    <!-- offline screen -->
+    <string name="offline_screen_connect_with_social_account_title">T_Connectez-vous à votre compte</string>
+    <string name="offline_screen_connect_with_email">T_avec votre e-mail</string>
+    <string name="offline_screen_connect_with_google">T_avec Google</string>
+    <string name="offline_screen_signup_title">T_Vous n\'avez pas encore de compte ?</string>
+    <string name="offline_screen_signup_description">T_Inscrivez-vous pour profiter de tous les avantages Intermarché, en ligne et en magasin.</string>
+    <string name="offline_screen_signup_button">T_Créer mon compte</string>
 </resources>
 

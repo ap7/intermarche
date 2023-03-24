@@ -3397,7 +3397,7 @@ en cours</string>
 
     <!-- offline screen -->
     <string name="offline_screen_connect_with_social_account_title">Connectez-vous à votre compte</string>
-    <string name="offline_screen_connect_with_email">avec E-mail</string>
+    <string name="offline_screen_connect_with_email">avec votre e-mail</string>
     <string name="offline_screen_connect_with_google">avec Google</string>
     <string name="offline_screen_signup_title">Vous n\'avez pas encore de compte ?</string>
     <string name="offline_screen_signup_description">Inscrivez-vous pour profiter de tous les avantages Intermarché, en ligne et en magasin.</string>

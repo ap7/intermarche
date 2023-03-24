@@ -227,7 +227,7 @@ fun AccountDashboardCollapsedHeader(
                             .width(72.dp)
                     ) {
                         Image(
-                            painter = painterResource(id = R.drawable.img_card_loyalty_kiwi),
+                            painter = painterResource(id = R.drawable.img_fid_card),
                             contentDescription = "",
                             modifier = Modifier
                                 .align(Alignment.CenterStart)
@@ -310,7 +310,7 @@ fun AccountDashboardHeader(
                                     .width(86.dp)
                             ) {
                                 Image(
-                                    painter = painterResource(id = R.drawable.img_card_loyalty_kiwi),
+                                    painter = painterResource(id = R.drawable.img_fid_card),
                                     contentDescription = "",
                                     modifier = Modifier
                                         .align(Alignment.TopStart)
@@ -341,7 +341,7 @@ fun AccountDashboardHeader(
                                 ) {
                                     Image(
                                         painter = painterResource(
-                                            id = R.drawable.img_card_loyalty_kiwi
+                                            id = R.drawable.img_fid_card
                                         ),
                                         contentDescription = "",
                                         modifier = Modifier

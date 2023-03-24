@@ -176,7 +176,7 @@ fun AccountAdvantagesBottomSheetContent(
                     modifier = Modifier.padding(top = 8.dp)
                 ) {
                     Image(
-                        painter = painterResource(id = R.drawable.img_card_loyalty_kiwi),
+                        painter = painterResource(id = R.drawable.img_fid_card),
                         contentDescription = "",
                         modifier = Modifier
                             .size(width = 108.dp, height = 70.dp)
@@ -445,7 +445,7 @@ private fun CreateCardIncentive(
                         modifier = Modifier.padding(top = 8.dp)
                     ) {
                         Image(
-                            painter = painterResource(id = R.drawable.img_card_loyalty_kiwi),
+                            painter = painterResource(id = R.drawable.img_fid_card),
                             contentDescription = "",
                             modifier = Modifier
                                 .size(width = 108.dp, height = 70.dp)

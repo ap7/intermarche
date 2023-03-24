@@ -343,7 +343,7 @@ fun HomeLoyaltyNoCard(clickListener: () -> Unit) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Image(
-                    painter = painterResource(R.drawable.img_kiwi_home),
+                    painter = painterResource(R.drawable.img_fid_card_home),
                     contentDescription = null,
                     modifier = Modifier.height(32.dp)
                 )

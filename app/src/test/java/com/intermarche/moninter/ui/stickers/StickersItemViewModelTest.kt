@@ -4,12 +4,14 @@ import android.os.Build
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.stickers.StickersOperation
 import com.intermarche.moninter.domain.stickers.StickersOperation.Status.BURN_ONLY
 import com.intermarche.moninter.domain.stickers.StickersOperation.Status.EARN
 import com.intermarche.moninter.domain.stickers.StickersOperation.Status.END_OF_EARN
 import com.intermarche.moninter.utils.eq
 import junit.framework.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -150,6 +152,34 @@ class StickersItemViewModelTest {
 
         // Then
         assertFalse(viewModel.isModalityActive)
+    }
+
+    @Test
+    fun should_hide_digital_data_when_paper() {
+        // Given
+        val operation = Data.stickersOperation.copy(
+            type = StickersOperation.Type.PAPER
+        )
+
+        // When
+        viewModel = StickersItemViewModel(operation, parentViewModel, tagManager)
+
+        // Then
+        assertFalse(viewModel.digital)
+    }
+
+    @Test
+    fun should_show_digital_data_when_digital_sticker() {
+        // Given
+        val operation = Data.stickersOperation.copy(
+            type = StickersOperation.Type.DIGITAL
+        )
+
+        // When
+        viewModel = StickersItemViewModel(operation, parentViewModel, tagManager)
+
+        // Then
+        assertTrue(viewModel.digital)
     }
 
     @Test

@@ -901,11 +901,6 @@
     <ID>MaxLineLength:SelectShippingAddressViewModelTest.kt$SelectShippingAddressViewModelTest$given(userAddressesRepository.getShippableAddressesForCurrentStore()).willReturn(Single.create { /* Do not emit */ })</ID>
     <ID>MaxLineLength:SellerPackagesViewModelTest.kt$SellerPackagesViewModelTest$Truth.assertThat(viewModel.autoBindedViewModels.count { it is SellerPackageProductItem &amp;&amp; it.label.toString() == "labeyrie - test1" })</ID>
     <ID>MaxLineLength:SellerPackagesViewModelTest.kt$SellerPackagesViewModelTest$Truth.assertThat(viewModel.autoBindedViewModels.count { it is SellerPackageProductItem &amp;&amp; it.label.toString() == "labeyrie - test2" })</ID>
-    <ID>MaxLineLength:ShareStickersViewModel.kt$ShareStickersViewModel$is RecipientCardInvalidException -&gt; error.pushEvent(R.string.stickers_share_error_card_invalid to recipientCardNumber)</ID>
-    <ID>MaxLineLength:ShareStickersViewModel.kt$ShareStickersViewModel$is RecipientCardIsSenderException -&gt; error.pushEvent(R.string.stickers_share_error_card_recipient_is_sender to null)</ID>
-    <ID>MaxLineLength:ShareStickersViewModel.kt$ShareStickersViewModel$is RecipientCardUnknownException -&gt; error.pushEvent(R.string.stickers_share_error_card_unknown to recipientCardNumber)</ID>
-    <ID>MaxLineLength:ShareStickersViewModel.kt$ShareStickersViewModel$is StickerQuantityExceededException -&gt; error.pushEvent(R.string.stickers_share_error_quantity_exceeded to null)</ID>
-    <ID>MaxLineLength:ShareStickersViewModelTest.kt$ShareStickersViewModelTest$"https://images.ctfassets.net/26cqtpvnd0cd/SdqZ1GWMwOYINEux0ugmh/445ac1490d36a014a2b3b260719ce971/pyrexx80.png"</ID>
     <ID>MaxLineLength:ShippingPackageItemViewModels.kt$ShippingPackageItemViewModel$context.getString(if (isOrderRecapView) R.string.order_recap_mkp_drive_fee_title else R.string.recap_mkp_drive_fee_title)</ID>
     <ID>MaxLineLength:ShippingPackageItemViewModels.kt$ShippingPackageItemViewModel$}</ID>
     <ID>MaxLineLength:ShopActivity.kt$ShopActivity$quantity</ID>

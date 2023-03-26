@@ -4,6 +4,7 @@ import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.stickers.StickersOperation
 import com.intermarche.moninter.domain.stickers.StickersOperation.Status
+import com.intermarche.moninter.domain.stickers.StickersOperation.Type
 
 @Keep
 data class PromoStickersResponseJson(
@@ -17,6 +18,7 @@ data class PromoStickersResponseJson(
         @SerializedName("earnEndDate") val earnEndDate: String?,
         @SerializedName("burnEndDate") val burnEndDate: String?,
         @SerializedName("status") val status: Status?,
+        @SerializedName("type") val type: Type?,
         @SerializedName("earnCountDown") val earnCountdown: Int?,
         @SerializedName("burnCountDown") val burnCountdown: Int?,
         @SerializedName("title") val title: String?,
@@ -45,6 +47,7 @@ data class PromoStickersResponseJson(
             earnEndDate = earnEndDate!!,
             burnEndDate = burnEndDate!!,
             status = status!!,
+            type = type ?: Type.DIGITAL,
             earnCountDown = earnCountdown!!,
             burnCountDown = burnCountdown!!,
             title = title,

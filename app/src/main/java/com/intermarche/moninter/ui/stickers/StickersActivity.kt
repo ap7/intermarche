@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.stickers
 
 import android.app.Activity
-import android.content.Intent
 import android.os.Bundle
 import android.text.Spannable
 import android.text.SpannableStringBuilder
@@ -16,7 +15,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSnapHelper
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.SnapHelper
-import com.getkeepsafe.taptargetview.TapTargetView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.StickersActivityBinding
 import com.intermarche.moninter.system.event.EmptyEventObserver
@@ -24,7 +22,6 @@ import com.intermarche.moninter.system.event.EventObserver
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.openCustomTab
-import com.intermarche.moninter.ui.stickers.ShareStickersActivity.Companion.ARG_RESULT_MESSAGE
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModelAdapter
 import com.intermarche.moninter.utils.convertDpToPixel
@@ -50,7 +47,6 @@ class StickersActivity : NavigableActivity(
             }
 
         private const val TAG_FRAGMENT_MANUAL = "TAG_FRAGMENT_MANUAL"
-        private const val REQUEST_CODE_SHARE_STICKERS = 1000
 
         private const val PARAM_FILTER_OPERATION_CODE = "operation_code"
         private const val PARAM_NAVTAB_TYPE = "navtab_type"
@@ -98,12 +94,6 @@ class StickersActivity : NavigableActivity(
                 goTo(ShopActivity.createIntent(this, it, contextType = type))
             }
         )
-        viewModel.actionGoToShare.observe(
-            this,
-            EventObserver {
-                goTo(ShareStickersActivity.createIntent(this, it), REQUEST_CODE_SHARE_STICKERS)
-            }
-        )
 
         if (viewModel.isShowManualOnStart) {
             showManual()
@@ -148,25 +138,6 @@ class StickersActivity : NavigableActivity(
                 }
             }
         )
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        when (requestCode) {
-            REQUEST_CODE_SHARE_STICKERS -> {
-                data?.getStringExtra(ARG_RESULT_MESSAGE)?.let { message ->
-                    when (resultCode) {
-                        RESULT_OK,
-                        RESULT_CANCELED -> {
-                            viewModel.refreshBalances()
-                            displaySnackbar(messageString = message)
-                        }
-                        else -> {
-                        }
-                    }
-                }
-            }
-        }
     }
 
     override fun onBackPressed() {
@@ -248,19 +219,9 @@ class StickersActivity : NavigableActivity(
                 highlightUtils.showHighlightView(
                     this, viewbounds,
                     getString(R.string.stickers_highlight_countdown_title),
-                    builder,
-                    { view: TapTargetView?, userInitiated: Boolean ->
-                        showOnboardingCounter()
-                    }
+                    builder
                 )
             }
-    }
-
-    private fun showOnboardingCounter() {
-        binding.carousel.getChildAt(0)?.findViewById<TextView>(R.id.counter_value)?.let { view ->
-            highlightUtils.showHighlightView(this, view, null, viewModel.highlightBalanceDesc)
-        }
-        viewModel.hasSeenOnboarding()
     }
 
     private fun setupPageIndicator(itemsCount: Int) {

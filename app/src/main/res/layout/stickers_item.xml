@@ -85,6 +85,7 @@
                     android:layout_height="@dimen/value_40dp"
                     android:layout_marginTop="@dimen/value_32dp"
                     android:padding="@dimen/value_8dp"
+                    visible='@{model.digital}'
                     android:src="@drawable/ic_stickers"
                     app:layout_constraintBottom_toTopOf="@+id/counter_label"
                     app:layout_constraintHorizontal_chainStyle="packed"
@@ -99,6 +100,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:paddingRight="@dimen/value_8dp"
+                    visible='@{model.digital}'
                     android:text='@{ model.count }'
                     app:layout_constraintBottom_toBottomOf="@+id/counter_icon"
                     app:layout_constraintLeft_toRightOf="@+id/counter_icon"
@@ -114,6 +116,7 @@
                     android:layout_marginBottom="@dimen/value_32dp"
                     android:gravity="center"
                     android:paddingLeft="@dimen/value_16dp"
+                    visible='@{model.digital}'
                     android:paddingRight="@dimen/value_16dp"
                     android:text="@{model.countLabelRes}"
                     app:layout_constraintBottom_toTopOf="@+id/buttonDetails"
@@ -128,11 +131,12 @@
                     drawableRes="@{model.countDownIconRes}"
                     android:layout_width="@dimen/value_40dp"
                     android:layout_height="@dimen/value_40dp"
+                    android:layout_marginTop="@dimen/value_32dp"
                     android:padding="@dimen/value_8dp"
                     app:layout_constraintHorizontal_chainStyle="packed"
                     app:layout_constraintLeft_toLeftOf="@+id/remaining_label"
                     app:layout_constraintRight_toLeftOf="@+id/remaining_value"
-                    app:layout_constraintTop_toTopOf="@+id/counter_icon"
+                    app:layout_constraintTop_toBottomOf="@+id/barrier_bottom_logo_date"
                     app:layout_constraintVertical_chainStyle="packed"
                     tools:src="@drawable/ic_time_remaining_ok" />
 
@@ -154,11 +158,12 @@
                     style="@style/contentSR"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="@dimen/value_32dp"
                     android:gravity="center"
                     android:paddingLeft="@dimen/value_16dp"
                     android:paddingRight="@dimen/value_16dp"
                     android:text="@{model.countDownLabelRes}"
+                    android:layout_marginBottom="@dimen/value_32dp"
+                    app:layout_constraintBottom_toTopOf="@+id/buttonDetails"
                     app:layout_constraintLeft_toRightOf="@+id/counter_label"
                     app:layout_constraintRight_toRightOf="parent"
                     app:layout_constraintTop_toBottomOf="@+id/remaining_icon" />
@@ -189,20 +194,6 @@
                 android:paddingLeft="@dimen/value_16dp"
                 android:paddingRight="@dimen/value_16dp"
                 android:text="@string/stickers_item_action_shop" />
-
-            <TextView
-                style="?attr/textAppearanceBodyMedium"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/stickers_link_height"
-                android:background="?attr/selectableItemBackground"
-                android:drawableStart="@drawable/ic_gift_16dp"
-                android:drawablePadding="@dimen/value_16dp"
-                android:gravity="center_vertical"
-                android:onClick="@{model::onClickShare}"
-                android:paddingLeft="@dimen/value_16dp"
-                android:paddingRight="@dimen/value_16dp"
-                android:text="@string/stickers_item_action_share"
-                android:textColor="@{model.isShareActive ? @color/default_text_color : @color/grey400}" />
 
             <TextView
                 style="?attr/textAppearanceBodyMedium"

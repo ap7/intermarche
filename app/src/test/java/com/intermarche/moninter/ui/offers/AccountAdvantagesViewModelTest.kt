@@ -12,7 +12,6 @@ import com.intermarche.moninter.domain.offers.CustomOffer
 import com.intermarche.moninter.domain.offers.CustomOfferResponse
 import com.intermarche.moninter.domain.offers.CustomOffersUseCase
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
-import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
@@ -45,9 +44,6 @@ class AccountAdvantagesViewModelTest {
 
     @Mock
     private lateinit var remoteUsecase: RemoteParamsUseCase
-
-    @Mock
-    private lateinit var stickersUsecase: StickersUseCase
 
     @Mock
     private lateinit var account: Account
@@ -84,7 +80,6 @@ class AccountAdvantagesViewModelTest {
             useCase,
             offersUsecase,
             remoteUsecase,
-            stickersUsecase,
             testDispatcher
         )
         given(offersUsecase.getAccountID()).willReturn(accountId)

@@ -13,6 +13,7 @@ data class StickersOperation(
     val earnEndDate: String,
     val burnEndDate: String,
     val status: Status,
+    val type: Type,
     val earnCountDown: Int,
     val burnCountDown: Int,
     val title: String?,
@@ -28,4 +29,7 @@ data class StickersOperation(
 
     @Keep
     enum class Status { EARN, END_OF_EARN, BURN_ONLY; }
+
+    @Keep
+    enum class Type { DIGITAL, PAPER; }
 }

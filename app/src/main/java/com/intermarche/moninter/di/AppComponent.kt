@@ -155,7 +155,6 @@ import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.splash.BaseAppLauncherActivity
 import com.intermarche.moninter.ui.splash.QueueActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
-import com.intermarche.moninter.ui.stickers.ShareStickersActivity
 import com.intermarche.moninter.ui.stickers.StickersActivity
 import com.intermarche.moninter.ui.store.FilterStoreLocatorFragment
 import com.intermarche.moninter.ui.store.StoreLocatorActivity
@@ -340,7 +339,6 @@ interface AppComponent {
     fun inject(productDetailsFragment: ScanProductDetailsFragment)
     fun inject(scanEmptyFragment: ScanEmptyFragment)
     fun inject(activity: StickersActivity)
-    fun inject(activity: ShareStickersActivity)
     fun inject(activity: AccountConsoMieuxActivity)
     fun inject(activity: LoyaltyAdvantagesActivity)
     fun inject(activity: BilanConsoSavingsActivity)

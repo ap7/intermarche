@@ -13,8 +13,6 @@ import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.offers.CustomOffersUseCase
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
-import com.intermarche.moninter.domain.stickers.StickersOperation
-import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.State
@@ -32,7 +30,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
-import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
@@ -44,11 +41,10 @@ class AccountAdvantagesViewModelFactory(
     private val useCase: AccountAdvantagesUseCase,
     private val customOffersUseCase: CustomOffersUseCase,
     private val remoteParamsUseCase: RemoteParamsUseCase,
-    private val stickersUseCase: StickersUseCase
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return AccountAdvantagesViewModel(
-            useCase, customOffersUseCase, remoteParamsUseCase, stickersUseCase
+            useCase, customOffersUseCase, remoteParamsUseCase
         ) as T
     }
 }
@@ -58,7 +54,6 @@ class AccountAdvantagesViewModel(
     private val useCase: AccountAdvantagesUseCase,
     private val customOffersUseCase: CustomOffersUseCase,
     private val remoteParamsUseCase: RemoteParamsUseCase,
-    private val stickersUseCase: StickersUseCase,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel(),
@@ -115,7 +110,7 @@ class AccountAdvantagesViewModel(
                     listTiles.add(AdvantageTileTypeUI.WinningChallenges)
                 }
                 if (FeatureFlippingConfig.isCardVignettesEnabled()) {
-                    listTiles.add(AdvantageTileTypeUI.Stickers(tilesDataHolder.stickers))
+                    listTiles.add(AdvantageTileTypeUI.Stickers)
                 }
                 if (FeatureFlippingConfig.isCardCommunautesEnabled()) {
                     listTiles.add(AdvantageTileTypeUI.Communities)
@@ -160,9 +155,6 @@ class AccountAdvantagesViewModel(
 
     private fun getLoyaltyRelatedInfos(status: LoyaltyStatus.Card) {
         getLoyaltyInfos(status.account)
-        if (FeatureFlippingConfig.isCardVignettesEnabled()) {
-            getStickers()
-        }
         if (FeatureFlippingConfig.isCardMesOffresPersonnaliseesEnabled()) {
             getCustomOffers(status)
         }
@@ -286,63 +278,6 @@ class AccountAdvantagesViewModel(
             })
     }
 
-    private fun getStickers() {
-        compositeDisposable += stickersUseCase
-            .getOperations()
-            .map {
-                formatStickersData(it)
-            }
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe({
-                tilesDataHolder.stickers = it
-                updateTiles()
-            }, {
-                Timber.e("Error while fetching stickers")
-            })
-    }
-
-    private fun formatStickersData(listStickers: List<StickersOperation>): StickersInfosUIData {
-        var matchingBalance = 0
-        var closestDate: LocalDate? = null
-        var type: StickersOperation.Status = StickersOperation.Status.EARN
-
-        val burnStickers = listStickers.filter {
-            it.status == StickersOperation.Status.BURN_ONLY && it.balance > 0
-        }
-        if (burnStickers.isNotEmpty()) {
-            burnStickers.forEach {
-                val newDate = DateFormatter.parse(it.burnEndDate)
-                if (closestDate?.isBefore(newDate) != false) {
-                    closestDate = newDate
-                    matchingBalance = it.balance
-                }
-            }
-            type = StickersOperation.Status.BURN_ONLY
-        }
-        val earnStickers = listStickers.filter {
-            it.status != StickersOperation.Status.BURN_ONLY
-        }
-        if (earnStickers.isNotEmpty() && burnStickers.isEmpty()) {
-            earnStickers.forEach {
-                val newDate = DateFormatter.parse(it.earnEndDate)
-                if (closestDate?.isBefore(newDate) != false) {
-                    closestDate = newDate
-                }
-            }
-            matchingBalance = earnStickers.size
-        }
-        closestDate?.let {
-            return StickersInfosUIData(
-                nbStickers = matchingBalance,
-                endDateClosestSticker = DateFormatter.format(it),
-                stickerStatus = type
-            )
-        } ?: run {
-            return StickersInfosUIData()
-        }
-    }
-
     override fun onCleared() {
         super.onCleared()
         compositeDisposable.clear()
@@ -361,12 +296,6 @@ data class VoucherInfosUIData(
     val store: String? = null
 )
 
-data class StickersInfosUIData(
-    val nbStickers: Int = 0,
-    val endDateClosestSticker: String = "",
-    val stickerStatus: StickersOperation.Status = StickersOperation.Status.EARN
-)
-
 data class VouchersTileUIData(
     val nbVouchers: Int = 0,
     val endDateClosestVoucher: String = "",
@@ -377,7 +306,7 @@ data class CustomOffersInfosUIData(val nbOffers: Int)
 
 @Suppress("MagicNumber")
 sealed class AdvantageTileTypeUI(val order: Int) {
-    class Stickers(var data: StickersInfosUIData? = null) : AdvantageTileTypeUI(10)
+    object Stickers : AdvantageTileTypeUI(10)
     object WinningChallenges : AdvantageTileTypeUI(1)
     object CommunityBudget : AdvantageTileTypeUI(21)
     object Communities : AdvantageTileTypeUI(20)
@@ -387,7 +316,6 @@ sealed class AdvantageTileTypeUI(val order: Int) {
 }
 
 data class AdvantageTiles(
-    var stickers: StickersInfosUIData? = null,
     var vouchers: VouchersTileUIData? = null,
     var discountCode: VouchersTileUIData? = null,
     var customOffers: CustomOffersInfosUIData? = null

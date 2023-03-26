@@ -22,7 +22,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.stickers.StickersOperation
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
@@ -35,7 +34,7 @@ fun AdvantagesGridTiles(type: AdvantageTileTypeUI, listenerFidelity: (FidelityAc
     when (type) {
         is AdvantageTileTypeUI.Stickers -> {
             AccountAdvantageTile(
-                stickerTile(type),
+                stickerTile(),
                 Modifier.clickable {
                     listenerFidelity.invoke(FidelityActions.StickersLink)
                 }
@@ -92,48 +91,12 @@ fun AdvantagesGridTiles(type: AdvantageTileTypeUI, listenerFidelity: (FidelityAc
 }
 
 @Composable
-private fun stickerTile(
-    type: AdvantageTileTypeUI.Stickers
-): AccountTileData {
-    val nbVouchers = type.data?.nbStickers ?: 0
-    val title = if (nbVouchers > 0) {
-        val stickerTypeTitle = if (type.data?.stickerStatus == StickersOperation.Status.BURN_ONLY) {
-            R.plurals.advantages_tile_sticker_number
-        } else {
-            R.plurals.advantages_tile_sticker_operation
-        }
-        quantityStringResource(
-            stickerTypeTitle,
-            nbVouchers,
-            nbVouchers
-        )
-    } else stringResource(id = R.string.advantages_tile_sticker_none)
-    return type.data?.let {
-        val subTitle = if (it.endDateClosestSticker.isNotBlank()) {
-            val subTitleId = if (it.stickerStatus == StickersOperation.Status.BURN_ONLY) {
-                R.string.advantages_generic_use_before_subtitle
-            } else {
-                R.string.advantages_generic_earn_before_subtitle
-            }
-            stringResource(
-                id = subTitleId,
-                it.endDateClosestSticker
-            )
-        } else {
-            ""
-        }
-        AccountTileData(
-            title,
-            subTitle,
-            R.drawable.ic_tile_stickers
-        )
-    } ?: run {
-        AccountTileData(
-            title,
-            "",
-            R.drawable.ic_tile_stickers
-        )
-    }
+private fun stickerTile(): AccountTileData {
+    return AccountTileData(
+        stringResource(id = R.string.advantages_tile_sticker_none),
+        "",
+        R.drawable.ic_tile_stickers
+    )
 }
 
 @Composable

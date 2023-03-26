@@ -37,6 +37,7 @@ object Data {
         earnEndDate = "31/03/2021",
         burnEndDate = "01/04/2021",
         status = Status.EARN,
+        type = StickersOperation.Type.PAPER,
         earnCountDown = 43,
         burnCountDown = 44,
         title = "Pour faire de bons plats, collectionnez de bons plats.",

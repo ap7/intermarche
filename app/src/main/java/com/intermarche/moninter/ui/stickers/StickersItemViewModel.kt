@@ -33,6 +33,8 @@ class StickersItemViewModel(
     val countLabelRes = if (model.balance <= 1) R.string.stickers_item_counter_label_one
     else R.string.stickers_item_counter_label
 
+    val digital = model.type == StickersOperation.Type.DIGITAL
+
     val countDownIconRes = when (model.status) {
         EARN -> drawable.ic_time_remaining_ok
         END_OF_EARN -> drawable.ic_time_remaining_warning

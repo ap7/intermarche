@@ -629,10 +629,6 @@
         <item quantity="one">%d operação de selos</item>
         <item quantity="other">%d operações de selos</item>
     </plurals>
-    <plurals name="advantages_tile_sticker_number">
-        <item quantity="one">%d selo</item>
-        <item quantity="other">%d selos</item>
-    </plurals>
     <string name="advantages_generic_earn_before_subtitle">A acumular até %s</string>
     <string name="advantages_generic_use_before_subtitle">A utilizar até %s</string>
     <string name="advantages_tile_voucher_none">Os meus vales de compras</string>
@@ -2769,24 +2765,7 @@
     <string name="stickers_item_action_modalities">Ver as modalidades da operação</string>
 
     <string name="stickers_item_share_no_stickers">Não tem selos? Pode acumular selos com as suas compras!</string>
-    <string name="stickers_share_title">Oferecer os meus selos</string>
-    <string name="stickers_share_intro">Introduza o número do cartão de fidelidade do beneficiário e, em seguida, indique o número de selos que lhe pretende enviar (até ao limite do seu saldo).</string>
     <string name="stickers_share_fid_hint">Número do cartão de fidelidade</string>
-    <string name="stickers_share_quantity_hint">Número de selos</string>
-    <string name="stickers_share_consent_label">Tenho a autorização do beneficiário para utilizar o número do seu cartão de fidelidade para que o Intermarché lhe transfira os meus selos.</string>
-    <string name="stickers_share_scan_recipient_card">Digitalizar o cartão do beneficiário</string>
-    <string name="stickers_share_cta">Validar</string>
-    <string name="stickers_share_done">Os seus selos vão fazer alguém feliz! A transferência de %s selos para o saldo do beneficiário foi efetuada com sucesso.</string>
-    <string name="stickers_share_done_one">Os seus selos vão fazer alguém feliz! A transferência de um selo para o saldo do beneficiário foi efetuada com sucesso.</string>
-
-    <string name="stickers_share_error_send">Houve um problema na transferência dos seus selos.\nEstamos a trabalhar para resolver a situação. Não hesite em tentar novamente mais tarde.</string>
-    <string name="stickers_share_error_card_format">Introduza os 19 algarismos do cartão de fidelidade do beneficiário.</string>
-    <string name="stickers_share_error_card_unknown">O cartão %s não é válido.</string>
-    <string name="stickers_share_error_card_invalid">O cartão %s não está ativo. Peça ao beneficiário para o ativar no website ou em loja.</string>
-    <string name="stickers_share_error_card_recipient_is_sender">O número do cartão de fidelidade que introduziu não pode ser o do seu próprio cartão de fidelidade.</string>
-    <string name="stickers_share_error_quantity_format">O montante deve ser um número inteiro e não pode ultrapassar 999.</string>
-    <string name="stickers_share_error_quantity_zero">Coloque um número de selos superior a 0.</string>
-    <string name="stickers_share_error_quantity_exceeded">O número de selos que pretende partilhar é superior ao seu saldo.</string>
 
     <string name="stickers_highlights_balance">Aproveite! Pode utilizar os seus selos digitais na loja para levantar o produto colecionável.</string>
     <string name="stickers_highlights_balance_nopilot">Onde pode beneficiar? Apenas é possível utilizar o saldo de selos nas lojas que disponibilizam os selos digitais. A loja à qual está associado atualmente ainda não disponibiliza este serviço. Mas está para breve, basta um pouco de paciência.</string>

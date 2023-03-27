@@ -49,7 +49,7 @@
 .rules_pt_auto:
   rules:
     - if: &condition_pt_auto
-            $PIPELINE_TYPE == "PT_AUTO"
+            ($CI_COMMIT_BRANCH == "develop" && $CI_COMMIT_MESSAGE =~ /^pt.*/) || ($PIPELINE_TYPE=="PT_AUTO")
 
 .rules_pt_rc:
   rules:

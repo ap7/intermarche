@@ -2,7 +2,6 @@ build_pt_auto:
   stage: build
   extends:
     - .rules_pt_auto
-    - .rules_pt_nightly_build
     - .artifacts_assemble
     - .build_cache_pull
     - .rules_tags_large
@@ -15,7 +14,7 @@ appdistrib_pt_auto:
     - .rules_pt_auto
     - .rules_tags_small
   script:
-    - ./gradlew appDistributionUploadPtAuto --serviceCredentialsFile=app/dev-pt.json --groups=team-mobile,portugal --appId=1:697324716954:android:4988193052606d10777023
+    - ./gradlew appDistributionUploadPtAuto --serviceCredentialsFile=app/dev-pt.json --groups=portugal-interne --appId=1:697324716954:android:4988193052606d10777023
 
 build_pt_rc:
   stage: build

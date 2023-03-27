@@ -3,7 +3,9 @@ package com.intermarche.moninter.ui.shared.views.form
 import androidx.annotation.StringRes
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account.Country
+import com.intermarche.moninter.domain.account.defaultCountry
 import com.intermarche.moninter.domain.account.isMobilePhone
+import com.intermarche.moninter.tools.AppVariantConfig
 import com.intermarche.moninter.utils.Either
 import com.intermarche.moninter.utils.android.isEmailValid
 import com.intermarche.moninter.utils.isOk
@@ -12,7 +14,7 @@ import java.util.regex.Pattern
 sealed class Field<T> {
 
     companion object {
-        private const val allowedChars = "[a-zA-Z0-9àâéèêôùûçÀÂÉÈÔÙÛÇ' \u00a0-]"
+        private const val allowedChars = "[a-zA-Z0-9áàâãéèêôùûçìíÁÃÀÂÉÈÔÙÛÇ' \u00a0-]"
         const val emailValidatorPattern =
             "(?:[a-z0-9!#\$%&'*+/=?^_`{|}~-]+(?:\\.[a-z0-9!#\$%&'*+/=?^_`{|}~-]+)*|\"(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21\\x23-\\x5b\\x5d-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])*\")@(?:(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?|\\[(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?|[a-z0-9-]*[a-z0-9]:(?:[\\x01-\\x08\\x0b\\x0c\\x0e-\\x1f\\x21-\\x5a\\x53-\\x7f]|\\\\[\\x01-\\x09\\x0b\\x0c\\x0e-\\x7f])+)\\])"
     }
@@ -199,6 +201,38 @@ sealed class Field<T> {
             }
         }
     }
+    class Company
+
+    @Suppress("MagicNumber")
+    class NifField(private val isPro: (() -> Boolean)) : Field<String>() {
+        override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
+            return validateRequired(value, required) {
+                if (Pattern.matches("\\d{9}", it)) {
+                    val startDigitPossible = if (isPro()) {
+                        listOf("5", "6", "8", "9")
+                    } else {
+                        listOf("1", "2")
+                    }
+                    if (it[0].toString() in startDigitPossible) {
+                        val sum = it.subSequence(0, 7).mapIndexed { index, c ->
+                            c.toString().toInt() * (9 - index)
+                        }.sum()
+                        val module = sum % 11
+                        val checkDigit = if (module < 2) 0 else 11 - module
+                        if (checkDigit == it[8].toString().toInt()) {
+                            Either.OK
+                        } else {
+                            Either(false, R.string.sigunp_error_nif_not_valide)
+                        }
+                    } else {
+                        Either(false, R.string.sigunp_error_nif_not_valide)
+                    }
+                } else {
+                    Either(false, R.string.signup_error_company_id)
+                }
+            }
+        }
+    }
 
     object AddressField : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
@@ -291,12 +325,28 @@ sealed class Field<T> {
     class PostCodeField(private val getCountry: () -> Country?) : Field<String>() {
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
-                if (getCountry()?.code == Country.FRANCE_CODE && !Pattern.matches("\\d{5}", it)) {
-                    Either(false, R.string.signup_error_postcode_french)
-                } else if (!Pattern.matches("\\p{Alnum}{1,10}", it)) {
-                    Either(false, R.string.signup_error_postcode_international)
-                } else {
-                    Either.OK
+                when (getCountry()?.code) {
+                    defaultCountry.code -> {
+                        if (!Pattern.matches(
+                                AppVariantConfig.defaultPostalCode,
+                                it
+                            )
+                        ) {
+                            Either(false, R.string.signup_error_postcode_default_country)
+                        } else {
+                            Either.OK
+                        }
+                    }
+                    null -> {
+                        Either(false, R.string.signup_error_field_required)
+                    }
+                    else -> {
+                        if (!Pattern.matches("\\p{Alnum}{1,10}", it)) {
+                            Either(false, R.string.signup_error_postcode_international)
+                        } else {
+                            Either.OK
+                        }
+                    }
                 }
             }
         }
@@ -312,6 +362,15 @@ sealed class Field<T> {
                 value != true || getPhone()?.isMobilePhone(getCountry()) == true -> Either.OK
                 else -> Either(false, R.string.signup_error_optin_sms)
             }
+        }
+    }
+
+    object MailOptinField : Field<Boolean?>() {
+        override fun validate(value: Boolean?, required: Boolean): Either<Boolean, Int> {
+            return if (value == null) Either(
+                false,
+                R.string.signup_error_field_required
+            ) else Either.OK
         }
     }
 

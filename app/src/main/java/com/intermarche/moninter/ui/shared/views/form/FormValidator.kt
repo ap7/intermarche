@@ -4,7 +4,7 @@ import android.view.View
 import android.view.ViewGroup
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
-import com.intermarche.moninter.utils.forEachChild
+import com.intermarche.moninter.utils.children
 
 class FormValidator {
 
@@ -12,7 +12,7 @@ class FormValidator {
 
     fun validateForm(): Boolean {
         var fieldInError: View? = null
-        fields.filter { it.view.isEnabled }
+        fields.filter { it.view.isEnabled && it.view.visibility == View.VISIBLE }
             .forEach { field ->
                 if (!validateField(field) && fieldInError == null) {
                     if (field.hasFocus()) field.view.clearFocus()
@@ -43,7 +43,7 @@ class FormValidator {
         view: ViewGroup,
         acc: MutableList<FormInputValidator> = mutableListOf()
     ): MutableList<FormInputValidator> {
-        view.forEachChild { childView ->
+        view.children.filter { it.visibility == View.VISIBLE }.forEach { childView ->
             when (childView) {
                 is FormTextInputLayout -> {
                     acc.add(childView)

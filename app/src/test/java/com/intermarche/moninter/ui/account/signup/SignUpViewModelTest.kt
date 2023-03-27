@@ -117,6 +117,7 @@ class SignUpViewModelTest {
     }
 
     @Test
+    @Suppress("MaxLineLength")
     fun should_fail_if_account_is_inactive() = runTest(testDispatcher) {
         given(
             mockedAccountService.validateCredentials(

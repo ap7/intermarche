@@ -145,12 +145,11 @@
 
                 <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                     android:id="@+id/signup_pro_textinput_company_id"
-                    fieldValidator="@{model.form.nineNumbersValidator}"
+                    fieldValidator="@{model.form.companyIdType.field}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/form_field_vertical_margin"
                     android:imeOptions="actionNext"
-
                     app:isRequired="true">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -187,10 +186,10 @@
                         android:importantForAutofill="auto"
                         android:inputType="textPostalAddress"
                         android:lineSpacingMultiplier="1.31"
+                        android:maxLines="1"
                         android:minHeight="@dimen/value_48dp"
                         android:paddingStart="@dimen/value_12dp"
-                        android:paddingEnd="@dimen/value_12dp"
-                        android:maxLines="1" />
+                        android:paddingEnd="@dimen/value_12dp" />
 
                 </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
@@ -254,7 +253,7 @@
                         android:hint="@string/signup_pro_field_postcode"
                         android:imeOptions="actionNext"
                         android:importantForAutofill="auto"
-                        android:inputType="number"
+                        android:inputType="phone"
                         android:lineSpacingMultiplier="1.31"
                         android:maxLines="1"
                         android:text="@={model.form.postCode}" />
@@ -312,7 +311,6 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/form_field_vertical_margin"
-
                     app:isRequired="true">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -328,6 +326,28 @@
                         android:lineSpacingMultiplier="1.31"
                         android:maxLines="1"
                         android:text="@={model.form.phone}" />
+
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+                    android:id="@+id/signup_pro_textinput_nif"
+                    visible="@{model.form.nifVisible}"
+                    fieldValidator="@{model.form.nifValidator}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/form_field_vertical_margin"
+                    app:isRequired="true">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        style="@style/AppTheme.TextAppearance.EditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="@string/full_form_field_nif"
+                        android:inputType="number"
+                        android:importantForAutofill="no"
+                        android:lineSpacingMultiplier="1.31"
+                        android:text="@={model.form.nif}"
+                        android:maxLines="1" />
 
                 </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
 
@@ -390,6 +410,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/value_24dp"
+                    visible="@{model.form.partnerOptinsVisibility}"
                     android:layout_marginBottom="@dimen/value_16dp"
                     android:onClick="@{() -> model.onPartnersLinkClicked()}" />
 
@@ -397,16 +418,30 @@
                     style="@style/AppTheme.BooleanRadioGroup"
                     value="@={model.form.optinEmailPartner}"
                     android:layout_width="match_parent"
+                    visible="@{model.form.partnerOptinsVisibility}"
                     android:layout_height="wrap_content"
                     app:gaName="@string/interaction_consentement_email_partenaires"
                     app:label="@string/full_form_optin_email"
                     app:noId="@id/full_form_optin_email_partner_no"
                     app:yesId="@id/full_form_optin_email_partner_yes" />
 
+                <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+                    android:id="@+id/full_form_optin_mail_partner"
+                    style="@style/AppTheme.BooleanRadioGroup"
+                    fieldValidator="@{model.form.optinMailValidator}"
+                    visible="@{model.form.optinMailVisibility}"
+                    value="@={model.form.optinMail}"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:label="@string/full_form_optin_mail"
+                    app:noId="@id/full_form_optin_mail_no"
+                    app:yesId="@id/full_form_optin_mail_yes" />
+
 
                 <com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
                     style="@style/AppTheme.BooleanRadioGroup"
                     fieldValidator="@{model.form.optinSmsValidator}"
+                    visible="@{model.form.partnerOptinsVisibility}"
                     value="@={model.form.optinSmsPartner}"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

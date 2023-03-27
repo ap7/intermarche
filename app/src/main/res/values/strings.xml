@@ -1400,9 +1400,10 @@
     <string name="signup_error_optin_sms">Entrez un numéro de téléphone mobile valide</string>
     <string name="signup_error_password_too_long">64 caractères maximum</string>
     <string name="signup_error_password_too_short">8 caractères minimum</string>
-    <string name="signup_error_postcode_french">5 chiffres</string>
+    <string name="signup_error_postcode_default_country">5 chiffres</string>
     <string name="signup_error_postcode_international">10 chiffres</string>
     <string name="signup_error_company_id">9 chiffres</string>
+    <string name="sigunp_error_nif_not_valide">Nif non valide</string>
     <string name="signup_error_sublocality">38 caractères maximum</string>
     <string name="signup_identity_form_part_title">PARTICULIER</string>
     <string name="signup_identity_form_pro_title">PROFESSIONNEL</string>

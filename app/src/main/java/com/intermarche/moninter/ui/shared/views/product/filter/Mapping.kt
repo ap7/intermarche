@@ -1,9 +1,9 @@
 package com.intermarche.moninter.ui.shared.views.product.filter
 
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.product.search.FilterType
+import com.intermarche.moninter.tools.AppVariantConfig
 import proguard.annotation.Keep
 
 enum class SortCriteria { NONE, PRICE, ALL }
@@ -15,13 +15,13 @@ sealed class Mode(
 ) {
     @Keep
     object Search : Mode(
-        showItmOnlyProductFilter = BuildConfig.FLAVOR == "fr",
+        showItmOnlyProductFilter = AppVariantConfig.isMkpEnabled,
         sortCriteria = SortCriteria.ALL
     )
 
     @Keep
     data class Category(
-        override val showItmOnlyProductFilter: Boolean = BuildConfig.FLAVOR == "fr",
+        override val showItmOnlyProductFilter: Boolean = AppVariantConfig.isMkpEnabled,
         override val sortCriteria: SortCriteria = SortCriteria.ALL
     ) : Mode(showItmOnlyProductFilter, SortCriteria.ALL)
 

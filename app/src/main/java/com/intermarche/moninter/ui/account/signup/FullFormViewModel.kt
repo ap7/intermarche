@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.account.EmailDomainNotAcceptedException
 import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Completable
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -123,6 +124,9 @@ abstract class FullFormViewModel(
                 smsPartner = form.optinSmsPartner ?: false
                 emailItm = form.optinEmailItm
                 smsItm = form.optinSmsItm
+                if (FeatureFlippingConfig.isOptinPostalAddressEnabled()) {
+                    mail = form.optinMail
+                }
             }
             optouts {
                 // If checked then optout -> false otherwise it's true (in reverse)

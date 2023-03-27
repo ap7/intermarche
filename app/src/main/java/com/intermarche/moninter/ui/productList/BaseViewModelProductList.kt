@@ -5,7 +5,6 @@ import androidx.annotation.WorkerThread
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.product.ProductListResult
@@ -31,6 +30,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.RequestState
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.tools.AppVariantConfig
 import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.consent.Vendors
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -404,7 +404,8 @@ open class BaseViewModelProductList(
 
     @WorkerThread
     fun getOnlyItmProductOptin() =
-        modeFilter.showItmOnlyProductFilter && localPreferences.getOnlyItmProductOptin() && BuildConfig.FLAVOR == "fr"
+        modeFilter.showItmOnlyProductFilter && localPreferences.getOnlyItmProductOptin() &&
+            AppVariantConfig.isMkpEnabled
 
     @WorkerThread
     fun saveOnlyItmProductOptin(optin: Boolean) = localPreferences.saveOnlyItmProductOptin(optin)

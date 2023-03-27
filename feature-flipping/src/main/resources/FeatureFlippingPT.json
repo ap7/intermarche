@@ -450,6 +450,10 @@
       "id": "validation_mail",
       "name": "validation mail api (portugal off)",
       "isEnabled": false
+    },{
+      "id": "optin_postal_address",
+      "name" : "optin courriel creation de compte (France off/ pt on)",
+      "isEnabled": true
     },
     {
       "id": "splited_univers",

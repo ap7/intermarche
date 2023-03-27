@@ -9,6 +9,7 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.id
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.tools.AppVariantConfig
 import com.intermarche.moninter.ui.utils.databinding.showMoreMenu
 
 class TermsOfServiceViewModel(
@@ -70,7 +71,7 @@ class TermsOfServiceViewModel(
 
     fun onMoreMenuClicked(view: View) {
         view.showMoreMenu(
-            if (BuildConfig.FLAVOR == "fr")
+            if (AppVariantConfig.isMkpEnabled)
                 R.menu.cgv_more_menu else R.menu.cgv_itm_only_more_menu
         ) { itemId ->
             when (itemId) {

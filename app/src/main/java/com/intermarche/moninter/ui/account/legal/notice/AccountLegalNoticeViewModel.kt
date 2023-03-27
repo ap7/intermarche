@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.tools.AppVariantConfig
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.legal.notice.ui.LegalNoticeItem
 import com.intermarche.moninter.ui.account.legal.notice.ui.LegalNoticeMapper
@@ -39,7 +40,7 @@ class AccountLegalNoticeViewModel(
                 .await().takeIf { it.isNotBlank() }
             val itmCgvUrl = "${BuildConfig.TOS_BASE_URL}/$storeId"
             _uiState.value =
-                mapper.map(itmCgvUrl, if (BuildConfig.FLAVOR == "fr") marketPlaceCguUrl else null)
+                mapper.map(itmCgvUrl, if (AppVariantConfig.isMkpEnabled) marketPlaceCguUrl else null)
                     .toState()
         }
     }

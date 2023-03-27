@@ -2,12 +2,16 @@ package com.intermarche.moninter.ui.account.signup
 
 import androidx.databinding.BaseObservable
 import androidx.databinding.Bindable
+import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.Account.Gender
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.tools.AppVariantConfig
+import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
 import com.intermarche.moninter.ui.shared.views.form.Field.CityField
 import com.intermarche.moninter.ui.shared.views.form.Field.CompanyNameField
@@ -47,6 +51,13 @@ class FullFormModel(
     val selectableCountries = countries.map { it to it.label }
     val maxBirthDate = legalSubscriptionBirthDate
 
+    val companyIdType: CompanyIdType = AppVariantConfig.companyIdType
+    val nifVisible: ObservableBoolean = ObservableBoolean(AppVariantConfig.isNifVisible)
+
+    val partnerOptinsVisibility: Boolean = AppVariantConfig.isOptinPartenerVisible
+    val optinMailVisibility: ObservableBoolean =
+        ObservableBoolean(FeatureFlippingConfig.isOptinPostalAddressEnabled())
+
     @Bindable
     var isPro: Boolean = false
         set(value) {
@@ -61,7 +72,7 @@ class FullFormModel(
     @get:Bindable
     var companyId: String? by bindable(null, BR.companyId)
 
-    val nineNumbersValidator = NineNumbersField
+    val nifValidator = Field.NifField { isPro }
 
     @get:Bindable
     var storeId: String? by bindable(null, BR.storeId)
@@ -151,9 +162,10 @@ class FullFormModel(
     var optinSms: Boolean? by bindable(null, BR.optinSms)
 
     val optinSmsValidator = SmsOptinField({ country }, { phone })
+    val optinMailValidator = Field.MailOptinField
 
     @get:Bindable
-    var optinMail: Boolean? by bindable(true, BR.optinMail)
+    var optinMail: Boolean? by bindable(null, BR.optinMail)
 
     @get:Bindable
     var optinShareDetails: Boolean? by bindable(false, BR.optinShareDetails)
@@ -191,4 +203,8 @@ class FullFormModel(
         gendersLabelsObservable.set(getGendersLabels())
         countriesNameObservable.set(getCountriesNames())
     }
+}
+
+enum class CompanyIdType(val field: Field<String>) {
+    SIREN(NineNumbersField), NIF(Field.NifField { true })
 }

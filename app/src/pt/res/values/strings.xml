@@ -1234,9 +1234,10 @@
     <string name="signup_error_optin_sms">Introduza um número de telemóvel válido</string>
     <string name="signup_error_password_too_long">64 carateres no máximo</string>
     <string name="signup_error_password_too_short">8 carateres no mínimo</string>
-    <string name="signup_error_postcode_french">5 algarismos</string>
+    <string name="signup_error_postcode_default_country">Introduza um código postal com o formato 0000–000</string>
     <string name="signup_error_postcode_international">10 algarismos</string>
     <string name="signup_error_company_id">9 algarismos</string>
+    <string name="sigunp_error_nif_not_valide">Número de NIF não é válido</string>
     <string name="signup_error_sublocality">38 carateres no máximo</string>
     <string name="signup_identity_form_part_title">PARTICULAR</string>
     <string name="signup_identity_form_pro_title">PROFISSIONAL</string>

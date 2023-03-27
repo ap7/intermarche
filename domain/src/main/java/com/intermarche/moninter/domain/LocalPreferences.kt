@@ -2,7 +2,6 @@ package com.intermarche.moninter.domain
 
 import com.intermarche.moninter.domain.feedback.FeedbackType
 import com.intermarche.moninter.domain.gasstation.GasPrice
-import com.intermarche.moninter.domain.home.KeyHomeItems
 
 interface LocalPreferences {
     fun hasAccessToStore(storeId: String): Boolean
@@ -12,11 +11,6 @@ interface LocalPreferences {
     fun saveTimeStartTunnel(startTime: Long)
     fun getTimeStartTunnel(): Long
     fun removeTimeStartTunnel()
-    fun updateHomeCustomisationPreferences(key: KeyHomeItems)
-    fun initHomeCustomisationPreferences()
-    fun reorderHomeCustomisationreferences()
-    fun rearrangeHomeCustomisationPreferences(keys: List<KeyHomeItems>)
-
     fun requestLSCardUpdate()
     fun isLSUpdateRequested(): Boolean
     fun removeLsUpdateRequest()

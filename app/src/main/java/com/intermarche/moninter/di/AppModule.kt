@@ -237,7 +237,6 @@ import com.intermarche.moninter.ui.favourite.memo.search.MemoSearchListViewModel
 import com.intermarche.moninter.ui.favourite.memo.search.MemoSearchViewModelFactory
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
 import com.intermarche.moninter.ui.home.HomeViewModel
-import com.intermarche.moninter.ui.home.v2.HomeCustomisationViewModelFactory
 import com.intermarche.moninter.ui.mkp.sellerinfo.MkpSellerEvaluationListViewModelFactoryBuilder
 import com.intermarche.moninter.ui.mkp.selleroffer.products.MkpSellerListProductViewModelFactory
 import com.intermarche.moninter.ui.mobileLanding.MobileLandingViewModelFactory
@@ -1650,11 +1649,6 @@ class AppModule(private val application: Application) {
             abTest = abTest,
             consentManager = consentManager
         )
-    }
-
-    @Provides
-    fun provideHomeCustomisationViewModelFactory(localPreferences: LocalPreferences): HomeCustomisationViewModelFactory {
-        return HomeCustomisationViewModelFactory(localPreferences)
     }
 
     @Provides

@@ -6,16 +6,13 @@ import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.feedback.FeedbackType
 import com.intermarche.moninter.domain.gasstation.GasPrice
-import com.intermarche.moninter.domain.home.HomeCustomisation
-import com.intermarche.moninter.domain.home.KeyHomeItems
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 
 class IntermarcheLocalPreferences(
     private val preferencesStorage: PreferencesStorage,
     val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
-) :
-    LocalPreferences {
+) : LocalPreferences {
 
     companion object {
         private const val ONBOARDING_KEY = "should_display_onboarding"
@@ -24,8 +21,6 @@ class IntermarcheLocalPreferences(
         private const val USER_PRIVATE_STORES = "user_private_stores"
         private const val USER_BETA_QUESTIONS_ANSWERED = "user_beta_questions_answered"
         private const val START_TIME_TUNNEL = "start_time_tunnel"
-        private const val VERSION_HOME_CUSTOMISATION_KEY = "is_home_customisation_init"
-        private const val VERSION_HOME_CUSTOMISATION = 1
         private const val LS_CARD_ACTIVATION_DATE_KEY = "ls_card_activation_date_key"
         private const val DELIVERY_MESSAGE_ACCEPTED = "delivery_message_accepted"
         private const val USE_OWN_BAGS = "use_own_bags"
@@ -127,41 +122,6 @@ class IntermarcheLocalPreferences(
         }
     }
 
-    override fun updateHomeCustomisationPreferences(key: KeyHomeItems) {
-        if (preferencesStorage.contains(key.name)) {
-            preferencesStorage.remove(key.name)
-        } else {
-            preferencesStorage.save(key.name, 1)
-        }
-    }
-
-    override fun initHomeCustomisationPreferences() {
-        val currentVersion = preferencesStorage.getLong(VERSION_HOME_CUSTOMISATION_KEY)
-        if (currentVersion != VERSION_HOME_CUSTOMISATION.toLong()) {
-            val newVersion = 1L
-            HomeCustomisation.items.forEach {
-                preferencesStorage.remove(it.name)
-                preferencesStorage.save(it.name, 1)
-            }
-            preferencesStorage.save(VERSION_HOME_CUSTOMISATION_KEY, newVersion)
-        }
-    }
-
-    override fun reorderHomeCustomisationreferences() {
-        HomeCustomisation.items.forEach {
-            preferencesStorage.remove(it.name)
-        }
-        preferencesStorage.save(VERSION_HOME_CUSTOMISATION_KEY, 0)
-        initHomeCustomisationPreferences()
-    }
-
-    override fun rearrangeHomeCustomisationPreferences(keys: List<KeyHomeItems>) {
-        keys.forEach {
-            preferencesStorage.remove(it.name)
-            preferencesStorage.save(it.name, 1)
-        }
-    }
-
     override fun requestLSCardUpdate() {
         synchronized(this) {
             preferencesStorage.save(LS_CARD_ACTIVATION_DATE_KEY, System.currentTimeMillis())
@@ -214,12 +174,13 @@ class IntermarcheLocalPreferences(
 
     override fun getGasPricesOrder(): List<GasPrice.Type> {
         synchronized(this) {
-            val json = preferencesStorage.get(GAS_PRICES_ORDER)
-            return try {
-                Gson().fromJson(json, object : TypeToken<List<GasPrice.Type>>() {}.type)
-            } catch (e: Exception) {
-                emptyList()
-            }
+            return kotlin.runCatching {
+                val json = preferencesStorage.get(GAS_PRICES_ORDER)
+                val typeToken = object : TypeToken<List<GasPrice.Type>>() {}
+                val parsedGasPrice: List<GasPrice.Type>? = Gson().fromJson(json, typeToken.type)
+
+                parsedGasPrice ?: emptyList()
+            }.getOrDefault(emptyList())
         }
     }
 
@@ -246,9 +207,6 @@ class IntermarcheLocalPreferences(
             preferencesStorage.remove(GAS_PRICES_ORDER)
             preferencesStorage.remove(USE_OWN_BAGS)
             preferencesStorage.remove(NUMBER_OF_TIME_SNACK_BAR_SUBSTITUTION_SHOWED)
-            HomeCustomisation.items.forEach {
-                preferencesStorage.remove(it.name)
-            }
         }
     }
 

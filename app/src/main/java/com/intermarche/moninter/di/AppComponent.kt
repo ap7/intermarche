@@ -107,7 +107,6 @@ import com.intermarche.moninter.ui.favourite.memo.search.MemoSearchFragment
 import com.intermarche.moninter.ui.feedback.FeedbackActivity
 import com.intermarche.moninter.ui.galleries.GalleriesActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
-import com.intermarche.moninter.ui.home.v2.HomeCustomisationActivity
 import com.intermarche.moninter.ui.mkp.sellerinfo.MkpSellerEvaluationsListActivity
 import com.intermarche.moninter.ui.mkp.sellerinfo.MkpSellerInfoActivity
 import com.intermarche.moninter.ui.mkp.selleroffer.MkpSellerOfferActivity
@@ -291,7 +290,6 @@ interface AppComponent {
     fun inject(fragment: InterMarcheOrderListFragment)
 
     fun inject(activity: AccountOrdersListActivity)
-    fun inject(activity: HomeCustomisationActivity)
     fun inject(activity: SignOutActivity)
     fun inject(gaClickListener: GaClickListener)
     fun inject(activity: AccountCredentialsSuccessActivity)

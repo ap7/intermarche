@@ -2322,12 +2322,8 @@
     <string name="home_customisation_section_disabled">Esta informação não é aplicável</string>
     <string name="rayon_title">As nossas secções</string>
     <string name="commande_title">As nossas secções</string>
-    <string name="customisation_welcome_title">Uma página inicial ao seu gosto.</string>
-    <string name="customisation_welcome_description">Escolha a ordem pela qual pretende que as informações sejam apresentadas na sua página inicial.</string>
     <string name="benifets_two_cart">de poupança</string>
     <string name="show_hide_label">Mostrar/Ocultar</string>
-    <string name="move_label">Deslocar</string>
-    <string name="init_params_custom_home">Repor os parâmetros</string>
 
     <string name="delete_shipping_adress">Eliminar esta morada</string>
     <string name="product_replacement_label">Substituir um produto</string>

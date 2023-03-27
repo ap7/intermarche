@@ -4,11 +4,10 @@ import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.home.KeyHomeItems
-import com.intermarche.moninter.domain.home.KeyHomeItems.GALLERIES
 import com.intermarche.moninter.domain.store.shop.HomeGalleries
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ui.home.HomeItemViewModel
+import com.intermarche.moninter.ui.home.HomeItemViewModel.HomeItems
 import com.intermarche.moninter.ui.home.v2.BaseHomeSliderViewModel
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -17,7 +16,7 @@ import timber.log.Timber
 
 class HomeGalleryViewModel(
     override val variable: Int = BR.model,
-    override val keyCustomisation: KeyHomeItems = GALLERIES
+    override val key: HomeItems = HomeItems.Gallerie
 ) : BaseHomeSliderViewModel(
     title = R.string.home_gallerys_title
 ),
@@ -30,9 +29,9 @@ class HomeGalleryViewModel(
 
     fun setGalleries(galleries: List<HomeShop>?) {
         models.clear()
-        galleries?.let {
+        galleries?.let { galleryList ->
             models.addAll(
-                galleries.map {
+                galleryList.map {
                     HomeShopItemViewHolder(
                         it.title,
                         it.images.mainImageUrl,
@@ -42,7 +41,7 @@ class HomeGalleryViewModel(
                     )
                 }
             )
-            onHomeGalleryLoaded.value = galleries
+            onHomeGalleryLoaded.value = galleryList
         }
     }
 

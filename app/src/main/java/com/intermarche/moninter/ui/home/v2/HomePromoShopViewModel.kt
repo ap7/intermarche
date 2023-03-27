@@ -10,9 +10,9 @@ import com.intermarche.moninter.BR
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
-import com.intermarche.moninter.domain.home.KeyHomeItems
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.ui.home.HomeItemViewModel
+import com.intermarche.moninter.ui.home.HomeItemViewModel.HomeItems
 import com.intermarche.moninter.ui.home.view.HomeShopItemViewHolder
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
@@ -31,7 +31,7 @@ abstract class BaseHomeSliderViewModel(
 }
 
 class HomePromoShopsViewModel(
-    override val keyCustomisation: KeyHomeItems = KeyHomeItems.PROMO_SHOPS,
+    override val key: HomeItems = HomeItems.PromoShops,
     val onShopRedirection: (HomeShop) -> Unit,
     val onProspectusRedirection: () -> Unit
 ) : HomeItemViewModel,

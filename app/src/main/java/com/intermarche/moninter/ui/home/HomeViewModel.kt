@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.home
 
 import android.net.Uri
+import androidx.annotation.Keep
 import androidx.annotation.StringRes
 import androidx.databinding.ObservableArrayList
 import androidx.lifecycle.DefaultLifecycleObserver
@@ -25,9 +26,6 @@ import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
-import com.intermarche.moninter.domain.home.HomeCustomisation
-import com.intermarche.moninter.domain.home.KeyHomeItems
-import com.intermarche.moninter.domain.home.KeyHomeItems.SHOPANIMATION
 import com.intermarche.moninter.domain.home.TGTGLink
 import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.incidents.Incident
@@ -183,6 +181,7 @@ class HomeViewModel(
     private val consentManager: ConsentManager,
     val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
     val calendar: Calendar = Calendar.getInstance(),
+    val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
     DefaultLifecycleObserver,
     ProductRegularListener {
@@ -214,7 +213,6 @@ class HomeViewModel(
 
     val isAlcoholVisible: Boolean = BuildConfig.FLAVOR == "fr"
 
-    var isRearranging = false
     var quadriptiqueViewModel: QuadriptiqueViewModel? = null
     val onProspectusItemTitleClicked: LiveEvent<Unit> = LiveEvent()
     private val _homePromotionSliderState: MutableStateFlow<HomePromotionSliderState> =
@@ -296,38 +294,29 @@ class HomeViewModel(
                 }
             }, {
             })
-        observeHomeCustomisation()
+        addBaseHomeBlocs()
     }
 
-    private fun observeHomeCustomisation() {
-        disposables += HomeCustomisation.onChange
-            .map {
-                val localViewItems = mutableListOf(
-                    gasPricesViewModel,
-                    homePromoShopsViewModel,
-                    homeGalleries
-                )
-                val ordinateItems = mutableListOf<AutobindedViewModel>()
-
-                HomeCustomisation.items.forEach { item ->
-                    localViewItems.firstOrNull { it.keyCustomisation == item }?.let {
-                        ordinateItems.add(it)
-                    }
-                }
-                ordinateItems
+    private fun addBaseHomeBlocs() {
+        viewModelScope.launch(backgroundDispatcher) {
+            val localViewItems = mutableListOf<HomeItemViewModel>(
+                homePromoShopsViewModel,
+                homeGalleries
+            )
+            if (FeatureFlippingConfig.isGasStationEnabled()) {
+                localViewItems.add(gasPricesViewModel)
             }
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread()).subscribe({
-                isRearranging = true
+            localViewItems.sortedBy { it.key.position }
+
+            withContext(uiDispatcher) {
                 if (!viewModelItems.isEmpty()) viewModelItems.clear()
-                viewModelItems.addAll(it)
+                viewModelItems.addAll(localViewItems)
                 setupQuadriptique()
                 setHomeShopsAndGalleries(false)
                 setShopAnimation()
                 remoteEditoDisposables += addRemoteRows()
-            }, {
-                Timber.e(it.toString())
-            })
+            }
+        }
     }
 
     override fun onResume(owner: LifecycleOwner) {
@@ -771,8 +760,13 @@ class HomeViewModel(
                 if (animations.isEmpty()) {
                     viewModelItems.removeAll { it is HomeShopAnimationsViewModel }
                 } else {
+                    val index = if (FeatureFlippingConfig.isGasStationEnabled()) {
+                        viewModelItems.size - 1
+                    } else {
+                        viewModelItems.size
+                    }
                     viewModelItems.add(
-                        HomeCustomisation.items.indexOf(SHOPANIMATION),
+                        index,
                         HomeShopAnimationsViewModel(
                             animations,
                             object : HomeShopAnimationsListener {
@@ -873,7 +867,6 @@ class HomeViewModel(
                         }
                     }
                 }
-                isRearranging = false
             }, {
                 Timber.e(it.toString())
             })
@@ -932,7 +925,7 @@ class HomeViewModel(
                 val isAddToShoppingCartAllowed = onlinePreferences.getAccount() != null
                 getHomeGalleriesInteractor.getHomeShopByShopId(shopId)
                     .onSuccess { shop ->
-                        withContext(Dispatchers.Main) {
+                        withContext(uiDispatcher) {
                             _homePromotionSliderState.update {
                                 it.copy(
                                     productList = shop.defaultCategoryProducts
@@ -975,9 +968,7 @@ class HomeViewModel(
     }
 
     fun onRemoteConfigSynced() {
-        if (!isRearranging) {
-            addRemoteRows()
-        }
+        addRemoteRows()
     }
 
     override fun onCleared() {
@@ -1014,5 +1005,18 @@ class HomeViewModel(
 }
 
 interface HomeItemViewModel : AutobindedViewModel {
-    val keyCustomisation: KeyHomeItems
+    val key: HomeItems
+
+    @Keep
+    sealed class HomeItems(val position: Int) {
+        companion object {
+            const val PROMO_SHOPS_POSITION = 0
+            const val GALLERIES_POSITION = 1
+            const val GAS_PRICES_POSITION = 2
+        }
+
+        object PromoShops : HomeItems(PROMO_SHOPS_POSITION)
+        object Gallerie : HomeItems(GALLERIES_POSITION)
+        object GasPrices : HomeItems(GAS_PRICES_POSITION)
+    }
 }

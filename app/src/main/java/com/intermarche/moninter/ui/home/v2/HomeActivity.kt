@@ -75,7 +75,6 @@ import com.intermarche.moninter.ui.utils.clickhandler.onGallerieSelected
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.displaySnackbar
-import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -158,10 +157,6 @@ class HomeActivity :
 
     @Inject
     lateinit var syncAccountInteractor: SyncAccountInteractor
-
-    @Inject
-    lateinit var homeCustomisationViewModelFactory: HomeCustomisationViewModelFactory
-    private lateinit var homeCustomisationViewModel: HomeCustomisationViewModel
     val bindings by bind<HomeActivityBinding>(R.id.cl_root_content)
     private val storeLocatorActivityResultLauncher =
         registerForActivityResult(StoreLocatorActivityResultContract()) { result ->
@@ -231,7 +226,6 @@ class HomeActivity :
             redirectToProspectus()
         }
 
-        homeCustomisationViewModel = getViewModel { homeCustomisationViewModelFactory.supply() }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 viewModel.homeGalleries.onShopSelected.collectLatest {

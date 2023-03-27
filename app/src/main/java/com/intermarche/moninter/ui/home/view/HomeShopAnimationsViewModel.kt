@@ -5,16 +5,13 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.home.KeyHomeItems
-import com.intermarche.moninter.domain.home.KeyHomeItems.SHOPANIMATION
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
-import com.intermarche.moninter.ui.home.HomeItemViewModel
+import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 
 class HomeShopAnimationsViewModel(
     shopAnimations: List<ShopAnimation>,
-    private val listener: HomeShopAnimationsListener,
-    override val keyCustomisation: KeyHomeItems = SHOPANIMATION
-) : HomeShopAnimationsListener, HomeItemViewModel {
+    private val listener: HomeShopAnimationsListener
+) : HomeShopAnimationsListener, AutobindedViewModel {
     override val layout = R.layout.home_animation_container
 
     override val variable: Int = BR.model

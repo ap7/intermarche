@@ -23,10 +23,9 @@ import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_GAS_PRICES_ID
 import com.intermarche.moninter.domain.dynamicui.DYNAMIC_UI_TYPE
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
-import com.intermarche.moninter.domain.home.KeyHomeItems
-import com.intermarche.moninter.domain.home.KeyHomeItems.GAS_PRICES
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.home.HomeItemViewModel
+import com.intermarche.moninter.ui.home.HomeItemViewModel.HomeItems
 import com.intermarche.moninter.ui.shared.viewmodel.LoaderAutobindedViewModel
 import com.intermarche.moninter.ui.store.details.GasItemViewModel
 import com.intermarche.moninter.ui.store.details.GasPriceViewModel
@@ -45,7 +44,7 @@ class HomeGasPricesViewModel(
     getDynamicUiUseCase: GetDynamicUiUseCase,
     override val layout: Int = R.layout.home_gas_prices,
     override val variable: Int = BR.model,
-    override val keyCustomisation: KeyHomeItems = GAS_PRICES,
+    override val key: HomeItems = HomeItems.GasPrices,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : HomeItemViewModel, ViewModel() {
     val isShown = ObservableBoolean(false)

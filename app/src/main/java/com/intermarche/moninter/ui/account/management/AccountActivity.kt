@@ -23,6 +23,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,6 +50,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.molecule.SearchUiConfig
 import com.intermarche.moninter.ui.designsystem.organisms.topappbar.ItmAppBarStyles
+import com.intermarche.moninter.ui.notification.NotificationCenterActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.ui.splash.view.SignInDialog
@@ -135,48 +137,55 @@ class AccountActivity :
                     horizontalArrangement = Arrangement.End,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
+                    NotificationIconWithBadge(state.value) {
+                        goTo(NotificationCenterActivity.createIntent(this@AccountActivity))
+                    }
+                }
+            }
+        }
+    }
 
-                    IconButton(onClick = { }) {
-                        Box(
-                            modifier = Modifier.wrapContentSize(),
+    @Composable
+    @OptIn(ExperimentalMaterial3Api::class)
+    private fun NotificationIconWithBadge(count: Int, onClick: () -> Unit) {
+        IconButton(onClick = onClick) {
+            Box(
+                modifier = Modifier.wrapContentSize(),
+            ) {
+                Icon(
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .size(24.dp),
+                    painter = painterResource(id = R.drawable.ic_notification_filled),
+                    tint = ItmColors.grey900,
+                    contentDescription = null,
+                )
+                if (count > 0) {
+                    Box(
+                        modifier = Modifier
+                            .wrapContentSize()
+                            .align(Alignment.BottomEnd)
+                            .padding(start = 18.dp, bottom = 12.dp)
+                            .clip(CircleShape)
+                            .border(
+                                width = 2.dp,
+                                color = Color.White,
+                                shape = CircleShape
+                            ),
+                    ) {
+                        Badge(
+                            modifier = Modifier
+                                .padding(2.dp)
+                                .aspectRatio(1f),
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = ItmColors.white,
                         ) {
-                            Icon(
+                            Text(
+                                text = "$count",
+                                style = ItmAppBarStyles.badgeStyle,
                                 modifier = Modifier
-                                    .align(Alignment.Center)
-                                    .size(24.dp),
-                                painter = painterResource(id = R.drawable.ic_notification_filled),
-                                tint = ItmColors.grey900,
-                                contentDescription = null,
+                                    .align(Alignment.CenterVertically)
                             )
-                            if (state.value > 0) {
-                                Box(
-                                    modifier = Modifier
-                                        .wrapContentSize()
-                                        .align(Alignment.BottomEnd)
-                                        .padding(start = 18.dp, bottom = 12.dp)
-                                        .clip(CircleShape)
-                                        .border(
-                                            width = 2.dp,
-                                            color = Color.White,
-                                            shape = CircleShape
-                                        ),
-                                ) {
-                                    Badge(
-                                        modifier = Modifier
-                                            .padding(2.dp)
-                                            .aspectRatio(1f),
-                                        containerColor = MaterialTheme.colorScheme.primary,
-                                        contentColor = ItmColors.white,
-                                    ) {
-                                        Text(
-                                            text = "${state.value}",
-                                            style = ItmAppBarStyles.badgeStyle,
-                                            modifier = Modifier
-                                                .align(Alignment.CenterVertically)
-                                        )
-                                    }
-                                }
-                            }
                         }
                     }
                 }

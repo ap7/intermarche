@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.checkout.newdelivery.selecttimeslots
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -27,6 +28,7 @@ import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -186,7 +188,7 @@ fun Day(
     onClickTimeSlot: (Int) -> Unit,
     initialExpandedState: Boolean = false,
 ) {
-    var expanded by remember { mutableStateOf(initialExpandedState) }
+    var expanded by remember { mutableStateOf(false) }
     ItmCard(modifier = modifier, withElevation = true) {
         Row(
             modifier = Modifier
@@ -195,7 +197,8 @@ fun Day(
                     interactionSource = remember { MutableInteractionSource() },
                     indication = null,
                     onClick = { expanded = !expanded }
-                ),
+                )
+                .animateContentSize(),
             horizontalArrangement = spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -227,6 +230,10 @@ fun Day(
                 onClickTimeSlot = onClickTimeSlot,
                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
             )
+        }
+        LaunchedEffect(initialExpandedState) {
+            // Apply initialExpandedState after first composition to play the expand animation.
+            expanded = initialExpandedState
         }
     }
 }

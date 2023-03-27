@@ -1,9 +1,12 @@
+@file:SuppressWarnings("TooManyFunctions")
 package com.intermarche.moninter.analytics
 
 import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Bundle
 import androidx.core.os.bundleOf
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.google.firebase.analytics.FirebaseAnalytics
@@ -116,7 +119,7 @@ class TagContext(
     private val userStoresManager: UserStoresManager,
     private val fetchDataLayerUseCase: FetchDataLayerUseCase,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
-) {
+) : DefaultLifecycleObserver {
 
     private var isDataLayerFetchingOngoing = false
     private val _fetchDataLayerFinished: MutableSharedFlow<Boolean> = MutableSharedFlow()
@@ -138,7 +141,19 @@ class TagContext(
     init {
         observeCategories()
         observeLoyaltyStore()
+        ProcessLifecycleOwner.get().lifecycle.addObserver(this)
+        ProcessLifecycleOwner.get().lifecycleScope.launch {
+            onlinePreferences.observeAccountId()
+                .filterNotNull()
+                .map {
+                    FirebaseCrashlytics.getInstance().setUserId(it)
+                }.flowOn(backgroundDispatcher)
+                .launchIn(ProcessLifecycleOwner.get().lifecycleScope)
+        }
+    }
 
+    override fun onStart(owner: LifecycleOwner) {
+        super.onStart(owner)
         ProcessLifecycleOwner.get().lifecycleScope.launch {
             onlinePreferences.observeAccountId()
                 .combine(
@@ -164,13 +179,6 @@ class TagContext(
                     _fetchDataLayerFinished.emit(true)
                 }
         }
-
-        onlinePreferences.observeAccountId()
-            .filterNotNull()
-            .map {
-                FirebaseCrashlytics.getInstance().setUserId(it)
-            }.flowOn(backgroundDispatcher)
-            .launchIn(ProcessLifecycleOwner.get().lifecycleScope)
     }
 
     @SuppressLint("CheckResult")

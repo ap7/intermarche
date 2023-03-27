@@ -141,6 +141,7 @@ class TagContextTest {
     @Test
     fun should_fetch_datalyer_when_changing_store() {
         runTest {
+            tagContext.onStart(mock())
             storeStatus.onNext(StorePresent(store))
             verify(fetchDataLayerUseCase, once()).execute(eq(store), eq(null), eq(null))
         }
@@ -151,6 +152,7 @@ class TagContextTest {
     fun should_fetch_datalyer_when_changing_account() {
         runTest {
             given(onlinePreferences.getAccount()).willReturn(partAccount)
+            tagContext.onStart(mock())
             accountId.update {
                 "test"
             }

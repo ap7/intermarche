@@ -1238,7 +1238,8 @@ class DataModule {
     }
 
     @Provides
-    fun provideGasStationCache(): Cache<GasPricesForStation> = InMemoryCache(TTL.expiringOnNextHour())
+    fun provideGasStationCache(): Cache<GasPricesForStation> =
+        InMemoryCache(TTL.expiringOnNextHour())
 
     @Provides
     @Singleton
@@ -1285,7 +1286,7 @@ class DataModule {
         return AuthStateManager(
             securedSharedPref,
             exceptionReporter,
-            urlEnvConfig.itmConnectBaseUrl
+            urlEnvConfig
         )
     }
 

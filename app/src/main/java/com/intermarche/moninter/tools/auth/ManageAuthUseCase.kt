@@ -1,13 +1,14 @@
 package com.intermarche.moninter.tools.auth
 
 import android.net.Uri
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.SyncAccountService
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.AUTHORIZATION_ENDPOINT
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.END_SESSION_ENDPOINT
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.REGISTRATION_ENDPOINT
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.TOKEN_ENDPOINT
+import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import io.reactivex.Single
 import net.openid.appauth.AuthState
 import net.openid.appauth.AuthorizationServiceConfiguration
@@ -15,11 +16,12 @@ import net.openid.appauth.AuthorizationServiceConfiguration
 class ManageAuthUseCase(
     private val authStateManager: AuthStateManager,
     private val syncAccountService: SyncAccountService,
-    private val itmConnectBaseUrl: String
+    private val urlEnvConfig: UrlEnvConfig
 ) {
 
     companion object {
-        val AUTH_CLIENT_ID = if (BuildConfig.FLAVOR == "pt") "mobile-android" else "android"
+        const val AUTH_CLIENT_ID = "android"
+        const val AUTH_CLIENT_ID_FOR_REALM_CUSTOMERS = "mobile-android"
         const val AUTH_REDIRECT_URI = "com.intermarche.moninter://oauth2callback"
         const val AUTHORIZATION_ENDPOINT = "/protocol/openid-connect/auth"
         const val TOKEN_ENDPOINT = "/protocol/openid-connect/token"
@@ -30,7 +32,9 @@ class ManageAuthUseCase(
     }
 
     fun updateServiceConfiguration(): AuthorizationServiceConfiguration {
-        return createWithItmConfig(itmConnectBaseUrl).also {
+        val baseUrl = if (FeatureFlippingConfig.isSocialLoginEnabled())
+            urlEnvConfig.itmConnectWithSocialLoginBaseUrl else urlEnvConfig.itmConnectBaseUrl
+        return createWithItmConfig(baseUrl).also {
             authStateManager.replace(AuthState(it))
         }
     }

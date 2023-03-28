@@ -6,6 +6,7 @@ class UrlEnvConfig private constructor(
     val baseUrl: String,
     val appVersionApiBaseUrl: String,
     val itmConnectBaseUrl: String,
+    val itmConnectWithSocialLoginBaseUrl: String,
     val loyaltyAdvantagesUrl: String,
     val termsOfServiceUrl: String,
     val catalinaBaseUrl: String,
@@ -32,6 +33,8 @@ class UrlEnvConfig private constructor(
             appVersionApiBaseUrl = "https://qa-api.intermarche.com/mobileversions/develop/",
             itmConnectBaseUrl = "https://qa-itmconnect.intermarche.com/auth/" +
                 "realms/$REALM_ITM_CONNECT_POST_PROD",
+            itmConnectWithSocialLoginBaseUrl = "https://qa-itmconnect.intermarche.com/auth/" +
+                "realms/$REALM_ITM_CONNECT_WITH_SOCIAL_LOGIN_DEFAULT",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
             remoteIncidentDataBaseUrl = "https://qua-incidents-intermarche.europe-west1.firebasedatabase.app"
@@ -42,6 +45,8 @@ class UrlEnvConfig private constructor(
             appVersionApiBaseUrl = "https://int-api.intermarche.com/mobileversions/develop/",
             itmConnectBaseUrl = "https://int-itmconnect.intermarche.com/auth/" +
                 "realms/$REALM_ITM_CONNECT_DEFAULT",
+            itmConnectWithSocialLoginBaseUrl = "https://int-itmconnect.intermarche.com/auth/" +
+                "realms/$REALM_ITM_CONNECT_WITH_SOCIAL_LOGIN_DEFAULT",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
             remoteIncidentDataBaseUrl = "https://int-incidents-intermarche.europe-west1.firebasedatabase.app"
@@ -52,6 +57,8 @@ class UrlEnvConfig private constructor(
             appVersionApiBaseUrl = "https://ppr-api.intermarche.com/mobileversions/",
             itmConnectBaseUrl = "https://ppr-itmconnect.intermarche.com/auth/" +
                 "realms/$REALM_ITM_CONNECT_DEFAULT",
+            itmConnectWithSocialLoginBaseUrl = "https://ppr-itmconnect.intermarche.com/auth/" +
+                "realms/$REALM_ITM_CONNECT_WITH_SOCIAL_LOGIN_DEFAULT",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
             remoteIncidentDataBaseUrl = "https://ppr-incidents-intermarche.europe-west1.firebasedatabase.app"
@@ -62,6 +69,8 @@ class UrlEnvConfig private constructor(
             appVersionApiBaseUrl = "https://hml-api.internal.intermarche.com/mobileversions/",
             itmConnectBaseUrl = "https://homologation-itmconnect.intermarche.com/auth/" +
                 "realms/$REALM_ITM_CONNECT_HOMOLOGATION",
+            itmConnectWithSocialLoginBaseUrl = "https://homologation-itmconnect.intermarche.com/auth/" +
+                "realms/$REALM_ITM_CONNECT_WITH_SOCIAL_LOGIN_DEFAULT",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
             remoteIncidentDataBaseUrl = "https://hml-incidents-intermarche.europe-west1.firebasedatabase.app"
@@ -73,6 +82,8 @@ class UrlEnvConfig private constructor(
             appVersionApiBaseUrl = "https://homologation-api.intermarche.com/mobileversions/",
             itmConnectBaseUrl = "https://homologation-itmconnect.intermarche.com/auth/" +
                 "realms/$REALM_ITM_CONNECT_HOMOLOGATION",
+            itmConnectWithSocialLoginBaseUrl = "https://homologation-itmconnect.intermarche.com/auth/" +
+                "realms/$REALM_ITM_CONNECT_WITH_SOCIAL_LOGIN_DEFAULT",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
             remoteIncidentDataBaseUrl = "https://hml-incidents-intermarche.europe-west1.firebasedatabase.app"
@@ -82,6 +93,8 @@ class UrlEnvConfig private constructor(
             appVersionApiBaseUrl = "https://postprod-api.intermarche.com/mobileversions/",
             itmConnectBaseUrl = "https://postprod-itmconnect.intermarche.com/auth/" +
                 "realms/$REALM_ITM_CONNECT_DEFAULT",
+            itmConnectWithSocialLoginBaseUrl = "https://postprod-itmconnect.intermarche.com/auth/" +
+                "realms/$REALM_ITM_CONNECT_WITH_SOCIAL_LOGIN_DEFAULT",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
             remoteIncidentDataBaseUrl = "https://prd-incidents.europe-west1.firebasedatabase.app"
@@ -92,6 +105,8 @@ class UrlEnvConfig private constructor(
             appVersionApiBaseUrl = "https://api.intermarche.com/mobileversions/",
             itmConnectBaseUrl = "https://itmconnect.intermarche.com/auth/" +
                 "realms/$REALM_ITM_CONNECT_DEFAULT",
+            itmConnectWithSocialLoginBaseUrl = "https://itmconnect.intermarche.com/auth/" +
+                "realms/$REALM_ITM_CONNECT_WITH_SOCIAL_LOGIN_DEFAULT",
             catalinaUrl = "https://www.bons.intermarche.com",
             catalinaKey = catalinaKey,
             remoteIncidentDataBaseUrl = "https://prd-incidents-intermarche.europe-west1.firebasedatabase.app"
@@ -101,6 +116,7 @@ class UrlEnvConfig private constructor(
             baseUrl: String,
             appVersionApiBaseUrl: String,
             itmConnectBaseUrl: String,
+            itmConnectWithSocialLoginBaseUrl: String,
             catalinaUrl: String,
             catalinaKey: String,
             remoteIncidentDataBaseUrl: String
@@ -108,6 +124,7 @@ class UrlEnvConfig private constructor(
             baseUrl = baseUrl,
             appVersionApiBaseUrl = appVersionApiBaseUrl,
             itmConnectBaseUrl = itmConnectBaseUrl,
+            itmConnectWithSocialLoginBaseUrl = itmConnectWithSocialLoginBaseUrl,
             loyaltyAdvantagesUrl = defautLoyaltyAdvantagesUrl,
             termsOfServiceUrl = defautTermsOfServiceUrl,
             catalinaBaseUrl = catalinaUrl,
@@ -118,6 +135,7 @@ class UrlEnvConfig private constructor(
     }
 }
 
+const val REALM_ITM_CONNECT_WITH_SOCIAL_LOGIN_DEFAULT = "customers"
 const val REALM_ITM_CONNECT_DEFAULT = "red-mobile"
 const val REALM_ITM_CONNECT_HOMOLOGATION = "red-mobile-homologation"
 const val REALM_ITM_CONNECT_POST_PROD = "red-mobile-postprod"

@@ -2,7 +2,9 @@ package com.intermarche.moninter.tools.auth
 
 import com.intermarche.moninter.domain.SecuredSharedPref
 import com.intermarche.moninter.domain.auth.AuthStateRepository
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.END_SESSION_ENDPOINT
+import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import io.reactivex.Observable
 import io.reactivex.subjects.BehaviorSubject
@@ -19,7 +21,7 @@ import timber.log.Timber
 class AuthStateManager(
     private val securedSharedPref: SecuredSharedPref,
     private val exceptionReporter: ExceptionReporter,
-    private val itmConnectBaseUrl: String,
+    private val urlEnvConfig: UrlEnvConfig,
 ) : AuthStateRepository {
 
     companion object {
@@ -70,7 +72,12 @@ class AuthStateManager(
     override fun isAuthorized(): Boolean {
         return currentState.isAuthorized
     }
-    override fun getEndSessionUrl(): String = itmConnectBaseUrl + END_SESSION_ENDPOINT
+
+    override fun getEndSessionUrl(): String {
+        val baseUrl = if (FeatureFlippingConfig.isSocialLoginEnabled())
+            urlEnvConfig.itmConnectWithSocialLoginBaseUrl else urlEnvConfig.itmConnectBaseUrl
+        return baseUrl + END_SESSION_ENDPOINT
+    }
 
     fun updateAfterAuthorization(
         response: AuthorizationResponse?,

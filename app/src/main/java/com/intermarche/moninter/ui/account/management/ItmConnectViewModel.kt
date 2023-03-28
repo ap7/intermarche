@@ -7,6 +7,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
+import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.network.account.management.AccountNotFoundException
@@ -24,6 +25,8 @@ import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase.MergeOptions
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
+import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.AUTH_CLIENT_ID
+import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.AUTH_CLIENT_ID_FOR_REALM_CUSTOMERS
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity.Companion.CONNECT_WITH_GOOGLE_KEY
 import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
@@ -382,7 +385,7 @@ class ItmConnectViewModel(
         return withContext(Dispatchers.Main) {
             val authRequestBuilder = AuthorizationRequest.Builder(
                 authServiceConfig,
-                ManageAuthUseCase.AUTH_CLIENT_ID,
+                getClientId(),
                 ResponseTypeValues.CODE,
                 Uri.parse(ManageAuthUseCase.AUTH_REDIRECT_URI)
             ).apply {
@@ -403,6 +406,11 @@ class ItmConnectViewModel(
                 authRequestBuilder.build(), builder.build()
             )
         }
+    }
+
+    private fun getClientId(): String {
+        return if (BuildConfig.FLAVOR == "pt" || FeatureFlippingConfig.isSocialLoginEnabled())
+            AUTH_CLIENT_ID_FOR_REALM_CUSTOMERS else AUTH_CLIENT_ID
     }
 
     private fun finishWithFailure() = viewModelScope.launch {

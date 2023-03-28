@@ -397,12 +397,6 @@
       "isEnabled": false
     },
     {
-      "id": "tech_ticket_content_display",
-      "name": "Ticket Demat Content",
-      "description": "",
-      "isEnabled": false
-    },
-    {
       "id": "emerch_global",
       "name": "emerch recommendation globale (Portugal off)",
       "description": "emerch recommendation globale (Portugal off)",

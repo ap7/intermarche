@@ -1863,7 +1863,6 @@
     <ID>MaximumLineLength:com.intermarche.moninter.ui.stickers.StickersManualFragment.kt:19</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.stickers.StickersViewModel.kt:33</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.stickers.StickersViewModelTest.kt:85</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.store.FilterDrawerManager.kt:72</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.store.FilterStoreLocatorFragment.kt:39</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.store.MapManager.kt:51</ID>
       <ID>MaximumLineLength:com.intermarche.moninter.ui.store.GooglePlaceSearch.kt:78</ID>

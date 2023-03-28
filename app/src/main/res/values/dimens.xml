@@ -85,15 +85,10 @@
     <dimen name="home_shop_animation_vertical_height">90dp</dimen>
     <dimen name="value_20">20dp</dimen>
     <dimen name="value_62">62dp</dimen>
-    <dimen name="loyality_card_width">393dp</dimen>
-    <dimen name="loyality_card_height">60dp</dimen>
-    <dimen name="min_width_loyality_card">55dp</dimen>
-    <dimen name="animation_margin_horizontal">6dp</dimen>
     <dimen name="width_criteo_butterfly">200dp</dimen>
     <dimen name="delivery_service_provider_image_height">26dp</dimen>
     <dimen name="flash_sale_text_size_cell">9sp</dimen>
     <dimen name="flash_sale_text_size_product_details">12sp</dimen>
-    <dimen name="innit_explanation_dialog_height">550dp</dimen>
     <dimen name="smart_conso_card_radius">4dp</dimen>
     <dimen name="labels_innit_margin">8dp</dimen>
     <dimen name="alternative_product_height">360dp</dimen>
@@ -102,10 +97,8 @@
 
     <!-- Stickers -->
     <dimen name="stickers_item_width">325dp</dimen>
-    <dimen name="stickers_item_maxheight">450dp</dimen>
     <dimen name="stickers_link_height">44dp</dimen>
     <!--Home universes -->
-    <dimen name="home_universe_text_size">13sp</dimen>
 
     <dimen name="stripes_consomieux">20dp</dimen>
     <dimen name="score_image_width">70dp</dimen>

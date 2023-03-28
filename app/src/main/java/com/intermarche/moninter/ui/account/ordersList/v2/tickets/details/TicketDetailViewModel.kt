@@ -12,7 +12,6 @@ import com.intermarche.moninter.domain.account.tickets.StoreTicket
 import com.intermarche.moninter.domain.account.tickets.TicketsUseCase
 import com.intermarche.moninter.domain.account.tickets.detail.ReceiptType
 import com.intermarche.moninter.domain.account.tickets.detail.TicketDetail
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
@@ -43,10 +42,6 @@ class TicketsDetailViewModelFactory(
         return TicketsDetailViewModel(useCase, localStorageDelegate, tagManager) as T
     }
 }
-
-//region Still in tech status, will disappear soon once the API sanitize the input
-private const val REGEX_CLEAN = "(<.*?>)"
-//endregion
 
 class TicketsDetailViewModel(
     val useCase: TicketsUseCase,
@@ -182,21 +177,11 @@ class TicketsDetailViewModel(
             } else null
         }
 
-        //region Will be removed in future US
-        val contentTicket = tickets.firstOrNull { it.type == ReceiptType.RECEIPT_TRANSACTION }
-            ?.content
-        val cleanedString =
-            if (FeatureFlippingConfig.isTicketContentDisplayEnabled()) contentTicket?.replace(
-                Regex(REGEX_CLEAN), ""
-            ) else null
-        //endregion
-
         _ticketDetail.update {
             it.copy(
                 linkDetails = convertedTickets,
                 headerDetail = headerDetail,
                 details = State.Success(tickets),
-                content = cleanedString,
                 returnType = returnType
             )
         }
@@ -255,6 +240,5 @@ data class TicketDetailUiState(
     val linkDetails: List<TicketDetailReceiptUiState> = emptyList(),
     val details: State<List<TicketDetail>> = loading(),
     val returnType: TicketDetailReturnType = TicketDetailReturnType.NONE,
-    val headerDetail: TicketDetailReceiptUiState? = null,
-    val content: String? = ""
+    val headerDetail: TicketDetailReceiptUiState? = null
 )

@@ -33,7 +33,6 @@ import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.atoms.TagWarning
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
@@ -58,12 +57,6 @@ fun TicketDetailScreen(
             TicketDetailReturnType.PAID -> TicketDetailPaidHeader(uiState)
         }
         TicketDetailDownload(uiState, listener)
-        uiState.content?.let {
-            TextContentLR(
-                it,
-                modifier = Modifier.padding(start = 16.dp, top = 32.dp)
-            )
-        }
     }
 }
 

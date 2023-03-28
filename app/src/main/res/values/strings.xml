@@ -541,10 +541,6 @@
     <string name="title_inactivity_tunel_popup">Attention</string>
     <!-- Home -->
     <string name="home_hello_title">Bonjour %s</string>
-    <string name="home_loyltiy_title">Mon solde fidélité</string>
-    <string name="home_loyltiy_title_optim_fid">Mes avantages sur %s</string>
-    <string name="home_loyltiy_title_customisation">Ma fidélité</string>
-    <string name="home_action_search">Rechercher</string>
     <string name="home_change_store">Changer de magasin</string>
     <string name="home_pick_store">Sélectionner un magasin</string>
     <string name="home_pending_order_info_drive">À retirer le %s</string>
@@ -580,37 +576,13 @@
     <string name="home_next_timeslot_error_title">Retrait courses en ligne</string>
     <string name="home_next_timeslot_error_message">Temporairement indisponible</string>
 
-    <string name="home_loyalty_title">Plus que %d visites</string>
-
-    <string name="home_loyalty_desc">pour bénéficier de 10\%</string>
-
-    <plurals name="home_loyalty_desc_remaining_visits">
-        <item quantity="one"><![CDATA[plus que <font color="#1f9849"><b>%d visite</b></font> pour bénéficier de 10 %%]]></item>
-        <item quantity="other"><![CDATA[plus que <font color="#1f9849"><b>%d visites</b></font> pour bénéficier de 10 %%]]></item>
-    </plurals>
-
-    <string name="home_loyalty_desc_remaining_one_visit"><![CDATA[à partir de <font color="#1f9849"><b>la prochaine visite</b></font>, bénéficiez des 10\%]]></string>
-    <string name="home_loyalty_desc_bravo_optim_fid"><![CDATA[
-      Bravo ! <font color="#1f9849"><b>Vous bénéficiez jusqu\'à la fin du mois de 10 &#37;</font></b> sur les fruits et légumes en magasin ou en ligne.
-    ]]></string>
     <string name="home_loyalty_desc_bravo_optim_fid_compose"><![CDATA[
       Bravo ! Vous bénéficiez jusqu\'à la fin du mois de 10% sur les fruits et légumes en magasin ou en ligne.
     ]]></string>
-    <string name="home_loyalty_desc_remaining_one_visit_bravo">Bravo ! à partir de la prochaine visite, bénéficier des 10\%</string>
-    <string name="home_loyalty_desc_remaining_one_visit_optim_fid"><![CDATA[
-    Bénéficiez de <font color="#1f9849"><b>10 &#37; sur les fruits et légumes dès la prochaine commande en ligne</font></b> ou après 1 visite en magasin]]></string>
     <string name="home_loyalty_desc_remaining_one_visit_optim_fid_compose">Bénéficiez de 10% sur les fruits et légumes dès la prochaine commande en ligne ou après 1 visite en magasin</string>
 
-    <string name="home_loyalty_desc_remaining_more_then_one_visit_optim_fid"><![CDATA[
-    <font color="#1f9849"><b>Encore %s visites en magasin</b></font> pour bénéficier de 10 &#37; sur les fruits et légumes. Chaque commande en ligne compte pour 2 visites.
-    ]]></string>
     <string name="home_loyalty_desc_remaining_more_then_one_visit_optim_fid_compose">Encore %s visites en magasin pour bénéficier de 10%% sur les fruits et légumes. Chaque commande en ligne compte pour 2 visites.</string>
-    <string name="home_loyalty_title_bravo">Bravo !</string>
-    <string name="home_loyalty_title_completed_with_name">Bravo %s !</string>
-    <string name="home_loyalty_desc_completed"><![CDATA[<font color="#1f9849"><b>Vous bénéficiez des 10\% jusqu\'à la fin du mois</b></font>]]></string>
-    <string name="home_loyalty_percentage_format">%d%%</string>
     <string name="home_social_account_creation_success">Votre compte a bien été créé</string>
-    <string name="home_no_loyalty_desc"><b>Profitez tout de suite des avantages fidélité en créant</b> ou renseignant une carte.</string>
     <string name="home_no_loyalty_desc_bold">Profitez tout de suite des avantages fidélité en créant</string>
     <string name="home_no_loyalty_desc_regular">ou renseignant une carte.</string>
     <string name="home_deeplink_title">Accueil</string>
@@ -633,16 +605,8 @@
     <string name="refresh_data_failed">Impossible de mettre à jour les données</string>
 
     <!-- Loyalty -->
-    <string name="loylty_low_budget_title_optim_fid">L’avantage petits budgets</string>
     <string name="loyalty_low_budget_url">https://www.les-communautes-actives.intermarche.com</string>
-    <string name="loyalty_advantages_subtitle">Tout savoir pour mieux en profiter.</string>
-    <string name="loyalty_advantages_title">Retrouver mes avantages</string>
     <string name="loyalty_balance_title">Mon solde fidélité</string>
-    <string name="loyalty_balance_timestamp">Au %1$s à %2$s</string>
-    <string name="loyalty_bonus_description">Mon bonus +%1$d%% de %2$s</string>
-    <string name="loyalty_bonus_title_ok">%s de bonus</string>
-    <string name="loyalty_bonus_title_nok">%s de bonus à saisir</string>
-    <string name="loyalty_deeplink_title">Ma fidélité</string>
     <string name="loyalty_delete_warning">Attention</string>
     <string name="loyalty_delete_1">Vous êtes sur le point de dissocier votre carte de fidélité de votre compte Intermarché. Elle ne sera donc plus utilisable en ligne.</string>
     <string name="loyalty_delete_2">Vous pourrez néanmoins continuer à profiter des avantages en magasin et à recevoir les offres et informations fidélité.</string>
@@ -650,9 +614,6 @@
     <string name="loyalty_delete_action">Dissocier la carte</string>
     <string name="loyalty_delete_title">Dissocier la carte</string>
     <string name="loyalty_barcode_rationale_msg">L\'application a besoin d\'accéder à la caméra de votre téléphone.</string>
-    <string name="loyalty_cta_create_card">Créer ma carte</string>
-    <string name="loyalty_cta_create_card_legacy">Créer ma carte</string>
-    <string name="loyalty_no_card_question">Pas encore de carte\u00a0?</string>
     <string name="loyalty_form_create_cta">Créer ma carte</string>
     <string name="loyalty_form_error_card_format">Veuillez saisir 19 chiffres</string>
     <string name="loyalty_form_link_cta">Associer ma carte</string>
@@ -673,26 +634,10 @@
     <string name="loyalty_linking_content_msg">Votre carte de fidélité est associée à vos nom, prénom et date de naissance. Si vous les modifiez, elle ne sera plus associée à votre compte et vous ne pourrez plus profiter de ses avantages en ligne.</string>
     <string name="loyalty_linking_content_title">Saisissez les informations telles qu’elles apparaissent sur votre carte.</string>
     <string name="loyalty_linking_title">Associer ma carte</string>
-    <string name="loyalty_pending_msg">Vous recevrez un email de confirmation à l’adresse %s dès qu’elle sera créée. Il contient votre numéro de carte. Conservez-le précieusement\u00a0!</string>
-    <string name="loyalty_pending_title">Votre carte est en cours de création.</string>
-    <string name="loyalty_reminder">@string/reminder</string>
-    <string name="loyalty_reset_warn_sentence">Dont %1$s à utiliser avant le %2$s\n(solde calculé le %3$s).</string>
-    <string name="loyalty_pro_not_available">La carte de fidélité est réservée aux particuliers.</string>
-    <string name="loyalty_pro_not_available_explanation">Mais avec votre compte professionnel, profitez de toutes les promotions du moment.</string>
     <string name="loyalty_setup_linking_cta">Associer ma carte</string>
     <string name="loyalty_setup_linking_cta_primary">Associer ma carte de fidélité</string>
     <string name="loyalty_setup_activating">Votre carte est en cours de création</string>
-    <string name="loyalty_setup_text"><![CDATA[Bénéficiez sans plus attendre <a href="https://www.intermarche.com/contents/la-carte/programme-fidelite.adaptative.html"> <font color="#EF1033"><b>des avantages exclusifs fidélité</b></font> </a> en associant votre carte à votre compte. Ou créez-la en quelques secondes seulement.]]></string>
-    <string name="loyalty_setup_title">A vous les avantages fidélité\u00a0!</string>
     <string name="loyalty_signup_desc">Avant de créer ou d\'associer votre carte de fidélité, vous devez vous enregistrer. À vous les avantages Intermarché.</string>
-    <string name="loyalty_signin_desc">Connectez-vous à votre compte pour accéder à votre espace fidélité, associer ou créer une carte.</string>
-    <string name="loyalty_store_button">@string/next</string>
-    <string name="loyalty_store_selected_change">Changer</string>
-    <string name="loyalty_store_selected_postcode_town">%1$s %2$s</string>
-    <string name="loyalty_store_selected_title">MON MAGASIN FIDÉLITÉ</string>
-    <string name="loyalty_store_text">Choisissez votre magasin fidélité, dans lequel vous pourrez utiliser votre solde d\'euros disponibles sur votre carte de fidélité.</string>
-    <string name="loyalty_store_text_nomadism">Choisissez votre magasin fidélité</string>
-    <string name="loyalty_store_title">Mon magasin fidélité</string>
     <string name="loyalty_success_button">Voir la carte</string>
     <string name="loyalty_ls_attach_success_button">Continuer</string>
     <string name="loyalty_ls_activation_success_button">Voir ma fidélité</string>
@@ -708,19 +653,14 @@
     <string name="loyalty_title">Ma carte de fidélité</string>
     <string name="loyalty_success_card_activation_page_title">Ma carte de fidélité</string>
     <string name="loyalty_tos_accept_button">J\'accepte</string>
-    <string name="loyalty_tos_msg">En cliquant sur ce bouton, j\'accepte les CGU et je crée ma carte</string>
     <string name="loyalty_tos_title">Conditions générales d\'utilisation</string>
     <string name="loyalty_tos_error">Nous sommes désolés, nous n\'avons pas pu afficher l\'information.</string>
     <string name="loyalty_tos_error_retry">@string/retry</string>
-    <string name="loyalty_visits_description_success">vous bénéficiez de +%d%% tous les jours en avantage carte sur les fruits, les légumes et les produits Bio de nos marques</string>
-    <string name="loyalty_visits_title">Ce mois-ci, encore %1$d visites</string>
-    <string name="loyalty_rotate_phone_description"><![CDATA[<font face="Open Sans"><b>Astuce :</b> Pour afficher votre carte fidélité, basculez votre mobile ou cliquez sur l’image.</font>]]></string>
     <string name="loyalty_updated_date">Mis à jour le %s</string>
     <string name="loyalty_date_temp_amount">A utiliser avant le %s</string>
     <string name="loyalty_voucher_title">Mes bons d\'achat</string>
     <string name="loyalty_create_card">Créer ma carte de fidélité</string>
     <string name="loyalty_create_card_secondary">Créer ma carte</string>
-    <string name="advantages_tile_vouchers_title_empty">0pérations vignettes</string>
     <string name="advantages_tile_sticker_none">Les opérations vignettes</string>
     <plurals name="advantages_tile_sticker_operation">
         <item quantity="one">%d opération vignettes</item>
@@ -757,11 +697,6 @@
     <string name="advantages_tile_low_budget">L\'avantage petits budgets</string>
     <string name="advantages_tile_communities">Les communautés</string>
     <string name="advantages_explanation_title">Tout savoir sur mes avantages fidélité</string>
-    <string name="advantages_explanation_text1">Des euros à cumuler sur votre carte de fidélité</string>
-    <string name="advantages_explanation_text2">Jusqu’à 10 % en avantage carte tous les jours sur les fruits et légumes</string>
-    <string name="advantages_explanation_text3">10 % en avantage carte tous les jours avec les communautés bébés et familles nombreuses</string>
-    <string name="advantages_explanation_text4">5 % en avantage carte tous les jours sur toutes vos courses avec l’avantage petits budgets</string>
-    <string name="advantages_explanation_text5">Des offres de la semaine rien que pour vous</string>
     <string name="advantages_explanation_cta">Voir mes avantages carte</string>
     <string name="advantages_current_store">Dans le magasin sélectionné</string>
     <plurals name="advantages_discount_visit_online">
@@ -825,10 +760,6 @@
     <string name="custom_offers_store_warning">Uniquement en magasin avec la carte de fidélité</string>
     <string name="custom_offers_store_warning_uses">Uniquement en magasin avec la carte de fidélité, dans la limite des bons disponibles</string>
     <string name="custom_offers_title">Mes offres de la semaine</string>
-    <plurals name="custom_offers_days_remaining">
-        <item quantity="one">%d jour restant</item>
-        <item quantity="other">%d jours restants</item>
-    </plurals>
     <string name="custom_offers_offers_cgu">Voir les conditions d\'utilisation</string>
     <string name="custom_offers_offers_remaining">Offre valable %1$d fois dans la limite des %2$d bons disponibles</string>
     <string name="custom_offers_offers_remaining_uses">Offre valable %1$d fois dans la limite des %2$d bons disponibles</string>
@@ -866,15 +797,10 @@
     <string name="custom_offers_detail_discount_usage_store_title">En magasin :</string>
     <string name="custom_offers_detail_discount_usage_store_text">sur présentation de la carte de fidélité.</string>
 
-    <string name="loyalty_state_waiting_association_title">Association de votre carte en cours</string>
-    <string name="loyalty_state_waiting_association_message">Nous sommes en train d\’associer votre carte de fidélité à votre compte Intermarché. Cette opération peut prendre quelques minutes.</string>
-
-    <string name="loyalty_exceed_error_dialog_message">Le montant du solde crédité sur votre carte de fidélité ne semble pas être à jour. Veuillez saisir de nouveau le montant fidélité que vous souhaitez utiliser.</string>
-
     <string name="associate_loyalty_card_title">Associer ma carte</string>
     <string name="activate_loyalty_card_title">Associer ma carte</string>
     <string name="menu_action_sopping_cart">Panier</string>
-
+    
     <string name="nav_bar_account">Compte</string>
     <string name="nav_bar_loyalty">Fidélité</string>
     <string name="nav_bar_quick_shopping">Courses minute</string>
@@ -898,7 +824,6 @@
     <string name="communities_baby_error_pregnancy">La date de terme doit être d\'au moins un jour et de neuf mois maximum</string>
 
     <string name="community_status_processing">En cours de traitement</string>
-    <string name="community_status_processing_title">Il nous reste à valider vos pièces justificatives</string>
     <string name="community_status_processing_desc">Vous recevrez dans les prochains jours un e-mail suite au traitement de votre demande d\'inscription</string>
     <string name="community_status_processing_prolong_desc">Vous recevrez dans les prochains jours un e-mail suite au traitement de votre demande de prolongation d\'inscription.</string>
     <string name="community_status_baby_processing_desc">Vous allez recevoir un e-mail suite au traitement de votre demande d\'inscription.</string>
@@ -910,14 +835,12 @@
     <string name="community_status_validated_baby">Votre enfant est né ? Renseignez sa date de naissance et son prénom.</string>
     <string name="community_status_see_products">Voir les produits</string>
     <string name="community_status_expire_soon">Arrive à expiration</string>
-    <string name="community_status_expire_soon_date">Expire le %s</string>
     <string name="community_status_expire_soon_extend">Prolonger mon inscription</string>
     <string name="community_status_expire_soon_remaining">%d jours restants : pour continuer à bénéficier des avantages de votre communauté, prolongez votre inscription.</string>
     <string name="community_status_expire_soon_baby">Vous pouvez prolonger votre inscription si vous avez eu ou attendez un nouvel enfant</string>
     <string name="community_status_expired">Expirée</string>
     <string name="community_status_date_expired">A expiré le %s</string>
     <string name="community_status_expired_extend">Refaire une demande d\'inscription</string>
-    <string name="community_status_expired_incentive">Pour bénéficier à nouveau de vos avantages, renouvelez vos pièces justificatives</string>
     <string name="community_status_terminated">Désinscrit</string>
     <string name="community_status_terminated_date">Désinscrit le %s</string>
     <string name="community_status_terminated_extend">Refaire une demande d\'inscription</string>
@@ -947,13 +870,9 @@
     <string name="communities_budget_title_check_condition_3">Mon nom est bien mentionné sur l\'attestation du quotient familial CAF ou MSA fournie et identique à celui renseigné sur ma carte de fidélité.</string>
     <string name="communities_budget_title_check_condition_error">Merci de bien vouloir confirmer ces informations</string>
     <string name="communities_budget_title_check_condition_next">Suivant</string>
-    <string name="communities_budget_attachment_title">Pièces justificatives</string>
-    <string name="communities_budget_attachment_desc">Transmettez-nous vos pièces justificatives :</string>
     <string name="communities_budget_attachment_info1">•\t\t\tJustificatif de quotient familial CAF ou MSA daté de moins d’un mois</string>
     <string name="communities_budget_attachment_info2">•\t\t\tJustificatif d\'identité (carte d\'identité, passeport ou titre de séjour)</string>
     <string name="communities_budget_attachment_ratio_help">Comment obtenir le quotient familial ?</string>
-    <string name="communities_budget_attachment_pick_file">Choisir un fichier</string>
-    <string name="communities_budget_attachment_subscribe">Valider</string>
     <string name="communities_budget_attachment_quantity">1 fichier minimum</string>
 
     <string name="communities_family_title">Intermarché\nfamilles nombreuses</string>
@@ -974,7 +893,6 @@
     <string name="community_family_child_second">Deuxième enfant</string>
     <string name="community_family_child_third">Troisième enfant</string>
     <string name="community_family_child_other">Enfant supplémentaire</string>
-    <string name="community_family_child_other_subtitle">Enfant supplémentaire</string>
 
     <string name="community_family_not_enough_children">Vous devez renseigner l’identité d’au moins 3 enfants pour vous inscrire.</string>
     <string name="community_family_no_minor">Au moins un des enfant doit être mineur.</string>
@@ -994,7 +912,6 @@
     <string name="community_family_attachment_model">Télécharger un modèle d’attestation</string>
     <string name="community_family_attachment_upload_cta">Choisir un fichier</string>
     <string name="community_family_attachment_upload_allowed">Formats acceptés : PDF, PNG, JPG, GIF.\nTaille de fichiers : 10 Mo maximum.</string>
-    <string name="community_family_attachment_upload_error_type">Ce format de fichier n’est pas accepté.</string>
     <string name="community_family_attachment_upload_error_size">Votre fichier dépasse la limite autorisée de 10 Mo.</string>
     <string name="community_family_attachment_upload_error_already_added">Un fichier avec le même nom existe déjà</string>
     <string name="community_family_attachment_upload_error_generic">Une erreur est survenue, veuillez réessayer</string>
@@ -1014,8 +931,6 @@
     <string name="community_baby_baby_hint">Prénom de l’enfant</string>
     <string name="community_baby_birth_date">Date de naissance</string>
     <string name="community_baby_pregnancy_date">Date du terme</string>
-    <string name="community_baby_cgu">En cliquant sur « Valider », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
-    <string name="community_baby_cgu_cta">Voir les Conditions Générales d\'Utilisation</string>
     <string name="community_baby_conditions_explanation">Tous les champs sont obligatoires. A défaut, votre demande d’inscription ne sera pas prise en compte. Le responsable de traitement est ITM ALIMENTAIRE INTERNATIONAL, dont le siège social est situé 24 rue Auguste Chabrières 75015 PARIS.\n\nVos données à caractère personnel sont traitées dans le cadre de l’adhésion aux communautés et des avantages du programme de fidélité sélectionnés par vos soins, des échanges d’informations entre nous, et la gestion de vos demandes d’exercice de droits.\n\nVous disposez d’un droit d’accès, de rectification, d’effacement de vos données à caractère personnel, d’un droit à la limitation du traitement, d’un droit d’opposition, d’un droit à la portabilité de vos données et du droit de définir des directives relatives à la conservation, à l\'effacement et à la communication de vos données à caractère personnel après votre décès. Pour en savoir plus sur les traitements de vos données et sur la gestion de vos droits :</string>
 
 
@@ -2098,26 +2013,16 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="feedback_callback_message">Merci ! Votre avis a été pris en compte.</string>
     <string name="account_profile_store_select_dialog_title">Choisissez votre Intermarché</string>
     <string name="account_profile_store_select_dialog_msg">Pour profiter de toutes nos fonctionnalités, associez un magasin à votre compte.</string>
-    <string name="loyalty_card_toggle_orientation">Pour afficher votre code barres lors de votre passage en caisse, basculez votre mobile.</string>
     <string name="loyalty_barcode_content_desc">Cette image est le code-barres de votre carte de fidélité. Vous pouvez la présenter en caisse.</string>
-    <string name="loyalty_store_show_details">Voir la fiche magasin</string>
 
-    <string name="loyalty_discounts_title">Une raison de plus de mieux manger</string>
     <string name="loyalty_discount_value_content_desc">%1$d pourcents tous les jours en avantage carte</string>
     <string name="loyalty_discount_right_part">%\ntous les\njours</string>
-    <string name="loyalty_discount_bottom_part">en avantage carte</string>
-    <string name="loyalty_discounts_contents">en avantage carte sur les fruits, les légumes et les produits bio de nos marques</string>
     <string name="loyalty_discounts_contents_optim_fid">En avantage carte sur les fruits et légumes*.</string>
     <string name="loyalty_discounts_contents_optim_fid_desc">*hors fruits et légumes secs, olives et épices.</string>
     <string name="loyalty_discounts_description">TOUS\nLES\nJOURS</string>
     <string name="loyalty_visits_show_more">En savoir plus ></string>
     <string name="loyalty_ongoing_visits_content_desc">Image : %1$d visites sur %2$d.</string>
     <string name="close_dialog_content_desc">Touchez pour fermer cet écran.</string>
-
-    <string name="loyalty_store_change_dialog_title">Votre magasin fidélité</string>
-    <string name="loyalty_store_change_dialog_body_nomadism"><![CDATA[<font face="Open Sans">Le magasin sur lequel vous allez associer votre carte est différent du magasin associé à votre compte digital.<br/><br/>Souhaitez-vous conserver le magasin <b>%s</b> comme magasin fidélité ou souhaitez-vous en changer ?</font>]]></string>
-    <string name="loyalty_store_change_dialog_keep_button">Conserver</string>
-    <string name="loyalty_store_change_dialog_change_button">Changer de magasin fidelité</string>
 
     <string name="delete_local_cart_before_auth_dialog_title">Avez-vous déjà un panier associé à votre compte ?</string>
     <string name="delete_local_cart_before_auth_dialog_msg">Que voulez-vous faire ?</string>
@@ -2146,29 +2051,11 @@ en cours</string>
     <!-- Onboarding -->
     <string name="onboarding_cta_next">Lire la suite</string>
     <string name="onboarding_cta_skip">Passer</string>
-    <string name="onboarding_cta_done">C\'est parti !</string>
 
-    <string name="onboarding_step1_toolbar_title">Bienvenue dans la version bêta</string>
     <string name="onboarding_step1_title">Bienvenue chez Intermarché</string>
     <string name="onboarding_step1_text">Courses en magasin, Drive, Livraison à domicile…\nDécouvrez le magasin le plus proche de chez vous qui correspond à votre façon de faire les courses.</string>
 
-    <string name="onboarding_step3_toolbar_title">Votre avis compte ! </string>
-    <string name="onboarding_step3_title">Votre fidélité connectée</string>
-    <string name="onboarding_step3_text">Profitez d’offres personnalisées et cumulez des avantages en euros à chaque achat. Vous verrez, on y prend goût très vite. </string>
-
-    <string name="onboarding_step2_toolbar_title">Comment faire une capture d\’écran ?</string>
-    <string name="onboarding_step2_title">Vos prospectus en ligne</string>
-    <string name="onboarding_step2_text">Consultez les prospectus de votre magasin pour profiter des offres et promotions du moment lors de vos courses en ligne ou en magasin.</string>
-
-    <string name="onboarding_step4_title">Vos courses simplifiées</string>
-    <string name="onboarding_step4_text">Choisissez les produits qui correspondent le plus à vos attentes, en fonction de vos besoins, valeurs et habitudes alimentaires.</string>
-
     <string name="new_feature_section_title">Nouveau</string>
-
-    <string name="onboarding_update_step1_title">Tout savoir sur ma consommation !</string>
-    <string name="onboarding_update_step1_text">Avec Mon alimentation, personnalisez vos courses et découvrez que Mieux Manger, ça a ses avantages !</string>
-    <string name="onboarding_update_step1_cta">Je découvre</string>
-    <string name="onboarding_update_step1_cta_deeplink">monintermarche://intermarche.com/moncompte/bilanconso</string>
 
     <string name="account_address_zipcode_not_found">Ce code postal n\'existe pas, veuillez vérifier votre saisie.</string>
     <string name="account_address_only_default_country">Seules les adresses de livraison en France sont disponibles pour le moment.</string>
@@ -2179,17 +2066,9 @@ en cours</string>
     <string name="feedback_title">Feedback</string>
     <string name="feedback_deeplink_title">Feedback</string>
 
-    <string name="account_beta">Bêta test</string>
-    <string name="account_beta_title">Aidez-nous à améliorer l\'application</string>
-    <string name="account_beta_subtitle">Ici, laissez-nous vos impressions, retrouvez toutes nos questions ou relancez le tutoriel.</string>
-    <string name="account_beta_leave_comment">Laisser un commentaire</string>
-    <string name="account_beta_answer_questions">Répondre à nos questions</string>
-    <string name="account_beta_start_tutorial">Revoir le tutoriel</string>
-    <string name="account_beta_questions">Répondre à nos questions</string>
     <string name="coupon_use_title">Utiliser mes bons d\'achat</string>
     <string name="coupon_use_amount">%1$s disponibles</string>
     <string name="coupon_minimum_1e"> Il doit rester minimum 1€ à payer sur votre commande après utilisation de vos bons d\'achats.</string>
-    <string name="payment_reduction_coupon">Bons d\'achat</string>
     <string name="delivery_shipping_address_no_address_state">Vous n\'avez pas encore renseigné votre adresse de livraison</string>
     <string name="delivery_shipping_address_add_address">Ajouter une adresse</string>
     <string name="delivery_shipping_address_principal_not_served">Votre adresse principale n\'est pas desservie</string>
@@ -2283,63 +2162,6 @@ en cours</string>
     <string name="product_replace_cta_no_replacement">Ne pas remplacer</string>
     <string name="product_replace_success">Votre produit a été remplacé. Nous vous invitons à vérifier votre panier.</string>
     <string name="universe_unclassified">Autres</string>
-    <string name="vouchers_activity">Mes offres personnalisées</string>
-    <string name="voucher_tab_available_offers">Disponibles</string>
-    <string name="voucher_tab_loaded_offers">Téléchargées</string>
-    <string name="voucher_none_available_title">Aucune offre disponible pour le moment</string>
-    <string name="voucher_count_available_offers">%1$d offres disponibles</string>
-    <string name="voucher_in_card_advantages">en avantage carte</string>
-    <string name="voucher_none_remaining">Vous ne pouvez plus ajouter d\'avantage jusqu\'à la fin du mois de %2$s.</string>
-    <string name="voucher_loadable_remaining">Vous pouvez ajouter %1$d avantages d\'ici la fin du mois de %2$s.</string>
-    <string name="voucher_loaded_none">Il semblerait que ce soit vide !</string>
-    <string name="voucher_loaded_none_desc">Vous n\'avez téléchargé aucune offre ce mois-ci</string>
-    <plurals name="voucher_do_preload">
-        <item quantity="one">Télécharger %1$d offre</item>
-        <item quantity="other">Télécharger %1$d offres</item>
-    </plurals>
-    <plurals name="voucher_loaded_count">
-        <item quantity="one">%1$d offre</item>
-        <item quantity="other">%1$d offres</item>
-    </plurals>
-    <string name="voucher_max_loaded_reached_title">Vous êtes au top !</string>
-    <string name="voucher_max_loaded_reached_desc">Vous avez téléchargé le maximum d\'offres sur votre carte de fidélité.\nRendez-vous le mois prochain.</string>
-    <string name="voucher_loaded_offers_amount_info">Soit au minimum %1$s d\'avantages sur votre carte fidélité en %2$s</string>
-    <string name="voucher_load_failure">Le téléchargement des offres a échoué</string>
-    <string name="voucher_partial_load">Certains avantages n\'ont pas pu être téléchargés. Veuillez réessayer ultérieurement.</string>
-    <string name="voucher_too_many_loaded_title">Vous devez choisir !</string>
-    <string name="voucher_too_many_loaded_body">Avec cette offre, vous dépasserez les 30 offres maximum par mois. Pour sélectionner celle-ci, veuillez en désélectionner une autre.</string>
-    <string name="voucher_preloaded_remaining">Vous pouvez encore en télécharger %1$d</string>
-    <string name="voucher_preloaded_warning">Attention !</string>
-    <string name="voucher_preloaded_warning_info">Vous n\'avez pas chargé l\'offre sélectionnée sur votre carte de fidélité</string>
-    <string name="voucher_preloaded_warning_ignore">Ne pas charger et sortir</string>
-    <string name="voucher_preloaded_count">(+%1$d)</string>
-
-    <string name="voucher_filters_filter">Filtrer par</string>
-    <string name="voucher_filters_brands">Marque</string>
-    <string name="voucher_filters_categories">Catégorie</string>
-    <string name="voucher_filters_delete_all">Tout effacer</string>
-    <string name="voucher_filters_delete">Effacer</string>
-    <plurals name="voucher_filters_validate_button">
-        <item quantity="zero">Pas d\'offre</item>
-        <item quantity="one" tools:ignore="ImpliedQuantity">Voir l\'offre</item>
-        <item quantity="other">Voir les %1$d offres</item>
-    </plurals>
-
-
-    <string name="loyalty_vouchers_title">Mes offres personnalisées</string>
-    <string name="loyalty_vouchers_first_use_info">choisissez vos offres personnalisées et profitez-en automatiquement en ligne ou en magasin</string>
-    <string name="loyalty_vouchers_see_offers_cta">Voir les offres</string>
-    <string name="loyalty_vouchers_first_use_banner">Jusqu\'à\n<b><font size="32">100 offres</font></b>\npersonnalisées en avantage carte</string>
-    <string name="loyalty_voucher_amount">Soit %1$s</string>
-    <string name="loyalty_vouchers_access_offers_cta">Voir les offres</string>
-    <string name="loyalty_voucher_offers">Offres</string>
-    <string name="loyalty_voucher_congrats">Bravo</string>
-    <string name="loyalty_voucher_all_offers_loaded">Vous avez téléchargé la totalité des offres ce mois-ci.</string>
-    <string name="loyalty_voucher_count_offers_content_desc">%1$d offres chargées sur un total de %2$d</string>
-    <string name="loyalty_voucher_full_offers_content_desc">Le maximum de %1$d offres à charger a été atteint.</string>
-    <string name="loyalty_voucher_in_card_advantages">en avantage carte*</string>
-    <string name="loyalty_voucher_complete">%1$d/%2$d offres\nsoit %3$s</string>
-    <string name="loyalty_vouchers_access_complete_offers_cta">Profiter de mes offres</string>
 
     <string name="prospectus_switch_to_single_page_content_desc">Voir les prospectus en images plein écran</string>
     <string name="prospectus_switch_to_grid_page_content_desc">Voir les prospectus sous forme de grille d\'images</string>
@@ -2356,9 +2178,6 @@ en cours</string>
     <string name="full_form_optin_email_voucher">- Bons de réduction :</string>
     <string name="full_form_optin_store_news">Actualités de votre magasin Intermarché</string>
     <string name="common_error_invalid_date">La date saisie n\'est pas valide !</string>
-    <string name="loyalty_rotate_screen_button_content_desc">Afficher la carte de fidélité en plein écran</string>
-    <string name="loyalty_store_limitations">Vous ne pouvez décagnotter que dans votre magasin fidélité.</string>
-    <string name="loyalty_vouchers_first_use_subtitle">Chaque mois à télécharger sur votre carte.</string>
     <string name="account_notification_dialog">Souhaitez-vous ouvrir la rubrique "Réglages" de votre téléphone pour %1$s les notifications de l\'application Intermarché</string>
     <string name="account_notification_dialog_enable">activer</string>
     <string name="account_notification_dialog_disable">désactiver</string>
@@ -2379,8 +2198,6 @@ en cours</string>
         <item>Mes avantages de novembre</item>
         <item>Mes avantages de décembre</item>
     </string-array>
-    <string name="loyalty_text_advantages_month_highlight">Avec %1$s visites en magasin, vous bénéficiez de %2$s %% </string>
-    <string name="loyalty_text_advantages_month_regular">sur les fruits et légumes. Chaque commande en ligne compte pour 2 visites.</string>
 
     <string name="account_item_discount_title">Mes avantages</string>
     <string name="account_item_discount_subtitle">Mes bons d\'achat et réductions</string>
@@ -2763,20 +2580,11 @@ en cours</string>
     <string name="eco_score_dialog_know_more">En savoir plus sur l’Eco-Score</string>
     <string name="eco_score_dialog_url">https://docs.score-environnemental.com/methodologie/fonctionnement-general</string>
 
-    <string name="score_standard_highlight_list_title">Ça, c’est le score calculé par Innit, spécialiste indépendant de la nutrition</string>
-    <string name="score_standard_highlight_list_desc">Ce score sur 100 vous aide à choisir vos produits pour mieux manger.\nRendez-vous sur un produit pour en savoir plus.</string>
-
-    <string name="score_highlight_product_title">Votre produit en plus clair !</string>
-    <string name="score_highlight_product_desc">Avec Innit, spécialiste indépendant de la nutrition, on vous aide à mieux choisir grâce à un score. Il prend en compte la qualité nutritionnelle, la présence d’additifs et la certification bio.</string>
-
     <string name="socre_standard">Score Standard</string>
     <string name="socre_custom">Votre Score</string>
-    <string name="score_complete_prefs">Complétez ou modifiez vos préférences pour personnaliser au mieux votre score Innit.</string>
-    <string name="score_custom_knowmore"><![CDATA[Vous avez d’autres questions sur Innit ?<br/><b>en savoir plus</b>]]></string>
 
 
     <string name="score_explanation_label">= %s</string>
-    <string name="score_highlight_explanation_nutrition_desc">Innit, spécialiste indépendant de la nutrition, vous permet d’y voir clair parmi toutes les valeurs nutritionnelles d’un produit.\n\nChaque nutriment dispose d’une pastille avec un code couleur. La couleur indique si la teneur en ce nutriment est bonne ou moins bonne en fonction des seuils recommandés.\n\nVous pouvez donc situer en un clin d’œil le positionnement nutritionnel d’un produit.​</string>
     <string name="innit_explanation_nutrition_title">Grâce aux codes couleur Innit, vous pouvez analyser les valeurs nutritionnelles du produit en un clin d’œil.</string>
     <string name="nutrition_tab_itm">Votre Produit</string>
     <string name="additifs">Additifs</string>
@@ -2828,25 +2636,17 @@ en cours</string>
     <string name="smart_conso_beta_text_1">Répondez dès maintenant aux questions qui vous feront bénéficier d’un score personnalisé très bientôt, selon votre profil et vos préférences.</string>
     <string name="smart_conso_beta_text_2">Et comme c’est une avant-première, nous comptons sur vous pour nous ​partager votre avis !​</string>
     <string name="smart_conso_scroll">Comment ça marche ?</string>
-    <string name="scroll_smart_conso_text">Vous pouvez déplacer les questions de façon horizontal ou vertical</string>
-    <string name="scroll_smart_conso_filter">Vous pouvez choisir de répondre aux questions que vous voulez, dans l’ordre que vous voulez</string>
     <string name="scroll_smart_conso_text_1">Baladez-vous pour répondre aux questions. C’est facile !</string>
     <string name="scroll_smart_conso_text_2">Vous pouvez choisir de répondre aux questions que vous voulez, dans l’ordre que vous voulez.</string>
     <string name="smart_conso_theme">De quoi on parle ?</string>
     <string name="c_est_parti">C’est parti !</string>
-    <string name="skip"><u>Passer</u></string>
     <string name="smart_conso_recap_faq_deeplink"><![CDATA[Vous avez des questions sur Mon alimentation ?\n<b><font color="#EF1033" >Consulter notre FAQ</font></b>]]> </string>
-    <string name="reset">Reinitialiser</string>
     <string name="faq">Consulter la FAQ</string>
-    <string name="scan_history">Historique</string>
     <string name="scan_history_delete">Supprimer de mon historique</string>
     <string name="scan_history_delete_confirm">Voulez-vous vraiment supprimer l\'historique ?</string>
     <string name="scan_history_empty">Supprimer l\'historique</string>
-    <string name="scan_history_nb_products">%1$s produits</string>
-    <string name="scan_history_no_products">Aucun produit disponible</string>
     <string name="scan_history_add_list">Ajouter à une liste de courses</string>
     <string name="customise_innit_score_empty">Personnalisez votre score !</string>
-    <string name="customise_innit_score_not_empty">Affinez votre score personnalisé !</string>
     <string name="recap_smart_conso_cookies">Politique des données personnelles</string>
     <string name="recap_smart_conso_delet_preferences">Réinitialiser mes réponses</string>
     <string name="consentements">Consentements</string>
@@ -2879,7 +2679,6 @@ en cours</string>
     <string name="questionnaire_fill_incentive">Complétez votre profil Mon alimentation !</string>
     <string name="questionnaire_continue_before_mandatory_title">Continuez à renseigner vos préférences alimentaires !</string>
     <string name="questionnaire_continue_after_mandatory_title">Continuez à renseigner vos préférences alimentaires !</string>
-    <string name="questionnaire_continue_title">Continuez à renseigner vos préférences alimentaires !</string>
     <!-- Optins-->
     <!-- Account creation -->
     <string name="optin_account_creation_form_title">Profitez des offres et actualités</string>
@@ -2943,13 +2742,6 @@ en cours</string>
     <string name="suggestion_shelves_separator"><![CDATA[>]]></string>
 
     <!-- Highlight features -->
-    <string name="highlight_new_feature">Nouvelle\nfonctionnalité !</string>
-    <string name="highlight_feature_innit">Personnalisez\nvotre score Innit</string>
-    <string name="highlight_new">Nouveau !</string>
-    <string name="highlight_scan_home_not_ecommerce">Nouveau !</string>
-    <string name="highlight_scan_home_ecommerce">Nouveau !</string>
-    <string name="highlight_scan_details_ecommerce">Scannez vos produits et accédez à toutes leurs informations en un clin d’œil.​</string>
-    <string name="highlight_scan_details_not_ecommerce">Scannez vos produits et accédez à toutes leurs informations en un clin d’œil.</string>
 
     <string name="op_shopping_cart_dialog_empty_message">Êtes-vous certain de vouloir supprimer tous les produits de ce panier\u00a0?</string>
     <string name="recap_delivery_title">Récapitulatif</string>
@@ -2982,19 +2774,12 @@ en cours</string>
     <string name="error_validation_payment_refused">Paiement refusé</string>
 
     <!--scan etendu-->
-    <string name="product_soon_availble">Bientôt Disponible</string>
     <string name="product_not_availble">Produit Indisponible</string>
-    <string name="scan_title_empty_state_quick_view">Produit non reconnu</string>
     <string name="scan_title_unknown">Produit inconnu</string>
     <string name="scan_message_unknown">Aucun résultat ne correspond à cette recherche.</string>
     <string name="scan_title_error">On vous a perdu !</string>
     <string name="scan_message_error">Il y a eu un souci de connexion. Essayez de scanner à nouveau. </string>
     <string name="scan_cta_error">Relancer le scan</string>
-    <string name="scan_message_empty_state_quick_view">Mince, nous ne reconnaissons pas ce produit.</string>
-    <string name="bar_code_format_empty_state">N° %s</string>
-    <string name="scan_scroll_snack_title">Ça vous plairait ? Dites-le-nous !</string>
-    <string name="scan_scroll_snack_message">On aimerait votre avis sur des améliorations potentielles.</string>
-    <string name="scan_scroll_snack_cta">Donner mon avis</string>
 
     <!-- Vignettes (stickers) -->
     <string name="stickers_title">Mes vignettes</string>
@@ -3049,7 +2834,6 @@ en cours</string>
     <string name="cta_change_pdv_force">@string/understood</string>
 
     <!--ConsoMieux Account Entries -->
-    <string name="conso_mieux_description">Avec Mon alimentation, personnalisez vos courses et découvrez que Mieux Manger, ça a ses avantages !</string>
     <string name="conso_mieux_prefs">Mes préférences alimentaires</string>
     <string name="conso_mieux_prefs_details">Recommandations et informations personnalisées sur les produits.</string>
     <string name="conso_mieux_savings_card_no_card">C’est le total des euros que vous avez cumulés en avantages avec votre carte de fidélité lors de vos courses en ligne.</string>
@@ -3149,16 +2933,12 @@ en cours</string>
     <string name="conso_mieux_reports_tab_additives_subtext">%1$s %% de vos produits avec score Innit sont sans additifs.</string>
     <string name="conso_mieux_reports_detail_2">Pour information, vos fruits et légumes en vrac ne sont pas comptés ici !</string>
     <string name="conso_mieux_reports_gauge_percent">%1$s %%</string>
-    <string name="conso_mieux_reportsproducts">%1$s produits</string>
-    <string name="conso_mieux_date_since">Depuis le %1$s</string>
-    <string name="conso_mieux_date_on_year">Sur l\'année %1$s</string>
 
     <!-- Reports Products By Score-->
     <string name="products_by_score_header_explanation">Découvrez nos recommandations de produits mieux notés (dont 1 moins cher) !\nPour cela, cliquez sur le bouton rouge à double flèche.\n</string>
     <string name="products_by_score_explanation_validate">@string/understood</string>
 
     <!-- Product Alternatives -->
-    <string name="alternatives_product_title">Produits de remplacement</string>
     <string name="alternatives_product_subtitle">Produits alternatifs</string>
 
     <!--memo-->

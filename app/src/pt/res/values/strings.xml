@@ -91,7 +91,7 @@
     <string name="account_menu_general_sales_conditions_itm">CGV Intermarché</string>
     <string name="account_menu_general_sales_conditions_mkp">CG Marketplace</string>
     <string name="account_menu_personal_data">Dados pessoais</string>
-    <string name="account_menu_cookies">T_Politique de cookies</string>
+    <string name="account_menu_cookies">Política de cookies</string>
     <string name="account_menu_user_consent">Os meus consentimentos</string>
     <string name="account_menu_signout">Terminar sessão</string>
     <string name="account_menu_terms_of_service">Termos e condições gerais de utilização</string>
@@ -260,7 +260,7 @@
     <string name="delivery_error_min_command_msg">Complete o seu carrinho ou escolha outra modalidade de recolha.</string>
     <string name="delivery_fragment_address_title">Morada de entrega</string>
     <string name="delivery_fragment_full_title">%1$s - %2$s</string>
-    <string name="delivery_warning_ac_day">À partir desta data, algumas das suas vantagens em cartão deixarão de estar disponíveis</string>
+    <string name="delivery_warning_ac_day">A partir desta data, algumas das suas vantagens em cartão deixarão de estar disponíveis</string>
     <string name="delivery_fragment_validation_err_address">Indique a sua morada de entrega</string>
     <string name="delivery_fragment_validation_err_dialog_ok">@string/ok</string>
     <string name="delivery_fragment_validation_err_dialog_title">Mais devagar\u00a0!</string>
@@ -377,8 +377,7 @@
 
     <string name="delivery_card_shipping_pricing_threshold_segment">de %1$s a %2$s</string>
     <string name="delivery_card_shipping_pricing_threshold_above">a partir de %s</string>
-    <string name="delivery_card_shipping_pricing_threshold_below">T_jusqu\'à %s</string>
-    <string name="delivery_card_shipping_pricing_conditions">T_*Frais susceptibles de varier suivant le créneau choisi lors de la commande.</string>
+
     <string name="delivery_card_shipping_error_minimum_amount_message">Mais do que %s em compras de produtos Intermarché para usufruir da entrega.</string>
 
     <string name="delivery_card_shipping_error_max_volume_message">O seu carrinho contém mais de %s&#160;L. Reduza as quantidades para usufruir da entrega.</string>
@@ -523,7 +522,7 @@
     <string name="home_deeplink_title">Página inicial</string>
     <string name="home_gas_prices_title">Preço dos combustíveis</string>
     <string name="home_gas_prices_open_247">24h por dia - 7 dias por semana</string>
-    <string name="home_gas_prices">T_*Prix indicatifs, non contractuels. Seul les prix affichés à la pompe font foi. Source : http://prix-carburants.gouv.fr, le %s</string>
+    <string name="home_gas_prices">*Preços indicativos, não contratuais. Apenas são válidos os preços afixados na bomba. Fonte: http://prix-carburants.gouv.fr, a %s</string>
     <string name="home_gas_price_name_E10">E10</string>
     <string name="home_gas_price_name_SP98">SP98</string>
     <string name="home_gas_price_name_SP95">SP95</string>
@@ -822,61 +821,61 @@
     <string name="community_family_conditions_explanation">Todos os campos são obrigatórios. Na falta dos mesmos, o seu pedido de inscrição não será tido em conta. O responsável pelo tratamento é a ITM ALIMENTAIRE INTERNATIONAL, com sede em 24 rue Auguste Chabrières 75015 PARIS.\n\nOs seus dados pessoais são processados no âmbito da sua adesão às comunidades e às vantagens do programa de fidelidade selecionadas por si, na troca de informações e na gestão dos seus pedidos de exercício de direitos.\n\nO titular e os/as filhos/as relativamente aos/às quais forneceu informações dispõem do direito de acesso, retificação e apagamento dos seus dados pessoais, do direito à limitação do tratamento, do direito de oposição, do direito à portabilidade dos seus dados e do direito de definir indicações relativas à conservação, ao apagamento e à comunicação dos seus dados pessoais após o seu falecimento. Importa referir que se um/a dos/as filhos/as exercer um dos direitos que origine a remoção dos seus dados, poderemos ser obrigados a deixar de lhe atribuir as vantagens associadas às comunidades, caso as condições de elegibilidade deixem de estar reunidas.\n\nPara saber mais sobre o processamento dos seus dados e a gestão dos seus direitos:</string>
     <string name="community_family_conditions_explanation_click">Clique aqui</string>
 
-    <string name="community_baby_activity_title">T_Intermarché bébés</string>
-    <string name="community_baby_title">T_Inscription à la communauté bébé</string>
-    <string name="community_baby_mandatory">T_Tous les champs sont obligatoires.</string>
-    <string name="community_baby_optional">T_Facultatif</string>
-    <string name="community_baby_error">T_Veuillez renseigner ce champ.</string>
-    <string name="community_baby_pregnancy_check">T_C’est une grossesse en cours.</string>
-    <string name="community_baby_baby_hint">T_Prénom de l’enfant</string>
-    <string name="community_baby_birth_date">T_Date de naissance</string>
-    <string name="community_baby_pregnancy_date">T_Date du terme</string>
-    <string name="community_baby_cgu">T_En cliquant sur « Valider », je reconnais avoir lu et accepté les Conditions Générales d\'Utilisation de la carte de fidélité Intermarché, et notamment le traitement de mes données personnelles.</string>
-    <string name="community_baby_cgu_cta">T_Voir les Conditions Générales d\'Utilisation</string>
-    <string name="communities_baby_error_birth">T_La date de naissance doit être de moins de 2 ans et de plus d\'un jour</string>
-    <string name="communities_baby_error_pregnancy">T_La date de terme doit être d\'au moins un jour et de neuf mois maximum</string>
-    <string name="community_baby_conditions_explanation">T_Tous les champs sont obligatoires. A défaut, votre demande d’inscription ne sera pas prise en compte. Le responsable de traitement est ITM ALIMENTAIRE INTERNATIONAL, dont le siège social est situé 24 rue Auguste Chabrières 75015 PARIS.\n\nVos données à caractère personnel sont traitées dans le cadre de l’adhésion aux communautés et des avantages du programme de fidélité sélectionnés par vos soins, des échanges d’informations entre nous, et la gestion de vos demandes d’exercice de droits.\n\nVous disposez d’un droit d’accès, de rectification, d’effacement de vos données à caractère personnel, d’un droit à la limitation du traitement, d’un droit d’opposition, d’un droit à la portabilité de vos données et du droit de définir des directives relatives à la conservation, à l\'effacement et à la communication de vos données à caractère personnel après votre décès. Pour en savoir plus sur les traitements de vos données et sur la gestion de vos droits :</string>
+    <string name="community_baby_activity_title">Intermarché Bebés</string>
+    <string name="community_baby_title">Inscrição na comunidade Bebés</string>
+    <string name="community_baby_mandatory">Todos os campos são obrigatórios.</string>
+    <string name="community_baby_optional">Opcional</string>
+    <string name="community_baby_error">Preencha, por favor, este campo.</string>
+    <string name="community_baby_pregnancy_check">Gravidez.</string>
+    <string name="community_baby_baby_hint">Nome próprio da criança</string>
+    <string name="community_baby_birth_date">Data de nascimento</string>
+    <string name="community_baby_pregnancy_date">Data prevista</string>
+    <string name="community_baby_cgu">Ao clicar em “Validar”, reconheço que li e aceitei os termos e condições gerais de utilização do cartão de fidelidade Intermarché, designadamente no que respeita ao tratamento dos meus dados pessoais.</string>
+    <string name="community_baby_cgu_cta">Ver os termos e condições gerais de utilização</string>
+    <string name="communities_baby_error_birth">A data de nascimento deve ser inferior a 2 anos e superior a 1 dia</string>
+    <string name="communities_baby_error_pregnancy">A data prevista deve ser, no mínimo, de 1 dia e, no máximo, de 9 meses</string>
+    <string name="community_baby_conditions_explanation">Todos os campos são obrigatórios. Na falta dos mesmos, o seu pedido de inscrição não será tido em conta. O responsável pelo tratamento é a ITM ALIMENTAIRE INTERNATIONAL, com sede em 24 rue Auguste Chabrières 75015 PARIS.\n\nOs seus dados pessoais são processados no âmbito da adesão às comunidades e das vantagens do programa de fidelidade selecionadas por si, na troca de informações e na gestão dos seus pedidos de exercício de direitos.\n\nDispõe do direito de acesso, retificação e apagamento dos seus dados pessoais, do direito à limitação do tratamento, do direito de oposição, do direito à portabilidade dos seus dados e do direito de definir indicações relativas à conservação, ao apagamento e à comunicação dos seus dados pessoais após o seu falecimento. Para saber mais sobre o processamento dos seus dados e a gestão dos seus direitos:</string>
 
-    <string name="community_status_processing">T_En cours de traitement</string>
-    <string name="community_status_processing_title">T_Il nous reste à valider vos pièces justificatives</string>
-    <string name="community_status_processing_desc">T_Vous recevrez dans les prochains jours un e-mail pour confirmer votre inscription</string>
-    <string name="community_status_processing_prolong_desc">T_Vous recevrez dans les prochains jours un e-mail suite au traitement de votre demande d\'inscription</string>
-    <string name="community_status_baby_processing_desc">T_Vous allez recevoir un e-mail suite au traitement de votre demande d\'inscription.</string>
-    <string name="community_status_baby_processing_prolong_desc">T_Votre demande est finalisée. Vous recevrez un e-mail dès la prolongation de vos avantages.</string>
-    <string name="community_status_processing_active">T_Vos avantages restent actifs toute la durée du traitement</string>
-    <string name="community_status_processing_active_validated">T_Validée le %1$s</string>
-    <string name="community_status_validated">T_Validée</string>
-    <string name="community_status_validated_date">T_Validée le %1$s - Expire le %2$s</string>
-    <string name="community_status_validated_baby">T_Votre enfant est né ? Renseignez sa date de naissance et son nom !</string>
-    <string name="community_status_see_products">T_Voir les produits</string>
-    <string name="community_status_expire_soon">T_Arrive à expiration</string>
-    <string name="community_status_expire_soon_date">T_Expire le %s</string>
-    <string name="community_status_expire_soon_extend">T_Prolonger mon inscription</string>
-    <string name="community_status_expire_soon_remaining">T_%d jours restants : pour continuer à bénéficier des avantages de votre communauté, prolongez votre inscription</string>
-    <string name="community_status_expire_soon_baby">T_Vous pouvez prolonger votre inscription si vous attendez un nouvel enfant</string>
-    <string name="community_status_expired">T_Expirée</string>
-    <string name="community_status_date_expired">T_A expiré le %s</string>
-    <string name="community_status_expired_extend">T_Refaire une demande d\'inscription</string>
-    <string name="community_status_expired_incentive">T_Pour bénéficier à nouveau de vos avantages, renouvelez vos pièces justificatives</string>
-    <string name="community_status_terminated">T_Désinscrit</string>
-    <string name="community_status_terminated_date">T_Désinscrit le %s</string>
-    <string name="community_status_terminated_extend">T_Refaire une demande d\'inscription</string>
-    <string name="community_status_refusal">T_Refusée</string>
-    <string name="community_status_invalid">T_Invalide</string>
-    <string name="community_status_refusal_reason">T_Votre demande a été refusée car</string>
-    <string name="community_status_refusal_extend_reason">T_Votre demande de prolongation a été refusée car</string>
-    <string name="community_status_refusal_subscribe_text">T_Refaire une demande d\'inscription</string>
-    <string name="community_status_refusal_attachment_text">T_Re-télécharger mes justificatifs</string>
-    <string name="community_status_refusal_explanation_text">T_Pour plus d’informations, référez-vous à l’e-mail que vous avez reçu à ce sujet ou contactez le service clients</string>
-    <string name="community_status_closed">T_Cloturée</string>
-    <string name="community_status_unsubscribe_text">T_Me désinscrire</string>
+    <string name="community_status_processing">A processar</string>
+    <string name="community_status_processing_title">Falta-nos validar os seus comprovativos</string>
+    <string name="community_status_processing_desc">Nos próximos dias, irá receber um e-mail a confirmar a sua inscrição</string>
+    <string name="community_status_processing_prolong_desc">Nos próximos dias, irá receber um e-mail no seguimento do processamento do seu pedido de inscrição</string>
+    <string name="community_status_baby_processing_desc">Irá receber um e-mail no seguimento do processamento do seu pedido de inscrição.</string>
+    <string name="community_status_baby_processing_prolong_desc">O seu pedido está concluído. Irá receber um e-mail aquando do prolongamento das suas vantagens.</string>
+    <string name="community_status_processing_active">As suas vantagens mantêm-se ativas ao longo de todo o tratamento</string>
+    <string name="community_status_processing_active_validated">Validado a %1$s</string>
+    <string name="community_status_validated">Validado</string>
+    <string name="community_status_validated_date">Validado a %1$s - Expira a %2$s</string>
+    <string name="community_status_validated_baby">O/A seu/sua filho/a já nasceu? Insira a sua data de nascimento e o nome!</string>
+    <string name="community_status_see_products">Ver os produtos</string>
+    <string name="community_status_expire_soon">A expirar</string>
+    <string name="community_status_expire_soon_date">Expira a %s</string>
+    <string name="community_status_expire_soon_extend">Prolongar a minha inscrição</string>
+    <string name="community_status_expire_soon_remaining">%d dias restantes: para continuar a usufruir das vantagens da sua comunidade, prolongue a sua inscrição</string>
+    <string name="community_status_expire_soon_baby">Pode prolongar a sua inscrição caso esteja à espera de outro filho</string>
+    <string name="community_status_expired">Expirado</string>
+    <string name="community_status_date_expired">Expirou a %s</string>
+    <string name="community_status_expired_extend">Fazer um novo pedido de inscrição</string>
+    <string name="community_status_expired_incentive">Para voltar a usufruir das suas vantagens, renove os seus comprovativos</string>
+    <string name="community_status_terminated">Inscrição cancelada</string>
+    <string name="community_status_terminated_date">Inscrição cancelada a %s</string>
+    <string name="community_status_terminated_extend">Fazer um novo pedido de inscrição</string>
+    <string name="community_status_refusal">Recusado</string>
+    <string name="community_status_invalid">Inválido</string>
+    <string name="community_status_refusal_reason">O seu pedido foi recusado por</string>
+    <string name="community_status_refusal_extend_reason">O seu pedido de prolongamento foi recusado por</string>
+    <string name="community_status_refusal_subscribe_text">Fazer um novo pedido de inscrição</string>
+    <string name="community_status_refusal_attachment_text">Voltar a carregar os meus comprovativos</string>
+    <string name="community_status_refusal_explanation_text">Para mais informações, consulte o e-mail que recebeu sobre este assunto ou contacte o serviço de apoio ao cliente</string>
+    <string name="community_status_closed">Fechado</string>
+    <string name="community_status_unsubscribe_text">Cancelar a minha inscrição</string>
     <string name="community_status_unsubscribe_title_family">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté familles nombreuses ?</string>
     <string name="community_status_unsubscribe_title_baby">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté bébés ?</string>
     <string name="community_status_unsubscribe_title_budget">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté petits budgets ?</string>
-    <string name="community_status_unsubscribe_message">T_En cas de désinscription, les informations enregistrées seront supprimées, les avantages désactivés, sans résilier la carte de fidélité.</string>
-    <string name="community_status_unsubscribe_family">T_Vous n\'êtes plus inscrit à la communauté familles nombreuses</string>
-    <string name="community_status_unsubscribe_baby">T_Vous n\'êtes plus inscrit à la communauté bébés</string>
-    <string name="community_status_unsubscribe_budget">T_Vous n\'êtes plus inscrit à la communauté petit budgets</string>
+    <string name="community_status_unsubscribe_message">Caso cancele a sua inscrição, as informações guardadas serão eliminadas e as vantagens serão desativadas, mas o cartão de fidelidade não será anulado.</string>
+    <string name="community_status_unsubscribe_family">Já não está inscrito/a na comunidade Famílias Numerosas</string>
+    <string name="community_status_unsubscribe_baby">Já não está inscrito/a na comunidade Bebés</string>
+    <string name="community_status_unsubscribe_budget">Já não está inscrito/a na comunidade Orçamentos Limitados</string>
 
 
     <!-- Orders -->
@@ -901,10 +900,10 @@
     <string name="order_details_cancel_button">Anular a encomenda</string>
     <string name="order_details_mkp_cancel_button">Anular a encomenda</string>
     <string name="order_details_mkp_confirm_order_button">Confirmar a receção</string>
-    <string name="order_details_mkp_confirm_order_error_title">T_Merci d’avoir confirmé la réception de votre colis</string>
-    <string name="order_details_mkp_confirm_order_error_message">T_Votre demande est en cours de traitement</string>
-    <string name="order_details_mkp_rate_seller_popup_title">T_Tout s\’est-il bien déroulé ?</string>
-    <string name="order_details_mkp_rate_seller_popup_message">T_Nous sommes ravis d\’apprendre que votre commande est bien arrivée. Prenez quelques secondes pour donner une note à votre vendeur.</string>
+    <string name="order_details_mkp_confirm_order_error_title">Obrigado por ter confirmado a receção da sua encomenda</string>
+    <string name="order_details_mkp_confirm_order_error_message">O seu pedido está a ser processado</string>
+    <string name="order_details_mkp_rate_seller_popup_title">Correu tudo bem?</string>
+    <string name="order_details_mkp_rate_seller_popup_message">Ficamos felizes por saber que a sua encomenda chegou bem. Classifique o seu vendedor, demora apenas uns segundos.</string>
     <string name="order_details_cancellation_failed">Não foi possível cancelar a sua encomenda</string>
     <string name="order_details_invoice_open_pdf_failed">Não é possível abrir o ficheiro. Para ver a sua fatura, instale uma aplicação para ler ficheiros PDF.</string>
     <string name="order_details_non_cancelable_msg">Já estamos a preparar a sua encomenda. Já não a pode cancelar.</string>
@@ -929,13 +928,13 @@
     <string name="order_recap_status_title_all_ko">NÃO FOI POSSÍVEL CONCLUIR A SUA ENCOMENDA</string>
 
     <string name="order_recap_status_desc_success_drive_online">Irá receber um e-mail com o resumo da sua encomenda. Esta será debitada quando vier recolhê-la ao Drive.</string>
-    <string name="order_recap_status_desc_success_drive_mkp">T_Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée lorsque vous viendrez la récupérer en Drive.\n\nPour les produits achetés auprès de nos vendeurs partenaires, vous allez recevoir un e-mail de confirmation de la part de chaque vendeur. Une fois validée, chaque commande fera l’objet d’un débit séparé.</string>
+    <string name="order_recap_status_desc_success_drive_mkp">Irá receber um e-mail com o resumo da sua encomenda. Esta será debitada quando vier recolhê-la ao Drive.\n\nNo caso dos produtos comprados aos nossos vendedores parceiros, irá receber um e-mail de confirmação de cada vendedor. Depois de validada, cada encomenda será objeto de um débito separado.</string>
     <string name="order_recap_status_desc_success_drive_terminal">Irá receber um e-mail com o resumo da sua encomenda. O pagamento será efetuado diretamente na loja quando vier recolher a sua encomenda.\n\nNo momento da recolha da sua encomenda, serão aceites os seguintes métodos de pagamento: %s.</string>
     <string name="order_recap_status_desc_success_lad_online">Irá receber um e-mail com o resumo da sua encomenda. Esta será debitada no momento da entrega.</string>
-    <string name="order_recap_status_desc_success_lad_mkp">T_Vous allez recevoir un e-mail avec le récapitulatif de votre commande. Celle-ci sera débitée au moment de la livraison.\n\nPour les produits achetés auprès de nos vendeurs partenaires, vous allez recevoir un e-mail de confirmation de la part de chaque vendeur. Une fois validée, chaque commande fera l’objet d’un débit séparé.</string>
+    <string name="order_recap_status_desc_success_lad_mkp">Irá receber um e-mail com o resumo da sua encomenda. Esta será debitada no momento da entrega.\n\nNo caso dos produtos comprados aos nossos vendedores parceiros, irá receber um e-mail de confirmação de cada vendedor. Depois de validada, cada encomenda será objeto de um débito separado.</string>
     <string name="order_recap_status_desc_success_lad_delivery">Irá receber um e-mail com o resumo da sua encomenda.\n\nO pagamento será efetuado diretamente ao vendedor por %s na receção da encomenda.</string>
     <string name="order_recap_status_desc_success_lad_delivery_separator"> ou </string>
-    <string name="order_recap_status_desc_success_mkp">T_Vous allez recevoir un e-mail de confirmation de la part de chaque vendeur partenaire. Une fois validée, chaque commande fera l’objet d’un débit séparé.</string>
+    <string name="order_recap_status_desc_success_mkp">Irá receber um e-mail de confirmação de cada vendedor parceiro. Depois de validada, cada encomenda será objeto de um débito separado.</string>
 
     <string name="order_recap_status_desc_partial_fail">Houve um problema num ou em vários dos seus carrinhos. Infelizmente, não foi possível concluir algumas encomendas. Estes carrinhos não serão debitados. Mas a boa notícia é que os outros carrinhos foram registados corretamente. Receberá um e-mail de confirmação relativamente aos mesmos.</string>
     <string name="order_recap_status_desc_all_ko">Houve um problema no seu carrinho. Infelizmente, a encomenda não foi validada. Este carrinho não será debitado. Por favor, volte a fazer a sua encomenda.</string>
@@ -1114,8 +1113,8 @@
     <string name="benefit_bundle_discount_right2">.ºE</string>
 
     <plurals name="benefit_bundle_discount_unit_left">
-        <item quantity="one">T_OFFERT</item>
-        <item quantity="other">T_OFFERTS</item>
+        <item quantity="one">OFERECIDO</item>
+        <item quantity="other">OFERECIDOS</item>
     </plurals>
 
     <string name="scan_loyalty_card_title">Digitalizar o meu cartão</string>
@@ -1130,7 +1129,7 @@
     <string name="productsfilters_title">Refinar</string>
     <string name="productsfilters_filter_label">%1$s (%2$d)</string>
     <string name="productsfilters_footer_clear">Apagar tudo</string>
-    <string name="productsfilters_france_origin">Afficher seulement les produits de pays\nd’origine France</string>
+    <string name="productsfilters_france_origin">Afficher seulement les produits de pays\nd’origine France</string> <!-- TODO -->
     <plurals name="productsfilters_footer_ok">
         <item quantity="one">Ver o produto</item>
         <item quantity="other">Ver os %s produtos</item>
@@ -1166,7 +1165,7 @@
     <string name="search_product_see_details">Ver mais detalhes</string>
     <string name="search_product_unavailable">Indisponível</string>
     <string name="search_product_volume">%1$d%2$s</string>
-    <string name="search_query_hint">T_Lait, oeuf, pain</string>
+    <string name="search_query_hint">Procurar um produto…</string>
     <string name="search_snackbar_cta_ok">@string/ok</string>
     <string name="search_snackbar_cta_retry">tentar novamente</string>
     <string name="search_snackbar_no_network">@string/error_no_network</string>
@@ -1202,7 +1201,7 @@
     <string name="signup_create_account_cta">Criar uma conta</string>
     <string name="signup_terms_of_service">Ao criar a minha conta, confirmo ter mais de 18 anos e aceito <a href="https://www.intermarche.com/informations-legales/mentions-legales">as condições gerais de utilização</a> do serviço.</string>
 
-    <string name="signup_account_creation_with_google">T_avec Google</string>
+    <string name="signup_account_creation_with_google">com o Google</string>
     <string name="signup_account_creation_header">Crie a sua conta em menos de 2 minutos\u00a0! Em primeiro lugar, escolha as suas informações de acesso.</string>
     <string name="signup_action_later">Mais tarde</string>
     <string name="signup_rgpd_see_more">Ver mais detalhes</string>
@@ -1211,13 +1210,13 @@
     <string name="signup_email_error_dialog_already_exist_action">Iniciar sessão</string>
     <string name="signup_email_error_dialog_already_exist_message">Introduza outro endereço ou inicie sessão com esse endereço.</string>
     <string name="signup_email_error_dialog_already_exist_title">Este endereço de e-mail já se encontra associado a uma conta.</string>
-    <string name="signup_email_error_dialog_inactive_account_action">T_Renvoyer l’email</string>
-    <string name="signup_resend_activation_mail_success_title">T_Vous avez reçu un e-mail d’activation.</string>
-    <string name="signup_resend_activation_mail_success_message">T_Ouvrez votre boîte e-mail et cliquez sur le lien Activer mon compte (valable 7 jours).</string>
+    <string name="signup_email_error_dialog_inactive_account_action">Voltar a enviar o e-mail</string>
+    <string name="signup_resend_activation_mail_success_title">Recebeu um e-mail de ativação.</string>
+    <string name="signup_resend_activation_mail_success_message">Aceda à sua caixa de entrada e clique na ligação “Ativar a minha conta” (válida durante 7 dias).</string>
     <string name="signup_email_error_dialog_inactive_account_message">Introduza outro endereço ou ative a conta clicando na ligação recebida no e-mail de confirmação.</string>
-    <string name="signup_email_error_dialog_inactive_account_title">T_Cette adresse email est déjà associée à un compte.</string>
+    <string name="signup_email_error_dialog_inactive_account_title">Este endereço de e-mail já se encontra associado a uma conta.</string>
     <string name="signup_email_error_dialog_unkown_title">@string/error_ws</string>
-    <string name="signup_email_title">T_Créer mon compte</string>
+    <string name="signup_email_title">Criar a minha conta</string>
     <string name="signup_error_address">38 carateres no máximo (letras e algarismos)</string>
     <string name="signup_error_building">38 carateres no máximo (letras e algarismos)</string>
     <string name="signup_error_company_name">32 carateres no máximo (letras e algarismos)</string>
@@ -1332,7 +1331,7 @@
     <string name="store_detail_exceptional_closing_title">Fechado excecionalmente</string>
     <string name="store_detail_gas_station">Posto de combustível</string>
     <string name="store_detail_gas_title">Combustíveis</string>
-    <string name="store_detail_gas">T_*Prix indicatifs, non contractuels. Seul les prix affichés à la pompe font foi. Source : http://prix-carburants.gouv.fr, le %s</string>
+    <string name="store_detail_gas">*Preços indicativos, não contratuais. Apenas são válidos os preços afixados na bomba. Fonte: http://prix-carburants.gouv.fr, a %s</string>
     <string name="store_detail_gas_prices_error_desc">Não estamos a conseguir ligar-nos ao serviço do governo para mostrar o preço do combustível.</string>
     <string name="store_detail_gas_open_24_7"><![CDATA[<font color="#56A559"><b>Aberto</font> 24h por dia e 7 dias por semana</b>]]></string>
     <string name="store_detail_feedback">Quero dar a minha opinião</string>
@@ -1371,7 +1370,7 @@
     <string name="store_locator_permission_rationale_action_label">@string/modify</string>
     <string name="store_locator_permission_go_to_param_action_label">Definições</string>
     <string name="store_locator_search_hint">Procure uma morada, um local</string>
-    <string name="store_locator_search_address_hint">T_1 rue des Dames 75001 Paris</string>
+    <string name="store_locator_search_address_hint">1 rue des Dames 75001 Paris</string>
     <string name="store_locator_map_zone_search_label">Zona geográfica do mapa</string>
     <string name="store_locator_around_me_search_label">@string/store_locator_around_me</string>
     <string name="store_locator_map_zone_search_button_label">Procurar nesta zona</string>
@@ -1600,11 +1599,11 @@
     <string name="account_login_help">Precisa de ajuda\u00a0?</string>
     <string name="account_login_go_to_help">Aceder ao serviço pós-venda</string>
 
-    <string name="account_login_blocked_title">Votre compte est bloqué suite à une erreur technique.</string>
-    <string name="account_login_blocked_message_prefix">"Pour résoudre ce problème, contactez-nous au "</string>
-    <string name="account_login_blocked_message_suffix">", du lundi au samedi de 8h à 20h."</string>
+    <string name="account_login_blocked_title">A sua conta foi bloqueada no seguimento de um erro técnico.</string>
+    <string name="account_login_blocked_message_prefix">"Para resolver este problema, contacte-nos através do "</string>
+    <string name="account_login_blocked_message_suffix">", de segunda-feira a sábado, das 8h às 20h."</string>
     <string name="account_sav_phone_number">0\u00a0805\u00a0101\u00a0115</string>
-    <string name="account_sav_phone_number_uri">tel:0805101115</string>
+    <string name="account_sav_phone_number_uri">Tel.:0805101115</string>
     <string name="account_register_title">Novo cliente\u00a0?</string>
     <string name="account_register_description">Registe-se para usufruir de todas as vantagens Intermarché. É rápido e gratuito.</string>
     <string name="account_register_connect">Criar a minha conta</string>
@@ -1693,7 +1692,7 @@
     <string name="account_dashboard_entry_loyalty_default_desc">Saldo do cartão de poupança e muito mais</string>
     <string name="account_dashboard_entry_loyalty_pro_desc">Vales de compras e códigos de desconto</string>
     <string name="account_dashboard_entry_loyalty_desc">Saldo do cartão de pouponça a %s</string>
-    <string name="account_dashboard_entry_conso_title">T_CONSOMIEUX</string>
+    <string name="account_dashboard_entry_conso_title">CONSOMIEUX</string>
     <string name="account_dashboard_entry_conso_default_desc">Acompanhamento personalizado</string>
     <string name="account_dashboard_entry_conso_desc">€ poupados a %s</string>
     <string name="account_dashboard_entry_time">a %s</string>
@@ -1701,34 +1700,34 @@
     <string name="account_dashboard_entry_sav_title">Ajuda e contacto</string>
     <string name="account_dashboard_entry_legal_notice">Aviso legal</string>
 
-    <string name="account_tickets_return">T_Ticket retour</string>
-    <string name="account_tickets_return_detail">T_Mon avoir d\'une valeur de %s</string>
-    <string name="account_tickets_return_paid_detail">T_Votre remboursement de %s</string>
-    <string name="account_tickets_no_tickets_no_data">T_Information non disponible</string>
-    <string name="account_tickets_at">T_%1$s à %2$s</string>
-    <string name="account_tickets_no_tickets">T_Vous n’avez aucun ticket de caisse.</string>
-    <string name="account_tickets_no_tickets_desc">T_<![CDATA[Pour retrouver tous vos tickets de caisse dans votre compte, pensez à <b>présenter systématiquement votre carte de fidélité</b> lors du passage en caisse.]]></string>
-    <string name="account_tickets_no_tickets_no_card">T_Vous ne voyez pas vos tickets de caisse ?</string>
-    <string name="account_tickets_no_tickets_no_card_desc">T_<![CDATA[Commencez par <b>associer votre carte de fidélité</b> à votre compte Intermarché. Et n’oubliez pas de la présenter lors de vos passages en caisse.]]></string>
+    <string name="account_tickets_return">Talão de devolução</string>
+    <string name="account_tickets_return_detail">A minha nota de crédito no valor de %s</string>
+    <string name="account_tickets_return_paid_detail">O seu reembolso de %s</string>
+    <string name="account_tickets_no_tickets_no_data">Informação não disponível</string>
+    <string name="account_tickets_at">%1$s a %2$s</string>
+    <string name="account_tickets_no_tickets">Não tem talões de compra.</string>
+    <string name="account_tickets_no_tickets_desc"><![CDATA[Para aceder a todos os talões de compra na sua conta, não se esqueça de <b>apresentar sempre o seu cartão de fidelidade</b> quando passa na caixa.]]></string>
+    <string name="account_tickets_no_tickets_no_card">Não encontra os seus talões de compra?</string>
+    <string name="account_tickets_no_tickets_no_card_desc"><![CDATA[Comece por <b>associar o seu cartão de fidelidade</b> à sua conta Intermarché. E não se esqueça de o apresentar quando passa na caixa.]]></string>
 
-    <string name="account_ticket_download_title">T_Mon ticket du</string>
-    <string name="account_ticket_download_receipt">T_Télécharger mon ticket de caisse</string>
-    <string name="account_ticket_download_credit">T_Télécharger mon avoir</string>
-    <string name="account_ticket_download_credit_store">T_L’avoir s’utilise dans tous les magasins Intermarché</string>
-    <string name="account_ticket_download_subtitle">T_À télécharger :</string>
-    <string name="account_ticket_download_entry_receipt">T_Mon ticket de caisse</string>
-    <string name="account_ticket_download_entry_card">T_Mon reçu de carte bancaire</string>
-    <string name="account_ticket_download_entry_credit">T_Mon avoir</string>
-    <string name="account_ticket_download_entry_credit_amount">T_Mon avoir de %s</string>
-    <string name="account_ticket_download_entry_voucher">T_Mon bon d\'achat</string>
-    <string name="account_ticket_download_entry_voucher_amount">T_Mon bon d\'achat de %s</string>
-    <string name="account_ticket_download_entry_store_subtitle">T_Valable uniquement en magasin</string>
-    <string name="account_ticket_download_entry_click_detail">T_Cliquez ici pour voir le ticket</string>
-    <string name="account_ticket_download_entry_expire_at">T_Expire le %s</string>
-    <string name="account_ticket_download_entry_unknown">T_Ticket de caisse</string>
-    <string name="account_ticket_download_entry_unknown_other">T_Ticket de caisse %s</string>
+    <string name="account_ticket_download_title">O meu talão de</string>
+    <string name="account_ticket_download_receipt">Descarregar o meu talão de compra</string>
+    <string name="account_ticket_download_credit">Descarregar a minha nota de crédito</string>
+    <string name="account_ticket_download_credit_store">A nota de crédito pode ser utilizada em qualquer loja Intermarché</string>
+    <string name="account_ticket_download_subtitle">A descarregar:</string>
+    <string name="account_ticket_download_entry_receipt">O meu talão de compra</string>
+    <string name="account_ticket_download_entry_card">O meu recibo do cartão bancário</string>
+    <string name="account_ticket_download_entry_credit">A minha nota de crédito</string>
+    <string name="account_ticket_download_entry_credit_amount">A minha nota de crédito de %s</string>
+    <string name="account_ticket_download_entry_voucher">O meu vale de compras</string>
+    <string name="account_ticket_download_entry_voucher_amount">O meu vale de compras de %s</string>
+    <string name="account_ticket_download_entry_store_subtitle">Válido apenas na loja</string>
+    <string name="account_ticket_download_entry_click_detail">Clique aqui para ver o talão</string>
+    <string name="account_ticket_download_entry_expire_at">Expira a %s</string>
+    <string name="account_ticket_download_entry_unknown">Talão de compra</string>
+    <string name="account_ticket_download_entry_unknown_other">Talão de compra %s</string>
 
-    <string name="account_address_edit_autocomplete_error_message">T_Le service de vérification d\'adresse est actuellement indisponible, ré-essayez plus tard ou renseignez votre adresse manuellement.</string>
+    <string name="account_address_edit_autocomplete_error_message">O serviço de verificação de moradas não está disponível neste momento. Tente novamente mais tarde ou insira a sua morada manualmente.</string>
     <string name="account_addresses_no_delivery_address_title">Ainda não tem morada de entrega</string>
     <string name="account_addresses_no_delivery_address_desc">Guarde a sua morada para avançar mais rapidamente após a sua primeira encomenda.</string>
     <string name="account_addresses_no_delivery_add_address">Adicionar uma morada de entrega</string>
@@ -2000,7 +1999,7 @@
     <string name="product_cell_category">CAT. %1$s</string>
     <string name="product_cell_similar_products">Produtos semelhantes</string>
     <string name="product_cell_alternatifs_products">Produtos alternativos</string>
-    <string name="product_cell_mkp_seller_prefix">T_Vendu par</string>
+    <string name="product_cell_mkp_seller_prefix">Vendido por</string>
     <string name="product_cell_sponsored_label">Patrocinado</string>
 
     <string name="product_details_delivery_free_text">Grátis a partir de %s de compra com este parceiro</string>
@@ -2389,13 +2388,13 @@
     <string name="rating_sav_dialog_negative_button">Não</string>
 
     <!--score-->
-    <string name="score_title">T_Mes préférences alimentaires</string>
-    <string name="score_finish_title">T_À vous les scores personnalisés !</string>
-    <string name="score_finish_desc_1">T_Vous bénéficiez désormais de scores personnalisés et de recommandations sur les produits.\n\nRetrouvez en un clin d’oeil les produits qui correspondent à vos préférences.</string>
-    <string name="score_finish_desc_2">T_Vous pouvez modifier vos réponses à tout moment.</string>
-    <string name="score_finish_cta">T_Continuer mes courses</string>
-    <string name="score_form_step_title">T_Etape %1$s/%2$s</string>
-    <string name="score_form_birth_date">T_Année de naissance</string>
+    <string name="score_title">As minhas preferências alimentares</string>
+    <string name="score_finish_title">As suas pontuações personalizadas!</string>
+    <string name="score_finish_desc_1">Agora, está a usufruir de pontuações personalizadas e de recomendações sobre produtos.\n\nVeja num instante os produtos que correspondem às suas preferências.</string>
+    <string name="score_finish_desc_2">Pode alterar as suas respostas a qualquer momento.</string>
+    <string name="score_finish_cta">Continuar as minhas compras</string>
+    <string name="score_form_step_title">Etapa %1$s/%2$s</string>
+    <string name="score_form_birth_date">Ano de nascimento</string>
     <string name="score_custom_button">Personalize a sua pontuação</string>
     <string name="score_filter">Filtrar</string>
     <string name="score_filter_title">Filtros</string>
@@ -2556,7 +2555,7 @@
     <string name="smart_conso_modify">Alterar</string>
     <string name="smart_conso_optin_uncheck_dialog_title">Tem a certeza de que pretende recusar a utilização dos seus dados?</string>
     <string name="smart_conso_preferences_delet_dialog_title">Tem a certeza de que pretende apagar as suas respostas?</string>
-    <string name="smart_conso_preferences_fetch_fail">T_Une erreur est survenue, veuillez réessayer.</string>
+    <string name="smart_conso_preferences_fetch_fail">Ocorreu um erro, tente novamente.</string>
     <string name="smart_conso_optin_uncheck_dialog_message">Ao não aceitar que os seus dados relativos a preferências alimentares sejam utilizados, perderá todas as respostas já dadas e, por conseguinte, a personalização da sua pontuação.</string>
     <string name="smart_conso_preferences_delet_dialog_message">Ao confirmar a reposição das perguntas, perderá todas as respostas já dadas e, por conseguinte, a personalização da sua pontuação.</string>
     <string name="smart_conso_optin_uncheck_dialog_button_text">Confirmar</string>
@@ -2792,7 +2791,7 @@
     <!--ConsoMieux Account Entries -->
     <string name="conso_mieux_description">Com o serviço ConsoMieux, personalize as suas compras e descubra que comer melhor tem as suas vantagens!</string>
     <string name="conso_mieux_prefs">As minhas preferências alimentares</string>
-    <string name="conso_mieux_prefs_details">T_Recommandations et informations personnalisées sur les produits.</string>
+    <string name="conso_mieux_prefs_details">Recomendações e informações personalizadas sobre os produtos.</string>
     <string name="conso_mieux_savings_card_no_card">É o montante total em euros que acumulou em saldo com o cartão de fidelidade nas suas compras online (excluindo regularizações).</string>
     <string name="conso_mieux_savings_card_money">É o montante total em euros que acumulou em saldo com o cartão de fidelidade nas suas compras online e em loja (excluindo regularizações).</string>
     <string name="conso_mieux_savings_card_no_money">É o montante total em euros que acumulou em saldo com o cartão de fidelidade nas suas compras online e em loja (excluindo regularizações).</string>
@@ -2813,13 +2812,13 @@
     <string name="conso_mieux_reports_empty_message">A partir das próximas compras, veja aqui um balanço do seu consumo por mês, por trimestre ou por ano.</string>
     <string name="conso_mieux_reports_shopping">Quero fazer compras!</string>
     <string name="conso_mieux_saved">Os € que poupei</string>
-    <string name="conso_mieux_saved_desc">T_Total des remises immédiates et avantages carte cumulés lors de vos achats.</string>
+    <string name="conso_mieux_saved_desc">Total de descontos imediatos e de descontos em cartão acumulados nas suas compras.</string>
     <string name="conso_mieux_savings_part_card">Descontos em cartão acumulados</string>
     <string name="conso_mieux_savings_part_ri">Descontos imediatos</string>
     <string name="conso_mieux_spendable">Os € disponíveis</string>
     <string name="conso_mieux_spendable_part_card">O meu saldo em cartão</string>
     <string name="conso_mieux_products">O meu consumo ao detalhe</string>
-    <string name="conso_mieux_products_details">T_Bilan de consommation au mois, au trimestre ou à l’année.</string>
+    <string name="conso_mieux_products_details">Balanço de consumo por mês, por trimestre ou por ano.</string>
     <string name="conso_mieux_spendable_cta_money">Quero aproveitar</string>
     <string name="conso_mieux_spendable_cta_no_money">Conseguir o máximo de vantagens</string>
     <string name="conso_mieux_spendable_amount_reset">%1$s a gastar até %2$s</string>
@@ -2967,10 +2966,10 @@
     <string name="mkp_detail_title_two_section">Morada de entrega</string>
     <string name="mkp_detail_title_three_section">Pagamento online</string>
     <string name="mkp_detail_title_four_section">Vendida e enviada por</string>
-    <string name="mkp_detail_follow_parcel">T_Suivre le colis</string>
-    <string name="mkp_detail_vendor_page">T_Voir la page du vendeur</string>
-    <string name="mkp_detail_rate_vendor">T_Evaluer le vendeur</string>
-    <string name="order_detail_download_invoice">T_Télécharger la facture</string>
+    <string name="mkp_detail_follow_parcel">Seguir a encomenda</string>
+    <string name="mkp_detail_vendor_page">Ver a página do vendedor</string>
+    <string name="mkp_detail_rate_vendor">Avaliar o vendedor</string>
+    <string name="order_detail_download_invoice">Descarregar a fatura</string>
     <string name="mkp_detail_delivery_fees">Dos quais taxa de entrega %1$s</string>
     <string name="mkp_detail_delivery_fees_free">Dos quais taxa de entrega gratuita</string>
     <string name="mkp_detail_status_item">Estado:</string>
@@ -3016,21 +3015,21 @@
     <string name="quick_shopping_list_empty_message">Simplifique a organização das compras com listas de compras! Altere, crie ou elimine uma lista num clique e adicione novos produtos a uma lista a partir das nossas secções.</string>
     <string name="quick_shopping_list_empty_create">Criar uma lista</string>
 
-    <string name="order_mkp_contact_seller_message_me">T_Moi</string>
-    <string name="order_mkp_detail_contact_seller">T_Contacter le vendeur</string>
-    <string name="order_mkp_contact_seller_discussion_date_prefix">T_Dernier message le:</string>
-    <string name="order_mkp_contact_seller_subject_prefix">T_Objet :</string>
-    <string name="order_mkp_contact_seller_new_message">T_Nouveau message</string>
-    <string name="mkp_contact_seller_title">T_Contacter le vendeur</string>
-    <string name="order_mkp_contact_seller_default_subject">T_Commande N°%s</string>
-    <string name="order_mkp_contact_seller_network_error_dialog_title">T_Votre message n’a pas été envoyé</string>
-    <string name="order_mkp_contact_seller_network_error_dialog_message">T_Veuillez réessayer.</string>
-    <string name="order_mkp_contact_seller_back_pressed_error_dialog_title">T_Voulez-vous vraiment quitter la messagerie ?</string>
-    <string name="order_mkp_contact_seller_back_pressed_error_dialog_message">T_Vous allez perdre votre message.</string>
-    <string name="order_mkp_contact_seller_back_pressed_error_dialog_message_positive_button">T_Quitter</string>
-    <string name="order_mkp_contact_seller_back_pressed_error_dialog_message_negative_button">T_Terminer le message</string>
-    <string name="order_mkp_contact_seller_error_message">T_Nous rencontrons un petit problème technique.</string>
-    <string name="see_all_products_fab_cta">T_Voir tous les produits</string>
+    <string name="order_mkp_contact_seller_message_me">Eu</string>
+    <string name="order_mkp_detail_contact_seller">Contactar o vendedor</string>
+    <string name="order_mkp_contact_seller_discussion_date_prefix">Última mensagem a:</string>
+    <string name="order_mkp_contact_seller_subject_prefix">Assunto:</string>
+    <string name="order_mkp_contact_seller_new_message">Nova mensagem</string>
+    <string name="mkp_contact_seller_title">Contactar o vendedor</string>
+    <string name="order_mkp_contact_seller_default_subject">Encomenda n.º %s</string>
+    <string name="order_mkp_contact_seller_network_error_dialog_title">A seu mensagem não foi enviada</string>
+    <string name="order_mkp_contact_seller_network_error_dialog_message">Tente novamente.</string>
+    <string name="order_mkp_contact_seller_back_pressed_error_dialog_title">Pretende sair das mensagens?</string>
+    <string name="order_mkp_contact_seller_back_pressed_error_dialog_message">Irá perder a sua mensagem.</string>
+    <string name="order_mkp_contact_seller_back_pressed_error_dialog_message_positive_button">Sair</string>
+    <string name="order_mkp_contact_seller_back_pressed_error_dialog_message_negative_button">Terminar a mensagem</string>
+    <string name="order_mkp_contact_seller_error_message">Ocorreu um problema técnico.</string>
+    <string name="see_all_products_fab_cta">Ver todos os produtos</string>
 
     <!-- orders list filters -->
     <string name="orders_list_filter_three_months">últimos 3 meses</string>
@@ -3042,27 +3041,27 @@
     <string name="account_orders_no_history_desc">E porque não dar uma volta pelas nossas secções?</string>
     <string name="account_orders_no_history_button">Ver todas as promoções</string>
     <!-- Local producer  -->
-    <string name="local_producer_see_mobile_landing">T_Découvrir l’initiative</string>
+    <string name="local_producer_see_mobile_landing">Conhecer a iniciativa</string>
     <!--MKP Seller-->
-    <string name="mkp_seller_reviews_title">T_Commentaires</string>
+    <string name="mkp_seller_reviews_title">Comentários</string>
 
     <!-- account completion flow -->
     <string name="shopping_cart_account_completion_failed">Não foi possível atualizar a sua conta. Por favor, tente novamente.</string>
-    <string name="shopping_cart_account_completion_title">T_Vos informations personnelles ne sont pas complètes.</string>
-    <string name="shopping_cart_account_completion_message">T_Pour pouvoir passer commande, mettez à jour vos informations personnelles. Cela vous prendra quelques secondes.</string>
-    <string name="shopping_cart_account_completion_positive_CTA">T_Mettre à jour mes informations</string>
-    <string name="add_to_cart_account_completion_title">T_Avant de continuer</string>
-    <string name="add_to_cart_account_completion_message">T_Il semblerait que vos informations personnelles ne soient pas complètes. Prenez le temps de les vérifier et mettez-les à jour si nécessaire.</string>
-    <string name="add_to_cart_account_completion_positive_CTA">T_Vérifier mes informations</string>
+    <string name="shopping_cart_account_completion_title">As suas informações pessoais não estão completas.</string>
+    <string name="shopping_cart_account_completion_message">Para poder realizar encomendas, atualize as suas informações pessoais. Precisará apenas de alguns segundos.</string>
+    <string name="shopping_cart_account_completion_positive_CTA">Atualizar as minhas informações</string>
+    <string name="add_to_cart_account_completion_title">Antes de continuar</string>
+    <string name="add_to_cart_account_completion_message">Parece que as suas informações pessoais não estão completas. Por favor, verifique-as e atualize-as se necessário.</string>
+    <string name="add_to_cart_account_completion_positive_CTA">Verificar as minhas informações</string>
 
     <!-- New Store locator -->
     <string name="store_locator_list_item_distance_unit">km</string>
-    <string name="store_locator_list_item_distance">T_%s km</string>
-    <string name="store_locator_list_item_store_opened">T_Ouvert</string>
-    <string name="store_locator_list_item_store_closed">T_Fermé</string>
-    <string name="store_locator_list_item_store_state_till">T_jusqu\'à %s</string>
-    <string name="store_locator_list_item_store_state_will_open">T_Ouvre à %s</string>
-    <string name="store_locator_list_item_store_state_will_open_next_date">T_Ouvre %s à %s</string>
+    <string name="store_locator_list_item_distance">%s km</string>
+    <string name="store_locator_list_item_store_opened">Aberto</string>
+    <string name="store_locator_list_item_store_closed">Fechado</string>
+    <string name="store_locator_list_item_store_state_till">até %s</string>
+    <string name="store_locator_list_item_store_state_will_open">Abre às %s</string>
+    <string name="store_locator_list_item_store_state_will_open_next_date">Abre %s a %s</string>
     <string name="store_locator_list_item_store_state_label_private">Loja com acesso restrito</string>
     <string name="store_locator_list_item_access_mode_drive">Drive</string>
     <string name="store_locator_list_item_access_mode_drive24">Drive\n24h por dia</string>
@@ -3070,7 +3069,7 @@
     <string name="store_locator_list_item_access_mode_shipping">Entrega</string>
     <string name="store_locator_list_item_secondary_button_text">Mais informações</string>
     <string name="store_locator_list_item_primary_button_text">Escolher esta loja</string>
-    <string name="store_locator_list_item_gas_station">T_Station service</string>
+    <string name="store_locator_list_item_gas_station">Posto de combustível</string>
     <string name="store_locator_list_item_gas_station_type">24/7</string>
     <string name="store_locator_flow_title_when_store_present">Alterar a loja</string>
     <string name="store_locator_flow_title">Escolher uma loja</string>
@@ -3098,18 +3097,18 @@
     <string name="mkp_seller_offer_see_all_review">%2$s/5 %1$s opiniões</string>
 
     <string name="see_all_review_mkp_seller">Ver as %s opiniões</string>
-    <string name="mkp_seller_country_shipping">T_Pays d\'expédition :</string>
-    <string name="mkp_seller_shipping_title">T_Modes de livraison</string>
-    <string name="mkp_seller_description">T_Description du vendeur</string>
-    <string name="mkp_seller_return_policy">T_Politique de retour</string>
-    <string name="mkp_seller_evaluation">T_Evaluations clients</string>
-    <string name="see_more_reviews_button_text">T_Plus de commentaires</string>
-    <string name="mkp_seller_date_posted">T_posté le %s</string>
-    <string name="mkp_seller_infos_offer_count">T_%s produits vendus</string>
-    <string name="mkp_seller_infos_see_all_products">T_Voir la boutique</string>
+    <string name="mkp_seller_country_shipping">País de expedição:</string>
+    <string name="mkp_seller_shipping_title">Modalidades de entrega</string>
+    <string name="mkp_seller_description">Descrição do vendedor</string>
+    <string name="mkp_seller_return_policy">Política de devoluções</string>
+    <string name="mkp_seller_evaluation">Avaliações dos clientes</string>
+    <string name="see_more_reviews_button_text">Mais comentários</string>
+    <string name="mkp_seller_date_posted">publicado a %s</string>
+    <string name="mkp_seller_infos_offer_count">%s produtos vendidos</string>
+    <string name="mkp_seller_infos_see_all_products">Ver a loja</string>
 
-    <string name="standard_delivery_date">T_A partir du %1s</string>
-    <string name="delivery_mode">T_Modes de livraisons </string>
+    <string name="standard_delivery_date">A partir de %1s</string>
+    <string name="delivery_mode">Modalidades de entrega </string>
 
     <!-- offline screen -->
     <string name="offline_screen_connect_with_social_account_title">T_Connectez-vous à votre compte</string>

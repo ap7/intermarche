@@ -47,7 +47,7 @@ class UrlEnvConfig private constructor(
         val PREPROD = wsConfig(
             baseUrl = "https://ppr-api.dev.intermarche.pt",
             appVersionApiBaseUrl = "https://ppr-api.dev.intermarche.pt/mobileversions/",
-            itmConnectBaseUrl = "https://ppr-itmconnect.intermarche.pt/auth/" +
+            itmConnectBaseUrl = "https://ppr-itmconnect.dev.intermarche.pt/auth/" +
                 "realms/$REALM_ITM_CONNECT_DEFAULT",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,

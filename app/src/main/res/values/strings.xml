@@ -913,6 +913,7 @@
     <string name="community_family_attachment_upload_cta">Choisir un fichier</string>
     <string name="community_family_attachment_upload_allowed">Formats acceptés : PDF, PNG, JPG, GIF.\nTaille de fichiers : 10 Mo maximum.</string>
     <string name="community_family_attachment_upload_error_size">Votre fichier dépasse la limite autorisée de 10 Mo.</string>
+    <string name="community_family_attachment_upload_error_size_empty">Votre fichier ne doit pas être vide.</string>
     <string name="community_family_attachment_upload_error_already_added">Un fichier avec le même nom existe déjà</string>
     <string name="community_family_attachment_upload_error_generic">Une erreur est survenue, veuillez réessayer</string>
     <string name="community_family_attachment_valid_cta">Valider</string>

@@ -39,23 +39,35 @@ open class CommunityBaseViewModel(
     fun addAttachment(uri: Uri, cursor: Cursor?, unsafeInputStream: InputStream?) {
         unsafeInputStream?.let { inputStream ->
             val fileInfos = getFileInfos(cursor)
-            if (fileInfos.second > FILE_MAX_SIZE) {
-                protectedAttachmentFiles.update {
-                    it.copy(errorWording = R.string.community_family_attachment_upload_error_size)
+            when {
+                fileInfos.second > FILE_MAX_SIZE -> {
+                    protectedAttachmentFiles.update {
+                        it.copy(errorWording = R.string.community_family_attachment_upload_error_size)
+                    }
                 }
-            } else if (listFiles.any { it.third == fileInfos.first }) {
-                protectedAttachmentFiles.update {
-                    it.copy(
-                        errorWording =
-                        R.string.community_family_attachment_upload_error_already_added
-                    )
+                fileInfos.second == 0 -> {
+                    protectedAttachmentFiles.update {
+                        it.copy(errorWording = R.string.community_family_attachment_upload_error_size_empty)
+                    }
                 }
-            } else {
-                listFiles.add(Triple(inputStream, uri, fileInfos.first))
-                protectedAttachmentFiles.update {
-                    val newList = it.attachmentsInfos.toMutableList()
-                    newList.add(fileInfos)
-                    it.copy(attachmentsInfos = newList, errorWording = null, validateEnabled = true)
+                listFiles.any { it.third == fileInfos.first } -> {
+                    protectedAttachmentFiles.update {
+                        it.copy(
+                            errorWording = R.string.community_family_attachment_upload_error_already_added
+                        )
+                    }
+                }
+                else -> {
+                    listFiles.add(Triple(inputStream, uri, fileInfos.first))
+                    protectedAttachmentFiles.update {
+                        val newList = it.attachmentsInfos.toMutableList()
+                        newList.add(fileInfos)
+                        it.copy(
+                            attachmentsInfos = newList,
+                            errorWording = null,
+                            validateEnabled = true
+                        )
+                    }
                 }
             }
         }

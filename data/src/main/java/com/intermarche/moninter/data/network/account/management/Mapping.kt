@@ -86,7 +86,8 @@ internal fun NewAccountJson.toDomain(
             }
         },
         nif = nif,
-        type = profileType
+        type = profileType,
+        verifiedClient = verifiedClient ?: false
     )
 }
 

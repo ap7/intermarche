@@ -15,7 +15,8 @@ class UrlEnvConfig private constructor(
     val dmpBaseUrl: String = STUB_URL,
     val xanderApiBaseUrl: String,
     val remoteIncidentDataBaseUrl: String,
-    val baseAuthorizationDomain: String = "intermarche.pt"
+    val baseAuthorizationDomain: String = "intermarche.pt",
+    val itmConnectWithSocialLoginBaseUrl: String
 ) {
 
     companion object {
@@ -110,7 +111,8 @@ class UrlEnvConfig private constructor(
             catalinaBaseUrl = catalinaUrl,
             catalinaKey = catalinaKey,
             xanderApiBaseUrl = STUB_URL,
-            remoteIncidentDataBaseUrl = remoteIncidentDataBaseUrl
+            remoteIncidentDataBaseUrl = remoteIncidentDataBaseUrl,
+            itmConnectWithSocialLoginBaseUrl = itmConnectBaseUrl
         )
     }
 }

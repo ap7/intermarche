@@ -25,7 +25,8 @@ data class Account(
     val isLoyaltyPending: Boolean,
     val loyaltyCard: LoyaltyCard?,
     val nif: String?,
-    val type: ProfileType? = null
+    val type: ProfileType? = null,
+    val verifiedClient: Boolean = false
 ) {
 
     data class Optins(

@@ -2,9 +2,9 @@ package com.intermarche.moninter.ui.account.management.profile
 
 import android.view.View
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.Account
+import com.intermarche.moninter.tools.AppVariantConfig
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.HOME
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.MOBILE
@@ -18,7 +18,7 @@ abstract class BaseFormViewManager(
     view: View,
     private val form: AccountProfileViewModel.FormModel,
     genders: List<Account.Gender>,
-    submitForm: () -> Unit
+    submitForm: () -> Unit,
 ) : FormViewManager {
 
     private val genderView by view.bindView<MaterialAutoCompleteTextView>(
@@ -123,16 +123,19 @@ abstract class BaseFormViewManager(
             }
         }
 
-        if (BuildConfig.FLAVOR == "pt") {
-            nifView.applyWithoutHintAnimation {
-                validator = { value, required ->
-                    Field.NineNumbersField.validate(value, required)
-                }
-                wording = form.nif
-                textChangeListener = {
-                    form.nif = it
-                    nifView.validate(checkIfEmpty = true)
-                    showSubmitButton()
+        if (AppVariantConfig.isNifVisible) {
+            nifView.isEnabled = form.isNifEnabled
+            nifView.wording = form.nif
+            if (form.isNifEnabled) {
+                nifView.applyWithoutHintAnimation {
+                    validator = { value, required ->
+                        Field.NineNumbersField.validate(value, required)
+                    }
+                    textChangeListener = {
+                        form.nif = it
+                        nifView.validate(checkIfEmpty = true)
+                        showSubmitButton()
+                    }
                 }
             }
         } else {

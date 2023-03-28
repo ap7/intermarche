@@ -22,7 +22,8 @@ data class NewAccountJson(
     @SerializedName("optouts") val optouts: OptoutsJson? = null,
     @SerializedName("nif") val nif: String? = null,
     @SerializedName("siren") val siren: String? = null,
-    @SerializedName("companyName") val companyName: String? = null
+    @SerializedName("companyName") val companyName: String? = null,
+    @SerializedName("verifiedClient") val verifiedClient: Boolean? = false
 ) {
     @Keep
     data class LoyaltyCardJson(

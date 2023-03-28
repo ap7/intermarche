@@ -42,7 +42,12 @@ class AccountProfileViewModel(
                     companyId = account?.corporation?.companyId,
                     country = account?.address?.country,
                     nif = account?.nif,
-                    hasLoyaltyCard = account?.loyaltyCard != null
+                    hasLoyaltyCard = account?.loyaltyCard != null,
+                    isNifEnabled = if (account?.nif == null) {
+                        true
+                    } else {
+                        !account.verifiedClient
+                    }
                 )
             }
         }
@@ -79,6 +84,7 @@ class AccountProfileViewModel(
         var companyId: String? = null,
         var country: Account.Country? = null,
         var nif: String? = null,
-        val hasLoyaltyCard: Boolean? = false
+        val hasLoyaltyCard: Boolean? = false,
+        val isNifEnabled: Boolean = true
     )
 }

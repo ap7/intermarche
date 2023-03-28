@@ -67,21 +67,21 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
     private val bindingSav by bind<ActivitySendMessageSavBinding>(R.id.activity_send_message_sav)
 
     override fun actionValidate() {
-        bindingSav.editTextField.validate.isEnabled = false
+        binding.validate.isEnabled = false
         if (shouldLoadingButtonPrincipal) {
-            bindingSav.editTextField.validate.setLoading(true)
+            binding.validate.setLoading(true)
         }
         savTheme?.let { savThemeSafe ->
             compositeDisposable.add(
                 viewModel.sendMessage(
                     objet = savThemeSafe.type,
-                    message = bindingSav.editTextField.commentField.text.toString(),
+                    message = binding.commentField.text.toString(),
                     commandNumber = command
                 )
                     .subscribe(
                         {
                             if (shouldLoadingButtonPrincipal) {
-                                bindingSav.editTextField.validate.setLoading(false)
+                                binding.validate.setLoading(false)
                             }
                             dismissPopUp()
                             setResult(Activity.RESULT_OK)
@@ -89,12 +89,12 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
                         },
                         { throwable ->
                             if (shouldLoadingButtonPrincipal) {
-                                bindingSav.editTextField.validate.setLoading(false)
+                                binding.validate.setLoading(false)
                             }
                             dismissPopUp()
-                            bindingSav.editTextField.validate?.isEnabled = true
+                            binding.validate.isEnabled = true
                             Timber.e(throwable.toString())
-                            bindingSav.editTextField.validate.setLoading(false)
+                            binding.validate.setLoading(false)
                             showPopError(throwable)
                         }
                     )
@@ -125,8 +125,8 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
             bindingSav.objetField.wording =
                 getString(R.string.object_patteren_without_commend, savTheme?.label).toHtmlSpanned()
         }
-        bindingSav.editTextField.errorLength.wording = getString(R.string.limit_caracters)
-        bindingSav.editTextField.validate.wording = getString(R.string.send_message_sav_button)
+        binding.errorLength.wording = getString(R.string.limit_caracters)
+        binding.validate.wording = getString(R.string.send_message_sav_button)
         initToolbar()
         displayUpAsBack(true)
         init()
@@ -153,7 +153,7 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
                 compositeDisposable.add(
                     viewModel.sendMessage(
                         objet = savThemeLocal.type,
-                        message = bindingSav.editTextField.commentField.text.toString(),
+                        message = binding.commentField.text.toString(),
                         commandNumber = command
                     )
                         .subscribe(
@@ -190,7 +190,7 @@ class SendMessageSavActivity : BaseEditTextActivity(R.layout.activity_send_messa
 
     override fun finish() {
         val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-        imm.hideSoftInputFromWindow(bindingSav.editTextField.commentField.windowToken, 0)
+        imm.hideSoftInputFromWindow(binding.commentField.windowToken, 0)
         super.finish()
     }
 

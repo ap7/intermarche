@@ -31,8 +31,6 @@
             android:layout_height="@dimen/value_1dp"
             android:background="@color/outline" />
 
-        <include
-            android:id="@+id/edit_text_field"
-            layout="@layout/layout_editext_field" />
+        <include layout="@layout/layout_editext_field" />
     </LinearLayout>
 </layout>

@@ -9,4 +9,6 @@ interface AccountIdentityRepository {
         oldPassword: String,
         newPassword: String
     ): Result<Unit>
+
+    suspend fun verifyPasswordUpdatable(accountId: String): Result<Unit>
 }

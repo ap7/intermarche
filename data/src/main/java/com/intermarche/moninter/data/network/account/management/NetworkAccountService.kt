@@ -6,7 +6,6 @@ import com.intermarche.moninter.data.network.ErrorJson
 import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.executeNoBodyApiResponse
 import com.intermarche.moninter.data.network.executeSafeApiCall
-import com.intermarche.moninter.domain.ApiException
 import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PaylineNotConfiguredException
@@ -18,12 +17,7 @@ import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.account.AlreadyUsedEmailException
-import com.intermarche.moninter.domain.account.EmailDomainNotAcceptedException
-import com.intermarche.moninter.domain.account.InvalidCardException
-import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.account.MeansOfPaymentResponse
-import com.intermarche.moninter.domain.account.UpdateAccountException
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Completable
@@ -31,7 +25,6 @@ import io.reactivex.Single
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import timber.log.Timber
 
 class NetworkAccountService(
     private val accountApi: AccountApi,
@@ -140,46 +133,6 @@ class NetworkAccountService(
         }
     }
 
-    private fun wrapUpdateError(throwable: Throwable): Throwable {
-        (throwable as? ApiException)?.errorBody?.let { errorBody ->
-            try {
-                return gson.fromJson(
-                    errorBody,
-                    AccountErrorJson::class.java
-                ).message?.let { apiMessage ->
-                    UpdateAccountException(apiMessage, "", throwable)
-                } ?: manageUpdateAccountError(throwable, errorBody)
-            } catch (e: Exception) {
-                Timber.w(e)
-            }
-        }
-        return throwable
-    }
-
-    private fun manageUpdateAccountError(throwable: ApiException, errorBody: String): Throwable {
-        return gson.fromJson(errorBody, AccountErrorWrapperJson::class.java)?.errors?.let {
-            it.firstOrNull()?.let { errorJson ->
-                val exception = when (errorJson.code) {
-                    InvalidEmailException.ERROR_CODE -> InvalidEmailException()
-                    InvalidCardException.ERROR_CARD_ALREADY_USED_CODE ->
-                        InvalidCardException()
-                    InvalidEmailException.ERROR_EMAIL_ALREADY_USED_CODE -> {
-                        AlreadyUsedEmailException()
-                    }
-                    EmailDomainNotAcceptedException.ERROR_CODE -> {
-                        EmailDomainNotAcceptedException()
-                    }
-                    else -> UpdateAccountException(
-                        apiErrorMessage = errorJson.message ?: "",
-                        apiErrorCode = errorJson.code ?: "",
-                        cause = throwable
-                    )
-                }
-                exception
-            } ?: throwable
-        } ?: throwable
-    }
-
     override suspend fun validateCredentials(
         email: String,
         password: String?,
@@ -242,12 +195,6 @@ class NetworkAccountService(
                 } else throwable
                 Single.error(exception)
             }
-    }
-
-    override suspend fun verifyPasswordUpdatable(accountId: String): Result<Unit> {
-        return executeNoBodyApiResponse {
-            accountApi.verifyAccountPasswordUpdatable(accountId)
-        }
     }
 }
 

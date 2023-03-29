@@ -3,10 +3,8 @@ package com.intermarche.moninter.domain.account
 import com.intermarche.moninter.domain.EmailUnchangedError
 import com.intermarche.moninter.domain.NoAccountFound
 import com.intermarche.moninter.domain.UserProfile
-import kotlinx.coroutines.rx2.await
 
 class AccountIdentityUseCases(
-    private val accountService: AccountService,
     private val userProfile: UserProfile,
     private val identityRepository: AccountIdentityRepository
 ) {
@@ -20,12 +18,7 @@ class AccountIdentityUseCases(
             ) {
                 Result.failure(EmailUnchangedError())
             } else {
-                val account = AccountRequestBuilder.createAccountRequest {
-                    email = newEmail.asMailInput()
-                }
-                accountService.updateAccount(userId, account).toSingle {
-                    Result.success(Unit)
-                }.onErrorReturn { Result.failure(it) }.await()
+                identityRepository.updateAccountEmail(userId, newEmail)
             }
         } ?: Result.failure(NoAccountFound())
 
@@ -45,7 +38,7 @@ class AccountIdentityUseCases(
         return userProfile.getAuthProfile()?.accountId.takeUnless {
             it.isNullOrBlank()
         }?.let {
-            accountService.verifyPasswordUpdatable(it)
+            identityRepository.verifyPasswordUpdatable(it)
         } ?: Result.failure(NoAccountFound())
     }
 }

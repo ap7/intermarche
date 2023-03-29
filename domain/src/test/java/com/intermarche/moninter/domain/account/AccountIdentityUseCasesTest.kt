@@ -11,7 +11,6 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.then
-import io.reactivex.Completable
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.After
@@ -47,12 +46,12 @@ class AccountIdentityUseCasesTest {
 
     @Before
     fun setUp() {
-        usesCases = AccountIdentityUseCases(accountService, userProfile, identityRepository)
+        usesCases = AccountIdentityUseCases(userProfile, identityRepository)
     }
 
     @After
     fun tearDown() {
-        Mockito.verifyNoMoreInteractions(accountService, userProfile, identityRepository)
+        Mockito.verifyNoMoreInteractions(userProfile, identityRepository)
     }
 
     @Test
@@ -94,8 +93,8 @@ class AccountIdentityUseCasesTest {
     fun updateEmailShouldReturnErrorWhenRequestFail() = runTest {
         given(userProfile.getAuthProfile()).willReturn(AuthProfile(fakeAccountId))
         given(userProfile.getAccount()).willReturn(accountFixture.copy(email = fakeMail))
-        given(accountService.updateAccount(eq(fakeAccountId), any())).willReturn(
-            Completable.error(
+        given(identityRepository.updateAccountEmail(eq(fakeAccountId), any())).willReturn(
+            Result.failure(
                 IllegalStateException()
             )
         )
@@ -103,7 +102,7 @@ class AccountIdentityUseCasesTest {
         val result = usesCases.updateEmail("new_part@part.fr")
         then(userProfile).should().getAuthProfile()
         then(userProfile).should().getAccount()
-        then(accountService).should().updateAccount(any(), any())
+        then(identityRepository).should().updateAccountEmail(any(), any())
 
         assertThat(result.isFailure).isTrue()
         assertThat(result.exceptionOrNull()).isInstanceOf(IllegalStateException::class.java)
@@ -113,14 +112,14 @@ class AccountIdentityUseCasesTest {
     fun updateEmailShouldReturnSuccessWhenRequestSuccess() = runTest {
         given(userProfile.getAuthProfile()).willReturn(AuthProfile(fakeAccountId))
         given(userProfile.getAccount()).willReturn(accountFixture.copy(email = fakeMail))
-        given(accountService.updateAccount(eq(fakeAccountId), any())).willReturn(
-            Completable.complete()
+        given(identityRepository.updateAccountEmail(eq(fakeAccountId), any())).willReturn(
+            Result.success(Unit)
         )
 
         val result = usesCases.updateEmail("new_part@part.fr")
         then(userProfile).should().getAuthProfile()
         then(userProfile).should().getAccount()
-        then(accountService).should().updateAccount(any(), any())
+        then(identityRepository).should().updateAccountEmail(any(), any())
 
         assertThat(result.isSuccess).isTrue()
         assertThat(result.getOrNull()).isNotNull()

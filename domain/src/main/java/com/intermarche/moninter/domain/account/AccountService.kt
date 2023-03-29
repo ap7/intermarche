@@ -28,7 +28,6 @@ interface AccountService {
     fun fetchAccount(accountId: String): Single<Account>
     suspend fun delete(accountId: String): Result<Unit>
     fun getPELWalletUrl(accountId: String): Single<MeansOfPaymentResponse>
-    suspend fun verifyPasswordUpdatable(accountId: String): Result<Unit>
 }
 
 @Keep

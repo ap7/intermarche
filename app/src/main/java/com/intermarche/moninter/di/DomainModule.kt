@@ -248,10 +248,8 @@ class DomainModule {
     fun provideAccountIdentityUseCases(
         userProfile: UserProfile,
         identityRepository: AccountIdentityRepository,
-        accountService: AccountService
     ): AccountIdentityUseCases {
         return AccountIdentityUseCases(
-            accountService = accountService,
             userProfile = userProfile,
             identityRepository = identityRepository
         )

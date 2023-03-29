@@ -10,7 +10,7 @@
       "id": "anonymous_cart",
       "name": "Fusion panier V2",
       "description": "",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "app_rating_popup",

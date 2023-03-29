@@ -1,21 +1,23 @@
 package com.intermarche.moninter.ui.account.management
 
 import android.content.SharedPreferences
-import com.intermarche.moninter.data.IntermarcheUserProfile
+import app.cash.turbine.test
+import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.domain.account.UpdateAccountInformationsUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.account.signup.FullFormModel
+import com.intermarche.moninter.ui.account.signup.FullFormViewModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import io.reactivex.Completable
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -25,18 +27,16 @@ import org.mockito.junit.MockitoJUnit
 import org.mockito.junit.MockitoJUnitRunner
 import org.mockito.junit.MockitoRule
 
+@ExperimentalCoroutinesApi
 @RunWith(MockitoJUnitRunner::class)
 class AccountFullFormViewModelTest {
-
-    private val mockedAccountService = mock<AccountService>()
-
     @Mock
     lateinit var localPreferences: LocalPreferences
+    private val testDispatcher = StandardTestDispatcher()
+    private val mockPreferences = mock<SharedPreferences>()
 
     @Mock
-    private lateinit var onlinePreferences: OnlinePreferences
-    private lateinit var userProfile: UserProfile
-    private val mockPreferences = mock<SharedPreferences>()
+    private lateinit var updateAccountInformationsUseCase: UpdateAccountInformationsUseCase
 
     @Rule
     @JvmField
@@ -48,28 +48,60 @@ class AccountFullFormViewModelTest {
     fun before() {
         ItmSchedulers.initForTests()
         FeatureFlippingLocal.init(mockPreferences)
-        userProfile = IntermarcheUserProfile(localPreferences, onlinePreferences)
         viewModel = AccountCompletionViewModel(
-            mockedAccountService,
-            userProfile,
-            form = FullFormModel("FRA", listOf(Account.Country("FRA", "France")), listOf(), tagManager = mock())
+            updateAccountInformationsUseCase,
+            mock(),
+            form = FullFormModel(
+                "FRA",
+                listOf(Account.Country("FRA", "France")),
+                listOf(),
+                tagManager = mock()
+            ),
+            backgroundDispatcher = testDispatcher
         )
-        given(userProfile.getAuthProfile()).willReturn(AuthProfile("accountId"))
     }
 
     @Test
-    fun should_complete_when_no_errors() {
-        given(mockedAccountService.updateAccount(any(), any())).willReturn(Completable.complete())
+    fun should_complete_when_no_errors() = runTest(testDispatcher) {
+        // Given
+        given(updateAccountInformationsUseCase.execute(any())).willReturn(
+            Result.success(
+                Unit
+            )
+        )
+
+        // When
         viewModel.submitForm()
+
+        // Then
+        viewModel.accountCreationState.test {
+            advanceUntilIdle()
+            val result = awaitItem()
+            Truth.assertThat(result).isInstanceOf(
+                FullFormViewModel.SingleEvent.AccountCreationSuccess::class.java
+            )
+        }
     }
 
     @Test
-    fun should_handle_unexpected_error() {
-        given(mockedAccountService.updateAccount(any(), any())).willReturn(
-            Completable.error(
+    fun should_handle_unexpected_error() = runTest(testDispatcher) {
+        // Given
+        given(updateAccountInformationsUseCase.execute(any())).willReturn(
+            Result.failure(
                 Exception()
             )
         )
+
+        // When
         viewModel.submitForm()
+
+        // Then
+        viewModel.accountCreationState.test {
+            advanceUntilIdle()
+            val result = awaitItem()
+            Truth.assertThat(result).isInstanceOf(
+                FullFormViewModel.SingleEvent.AccountCreationFailure::class.java
+            )
+        }
     }
 }

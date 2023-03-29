@@ -101,51 +101,6 @@ class SignUpTypeProFragment :
         requireActivity().injector.signUpComponent().inject(this)
     }
 
-    override fun onAccountCreated() {
-        if (isAdded) {
-            tagManager.tagAccountCreationStatus(true)
-        }
-        onSuccessValidation()
-        requireActivity().injector.releaseSignUpComponent()
-    }
-
-    override fun onError(error: Throwable) {
-        if (isAdded) {
-            tagManager.tagAccountCreationStatus(false)
-        }
-
-        when (error) {
-            is EmailAlreadyExistException -> {
-                alertDialog = activity?.showAlertDialog {
-                    setTitle(R.string.signup_email_error_dialog_already_exist_title)
-                    setMessage(R.string.signup_email_error_dialog_already_exist_message)
-                    setPositiveButton(R.string.signup_email_error_dialog_already_exist_action) { dialog, _ -> dialog.dismiss() }
-                    setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
-                }
-            }
-            is InactiveAccountException -> {
-                alertDialog = activity?.showAlertDialog {
-                    setTitle(R.string.signup_email_error_dialog_inactive_account_title)
-                    setMessage(R.string.signup_email_error_dialog_inactive_account_message)
-                    setPositiveButton(
-                        R.string.signup_email_error_dialog_inactive_account_action
-                    ) { dialog, _ ->
-                        dialog.dismiss()
-                        viewModel.requestNewActivationLink()
-                    }
-                    setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
-                }
-            }
-            else -> {
-                alertDialog = activity?.showAlertDialog {
-                    setTitle(R.string.signup_email_error_dialog_unkown_title)
-                    error.message?.let { setMessage(it) }
-                    setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
-                }
-            }
-        }
-    }
-
     override fun onMissingMandatoryInfoError() {
         alertDialog = activity?.showAlertDialog {
             setTitle(R.string.signup_form_alert_title)
@@ -184,6 +139,65 @@ class SignUpTypeProFragment :
                     handleNewActivationMailResponseEvent(requireActivity(), it) {
                         viewModel.requestNewActivationLink()
                     }
+                }
+            }
+        }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                viewModel.accountCreationState.collectLatest {
+                    when (it) {
+                        is FullFormViewModel.SingleEvent.AccountCreationFailure -> {
+                            onAccountCreationError(it.throwable)
+                        }
+                        FullFormViewModel.SingleEvent.AccountCreationSuccess -> {
+                            onAccountCreated()
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private fun onAccountCreated() {
+        if (isAdded) {
+            tagManager.tagAccountCreationStatus(true)
+        }
+        onSuccessValidation()
+        requireActivity().injector.releaseSignUpComponent()
+    }
+
+    private fun onAccountCreationError(error: Throwable) {
+        if (isAdded) {
+            tagManager.tagAccountCreationStatus(false)
+        }
+
+        when (error) {
+            is EmailAlreadyExistException -> {
+                alertDialog = activity?.showAlertDialog {
+                    setTitle(R.string.signup_email_error_dialog_already_exist_title)
+                    setMessage(R.string.signup_email_error_dialog_already_exist_message)
+                    setPositiveButton(R.string.signup_email_error_dialog_already_exist_action) { dialog, _ -> dialog.dismiss() }
+                    setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+                }
+            }
+            is InactiveAccountException -> {
+                alertDialog = activity?.showAlertDialog {
+                    setTitle(R.string.signup_email_error_dialog_inactive_account_title)
+                    setMessage(R.string.signup_email_error_dialog_inactive_account_message)
+                    setPositiveButton(
+                        R.string.signup_email_error_dialog_inactive_account_action
+                    ) { dialog, _ ->
+                        dialog.dismiss()
+                        viewModel.requestNewActivationLink()
+                    }
+                    setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
+                }
+            }
+            else -> {
+                alertDialog = activity?.showAlertDialog {
+                    setTitle(R.string.signup_email_error_dialog_unkown_title)
+                    error.message?.let { setMessage(it) }
+                    setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
                 }
             }
         }

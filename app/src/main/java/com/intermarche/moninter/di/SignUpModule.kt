@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountIdentityUseCases
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.EmailActivationService
+import com.intermarche.moninter.domain.account.UpdateAccountInformationsUseCase
 import com.intermarche.moninter.domain.account.UpdateProfileInteractor
 import com.intermarche.moninter.domain.account.UpdateSocialAccountUseCase
 import com.intermarche.moninter.domain.account.address.UserAddressesRepository
@@ -127,7 +128,7 @@ class SignUpModule {
     @SignUpScope
     @Provides
     fun provideAccountCompleteFormViewModel(
-        accountService: AccountService,
+        updateAccountInformationsUseCase: UpdateAccountInformationsUseCase,
         userProfile: UserProfile,
         countries: List<Country>,
         genders: List<Gender>,
@@ -140,7 +141,11 @@ class SignUpModule {
                 genders = genders,
                 tagManager = tagManager
             )
-        return AccountCompletionViewModel(accountService, userProfile, form)
+        return AccountCompletionViewModel(
+            updateAccountInformationsUseCase,
+            userProfile,
+            form
+        )
     }
 
     @Provides

@@ -15,28 +15,26 @@ import com.intermarche.moninter.domain.cart.CartsSyncerUseCase
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import io.reactivex.Completable
 import io.reactivex.Maybe
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.rx2.rxCompletable
 import kotlinx.coroutines.withContext
 
 @Suppress("LongParameterList")
 class SignUpViewModel(
-    accountService: AccountService,
+    private val accountService: AccountService,
     private val storesManager: UserStoresManager,
     form: FullFormModel,
     private val emailActivationService: EmailActivationService,
     private val updateSocialAccountUseCase: UpdateSocialAccountUseCase,
     private val onlinePreferences: OnlinePreferences,
     private val cartsSyncerUseCase: CartsSyncerUseCase,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
     var shouldResetSignUpFlow: Boolean
-) : FullFormViewModel(accountService, form) {
+) : FullFormViewModel(form, backgroundDispatcher) {
 
     private val _singleEvent = MutableSharedFlow<SingleEvent>()
     val singleEvent: SharedFlow<SingleEvent> = _singleEvent
@@ -122,10 +120,12 @@ class SignUpViewModel(
         }
     }
 
-    override fun sendRequest(account: AccountRequest): Completable {
-        return if (isSocialAccountCompletion) rxCompletable {
-            updateSocialAccountUseCase.execute(account).getOrThrow()
-        } else accountService.createAccount(account)
+    override suspend fun sendRequest(account: AccountRequest): Result<Unit> {
+        return withContext(backgroundDispatcher) {
+            if (isSocialAccountCompletion) {
+                updateSocialAccountUseCase.execute(account)
+            } else accountService.createAccount(account)
+        }
     }
 
     @Keep

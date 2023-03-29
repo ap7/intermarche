@@ -35,6 +35,7 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockResponse
 import org.junit.After
+import org.junit.Assert
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -180,26 +181,27 @@ class NetworkAccountServiceTest {
     }
 
     @Test
-    fun should_complete_after_creation_account() {
+    fun should_complete_after_creation_account() = runTest {
         // given
         val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = "aNewStore" }
         // when
-        val testObserver = accountService.createAccount(accountRequest).test()
+        val result = accountService.createAccount(accountRequest)
         // then
-        testObserver.assertComplete()
+        Assert.assertTrue(result.isSuccess)
     }
 
     @Test
-    fun should_get_error_after_creation_account_failure() {
+    fun should_get_error_after_creation_account_failure() = runTest {
         // given
         val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = "aNewStore" }
         mockServer.setDispatcher {
             MockResponse().setResponseCode(400)
         }
         // when
-        val testObserver = accountService.createAccount(accountRequest).test()
+        val result = accountService.createAccount(accountRequest)
         // then
-        testObserver.assertError(Exception::class.java)
+        Assert.assertTrue(result.isFailure)
+        assertThat(result.exceptionOrNull()).isInstanceOf(Exception::class.java)
     }
 
     @Test

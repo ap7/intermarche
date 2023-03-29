@@ -11,6 +11,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.management.socialAccount.SocialAccountCompletionActivity
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
@@ -49,9 +51,30 @@ class SignUpTypePartFragment : FullFormFragment() {
                 }
             }
         }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                viewModel.accountCreationState.collectLatest {
+                    when (it) {
+                        is FullFormViewModel.SingleEvent.AccountCreationFailure -> {
+                            if (isAdded) {
+                                tagManager.tagAccountCreationStatus(false)
+                            }
+                            requireActivity().displaySnackbar(
+                                messageString = it.throwable.toCommonErrorString(
+                                    resources, true
+                                )
+                            )
+                        }
+                        FullFormViewModel.SingleEvent.AccountCreationSuccess -> {
+                            onAccountCreated()
+                        }
+                    }
+                }
+            }
+        }
     }
 
-    override fun onAccountCreated() {
+    private fun onAccountCreated() {
         if (isAdded) {
             tagManager.tagAccountCreationStatus(true)
         }
@@ -74,12 +97,5 @@ class SignUpTypePartFragment : FullFormFragment() {
         }
         requireActivity().injector.releaseSignUpComponent()
         requireActivity().finish()
-    }
-
-    override fun onError(error: Throwable) {
-        if (isAdded) {
-            tagManager.tagAccountCreationStatus(false)
-        }
-        super.onError(error)
     }
 }

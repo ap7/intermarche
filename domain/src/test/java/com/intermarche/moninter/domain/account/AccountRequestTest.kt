@@ -99,7 +99,6 @@ private val expectedAccountRequest = AccountRequest(
     loyaltyStoreId = "012345",
     loyaltyCardStatus = 1,
     isCreatingLoyaltyCard = false,
-    oldPassword = null,
     activeCard = null,
     attachCard = null,
     nif = null

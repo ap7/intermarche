@@ -180,7 +180,6 @@ internal fun AccountRequest.prepareNewAddressJson() =
 internal fun AccountRequest.toJson() = AccountJson(
     email = email,
     password = password,
-    oldPassword = oldPassword,
     gender = gender?.value,
     firstName = firstName,
     lastName = lastName,
@@ -245,7 +244,54 @@ internal fun AccountRequest.toJson() = AccountJson(
     addressValidationStatus = 4
 )
 
-private val Floor.serverValue: String?
+internal fun AccountRequest.toAccountCreationRequestJson() = AccountCreationRequestJson(
+    storeId = storeId,
+    identity = IdentityJson(
+        profileType = isPro?.let {
+            if (it) Account.ProfileType.LEGAL else Account.ProfileType.NATURAL
+        },
+        gender = gender?.value?.toString(),
+        firstName = firstName,
+        lastName = lastName,
+        birthdate = birthDate?.toLocalDate(formatter)?.format(communityDateFormatter),
+        siren = corporation?.companyId,
+        businessName = corporation?.companyName,
+        loyaltyCardId = loyaltyCardNumber,
+        createLoyaltyCard = isCreatingLoyaltyCard
+    ),
+    credentials = CredentialsJson(
+        email = email,
+        password = password
+    ),
+    contact = ContactJson(
+        phoneNumber = phone,
+        mobileNumber = cellPhone,
+        addressJson = ContactAddressJson(
+            floor = floor?.serverValue,
+            address = address,
+            building = building,
+            sublocality = sublocality,
+            city = city,
+            country = country?.code,
+            postalCode = postCode
+        )
+    ),
+    optins = NewAccountJson.OptinsJson(
+        smsItm = optins?.smsItm,
+        emailItm = optins?.emailItm,
+        smsPartners = optins?.smsPartner,
+        emailPartners = optins?.emailPartner,
+        prefSES = optins?.smartConso,
+        mail = optins?.mail
+    ),
+    optouts = NewAccountJson.OptoutsJson(
+        commercialRequest = optouts?.communications,
+        webNavigation = optouts?.navigation,
+        digitalCrm = optouts?.cibling
+    )
+)
+
+private val Floor.serverValue: String
     get() = when (this) {
         GROUND -> "rez de chaussée"
         FLOOR_1 -> "1er étage"

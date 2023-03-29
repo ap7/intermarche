@@ -3,25 +3,26 @@ package com.intermarche.moninter.ui.account.signup
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
-import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.EmailDomainNotAcceptedException
 import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.account.isMobilePhone
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import io.reactivex.Completable
-import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.rxkotlin.plusAssign
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.launch
+import proguard.annotation.Keep
 
 abstract class FullFormViewModel(
-    protected val accountService: AccountService,
-    val form: FullFormModel
+    val form: FullFormModel,
+    val backgroundDispatcher: CoroutineDispatcher
 ) : ViewModel() {
     companion object {
         private const val USER_NOT_ACTIVATED_ERROR_CODE = "USER_NOT_ACTIVATED"
@@ -31,13 +32,14 @@ abstract class FullFormViewModel(
 
     abstract val isCreation: Boolean
 
+    private val _accountCreationState = MutableSharedFlow<SingleEvent>()
+    val accountCreationState: SharedFlow<SingleEvent> = _accountCreationState
+
     fun setupForm() {
         form.setupForm()
     }
 
     interface Listener {
-        fun onAccountCreated()
-        fun onError(error: Throwable)
         fun onMissingMandatoryInfoError()
         fun onCountryChanged(country: Account.Country)
     }
@@ -52,8 +54,6 @@ abstract class FullFormViewModel(
         form.onCountryChanged = onChangeCountry
     }
 
-    private val compositeDisposable = CompositeDisposable()
-
     var listener: Listener? = null
 
     val isLoading = ObservableBoolean()
@@ -64,16 +64,21 @@ abstract class FullFormViewModel(
     } else true
 
     fun submitForm() {
-        if (!isFormValid()) {
-            return
+        viewModelScope.launch(backgroundDispatcher) {
+            if (!isFormValid()) {
+                return@launch
+            }
+            isLoading.set(true)
+            createAccount()
+                .onSuccess {
+                    isLoading.set(false)
+                    _accountCreationState.emit(SingleEvent.AccountCreationSuccess)
+                }
+                .onFailure {
+                    isLoading.set(false)
+                    _accountCreationState.emit(SingleEvent.AccountCreationFailure(it))
+                }
         }
-
-        compositeDisposable += createAccount()
-            .doOnSubscribe { isLoading.set(true) }
-            .doFinally { isLoading.set(false) }
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe({ listener?.onAccountCreated() }, { listener?.onError(it) })
     }
 
     val liveLinkClick = MutableLiveData<String>()
@@ -82,9 +87,9 @@ abstract class FullFormViewModel(
         liveLinkClick.value = getStringI18N(R.string.optin_account_creation_form_partners_link)
     }
 
-    abstract fun sendRequest(account: AccountRequest): Completable
+    abstract suspend fun sendRequest(account: AccountRequest): Result<Unit>
 
-    internal fun createAccount(): Completable {
+    internal suspend fun createAccount(): Result<Unit> {
         val account = AccountRequestBuilder.createAccountRequest {
             loyaltyCardNumber = form.loyaltyCardNumber
             loyaltyStoreId = form.loyaltyStoreId
@@ -134,9 +139,9 @@ abstract class FullFormViewModel(
             }
         }
         return sendRequest(account)
-            .onErrorResumeNext {
+            .recoverCatching {
                 val throwable = handleError(it)
-                Completable.error(throwable)
+                throw throwable
             }
     }
 
@@ -161,6 +166,15 @@ abstract class FullFormViewModel(
             }
             else -> UnexpectedAccountException()
         }
+    }
+
+    @Keep
+    sealed class SingleEvent {
+        @Keep
+        object AccountCreationSuccess : SingleEvent()
+
+        @Keep
+        data class AccountCreationFailure(val throwable: Throwable) : SingleEvent()
     }
 }
 

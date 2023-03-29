@@ -19,8 +19,6 @@ import com.intermarche.moninter.ui.OnAddressResolved
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.ui.utils.error.toCommonErrorString
-import com.intermarche.moninter.utils.displaySnackbar
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -87,12 +85,6 @@ abstract class FullFormFragment(val isAccountCompletionFlow: Boolean = false) :
             viewModel.listener = null
         }
         alertDialog?.dismiss()
-    }
-
-    override fun onError(error: Throwable) {
-        requireActivity().displaySnackbar(
-            messageString = error.toCommonErrorString(resources, true)
-        )
     }
 
     override fun onMissingMandatoryInfoError() {

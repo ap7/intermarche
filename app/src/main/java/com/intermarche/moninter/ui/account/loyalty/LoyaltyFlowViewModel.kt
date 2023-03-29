@@ -39,6 +39,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
+import kotlinx.coroutines.rx2.rxCompletable
 
 @Suppress("LongParameterList")
 class LoyaltyFlowViewModel(
@@ -214,7 +215,9 @@ class LoyaltyFlowViewModel(
     fun updateAccountWithLoyaltyInfo(): Completable {
         val accountRequest = buildAccountRequest()
         return if (flowType.withAccountCreation) {
-            accountService.createAccount(accountRequest)
+            rxCompletable {
+                accountService.createAccount(accountRequest).getOrThrow()
+            }
         } else {
             accountService.updateAccount(userProfile.getAuthProfile()?.accountId!!, accountRequest)
         }

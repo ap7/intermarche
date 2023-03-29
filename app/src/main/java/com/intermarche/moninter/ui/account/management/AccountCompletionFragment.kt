@@ -4,9 +4,17 @@ import android.app.Activity
 import android.content.Context
 import android.os.Bundle
 import android.view.View
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.ui.account.signup.FullFormFragment
+import com.intermarche.moninter.ui.account.signup.FullFormViewModel
+import com.intermarche.moninter.ui.utils.error.toCommonErrorString
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 
 class AccountCompletionFragment : FullFormFragment(isAccountCompletionFlow = true) {
 
@@ -17,11 +25,6 @@ class AccountCompletionFragment : FullFormFragment(isAccountCompletionFlow = tru
     @Inject
     override lateinit var viewModel: AccountCompletionViewModel
 
-    override fun onAccountCreated() {
-        requireActivity().setResult(Activity.RESULT_OK)
-        requireActivity().finish()
-    }
-
     override fun onAttach(context: Context) {
         super.onAttach(context)
         requireActivity().injector.signUpComponent().inject(this)
@@ -31,6 +34,25 @@ class AccountCompletionFragment : FullFormFragment(isAccountCompletionFlow = tru
         super.onViewCreated(view, savedInstanceState)
         viewModel.form.address.takeUnless { it.isNullOrBlank() }?.let {
             getAutoCompleteAddress()?.setText(it)
+        }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                viewModel.accountCreationState.collectLatest {
+                    when (it) {
+                        is FullFormViewModel.SingleEvent.AccountCreationFailure -> {
+                            requireActivity().displaySnackbar(
+                                messageString = it.throwable.toCommonErrorString(
+                                    resources, true
+                                )
+                            )
+                        }
+                        FullFormViewModel.SingleEvent.AccountCreationSuccess -> {
+                            requireActivity().setResult(Activity.RESULT_OK)
+                            requireActivity().finish()
+                        }
+                    }
+                }
+            }
         }
     }
 }

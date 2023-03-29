@@ -2,16 +2,19 @@ package com.intermarche.moninter.ui.account.management
 
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountRequest
-import com.intermarche.moninter.domain.account.AccountService
+import com.intermarche.moninter.domain.account.UpdateAccountInformationsUseCase
 import com.intermarche.moninter.ui.account.signup.FullFormModel
 import com.intermarche.moninter.ui.account.signup.FullFormViewModel
-import io.reactivex.Completable
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class AccountCompletionViewModel(
-    accountService: AccountService,
-    private val userProfile: UserProfile,
-    form: FullFormModel
-) : FullFormViewModel(accountService, form) {
+    private val updateAccountInformationsUseCase: UpdateAccountInformationsUseCase,
+    userProfile: UserProfile,
+    form: FullFormModel,
+    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) : FullFormViewModel(form, backgroundDispatcher) {
 
     override val isCreation: Boolean = false
 
@@ -44,14 +47,11 @@ class AccountCompletionViewModel(
         }
     }
 
-    override fun sendRequest(account: AccountRequest): Completable {
-        return userProfile.getAuthProfile()?.accountId?.let { accountId ->
-            accountService.updateAccount(
-                accountId,
-                account.copy(email = null, password = null)
+    override suspend fun sendRequest(account: AccountRequest): Result<Unit> {
+        return withContext(backgroundDispatcher) {
+            updateAccountInformationsUseCase.execute(
+                account
             )
-        } ?: run {
-            Completable.error(Exception("Erreur interne"))
         }
     }
 }

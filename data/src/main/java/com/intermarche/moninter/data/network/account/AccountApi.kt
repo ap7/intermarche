@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.account
 
 import com.intermarche.moninter.data.network.account.entity.NewAccountJson
+import com.intermarche.moninter.data.network.account.management.AccountCreationRequestJson
 import com.intermarche.moninter.data.network.account.management.AccountJson
 import com.intermarche.moninter.data.network.account.management.UserAddressesJson
 import com.intermarche.moninter.data.network.account.management.UserAddressesJson.UserAddressJson
@@ -36,8 +37,8 @@ interface AccountApi {
         @Header(CAPTCHA_HEADER_KEY) captchaToken: String?
     ): Response<Unit>
 
-    @POST("gestiondecompte/v1/moncompte")
-    fun createAccount(@Body account: AccountJson): Completable
+    @POST("registration/v2/users")
+    suspend fun createAccount(@Body request: AccountCreationRequestJson): Response<Unit>
 
     @GET("profile/v1/profiles/{accountId}")
     fun getAccount(@Path("accountId") accountId: String): Single<NewAccountJson>

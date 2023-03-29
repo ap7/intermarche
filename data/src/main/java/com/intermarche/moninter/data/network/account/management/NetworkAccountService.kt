@@ -72,10 +72,12 @@ class NetworkAccountService(
             }
     }
 
-    override fun createAccount(account: AccountRequest): Completable {
-        return accountApi.createAccount(account.toJson()).onErrorResumeNext {
+    override suspend fun createAccount(account: AccountRequest): Result<Unit> {
+        return executeNoBodyApiResponse {
+            accountApi.createAccount(account.toAccountCreationRequestJson())
+        }.recoverCatching {
             val throwable = handleAccountCreationError(it)
-            Completable.error(throwable)
+            throw throwable
         }
     }
 

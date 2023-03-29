@@ -14,7 +14,6 @@ data class AccountRequest(
     val email: String?,
     val attachCard: Boolean?,
     val password: String?,
-    val oldPassword: String?,
     val gender: Gender?,
     val firstName: String?,
     val lastName: String?,
@@ -77,7 +76,6 @@ class AccountRequestBuilder private constructor() {
                 isPro = accountCreationBuilder.isPro,
                 email = accountCreationBuilder.email.asMailInput(),
                 password = accountCreationBuilder.password,
-                oldPassword = accountCreationBuilder.oldPassword,
                 firstName = accountCreationBuilder.firstName,
                 lastName = accountCreationBuilder.lastName,
                 birthDate = accountCreationBuilder.birthDate?.let { DateFormatter.format(it) },
@@ -122,7 +120,6 @@ class AccountRequestBuilder private constructor() {
     var birthDate: LocalDate? = null
     var email: String? = null
     var password: String? = null
-    var oldPassword: String? = null
     var phone: String? = null
     var cellPhone: String? = null
     var gender: Gender? = null

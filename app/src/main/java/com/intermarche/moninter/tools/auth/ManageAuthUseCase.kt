@@ -32,7 +32,7 @@ class ManageAuthUseCase(
     }
 
     fun updateServiceConfiguration(): AuthorizationServiceConfiguration {
-        val baseUrl = if (FeatureFlippingConfig.isSocialLoginEnabled())
+        val baseUrl = if (FeatureFlippingConfig.isRealmCustomersEnabled())
             urlEnvConfig.itmConnectWithSocialLoginBaseUrl else urlEnvConfig.itmConnectBaseUrl
         return createWithItmConfig(baseUrl).also {
             authStateManager.replace(AuthState(it))

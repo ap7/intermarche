@@ -453,6 +453,12 @@
       "id": "splited_univers",
       "name": "splited univers screen (portugal off)",
       "isEnabled": false
+    },
+    {
+      "id": "realm_customers",
+      "name": "basculer sur le realm customers",
+      "description": "permet de changer vers le realm customers",
+      "isEnabled": false
     }
   ]
 }

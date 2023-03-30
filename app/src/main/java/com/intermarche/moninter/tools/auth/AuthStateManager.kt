@@ -74,7 +74,7 @@ class AuthStateManager(
     }
 
     override fun getEndSessionUrl(): String {
-        val baseUrl = if (FeatureFlippingConfig.isSocialLoginEnabled())
+        val baseUrl = if (FeatureFlippingConfig.isRealmCustomersEnabled())
             urlEnvConfig.itmConnectWithSocialLoginBaseUrl else urlEnvConfig.itmConnectBaseUrl
         return baseUrl + END_SESSION_ENDPOINT
     }

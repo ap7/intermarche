@@ -409,7 +409,7 @@ class ItmConnectViewModel(
     }
 
     private fun getClientId(): String {
-        return if (BuildConfig.FLAVOR == "pt" || FeatureFlippingConfig.isSocialLoginEnabled())
+        return if (BuildConfig.FLAVOR == "pt" || FeatureFlippingConfig.isRealmCustomersEnabled())
             AUTH_CLIENT_ID_FOR_REALM_CUSTOMERS else AUTH_CLIENT_ID
     }
 

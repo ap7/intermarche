@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.ordersList.v2.itm
 
+import androidx.annotation.VisibleForTesting
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -94,7 +95,8 @@ class OrdersHistoryViewModel(
         }
     }
 
-    private fun itmOrdersLoaded(
+    @VisibleForTesting
+    fun itmOrdersLoaded(
         orders: List<OrderPlaced>,
         time: ItmOrdersFiltersHeaderViewHolder.AccountOrdersFilters
     ) {
@@ -120,7 +122,8 @@ class OrdersHistoryViewModel(
         }
     }
 
-    private fun createOrdersSections(
+    @VisibleForTesting
+    fun createOrdersSections(
         pair: Pair<List<OrderItmUIData>,
             List<OrderItmUIData>>
     ): List<OrderItmSegmentUIData> {
@@ -134,7 +137,8 @@ class OrdersHistoryViewModel(
         return list
     }
 
-    private fun createUiState(order: OrderPlaced) = OrderItmUIData(
+    @VisibleForTesting
+    fun createUiState(order: OrderPlaced) = OrderItmUIData(
         CellOrderDataUi(
             Pair(
                 getOrderStatusType(order),
@@ -160,7 +164,8 @@ class OrdersHistoryViewModel(
         order
     )
 
-    private fun getOrderStatusType(orderPlaced: OrderPlaced): CellOrderStatusType =
+    @VisibleForTesting
+    fun getOrderStatusType(orderPlaced: OrderPlaced): CellOrderStatusType =
         when (orderPlaced.status) {
             OrderPlaced.Status.DENIED, OrderPlaced.Status.CONTACT_STORE -> {
                 CellOrderStatusType.ERROR

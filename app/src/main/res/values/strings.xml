@@ -614,7 +614,7 @@
     <string name="loyalty_delete_action">Dissocier la carte</string>
     <string name="loyalty_delete_title">Dissocier la carte</string>
     <string name="loyalty_barcode_rationale_msg">L\'application a besoin d\'accéder à la caméra de votre téléphone.</string>
-    <string name="loyalty_form_create_cta">Créer ma carte</string>
+    <string name="loyalty_form_create_cta">Créer une carte</string>
     <string name="loyalty_form_error_card_format">Veuillez saisir 19 chiffres</string>
     <string name="loyalty_form_link_cta">Associer ma carte</string>
     <string name="loyalty_form_error_dialog_verify_msg">La vérification de la carte a échoué</string>
@@ -659,8 +659,8 @@
     <string name="loyalty_updated_date">Mis à jour le %s</string>
     <string name="loyalty_date_temp_amount">A utiliser avant le %s</string>
     <string name="loyalty_voucher_title">Mes bons d\'achat</string>
-    <string name="loyalty_create_card">Créer ma carte de fidélité</string>
-    <string name="loyalty_create_card_secondary">Créer ma carte</string>
+    <string name="loyalty_create_card">Créer une carte de fidélité</string>
+    <string name="loyalty_create_card_secondary">Créer une carte</string>
     <string name="advantages_tile_sticker_none">Les opérations vignettes</string>
     <plurals name="advantages_tile_sticker_operation">
         <item quantity="one">%d opération vignettes</item>
@@ -2359,9 +2359,9 @@ en cours</string>
 
     <string name="title_activity_account_orderds_list_with_market_place">AccountOrderdsListWithMarketPlaceActivity
     </string>
-    <string name="orders_list_intermarcher">Commandes</string>
-    <string name="orders_list_tickets">Tickets de caisse</string>
-    <string name="orders_list_marketPlace">Vendeurs partenaires</string>
+    <string name="orders_list_intermarcher">Achats en ligne</string>
+    <string name="orders_list_tickets">Achats en magasin</string>
+    <string name="orders_list_marketPlace">Achats partenaires</string>
 
     <string name="subtitle_order_list_marketplace">Retrouvez le récapitulatif de vos commandes partenaires sur notre plateforme dédiée.</string>
     <string name="title_orders_list_marketplace">Vos commandes partenaires</string>

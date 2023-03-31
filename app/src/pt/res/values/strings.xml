@@ -520,7 +520,7 @@
     <string name="loyalty_delete_action">Desassociar o cartão</string>
     <string name="loyalty_delete_title">Desassociar o cartão</string>
     <string name="loyalty_barcode_rationale_msg">A aplicação precisa de aceder à câmara do seu telemóvel.</string>
-    <string name="loyalty_form_create_cta">Criar o meu cartão</string>
+    <string name="loyalty_form_create_cta">T_Créer une carte</string>
     <string name="loyalty_form_error_card_format">Introduza 19 algarismos</string>
     <string name="loyalty_form_link_cta">Associar o meu cartão</string>
     <string name="loyalty_form_error_dialog_verify_msg">A verificação do cartão falhou</string>
@@ -562,7 +562,8 @@
     <string name="loyalty_updated_date">Atualizado a %s</string>
     <string name="loyalty_date_temp_amount">A utilizar até %s</string>
     <string name="loyalty_voucher_title">Os meus vales de compras</string>
-    <string name="loyalty_create_card">Criar o meu cartão de fidelidade</string>
+    <string name="loyalty_create_card">T_Créer une carte de fidélité</string>
+    <string name="loyalty_create_card_secondary">T_Créer une carte</string>
     <string name="advantages_tile_sticker_none">As minhas operações de selos</string>
     <plurals name="advantages_tile_sticker_operation">
         <item quantity="one">%d operação de selos</item>
@@ -2133,8 +2134,9 @@
 
     <string name="title_activity_account_orderds_list_with_market_place">AccountOrderdsListWithMarketPlaceActivity
     </string>
-    <string name="orders_list_intermarcher">Intermarché</string>
-    <string name="orders_list_marketPlace">Parceiros</string>
+    <string name="orders_list_intermarcher">T_Achats en ligne</string>
+    <string name="orders_list_tickets">T_Achats en magasin</string>
+    <string name="orders_list_marketPlace">T_Achats partenaires</string>
 
     <string name="subtitle_order_list_marketplace">Consulte o resumo das suas encomendas junto dos parceiros na nossa plataforma dedicada.</string>
     <string name="title_orders_list_marketplace">As suas encomendas junto dos parceiros</string>

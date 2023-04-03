@@ -36,14 +36,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.snackbar.Snackbar
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.store.eCommerceIsAvailable
-import com.intermarche.moninter.domain.store.user.StorePresent
-import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.USABILLA_FORM_ID_SES_SURVEY
-import com.intermarche.moninter.ui.BottomNavBarHelper
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListActivity
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
@@ -51,7 +46,6 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.molecule.SearchUiConfig
 import com.intermarche.moninter.ui.designsystem.organisms.topappbar.ItmAppBarStyles
 import com.intermarche.moninter.ui.notification.NotificationCenterActivity
-import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.handleStoreStatus
@@ -103,10 +97,6 @@ class AccountActivity :
     val viewModel by viewModels<AccountViewModel> { viewModelFactory }
 
     private val disposable = CompositeDisposable()
-
-    private var lastStoreStatus: StoreStatus? = null
-    private val storeId
-        get() = lastStoreStatus?.let { (it as? StorePresent)?.store?.id }
     private val notificationState = MutableStateFlow(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -218,7 +208,6 @@ class AccountActivity :
             .observeOn(ItmSchedulers.mainThread())
             .subscribe(
                 {
-                    lastStoreStatus = it
                     invalidateOptionsMenu()
                     handleStoreStatus(it)
                 },
@@ -240,20 +229,7 @@ class AccountActivity :
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        val menuResources = if (BottomNavBarHelper.isRubricageCompteEnabled) {
-            R.menu.account_menu_new
-        } else {
-            R.menu.account_menu
-        }
-        menuInflater.inflate(menuResources, menu)
-        lastStoreStatus?.let {
-            if (it is StorePresent && it.store.eCommerceIsAvailable()) {
-                if (BuildConfig.FLAVOR != "pt") {
-                    menu.findItem(MoreMenuItems.CGV_MKP.itemId)?.isVisible = true
-                }
-                menu.findItem(MoreMenuItems.CGV_ITM.itemId)?.isVisible = true
-            }
-        }
+        menuInflater.inflate(R.menu.account_menu_new, menu)
         return super.onCreateOptionsMenu(menu)
     }
 
@@ -277,14 +253,6 @@ class AccountActivity :
                     MoreMenuItems.COOKIES.interactionLabel
                 )
                 goToCookies()
-            }
-            MoreMenuItems.CGV_MKP.itemId -> {
-                tagManager.tagAccountMoreMenuInteraction(MoreMenuItems.CGV_MKP.interactionLabel)
-                openCustomTab(BuildConfig.TOS_MKP_URL)
-            }
-            MoreMenuItems.CGV_ITM.itemId -> {
-                tagManager.tagAccountMoreMenuInteraction(MoreMenuItems.CGV_ITM.interactionLabel)
-                openCustomTab("${BuildConfig.TOS_BASE_URL}/$storeId")
             }
             MoreMenuItems.USER_CONSENT.itemId -> {
                 tagManager.tagAccountMoreMenuInteraction(
@@ -312,8 +280,6 @@ class AccountActivity :
         CGU(R.id.account_menu_legal_notice, "cgu"),
         PERSONAL_DATA(R.id.account_menu_personal_data, "données_personnelles"),
         COOKIES(R.id.account_menu_cookies, "politique_de_cookies"),
-        CGV_ITM(R.id.account_menu_cgv_itm, "cgv_itm"),
-        CGV_MKP(R.id.account_menu_cgv_mkp, "cgv_mkp"),
         USER_CONSENT(R.id.account_menu_user_consent_data, "mes_consentements"),
         DISSOCIATE_CARD(R.id.account_menu_dissociate, "supprimer_carte"),
         DELETE_ACCOUNT(R.id.account_menu_delete, "supprimer_mon_compte"),
@@ -337,15 +303,10 @@ class AccountActivity :
         if (supportFragmentManager.findFragmentByTag(TAG_FRAGMENT_CONNECTED)?.isVisible == true) {
             return
         }
-        val fragment = if (BottomNavBarHelper.isRubricageCompteEnabled) {
-            AccountConnectedFragmentNew.newInstance()
-        } else {
-            AccountConnectedFragment.newInstance()
-        }
         supportFragmentManager.beginTransaction()
             .replace(
                 R.id.fragment_placeholder,
-                fragment,
+                AccountConnectedFragmentNew.newInstance(),
                 TAG_FRAGMENT_CONNECTED
             )
             .commit()

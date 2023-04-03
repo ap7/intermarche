@@ -205,12 +205,6 @@
       "isEnabled": true
     },
     {
-      "id": "rubricage_compte",
-      "name": "rubricage compte",
-      "description": "refonte rubricage compte",
-      "isEnabled": true
-    },
-    {
       "id": "show_recap_packages",
       "name": "récap-colis visible",
       "description": "",
@@ -438,9 +432,10 @@
       "id": "validation_mail",
       "name": "validation mail api (portugal off)",
       "isEnabled": false
-    },{
+    },
+    {
       "id": "optin_postal_address",
-      "name" : "optin courriel creation de compte (France off/ pt on)",
+      "name": "optin courriel creation de compte (France off/ pt on)",
       "isEnabled": true
     },
     {

@@ -8,7 +8,6 @@ import android.widget.ImageView
 import android.widget.TextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
-import com.intermarche.moninter.ui.BottomNavBarHelper
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.utils.databinding.wording
@@ -101,9 +100,7 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
 
     private fun leaveFlow() {
         injector.releaseSignUpComponent()
-        if (BottomNavBarHelper.isRubricageCompteEnabled) {
-            goTo(AccountActivity.createIntent(this))
-        }
+        goTo(AccountActivity.createIntent(this))
         finish()
     }
 

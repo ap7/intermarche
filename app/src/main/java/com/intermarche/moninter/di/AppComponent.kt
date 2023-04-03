@@ -29,19 +29,16 @@ import com.intermarche.moninter.ui.account.consomieux.bilanconso.BilanConsoProdu
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyAuthenticationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
 import com.intermarche.moninter.ui.account.loyalty.SimpleBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
-import com.intermarche.moninter.ui.account.management.AccountConnectedFragment
 import com.intermarche.moninter.ui.account.management.AccountConnectedFragmentNew
 import com.intermarche.moninter.ui.account.management.AccountCredentialsSuccessActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.AccountNotConnectedFragment
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
 import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivity
-import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivityLegacy
 import com.intermarche.moninter.ui.account.management.address.AccountEditBillingAddressActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressActivity
 import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressMainFragment
@@ -203,7 +200,6 @@ interface AppComponent {
     fun inject(fragment: StoresListFragment)
     fun inject(fragment: StoresMapFragment)
     fun inject(activity: SearchActivity)
-    fun inject(activity: LoyaltyAuthenticationActivity)
     fun inject(activity: LoyaltyDeleteActivity)
     fun inject(activity: AccountActivity)
     fun inject(activity: AccountNotConnectedFragment)
@@ -211,7 +207,6 @@ interface AppComponent {
     fun inject(activity: AccountSavThemesActivity)
     fun inject(activity: AccountHelpActivity)
     fun inject(activity: AccountInfoActivity)
-    fun inject(activity: AccountInfoActivityLegacy)
     fun inject(activity: ItmConnectActivity)
     fun inject(activity: ShoppingCartActivity)
     fun inject(activity: ScanHistoryActivity)
@@ -265,7 +260,6 @@ interface AppComponent {
     fun inject(substitutionActivity: SubstitutionActivity)
     fun inject(linkDispatcherActivity: LinkDispatcherActivity)
     fun inject(activity: AccountCompletionActivity)
-    fun inject(fragment: AccountConnectedFragment)
     fun inject(fragment: AccountConnectedFragmentNew)
     fun inject(activity: AccountDiscountsActivityLegacy)
     fun inject(fragment: AccountDiscountsMainFragment)

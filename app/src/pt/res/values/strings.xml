@@ -64,28 +64,13 @@
     <string name="account_deletion_7">Tem a certeza de que pretende eliminar a sua conta\u00a0?</string>
     <string name="account_deletion_action">Eliminar a minha conta</string>
     <string name="account_deletion_title">Eliminação da sua conta</string>
-    <string name="account_item_info_subtitle">Dados de acesso e moradas</string>
-    <string name="account_item_info_title">Os meus dados</string>
-    <string name="account_item_help_subtitle">Perguntas e observações</string>
-    <string name="account_item_help_title">Ajuda e contacto</string>
-    <string name="account_item_param_subtitle">Contacto e notificações</string>
-    <string name="account_item_param_title">As minhas preferências</string>
-    <string name="account_item_orders_subtitle">Acompanhamento e histórico</string>
-    <string name="account_item_orders_title">As minhas encomendas</string>
     <string name="account_item_preferences_subtitle">Contacto e notificações</string>
-    <string name="account_item_preferences_title">As minhas preferências</string>
-    <string name="account_item_stickers_subtitle">Gerir os meus selos</string>
-    <string name="account_item_stickers_title">Os meus selos</string>
-    <string name="account_item_score_subtitle">As minhas preferências alimentares</string>
-    <string name="account_item_consomieux_subtitle">Acompanhamento personalizado do meu consumo</string>
     <string name="account_consomieux_incentive_title">Complete o seu perfil ConsoMieux.</string>
     <string name="account_consomieux_incentive_desc">Por partilhar as suas preferências alimentares, usufrua de pontuações personalizadas e de recomendações sobre produtos.</string>
     <string name="account_consomieux_incentive_cta">Introduzir as minhas preferências.</string>
     <string name="account_item_score_title">ConsoMieux</string>
     <string name="account_item_beta_test_title">Teste beta</string>
     <string name="account_item_beta_test_subtitle">Comentários, perguntas e tutoriais</string>
-    <string name="account_item_meansOfPayment_title">Os meus meios de pagamento</string>
-    <string name="account_item_meansOfPayment_subtitle">Os seus cartões guardados</string>
 
     <string name="account_menu_delete">Eliminar a minha conta</string>
     <string name="account_menu_general_sales_conditions_itm">CGV Intermarché</string>
@@ -122,8 +107,6 @@
     <string name="account_preferences_mandatory_fields">* Campo obrigatório</string>
     <string name="account_title">A minha conta</string>
     <string name="account_deeplink_title">A minha conta</string>
-    <string name="account_welcome_msg">Olá e bem-vindo</string>
-
 
     <string name="app_entry_deeplink_title">Intermarché</string>
     <!-- Preferences -->
@@ -661,7 +644,6 @@
     <string name="menu_action_sopping_cart">Carrinho</string>
 
     <string name="nav_bar_account">Conta</string>
-    <string name="nav_bar_loyalty">Fidelidade</string>
     <string name="nav_bar_promo">Promoções</string>
     <string name="nav_bar_quick_shopping">As minhas listas</string>
     <string name="nav_bar_shelves">Secções</string>
@@ -1553,16 +1535,14 @@
     <string name="account_info_change_mail_title">Alterar meu e-mail</string>
     <string name="account_info_change_password_title">Nova Senha</string>
 
-    <string name="account_info_title">As minhas informações</string>
-    <string name="account_info_description">Mudou de casa ou de e-mail\u00a0? Certifique-se de que está sempre tudo atualizado.</string>
     <string name="account_info_item_profile">O meu perfil</string>
     <string name="account_info_item_address">As minhas moradas</string>
-    <string name="account_info_item_change_credentials">Alterar as minhas informações de acesso</string>
     <string name="account_info_item_means_of_payment">Meus métodos de pagamento</string>
     <string name="account_info_item_credentials">Minhas informações de acesso</string>
     <string name="account_info_item_consents">Mes consentimentos</string>
     <string name="account_info_item_preferences">Minhas preferências</string>
     <string name="account_info_screen_title">Minhas informações</string>
+    <string name="account_legal_notice_screen_title">T_Mentions légales</string>
 
     <string name="account_info_addresses_title">As minhas moradas</string>
     <string name="account_creadential_infos_email_title">E-MAIL</string>
@@ -1982,7 +1962,6 @@
     <string name="account_item_discount_subtitle">Os meus vales de compras e descontos</string>
     <string name="account_discount_discounts">Os meus códigos de desconto</string>
     <string name="account_discount_coupons">Os meus vales de compras</string>
-    <string name="account_discount_help">Como funciona?</string>
     <string name="account_coupons_no_coupon_title">Não possui vales de compras neste momento</string>
     <string name="account_coupons_no_coupon_subtitle">Apenas um pouco de paciência, uma boa notícia chega mais rápido do que pensa!</string>
     <string name="account_coupons_info">disponíveis sob a forma de vales de compras até %1$s</string>

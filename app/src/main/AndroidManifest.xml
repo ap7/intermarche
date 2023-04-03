@@ -81,12 +81,6 @@
             android:screenOrientation="sensorPortrait"
             android:theme="@style/AppTheme.NavigableActivity" />
         <activity
-            android:name=".ui.account.management.accountinfo.AccountInfoActivityLegacy"
-            android:label="@string/account_info_title"
-            android:parentActivityName=".ui.account.management.AccountActivity"
-            android:screenOrientation="sensorPortrait"
-            android:theme="@style/AppTheme.NavigableActivity" />
-        <activity
             android:name=".ui.account.management.credential.AccountCredentialsInfosActivity"
             android:label="@string/account_info_credentials_title"
             android:screenOrientation="sensorPortrait"
@@ -121,14 +115,14 @@
         <activity
             android:name=".ui.account.management.profile.AccountProfileActivity"
             android:label="@string/account_profile_title"
-            android:parentActivityName=".ui.account.management.accountinfo.AccountInfoActivityLegacy"
+            android:parentActivityName=".ui.account.management.accountinfo.AccountInfoActivity"
             android:screenOrientation="sensorPortrait"
             android:theme="@style/AppTheme.NavigableActivity"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ui.account.management.address.AccountAddressesActivity"
             android:label="@string/account_info_addresses_title"
-            android:parentActivityName=".ui.account.management.accountinfo.AccountInfoActivityLegacy"
+            android:parentActivityName=".ui.account.management.accountinfo.AccountInfoActivity"
             android:screenOrientation="sensorPortrait"
             android:theme="@style/AppTheme.NavigableActivity" />
         <activity
@@ -205,12 +199,6 @@
             android:name=".ui.account.management.ItmConnectActivity"
             android:launchMode="singleTask"
             android:theme="@style/AppTheme.Callback" />
-        <activity
-            android:name=".ui.account.loyalty.LoyaltyAuthenticationActivity"
-            android:label="@string/loyalty_title"
-            android:launchMode="singleTask"
-            android:screenOrientation="sensorPortrait"
-            android:theme="@style/AppTheme.NavigableActivity" />
         <activity
             android:name=".ui.account.loyalty.SimpleBarCodeScannerActivity"
             android:label="@string/scan_loyalty_card_title"

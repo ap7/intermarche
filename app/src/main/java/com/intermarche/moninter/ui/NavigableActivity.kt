@@ -32,9 +32,7 @@ import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.notification.NotificationRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.NavigableActivity.Type
-import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
@@ -89,11 +87,6 @@ abstract class NavigableActivity(
         findViewById<DrawerLayout>(R.id.navigable_drawer_layout)
             .setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
         initToolbar()
-        if (BottomNavBarHelper.isRubricageCompteEnabled) {
-            findTabByType(Type.LOYALTY)?.let {
-                bottomNavigationTab.removeTab(it)
-            }
-        }
         initBottomBar()
     }
 
@@ -288,19 +281,6 @@ abstract class NavigableActivity(
             },
             tagName = "courses minute"
         ),
-        LOYALTY(
-            enabled = !FeatureFlippingConfig.isRubricageCompteEnabled(),
-            title = R.string.nav_bar_loyalty,
-            drawable = R.drawable.ic_loyalty,
-            actionSelection = { source ->
-                source.goTo(
-                    AccountAdvantagesActivity.createIntent(
-                        source
-                    )
-                )
-            },
-            tagName = "Fidelite"
-        ),
         ACCOUNT(
             title = R.string.nav_bar_account,
             drawable = R.drawable.ic_compte_client,
@@ -324,8 +304,6 @@ abstract class NavigableActivity(
 }
 
 object BottomNavBarHelper {
-    val isRubricageCompteEnabled by lazy { FeatureFlippingConfig.isRubricageCompteEnabled() }
-
     val tabList: List<Type> by lazy {
         Type.values().sortedBy { it.ordinal }.filter { it.enabled }
     }

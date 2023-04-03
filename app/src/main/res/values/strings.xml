@@ -66,20 +66,6 @@
     <string name="account_deletion_7">Êtes-vous sûr de vouloir supprimer votre compte\u00a0?</string>
     <string name="account_deletion_action">Supprimer mon compte</string>
     <string name="account_deletion_title">Suppression de votre compte</string>
-    <string name="account_item_info_subtitle">Identifiants et adresses</string>
-    <string name="account_item_info_title">Mes informations</string>
-    <string name="account_item_help_subtitle">Questions et remarques</string>
-    <string name="account_item_help_title">Aide et contact</string>
-    <string name="account_item_param_subtitle">Contact et notifications</string>
-    <string name="account_item_param_title">Mes préférences</string>
-    <string name="account_item_orders_subtitle">Suivi et historique</string>
-    <string name="account_item_orders_title">Mes commandes</string>
-    <string name="account_item_preferences_subtitle">Contact et notifications</string>
-    <string name="account_item_preferences_title">Mes préférences</string>
-    <string name="account_item_stickers_subtitle">Gérer mes vignettes</string>
-    <string name="account_item_stickers_title">Mes vignettes</string>
-    <string name="account_item_score_subtitle">Mes préférences alimentaires</string>
-    <string name="account_item_consomieux_subtitle">Suivi personnalisé de ma consommation</string>
     <string name="account_consomieux_incentive_title">Complétez votre profil Mon alimentation.</string>
     <plurals name="account_consomieux_remaining_steps">
         <item quantity="one">%d étape à compléter</item>
@@ -90,8 +76,6 @@
     <string name="account_item_score_title">Mon alimentation</string>
     <string name="account_item_beta_test_title">Bêta test</string>
     <string name="account_item_beta_test_subtitle">Commentaires, questions et tutoriels</string>
-    <string name="account_item_meansOfPayment_title">Mes moyens de paiement</string>
-    <string name="account_item_meansOfPayment_subtitle">Vos carte enregistrées</string>
 
     <string name="account_menu_delete">Supprimer mon compte</string>
     <string name="account_menu_general_sales_conditions_itm">CGV Intermarché</string>
@@ -137,8 +121,6 @@
 
     <string name="account_title">Mon compte</string>
     <string name="account_deeplink_title">Mon compte</string>
-    <string name="account_welcome_msg">Bonjour et bienvenue</string>
-
 
     <string name="app_entry_deeplink_title">Intermarché</string>
     <!-- Preferences -->
@@ -802,7 +784,6 @@
     <string name="menu_action_sopping_cart">Panier</string>
     
     <string name="nav_bar_account">Compte</string>
-    <string name="nav_bar_loyalty">Fidélité</string>
     <string name="nav_bar_quick_shopping">Courses minute</string>
     <string name="nav_bar_shelves">Rayons</string>
     <string name="nav_bar_promo">Promotions</string>
@@ -1727,11 +1708,8 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="account_info_change_mail_title">Changer mon e-mail</string>
     <string name="account_info_change_password_title">Nouveau mot de passe</string>
 
-    <string name="account_info_title">Mes infos</string>
-    <string name="account_info_description">Un déménagement, un changement d\'email\u00a0? Assurez-vous que tout est toujours bien à jour.</string>
     <string name="account_info_item_profile">Mon profil</string>
     <string name="account_info_item_address">Mes adresses</string>
-    <string name="account_info_item_change_credentials">Changer mes identifiants</string>
     <string name="account_info_item_means_of_payment">Mes moyens de paiement</string>
     <string name="account_info_item_credentials">Mes identifiants</string>
     <string name="account_info_item_preferences">Mes préférences</string>
@@ -2199,7 +2177,6 @@ en cours</string>
     <string name="account_item_discount_subtitle">Mes bons d\'achat et réductions</string>
     <string name="account_discount_discounts">Mes codes de réduction</string>
     <string name="account_discount_coupons">Mes bons d\'achat</string>
-    <string name="account_discount_help">Comment ça marche ?</string>
     <string name="account_coupons_no_coupon_title">Vous n\'avez pas de bon d\'achat pour le moment</string>
     <string name="account_coupons_no_coupon_subtitle">Un peu de patience, une bonne nouvelle est si vite arrivée !</string>
     <string name="account_coupons_info">disponibles sous forme de bons d\'achat jusqu\'au %1$s</string>

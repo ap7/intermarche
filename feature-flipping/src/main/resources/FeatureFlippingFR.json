@@ -199,12 +199,6 @@
       "isEnabled": true
     },
     {
-      "id": "rubricage_compte",
-      "name": "rubricage compte",
-      "description": "refonte rubricage compte",
-      "isEnabled": true
-    },
-    {
       "id": "show_recap_packages",
       "name": "récap-colis visible",
       "description": "",

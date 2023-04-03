@@ -67,7 +67,7 @@ internal object Palette {
     val purple800 = Color(61, 0, 79)
     val purple700 = Color(80, 0, 105)
     val purple600 = Color(100, 0, 130)
-    val purple500 = Color(116, 13, 155)
+    val purple500 = Color(122, 13, 155)
     val purple400 = Color(149, 61, 175)
     val purple300 = Color(175, 110, 195)
     val purple200 = Color(202, 158, 215)

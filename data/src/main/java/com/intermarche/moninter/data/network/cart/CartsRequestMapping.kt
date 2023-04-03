@@ -19,7 +19,8 @@ fun CartEvent.toJson(minimumEventDate: ZonedDateTime?): EventJson {
             itemParentId = itemParentId,
             modificationDate = eventDate,
             quantityDiff = quantityDiff,
-            lastQuantity = lastQuantity
+            lastQuantity = lastQuantity,
+            trackingCode = comment
         )
 
         CartEventType.SUBSTITUTION -> EventJson.ProductSubstitutionEventJson(

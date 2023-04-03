@@ -446,13 +446,13 @@ class LocalShoppingCartRepository(
                 privateData = product.privateData ?: "",
                 productJson = productConverter.toJson(product),
                 quantityDiff = units,
-                comment = currentComment,
                 date = System.currentTimeMillis(),
                 itemId = product.itemId,
                 itemParentId = product.itemParentId,
                 catalog = product.toCatalogType(),
                 sellerId = ITM_SELLER_ID,
-                lastQuantity = currentCartItemQuantity
+                lastQuantity = currentCartItemQuantity,
+                trackingCode = product.tracking?.getPrediggoCode()
             )
             toComplete += mergeQuantityEvent(event)
         }

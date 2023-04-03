@@ -353,12 +353,12 @@ fun quantityEvent(
     productJson: String,
     quantityDiff: Int,
     date: Long,
-    comment: String = "",
     itemId: String? = null,
     itemParentId: String? = null,
     catalog: CatalogType? = null,
     sellerId: String? = null,
-    lastQuantity: Int? = null
+    lastQuantity: Int? = null,
+    trackingCode: String? = null
 ) = DaoCartEvent(
     productId = productId,
     privateData = privateData,
@@ -367,13 +367,13 @@ fun quantityEvent(
     acceptsSubstitution = true,
     amount = null,
     type = QUANTITY,
-    comment = comment,
+    comment = trackingCode,
     date = date,
     itemId = itemId,
     itemParentId = itemParentId,
     catalog = catalog,
     sellerId = sellerId,
-    lastQuantity = lastQuantity
+    lastQuantity = lastQuantity,
 )
 
 /**

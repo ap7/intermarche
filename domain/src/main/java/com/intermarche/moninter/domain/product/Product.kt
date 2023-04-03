@@ -257,4 +257,11 @@ const val ITM_SELLER_NAME = "Intermarché"
 data class Tracking(
     val type: String,
     val code: String
-) : Parcelable
+) : Parcelable {
+
+    fun getPrediggoCode(): String? = code.takeIf { type == TrackingTypes.PREDIGGO.name }
+
+    enum class TrackingTypes {
+        PREDIGGO;
+    }
+}

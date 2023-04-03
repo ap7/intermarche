@@ -166,7 +166,8 @@ class ServerCartsRepositoryImplTest {
             itemParentId = null,
             modificationDate = date,
             quantityDiff = 1,
-            lastQuantity = 0
+            lastQuantity = 0,
+            trackingCode = ""
         )
 
         val captor = ArgumentCaptor.forClass(SynchronizeCartRequestJson::class.java)

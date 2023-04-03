@@ -25,6 +25,7 @@ import com.intermarche.moninter.domain.product.Product.ProductType
 import com.intermarche.moninter.domain.product.ProductMarketPlace
 import com.intermarche.moninter.domain.product.Seller
 import com.intermarche.moninter.domain.product.SimilarOffer
+import com.intermarche.moninter.domain.product.Tracking
 import org.threeten.bp.ZonedDateTime
 
 class ProductToDatabaseEntityConverter(private val gson: Gson) {
@@ -70,7 +71,10 @@ private fun ProductEntity.asDomain() = Product(
     weightUnit = weightUnit,
     itemId = itemId,
     category = category,
-    itemParentId = itemParentId
+    itemParentId = itemParentId,
+    tracking = trackingCode?.let {
+        Tracking(type = Tracking.TrackingTypes.PREDIGGO.name, code = it)
+    }
 )
 
 private fun Product.asEntity() = ProductEntity(
@@ -109,7 +113,8 @@ private fun Product.asEntity() = ProductEntity(
     weightUnit = weightUnit,
     itemId = itemId,
     category = category,
-    itemParentId = itemParentId
+    itemParentId = itemParentId,
+    trackingCode = tracking?.getPrediggoCode()
 )
 
 @Keep
@@ -387,7 +392,8 @@ data class ProductEntity(
     @SerializedName("poidsUnite") val weightUnit: Int? = null,
     @SerializedName("itemId") val itemId: String? = null,
     @SerializedName("itemParentId") val itemParentId: String? = null,
-    @SerializedName("categorie") val category: String? = null
+    @SerializedName("categorie") val category: String? = null,
+    @SerializedName("trackingCode") val trackingCode: String? = null
 )
 
 @Keep

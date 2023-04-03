@@ -130,7 +130,6 @@ class UriToIntentMapper(
 
     suspend fun dispatchData(uri: Uri): Result<Intent> {
         return withContext(backgroundDispatcher) {
-
             if (consentManager.checkVendor(Vendors.Adjust)) {
                 Adjust.appWillOpenUrl(uri, activity.applicationContext)
             }
@@ -224,7 +223,10 @@ class UriToIntentMapper(
 
                     it.matches(MOBILE_LANDING_PATH.toRegex()) -> mobileLandingIntent(uri)
 
-                    it.matches(DETAILS_PRODUCT_PATH.toRegex()) -> productDetailsIntent(uri)
+                    it.matches(DETAILS_PRODUCT_PATH.toRegex()) -> productDetailsIntent(
+                        uri = uri,
+                        onErrorIntent = { originUri -> generateDetailsFallbackIntent(originUri) }
+                    )
 
                     it.matches(FAVOURITE_SHOPPING_LISTS_PATH.toRegex()) -> manageFavouriteShoppingListPath()
 
@@ -628,7 +630,10 @@ class UriToIntentMapper(
     }
 
     @Suppress("TooGenericExceptionThrown")
-    private suspend fun productDetailsIntent(uri: Uri): Result<Intent> {
+    private suspend fun productDetailsIntent(
+        uri: Uri,
+        onErrorIntent: (Uri) -> Intent
+    ): Result<Intent> {
         return withContext(backgroundDispatcher) {
             runSuspendCatching {
                 val idProduct = uri.lastPathSegment
@@ -645,13 +650,13 @@ class UriToIntentMapper(
                                     activity, productDetails = productDetails
                                 )
                             } else {
-                                searchIntent(uri)
+                                onErrorIntent.invoke(uri)
                             }
                         }.onErrorReturn {
-                            searchIntent(uri)
+                            onErrorIntent.invoke(uri)
                         }
                     }.await()
-                } ?: searchIntent(uri)
+                } ?: onErrorIntent.invoke(uri)
             }
         }
     }
@@ -705,8 +710,22 @@ class UriToIntentMapper(
         }
 
         return keyword?.let {
-            SearchActivity.createIntent(activity, SearchActivity.DeepLinkOptions(it, filters))
+            SearchActivity.createIntent(
+                activity,
+                SearchActivity.DeepLinkOptions(it, filters, false)
+            )
         } ?: throw IllegalArgumentException("keyword null")
+    }
+
+    private fun generateDetailsFallbackIntent(uri: Uri): Intent {
+        val pathSegmentsList = uri.pathSegments
+        val keywords = pathSegmentsList.getOrNull(1)?.replace("-", " ")
+            ?: error("URI does not contain a valid keyword, keyword is null")
+
+        return SearchActivity.createIntent(
+            activity,
+            SearchActivity.DeepLinkOptions(keywords, emptyList(), isProductNotFound = true)
+        )
     }
 
     private suspend fun mobileLandingIntent(uri: Uri): Result<Intent> {
@@ -741,7 +760,11 @@ class UriToIntentMapper(
                     activity
                 )
             )
-            path?.matches(DETAIL_PRODUCT_WEB_PATH.toRegex()) == true -> productDetailsIntent(uri)
+            path?.matches(DETAIL_PRODUCT_WEB_PATH.toRegex()) == true -> productDetailsIntent(
+                uri = uri,
+                onErrorIntent = { originUri -> generateDetailsFallbackIntent(originUri) }
+            )
+
             path == WEB_PROSPECTUS_HUB -> Result.success(
                 createProspectusHubIntent()
             )

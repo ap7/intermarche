@@ -24,6 +24,7 @@ import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAdFormat
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
+import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.domain.store.shop.GetHomeGalleriesInteractor
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.shop.HomeShop
@@ -40,18 +41,23 @@ import com.intermarche.moninter.ui.productList.BaseViewModelProductList
 import com.intermarche.moninter.ui.productList.QueryParamsSearch
 import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig
+import com.intermarche.moninter.ui.shared.views.product.ProductNotFoundViewModel
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.Search
 import com.intermarche.moninter.ui.toUiModel
 import io.reactivex.Observable
 import io.reactivex.Single
+import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.addTo
 import io.reactivex.rxkotlin.plusAssign
+import io.reactivex.schedulers.Schedulers
 import java.util.Locale
 import kotlin.math.max
 import kotlin.properties.Delegates
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
@@ -179,6 +185,28 @@ class SearchViewModel(
 
     var onShelvesClick = MutableLiveData<Unit>()
 
+    private val _fullStoreNameFlow = MutableStateFlow<ProductNotFoundViewModel?>(null)
+    val fullStoreNameFlow: StateFlow<ProductNotFoundViewModel?> = _fullStoreNameFlow.asStateFlow()
+    private val fullStoreNameDisposable: CompositeDisposable = CompositeDisposable()
+    fun generateFullStoreName() {
+        storesManager.getStoreOrError()
+            .subscribeOn(Schedulers.io())
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe({ store ->
+                _fullStoreNameFlow.update {
+                    ProductNotFoundViewModel(store.fullStoreName)
+                }
+            }, { error ->
+                Timber.e(error)
+            })
+            .addTo(fullStoreNameDisposable)
+    }
+
+    fun hideProductNotFoundMessage() {
+        _fullStoreNameFlow.update {
+            null
+        }
+    }
     init {
         cartsStateUseCase.cartsState.map { it.toUiModel() }.onEach { model ->
             _cartSummaryState.update { model }

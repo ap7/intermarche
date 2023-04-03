@@ -44,3 +44,5 @@ data class CellProductModel(
         return product.hashCode() + quantity.hashCode()
     }
 }
+
+data class ProductNotFoundViewModel(val fullStoreName: String) : ItemListModels

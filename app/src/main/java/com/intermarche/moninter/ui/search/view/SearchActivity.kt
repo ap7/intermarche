@@ -146,7 +146,11 @@ class SearchActivity :
     }
 
     @Parcelize
-    data class DeepLinkOptions(val keyword: String, val filters: List<Int>) : Parcelable
+    data class DeepLinkOptions(
+        val keyword: String,
+        val filters: List<Int>,
+        val isProductNotFound: Boolean
+    ) : Parcelable
 
     @Inject
     lateinit var viewModelFactory: SearchViewModelFactory
@@ -389,6 +393,7 @@ class SearchActivity :
                             initEventTechnicalName()
                             autocompleteViewModel.saveLastQuery(text)
                             setResultsMode(text)
+                            viewModel.hideProductNotFoundMessage()
                         }
                     }
                 }.launchIn(lifecycleScope)
@@ -523,7 +528,7 @@ class SearchActivity :
             return
         }
         if (options.filters.isEmpty()) {
-            setResultsMode(options.keyword)
+            setResultsMode(currentTerms = options.keyword, showErrorMessage = options.isProductNotFound)
         } else {
             disposables += viewModel.observeFiltersForQuery(options.keyword, options.filters)
                 .observeOn(ItmSchedulers.mainThread())
@@ -895,7 +900,8 @@ class SearchActivity :
     private fun setResultsMode(
         currentTerms: String,
         filters: List<Filter> = emptyList(),
-        forceReload: Boolean = true
+        forceReload: Boolean = true,
+        showErrorMessage: Boolean = false
     ) {
         if (searchViewManager.shouldRunSearch(currentTerms, forceReload)) {
             searchViewManager.clearContent()
@@ -904,6 +910,14 @@ class SearchActivity :
 
         hideKeyBoard()
         searchViewManager.updateResultMode(currentTerms)
+        bindings.searchLastLayout.go()
+        if (showErrorMessage) {
+            viewModel.generateFullStoreName()
+        }
+        viewModel.fullStoreNameFlow.onEach {
+            searchViewManager.productListViewManager.setProductNotFound(it)
+        }.launchIn(lifecycleScope)
+
         viewModel.emptyResultText.set(
             resources.getString(
                 R.string.search_zero_results,

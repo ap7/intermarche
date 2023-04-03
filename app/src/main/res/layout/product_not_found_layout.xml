@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/search_error_message"
+    style="@style/titleLarge"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/white"
+    android:padding="@dimen/value_8dp"
+    android:textColor="@color/default_text_color"
+    android:textSize="@dimen/value_16sp"
+    tools:text="@string/product_not_found_desc" />

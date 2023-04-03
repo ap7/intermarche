@@ -1253,6 +1253,7 @@
     <string name="search_sort_price_desc">Prix décroissant</string>
     <string name="search_sort_title">Trier par</string>
     <string name="search_zero_results"><![CDATA[Nous ne trouvons pas de produit correspondant à votre recherche « <font color="#EF1033">%s</font> »]]></string>
+    <string name="product_not_found_desc">Le produit recherché n\'est pas disponible dans votre magasin %1$s\n\nVoici d\'autres produits qui pourraient vous intéresser :</string>
     <string name="search_zero_results_sheves_redirection">Rechercher par rayons</string>
     <!-- Shipping addresses -->
     <string name="shipping_addresses_title">Adresse de livraison</string>

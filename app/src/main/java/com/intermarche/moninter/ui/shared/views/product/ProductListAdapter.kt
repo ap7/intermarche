@@ -62,7 +62,7 @@ class ProductListAdapter(
 
     enum class ViewType {
         PRODUCT, LUCKY_CART, ALCOHOL_BANNER, DIPTYQUEV1, DISPLAY,
-        LOADER, ERROR, DIPTYQUEV2, MARRONNIERS
+        LOADER, ERROR, DIPTYQUEV2, MARRONNIERS, SEARCH_ERROR_MESSAGE
     }
 
     private var displayedModels: List<ItemListModels> = emptyList()
@@ -82,7 +82,7 @@ class ProductListAdapter(
     private var diptyqueViewModel: DiptyqueViewModel? = null
     private var marronierViewModel: MarronniersViewModel? = null
     private var displayFormat: DisplayFormat? = null
-
+    private var productNotFoundViewModel: ProductNotFoundViewModel? = null
     fun setLuckyCartBanner(banner: LuckyCartAd, position: Int, repeatAfter: Int = Int.MAX_VALUE) {
         bannerPosition = position - 1
         bannerRepeatAfterPosition = repeatAfter
@@ -147,8 +147,19 @@ class ProductListAdapter(
         updateData(toDisplayModels.filterIsInstance<CellProductModel>(), containsAlcohol)
     }
 
+    fun updateProductNotFound(productNotFoundViewModel: ProductNotFoundViewModel?) {
+        this.productNotFoundViewModel = productNotFoundViewModel
+        regenerateListUiData()
+    }
+
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         when (holder) {
+            is ProductNotFoundViewHolder -> {
+                val productNotFoundViewModel = getItem(position)
+                if (productNotFoundViewModel is ProductNotFoundViewModel) {
+                    holder.bind(productNotFoundViewModel)
+                }
+            }
             is LuckyCartViewHolder -> {
                 holder.bind(luckyCartBanner)
             }
@@ -306,6 +317,15 @@ class ProductListAdapter(
                     MarroniersLayoutBinding.inflate(inflater, parent, false)
                 )
             }
+            ViewType.SEARCH_ERROR_MESSAGE.ordinal -> {
+                ProductNotFoundViewHolder(
+                    inflater.inflate(
+                        R.layout.product_not_found_layout,
+                        parent,
+                        false
+                    )
+                )
+            }
             else -> {
                 createErrorHolder(inflater = inflater, parent = parent)
             }
@@ -323,6 +343,7 @@ class ProductListAdapter(
             is MarronniersViewModel -> ViewType.MARRONNIERS.ordinal
             is LoaderListItem -> ViewType.LOADER.ordinal
             is ErrorListItem -> ViewType.ERROR.ordinal
+            is ProductNotFoundViewModel -> ViewType.SEARCH_ERROR_MESSAGE.ordinal
             else -> -1
         }
     }
@@ -379,6 +400,9 @@ class ProductListAdapter(
             }
         }
 
+        productNotFoundViewModel?.let {
+            updatedModels.add(0, it)
+        }
         toDisplayModels = updatedModels
         if (forceUpdate) {
             notifyDataSetChanged()
@@ -538,6 +562,20 @@ class ProductListAdapter(
                     }
                 )
             }
+        }
+    }
+
+    class ProductNotFoundViewHolder(
+        view: View
+    ) : ViewHolder(view) {
+        private val searchErrorMessageTextView: TextView =
+            view.findViewById(R.id.search_error_message)
+
+        fun bind(model: ProductNotFoundViewModel) {
+            searchErrorMessageTextView.text = searchErrorMessageTextView.resources.getString(
+                R.string.product_not_found_desc,
+                model.fullStoreName
+            )
         }
     }
 

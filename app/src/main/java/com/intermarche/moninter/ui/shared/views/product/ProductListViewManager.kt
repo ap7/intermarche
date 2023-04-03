@@ -185,6 +185,10 @@ class ProductListViewManager(
         productsAdapter.setLuckyCartBanner(banner, position, repeatAfter)
     }
 
+    fun setProductNotFound(productNotFoundViewModel: ProductNotFoundViewModel?) {
+        productsAdapter.updateProductNotFound(productNotFoundViewModel)
+    }
+
     fun onLoading() {
         if (!fullScrolled) progressBar.show()
     }

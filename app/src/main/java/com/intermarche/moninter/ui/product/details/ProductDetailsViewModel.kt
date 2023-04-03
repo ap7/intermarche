@@ -420,9 +420,11 @@ open class ProductDetailsViewModel(
     }
 
     val productOriginVisible: ObservableBoolean = ObservableBoolean(false)
-    val productOrigin = product.productOrigin?.formatOrigin().also {
-        productOriginVisible.set(!it.isNullOrBlank())
-    }
+    val productOrigin =
+        product.productOrigin?.formatOrigin(resources.getString(R.string.product_details_origin_not_disclosed))
+            .also {
+                productOriginVisible.set(!it.isNullOrBlank())
+            }
 
     private fun getBenefitUiList() =
         benefitsFlow.value.map { it.toUiBenefit(resources, countryLocale, currency) }

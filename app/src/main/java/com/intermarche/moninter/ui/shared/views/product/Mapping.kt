@@ -202,10 +202,10 @@ fun Product.toHistoryCellModel(
     )
 }
 
-fun String?.formatOrigin(): String {
+fun String?.formatOrigin(defaultLabel: String = ""): String {
     return this?.let {
         if (this == "-") {
-            ""
+            defaultLabel
         } else {
             it.uppercase()
         }

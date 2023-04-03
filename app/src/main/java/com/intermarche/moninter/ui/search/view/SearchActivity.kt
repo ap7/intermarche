@@ -303,7 +303,6 @@ class SearchActivity :
         initEventTechnicalName()
         initToolbarContent()
         observeSearchEvents()
-
         setUpDisplayMode(savedInstanceState)
 
         tagManager.sendStartDisplayProductsBySearch()

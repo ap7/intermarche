@@ -15,11 +15,9 @@ import com.intermarche.moninter.databinding.ActivityRecommendationBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.recommendation.RecommendationScope.PRODUCT
 import com.intermarche.moninter.domain.recommendation.RecommendationScope.PRODUCT_CART
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.addToShoppingCartList
-import com.intermarche.moninter.ui.cart.view.ProductReplacementLegacyFragment
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
@@ -61,13 +59,14 @@ class RecommendationActivity :
         override fun parseResult(resultCode: Int, intent: Intent?): Product? {
             return if (resultCode == Activity.RESULT_OK) {
                 intent?.getParcelableExtra<Product>(
-                    ProductReplacementLegacyFragment.ARG_NEW_PRODUCT
+                    ARG_NEW_PRODUCT
                 )
             } else null
         }
     }
 
     companion object {
+        const val ARG_NEW_PRODUCT = "x-new-product"
         private const val PRODUCT_KEY = "product"
         private const val IS_REPLACE_SCOPE_KEY = "is_replace_scope_key"
         private const val SCREEN_TAG_NAME_KEY = "screen_tag_name_key"
@@ -120,30 +119,17 @@ class RecommendationActivity :
             intent.getSerializableExtra(SCREEN_TAG_NAME_KEY) as? RecommendationScreenTag
             )?.screenName
             ?: ""
+        val scope = if (isReplaceScope) PRODUCT_CART else PRODUCT
         supportFragmentManager.beginTransaction()
             .replace(
                 R.id.list_recommendation_fragment,
-                if (isReplaceScope) {
-                    if (!FeatureFlippingConfig.isT2sFluxIndispoEnabled()) {
-                        ProductReplacementLegacyFragment.newInstance(
-                            productUnavailable
-                        )
-                    } else RecommendationProductListFragment.newInstance(
-                        viewModel.productId
-                            ?: "",
-                        PRODUCT_CART,
-                        isReplaceScope,
-                        screenName
-                    )
-                } else {
-                    RecommendationProductListFragment.newInstance(
-                        viewModel.productId
-                            ?: "",
-                        PRODUCT,
-                        isReplaceScope,
-                        screenName
-                    )
-                }
+                RecommendationProductListFragment.newInstance(
+                    viewModel.productId
+                        ?: "",
+                    scope,
+                    isReplaceScope,
+                    screenName
+                )
             )
             .commit()
         toolbar?.setNavigationOnClickListener { finish() }
@@ -157,7 +143,7 @@ class RecommendationActivity :
                                 RESULT_OK,
                                 intent.apply {
                                     putExtra(
-                                        ProductReplacementLegacyFragment.ARG_NEW_PRODUCT,
+                                        ARG_NEW_PRODUCT,
                                         event.product
                                     )
                                 }

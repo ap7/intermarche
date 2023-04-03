@@ -82,7 +82,6 @@ import com.intermarche.moninter.ui.account.sav.SendMessageSavActivity
 import com.intermarche.moninter.ui.account.signup.SignUpSuccessActivity
 import com.intermarche.moninter.ui.cart.cartitemcomment.CartItemCommentActivity
 import com.intermarche.moninter.ui.cart.recommendation.CartRecommendationFragment
-import com.intermarche.moninter.ui.cart.view.ProductReplacementLegacyFragment
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.checkout.conflicts.CheckoutConflictActivity
@@ -344,7 +343,6 @@ interface AppComponent {
     fun inject(activity: FlutterProspectusActivity)
     fun inject(recommendationActivity: RecommendationActivity)
     fun inject(recommendationProductListFragment: RecommendationProductListFragment)
-    fun inject(productReplacementLegacyFragment: ProductReplacementLegacyFragment)
     fun inject(cartRecommendationFragment: CartRecommendationFragment)
 
     fun inject(activity: PasswordResetRequestActivity)

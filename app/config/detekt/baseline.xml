@@ -122,7 +122,6 @@
     <ID>EmptyFunctionBlock:ProductDetailsViewModel.kt$ProductDetailsViewModel.&lt;no name provided&gt;${ }</ID>
     <ID>EmptyFunctionBlock:ProductFamiliesViewManager.kt$ProductFamiliesViewManager.&lt;no name provided&gt;${ }</ID>
     <ID>EmptyFunctionBlock:ProductFamilyFragment.kt$ProductFamilyFragment.&lt;no name provided&gt;${ }</ID>
-    <ID>EmptyFunctionBlock:ProductReplacementLegacyFragment.kt$ProductReplacementLegacyFragment${ }</ID>
     <ID>EmptyFunctionBlock:ProspectusPagesFragment.kt$ProspectusPagesFragment.&lt;no name provided&gt;${ }</ID>
     <ID>EmptyFunctionBlock:RecapDeliveryViewModel.kt$RecapDeliveryViewModel${}</ID>
     <ID>EmptyFunctionBlock:RecommendationMainViewModel.kt$RecommendationMainViewModel.&lt;no name provided&gt;${ }</ID>
@@ -858,7 +857,6 @@
     <ID>MaxLineLength:ProductFamiliesActivity.kt$ProductFamiliesActivity$quantityTextInitial = if (productItemViewModel.isProductInCart.get()) productItemViewModel.quantityLabel.get() else ""</ID>
     <ID>MaxLineLength:ProductFamiliesViewModelTest.kt$ProductFamiliesViewModelTest$given(shoppingCart[eq(product.getIdProduct()), eq("091313")]).willReturn(Item(product, 2, true, true, offerId = "091313"))</ID>
     <ID>MaxLineLength:ProductFamilyFragment.kt$ProductFamilyFragment$private val activityViewModel: ProductFamiliesViewModel? by lazy { (activity as ProductFamiliesActivity?)?.viewModel }</ID>
-    <ID>MaxLineLength:ProductItemViewModel.kt$ProductItemViewModel$!readOnly &amp;&amp; !isAvailable &amp;&amp; FeatureFlippingConfig.isPocEmerchEnabled() &amp;&amp; showSimilarProducts &amp;&amp; !mentionProspectusVisibility</ID>
     <ID>MaxLineLength:ProductItemViewModel.kt$ProductItemViewModel$ObservableBoolean(!cellModel.product.isMarketPlace &amp;&amp; isUserConnected &amp;&amp; !isProductReplace &amp;&amp; cellModel.product.idProduit.isNotBlank())</ID>
     <ID>MaxLineLength:ProductItemViewModel.kt$ProductItemViewModel$ObservableField(cellModel.product.pictograms.firstOrNull { pictogram -&gt; pictogram.idCategory == Product.Pictogram.CategoryType.QUALITY.id }?.imageUrl)</ID>
     <ID>MaxLineLength:ProductItemViewModel.kt$ProductItemViewModel$ObservableField(cellModel.product.pictograms.firstOrNull { pictogram -&gt; pictogram.idCategory == Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER.id }?.imageUrl)</ID>

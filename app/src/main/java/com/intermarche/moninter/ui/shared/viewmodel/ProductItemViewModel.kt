@@ -130,9 +130,8 @@ data class ProductItemViewModel(
     val productScoreInnit = cellModel.product.getScoreInnit()
     val isCategoryVisible = cellModel.product.category?.isNotBlank() ?: false
     val isSimilarProductsAvailable =
-        !readOnly && !isAvailable && FeatureFlippingConfig.isPocEmerchEnabled() &&
-            showSimilarProducts &&
-            !mentionProspectusVisibility && cellModel.product.isRecommendable()
+        !readOnly && !isAvailable && showSimilarProducts && !mentionProspectusVisibility &&
+            cellModel.product.isRecommendable()
     val isSimilarProductsLabelVisible = FeatureFlippingConfig.isSimilarProductsButtonLabelEnabled()
     val readOnlyQuantityVisible = readOnly
 

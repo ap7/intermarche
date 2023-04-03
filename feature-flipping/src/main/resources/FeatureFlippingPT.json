@@ -61,9 +61,9 @@
       "isEnabled": true
     },
     {
-      "id": "datadome_user_agent",
-      "name": "Datadome user agent",
-      "description": "",
+      "id": "tech_datadome_user_agent",
+      "name": "Datadome user agent technical test",
+      "description": "FF for datadome testing purpose, do not delete",
       "isEnabled": false
     },
     {
@@ -151,12 +151,6 @@
       "isEnabled": true
     },
     {
-      "id": "poc_emerch",
-      "name": "POC E-merch",
-      "description": "",
-      "isEnabled": false
-    },
-    {
       "id": "emerch_global",
       "name": "emerch recommendation globale (Portugal off)",
       "description": "emerch recommendation globale (Portugal off)",
@@ -213,18 +207,6 @@
     {
       "id": "similar_products_button_label",
       "name": "Label btn produits similaires",
-      "description": "",
-      "isEnabled": false
-    },
-    {
-      "id": "T2S_flux_indispo",
-      "name": "T2S_flux_indispo",
-      "description": "si false on a le leagcy si true on a le T2S",
-      "isEnabled": true
-    },
-    {
-      "id": "tech_cacom_is_enabled",
-      "name": "Cacom (Prospectus)",
       "description": "",
       "isEnabled": false
     },

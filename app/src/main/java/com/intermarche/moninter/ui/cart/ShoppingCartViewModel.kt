@@ -688,7 +688,7 @@ class ShoppingCartViewModel(
     }
 
     private suspend fun proposeRecommendations(): Boolean {
-        return if (FeatureFlippingConfig.isPocEmerchEnabled() && hasItmCart) {
+        return if (hasItmCart) {
             val consent = consentManager.checkPurposes(Purposes.CONTENT_PERSONALIZED)
             val recommendedProducts = recommendationUseCase.getRecommendationForITMCart(consent)
             if (recommendedProducts.isNotEmpty()) {

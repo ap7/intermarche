@@ -96,7 +96,7 @@ class NetworkModule {
         const val READ_TIMEOUT = 10L
         const val DEBUG_LONG_CONNECTION_TIMEOUT = 30L
         const val DEBUG_LONG_READ_TIMEOUT = 30L
-        const val DATADOME_USER_AGENT = "BLOCKUA"
+        private const val DATADOME_USER_AGENT = "BLOCKUA"
         const val USER_AGENT_HEADER = "User-Agent"
         const val USER_AGENT_ITM = "itm-android"
 

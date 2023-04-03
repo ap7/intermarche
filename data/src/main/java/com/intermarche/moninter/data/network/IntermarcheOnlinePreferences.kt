@@ -190,9 +190,9 @@ class IntermarcheOnlinePreferences(
         return if (savedValue.isNullOrEmpty()) {
             false
         } else {
-            return savedValue?.split(ANIMATION_CONSENT_KEY_DELIMITER)?.any {
+            return savedValue.split(ANIMATION_CONSENT_KEY_DELIMITER).any {
                 it == animationId.toString()
-            } ?: false
+            }
         }
     }
 

@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.management.discount
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -38,6 +39,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.data.util.isFRFlavor
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
@@ -55,7 +57,9 @@ import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
+import com.intermarche.moninter.ui.home.view.LoyaltyBalanceItem
 import com.intermarche.moninter.ui.offers.CustomOffersUIData
+import com.intermarche.moninter.utils.isNullOrEmpty
 
 @Composable
 fun AccountAdvantagesPlaceholderActivityCompose(
@@ -217,49 +221,51 @@ fun AccountAdvantagesBottomSheetContent(
                 )
             }
         }
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(white)
-                .padding(16.dp)
-        ) {
-            TextContentLB(labelRes = R.string.advantages_explanation_bottom_sheet_title)
-            TextContentSR(labelRes = R.string.advantages_explanation_bottom_sheet_desc)
-            Spacer(modifier = Modifier.height(8.dp))
-        }
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(green50)
-                .padding(16.dp)
-        ) {
-            Spacer(modifier = Modifier.height(8.dp))
-            TextContentLB(labelRes = R.string.advantages_explanation_text_title)
-            Spacer(modifier = Modifier.height(8.dp))
-            val listAdvantages =
-                listOf(
-                    R.string.advantages_explanation_text1_v2,
-                    R.string.advantages_explanation_text2_v2,
-                    R.string.advantages_explanation_text3_v2,
-                    R.string.advantages_explanation_text4_v2,
-                    R.string.advantages_explanation_text5_v2
-                )
-            listAdvantages.forEach {
-                AdvantagesExplanationText(it)
-            }
-            Text(
-                stringResource(id = R.string.advantages_explanation_cta),
-                fontFamily = opensansFont,
-                fontWeight = FontWeight.Bold,
-                fontSize = 12.sp,
-                textAlign = TextAlign.End,
+        if (isFRFlavor()) {
+            Column(
                 modifier = Modifier
-                    .padding(horizontal = 40.dp, vertical = 18.dp)
                     .fillMaxWidth()
-                    .clickable {
-                        listenerAdvantages.invoke()
-                    }
-            )
+                    .background(white)
+                    .padding(16.dp)
+            ) {
+                TextContentLB(labelRes = R.string.advantages_explanation_bottom_sheet_title)
+                TextContentSR(labelRes = R.string.advantages_explanation_bottom_sheet_desc)
+                Spacer(modifier = Modifier.height(8.dp))
+            }
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(green50)
+                    .padding(16.dp)
+            ) {
+                Spacer(modifier = Modifier.height(8.dp))
+                TextContentLB(labelRes = R.string.advantages_explanation_text_title)
+                Spacer(modifier = Modifier.height(8.dp))
+                val listAdvantages =
+                    listOf(
+                        R.string.advantages_explanation_text1_v2,
+                        R.string.advantages_explanation_text2_v2,
+                        R.string.advantages_explanation_text3_v2,
+                        R.string.advantages_explanation_text4_v2,
+                        R.string.advantages_explanation_text5_v2
+                    )
+                listAdvantages.forEach {
+                    AdvantagesExplanationText(it)
+                }
+                Text(
+                    stringResource(id = R.string.advantages_explanation_cta),
+                    fontFamily = opensansFont,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 12.sp,
+                    textAlign = TextAlign.End,
+                    modifier = Modifier
+                        .padding(horizontal = 40.dp, vertical = 18.dp)
+                        .fillMaxWidth()
+                        .clickable {
+                            listenerAdvantages.invoke()
+                        }
+                )
+            }
         }
     }
 }
@@ -292,22 +298,29 @@ fun AccountAdvantagesCompose(
                     )
                 }
             }
+            if (!loyaltyInfo?.balanceUiState.isNullOrEmpty()) {
+                item(span = { GridItemSpan(VerticalGridMaxRow) }) {
+                    Column(
+                        Modifier
+                            .fillMaxWidth()
+                            .background(white)
+                            .padding(start = 32.dp, end = 32.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        loyaltyInfo?.balanceUiState?.forEach {
+                            LoyaltyBalanceItem(loyaltyBalanceUiState = it)
+                        }
+                    }
+                }
+            }
+
             item(span = { GridItemSpan(VerticalGridMaxRow) }) {
                 VoucherAmount(voucherInfos)
             }
-            item(span = { GridItemSpan(VerticalGridMaxRow) }) {
-                Spacer(
-                    modifier = Modifier
-                        .height(8.dp)
-                        .fillMaxWidth()
-                        .background(white)
-                )
-            }
-            if (status is LoyaltyStatus.Card) {
+
+            if (status is LoyaltyStatus.Card && visitsInfos != null) {
                 item(span = { GridItemSpan(VerticalGridMaxRow) }) {
-                    visitsInfos?.let {
-                        CreateMonthDiscount(it)
-                    }
+                    CreateMonthDiscount(visitsInfos)
                 }
             }
 
@@ -326,7 +339,7 @@ fun AccountAdvantagesCompose(
                     }
                 }
             }
-            if (status is LoyaltyStatus.Card) {
+            if (status is LoyaltyStatus.Card && isFRFlavor()) {
                 item(span = { GridItemSpan(VerticalGridMaxRow) }) {
                     Column(
                         modifier = Modifier

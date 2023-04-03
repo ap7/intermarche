@@ -5,6 +5,8 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.data.util.isFRFlavor
+import com.intermarche.moninter.data.util.isPTFlavor
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
@@ -73,12 +75,11 @@ class AccountAdvantagesViewModel(
     private val _loyaltyStatus = MutableStateFlow<LoyaltyStatus>(LoyaltyStatus.None)
     val loyaltyStatus: StateFlow<LoyaltyStatus> = _loyaltyStatus
 
-    val visitsInfosData = MutableLiveData(VisitDiscountUIData())
+    val visitsInfosData = MutableLiveData(if (isPTFlavor()) null else VisitDiscountUIData())
     val voucherInfosData = MutableLiveData(VoucherInfosUIData())
 
     private val _listAdvantagesTiles = MutableStateFlow<List<AdvantageTileTypeUI>>(emptyList())
     val listAdvantagesTiles: StateFlow<List<AdvantageTileTypeUI>> = _listAdvantagesTiles
-
     val tilesDataHolder = AdvantageTiles()
 
     var winningChallengesUrl: String = ""
@@ -131,7 +132,7 @@ class AccountAdvantagesViewModel(
             listTiles.sortedBy {
                 it.order
             }
-            _listAdvantagesTiles.emit(listTiles.toList())
+            _listAdvantagesTiles.emit(listTiles.toList().filter { it.isVisible })
         }
     }
 
@@ -183,11 +184,14 @@ class AccountAdvantagesViewModel(
         viewModelScope.launch(backgroundDispatcher) {
             kotlin.runCatching {
                 val loyaltyInfos = useCase.getLoyaltyInfos(account).await()
-                val visitsMax = remoteParamsUseCase.getRemoteNumberVisitToBonus().await()
-                val currentMonth = useCase.getCurrentMonth().await()
+
+                val visits = if (isFRFlavor()) {
+                    val visitsMax = remoteParamsUseCase.getRemoteNumberVisitToBonus().await()
+                    val currentMonth = useCase.getCurrentMonth().await()
+                    formatVisitsInfos(loyaltyInfos.infos, visitsMax, currentMonth)
+                } else null
 
                 val loyalty = formatLoyaltyInfos(loyaltyInfos.infos)
-                val visits = formatVisitsInfos(loyaltyInfos.infos, visitsMax, currentMonth)
 
                 _loyaltyState.emit(State.Success(loyalty))
                 visitsInfosData.postValue(visits)
@@ -223,7 +227,7 @@ class AccountAdvantagesViewModel(
             balanceDate,
             balanceReset,
             dateReset,
-            info.balanceList?.map {
+            info.balanceList.map {
                 it.mapToUiState()
             }
         )
@@ -300,7 +304,7 @@ data class LoyaltyInfosUIData(
     val computedDate: String = "",
     val resetAmount: String? = null,
     val resetUseDate: String? = null,
-    val balanceUiState: List<LoyaltyBalanceUiState>? = null
+    val balanceUiState: List<LoyaltyBalanceUiState> = emptyList()
 )
 
 data class VoucherInfosUIData(
@@ -317,14 +321,21 @@ data class VouchersTileUIData(
 data class CustomOffersInfosUIData(val nbOffers: Int)
 
 @Suppress("MagicNumber")
-sealed class AdvantageTileTypeUI(val order: Int) {
-    object Stickers : AdvantageTileTypeUI(10)
-    object WinningChallenges : AdvantageTileTypeUI(1)
-    object CommunityBudget : AdvantageTileTypeUI(21)
-    object Communities : AdvantageTileTypeUI(20)
-    class Vouchers(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI(30)
-    class DiscountCode(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI(31)
-    class CustomOffers(var data: CustomOffersInfosUIData? = null) : AdvantageTileTypeUI(40)
+sealed class AdvantageTileTypeUI(val order: Int, val isVisible: Boolean) {
+    object Stickers : AdvantageTileTypeUI(10, isFRFlavor())
+    object WinningChallenges : AdvantageTileTypeUI(1, isFRFlavor())
+    object CommunityBudget : AdvantageTileTypeUI(21, isFRFlavor())
+    object Communities : AdvantageTileTypeUI(20, isFRFlavor())
+    class Vouchers(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI(30, true)
+    class DiscountCode(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI(
+        31,
+        isFRFlavor()
+    )
+
+    class CustomOffers(var data: CustomOffersInfosUIData? = null) : AdvantageTileTypeUI(
+        40,
+        isFRFlavor()
+    )
 }
 
 data class AdvantageTiles(

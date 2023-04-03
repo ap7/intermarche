@@ -10,6 +10,7 @@ import com.intermarche.moninter.ui.account.management.discount.VisitDiscountInfo
 import com.intermarche.moninter.ui.account.management.discount.VisitDiscountUIData
 import com.intermarche.moninter.ui.account.management.discount.VoucherInfosUIData
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.home.LoyaltyBalanceUiState
 
 val loyaltyStatusCard = LoyaltyStatus.Card(
     Account(
@@ -22,6 +23,17 @@ val loyaltyStatusCard = LoyaltyStatus.Card(
 )
 
 val loyaltyInfosFull = LoyaltyInfosUIData("29,12 €", "12/01/2022", "11,58 €", "25/03/2022")
+val loyaltyInfosPtFull = LoyaltyInfosUIData(
+    "29,12 €",
+    "12/01/2022",
+    "11,58 €",
+    "25/03/2022",
+    balanceUiState = listOf(
+        LoyaltyBalanceUiState("Saldo disponivel", "1,2 €"),
+        LoyaltyBalanceUiState("Saldo disponivel loja", "1,3 €")
+    )
+
+)
 val loyaltyInfosNoRemaining = LoyaltyInfosUIData("29,12 €", "12/01/2022", null, null)
 val loyaltyInfosEmpty = LoyaltyInfosUIData("0€", "12/01/2022", null, null)
 val loyaltyInfosNone = LoyaltyInfosUIData("-", "", null, null)
@@ -63,6 +75,19 @@ fun PreviewAdvantagesFull() {
         loyaltyStatusCard,
         loyaltyInfosFull,
         someVisitsAdvantages,
+        loyaltyVouchersFull,
+        emptyList()
+    ) {
+    }
+}
+
+@Preview
+@Composable
+fun PreviewAdvantagesFullWithPt() {
+    AccountAdvantagesCompose(
+        loyaltyStatusCard,
+        loyaltyInfosPtFull,
+        null,
         loyaltyVouchersFull,
         emptyList()
     ) {

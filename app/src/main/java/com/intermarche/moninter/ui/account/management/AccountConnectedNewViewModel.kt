@@ -67,6 +67,8 @@ class AccountConnectedNewViewModel(
     private val _loyaltyState = MutableLiveData<DashBoardEntryState>()
     val loyaltyState = _loyaltyState
     val shouldShowConsoMieux = FeatureFlippingConfig.isGlobalSmartConsoEnabled()
+    val shouldShowGamesHub =
+        FeatureFlippingConfig.isGameHubEnabled() && !itmOrdersUseCase.isUserProfessional()
     private val _consoMieuxState = MutableLiveData<DashBoardEntryState>()
     val consoMieuxState = _consoMieuxState
     private val disposable = CompositeDisposable()
@@ -243,6 +245,7 @@ class AccountConnectedNewViewModel(
         disposable.clear()
         super.onCleared()
     }
+
     @Keep
     data class DashBoardHeaderAccountDisplay(
         val displayName: String = "",
@@ -325,6 +328,16 @@ class AccountConnectedNewViewModel(
             action = AccountDashboardActions.GoToLoyalty,
             defaultDescResStyle = FontWeight.Normal
         ),
+        GAMES(
+            iconRes = R.drawable.ic_account_games_entry,
+            titleRes = R.string.account_dashboard_entry_games_title,
+            defaultDescRes = R.string.account_dashboard_entry_games_default_desc,
+            descRes = R.string.account_dashboard_entry_games_default_desc,
+            defaultValueRes = R.string.account_dashboard_default_value_euros,
+            color = InnitColors.extInnit,
+            action = AccountDashboardActions.GoToGames,
+            isOrderRelated = true
+        ),
         SMARTCONSO(
             iconRes = R.drawable.ic_account_conso_entry,
             titleRes = R.string.account_dashboard_entry_conso_title,
@@ -343,6 +356,7 @@ class AccountConnectedNewViewModel(
         object GoToCreateCard : AccountDashboardActions()
         object GoToLinkCard : AccountDashboardActions()
         object GoToConso : AccountDashboardActions()
+        object GoToGames : AccountDashboardActions()
         object GoToAccountInformation : AccountDashboardActions()
         object GoToSAV : AccountDashboardActions()
         object GoToLegalNotice : AccountDashboardActions()

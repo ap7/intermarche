@@ -443,10 +443,20 @@
       "isEnabled": true
     },
     {
-      "id": "realm_customers",
+      "id": "tech_game_hub",
+      "name": "Hub Jeux",
+      "isEnabled": true
+    },
+    {
+      "id": "tech_game_instant",
+      "name": "Jeu du moment",
+      "isEnabled": true
+    },
+	{
+  	  "id": "realm_customers",
       "name": "basculer sur le realm customers",
       "description": "permet de changer vers le realm customers",
       "isEnabled": false
-    }
+	}
   ]
 }

@@ -180,6 +180,7 @@ import com.intermarche.moninter.ui.account.consomieux.bilanconso.AlternativesPro
 import com.intermarche.moninter.ui.account.consomieux.bilanconso.BilanConsoProductByScoreViewModelFactory
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailViewModelFactory
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFactory
+import com.intermarche.moninter.ui.account.games.GamesHubViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountConnectedViewModelFactory
@@ -844,7 +845,10 @@ class AppModule(private val application: Application) {
         userAddressesRepository: UserAddressesRepository
     ): EditShippingAddressAssets {
         return EditShippingAddressAssets(
-            countries, upsertShippingAddressInteractor, editShippingAddressUseCase, userAddressesRepository
+            countries,
+            upsertShippingAddressInteractor,
+            editShippingAddressUseCase,
+            userAddressesRepository
         )
     }
 
@@ -1479,6 +1483,13 @@ class AppModule(private val application: Application) {
         tagManager: TagManager
     ): TicketsDetailViewModelFactory {
         return TicketsDetailViewModelFactory(useCase, localStorageDelegate, tagManager)
+    }
+
+    @Provides
+    fun provideGamesHubViewModelFactory(
+        useCase: AccountAdvantagesUseCase
+    ): GamesHubViewModelFactory {
+        return GamesHubViewModelFactory(useCase)
     }
 
     @Provides

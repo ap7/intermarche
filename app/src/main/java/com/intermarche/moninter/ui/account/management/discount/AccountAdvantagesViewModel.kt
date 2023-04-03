@@ -106,7 +106,7 @@ class AccountAdvantagesViewModel(
         viewModelScope.launch(backgroundDispatcher) {
             val listTiles = arrayListOf<AdvantageTileTypeUI>()
             if (loyaltyStatus.value is LoyaltyStatus.Card) {
-                if (winningChallengesUrl.isNotBlank()) {
+                if (winningChallengesUrl.isNotBlank() && !FeatureFlippingConfig.isGameHubEnabled()) {
                     listTiles.add(AdvantageTileTypeUI.WinningChallenges)
                 }
                 if (FeatureFlippingConfig.isCardVignettesEnabled()) {

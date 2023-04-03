@@ -80,6 +80,7 @@ fun AccountDashboardCompose(
     accountHeaderState: StateFlow<State<DashBoardHeaderAccountDisplay>>,
     ordersState: LiveData<DashBoardEntryState>,
     loyaltyState: LiveData<DashBoardEntryState>,
+    showGames: Boolean,
     consoMieuxData: Pair<Boolean, LiveData<DashBoardEntryState>>,
     actionListener: (AccountDashboardActions) -> Unit,
     dashBoardEntryTextItemsState: StateFlow<List<AccountConnectedNewViewModel.DashBoardEntryTextItem>>
@@ -151,6 +152,16 @@ fun AccountDashboardCompose(
                     Spacer(modifier = Modifier.height(24.dp))
                     DashboardEntryCompose(entryState = loyaltyStateObserver.value) {
                         actionListener(it)
+                    }
+                    if (showGames) {
+                        Spacer(modifier = Modifier.height(24.dp))
+                        DashboardEntryCompose(
+                            entryState = DashBoardEntryState.INIT(
+                                AccountDashboardEntry.GAMES
+                            )
+                        ) {
+                            actionListener(it)
+                        }
                     }
                     if (consoMieuxData.first) {
                         Spacer(modifier = Modifier.height(24.dp))
@@ -519,16 +530,20 @@ fun DashboardEntryCompose(
                     .padding(end = 16.dp)
             ) {
                 when (entryState) {
-                    is DashBoardEntryState.INIT, is DashBoardEntryState.ERROR -> Text(
-                        text = stringResource(
-                            id = entryState.accountDashboardEntry.defaultValueRes
-                        ),
-                        fontFamily = intermarcheFont,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 24.sp,
-                        color = entryState.accountDashboardEntry.color,
-                        modifier = Modifier.align(Alignment.Center)
-                    )
+                    is DashBoardEntryState.INIT, is DashBoardEntryState.ERROR -> {
+                        if (!entryState.accountDashboardEntry.isOrderRelated) {
+                            Text(
+                                text = stringResource(
+                                    id = entryState.accountDashboardEntry.defaultValueRes
+                                ),
+                                fontFamily = intermarcheFont,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 24.sp,
+                                color = entryState.accountDashboardEntry.color,
+                                modifier = Modifier.align(Alignment.Center)
+                            )
+                        }
+                    }
                     is DashBoardEntryState.SUCCESS -> {
                         if (!entryState.accountDashboardEntry.isOrderRelated) {
                             TextDisplay(

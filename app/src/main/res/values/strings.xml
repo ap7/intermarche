@@ -782,7 +782,7 @@
     <string name="associate_loyalty_card_title">Associer ma carte</string>
     <string name="activate_loyalty_card_title">Associer ma carte</string>
     <string name="menu_action_sopping_cart">Panier</string>
-    
+
     <string name="nav_bar_account">Compte</string>
     <string name="nav_bar_quick_shopping">Courses minute</string>
     <string name="nav_bar_shelves">Rayons</string>
@@ -1769,12 +1769,23 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="account_dashboard_entry_conso_title">MON ALIMENTATION</string>
     <string name="account_dashboard_entry_conso_default_desc">Suivi personnalisé</string>
     <string name="account_dashboard_entry_conso_desc">€ économisés au %s</string>
+    <string name="account_dashboard_entry_games_title">MES JEUX</string>
+    <string name="account_dashboard_entry_games_default_desc">Jouer et gagner des lots divers</string>
     <string name="account_dashboard_entry_time">au %s</string>
     <string name="account_dashboard_default_value_euros">- €</string>
     <string name="account_dashboard_default_value_empty"></string>
     <string name="account_dashboard_entry_infos_title">Mes informations</string>
     <string name="account_dashboard_entry_sav_title">Aide et contact</string>
     <string name="account_dashboard_entry_legal_notice">Mentions légales</string>
+
+    <string name="account_games_hub">Mes jeux</string>
+    <string name="games_instant_title">Le jeu du moment</string>
+    <string name="games_instant_desc">Des cadeaux à gagner à chaque passage en caisse</string>
+    <string name="games_challenges_title">Les défis gagnants</string>
+    <string name="games_challenges_desc">Relevez des défis sur vos marques préférées et cumulez des euros supplémentaires</string>
+    <string name="games_big_games_title">Les grands jeux fidélité</string>
+    <string name="games_big_games_desc">De nombreux lots à gagner tout au long de l’année</string>
+    <string name="games_play">Participer</string>
 
     <string name="account_tickets_return">Ticket retour</string>
     <string name="account_tickets_return_detail">Mon avoir d\'une valeur de %s</string>

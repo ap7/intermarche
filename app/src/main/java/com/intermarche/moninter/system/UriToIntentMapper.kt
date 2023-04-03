@@ -25,6 +25,8 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
+import com.intermarche.moninter.ui.account.games.GameHubEntry
+import com.intermarche.moninter.ui.account.games.GamesHubActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.OrdersRedirectionType
@@ -176,7 +178,10 @@ class UriToIntentMapper(
                     )
                     it.startsWith(LOYALTY_PATH, ignoreCase = true) -> manageLoyalty()
                     it.startsWith(CHALLENGES_PATH, ignoreCase = true) -> Result.success(
-                        AccountAdvantagesActivity.createIntent(activity, true)
+                        GamesHubActivity.createIntent(
+                            activity,
+                            GameHubEntry.CHALLENGES
+                        )
                     )
                     it.startsWith(BILAN_CONSO_RECAP_PATH) -> manageBilanConso()
                     it.matches(ACCOUNT_STICKERS_PATH.toRegex()) -> Result.success(

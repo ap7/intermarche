@@ -28,6 +28,7 @@ import com.intermarche.moninter.ui.account.consomieux.bilanconso.AlternativesPro
 import com.intermarche.moninter.ui.account.consomieux.bilanconso.BilanConsoProductByScoreActivity
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
+import com.intermarche.moninter.ui.account.games.GamesHubActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
 import com.intermarche.moninter.ui.account.loyalty.SimpleBarCodeScannerActivity
@@ -247,6 +248,7 @@ interface AppComponent {
     fun inject(activity: ShopCategoryFragment)
     fun inject(fragment: RequestCellPhoneDialogFragment)
     fun inject(activity: SignUpSuccessActivity)
+    fun inject(activity: GamesHubActivity)
     fun inject(activity: FullScreenLoyaltyCardActivity)
     fun inject(activity: OnboardingActivity)
     fun inject(fragment: OnboardingFragment)

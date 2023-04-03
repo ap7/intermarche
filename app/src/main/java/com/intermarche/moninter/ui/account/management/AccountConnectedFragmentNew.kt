@@ -30,6 +30,7 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
+import com.intermarche.moninter.ui.account.games.GamesHubActivity
 import com.intermarche.moninter.ui.account.legal.notice.AccountLegalNoticeActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
@@ -150,6 +151,9 @@ class AccountConnectedFragmentNew : BaseFragment() {
                 )
                 goTo(LoyaltyLinkingActivity.createIntent(requireActivity()))
             }
+            AccountDashboardActions.GoToGames -> {
+                goTo(GamesHubActivity.createIntent(requireActivity()))
+            }
         }
     }
 
@@ -165,6 +169,7 @@ class AccountConnectedFragmentNew : BaseFragment() {
                     accountHeaderState = viewModel.accountHeaderState,
                     ordersState = viewModel.ordersState,
                     loyaltyState = viewModel.loyaltyState,
+                    showGames = viewModel.shouldShowGamesHub,
                     consoMieuxData = Pair(
                         viewModel.shouldShowConsoMieux,
                         viewModel.consoMieuxState

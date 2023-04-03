@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.management.profile
 
+import com.google.common.truth.Truth
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Corporation
@@ -69,6 +70,22 @@ class AccountProfileViewModelTest {
             it is IllegalStateException
         }
         verify(interactor, never()).doUpdate(any(), any(), any(), any(), any(), any(), any(), any(), any(), any())
+    }
+
+    @Test
+    fun should_nif_be_not_required_when_is_persoAccount() = runTest {
+        given(userProfile.getAccount()).willReturn(persoAccount())
+        val model = AccountProfileViewModel(interactor, userProfile, genders)
+        model.initForm()
+        Truth.assertThat(model.form.isNifRequired).isFalse()
+    }
+
+    @Test
+    fun should_nif_be_not_required_when_is_proAccount() = runTest {
+        given(userProfile.getAccount()).willReturn(proAccount())
+        val model = AccountProfileViewModel(interactor, userProfile, genders)
+        model.initForm()
+        Truth.assertThat(model.form.isNifRequired).isTrue()
     }
 
     fun persoAccount(birthDate: LocalDate? = null) = Account(

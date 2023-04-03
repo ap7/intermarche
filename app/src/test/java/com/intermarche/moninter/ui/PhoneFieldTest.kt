@@ -11,6 +11,7 @@ import com.intermarche.moninter.ui.shared.views.form.Field.PhoneField
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.ANY
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.HOME
 import com.intermarche.moninter.ui.shared.views.form.Field.PhoneType.MOBILE
+import com.intermarche.moninter.utils.BuildConfig
 import com.intermarche.moninter.utils.Either
 import org.junit.Rule
 import org.junit.Test
@@ -77,9 +78,24 @@ class PhoneFieldTest {
     }
 
     @Test
-    fun should_be_valid_foreign() {
-        val phoneField = PhoneField(ANY, { Country("USA", "") })
-        Truth.assertThat(phoneField.validate("0012345551234", true)).isEqualTo(Either(true, 0))
+    fun should_be_valid_foreign_fr() {
+        if (BuildConfig.FLAVOR == "pt") {
+            assert(true)
+        } else {
+            val phoneField = PhoneField(ANY, { Country("USA", "") })
+            Truth.assertThat(phoneField.validate("0012345551234", true)).isEqualTo(Either(true, 0))
+        }
+    }
+
+    @Test
+    fun should_be_valid_foreign_pt() {
+        if (BuildConfig.FLAVOR == "fr") {
+            assert(true)
+        } else {
+            val phoneField = PhoneField(ANY, { Country("USA", "") })
+            Truth.assertThat(phoneField.validate("+12345551234", true)).isEqualTo(Either(true, 0))
+            Truth.assertThat(phoneField.validate("0012345551234", true)).isEqualTo(Either(true, 0))
+        }
     }
 
     @Test

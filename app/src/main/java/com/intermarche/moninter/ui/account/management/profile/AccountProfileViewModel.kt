@@ -47,7 +47,8 @@ class AccountProfileViewModel(
                         true
                     } else {
                         !account.verifiedClient
-                    }
+                    },
+                    isNifRequired = account?.isPro ?: false
                 )
             }
         }
@@ -65,7 +66,7 @@ class AccountProfileViewModel(
             companyName = form.companyName,
             companyId = form.companyId,
             removeLoyaltyOnConflict = removeLoyaltyOnConflict,
-            nif = form.nif
+            nif = form.nif.takeIf { it?.isNotBlank() ?: false }
         )
     }
 
@@ -85,6 +86,7 @@ class AccountProfileViewModel(
         var country: Account.Country? = null,
         var nif: String? = null,
         val hasLoyaltyCard: Boolean? = false,
-        val isNifEnabled: Boolean = true
+        val isNifEnabled: Boolean = true,
+        val isNifRequired: Boolean = false
     )
 }

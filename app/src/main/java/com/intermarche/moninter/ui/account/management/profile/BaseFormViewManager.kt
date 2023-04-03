@@ -126,6 +126,7 @@ abstract class BaseFormViewManager(
         if (AppVariantConfig.isNifVisible) {
             nifView.isEnabled = form.isNifEnabled
             nifView.wording = form.nif
+            nifView.isRequired = form.isNifRequired
             if (form.isNifEnabled) {
                 nifView.applyWithoutHintAnimation {
                     validator = { value, required ->

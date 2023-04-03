@@ -146,7 +146,7 @@ sealed class Field<T> {
                     if (!phoneType.isValid(formattedPhone)) {
                         return Either(false, R.string.signup_error_invalid_phone_france)
                     }
-                } else if (!Pattern.matches("^[0-9]{1,15}\$", formattedPhone)) {
+                } else if (!Pattern.matches(AppVariantConfig.foreignPhoneRex, formattedPhone)) {
                     return Either(false, R.string.signup_error_invalid_phone_international)
                 }
                 return Either.OK

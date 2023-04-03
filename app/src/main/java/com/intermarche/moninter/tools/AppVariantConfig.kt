@@ -9,6 +9,8 @@ object AppVariantConfig {
     val isNifVisible = isPtFlavor()
     val defaultPostalCode = if (isFrFlavor()) "\\d{5}" else "\\d{4}-\\d{3}"
     val isMkpEnabled = isFrFlavor()
+    val foreignPhoneRex =
+        if (isFrFlavor()) "^[0-9]{1,15}\$" else """^(?:\+?\d{1,3}|\d{1,4})\d{5,15}$"""
 }
 
 private fun isFrFlavor(): Boolean {

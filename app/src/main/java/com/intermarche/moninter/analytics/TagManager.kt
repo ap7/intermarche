@@ -822,12 +822,6 @@ class TagManager(
     fun sendProductDetailsFromProductsListOfStore(idPDV: String) {
     }
 
-    fun sendStoreSelector() {
-    }
-
-    fun sendFilterStoreSelector() {
-    }
-
     fun sendStoreSelectorWithoutSearch() {
     }
 

@@ -20,9 +20,10 @@ import com.intermarche.moninter.system.createDialerIntent
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.shared.entities.parcelable
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.store.MapManager
 import com.intermarche.moninter.ui.store.SaveStoreITMCartNotEmptyException
-import com.intermarche.moninter.ui.store.StoreMapManager
 import com.intermarche.moninter.ui.store.TouchableMapFragment
 import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_STORE
 import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_STORE_TYPE
@@ -58,7 +59,7 @@ class StoreDetailActivity :
 
     private val bindings by bind<StoreDetailActivityBinding>(R.id.store_details)
 
-    private lateinit var storeMapManager: StoreMapManager
+    private lateinit var storeMapManager: MapManager
 
     private lateinit var store: Store
 
@@ -71,7 +72,7 @@ class StoreDetailActivity :
         supportActionBar!!.setDisplayHomeAsUpEnabled(true)
         injector.appComponent().inject(this)
 
-        store = intent.getParcelableExtra(EXTRA_STORE) ?: return finish()
+        store = intent.parcelable(EXTRA_STORE) ?: return finish()
         storeType = StoreType.fromInt(
             intent.getIntExtra(
                 EXTRA_STORE_TYPE,
@@ -216,7 +217,7 @@ class StoreDetailActivity :
     private fun manageMap() {
         val mapFragment =
             supportFragmentManager.findFragmentById(R.id.store_map) as TouchableMapFragment
-        storeMapManager = StoreMapManager(mapFragment).apply {
+        storeMapManager = MapManager(mapFragment).apply {
             onMapReady = { map ->
                 map.apply {
                     uiSettings.apply {

@@ -155,8 +155,6 @@ import com.intermarche.moninter.ui.splash.BaseAppLauncherActivity
 import com.intermarche.moninter.ui.splash.QueueActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.stickers.StickersActivity
-import com.intermarche.moninter.ui.store.FilterStoreLocatorFragment
-import com.intermarche.moninter.ui.store.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsFragment
 import com.intermarche.moninter.ui.store.details.StoreDetailActivity
@@ -200,7 +198,6 @@ interface AppComponent {
     fun inject(activity: BuildTypeActivity)
     fun inject(activity: BaseAppLauncherActivity)
     fun inject(activity: StoreDetailActivity)
-    fun inject(activity: StoreLocatorActivity)
     fun inject(activity: StoreLocatorActivityV2)
     fun inject(fragment: StoreLocatorSearchAddressFragment)
     fun inject(fragment: StoresListFragment)
@@ -285,7 +282,6 @@ interface AppComponent {
     fun inject(activity: SearchBarCodeScannerActivity)
     fun inject(activity: SimpleBarCodeScannerActivity)
 
-    fun inject(fragment: FilterStoreLocatorFragment)
     fun inject(fragment: MarketPlaceOrdersListFragment)
     fun inject(fragment: InterMarcheOrderListFragment)
 

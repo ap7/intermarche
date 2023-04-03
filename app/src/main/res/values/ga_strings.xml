@@ -46,7 +46,6 @@
     <string name="interaction_search_scan_product">interaction_search_scan_product</string>
     <string name="produt_add_to_list">produt_add_to_list</string>
     <string name="interaction_check_jackpot">interaction_check_jackpot</string>
-    <string name="interaction_store_locator_geolocate">interaction_store_locator_geolocate</string>
     <string name="interaction_store_locator_search">interaction_store_locator_search</string>
     <string name="interaction_cart_replace_product">interaction_cart_replace_product</string>
     <string name="interaction_checkout_loyalty_used">interaction_checkout_loyalty_used</string>

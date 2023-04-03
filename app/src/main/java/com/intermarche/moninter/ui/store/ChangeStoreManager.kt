@@ -9,7 +9,6 @@ import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.store.data.StoreType
 import io.reactivex.Completable
 import timber.log.Timber
@@ -59,11 +58,9 @@ class ChangeStoreManagerImp(
                     Timber.e("Entry deleted")
                 }, {
                     Timber.e(it.toString())
-                    CrashlyticsExceptionReporter.reportNotFatalException(
-                        it,
-                        "${StoreLocatorViewModel::class.java.simpleName}saveStore"
-                    )
                 })
         })
     }
 }
+
+class SaveStoreITMCartNotEmptyException : Throwable()

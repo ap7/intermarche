@@ -1259,7 +1259,6 @@
     <string name="store_detail_gas_open_24_7"><![CDATA[<font color="#56A559"><b>Aberto</font> 24h por dia e 7 dias por semana</b>]]></string>
     <string name="store_detail_feedback">Quero dar a minha opinião</string>
 
-    <string name="store_locator_access_mode">FORMA(S) DE ACESSO</string>
     <string name="store_locator_cell_choose_label">Escolher</string>
     <string name="store_locator_cell_chosen_label">A minha loja</string>
     <string name="store_locator_cell_closed_will_open_same_day_msg">Fechado • Abre às %s</string>
@@ -1275,8 +1274,6 @@
     <string name="store_locator_pickup">@string/store_access_mode_pickup</string>
     <string name="store_locator_shipping">@string/store_access_mode_shipping</string>
     <string name="store_locator_filter_label">Filtrar</string>
-    <string name="store_locator_filters_header_reset">Repor</string>
-    <string name="store_locator_filters_header_title">Filtros</string>
     <plurals name="store_locator_filters_nb">
         <item quantity="one">Filtrar</item>
         <item quantity="other">Filtrar(%d)</item>
@@ -1287,7 +1284,6 @@
         <item quantity="one">%d loja</item>
         <item quantity="other">%d lojas</item>
     </plurals>
-    <string name="store_locator_menu_my_location">A minha localização</string>
     <string name="store_locator_permission_rationale_msg">A aplicação precisa de aceder à sua localização</string>
     <string name="store_locator_permission_rationale_message">Autorização recusada. Pode ativar a geolocalização.</string>
     <string name="store_locator_permission_rationale_action_label">@string/modify</string>
@@ -1298,9 +1294,7 @@
     <string name="store_locator_around_me_search_label">@string/store_locator_around_me</string>
     <string name="store_locator_map_zone_search_button_label">Procurar nesta zona</string>
 
-    <string name="store_locator_services">SERVIÇOS</string>
     <string name="store_locator_store_update_toast">Alteração de loja efetuada com sucesso</string>
-    <string name="store_locator_header_favorite">As minhas lojas</string>
     <string name="store_locator_ecommerce_only">Apenas compras online</string>
     <string name="store_locator_ecommerce_not_available">Apenas compras na loja</string>
     <string name="store_locator_around_me">Perto de mim</string>
@@ -2076,13 +2070,6 @@
     <string name="pop_up_message_sent_message">Vai receber uma confirmação por e-mail.\nO serviço em questão responder-lhe-á com a maior brevidade possível.</string>
     <string name="dialog_modification_title_sav">Mais devagar!</string>
     <string name="dialog_modification_message_sav">A sua mensagem não foi enviada ao serviço de apoio ao cliente.\nPretende continuar?</string>
-
-    <!--Store Selector Filter-->
-    <string name="btn_show_pdv_filtred_part1">Ver as</string>
-    <string name="btn_show_pdv_filtred_part2">lojas</string>
-    <string name="btn_show_one_pdv_filtred_part1">Ver a</string>
-    <string name="btn_show_one_pdv_filtred_part2">loja</string>
-    <string name="btn_show_pdv_no_result">Não existem lojas</string>
     <string name="scan_title_search">Digitalizar código de barras</string>
     <string name="scan_sub_title">Digitalize o código de barras de um produto</string>
 

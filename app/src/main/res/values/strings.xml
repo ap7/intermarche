@@ -1421,7 +1421,6 @@
     <string name="store_detail_gas_open_24_7"><![CDATA[<font color="#26845F"><b>Ouvert</font> 24/24h 7/7j</b>]]></string>
     <string name="store_detail_feedback">Je donne mon avis</string>
 
-    <string name="store_locator_access_mode">MODE(S) D\'ACCÈS</string>
     <string name="store_locator_cell_choose_label">Choisir</string>
     <string name="store_locator_cell_chosen_label">Mon magasin</string>
     <string name="store_locator_cell_closed_will_open_same_day_msg">Fermé • Ouvre à %s</string>
@@ -1438,8 +1437,6 @@
     <string name="store_locator_pickup">@string/store_access_mode_pickup</string>
     <string name="store_locator_shipping">@string/store_access_mode_shipping</string>
     <string name="store_locator_filter_label">Filtrer</string>
-    <string name="store_locator_filters_header_reset">Réinitialiser</string>
-    <string name="store_locator_filters_header_title">Filtres</string>
     <plurals name="store_locator_filters_nb">
         <item quantity="one">Filtrer</item>
         <item quantity="other">Filtrer(%d)</item>
@@ -1450,7 +1447,6 @@
         <item quantity="one">%d Magasin</item>
         <item quantity="other">%d Magasins</item>
     </plurals>
-    <string name="store_locator_menu_my_location">Ma position</string>
     <string name="store_locator_permission_rationale_msg">L\'application a besoin d\'accéder à votre position</string>
     <string name="store_locator_permission_rationale_message">Autorisation refusée. Vous pouvez activer la géolocalisation.</string>
     <string name="store_locator_permission_rationale_action_label">@string/modify</string>
@@ -1460,9 +1456,7 @@
     <string name="store_locator_map_zone_search_label">Zone géographique de la carte</string>
     <string name="store_locator_around_me_search_label">@string/store_locator_around_me</string>
     <string name="store_locator_map_zone_search_button_label">Chercher dans cette zone</string>
-    <string name="store_locator_services">SERVICES</string>
     <string name="store_locator_store_update_toast">Vous avez bien changé de magasin</string>
-    <string name="store_locator_header_favorite">Mes magasins</string>
     <string name="store_locator_ecommerce_only">Courses en ligne uniquement</string>
     <string name="store_locator_ecommerce_not_available">Courses en magasin uniquement</string>
     <string name="store_locator_around_me">Autour de moi</string>
@@ -2293,13 +2287,6 @@ en cours</string>
     <string name="pop_up_message_sent_message">Vous allez recevoir une confirmation par email.\nLe service concerné vous répondra dans les meilleurs délais.</string>
     <string name="dialog_modification_title_sav">Pas si vite !</string>
     <string name="dialog_modification_message_sav">Votre message n’a pas été envoyé au service client.\nSouhaitez-vous poursuivre ?</string>
-
-    <!--Store Selector Filter-->
-    <string name="btn_show_pdv_filtred_part1">Voir les</string>
-    <string name="btn_show_pdv_filtred_part2">magasins</string>
-    <string name="btn_show_one_pdv_filtred_part1">Voir le</string>
-    <string name="btn_show_one_pdv_filtred_part2">magasin</string>
-    <string name="btn_show_pdv_no_result">Pas de magasin</string>
     <string name="scan_title_search">Scan de code-barres</string>
     <string name="scan_sub_title">Scannez le code-barre d’un produit</string>
 

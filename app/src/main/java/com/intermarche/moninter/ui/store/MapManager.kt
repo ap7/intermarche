@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.store
 
-import android.annotation.SuppressLint
 import android.view.MotionEvent
 import android.view.View
 import com.google.android.gms.maps.CameraUpdateFactory
@@ -12,19 +11,15 @@ import com.google.maps.android.clustering.algo.PreCachingAlgorithmDecorator
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import com.jakewharton.rxrelay2.PublishRelay
-import io.reactivex.Observable
 import io.reactivex.Single
 
-class StoreMapManager(private val mapFragment: TouchableMapFragment) {
+class MapManager(private val mapFragment: TouchableMapFragment) {
 
     private var _map: GoogleMap? = null
 
     private val mapChangeRelay = PublishRelay.create<MapUpdate>()
-    private val mapChangeObservable = mapChangeRelay.distinctUntilChanged().publish().autoConnect(1)
     private val clusterItemSelectedRelay = PublishRelay.create<StoreCellLayout.Model>()
-    private val clusterItemSelectedObservable = clusterItemSelectedRelay.publish().autoConnect(1)
     private val mapItemSelectedRelay = PublishRelay.create<StoreCellLayout.Model>()
-    private val mapItemSelectedObservable = mapItemSelectedRelay.publish().autoConnect(1)
     private var clusterManager: MapClusterManager? = null
 
     var onMapReady: ((GoogleMap) -> Unit)? = null
@@ -33,6 +28,10 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
     val map: Single<GoogleMap> = mapFragment.mapAsObservable
         .doOnSuccess(this::initGoogleMap)
         .cache()
+
+    companion object {
+        private const val MAP_ZOOM_VALUE = 15f
+    }
 
     init {
         mapFragment.setOnTouchListener { view, motionEvent ->
@@ -48,7 +47,7 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
 
         clusterManager = MapClusterManager(mapFragment.requireContext(), map).apply {
             algorithm =
-                PreCachingAlgorithmDecorator<StoreClusterItem>(NonHierarchicalDistanceBasedAlgorithm())
+                PreCachingAlgorithmDecorator(NonHierarchicalDistanceBasedAlgorithm())
             onCameraIdleListener = {
                 mapChangeRelay.accept(
                     MapUpdate(
@@ -73,26 +72,8 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
         }
     }
 
-    fun observeMapChange(): Observable<MapUpdate> = mapChangeObservable
-
-    fun observeStoreSelection(): Observable<StoreCellLayout.Model> = clusterItemSelectedObservable
-
-    fun observeStoreClicked(): Observable<StoreCellLayout.Model> = mapItemSelectedObservable
-
-    fun centerMap(latLon: LatLon, zoom: Float) {
-        _map?.animateCamera(
-            CameraUpdateFactory.newCameraPosition(
-                CameraPosition.fromLatLngZoom(
-                    latLon.toLatLng(),
-                    zoom
-                )
-            ),
-            500, null
-        )
-    }
-
     fun showMap(latLon: LatLon) {
-        _map?.moveCamera(CameraUpdateFactory.newLatLngZoom(latLon.toLatLng(), 15f))
+        _map?.moveCamera(CameraUpdateFactory.newLatLngZoom(latLon.toLatLng(), MAP_ZOOM_VALUE))
     }
 
     fun addMarker(latLon: LatLon, isEcommerceOnly: Boolean) =
@@ -104,18 +85,13 @@ class StoreMapManager(private val mapFragment: TouchableMapFragment) {
 
     fun clearMap() = clusterManager?.clearItems()
 
-    @SuppressLint("MissingPermission")
-    fun enableMyLocation(enable: Boolean) {
-        _map?.isMyLocationEnabled = enable
-    }
-
     data class MapUpdate(val cameraPosition: CameraPosition, val latLonBounds: LatLonBounds)
 
     fun reset() = clusterManager?.resetItems()
 }
 
 val SupportMapFragment.mapAsObservable: Single<GoogleMap>
-    get() = Single.create<GoogleMap> { emitter ->
+    get() = Single.create { emitter ->
         try {
             getMapAsync { emitter.onSuccess(it) }
         } catch (e: Exception) {

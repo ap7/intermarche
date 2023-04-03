@@ -406,9 +406,6 @@
             android:name=".ui.store.details.StoreDetailActivity"
             android:screenOrientation="sensorPortrait" />
         <activity
-            android:name=".ui.store.StoreLocatorActivity"
-            android:screenOrientation="sensorPortrait" />
-        <activity
             android:name=".ui.substitution.SubstitutionActivity"
             android:screenOrientation="sensorPortrait"
             android:theme="@style/AppTheme.Substitution" />

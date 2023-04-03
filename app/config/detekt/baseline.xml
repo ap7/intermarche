@@ -286,7 +286,6 @@
     <ID>ImportOrdering:com.intermarche.moninter.ui.stickers.StickersViewModel.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.store.GooglePlaceSearch.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.store.details.StoreDetailViewModel.kt:3</ID>
-    <ID>ImportOrdering:com.intermarche.moninter.ui.store.StoreLocatorActivity.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.store.StoreLocatorViewModelTest.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity.kt:3</ID>
     <ID>ImportOrdering:com.intermarche.moninter.ui.store.delivery.TimeSlotsViewModelTest.kt:3</ID>
@@ -1871,17 +1870,9 @@
     <ID>MaximumLineLength:com.intermarche.moninter.ui.store.details.StoreDetailViewModel.kt:142</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.store.details.StoreDetailViewModel.kt:310</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreECommerceServicesViewModelTest.kt:38</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreListLayoutManager.kt:114</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreLocatorActivity.kt:269</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreLocatorActivity.kt:331</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreLocatorActivity.kt:574</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreLocatorActivity.kt:635</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreLocatorActivity.kt:93</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreLocatorViewModel.kt:119</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreLocatorViewModelTest.kt:275</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreLocatorViewModelTest.kt:320</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreLocatorViewModelTest.kt:323</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreServiceFilter.kt:49</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreServiceIcons.kt:45</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreServiceIcons.kt:71</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.store.StoreServiceIcons.kt:79</ID>

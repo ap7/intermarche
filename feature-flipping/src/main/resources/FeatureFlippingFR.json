@@ -283,12 +283,6 @@
       "isEnabled": true
     },
     {
-      "id": "store_locator",
-      "name": "new store locator",
-      "description": "",
-      "isEnabled": true
-    },
-    {
       "id": "store_locator_DQE_search",
       "name": "use DQE for store locator address search",
       "description": "",

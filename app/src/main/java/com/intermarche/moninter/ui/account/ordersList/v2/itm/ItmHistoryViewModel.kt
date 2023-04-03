@@ -194,11 +194,13 @@ class OrdersHistoryViewModel(
         }
     }
 
-    fun updateStartingPage(redirection: OrdersRedirectionType) {
+    fun updateStartingPage(
+        redirection: OrdersRedirectionType,
+        mkpEnabled: Boolean = AppVariantConfig.isMkpEnabled
+    ) {
         viewModelScope.launch(backgroundDispatcher) {
             val ticketEnabled = FeatureFlippingConfig.isOrdersTicketsEnabled() &&
                 !itmOrdersUseCase.isUserProfessional()
-            val mkpEnabled = AppVariantConfig.isMkpEnabled
             val index = when (redirection) {
                 OrdersRedirectionType.RECEIPTS -> if (ticketEnabled) 1 else 0
                 OrdersRedirectionType.MKP -> if (mkpEnabled) if (ticketEnabled) 2 else 1 else 0

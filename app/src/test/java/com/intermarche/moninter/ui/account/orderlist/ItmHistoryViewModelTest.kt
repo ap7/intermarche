@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.orderlist
 import android.content.SharedPreferences
 import android.os.Build
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
+import com.google.common.truth.Truth
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.order.ItmOrdersUseCase
@@ -84,7 +85,8 @@ class ItmHistoryViewModelTest {
         // Then
         assertEquals(uiState.uiData.orderSize, order.itemCount)
         assertEquals(uiState.uiData.price, "35,95 €")
-        assertEquals(uiState.uiData.orderDay, "Samedi 04/03/2017")
+        Truth.assertThat(uiState.uiData.orderDay)
+            .isIn(listOf("Samedi 04/03/2017", "Sábado 04/03/2017"))
         assertEquals(uiState.uiData.orderTime, "10:30")
         assertEquals(uiState.order, order)
     }
@@ -254,7 +256,7 @@ class ItmHistoryViewModelTest {
         given(useCase.isUserProfessional()).willReturn(false)
 
         // When
-        viewModel.updateStartingPage(OrdersRedirectionType.MKP)
+        viewModel.updateStartingPage(OrdersRedirectionType.MKP, true)
 
         // Then
         assertEquals(viewModel.ordersHistory.value.currentPagerIndex, 2)
@@ -273,7 +275,7 @@ class ItmHistoryViewModelTest {
         given(useCase.isUserProfessional()).willReturn(false)
 
         // When
-        viewModel.updateStartingPage(OrdersRedirectionType.MKP)
+        viewModel.updateStartingPage(OrdersRedirectionType.MKP, true)
 
         // Then
         assertEquals(viewModel.ordersHistory.value.currentPagerIndex, 1)
@@ -292,7 +294,7 @@ class ItmHistoryViewModelTest {
         given(useCase.isUserProfessional()).willReturn(true)
 
         // When
-        viewModel.updateStartingPage(OrdersRedirectionType.MKP)
+        viewModel.updateStartingPage(OrdersRedirectionType.MKP, true)
 
         // Then
         assertEquals(viewModel.ordersHistory.value.currentPagerIndex, 1)

@@ -1,3 +1,4 @@
+@file:Suppress("TooManyFunctions")
 package com.intermarche.moninter.data.network.loyalty
 
 import com.intermarche.moninter.data.network.ErrorJson
@@ -12,6 +13,8 @@ import com.intermarche.moninter.data.network.loyalty.LoyaltyResponseExtendedJson
 import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.ClientIdentificationJson
 import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.HeaderJsonMainstream
 import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.LoyaltyRequestJson
+import com.intermarche.moninter.data.util.AppVariantConfig
+import com.intermarche.moninter.data.util.isPTFlavor
 import com.intermarche.moninter.domain.loyalty.LoyaltyActivationOptin
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
@@ -37,9 +40,9 @@ internal fun createLoyaltyQuery(
         HeaderJsonMainstream(
             requestDate = parisDateTime.format(DateTimeFormatter.ofPattern("yyyyMMdd")),
             requestTime = parisDateTime.format(DateTimeFormatter.ofPattern("HHmmss")),
-            loyaltyCode = "IF",
+            loyaltyCode = AppVariantConfig.loyaltyCode,
             channel = "WEB",
-            lang = "FR",
+            lang = AppVariantConfig.loyaltyLang,
             processType = "3"
         ),
         ClientIdentificationJson(
@@ -47,7 +50,7 @@ internal fun createLoyaltyQuery(
             lastName,
             firstName,
             birthDate?.toJson(false),
-            "FR",
+            AppVariantConfig.loyaltyCountryCode,
             "IM"
         )
     )
@@ -59,20 +62,21 @@ internal fun LocalDate.toJson(legacy: Boolean): String =
 private val BIRTH_DATE_FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 private val BIRTH_DATE_FORMATTER_LEGACY = DateTimeFormatter.ofPattern("yyyy-MM-dd")
 
-internal fun LoyaltyResponse.toLoyaltyState(): LoyaltyState =
+internal fun LoyaltyResponse.toLoyaltyState(isPTFlavor: Boolean = isPTFlavor()): LoyaltyState =
     when (this) {
         is LoyaltyResponseExtendedJson -> LoyaltyState(
             infos = LoyaltyState.Infos(
                 loyaltyNumber = loyaltyNumber,
                 visitsInProgress = visitsInProgress,
                 minVisitsForBonus = 4, // Don't trust the service !
-                balance = balance,
+                balance = if (isPTFlavor) totalBalancePT ?: balance else balance,
                 storeId = storeId,
                 dateTime = ZonedDateTime.parse(dateTime, DateTimeFormatter.ISO_OFFSET_DATE_TIME),
                 bonusSentence = bonusSentence,
                 balanceReset = getBalanceReset(),
                 operational = cardStatus == STATUS_CARD_OPERATIONAL,
-                stickersBalances = operationsBalances?.map { it.toDomain() } ?: emptyList()
+                stickersBalances = operationsBalances?.map { it.toDomain() } ?: emptyList(),
+                balanceList = if (isPTFlavor) this.getListBalance() else emptyList()
             ),
             status = LoyaltyState.Status.OK
         )
@@ -92,6 +96,79 @@ internal fun LoyaltyResponse.toLoyaltyState(): LoyaltyState =
             status = CHECK
         )
     }
+
+internal fun LoyaltyResponseExtendedJson.getListBalance(): List<LoyaltyState.LoyaltyBalance> {
+    val mutableList: MutableList<LoyaltyState.LoyaltyBalance> = mutableListOf()
+    mutableList.addAll(
+        this.balanceAvailable?.mapNotNull {
+            it.toLoyaltyBalance()
+        }?.sortedBy { it.loyaltyChannel.order } ?: emptyList()
+    )
+
+    mutableList.addAll(
+        this.pendingBalances?.mapNotNull {
+            it.toLoyaltyBalance()
+        }?.sortedBy { it.loyaltyChannel.order } ?: emptyList()
+    )
+
+    mutableList.addAll(
+        this.deferredBalances?.mapNotNull {
+            it.toLoyaltyBalance()
+        }?.sortedBy { it.loyaltyChannel.order } ?: emptyList()
+    )
+    return mutableList.toList()
+}
+
+private fun LoyaltyResponseExtendedJson.BalanceAvailable.toLoyaltyBalance(): LoyaltyState.LoyaltyBalance.Available? {
+    val channel = this.channelCode?.toLoyaltyChannel()
+    return if (channel == null || this.balance == null) null else {
+        LoyaltyState.LoyaltyBalance.Available(
+            value = this.balance,
+            loyaltyChannel = channel
+        )
+    }
+}
+
+private fun LoyaltyResponseExtendedJson.PendingBalances.toLoyaltyBalance(): LoyaltyState.LoyaltyBalance.Pending? {
+    val channel = this.channelCode?.toLoyaltyChannel()
+    val startDateZonedDateTime = this.startDate?.toDateLoyalty()
+    return if (channel == null || startDateZonedDateTime == null || this.balance == null) null else {
+        LoyaltyState.LoyaltyBalance.Pending(
+            value = this.balance,
+            loyaltyChannel = channel,
+            startDate = startDateZonedDateTime
+        )
+    }
+}
+
+@Suppress("ComplexCondition")
+private fun LoyaltyResponseExtendedJson.DeferredBalances.toLoyaltyBalance(): LoyaltyState.LoyaltyBalance.Deferred? {
+    val channel = this.channelCode?.toLoyaltyChannel()
+    val startDateZonedDateTime = this.startDate?.toDateLoyalty()
+    val endDateZonedDateTime = this.endDate?.toDateLoyalty()
+    return if (channel == null ||
+        startDateZonedDateTime == null ||
+        endDateZonedDateTime == null ||
+        this.balance == null
+    )
+        null else {
+        LoyaltyState.LoyaltyBalance.Deferred(
+            value = this.balance,
+            loyaltyChannel = channel,
+            startDate = startDateZonedDateTime,
+            endDate = endDateZonedDateTime
+        )
+    }
+}
+
+internal fun String?.toLoyaltyChannel(): LoyaltyState.LoyaltyChannel? {
+    return when {
+        isNullOrBlank() -> LoyaltyState.LoyaltyChannel.COMMON
+        this == "PDV" -> LoyaltyState.LoyaltyChannel.PDV
+        this == "POC" -> LoyaltyState.LoyaltyChannel.POSTO
+        else -> null
+    }
+}
 
 internal fun LoyaltyResponseExtendedJson.getBalanceReset(): LoyaltyState.BalanceReset? {
     if (!isResetPeriod || resetBalance == null || resetBalanceMeasuredDate == null || resetEndDate == null) return null
@@ -181,3 +258,11 @@ internal fun OperationBalance.toDomain() = StickersBalance(
         ZonedDateTime.parse(dateTime, DateTimeFormatter.ISO_OFFSET_DATE_TIME)
     else null
 )
+
+internal fun String.toDateLoyalty(): ZonedDateTime? {
+    return kotlin.runCatching {
+        ZonedDateTime.parse(
+            "${this}T00:00:00Z", DateTimeFormatter.ISO_OFFSET_DATE_TIME
+        )
+    }.getOrNull()
+}

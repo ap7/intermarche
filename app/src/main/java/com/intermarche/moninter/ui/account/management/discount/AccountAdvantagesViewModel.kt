@@ -16,7 +16,9 @@ import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.home.LoyaltyBalanceUiState
 import com.intermarche.moninter.ui.loading
+import com.intermarche.moninter.ui.loyalty.mapToUiState
 import com.intermarche.moninter.ui.offers.CustomOfferUnavailabilityType
 import com.intermarche.moninter.ui.offers.getUnavailabilityType
 import com.intermarche.moninter.utils.DateFormatter
@@ -215,7 +217,16 @@ class AccountAdvantagesViewModel(
                 }
             }
         }
-        return LoyaltyInfosUIData(balance, balanceDate, balanceReset, dateReset)
+
+        return LoyaltyInfosUIData(
+            balance,
+            balanceDate,
+            balanceReset,
+            dateReset,
+            info.balanceList?.map {
+                it.mapToUiState()
+            }
+        )
     }
 
     private fun getVouchers() {
@@ -288,7 +299,8 @@ data class LoyaltyInfosUIData(
     val amount: String = "-",
     val computedDate: String = "",
     val resetAmount: String? = null,
-    val resetUseDate: String? = null
+    val resetUseDate: String? = null,
+    val balanceUiState: List<LoyaltyBalanceUiState>? = null
 )
 
 data class VoucherInfosUIData(

@@ -49,6 +49,13 @@ val itmThemeColorScheme = lightColorScheme(
     surfaceTint = ItmColors.white,
     surfaceVariant = ItmColors.white
 )
+val itmloyaltyThemeColorScheme =
+    itmThemeColorScheme.copy(
+        background = ItmColors.loyaltyColor,
+        onBackground = ItmColors.white,
+        surface = ItmColors.loyaltyColor,
+        onSurfaceVariant = ItmColors.white
+    )
 
 val itmThemeTypography = androidx.compose.material3.Typography(
     displayLarge = ItmTextStyles.display,
@@ -84,6 +91,16 @@ val itmThemeShapes = Shapes(
 fun MonInterTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = itmThemeColorScheme,
+        typography = itmThemeTypography,
+        content = content,
+        shapes = itmThemeShapes
+    )
+}
+
+@Composable
+fun ItmLoyaltyTheme(content: @Composable () -> Unit) {
+    MaterialTheme(
+        colorScheme = itmloyaltyThemeColorScheme,
         typography = itmThemeTypography,
         content = content,
         shapes = itmThemeShapes

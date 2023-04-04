@@ -12,6 +12,8 @@ import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.data.util.isFRFlavor
+import com.intermarche.moninter.data.util.isPTFlavor
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.UserProfile
@@ -96,6 +98,7 @@ import com.intermarche.moninter.ui.home.view.HomeGasPricesViewModel
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsListener
 import com.intermarche.moninter.ui.home.view.HomeShopAnimationsViewModel
 import com.intermarche.moninter.ui.home.view.HomeTgTgViewModel
+import com.intermarche.moninter.ui.loyalty.mapToPortugalUiState
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.SearchType
 import com.intermarche.moninter.ui.shared.logic.observeSearchType
@@ -319,6 +322,7 @@ class HomeViewModel(
         }
     }
 
+    @Suppress("LongMethod")
     override fun onResume(owner: LifecycleOwner) {
         super.onResume(owner)
         gasPricesViewModel.onResume()
@@ -336,22 +340,51 @@ class HomeViewModel(
         }, {
             luckyCartAd.value = null
         })
-        uiLifeCycleDisposable += loyaltyLastOrderZip
-            .distinctUntilChanged()
-            .subscribe({ (lastOrder, loyaltyState, numberVisitToBonus) ->
-                updateFidAndLastOrderUi(
-                    lastOrder.first,
-                    loyaltyState,
-                    numberVisitToBonus,
-                    lastOrder.second
-                )
-            }, {
-                Timber.e(it.toString())
-                CrashlyticsExceptionReporter.reportNotFatalException(
-                    it,
-                    "${HomeActivity::class.java.simpleName}OnResume"
-                )
-            })
+        if (isFRFlavor()) {
+            uiLifeCycleDisposable += loyaltyLastOrderZip
+                .distinctUntilChanged()
+                .subscribe({ (lastOrder, loyaltyState, numberVisitToBonus) ->
+                    updateFidAndLastOrderUi(
+                        lastOrder.first,
+                        loyaltyState,
+                        numberVisitToBonus,
+                        lastOrder.second,
+                        null
+                    )
+                }, {
+                    Timber.e(it.toString())
+                    CrashlyticsExceptionReporter.reportNotFatalException(
+                        it,
+                        "${HomeActivity::class.java.simpleName}OnResume"
+                    )
+                })
+        }
+        if (isPTFlavor()) {
+            uiLifeCycleDisposable += Observable.zip(
+                lastOrderMaybe,
+                loyaltyMaybe
+            ) { uiPendingOrder: Pair<Optional<UiLastOrder>, Long>, loyaltyState: LoyaltyState ->
+                Triple(uiPendingOrder, loyaltyState, loyaltyState.infos?.mapToPortugalUiState())
+            }.distinctUntilChanged()
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                    updateFidAndLastOrderUi(
+                        it.first.first,
+                        it.second,
+                        -1,
+                        null,
+                        it.third
+                    )
+                }, {
+                    Timber.e(it.toString())
+                    CrashlyticsExceptionReporter.reportNotFatalException(
+                        it,
+                        "${HomeActivity::class.java.simpleName}OnResume"
+                    )
+                })
+        }
+
         uiLifeCycleDisposable += tgtgDisposable()
 
         uiLifeCycleDisposable += requestAccountSync()
@@ -465,7 +498,8 @@ class HomeViewModel(
         lastOrder: Optional<UiLastOrder>,
         loyaltyState: LoyaltyState?,
         numberVisitToBonus: Int,
-        redoOrderDaysNumber: Long?
+        redoOrderDaysNumber: Long?,
+        loyaltyPortugalUiState: LoyaltyPortugalUiState?
     ) {
         loyaltyState?.infos?.stickersBalances?.let {
             _singleEvent.tryEmit(SingleEvent.TagStickersBalance(it))
@@ -487,13 +521,14 @@ class HomeViewModel(
                     orderInfo = null
                 )
             }.copy(
-                loyaltyState = Pair(
+                loyaltyState = Triple(
                     loyaltyState,
-                    formatVisitsInfos(
+                    if (isFRFlavor()) formatVisitsInfos(
                         loyaltyState?.infos,
                         numberVisitToBonus,
                         LocalDate.now().monthValue - 1
-                    )
+                    ) else null,
+                    if (isFRFlavor()) null else loyaltyPortugalUiState
                 )
             )
         }

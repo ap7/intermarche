@@ -21,8 +21,41 @@ data class LoyaltyState(
         val bonusSentence: String? = null,
         val balanceReset: BalanceReset? = null,
         val operational: Boolean,
-        val stickersBalances: List<StickersBalance>
+        val stickersBalances: List<StickersBalance>,
+        val balanceList: List<LoyaltyBalance> = emptyList()
     )
+
+    @Keep
+    sealed class LoyaltyBalance(open val value: Long, open val loyaltyChannel: LoyaltyChannel) {
+        @Keep
+        data class Pending(
+            @Transient override val value: Long,
+            val startDate: ZonedDateTime,
+            @Transient override val loyaltyChannel: LoyaltyChannel
+        ) :
+            LoyaltyBalance(value, loyaltyChannel)
+
+        @Keep
+        data class Deferred(
+            @Transient override val value: Long,
+            val startDate: ZonedDateTime,
+            val endDate: ZonedDateTime,
+            @Transient override val loyaltyChannel: LoyaltyChannel
+        ) :
+            LoyaltyBalance(value, loyaltyChannel)
+
+        @Keep
+        data class Available(
+            @Transient override val value: Long,
+            @Transient override val loyaltyChannel: LoyaltyChannel
+        ) :
+            LoyaltyBalance(value, loyaltyChannel)
+    }
+
+    @Keep
+    enum class LoyaltyChannel(val order: Int) {
+        COMMON(0), PDV(1), POSTO(2)
+    }
 
     /**
      * Information about balance reset. A balance reset is when the fidelized user loses what he had gained.

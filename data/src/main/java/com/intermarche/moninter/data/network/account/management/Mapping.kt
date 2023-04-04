@@ -80,8 +80,8 @@ internal fun NewAccountJson.toDomain(
                 .getOrDefault(1)
         },
         isLoyaltyPending = isLoyaltyPending,
-        loyaltyCard = loyaltyCard?.let {
-            it.cardNumber?.let { number ->
+        loyaltyCard = loyaltyCard?.let { loyaltyCardJson ->
+            loyaltyCardJson.cardNumber.takeIf { !it.isNullOrBlank() }?.let { number ->
                 Account.LoyaltyCard(number, storeId)
             }
         },

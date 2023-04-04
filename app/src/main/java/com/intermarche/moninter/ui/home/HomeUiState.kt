@@ -15,7 +15,7 @@ data class HomeUiState(
     val isRedoOrder: Boolean? = null,
     val isRedoOrderNewFeatureVisible: Boolean = false,
     val orderInfo: UiLastOrder? = null,
-    val loyaltyState: Pair<LoyaltyState?, VisitDiscountUIData?>? = null,
+    val loyaltyState: Triple<LoyaltyState?, VisitDiscountUIData?, LoyaltyPortugalUiState?>? = null,
     val headerState: HomeHeaderState = HomeHeaderState()
 )
 
@@ -23,4 +23,12 @@ data class HomeHeaderState(
     val backgroundUrl: String? = null,
     val titleText: String? = null,
     @StringRes val titlePrefixRes: Int = R.string.bonjour_home_screen
+)
+
+// Special Portugal
+data class LoyaltyBalanceUiState(val description: String, val balance: String)
+
+data class LoyaltyPortugalUiState(
+    val mainBalanceUiState: LoyaltyBalanceUiState,
+    val loyaltyBalancesUiState: List<LoyaltyBalanceUiState>
 )

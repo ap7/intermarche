@@ -3135,5 +3135,13 @@ en cours</string>
     <string name="offline_screen_signup_title">Vous n\'avez pas encore de compte ?</string>
     <string name="offline_screen_signup_description">Inscrivez-vous pour profiter de tous les avantages Intermarché, en ligne et en magasin.</string>
     <string name="offline_screen_signup_button">Créer mon compte</string>
+
+    <!-- fid screen portugal -->
+    <string name="available_balance_loyalty">Saldo disponivel</string>
+    <string name="available_balance_channel">Disponível %s</string>
+    <string name="pdv_loyalty_channel">loja</string>
+    <string name="poc_loyalty_channel">posto</string>
+    <string name="deffred_loyalty_balance">Disponível %s de %s a %s</string>
+    <string name="pending_loyalty_balance">Disponível %s desde %s</string>
 </resources>
 

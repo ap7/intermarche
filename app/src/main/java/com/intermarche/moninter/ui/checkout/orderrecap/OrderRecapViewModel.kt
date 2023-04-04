@@ -45,12 +45,13 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.consent.Vendors
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.cart.mapBenefits
 import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.FAIL
 import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.PARTIAL
 import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.SUCCESS
 import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.TIMEOUT
 import com.intermarche.moninter.ui.checkout.toLabel
+import com.intermarche.moninter.ui.shared.views.benefitsrecap.BenefitUiState
+import com.intermarche.moninter.ui.shared.views.benefitsrecap.mapBenefits
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.widget.ItemSeparatorViewModel
 import com.intermarche.moninter.utils.android.toHtmlSpanned
@@ -84,7 +85,7 @@ class OrderRecapViewModel(
     var addressesViewHolder: OrderRecapAddressesViewHolder? = null
     var ordersBySeller = emptyList<Pair<CartSeller, OrderResponse.Order>>()
     var orderRecap: OrderData? = orderRecapUseCase.orderRecap
-    var orderRecapBenefitsViewHolder: OderRecapBenefitsInfoViewHolder? = null
+    var benefitsUiState: List<BenefitUiState>? = null
     var luckyCartBannerViewHolder: LuckyCartBannerViewHolder? = null
     val luckyCartUrl = MutableLiveData<String>()
     val isLoading = ObservableBoolean(false)
@@ -93,17 +94,13 @@ class OrderRecapViewModel(
     val hasEarnedStickers: Boolean = orderRecapUseCase.hasEarnedStickers
 
     init {
-        orderRecapBenefitsViewHolder = OderRecapBenefitsInfoViewHolder(
-            uiCartBenefits = orderRecap?.valuations?.let { valorization ->
-                mapBenefits(
-                    valorization.totalLoyaltyCardBenefit,
-                    valorization.totalDiscount,
-                    valorization.collectors,
-                    userProfile
-                )
-            },
-            isGrayBackground = true
-        )
+        benefitsUiState = orderRecap?.valuations?.let { valuations ->
+            mapBenefits(
+                valuations = valuations,
+                userProfile = userProfile
+            )
+        }
+
         addressesViewHolder = OrderRecapAddressesViewHolder(
             firstName = recapUseCase.account?.firstName,
             lastName = recapUseCase.account?.lastName,
@@ -190,13 +187,6 @@ class OrderRecapViewModel(
             }
         }
         orderRecapViewHoldersList.add(ItemSeparatorViewModel())
-
-        // benefit
-        orderRecapViewHoldersList.add(orderRecapBenefitsViewHolder)
-
-        // Disclaimers ITM
-        orderRecapViewHoldersList.add(ItemSeparatorViewModel())
-        orderRecapViewHoldersList.add(OderRecapBottomInfoViewHolder())
     }
 
     private fun getGlobalOrderStatus(): CartOrdersStatus {
@@ -397,11 +387,6 @@ class OrderRecapStatusViewHolder(
     val foregroundVisibility = ObservableBoolean(true)
     val seeMoreButtonVisibility = ObservableBoolean(true)
 }
-
-class OderRecapBottomInfoViewHolder(
-    override val layout: Int = R.layout.order_recap_bottom_info_layout,
-    override val variable: Int = BR.model
-) : AutobindedViewModel
 
 class LuckyCartBannerViewHolder(
     private val banner: LuckyCartGameAd,

@@ -32,11 +32,9 @@ import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActivity
 import com.intermarche.moninter.ui.addToShoppingCartList
-import com.intermarche.moninter.ui.cart.BenefitItemView
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModelFactory
 import com.intermarche.moninter.ui.cart.ShouldLogoutListener
-import com.intermarche.moninter.ui.cart.UiCartBenefits
 import com.intermarche.moninter.ui.cart.cartitemcomment.CartItemCommentActivity
 import com.intermarche.moninter.ui.cart.recommendation.CartRecommendationFragment
 import com.intermarche.moninter.ui.checkout.alcoholwarning.CheckoutAlcoholWarningActivity
@@ -683,42 +681,4 @@ class ShoppingCartActivity :
     fun getSnackBarContainer(): View {
         return findViewById(R.id.compose_view)
     }
-}
-
-fun generateGlobalBenefitsList(
-    uiCartBenefits: UiCartBenefits,
-    context: Context,
-    onlyWallet: Boolean = false
-): List<BenefitItemView> {
-    val benefitsList: MutableList<BenefitItemView> = mutableListOf()
-
-    if (!onlyWallet && uiCartBenefits.totalLoyaltyCardBenefit != null) {
-        benefitsList.add(
-            BenefitItemView(
-                BenefitItemView.BenefitType.CARD_BENEFIT, uiCartBenefits.totalLoyaltyCardBenefit,
-                context.getString(R.string.shopping_cart_benefit_loyalty_text),
-                R.drawable.ic_cart_loyalty,
-                isCardEnabled = uiCartBenefits.userHasLoyaltyCard,
-                isInfoAvailable = !uiCartBenefits.userHasLoyaltyCard
-            )
-        )
-    }
-    benefitsList.add(
-        BenefitItemView(
-            BenefitItemView.BenefitType.DISCOUNT, uiCartBenefits.totalDiscount,
-            context.getString(R.string.shopping_cart_benefit_discount_text),
-            R.drawable.ic_cart_wallet
-        )
-    )
-    uiCartBenefits.collectors.map {
-        benefitsList.add(
-            BenefitItemView(
-                BenefitItemView.BenefitType.COLLECTOR,
-                it.collectorNumber.toString(),
-                it.collectorLibelle,
-                collectorPictoUrl = it.collectorPictoUrl
-            )
-        )
-    }
-    return benefitsList
 }

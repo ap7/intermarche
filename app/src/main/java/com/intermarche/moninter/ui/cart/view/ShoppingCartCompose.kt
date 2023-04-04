@@ -36,7 +36,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -51,7 +50,6 @@ import com.google.accompanist.swiperefresh.rememberSwipeRefreshState
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ShoppingCartAnimationsBinding
-import com.intermarche.moninter.databinding.ShoppingCartBenefitsRecyclerLayoutBinding
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.ImageLoadingPlaceholders
@@ -59,7 +57,6 @@ import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.cart.CartHeaderUiState
 import com.intermarche.moninter.ui.cart.CartUiState
 import com.intermarche.moninter.ui.cart.ShoppingCartAnimationsViewModel
-import com.intermarche.moninter.ui.cart.ShoppingCartBenefitsViewModel
 import com.intermarche.moninter.ui.cart.ShoppingCartUiState
 import com.intermarche.moninter.ui.cart.ShoppingCartViewModel
 import com.intermarche.moninter.ui.cart.advertising.TensionCartBanner
@@ -85,6 +82,7 @@ import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 import com.intermarche.moninter.ui.product.productcell.CartCellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
+import com.intermarche.moninter.ui.shared.views.benefitsrecap.BenefitsRecap
 import com.intermarche.moninter.ui.utils.ItmSnackbarHost
 import com.intermarche.moninter.ui.utils.SnackBarComposeDataHolder
 import kotlin.math.min
@@ -250,21 +248,12 @@ fun FilledCartView(
                         ItmDivider()
                     }
 
-                    uiBenefit?.let {
+                    benefits?.let {
                         item(key = "Benefit: ${cartHeaderUiState.sellerId}") {
-                            val globalBenefitsList =
-                                generateGlobalBenefitsList(it, LocalContext.current)
-                            AndroidViewBinding(
-                                factory = ShoppingCartBenefitsRecyclerLayoutBinding::inflate,
-                                update = {
-                                    setVariable(
-                                        BR.model,
-                                        ShoppingCartBenefitsViewModel(
-                                            globalBenefitsList,
-                                            onClickFidelityIncentive
-                                        )
-                                    )
-                                }
+                            BenefitsRecap(
+                                benefits = benefits,
+                                modifier = Modifier.fillMaxWidth().padding(8.dp),
+                                onClickFidelityIncentive = onClickFidelityIncentive
                             )
                             ItmDivider()
                         }

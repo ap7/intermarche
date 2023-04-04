@@ -6,6 +6,7 @@ import com.intermarche.moninter.ui.checkout.delivery.CheckoutFooterUiState
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
+import com.intermarche.moninter.ui.shared.views.benefitsrecap.BenefitUiState
 
 data class ShoppingCartUiState(
     val dialogState: DialogUIState? = null,
@@ -29,7 +30,7 @@ data class ShoppingCartUiState(
 data class CartUiState(
     val sellerId: String = "",
     val cartHeaderUiState: CartHeaderUiState = CartHeaderUiState(),
-    val uiBenefit: UiCartBenefits? = null,
+    val benefits: List<BenefitUiState>? = null,
     val userAcceptsGlobalSubstitution: Boolean? = null,
     val itemsByUniverse: List<Pair<ProductCategory, List<ShoppingCart.Item>>> = emptyList(),
     val unavailableItems: List<ShoppingCart.Item>? = null,
@@ -54,5 +55,4 @@ data class CartHeaderUiState(
     val onClickClearCart: ((String, String?) -> Unit)? = null,
     val remainingAmountForFreeDelivery: LabelHolder? = null,
     val onClickRemaingAmountForFreeDelivery: (() -> Unit)? = null
-
 )

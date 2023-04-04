@@ -55,6 +55,7 @@ import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.htmlRes
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
+import com.intermarche.moninter.ui.shared.views.benefitsrecap.mapBenefits
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.isNullOrEmpty
 import com.intermarche.moninter.utils.runSuspendCatching
@@ -341,14 +342,12 @@ class ShoppingCartViewModel(
                     cartNumber = cartNumber,
                     cartsCount = cartsCount
                 ),
-                uiBenefit = cart.valorization?.let { valorization ->
+                benefits = cart.valorization?.let { valorization ->
                     mapBenefits(
-                        totalLoyaltyCardBenefit = valorization.totalLoyaltyCardBenefit,
-                        totalDiscount = valorization.totalDiscount,
-                        collectors = valorization.collectors,
+                        valuations = valorization,
                         userProfile = userProfile
                     )
-                } ?: previous?.uiBenefit,
+                } ?: previous?.benefits,
                 userAcceptsGlobalSubstitution = if (cart.seller.id == ITM_SELLER_ID) {
                     cart.acceptsSubstitution
                 } else null,

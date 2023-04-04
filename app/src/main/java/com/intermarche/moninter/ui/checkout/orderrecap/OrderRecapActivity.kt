@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
+import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
@@ -20,6 +21,7 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.orderrecap.CartOrdersStatus.FAIL
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.utils.DateFormatter
@@ -79,6 +81,12 @@ class OrderRecapActivity :
                 setTitle(titleRes)
             }
         )
+
+        findViewById<ComposeView>(R.id.benefits_container)?.setContent {
+            MonInterTheme {
+                OrderRecapBenefitsView(benefits = recapViewModel.benefitsUiState)
+            }
+        }
 
         tagOrderRecap()
     }

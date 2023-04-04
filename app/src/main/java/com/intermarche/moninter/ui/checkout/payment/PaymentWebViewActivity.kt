@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.SUCCESS
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
+import com.intermarche.moninter.tools.isFrFlavor
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
 import com.intermarche.moninter.ui.checkout.payment.PELWebViewActivity.Companion.RESULT_ERROR
@@ -40,6 +41,7 @@ class PaymentWebViewActivity :
         const val PAYMENT_STATUS_PARAMETER = "PAYMENT_STATUS_PARAMETER"
         const val PAYMENT_ORDER_ID_PARAMETER = "PAYMENT_ORDER_ID_PARAMETER"
         private const val ORDER_ID_QUERY_PARAM = "NumeroCommande"
+        private const val ORDER_ID_QUERY_PARAM_PT = "OK"
         private const val URL_PARAM = "URL"
     }
 
@@ -69,6 +71,7 @@ class PaymentWebViewActivity :
             ): Boolean {
                 return shouldOverrideUrl(request.url)
             }
+
             @Suppress("LongMethod")
             private fun shouldOverrideUrl(url: Uri): Boolean {
                 when {
@@ -80,7 +83,7 @@ class PaymentWebViewActivity :
                                 putExtra(PAYMENT_STATUS_PARAMETER, SUCCESS)
                                 putExtra(
                                     PAYMENT_ORDER_ID_PARAMETER,
-                                    url.getQueryParameter(ORDER_ID_QUERY_PARAM)
+                                    url.getOrderIdFromUri()
                                 )
                             }
                         )
@@ -164,4 +167,15 @@ class PaymentWebViewActivity :
 
     private fun Uri.isPaymentErrorUrl() =
         this.toString().contains(BuildConfig.PAYMENT_ERROR_PATH, true)
+
+    private fun Uri.getOrderIdFromUri(): String? {
+        return if (isFrFlavor()) {
+            this.getQueryParameter(ORDER_ID_QUERY_PARAM)
+        } else {
+            kotlin.runCatching {
+                this.lastPathSegment?.split(ORDER_ID_QUERY_PARAM_PT)
+                    ?.last()
+            }.getOrNull()
+        }
+    }
 }

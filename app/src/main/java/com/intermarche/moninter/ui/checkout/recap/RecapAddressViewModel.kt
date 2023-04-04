@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.checkout.TotalCommandUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.event.LiveEvent
+import com.intermarche.moninter.tools.AppVariantConfig
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.checkout.orderrecap.toFormattedAddress
 import com.intermarche.moninter.ui.checkout.recap.RecapAddressRedirections.FinishLaunchStepOne
@@ -35,7 +36,7 @@ class RecapAddressViewModel(
 
     val phoneNumber = ObservableString(recapUseCase.phoneNumber ?: "")
 
-    val phoneField = PhoneField(MOBILE) { Country(Country.FRANCE_CODE, "") }
+    val phoneField = PhoneField(MOBILE) { Country(AppVariantConfig.defaultCountryCode, "") }
     val isPhoneRequired get() = isPrepareConfirmationOn.get() || !checkoutAddressesUseCase.isItmOnly
     val phoneNumberError = ObservableInt()
 

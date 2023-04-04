@@ -12,16 +12,17 @@
         xmlns:app="http://schemas.android.com/apk/res-auto"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/value_8dp"
+        android:layout_marginTop="@dimen/value_16dp"
+        android:layout_marginEnd="@dimen/value_8dp"
+        android:layout_marginBottom="@dimen/value_16dp"
         android:background="@drawable/alcohol_law_backround"
         android:orientation="vertical"
-        android:layout_marginStart="@dimen/value_8dp"
-        android:layout_marginEnd="@dimen/value_8dp"
-        android:layout_marginTop="@dimen/value_16dp"
-        android:layout_marginBottom="@dimen/value_16dp"
         android:padding="@dimen/value_8dp">
 
         <ImageView
             android:id="@+id/marianne"
+            visible="@{model.isFrFlavor}"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:src="@drawable/ic_marrianne"
@@ -32,17 +33,18 @@
             android:id="@+id/title"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="@dimen/value_8dp"
             android:layout_marginStart="@dimen/value_8dp"
+            android:layout_marginEnd="@dimen/value_8dp"
             android:fontFamily="@font/opensans"
-            android:textStyle="bold"
             android:text="@string/alcohol_law_title"
             android:textSize="11sp"
+            android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@+id/marianne"
             app:layout_constraintTop_toTopOf="@id/marianne" />
 
         <TextView
+            visible="@{model.isFrFlavor}"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:fontFamily="@font/opensans"

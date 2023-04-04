@@ -428,12 +428,12 @@
     {
       "id": "tech_game_hub",
       "name": "Hub Jeux",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "tech_game_instant",
       "name": "Jeu du moment",
-      "isEnabled": true
+      "isEnabled": false
     },
 	{
   	  "id": "realm_customers",

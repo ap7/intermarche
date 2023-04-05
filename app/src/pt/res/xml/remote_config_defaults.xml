@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<defaultsMap>
+    <entry>
+        <key>parameters</key>
+        <value>
+            {
+            "add_to_cart_count": 2,
+            "cart_substitution_count": 3,
+            "redo_order_days_number": 7,
+            "cartFreeDeliveryThresholdDiff": 30
+            }
+        </value>
+    </entry>
+</defaultsMap>

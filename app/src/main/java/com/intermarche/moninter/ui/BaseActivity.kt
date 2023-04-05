@@ -235,6 +235,7 @@ abstract class BaseActivity(
     }
 
     open fun onUserShakePhone() {
+        if (!FeatureFlippingConfig.isUsabillaIdEnabled()) return
         if (dialog?.isShowing == true || usabillaFragment != null || !::rootView.isInitialized) {
             return
         }
@@ -610,11 +611,13 @@ abstract class BaseActivity(
 
     // TODO fix checkVersionApp
     override fun onResume() {
-        sensorManager.registerListener(
-            sensorListener,
-            sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER),
-            SensorManager.SENSOR_DELAY_NORMAL
-        )
+        if (FeatureFlippingConfig.isUsabillaIdEnabled()) {
+            sensorManager.registerListener(
+                sensorListener,
+                sensorManager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER),
+                SensorManager.SENSOR_DELAY_NORMAL
+            )
+        }
         super.onResume()
         sendScreenTag()
         LocalBroadcastManager.getInstance(this).registerReceiver(

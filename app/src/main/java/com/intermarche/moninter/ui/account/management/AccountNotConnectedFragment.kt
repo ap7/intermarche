@@ -75,16 +75,18 @@ class AccountNotConnectedFragment :
         super.onViewCreated(view, savedInstanceState)
         initViews()
         setHasOptionsMenu(true)
-        usabillaCta.doOnLayout {
-            it.apply {
-                rotation = 270.toFloat()
-                translationX = ((abs(width - height) / 2)).toFloat()
-                if (visibility != View.VISIBLE) {
-                    visibility = View.GONE
+        if (FeatureFlippingConfig.isUsabillaIdEnabled()) {
+            usabillaCta.doOnLayout {
+                it.apply {
+                    rotation = 270.toFloat()
+                    translationX = ((abs(width - height) / 2)).toFloat()
+                    if (visibility != View.VISIBLE) {
+                        visibility = View.GONE
+                    }
                 }
             }
+            addUsabillaVerticalCta()
         }
-        addUsabillaVerticalCta()
     }
 
     private fun addUsabillaVerticalCta() {

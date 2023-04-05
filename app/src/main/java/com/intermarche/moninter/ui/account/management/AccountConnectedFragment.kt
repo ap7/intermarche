@@ -25,6 +25,7 @@ import androidx.lifecycle.LifecycleOwner
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.USABILLA_FORM_ID_SES_SURVEY
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
@@ -198,9 +199,14 @@ class AccountConnectedFragment : BaseFragment() {
     }
 
     private fun bindUsabillaFabCta() {
-        (requireActivity() as? BaseActivity)?.let {
-            it.usabillaCta = UsabillaExtendedFabWrapper(usabillaCta)
-            it.loadUsabilla(USABILLA_FORM_ID_SES_SURVEY)
+        if (!FeatureFlippingConfig.isUsabillaIdEnabled()) {
+            usabillaCta.visibility = View.GONE
+        } else {
+            usabillaCta.visibility = View.VISIBLE
+            (requireActivity() as? BaseActivity)?.let {
+                it.usabillaCta = UsabillaExtendedFabWrapper(usabillaCta)
+                it.loadUsabilla(USABILLA_FORM_ID_SES_SURVEY)
+            }
         }
     }
 

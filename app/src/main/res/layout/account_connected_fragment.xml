@@ -31,5 +31,5 @@
         app:backgroundTint="@color/red"
         app:strokeColor="@color/white"
         app:strokeWidth="@dimen/value_1dp"
-        tools:visibility="visible" />
+        tools:visibility="gone" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

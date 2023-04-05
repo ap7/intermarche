@@ -492,13 +492,13 @@ private setupDefaultPTBuildConfig(variant) {
     variant.buildConfigField "String", "PAYMENT_ERROR_PATH", "\"/paiement/actionmobile/erreur\""
     variant.buildConfigField "String", "PAYMENT_TIMEOUT_PATH", "\"/paiement/actionmobile/timeout\""
 
-    variant.buildConfigField "String", "TOS_BASE_URL", "\"https://wsmcommerce.intermarche.com/Cgv/Pdv\""
+    variant.buildConfigField "String", "TOS_BASE_URL", "\"https://www.loja-online.intermarche.pt/stores/tos\""
     variant.buildConfigField "String", "TOS_MKP_URL", "\"https://www.intermarche.com/informations-legales/conditions-generales-marketplace\""
 
-    variant.buildConfigField "String", "LEGAL_MENTIONS_URL", "\"https://www.intermarche.com/informations-legales/mentions-legales\""
-    variant.buildConfigField "String", "RECALL_PRODUCTS_URL", "\"https://www.intermarche.com/rappel-produits\""
+    variant.buildConfigField "String", "LEGAL_MENTIONS_URL", "\"https://www.loja-online.intermarche.pt/legal-informations/legal-notices\""
+    variant.buildConfigField "String", "RECALL_PRODUCTS_URL", "\"https://www.loja-online.intermarche.pt/sign/magazine/recolha-de-produtos\""
 
-    variant.buildConfigField "String", "COOKIES_URL", "\"https://www.intermarche.com/informations-legales/politique-cookies\""
+    variant.buildConfigField "String", "COOKIES_URL", "\"https://www.loja-online.intermarche.pt/sign/magazine/politica-de-privacidade\""
     variant.buildConfigField "String", "PERSONAL_DATA_URL", "\"https://www.intermarche.com/informations-legales/donnees-personnelles-et-cookies\""
 
     variant.buildConfigField "String", "FEEDBACK_URL", "\"https://fr.surveymonkey.com/r\""

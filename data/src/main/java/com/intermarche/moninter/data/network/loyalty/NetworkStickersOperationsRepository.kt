@@ -1,8 +1,10 @@
 package com.intermarche.moninter.data.network.loyalty
 
 import com.intermarche.moninter.data.cache.Cache
+import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.createShareStickersRequest
 import com.intermarche.moninter.domain.stickers.StickersOperation
 import com.intermarche.moninter.domain.stickers.StickersOperationsRepository
+import io.reactivex.Completable
 import io.reactivex.Single
 
 class NetworkStickersOperationsRepository(
@@ -25,5 +27,21 @@ class NetworkStickersOperationsRepository(
                 cache.put(CACHE_KEY, data)
                 data
             }
+    }
+
+    override fun shareStickers(
+        operationCode: String,
+        senderCardNumber: String,
+        recipientCardNumber: String,
+        stickersQty: Int,
+        recipientOptIn: Boolean
+    ): Completable {
+        return loyaltyApi.shareStickers(
+            operationCode,
+            createShareStickersRequest(
+                senderCardNumber,
+                recipientCardNumber, stickersQty, recipientOptIn
+            )
+        )
     }
 }

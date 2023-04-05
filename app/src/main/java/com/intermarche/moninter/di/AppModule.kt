@@ -271,6 +271,7 @@ import com.intermarche.moninter.ui.search.SearchViewModelFactory
 import com.intermarche.moninter.ui.search.scanResult.ProductQuickViewViewModelFactory
 import com.intermarche.moninter.ui.search.scanResult.ScanNoResultViewModelFactory
 import com.intermarche.moninter.ui.splash.SplashViewModelFactory
+import com.intermarche.moninter.ui.stickers.ShareStickersViewModelFactoryBuilder
 import com.intermarche.moninter.ui.stickers.StickersViewModelFactoryBuilder
 import com.intermarche.moninter.ui.store.AndroidLocationProvider
 import com.intermarche.moninter.ui.store.AndroidLocationSource
@@ -1854,6 +1855,13 @@ class AppModule(private val application: Application) {
         stickersUseCase: StickersUseCase,
         tagManager: TagManager
     ) = StickersViewModelFactoryBuilder(isHighlightShownUseCase, stickersUseCase, tagManager)
+
+    @Provides
+    @Singleton
+    fun provideShareStickersViewModelFactory(
+        stickersUseCase: StickersUseCase,
+        tagManager: TagManager
+    ) = ShareStickersViewModelFactoryBuilder(stickersUseCase, tagManager)
 
     @Provides
     @Singleton

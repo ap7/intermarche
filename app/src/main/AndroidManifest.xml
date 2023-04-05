@@ -678,6 +678,13 @@
 
             android:theme="@style/AppTheme.NavigableActivity" />
         <activity
+            android:name=".ui.stickers.ShareStickersActivity"
+            android:label="@string/stickers_share_title"
+            android:parentActivityName=".ui.stickers.StickersActivity"
+            android:screenOrientation="sensorPortrait"
+
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".ui.account.consomieux.AccountConsoMieuxActivity"
             android:label="@string/account_item_score_title"
             android:screenOrientation="sensorPortrait"

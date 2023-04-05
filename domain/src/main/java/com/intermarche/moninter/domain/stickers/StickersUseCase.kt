@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.stickers
 
+import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.NoDataAvailableException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
@@ -14,6 +15,7 @@ import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.domain.remoteconfig.remotePilotPdv.GetRemotePilotPdvUseCase
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.functions.BiFunction
 import org.threeten.bp.LocalDate
@@ -48,6 +50,47 @@ class StickersUseCase(
     fun getOperations(): Single<List<StickersOperation>> = getOperations(false)
 
     fun refreshBalances(): Single<List<StickersOperation>> = getOperations(true)
+
+    fun shareStickers(
+        operation: StickersOperation,
+        recipientCardNumber: String,
+        stickersQty: Int,
+        recipientOptIn: Boolean
+    ): Completable {
+        val senderCardNumber = onlinePreferences.getAccount()?.loyaltyCard?.cardNumber
+            ?: return Completable.error(
+                IllegalStateException(
+                    "Loyalty identifiers should be present at this point !"
+                )
+            )
+
+        return stickersOperationsRepository.shareStickers(
+            operation.code,
+            senderCardNumber,
+            recipientCardNumber,
+            stickersQty,
+            recipientOptIn
+        )
+            .onErrorResumeNext {
+                Completable.error(
+                    if (it is BadRequestException) {
+                        when (it.code) {
+                            "RECIPIENT_CARD_UNKNOWN" -> RecipientCardUnknownException(
+                                recipientCardNumber
+                            )
+                            "RECIPIENT_CARD_INVALID" -> RecipientCardInvalidException(
+                                recipientCardNumber
+                            )
+                            "RECIPIENT_CARD_SENDER" -> RecipientCardIsSenderException()
+                            "STICKER_QTY_EXCEEDED" -> StickerQuantityExceededException()
+                            else -> it
+                        }
+                    } else {
+                        it
+                    }
+                )
+            }
+    }
 
     class RecipientCardUnknownException(val recipientCardNumber: String) : Exception()
     class RecipientCardInvalidException(val recipientCardNumber: String) : Exception()

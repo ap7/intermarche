@@ -2760,14 +2760,14 @@ en cours</string>
     <string name="scan_cta_error">Relancer le scan</string>
 
     <!-- Vignettes (stickers) -->
-    <string name="stickers_title">Mes vignettes</string>
+    <string name="stickers_title">Les opérations vignettes</string>
     <string name="stickers_menu_entry_manual">En savoir plus</string>
     <string name="stickers_menu_entry_onboarding">Comment ça marche</string>
     <string name="stickers_nocampaign_title">Il n’y a pas d’opération vignette en ce moment.</string>
 
     <string name="stickers_nocampaign_desc">Encore un peu de patience, nos opérations vignettes reviendront très bientôt avec des offres exceptionnelles !</string>
 
-    <string name="stickers_manual_title">Opération pilote</string>
+    <string name="stickers_manual_title">Les opérations vignettes</string>
     <string name="stickers_manual_title2">En savoir plus</string>
     <string name="stickers_manual_ok">@string/understood</string>
 
@@ -2780,10 +2780,28 @@ en cours</string>
     <string name="stickers_item_countdown_burn_one">Jour pour utiliser vos vignettes</string>
     <string name="stickers_item_action_details">En savoir plus sur l’opération</string>
     <string name="stickers_item_action_shop">Voir les produits partenaires</string>
+    <string name="stickers_item_action_share">Offrir mes vignettes</string>
     <string name="stickers_item_action_modalities">Voir les modalités de l’opération</string>
 
     <string name="stickers_item_share_no_stickers">Vous n’avez pas de vignettes ? Vous pouvez cumuler des vignettes grâce à vos achats !</string>
+    <string name="stickers_share_title">Offrir mes vignettes</string>
+    <string name="stickers_share_intro">Renseignez le numéro de carte de fidélité du bénéficiaire, puis indiquez le nombre de vignettes que vous souhaitez lui envoyer (dans la limite de votre solde).</string>
     <string name="stickers_share_fid_hint">Numéro de carte de fidélité</string>
+    <string name="stickers_share_quantity_hint">Nombre de vignettes</string>
+    <string name="stickers_share_consent_label">J’ai l’accord du bénéficiaire pour utiliser son numéro de carte de fidélité afin qu’Intermarché lui transfère mes vignettes.</string>
+    <string name="stickers_share_scan_recipient_card">Scanner la carte du bénéficiaire</string>
+    <string name="stickers_share_cta">Valider</string>
+    <string name="stickers_share_done">Vos vignettes vont faire un heureux ! Le transfert de %s vignettes vers le solde de votre bénéficiaire a bien été effectué.</string>
+    <string name="stickers_share_done_one">Vos vignettes vont faire un heureux ! Le transfert d’une vignette vers le solde de votre bénéficiaire a bien été effectué.</string>
+
+    <string name="stickers_share_error_send">Il y a eu un souci sur le transfert de vos vignettes.\nNous faisons le maximum pour y remédier. N’hésitez pas à réessayer un peu plus tard.</string>
+    <string name="stickers_share_error_card_format">Veuillez saisir les 19 chiffres de la carte de fidélité du bénéficiaire.</string>
+    <string name="stickers_share_error_card_unknown">La carte %s n’est pas valide.</string>
+    <string name="stickers_share_error_card_invalid">La carte %s n’est pas active. Veuillez demander au bénéficiaire de l’activer sur le site ou en magasin.</string>
+    <string name="stickers_share_error_card_recipient_is_sender">Le numéro de carte de fidélité saisi ne peut pas correspondre à celui de votre propre carte de fidélité.</string>
+    <string name="stickers_share_error_quantity_format">Le montant doit être un entier et ne pas dépasser 999.</string>
+    <string name="stickers_share_error_quantity_zero">Veuillez mettre un nombre de vignettes supérieur à 0.</string>
+    <string name="stickers_share_error_quantity_exceeded">Le nombre de vignettes que vous souhaitez partager est supérieur à celui de votre solde.</string>
 
     <string name="stickers_highlights_balance">Profitez-en ! Vous pouvez utiliser vos vignettes digitales dans votre magasin pour retirer votre produit à collectionner.</string>
     <string name="stickers_highlights_balance_nopilot">Où pouvez-vous en profiter ? Vous pouvez utiliser votre solde de vignettes uniquement dans un magasin qui propose les vignettes digitales. Le magasin auquel vous êtes actuellement rattaché ne propose pas encore ce service. Mais patience, c’est pour très bientôt.</string>

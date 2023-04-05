@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.stickers
 
 import android.content.SharedPreferences
+import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.NoDataAvailableException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
@@ -10,6 +11,10 @@ import com.intermarche.moninter.domain.remoteconfig.Banner
 import com.intermarche.moninter.domain.remoteconfig.Banner.Type.FID_STICKERS
 import com.intermarche.moninter.domain.remoteconfig.RemoteBannersRepository
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
+import com.intermarche.moninter.domain.stickers.StickersUseCase.RecipientCardInvalidException
+import com.intermarche.moninter.domain.stickers.StickersUseCase.RecipientCardIsSenderException
+import com.intermarche.moninter.domain.stickers.StickersUseCase.RecipientCardUnknownException
+import com.intermarche.moninter.domain.stickers.StickersUseCase.StickerQuantityExceededException
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -19,6 +24,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.mock
+import io.reactivex.Completable
 import io.reactivex.Single
 import org.junit.Before
 import org.junit.Test
@@ -269,6 +275,142 @@ class StickersUseCaseTest {
             it.size == 1 &&
                 it[0].balance == 12
         }
+    }
+
+    @Test
+    fun should_share_stickers_ok() {
+        // Given
+        val operation = Data.stickersOperation.copy(code = "OP1")
+        val senderCardNumber = "1234567890123456789"
+        val recipientCardNumber = "9876543210987654321"
+        val stickersQty = 2
+        val recipientOptIn = true
+        given(
+            stickersOperationsRepository.shareStickers(
+                eq("OP1"),
+                eq(senderCardNumber),
+                eq(recipientCardNumber),
+                eq(stickersQty),
+                eq(recipientOptIn)
+            )
+        )
+            .willReturn(Completable.complete())
+
+        given(onlinePreferences.getAccount()).willReturn(
+            com.intermarche.moninter.domain.account.accountFixture.copy(
+                loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard.copy(
+                    cardNumber = senderCardNumber
+                )
+            )
+        )
+
+        // When
+        val res = useCase.shareStickers(operation, recipientCardNumber, stickersQty, recipientOptIn)
+            .test()
+
+        // Then
+        res.assertComplete()
+    }
+
+    @Test
+    fun should_parse_share_stickers_errors() {
+        // Given
+        val operation = Data.stickersOperation.copy(code = "OP1")
+        val senderCardNumber = "1234567890123456789"
+        val recipientCardNumber = "9876543210987654321"
+        val stickersQty = 2
+        val recipientOptIn = true
+
+        given(onlinePreferences.getAccount()).willReturn(
+            com.intermarche.moninter.domain.account.accountFixture.copy(
+                loyaltyCard = com.intermarche.moninter.domain.account.Data.loyaltyCard
+            )
+        )
+
+        // Given
+        given(stickersOperationsRepository.shareStickers(any(), any(), any(), any(), any()))
+            .willReturn(
+                Completable.error(
+                    BadRequestException(
+                        null,
+                        Throwable(),
+                        "",
+                        "RECIPIENT_CARD_UNKNOWN"
+                    )
+                )
+            )
+
+        // When
+        val res = useCase.shareStickers(operation, recipientCardNumber, stickersQty, recipientOptIn)
+            .test()
+
+        // Then
+        res.assertError(RecipientCardUnknownException::class.java)
+        res.assertError { (it as RecipientCardUnknownException).recipientCardNumber == recipientCardNumber }
+
+        // Given
+        given(stickersOperationsRepository.shareStickers(any(), any(), any(), any(), any()))
+            .willReturn(
+                Completable.error(
+                    BadRequestException(
+                        null,
+                        Throwable(),
+                        "",
+                        "RECIPIENT_CARD_INVALID"
+                    )
+                )
+            )
+
+        // When
+        val res2 =
+            useCase.shareStickers(operation, recipientCardNumber, stickersQty, recipientOptIn)
+                .test()
+
+        // Then
+        res2.assertError(RecipientCardInvalidException::class.java)
+        res2.assertError { (it as RecipientCardInvalidException).recipientCardNumber == recipientCardNumber }
+
+        // Given
+        given(stickersOperationsRepository.shareStickers(any(), any(), any(), any(), any()))
+            .willReturn(
+                Completable.error(
+                    BadRequestException(
+                        null,
+                        Throwable(),
+                        "",
+                        "STICKER_QTY_EXCEEDED"
+                    )
+                )
+            )
+
+        // When
+        val res3 =
+            useCase.shareStickers(operation, recipientCardNumber, stickersQty, recipientOptIn)
+                .test()
+
+        // Then
+        res3.assertError(StickerQuantityExceededException::class.java)
+
+        // Given
+        given(stickersOperationsRepository.shareStickers(any(), any(), any(), any(), any()))
+            .willReturn(
+                Completable.error(
+                    BadRequestException(
+                        null,
+                        Throwable(),
+                        "",
+                        "RECIPIENT_CARD_SENDER"
+                    )
+                )
+            )
+
+        // When
+        val res4 =
+            useCase.shareStickers(operation, recipientCardNumber, stickersQty, recipientOptIn)
+                .test()
+
+        // Then
+        res4.assertError(RecipientCardIsSenderException::class.java)
     }
 
     @Test

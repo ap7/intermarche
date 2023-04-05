@@ -200,6 +200,21 @@
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/stickers_link_height"
                 android:background="?attr/selectableItemBackground"
+                android:drawableStart="@drawable/ic_gift_16dp"
+                android:drawablePadding="@dimen/value_16dp"
+                android:gravity="center_vertical"
+                android:onClick="@{model::onClickShare}"
+                android:paddingLeft="@dimen/value_16dp"
+                visible='@{model.digital}'
+                android:paddingRight="@dimen/value_16dp"
+                android:text="@string/stickers_item_action_share"
+                android:textColor="@{model.isShareActive ? @color/default_text_color : @color/grey400}" />
+
+            <TextView
+                style="?attr/textAppearanceBodyMedium"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/stickers_link_height"
+                android:background="?attr/selectableItemBackground"
                 android:drawableStart="@drawable/ic_external_link"
                 android:drawablePadding="@dimen/value_16dp"
                 android:gravity="center_vertical"

@@ -34,7 +34,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
 import com.intermarche.moninter.ui.account.loyalty.SimpleBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
-import com.intermarche.moninter.ui.account.management.AccountConnectedFragmentNew
+import com.intermarche.moninter.ui.account.management.AccountConnectedFragment
 import com.intermarche.moninter.ui.account.management.AccountCredentialsSuccessActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.AccountNotConnectedFragment
@@ -161,7 +161,7 @@ import com.intermarche.moninter.ui.store.shop.defaultList.ShopProductDefaultList
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopCategoryFragment
 import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogFragment
-import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityV2
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.storeLocator.address.search.StoreLocatorSearchAddressFragment
 import com.intermarche.moninter.ui.store.storeLocator.map.StoresMapFragment
 import com.intermarche.moninter.ui.store.storeLocator.storesList.StoresListFragment
@@ -196,7 +196,7 @@ interface AppComponent {
     fun inject(activity: BuildTypeActivity)
     fun inject(activity: BaseAppLauncherActivity)
     fun inject(activity: StoreDetailActivity)
-    fun inject(activity: StoreLocatorActivityV2)
+    fun inject(activity: StoreLocatorActivity)
     fun inject(fragment: StoreLocatorSearchAddressFragment)
     fun inject(fragment: StoresListFragment)
     fun inject(fragment: StoresMapFragment)
@@ -262,7 +262,7 @@ interface AppComponent {
     fun inject(substitutionActivity: SubstitutionActivity)
     fun inject(linkDispatcherActivity: LinkDispatcherActivity)
     fun inject(activity: AccountCompletionActivity)
-    fun inject(fragment: AccountConnectedFragmentNew)
+    fun inject(fragment: AccountConnectedFragment)
     fun inject(activity: AccountDiscountsActivityLegacy)
     fun inject(fragment: AccountDiscountsMainFragment)
     fun inject(fragment: AccountCouponsFragment)

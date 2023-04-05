@@ -31,7 +31,7 @@ import kotlinx.coroutines.launch
 import proguard.annotation.Keep
 import timber.log.Timber
 
-class StoreLocatorActivityV2 :
+class StoreLocatorActivity :
     BaseActivity(layoutId = R.layout.store_locator_flow_activity),
     PrivateStorePasswordDialogFragment.Callbacks,
     SocialAccountSignoutDelegate by SocialAccountSignoutDelegateImpl() {
@@ -49,7 +49,7 @@ class StoreLocatorActivityV2 :
 
     private val backPressedCallback = object : OnBackPressedCallback(true) {
         override fun handleOnBackPressed() {
-            handleSocialAccountSignOutPopup(this@StoreLocatorActivityV2, true)
+            handleSocialAccountSignOutPopup(this@StoreLocatorActivity, true)
         }
     }
 

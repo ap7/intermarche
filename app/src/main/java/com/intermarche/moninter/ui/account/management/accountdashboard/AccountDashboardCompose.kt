@@ -48,11 +48,11 @@ import androidx.lifecycle.LiveData
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel
-import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardActions
-import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardEntry
-import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.DashBoardEntryState
-import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.DashBoardHeaderAccountDisplay
+import com.intermarche.moninter.ui.account.management.AccountConnectedViewModel
+import com.intermarche.moninter.ui.account.management.AccountConnectedViewModel.AccountDashboardActions
+import com.intermarche.moninter.ui.account.management.AccountConnectedViewModel.AccountDashboardEntry
+import com.intermarche.moninter.ui.account.management.AccountConnectedViewModel.DashBoardEntryState
+import com.intermarche.moninter.ui.account.management.AccountConnectedViewModel.DashBoardHeaderAccountDisplay
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
@@ -83,7 +83,7 @@ fun AccountDashboardCompose(
     showGames: Boolean,
     consoMieuxData: Pair<Boolean, LiveData<DashBoardEntryState>>,
     actionListener: (AccountDashboardActions) -> Unit,
-    dashBoardEntryTextItemsState: StateFlow<List<AccountConnectedNewViewModel.DashBoardEntryTextItem>>
+    dashBoardEntryTextItemsState: StateFlow<List<AccountConnectedViewModel.DashBoardEntryTextItem>>
 ) {
     MonInterTheme {
         val headerStateObserver = accountHeaderState.collectAsState()

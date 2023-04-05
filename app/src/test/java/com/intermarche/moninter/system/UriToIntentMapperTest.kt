@@ -43,7 +43,7 @@ import com.intermarche.moninter.ui.store.Data
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.details.StoreDetailActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
-import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityV2
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivity
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.checkIsUrl
@@ -292,7 +292,7 @@ class UriToIntentMapperTest {
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(storeLocatorLink))
                     .getOrNull()!!.component!!.className
-            ).isEqualTo(StoreLocatorActivityV2::class.java.canonicalName)
+            ).isEqualTo(StoreLocatorActivity::class.java.canonicalName)
         }
     }
 

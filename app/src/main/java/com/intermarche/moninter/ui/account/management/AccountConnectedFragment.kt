@@ -36,7 +36,7 @@ import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFormActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
-import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModel.AccountDashboardActions
+import com.intermarche.moninter.ui.account.management.AccountConnectedViewModel.AccountDashboardActions
 import com.intermarche.moninter.ui.account.management.accountdashboard.AccountDashboardCompose
 import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivity
 import com.intermarche.moninter.ui.account.management.deletion.AccountDeletionActivity
@@ -54,10 +54,10 @@ import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.browser.BrowserSelector
 import timber.log.Timber
 
-class AccountConnectedFragmentNew : BaseFragment() {
+class AccountConnectedFragment : BaseFragment() {
 
     companion object {
-        fun newInstance() = AccountConnectedFragmentNew()
+        fun newInstance() = AccountConnectedFragment()
     }
 
     private val usabillaCta by bindView<ExtendedFloatingActionButton>(R.id.fab_usabilla_button)
@@ -72,8 +72,8 @@ class AccountConnectedFragmentNew : BaseFragment() {
     }
 
     @Inject
-    lateinit var viewModelFactory: AccountConnectedNewViewModelFactory
-    private val viewModel by viewModels<AccountConnectedNewViewModel> { viewModelFactory }
+    lateinit var viewModelFactory: AccountConnectedViewModelFactory
+    private val viewModel by viewModels<AccountConnectedViewModel> { viewModelFactory }
 
     @Inject
     lateinit var authConfig: AppAuthConfiguration
@@ -163,7 +163,7 @@ class AccountConnectedFragmentNew : BaseFragment() {
         savedInstanceState: Bundle?
     ): View {
         lifecycle.addObserver(viewModel)
-        return inflater.inflate(R.layout.account_connected_new_fragment, container, false).also {
+        return inflater.inflate(R.layout.account_connected_fragment, container, false).also {
             it.findViewById<ComposeView>(R.id.compose_content).setContent {
                 AccountDashboardCompose(
                     accountHeaderState = viewModel.accountHeaderState,

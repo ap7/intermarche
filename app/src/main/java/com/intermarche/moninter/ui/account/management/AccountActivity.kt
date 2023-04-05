@@ -229,7 +229,7 @@ class AccountActivity :
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menuInflater.inflate(R.menu.account_menu_new, menu)
+        menuInflater.inflate(R.menu.account_menu, menu)
         return super.onCreateOptionsMenu(menu)
     }
 
@@ -306,7 +306,7 @@ class AccountActivity :
         supportFragmentManager.beginTransaction()
             .replace(
                 R.id.fragment_placeholder,
-                AccountConnectedFragmentNew.newInstance(),
+                AccountConnectedFragment.newInstance(),
                 TAG_FRAGMENT_CONNECTED
             )
             .commit()

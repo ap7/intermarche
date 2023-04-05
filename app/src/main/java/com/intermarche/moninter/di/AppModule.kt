@@ -182,7 +182,6 @@ import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailViewModelF
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFactory
 import com.intermarche.moninter.ui.account.games.GamesHubViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardViewModelFactory
-import com.intermarche.moninter.ui.account.management.AccountConnectedNewViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountConnectedViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountViewModelFactory
@@ -611,11 +610,6 @@ class AppModule(private val application: Application) {
             tagManager = tagManager
         )
     }
-
-    @Provides
-    @Singleton
-    fun provideAccountConnectedViewModelFactory(userProfile: UserProfile, tagManager: TagManager) =
-        AccountConnectedViewModelFactory(userProfile, tagManager)
 
     @Provides
     @Singleton
@@ -1958,7 +1952,7 @@ class AppModule(private val application: Application) {
         AccountInfoViewModelFactory(accountWalletUseCase)
 
     @Provides
-    fun provideAccountConnectedNewViewModelFactory(
+    fun provideAccountConnectedViewModelFactory(
         itmOrdersUseCase: ItmOrdersUseCase,
         advantagesUseCase: AccountAdvantagesUseCase,
         savingsUseCase: SavingsUseCase,
@@ -1966,7 +1960,7 @@ class AppModule(private val application: Application) {
         luckyCartUseCase: LuckyCartUseCase,
         signOutUseCase: SignOutUseCase,
         tagManager: TagManager
-    ) = AccountConnectedNewViewModelFactory(
+    ) = AccountConnectedViewModelFactory(
         itmOrdersUseCase = itmOrdersUseCase,
         advantagesUseCase = advantagesUseCase,
         savingsUseCase = savingsUseCase,

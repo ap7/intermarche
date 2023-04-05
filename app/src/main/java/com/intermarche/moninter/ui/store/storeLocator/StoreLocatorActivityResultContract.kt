@@ -20,7 +20,7 @@ class StoreLocatorActivityResultContract :
         context: Context,
         input: StoreLocatorLauncherParams
     ): Intent {
-        return context.intentFor<StoreLocatorActivityV2>().apply {
+        return context.intentFor<StoreLocatorActivity>().apply {
             putExtra(EXTRA_STORE_TYPE, input.storeType)
             putExtra(EXTRA_STORE_LOC_FLOW_TYPE, input.flowType)
         }

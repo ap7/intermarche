@@ -22,7 +22,7 @@
                 android:value="androidx.startup" />
         </provider>
         <activity
-            android:name=".ui.store.storeLocator.StoreLocatorActivityV2"
+            android:name=".ui.store.storeLocator.StoreLocatorActivity"
             android:exported="false"
             android:screenOrientation="sensorPortrait"
             android:windowSoftInputMode="adjustResize" />

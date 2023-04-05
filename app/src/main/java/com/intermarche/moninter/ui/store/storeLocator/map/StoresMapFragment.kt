@@ -20,7 +20,7 @@ import com.intermarche.moninter.ui.store.details.StoreDetailsActivityResultContr
 import com.intermarche.moninter.ui.store.details.StoreDetailsLauncherParams
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegate
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegateImpl
-import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityV2
+import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.storeLocator.StoreSearchDelegateFactoryProvider
 import com.intermarche.moninter.ui.store.storeLocator.map.StoresMapFragmentDirections.Companion.goToAddressSearch
 import com.intermarche.moninter.ui.store.storeLocator.map.StoresMapFragmentDirections.Companion.goToSearchResult
@@ -84,7 +84,7 @@ class StoresMapFragment :
                 tagManager.tagInteractionOnStoreCellPosition(
                     it.uiStore.indexInList
                 )
-                (requireActivity() as StoreLocatorActivityV2).saveChosenStore(
+                (requireActivity() as StoreLocatorActivity).saveChosenStore(
                     it.uiStore.store,
                     false
                 )

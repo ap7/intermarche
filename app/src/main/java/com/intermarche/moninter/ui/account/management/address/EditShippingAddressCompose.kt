@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.relocation.BringIntoViewRequester
-import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -21,11 +19,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.onFocusEvent
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
@@ -50,9 +46,7 @@ import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.utils.ItmSnackbarHost
 import com.intermarche.moninter.ui.utils.SnackBarComposeDataHolder
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3Api::class)
 @SuppressLint("UnusedMaterialScaffoldPaddingParameter")
@@ -78,9 +72,6 @@ fun EditShippingAddressCompose(
     onDelete: () -> Unit,
     addressFreeEntryViewModel: AddressFreeEntryViewModel
 ) {
-    val scope = rememberCoroutineScope()
-    val bringCommentIntoViewRequester = remember { BringIntoViewRequester() }
-
     state.apply {
         if (suggestions != null) {
             SearchScreen(
@@ -176,8 +167,7 @@ fun EditShippingAddressCompose(
                         digiCode = digiCode,
                         onSelectHasElevator = onSelectHasElevator,
                         onSelectFloorOption = onSelectFloorOption,
-                        onChangeDigiCode = onChangeDigiCode,
-                        scope = scope
+                        onChangeDigiCode = onChangeDigiCode
                     )
                 }
 
@@ -191,12 +181,6 @@ fun EditShippingAddressCompose(
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .bringIntoViewRequester(bringCommentIntoViewRequester)
-                        .onFocusEvent {
-                            if (it.isFocused) scope.launch {
-                                bringCommentIntoViewRequester.bringIntoView()
-                            }
-                        }
                 )
 
                 if (!isActiveAddress) {
@@ -381,11 +365,8 @@ private fun FlatFields(
     digiCode: String?,
     onSelectHasElevator: (Boolean) -> Unit,
     onSelectFloorOption: (Floor?) -> Unit,
-    onChangeDigiCode: (String) -> Unit,
-    scope: CoroutineScope
+    onChangeDigiCode: (String) -> Unit
 ) {
-    val bringDigiCodeIntoViewRequester = remember { BringIntoViewRequester() }
-
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -402,7 +383,6 @@ private fun FlatFields(
         horizontalArrangement = spacedBy(16.dp),
         modifier = Modifier
             .fillMaxWidth()
-            .bringIntoViewRequester(bringDigiCodeIntoViewRequester)
     ) {
         ItmDropdownOutlinedField(
             options = floorOptions,
@@ -422,11 +402,6 @@ private fun FlatFields(
             singleLine = true,
             modifier = Modifier
                 .weight(1f)
-                .onFocusEvent {
-                    if (it.isFocused) scope.launch {
-                        bringDigiCodeIntoViewRequester.bringIntoView()
-                    }
-                }
         )
     }
 }

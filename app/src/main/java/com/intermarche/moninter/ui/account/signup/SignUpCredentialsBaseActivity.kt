@@ -134,7 +134,7 @@ abstract class SignUpCredentialsBaseActivity :
 
     private fun initConnectWithGoogleSection() {
         findViewById<ComposeView>(R.id.signup_create_account_with_google_compose_section).apply {
-            if (FeatureFlippingConfig.isSocialLoginEnabled()) {
+            if (FeatureFlippingConfig.isSocialLoginGoogleEnabled()) {
                 setContent {
                     SignUpCredentialsScreenCompose {
                         tagManager.tagInteractionSignUpWithProvider(

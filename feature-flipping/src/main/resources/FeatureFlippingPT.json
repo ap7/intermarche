@@ -355,9 +355,9 @@
       "isEnabled": false
     },
     {
-      "id": "social_login",
-      "name": "Social Login",
-      "description": "Affichage du bouton création de compte avec google et écran intermédiaire",
+      "id": "social_login_google",
+      "name": "Social Login avec google",
+      "description": "active la connexion avec google",
       "isEnabled": false
     },
     {

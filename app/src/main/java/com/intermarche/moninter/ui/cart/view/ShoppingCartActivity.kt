@@ -189,7 +189,7 @@ class ShoppingCartActivity :
             ShoppingCartViewModel.SingleEvent.GoToFavourite ->
                 goTo(FavouriteActivity.createIntent(this@ShoppingCartActivity))
             ShoppingCartViewModel.SingleEvent.GoToAuthentication ->
-                if (FeatureFlippingConfig.isSocialLoginEnabled()) {
+                if (FeatureFlippingConfig.isSocialLoginGoogleEnabled()) {
                     offlineScreenActivityResultLauncher.launch(
                         OfflineScreenActivity.createIntent(this)
                     )

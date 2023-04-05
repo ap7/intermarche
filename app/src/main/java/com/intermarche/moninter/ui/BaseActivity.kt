@@ -974,7 +974,7 @@ abstract class BaseActivity(
     }
 
     fun requestAuthentication(intent: Intent? = null) {
-        if (FeatureFlippingConfig.isSocialLoginEnabled()) {
+        if (FeatureFlippingConfig.isSocialLoginGoogleEnabled()) {
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
                 when (it.resultCode) {
                     RESULT_OK -> {

@@ -97,7 +97,7 @@ class AccountNotConnectedFragment :
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
         inflater.inflate(R.menu.account_not_connected_menu, menu)
         menu.findItem(AccountActivity.MoreMenuItems.SAV.itemId)?.isVisible =
-            FeatureFlippingConfig.isSocialLoginEnabled() &&
+            FeatureFlippingConfig.isSocialLoginGoogleEnabled() &&
             FeatureFlippingConfig.isGlobalHelpCenterEnabled()
         return super.onCreateOptionsMenu(menu, inflater)
     }
@@ -124,7 +124,7 @@ class AccountNotConnectedFragment :
     // ================================================
 
     private fun initViews() {
-        if (FeatureFlippingConfig.isSocialLoginEnabled()) {
+        if (FeatureFlippingConfig.isSocialLoginGoogleEnabled()) {
             composeContainer.show()
             legacyContainer.go()
             composeContainer.setContent {

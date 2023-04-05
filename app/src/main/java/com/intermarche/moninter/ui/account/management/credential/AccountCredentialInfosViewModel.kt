@@ -41,7 +41,7 @@ class AccountCredentialInfosViewModel(
     private fun generateContent() {
         viewModelScope.launch(backgroundDispatcher) {
             val email = userProfile.getAccount()?.email ?: ""
-            if (FeatureFlippingConfig.isSocialLoginEnabled()) {
+            if (FeatureFlippingConfig.isSocialLoginGoogleEnabled()) {
                 accountIdentityUseCases.verifyPasswordUpdatable()
                     .onSuccess {
                         updateState(email, true)

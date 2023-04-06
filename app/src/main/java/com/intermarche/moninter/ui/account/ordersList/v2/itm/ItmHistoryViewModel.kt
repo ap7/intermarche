@@ -10,7 +10,6 @@ import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.isActive
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.AppVariantConfig
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.management.OrdersRedirectionType
@@ -55,8 +54,7 @@ class OrdersHistoryViewModel(
         _ordersHistory.update {
             it.copy(
                 mkpEnabled = AppVariantConfig.isMkpEnabled,
-                ticketEnabled = FeatureFlippingConfig.isOrdersTicketsEnabled() &&
-                    !itmOrdersUseCase.isUserProfessional()
+                ticketEnabled = !itmOrdersUseCase.isUserProfessional()
             )
         }
     }
@@ -199,8 +197,7 @@ class OrdersHistoryViewModel(
         mkpEnabled: Boolean = AppVariantConfig.isMkpEnabled
     ) {
         viewModelScope.launch(backgroundDispatcher) {
-            val ticketEnabled = FeatureFlippingConfig.isOrdersTicketsEnabled() &&
-                !itmOrdersUseCase.isUserProfessional()
+            val ticketEnabled = !itmOrdersUseCase.isUserProfessional()
             val index = when (redirection) {
                 OrdersRedirectionType.RECEIPTS -> if (ticketEnabled) 1 else 0
                 OrdersRedirectionType.MKP -> if (mkpEnabled) if (ticketEnabled) 2 else 1 else 0

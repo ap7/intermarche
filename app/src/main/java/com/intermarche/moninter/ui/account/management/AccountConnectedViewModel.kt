@@ -113,9 +113,7 @@ class AccountConnectedViewModel(
                 )
             }
             .subscribe({
-                val entryType = if (!itmOrdersUseCase.isUserProfessional() &&
-                    FeatureFlippingConfig.isOrdersTicketsEnabled()
-                ) {
+                val entryType = if (!itmOrdersUseCase.isUserProfessional()) {
                     AccountDashboardEntry.ORDERS_TICKETS
                 } else {
                     AccountDashboardEntry.ORDERS_NO_TICKETS

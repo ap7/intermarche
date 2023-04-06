@@ -10,7 +10,6 @@ import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.management.OrdersRedirectionType
@@ -33,7 +32,6 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.mockito.ArgumentMatchers
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
 import org.mockito.Mockito
@@ -71,12 +69,6 @@ class ItmHistoryViewModelTest {
     fun should_create_uistate_for_regular_order() {
         // Given
         viewModel = OrdersHistoryViewModel(useCase, testDispatcher)
-        given(
-            sharedPreferences.getBoolean(
-                ArgumentMatchers.eq(FeatureFlippingConfig.getOrdersTicketsId()),
-                any()
-            )
-        ).willReturn(true)
         given(useCase.isUserProfessional()).willReturn(false)
 
         // When
@@ -95,12 +87,6 @@ class ItmHistoryViewModelTest {
     fun should_create_two_sections_for_orders() {
         // Given
         viewModel = OrdersHistoryViewModel(useCase, testDispatcher)
-        given(
-            sharedPreferences.getBoolean(
-                ArgumentMatchers.eq(FeatureFlippingConfig.getOrdersTicketsId()),
-                any()
-            )
-        ).willReturn(true)
         given(useCase.isUserProfessional()).willReturn(false)
 
         // When
@@ -126,12 +112,6 @@ class ItmHistoryViewModelTest {
     fun should_create_ongoing_sections_for_orders() {
         // Given
         viewModel = OrdersHistoryViewModel(useCase, testDispatcher)
-        given(
-            sharedPreferences.getBoolean(
-                ArgumentMatchers.eq(FeatureFlippingConfig.getOrdersTicketsId()),
-                any()
-            )
-        ).willReturn(true)
         given(useCase.isUserProfessional()).willReturn(false)
 
         // When
@@ -155,12 +135,6 @@ class ItmHistoryViewModelTest {
     fun should_create_history_sections_for_orders() {
         // Given
         viewModel = OrdersHistoryViewModel(useCase, testDispatcher)
-        given(
-            sharedPreferences.getBoolean(
-                ArgumentMatchers.eq(FeatureFlippingConfig.getOrdersTicketsId()),
-                any()
-            )
-        ).willReturn(true)
         given(useCase.isUserProfessional()).willReturn(false)
 
         // When
@@ -185,12 +159,6 @@ class ItmHistoryViewModelTest {
     fun should_change_temporality_to_semester() {
         // Given
         viewModel = OrdersHistoryViewModel(useCase, testDispatcher)
-        given(
-            sharedPreferences.getBoolean(
-                ArgumentMatchers.eq(FeatureFlippingConfig.getOrdersTicketsId()),
-                any()
-            )
-        ).willReturn(true)
         given(useCase.isUserProfessional()).willReturn(false)
 
         // When
@@ -205,12 +173,6 @@ class ItmHistoryViewModelTest {
     fun should_change_temporality_to_year() {
         // Given
         viewModel = OrdersHistoryViewModel(useCase, testDispatcher)
-        given(
-            sharedPreferences.getBoolean(
-                ArgumentMatchers.eq(FeatureFlippingConfig.getOrdersTicketsId()),
-                any()
-            )
-        ).willReturn(true)
         given(useCase.isUserProfessional()).willReturn(false)
 
         // When
@@ -226,12 +188,6 @@ class ItmHistoryViewModelTest {
     fun should_not_change_temporality_for_same_time() {
         // Given
         viewModel = OrdersHistoryViewModel(useCase, testDispatcher)
-        given(
-            sharedPreferences.getBoolean(
-                ArgumentMatchers.eq(FeatureFlippingConfig.getOrdersTicketsId()),
-                any()
-            )
-        ).willReturn(true)
         given(useCase.isUserProfessional()).willReturn(false)
 
         // When
@@ -247,12 +203,6 @@ class ItmHistoryViewModelTest {
     fun should_redirect_to_mkp_with_receipt_on() {
         // Given
         viewModel = OrdersHistoryViewModel(useCase, testDispatcher)
-        given(
-            sharedPreferences.getBoolean(
-                ArgumentMatchers.eq(FeatureFlippingConfig.getOrdersTicketsId()),
-                any()
-            )
-        ).willReturn(true)
         given(useCase.isUserProfessional()).willReturn(false)
 
         // When
@@ -266,13 +216,7 @@ class ItmHistoryViewModelTest {
     fun should_redirect_to_mkp_with_receipt_off() {
         // Given
         viewModel = OrdersHistoryViewModel(useCase, testDispatcher)
-        given(
-            sharedPreferences.getBoolean(
-                ArgumentMatchers.eq(FeatureFlippingConfig.getOrdersTicketsId()),
-                any()
-            )
-        ).willReturn(false)
-        given(useCase.isUserProfessional()).willReturn(false)
+        given(useCase.isUserProfessional()).willReturn(true)
 
         // When
         viewModel.updateStartingPage(OrdersRedirectionType.MKP, true)
@@ -285,12 +229,6 @@ class ItmHistoryViewModelTest {
     fun should_redirect_to_mkp_for_pro() {
         // Given
         viewModel = OrdersHistoryViewModel(useCase, testDispatcher)
-        given(
-            sharedPreferences.getBoolean(
-                ArgumentMatchers.eq(FeatureFlippingConfig.getOrdersTicketsId()),
-                any()
-            )
-        ).willReturn(true)
         given(useCase.isUserProfessional()).willReturn(true)
 
         // When
@@ -304,12 +242,6 @@ class ItmHistoryViewModelTest {
     fun should_redirect_to_tickets_ff_on() {
         // Given
         viewModel = OrdersHistoryViewModel(useCase, testDispatcher)
-        given(
-            sharedPreferences.getBoolean(
-                ArgumentMatchers.eq(FeatureFlippingConfig.getOrdersTicketsId()),
-                any()
-            )
-        ).willReturn(true)
         given(useCase.isUserProfessional()).willReturn(false)
 
         // When
@@ -323,13 +255,7 @@ class ItmHistoryViewModelTest {
     fun should_not_redirect_when_tickets_ff_off() {
         // Given
         viewModel = OrdersHistoryViewModel(useCase, testDispatcher)
-        given(
-            sharedPreferences.getBoolean(
-                ArgumentMatchers.eq(FeatureFlippingConfig.getOrdersTicketsId()),
-                any()
-            )
-        ).willReturn(false)
-        given(useCase.isUserProfessional()).willReturn(false)
+        given(useCase.isUserProfessional()).willReturn(true)
 
         // When
         viewModel.updateStartingPage(OrdersRedirectionType.RECEIPTS)
@@ -342,12 +268,6 @@ class ItmHistoryViewModelTest {
     fun should_not_redirect_when_orders() {
         // Given
         viewModel = OrdersHistoryViewModel(useCase, testDispatcher)
-        given(
-            sharedPreferences.getBoolean(
-                ArgumentMatchers.eq(FeatureFlippingConfig.getOrdersTicketsId()),
-                any()
-            )
-        ).willReturn(true)
         given(useCase.isUserProfessional()).willReturn(false)
 
         // When
@@ -361,12 +281,6 @@ class ItmHistoryViewModelTest {
     fun should_empty_state_month() {
         // Given
         viewModel = OrdersHistoryViewModel(useCase, testDispatcher)
-        given(
-            sharedPreferences.getBoolean(
-                ArgumentMatchers.eq(FeatureFlippingConfig.getOrdersTicketsId()),
-                any()
-            )
-        ).willReturn(true)
         given(useCase.isUserProfessional()).willReturn(false)
 
         // When
@@ -389,12 +303,6 @@ class ItmHistoryViewModelTest {
     fun should_empty_state_year() {
         // Given
         viewModel = OrdersHistoryViewModel(useCase, testDispatcher)
-        given(
-            sharedPreferences.getBoolean(
-                ArgumentMatchers.eq(FeatureFlippingConfig.getOrdersTicketsId()),
-                any()
-            )
-        ).willReturn(true)
         given(useCase.isUserProfessional()).willReturn(false)
 
         // When
@@ -417,12 +325,6 @@ class ItmHistoryViewModelTest {
     fun should_display_one_section() {
         // Given
         viewModel = OrdersHistoryViewModel(useCase, testDispatcher)
-        given(
-            sharedPreferences.getBoolean(
-                ArgumentMatchers.eq(FeatureFlippingConfig.getOrdersTicketsId()),
-                any()
-            )
-        ).willReturn(true)
         given(useCase.isUserProfessional()).willReturn(false)
 
         // When
@@ -444,12 +346,6 @@ class ItmHistoryViewModelTest {
     fun should_get_error_status_for_denied_and_contact_store() {
         // Given
         viewModel = OrdersHistoryViewModel(useCase, testDispatcher)
-        given(
-            sharedPreferences.getBoolean(
-                ArgumentMatchers.eq(FeatureFlippingConfig.getOrdersTicketsId()),
-                any()
-            )
-        ).willReturn(true)
         given(useCase.isUserProfessional()).willReturn(false)
 
         // When
@@ -466,12 +362,6 @@ class ItmHistoryViewModelTest {
     fun should_get_warning_status_for_prep_deliv_confirmed() {
         // Given
         viewModel = OrdersHistoryViewModel(useCase, testDispatcher)
-        given(
-            sharedPreferences.getBoolean(
-                ArgumentMatchers.eq(FeatureFlippingConfig.getOrdersTicketsId()),
-                any()
-            )
-        ).willReturn(true)
         given(useCase.isUserProfessional()).willReturn(false)
 
         // When
@@ -492,12 +382,6 @@ class ItmHistoryViewModelTest {
     fun should_get_disabled_status_for_canceled() {
         // Given
         viewModel = OrdersHistoryViewModel(useCase, testDispatcher)
-        given(
-            sharedPreferences.getBoolean(
-                ArgumentMatchers.eq(FeatureFlippingConfig.getOrdersTicketsId()),
-                any()
-            )
-        ).willReturn(true)
         given(useCase.isUserProfessional()).willReturn(false)
 
         // When
@@ -512,12 +396,6 @@ class ItmHistoryViewModelTest {
     fun should_get_positive_status_for_others() {
         // Given
         viewModel = OrdersHistoryViewModel(useCase, testDispatcher)
-        given(
-            sharedPreferences.getBoolean(
-                ArgumentMatchers.eq(FeatureFlippingConfig.getOrdersTicketsId()),
-                any()
-            )
-        ).willReturn(true)
         given(useCase.isUserProfessional()).willReturn(false)
 
         // When

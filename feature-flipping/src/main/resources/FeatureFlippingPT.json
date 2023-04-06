@@ -337,18 +337,6 @@
       "isEnabled": false
     },
     {
-      "id": "orders_history_v2",
-      "name": "Historique commandes v2",
-      "description": "",
-      "isEnabled": true
-    },
-    {
-      "id": "orders_tickets",
-      "name": "Tickets Demat",
-      "description": "",
-      "isEnabled": false
-    },
-    {
       "id": "lame_marronniers",
       "name": "Lame marrronniers",
       "description": "Affichage de la lame marronniers",

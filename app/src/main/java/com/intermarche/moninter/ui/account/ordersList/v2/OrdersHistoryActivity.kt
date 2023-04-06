@@ -10,7 +10,6 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TICKETS_LIST
 import com.intermarche.moninter.domain.account.tickets.StoreTicket
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFormActivity
@@ -80,9 +79,7 @@ class OrdersHistoryActivity :
         }
         viewModelItm.getItmOrders()
         viewModelMkp.getMkpOrders()
-        if (FeatureFlippingConfig.isOrdersTicketsEnabled()) {
-            viewModelTickets.getTickets()
-        }
+        viewModelTickets.getTickets()
         viewModelTickets.trackingScreen.observe(this) {
             if (it != -1) {
                 tagContext.updateTicketsStatus(it.toString())

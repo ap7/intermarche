@@ -11,8 +11,10 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.account.games.instant.InstantGameActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
@@ -59,7 +61,7 @@ class GamesHubActivity : NavigableActivity(R.layout.generic_activity_nocart_comp
     private val listener: (GameHubEntry) -> Unit = {
         when (it) {
             GameHubEntry.INSTANT -> {
-                // goToInstantGames()
+                goTo(InstantGameActivity.createIntent(this))
             }
             GameHubEntry.CHALLENGES -> {
                 viewModel.getWinningChallenges()

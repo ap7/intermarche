@@ -1599,6 +1599,15 @@
     <string name="account_dashboard_entry_sav_title">Ajuda e contacto</string>
     <string name="account_dashboard_entry_legal_notice">Aviso legal</string>
 
+  <string name="games_instant_barcode">T_Numéro du code-barres</string>
+  <string name="games_instant_no_card_title">T_Jouez avec votre ticket de caisse !</string>
+  <string name="games_instant_no_card_desc">T_Scannez-le ou renseignez le numéro du code-barres pour tenter votre chance.</string>
+  <string name="games_instant_no_card_scan">T_Scanner mon ticket</string>
+  <string name="games_instant_no_card_input">T_Saisir le numéro du code-barres</string>
+
+  <string name="games_instant_no_card_input_title">T_Saisissez le n° du code-barres</string>
+  <string name="games_instant_no_card_input_cta">T_Valider</string>
+
     <string name="account_tickets_return">Talão de devolução</string>
     <string name="account_tickets_return_detail">A minha nota de crédito no valor de %s</string>
     <string name="account_tickets_return_paid_detail">O seu reembolso de %s</string>

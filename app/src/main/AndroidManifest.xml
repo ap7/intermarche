@@ -70,6 +70,11 @@
             android:parentActivityName=".ui.account.management.AccountActivity"
             android:screenOrientation="sensorPortrait" />
         <activity
+            android:name=".ui.account.games.instant.InstantGameActivity"
+            android:label="@string/games_instant_title"
+            android:parentActivityName=".ui.account.games.GamesHubActivity"
+            android:screenOrientation="sensorPortrait" />
+        <activity
             android:name=".ui.account.sav.SendMessageSavActivity"
             android:label="@string/message_sav_label"
             android:screenOrientation="sensorPortrait"

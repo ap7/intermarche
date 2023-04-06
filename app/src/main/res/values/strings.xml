@@ -1787,6 +1787,15 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="games_big_games_desc">De nombreux lots à gagner tout au long de l’année</string>
     <string name="games_play">Participer</string>
 
+    <string name="games_instant_barcode">Numéro du code-barres</string>
+    <string name="games_instant_no_card_title">Jouez avec votre ticket de caisse !</string>
+    <string name="games_instant_no_card_desc">Scannez-le ou renseignez le numéro du code-barres pour tenter votre chance.</string>
+    <string name="games_instant_no_card_scan">Scanner mon ticket</string>
+    <string name="games_instant_no_card_input">Saisir le numéro du code-barres</string>
+
+    <string name="games_instant_no_card_input_title">Saisissez le n° du code-barres</string>
+    <string name="games_instant_no_card_input_cta">Valider</string>
+
     <string name="account_tickets_return">Ticket retour</string>
     <string name="account_tickets_return_detail">Mon avoir d\'une valeur de %s</string>
     <string name="account_tickets_return_paid_detail">Votre remboursement de %s</string>

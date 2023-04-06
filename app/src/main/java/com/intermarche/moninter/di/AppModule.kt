@@ -181,6 +181,7 @@ import com.intermarche.moninter.ui.account.consomieux.bilanconso.BilanConsoProdu
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailViewModelFactory
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFactory
 import com.intermarche.moninter.ui.account.games.GamesHubViewModelFactory
+import com.intermarche.moninter.ui.account.games.instant.InstantGameViewModelFactory
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountConnectedViewModelFactory
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
@@ -1485,6 +1486,13 @@ class AppModule(private val application: Application) {
         useCase: AccountAdvantagesUseCase
     ): GamesHubViewModelFactory {
         return GamesHubViewModelFactory(useCase)
+    }
+
+    @Provides
+    fun provideInstantGameViewModelFactory(
+        useCase: AccountAdvantagesUseCase
+    ): InstantGameViewModelFactory {
+        return InstantGameViewModelFactory(useCase)
     }
 
     @Provides

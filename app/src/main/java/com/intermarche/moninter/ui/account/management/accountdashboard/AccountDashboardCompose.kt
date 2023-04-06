@@ -10,15 +10,15 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -60,6 +60,7 @@ import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderSmall
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryOutlinedButtonBlack
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.white
+import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextDisplay
@@ -367,6 +368,7 @@ fun AccountDashboardHeader(
                                         ) {
                                             ItmFilledButton(
                                                 labelRes = R.string.loyalty_create_card,
+                                                modifier = Modifier.fillMaxWidth(),
                                                 onClick = {
                                                     actionListener.invoke(
                                                         AccountDashboardActions.GoToCreateCard
@@ -419,54 +421,35 @@ fun DashboardEntryCompose(
     ItmCard(
         modifier = Modifier
             .fillMaxWidth()
-            .height(88.dp)
             .padding(horizontal = 24.dp),
         withElevation = true,
         onClick = {
             action(entryState.accountDashboardEntry.action)
         }
     ) {
-        ConstraintLayout(
+        Row(
             Modifier
-                .fillMaxWidth()
-                .wrapContentHeight()
-                .clickable { action(entryState.accountDashboardEntry.action) }
+                .fillMaxSize()
+                .defaultMinSize(minHeight = 88.dp)
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            val (image, state) = createRefs()
             Image(
                 painter = painterResource(id = entryState.accountDashboardEntry.iconRes),
                 contentDescription = stringResource(
                     id = entryState.accountDashboardEntry.titleRes
-                ),
-                modifier = Modifier
-                    .constrainAs(image) {
-                        start.linkTo(parent.start, 16.dp)
-                        top.linkTo(parent.top)
-                        bottom.linkTo(parent.bottom)
-                    }
+                )
             )
-
+            Spacer(modifier = Modifier.width(16.dp))
             Column(
                 verticalArrangement = Arrangement.SpaceEvenly,
-                modifier = Modifier.constrainAs(createRef()) {
-                    top.linkTo(parent.top)
-                    linkTo(
-                        start = image.end,
-                        end = state.start,
-                        startMargin = 16.dp,
-                        endMargin = 8.dp,
-                        bias = 0f
-                    )
-                    bottom.linkTo(parent.bottom)
-                }
+                modifier = Modifier.weight(1.0F)
             ) {
                 Text(
                     text = stringResource(id = entryState.accountDashboardEntry.titleRes),
-                    fontFamily = intermarcheFont,
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
-                    color = ItmColors.defaultTextColor
+                    style = ItmTextStyles.title2
                 )
+
                 when (entryState) {
                     is DashBoardEntryState.INIT, is DashBoardEntryState.ERROR,
                     is DashBoardEntryState.LOADING -> TextContentSB(
@@ -519,44 +502,29 @@ fun DashboardEntryCompose(
                     }
                 }
             }
-            Box(
-                modifier = Modifier
-                    .constrainAs(state) {
-                        end.linkTo(parent.end)
-                        top.linkTo(parent.top)
-                        bottom.linkTo(parent.bottom)
+            when (entryState) {
+                is DashBoardEntryState.INIT, is DashBoardEntryState.ERROR -> {
+                    if (!entryState.accountDashboardEntry.isOrderRelated) {
+                        Text(
+                            text = stringResource(
+                                id = entryState.accountDashboardEntry.defaultValueRes
+                            ),
+                            style = ItmTextStyles.display,
+                            color = entryState.accountDashboardEntry.color,
+                        )
                     }
-                    .fillMaxHeight()
-                    .padding(end = 16.dp)
-            ) {
-                when (entryState) {
-                    is DashBoardEntryState.INIT, is DashBoardEntryState.ERROR -> {
-                        if (!entryState.accountDashboardEntry.isOrderRelated) {
-                            Text(
-                                text = stringResource(
-                                    id = entryState.accountDashboardEntry.defaultValueRes
-                                ),
-                                fontFamily = intermarcheFont,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 24.sp,
-                                color = entryState.accountDashboardEntry.color,
-                                modifier = Modifier.align(Alignment.Center)
-                            )
-                        }
-                    }
-                    is DashBoardEntryState.SUCCESS -> {
-                        if (!entryState.accountDashboardEntry.isOrderRelated) {
-                            TextDisplay(
-                                labelString = entryState.value,
-                                color = entryState.accountDashboardEntry.color,
-                                modifier = Modifier.align(Alignment.Center)
-                            )
-                        }
-                    }
-                    is DashBoardEntryState.LOADING -> ItmLoaderSmall(
-                        modifier = Modifier.align(Alignment.Center)
-                    )
                 }
+                is DashBoardEntryState.SUCCESS -> {
+                    if (!entryState.accountDashboardEntry.isOrderRelated) {
+                        TextDisplay(
+                            labelString = entryState.value,
+                            color = entryState.accountDashboardEntry.color,
+                        )
+                    }
+                }
+                is DashBoardEntryState.LOADING -> ItmLoaderSmall(
+                    withContaner = false
+                )
             }
         }
     }

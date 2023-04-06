@@ -504,7 +504,7 @@
     <string name="loyalty_delete_action">Desassociar o cartão</string>
     <string name="loyalty_delete_title">Desassociar o cartão</string>
     <string name="loyalty_barcode_rationale_msg">A aplicação precisa de aceder à câmara do seu telemóvel.</string>
-    <string name="loyalty_form_create_cta">T_Créer une carte</string>
+    <string name="loyalty_form_create_cta">Criar meu Cartão</string>
     <string name="loyalty_form_error_card_format">Introduza 19 algarismos</string>
     <string name="loyalty_form_link_cta">Associar o meu cartão</string>
     <string name="loyalty_form_error_dialog_verify_msg">A verificação do cartão falhou</string>

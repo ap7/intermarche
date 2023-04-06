@@ -74,12 +74,9 @@ class SaveUserLoyaltyStoreInteractor(
 class StoreNextTimeSlotInteractor(
     private val storeRepository: StoreRepository
 ) {
-    suspend fun getNextTimeSlots(
-        storeId: String?,
-        forceReload: Boolean = false
-    ): List<NextTimeSlot> {
+    suspend fun getNextTimeSlots(storeId: String?): List<NextTimeSlot> {
         return storeId?.let { id ->
-            storeRepository.getNextTimeSlot(id, forceReload).getOrDefault(emptyList())
+            storeRepository.getNextTimeSlot(id).getOrDefault(emptyList())
         } ?: kotlin.run {
             emptyList()
         }

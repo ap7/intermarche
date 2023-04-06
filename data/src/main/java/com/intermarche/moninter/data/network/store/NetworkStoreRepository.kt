@@ -1,6 +1,5 @@
 package com.intermarche.moninter.data.network.store
 
-import android.util.Log
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.account.AccountApi
@@ -24,7 +23,6 @@ class NetworkStoreRepository(
     private val storeApi: StoreApi,
     private val accountApi: AccountApi,
     private val storeDetailsCache: Cache<Store>,
-    private val nextSlotsCache: Cache<List<NextTimeSlot>>,
     private val onlinePreferences: OnlinePreferences,
     private val itmInterceptor: ItmInterceptor,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
@@ -110,20 +108,13 @@ class NetworkStoreRepository(
             }
     }
 
-    override suspend fun getNextTimeSlot(
-        storeId: String,
-        forceLoad: Boolean
-    ): Result<List<NextTimeSlot>> = withContext(backgroundDispatcher) {
-        val cached: List<NextTimeSlot>? = if (!forceLoad) nextSlotsCache.get(storeId) else null
-
-        cached?.let {
-            Result.success(it)
-        } ?: executeSafeApiCall { storeApi.storeNextTimeSlots(storeId) }
-            .map { list ->
-                Log.e("DebugNextTS", "res from request")
-                list.map { it.toNextTimeSlot() }
-            }.onSuccess { nextSlotsCache.put(storeId, it) }
-    }
+    override suspend fun getNextTimeSlot(storeId: String): Result<List<NextTimeSlot>> =
+        withContext(backgroundDispatcher) {
+            executeSafeApiCall { storeApi.storeNextTimeSlots(storeId) }
+                .mapCatching { list ->
+                    list.map { it.toNextTimeSlot() }
+                }
+        }
 
     override fun storeTimeSlots(storeId: String): Single<DeliveryMethods> {
         return storeApi.storeTimeSlots(storeId).map {

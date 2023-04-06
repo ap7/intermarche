@@ -326,12 +326,13 @@ class HomeViewModel(
     override fun onResume(owner: LifecycleOwner) {
         super.onResume(owner)
         gasPricesViewModel.onResume()
-        uiLifeCycleDisposable += observeStore()
-            .replayWhen(nextSlotRetry)
+        uiLifeCycleDisposable += observeStore().switchMap { storeStatus ->
+            Observable.just(storeStatus).concatWith(nextSlotRetry.map { storeStatus })
+        }
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe({
-                refreshStoreData(it.first, it.second)
+                refreshStoreData(it)
             }, {
                 Timber.e(it)
             })
@@ -534,10 +535,10 @@ class HomeViewModel(
         }
     }
 
-    private fun refreshStoreData(storeStatus: StoreStatus, forceReload: Boolean) {
+    private fun refreshStoreData(storeStatus: StoreStatus) {
         viewModelScope.launch(Dispatchers.IO) {
             val store = storeStatus.toStore()
-            val nextTimeSlots = storeNextTimeSlotInteractor.getNextTimeSlots(store?.id, forceReload)
+            val nextTimeSlots = storeNextTimeSlotInteractor.getNextTimeSlots(store?.id)
             _state.update {
                 it.copy(
                     store = store,

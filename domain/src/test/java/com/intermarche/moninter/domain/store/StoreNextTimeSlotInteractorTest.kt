@@ -53,7 +53,7 @@ class StoreNextTimeSlotInteractorTest {
     @Test
     fun should_return_empty_when_error() = runTest {
         // Given
-        given(storeRepository.getNextTimeSlot(any(), any()))
+        given(storeRepository.getNextTimeSlot(any()))
             .willReturn(Result.failure(RuntimeException("Test error")))
 
         // When

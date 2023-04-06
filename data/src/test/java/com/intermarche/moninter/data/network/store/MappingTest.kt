@@ -277,7 +277,6 @@ class MappingTest {
             storeApi,
             accountApi,
             noCache(),
-            noCache(),
             onlinePreferences,
             mock()
         )

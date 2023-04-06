@@ -61,7 +61,7 @@ class FreeShippingConditionUseCaseTest {
                 StorePresent(Data.store)
             )
         )
-        given(storeRepository.getNextTimeSlot(eq(Data.store.id), eq(false))).willReturn(
+        given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
             Result.success(
                 listOf(
                     Data.timeSlot.copy(
@@ -101,7 +101,7 @@ class FreeShippingConditionUseCaseTest {
                 StorePresent(Data.store)
             )
         )
-        given(storeRepository.getNextTimeSlot(eq(Data.store.id), eq(false))).willReturn(
+        given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
             Result.success(
                 listOf(
                     Data.timeSlot.copy(
@@ -129,7 +129,7 @@ class FreeShippingConditionUseCaseTest {
                 StorePresent(Data.store)
             )
         )
-        given(storeRepository.getNextTimeSlot(eq(Data.store.id), eq(false))).willReturn(
+        given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
             Result.success(
                 listOf(
                     Data.timeSlot.copy(
@@ -157,7 +157,7 @@ class FreeShippingConditionUseCaseTest {
                 StorePresent(Data.store)
             )
         )
-        given(storeRepository.getNextTimeSlot(eq(Data.store.id), eq(false))).willReturn(
+        given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
             Result.success(
                 listOf(
                     Data.timeSlot.copy(
@@ -183,7 +183,7 @@ class FreeShippingConditionUseCaseTest {
                 StorePresent(Data.store)
             )
         )
-        given(storeRepository.getNextTimeSlot(eq(Data.store.id), eq(false))).willReturn(
+        given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
             Result.success(
                 listOf(
                     Data.timeSlot.copy(
@@ -211,7 +211,7 @@ class FreeShippingConditionUseCaseTest {
                 StorePresent(Data.store)
             )
         )
-        given(storeRepository.getNextTimeSlot(eq(Data.store.id), eq(false))).willReturn(
+        given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
             Result.success(
                 listOf(
                     Data.timeSlot.copy(
@@ -239,7 +239,7 @@ class FreeShippingConditionUseCaseTest {
                 StorePresent(Data.store)
             )
         )
-        given(storeRepository.getNextTimeSlot(eq(Data.store.id), eq(false))).willReturn(
+        given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
             Result.success(
                 listOf(
                     Data.timeSlot.copy(
@@ -267,7 +267,7 @@ class FreeShippingConditionUseCaseTest {
                 StorePresent(Data.store)
             )
         )
-        given(storeRepository.getNextTimeSlot(eq(Data.store.id), eq(false))).willReturn(
+        given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
             Result.success(
                 listOf(
                     Data.timeSlot.copy(
@@ -314,7 +314,7 @@ class FreeShippingConditionUseCaseTest {
                 StorePresent(Data.store)
             )
         )
-        given(storeRepository.getNextTimeSlot(eq(Data.store.id), eq(false))).willReturn(
+        given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
             Result.success(
                 listOf(
                     Data.timeSlot.copy(
@@ -346,7 +346,7 @@ class FreeShippingConditionUseCaseTest {
                 StorePresent(Data.store)
             )
         )
-        given(storeRepository.getNextTimeSlot(eq(Data.store.id), eq(false))).willReturn(
+        given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
             Result.success(
                 listOf(
                     Data.timeSlot.copy(
@@ -375,7 +375,7 @@ class FreeShippingConditionUseCaseTest {
                 StorePresent(Data.store)
             )
         )
-        given(storeRepository.getNextTimeSlot(eq(Data.store.id), eq(false))).willReturn(
+        given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
             Result.success(
                 listOf(
                     Data.timeSlot.copy(

@@ -12,7 +12,6 @@ import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
-import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
@@ -22,7 +21,6 @@ import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.observers.TestObserver
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockResponse
@@ -49,7 +47,6 @@ class NetworkStoreRepositoryTest {
     private lateinit var httpApiFactory: HttpApiFactory
     private lateinit var networkStoreRepository: NetworkStoreRepository
     private val detailsCache = mock<Cache<Store>>()
-    private val nextSlotsCache = mock<Cache<List<NextTimeSlot>>>()
 
     private val storeApi = mock<StoreApi>()
     private val accountApi = mock<AccountApi>()
@@ -65,7 +62,6 @@ class NetworkStoreRepositoryTest {
             storeApi = httpApiFactory.createHttpAPi(),
             accountApi = accountApi,
             storeDetailsCache = detailsCache,
-            nextSlotsCache = nextSlotsCache,
             onlinePreferences = onlinePreferences,
             itmInterceptor = mock(),
             backgroundDispatcher = testDispatcher
@@ -74,7 +70,6 @@ class NetworkStoreRepositoryTest {
             storeApi = storeApi,
             accountApi = accountApi,
             storeDetailsCache = detailsCache,
-            nextSlotsCache = nextSlotsCache,
             onlinePreferences = onlinePreferences,
             itmInterceptor = mock(),
             backgroundDispatcher = testDispatcher
@@ -210,49 +205,17 @@ class NetworkStoreRepositoryTest {
     }
 
     @Test
-    fun should_get_cache_when_getting_nextSlots_and_cache_has_it() = runTest(testDispatcher) {
-        // Given
-        given(nextSlotsCache.get("storeId")).willReturn(listOf(data.domain.nextSlot))
-        // When
-        launch {
-            val res = networkStoreRepository.getNextTimeSlot("storeId")
-            assertEquals(res.getOrNull(), listOf(data.domain.nextSlot))
-        }
-        // Then
-    }
-
-    @Test
-    fun should_put_into_cache_when_storeApi_had_a_result() = runTest(testDispatcher) {
+    fun should_read_network_next_timeslot() = runTest(testDispatcher) {
         // Given
         given(storeApi.storeNextTimeSlots(eq("storeId"))).willReturn(
             listOf(data.json.nextSlotJson)
         )
-        given(nextSlotsCache.get(any())).willReturn(null)
 
         // When
         val res = repository.getNextTimeSlot("storeId")
 
-        // The
-        assertEquals(1, res.getOrNull()?.size)
-
-        verify(nextSlotsCache).put(eq("storeId"), any(), any())
-    }
-
-    @Test
-    fun should_not_read_from_cache_when_forceLoad_is_specified() = runTest(testDispatcher) {
-        // Given
-        given(storeApi.storeNextTimeSlots(eq("storeId"))).willReturn(
-            listOf(data.json.nextSlotJson)
-        )
-
-        // When
-        val res = repository.getNextTimeSlot("storeId", forceLoad = true)
-
         // Then
         assertEquals(1, res.getOrNull()?.size)
-
-        verify(nextSlotsCache, never()).get(any())
-        verify(nextSlotsCache).put(eq("storeId"), any(), any())
     }
 
     /* *****************************************************

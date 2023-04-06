@@ -236,7 +236,6 @@ import com.intermarche.moninter.domain.stickers.StickersOperation
 import com.intermarche.moninter.domain.stickers.StickersOperationsRepository
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
-import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
@@ -594,12 +593,6 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideNextSlotsCache(): Cache<List<NextTimeSlot>> {
-        return InMemoryCache(TTL.expiringOnNextHour())
-    }
-
-    @Provides
-    @Singleton
     fun provideShoppingListCache(
         gson: Gson,
         diskLruCache: DiskLruCache
@@ -618,7 +611,6 @@ class DataModule {
         api: StoreApi,
         accountApi: AccountApi,
         storeDetailsCache: Cache<Store>,
-        nextTimeslotsCache: Cache<List<NextTimeSlot>>,
         onlinePreferences: OnlinePreferences,
         itmInterceptor: ItmInterceptor
     ): StoreRepository {
@@ -626,7 +618,6 @@ class DataModule {
             api,
             accountApi,
             storeDetailsCache,
-            nextTimeslotsCache,
             onlinePreferences,
             itmInterceptor
         )

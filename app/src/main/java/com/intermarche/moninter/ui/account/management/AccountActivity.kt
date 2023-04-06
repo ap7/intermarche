@@ -40,7 +40,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.USABILLA_FORM_ID_SES_SURVEY
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListActivity
+import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.molecule.SearchUiConfig
@@ -331,7 +331,7 @@ class AccountActivity :
             OrdersRedirectionType.NONE
         ).let { type ->
             if (type != OrdersRedirectionType.NONE) {
-                goTo(AccountOrdersListActivity.createIntent(this, type))
+                goTo(OrdersHistoryActivity.createIntent(this, type))
             }
         }
     }

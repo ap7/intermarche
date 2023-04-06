@@ -42,7 +42,7 @@ import com.intermarche.moninter.ui.account.management.accountdashboard.AccountDa
 import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivity
 import com.intermarche.moninter.ui.account.management.deletion.AccountDeletionActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
-import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListActivity
+import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.usabilla.UsabillaExtendedFabWrapper
 import com.intermarche.moninter.utils.bindView
@@ -86,7 +86,7 @@ class AccountConnectedFragment : BaseFragment() {
             AccountDashboardActions.GoToOrders -> {
                 tagInteractionOnAccountDashboard(InteractionTags.ORDERS)
                 goTo(
-                    AccountOrdersListActivity.createIntent(
+                    OrdersHistoryActivity.createIntent(
                         requireActivity()
                     )
                 )

@@ -205,7 +205,6 @@ import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.S
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoOptinViewModelFactory
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModelFactory
 import com.intermarche.moninter.ui.account.management.socialAccount.SocialAccountCompletionViewModelFactory
-import com.intermarche.moninter.ui.account.ordersList.MarketPlaceOrdersListFragmentViewModelFactory
 import com.intermarche.moninter.ui.account.ordersList.v2.itm.OrdersHistoryViewModelFactory
 import com.intermarche.moninter.ui.account.ordersList.v2.mkp.MkpHistoryViewModelFactory
 import com.intermarche.moninter.ui.account.ordersList.v2.tickets.TicketsHistoryViewModelFactory
@@ -1864,17 +1863,6 @@ class AppModule(private val application: Application) {
         stickersUseCase: StickersUseCase,
         tagManager: TagManager
     ) = ShareStickersViewModelFactoryBuilder(stickersUseCase, tagManager)
-
-    @Provides
-    @Singleton
-    fun provideMarketPlaceOrdersListFragmentViewModelFactory(
-        orderPlacedPageUseCase: OrderPlacedPageUseCase,
-        remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
-    ): MarketPlaceOrdersListFragmentViewModelFactory {
-        return MarketPlaceOrdersListFragmentViewModelFactory(
-            orderPlacedPageUseCase, remoteOrderStatusConfigUseCase
-        )
-    }
 
     @Provides
     @Singleton

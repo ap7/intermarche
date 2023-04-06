@@ -36,7 +36,7 @@ import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsA
 import com.intermarche.moninter.ui.account.management.discount.DiscountLegacyFragmentDisplay
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
-import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListActivity
+import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
 import com.intermarche.moninter.ui.account.resetPassword.NewPasswordActivity
 import com.intermarche.moninter.ui.account.resetPassword.PasswordResetRequestActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
@@ -583,7 +583,7 @@ class UriToIntentMapper(
                             }
 
                             "mes-courses" -> {
-                                AccountOrdersListActivity.createIntent(
+                                OrdersHistoryActivity.createIntent(
                                     activity
                                 )
                             }
@@ -614,7 +614,7 @@ class UriToIntentMapper(
         return withContext(backgroundDispatcher) {
             runSuspendCatching {
                 if (userSession.isSignedIn()) {
-                    AccountOrdersListActivity.createIntent(activity, OrdersRedirectionType.ORDERS)
+                    OrdersHistoryActivity.createIntent(activity, OrdersRedirectionType.ORDERS)
                 } else {
                     AccountActivity.createIntent(activity, OrdersRedirectionType.ORDERS)
                 }
@@ -626,7 +626,7 @@ class UriToIntentMapper(
         return withContext(backgroundDispatcher) {
             runSuspendCatching {
                 if (userSession.isSignedIn()) {
-                    AccountOrdersListActivity.createIntent(activity, OrdersRedirectionType.RECEIPTS)
+                    OrdersHistoryActivity.createIntent(activity, OrdersRedirectionType.RECEIPTS)
                 } else {
                     AccountActivity.createIntent(activity, OrdersRedirectionType.RECEIPTS)
                 }

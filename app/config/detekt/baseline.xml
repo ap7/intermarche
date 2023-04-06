@@ -1318,11 +1318,7 @@
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModelTest.kt:56</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModelTest.kt:96</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.ordersList.AccountOrdersListWithMarketPlaceActivity.kt:22</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.ordersList.InterMarcheOrderListFragment.kt:71</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.ordersList.MarketPlaceOrdersListFragment.kt:40</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.ordersList.MarketPlaceOrdersListFragment.kt:41</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.ordersList.OrderPlacedItemViewHolder.kt:50</ID>
-    <ID>MaximumLineLength:com.intermarche.moninter.ui.account.ordersList.SectionsPagerAdapter.kt:15</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.resetPassword.NewPasswordActivity.kt:39</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.resetPassword.PasswordResetRequestActivity.kt:37</ID>
     <ID>MaximumLineLength:com.intermarche.moninter.ui.account.sav.AccountContactFormDetailsActivity.kt:104</ID>

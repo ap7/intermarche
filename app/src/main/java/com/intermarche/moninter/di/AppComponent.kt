@@ -66,9 +66,6 @@ import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.S
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
 import com.intermarche.moninter.ui.account.management.socialAccount.SocialAccountCompletionActivity
-import com.intermarche.moninter.ui.account.ordersList.AccountOrdersListActivity
-import com.intermarche.moninter.ui.account.ordersList.InterMarcheOrderListFragment
-import com.intermarche.moninter.ui.account.ordersList.MarketPlaceOrdersListFragment
 import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
 import com.intermarche.moninter.ui.account.ordersList.v2.tickets.details.TicketDetailActivity
 import com.intermarche.moninter.ui.account.resetPassword.EmailConfirmationResetPasswordActivity
@@ -280,10 +277,6 @@ interface AppComponent {
     fun inject(activity: SearchBarCodeScannerActivity)
     fun inject(activity: SimpleBarCodeScannerActivity)
 
-    fun inject(fragment: MarketPlaceOrdersListFragment)
-    fun inject(fragment: InterMarcheOrderListFragment)
-
-    fun inject(activity: AccountOrdersListActivity)
     fun inject(activity: SignOutActivity)
     fun inject(gaClickListener: GaClickListener)
     fun inject(activity: AccountCredentialsSuccessActivity)

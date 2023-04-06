@@ -62,6 +62,8 @@ internal fun NewAccountJson.toDomain(
     }
 
     return Account(
+        id = userId,
+        rcuId = rcuId,
         storeId = storeId,
         cellPhone = mobileNumber,
         phone = phoneNumber,

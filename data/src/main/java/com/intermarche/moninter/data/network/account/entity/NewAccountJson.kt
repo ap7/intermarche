@@ -23,7 +23,8 @@ data class NewAccountJson(
     @SerializedName("nif") val nif: String? = null,
     @SerializedName("siren") val siren: String? = null,
     @SerializedName("companyName") val companyName: String? = null,
-    @SerializedName("verifiedClient") val verifiedClient: Boolean? = false
+    @SerializedName("verifiedClient") val verifiedClient: Boolean? = false,
+    @SerializedName("rcuId") val rcuId: String? = null
 ) {
     @Keep
     data class LoyaltyCardJson(

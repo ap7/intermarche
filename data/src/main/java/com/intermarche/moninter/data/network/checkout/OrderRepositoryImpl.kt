@@ -27,13 +27,14 @@ class OrderRepositoryImpl(
         customerInfo: CustomerInfo,
         checkoutData: CheckoutData,
         cartSnapshot: CartSnapshot,
+        storeId: String,
         isExceptionalFallback: Boolean?
     ): Result<OrderResponse> = withContext(backgroundDispatcher) {
         executeSafeApiCall {
             checkoutTunnelApi.offlineOrder(
-                customerId = customerInfo.customerId,
+                customerId = customerInfo.id,
                 request = cartSnapshot.toJson(
-                    customerInfo.storeId,
+                    storeId,
                     gson,
                     customerInfo,
                     checkoutData
@@ -49,12 +50,13 @@ class OrderRepositoryImpl(
         customerInfo: CustomerInfo,
         checkoutData: CheckoutData,
         cartSnapshot: CartSnapshot,
+        storeId: String,
         isRetry: Boolean
     ): Result<String> = withContext(backgroundDispatcher) {
         executeSafeApiCall {
             checkoutTunnelApi.onlineOrder(
-                customerInfo.customerId,
-                cartSnapshot.toJson(customerInfo.storeId, gson, customerInfo, checkoutData),
+                customerInfo.id,
+                cartSnapshot.toJson(storeId, gson, customerInfo, checkoutData),
                 isRetry
             )
         }.mapCatching { orderJson ->

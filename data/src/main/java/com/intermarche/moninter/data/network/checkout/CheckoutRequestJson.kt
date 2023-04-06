@@ -160,7 +160,9 @@ data class CheckoutRequestJson(
         @SerializedName("firstName") val firstName: String?,
         @SerializedName("lastName") val lastName: String?,
         @SerializedName("email") val email: String?,
-        @SerializedName("civility") val civility: String?
+        @SerializedName("civility") val civility: String?,
+        @SerializedName("id") val id: String?,
+        @SerializedName("rcuId") val rcuId: String?
     )
 }
 
@@ -322,7 +324,14 @@ data class SmsInfosJson(
     ) val phoneNumber: String?
 )
 
-private fun CustomerInfo.toJson() = CustomerInfoJson(firstName, lastName, email, civility)
+private fun CustomerInfo.toJson() = CustomerInfoJson(
+    firstName = firstName,
+    lastName = lastName,
+    email = email,
+    civility = civility,
+    id = id,
+    rcuId = rcuId
+)
 
 internal fun DeliveryMethod.PaymentOption.Type.toJson(): String = when (this) {
     DeliveryMethod.PaymentOption.Type.TERMINAL -> "BORNE"

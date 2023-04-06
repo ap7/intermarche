@@ -5,6 +5,7 @@ import com.intermarche.moninter.domain.cart.CartSnapshot
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.utils.runSuspendCatching
 import kotlinx.coroutines.rx2.await
 
 class PaymentUseCase(
@@ -15,11 +16,12 @@ class PaymentUseCase(
     private val onlinePreferences: OnlinePreferences
 ) {
     suspend fun placeOrderOffline(isExceptionalFallback: Boolean? = null): Result<Unit> {
-        return getElementToInfoRequest()?.let { (cartSnapshot, customerInfo) ->
+        return getElementToInfoRequest()?.let { (cartSnapshot, customerInfo, storeId) ->
             orderRepository.offlineOrder(
                 customerInfo,
                 checkoutInfosRepository.checkoutData,
                 cartSnapshot,
+                storeId,
                 isExceptionalFallback
             ).mapCatching { response ->
                 setOrderRecap(response)
@@ -29,11 +31,12 @@ class PaymentUseCase(
     }
 
     suspend fun placeOrderOnline(isRetry: Boolean = false): Result<String> {
-        return getElementToInfoRequest()?.let { (cartSnapshot, customerInfo) ->
+        return getElementToInfoRequest()?.let { (cartSnapshot, customerInfo, storeId) ->
             orderRepository.onlineOrder(
                 customerInfo,
                 checkoutInfosRepository.checkoutData,
                 cartSnapshot,
+                storeId,
                 isRetry
             )
         } ?: Result.failure(Throwable("no account found"))
@@ -79,22 +82,35 @@ class PaymentUseCase(
         checkoutInfosRepository.setOrderRecap(orderData)
     }
 
-    private fun getCustomerInfo(customerId: String, storeId: String): CustomerInfo {
-        val firstName = onlinePreferences.getAccount()?.firstName
-        val lastName = onlinePreferences.getAccount()?.lastName
-        val email = onlinePreferences.getAccount()?.email
-        val civility = onlinePreferences.getAccount()?.gender?.value?.toString()
-        return CustomerInfo(customerId, storeId, firstName, lastName, email, civility)
+    @Suppress("TooGenericExceptionCaught", "SwallowedException")
+    private fun getCustomerInfo(): CustomerInfo? {
+        return onlinePreferences.getAccount()?.let {
+            try {
+                CustomerInfo(
+                    id = it.id!!,
+                    firstName = it.firstName!!,
+                    lastName = it.lastName!!,
+                    email = it.email!!,
+                    civility = it.gender!!.value.toString(),
+                    rcuId = it.rcuId!!
+                )
+            } catch (e: Exception) {
+                null
+            }
+        }
     }
 
-    private suspend fun getElementToInfoRequest(): Pair<CartSnapshot, CustomerInfo>? {
-        val customerId = onlinePreferences.getAuthProfile()?.accountId
+    private suspend fun getElementToInfoRequest(): Triple<CartSnapshot, CustomerInfo, String>? {
+        return runSuspendCatching {
+            val snapshot = shoppingCartRepository.getElementsForSync(true).await()
+                .snapshot
+            val customerInfo = getCustomerInfo()
+            val storeId = userStoresManager.getStoreOrError().await().id
 
-        val element = shoppingCartRepository.getElementsForSync(true).await()
-        val store = userStoresManager.getStoreOrError().await()
-
-        return if (element.snapshot == null || customerId == null) null
-        else element.snapshot to getCustomerInfo(customerId, store.id)
+            if (snapshot != null && customerInfo != null) {
+                Triple(snapshot, customerInfo, storeId)
+            } else null
+        }.getOrNull()
     }
 
     /**

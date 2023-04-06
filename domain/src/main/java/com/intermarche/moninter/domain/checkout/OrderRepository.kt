@@ -7,6 +7,7 @@ interface OrderRepository {
         customerInfo: CustomerInfo,
         checkoutData: CheckoutData,
         cartSnapshot: CartSnapshot,
+        storeId: String,
         isExceptionalFallback: Boolean? = null
     ): Result<OrderResponse>
 
@@ -14,6 +15,7 @@ interface OrderRepository {
         customerInfo: CustomerInfo,
         checkoutData: CheckoutData,
         cartSnapshot: CartSnapshot,
+        storeId: String,
         isRetry: Boolean = false
     ): Result<String>
 

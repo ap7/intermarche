@@ -378,14 +378,17 @@ class ShoppingCartViewModel(
             } else null,
             productsCount = cart.items.size,
             remainingAmountForFreeDelivery = remainingAmountForFreeDelivery?.let {
-                htmlRes(
-                    R.string.shopping_cart_header_mkp_free_shipping_threshold,
-                    PriceFormatter.format(price = it),
-                    sellerName
+                MessageWithMoreInfoUiState(
+                    message = htmlRes(
+                        R.string.shopping_cart_header_mkp_free_shipping_threshold,
+                        PriceFormatter.format(price = it),
+                        sellerName
+                    ),
+                    moreInfosTitle = stringRes(R.string.shopping_cart_mkp_free_shopping_dialog_title),
+                    moreInfosMessage = stringRes(R.string.shopping_cart_mkp_free_shopping_dialog_message)
                 )
             },
             onClickClearCart = ::onClearCart,
-            onClickRemaingAmountForFreeDelivery = ::onClickRemainingAmountForFreeDelivery
         )
     }
 
@@ -434,20 +437,6 @@ class ShoppingCartViewModel(
 
     fun updateAlertUserSubstitutionTimesCount() {
         userProfile.updateNumberOfShowSubstutionAlertUser()
-    }
-
-    private fun onClickRemainingAmountForFreeDelivery() {
-        _state.update {
-            it.copy(
-                dialogState = DialogUIState(
-                    onDismissRequest = ::dismissDialog,
-                    titleRes = R.string.shopping_cart_mkp_free_shopping_dialog_title,
-                    messageRes = R.string.shopping_cart_mkp_free_shopping_dialog_message,
-                    primaryActionLabelRes = R.string.understood,
-                    primaryAction = ::dismissDialog
-                )
-            )
-        }
     }
 
     private fun onClickExpandUnavailableItems(expanded: Boolean, sellerId: String) {

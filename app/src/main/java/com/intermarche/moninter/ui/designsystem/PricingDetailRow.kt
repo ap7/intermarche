@@ -1,20 +1,13 @@
 package com.intermarche.moninter.ui.designsystem
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.ripple.rememberRipple
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -28,11 +21,11 @@ import com.intermarche.moninter.design_system.R as DSR
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMSB
-import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.designsystem.utils.toString
 import com.intermarche.moninter.utils.PriceFormatter
+
 @Composable
 fun PricingDetailRow(
     state: PricingDetailRowUiState,
@@ -42,7 +35,12 @@ fun PricingDetailRow(
     Row(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.Bottom,
-        modifier = modifier.showDrivePricingInfosOnClick(activated = hasDeliveryPricingHelp)
+        modifier = modifier.showMoreInfosOnClick(
+            activated = hasDeliveryPricingHelp,
+            title = stringRes(R.string.delivery_card_infos_pricing_dialog_title),
+            message = stringRes(R.string.delivery_card_infos_pricing_dialog_message),
+            bounded = false
+        )
     ) {
         TextContentMR(labelResData = state.label)
         if (hasDeliveryPricingHelp) {
@@ -91,31 +89,6 @@ data class PricingDetailRowUiState(
             else LabelHolder.StringData(PriceFormatter.format(price = amount))
         }
     }
-}
-
-@Composable
-fun Modifier.showDrivePricingInfosOnClick(activated: Boolean): Modifier {
-    return if (activated) {
-        var displayDialog by remember { mutableStateOf(false) }
-        if (displayDialog) {
-            InfoDeliveryPricingDriveDialog { displayDialog = false }
-        }
-
-        clickable(
-            interactionSource = remember { MutableInteractionSource() },
-            indication = rememberRipple(bounded = false),
-        ) { displayDialog = true }
-    } else this
-}
-
-@Composable
-fun InfoDeliveryPricingDriveDialog(dismiss: () -> Unit) {
-    ItmDialog(
-        onDismissRequest = dismiss,
-        titleRes = R.string.delivery_card_infos_pricing_dialog_title,
-        messageRes = R.string.delivery_card_infos_pricing_dialog_message,
-        primaryActionLabelRes = R.string.delivery_card_infos_pricing_dialog_cta,
-    )
 }
 
 @Composable

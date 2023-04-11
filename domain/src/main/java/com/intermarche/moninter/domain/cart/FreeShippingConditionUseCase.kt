@@ -20,6 +20,13 @@ class FreeShippingConditionUseCase(
         private const val REMAINING_AMOUNT_MAX_DIFF = 30.0
     }
 
+    data class ThresholdForFreeShipping(
+        val threshold: Double,
+        val isFristDeliveryOffered: Boolean,
+        val showRemainingAmount: Boolean,
+        val isAboveThreshold: Boolean
+    )
+
     private suspend fun getNextLADTimeSlot(): NextTimeSlot? {
         val status = storesManager.observeStoreStatus()
             .distinctUntilChanged()
@@ -54,20 +61,31 @@ class FreeShippingConditionUseCase(
         } ?: false
     }
 
-    @Suppress("ComplexCondition")
+    @Suppress("ComplexCondition", "NestedBlockDepth")
     suspend fun getThresholdForFreeShipping(
         shippingDeliveryMethod: DeliveryMethod
-    ): Double? {
-        return if (allTimeslotsFree(shippingDeliveryMethod)) {
-            0.0
-        } else {
-            getNextLADTimeSlot()?.freeDeliveryThresholdAmount?.let { threshold ->
+    ): ThresholdForFreeShipping? {
+        return getNextLADTimeSlot()?.let { nextTimeSlot ->
+            nextTimeSlot.freeDeliveryThresholdAmount?.let { threshold ->
                 val diff = threshold - shoppingCart.totalPriceItm
                 val maxDiff = remoteParamsRepository.getCartFreeDeliveryThresholdDiff()
                     ?: REMAINING_AMOUNT_MAX_DIFF
-                threshold.takeIf { diff > 0 && diff <= maxDiff }
+
+                ThresholdForFreeShipping(
+                    threshold = threshold,
+                    isFristDeliveryOffered = nextTimeSlot.firstOrderFreeDelivery,
+                    showRemainingAmount = (diff > 0.0 && diff <= maxDiff),
+                    isAboveThreshold = diff <= 0.0
+                )
             }
-        }
+        } ?: if (allTimeslotsFree(shippingDeliveryMethod)) {
+            ThresholdForFreeShipping(
+                threshold = 0.0,
+                isFristDeliveryOffered = false,
+                showRemainingAmount = false,
+                isAboveThreshold = true
+            )
+        } else null
     }
 
     private fun allTimeslotsFree(shippingDeliveryMethod: DeliveryMethod): Boolean {
@@ -79,12 +97,6 @@ class FreeShippingConditionUseCase(
             shippingDeliveryMethod.locationFees == 0.0 &&
                 shippingDeliveryMethod.volumeFees == 0.0 &&
                 shippingDeliveryMethod.availableTimeslots().all { it.freeShipping || it.fees == 0.0 }
-        }
-    }
-
-    suspend fun getFirstDeliveryOfferedThresholdAmount(): Double? {
-        return getNextLADTimeSlot()?.let { nextTimeSlot ->
-            nextTimeSlot.freeDeliveryThresholdAmount?.takeIf { nextTimeSlot.firstOrderFreeDelivery }
         }
     }
 }

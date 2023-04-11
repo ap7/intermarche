@@ -318,7 +318,13 @@
     <string name="delivery_card_title_pickup">Ponto de Recolha</string>
     <string name="delivery_card_title_drive24">Cacifo</string>
     <string name="delivery_card_title_shipping">Entrega</string>
-    <string name="delivery_card_shipping_offered_threshold">Grátis a partir de %s em compras</string>
+  <string name="delivery_card_shipping_first_offered_threshold">T_1re livraison offerte dès %s d’achats</string>
+  <string name="delivery_card_shipping_offered_threshold">Grátis a partir de %s em compras</string>
+  <string name="delivery_card_shipping_first_offered">T_1re livraison offerte</string>
+  <string name="delivery_card_shipping_first_offered_more_info_title">T_1re livraison offerte</string>
+  <string name="delivery_card_shipping_offered_more_info_title">T_Livraison offerte</string>
+
+  <string name="delivery_card_shipping_offered_more_info_message">T_Hors produits partenaires.</string>
     <string name="delivery_card_shipping_offered">Grátis</string>
     <string name="delivery_card_change_address_cta">Alterar</string>
     <plurals name="delivery_card_timeslots_availables">
@@ -360,6 +366,13 @@
 
     <string name="delivery_card_shipping_pricing_threshold_segment">de %1$s a %2$s</string>
     <string name="delivery_card_shipping_pricing_threshold_above">a partir de %s</string>
+    <string name="delivery_card_shipping_pricing_threshold_below">T_jusqu\'à %s</string>
+
+    <string name="delivery_card_shipping_pricing_first_offered">T_1re livraison offerte ⁽¹⁾</string>
+    <string name="delivery_card_shipping_pricing_conditions">T_*Frais susceptibles de varier suivant le créneau choisi lors de la commande. Hors produits partenaires.</string>
+
+  <string name="delivery_card_shipping_offered_pdv_only">T_(1) Hors produits partenaires.</string>
+
 
     <string name="delivery_card_shipping_error_minimum_amount_message">Mais do que %s em compras de produtos Intermarché para usufruir da entrega.</string>
 
@@ -371,6 +384,34 @@
     <string name="delivery_card_drive24_pricing_subtitle">Taxa do Drive 24</string>
     <string name="delivery_card_drive24_pricing">Taxa do Drive 24</string>
 
+  <string name="delivery_card_drive24_error_max_volume_message">T_Votre panier contient plus de %s L. Réduisez les quantités pour bénéficier du Drive 24.</string>
+
+  <string name="timeslots_drive_label">%1s - %2s</string>
+  <string name="timeslots_drive_screen_title">T_Retrait Drive</string>
+  <string name="timeslots_drive_title">T_Sélectionnez un créneau  pour votre retrait Drive</string>
+
+  <string name="timeslots_offered">T_Offert</string>
+
+  <string name="timeslots_shipping_screen_title">T_Livraison</string>
+  <string name="timeslots_shipping_header_address_subtile">T_Mon adresse de livraison</string>
+  <string name="timeslots_shipping_title">T_Sélectionnez un créneau  pour votre livraison</string>
+  <string name="timeslots_pickup_screen_title">T_Drive piéton</string>
+  <string name="timeslots_pickup_title">T_Sélectionnez un créneau  pour votre retrait Drive piéton</string>
+  <string name="timeslots_drive24_screen_title">T_Drive 24/24</string>
+  <string name="timeslots_drive24_title">T_Sélectionnez un créneau  pour votre retrait Drive 24/24</string>
+
+  <string name="timeslots_drive24_same_day">T_entre %1s et %2s</string>
+  <string name="timeslots_drive24_different_days">T_Du %1s \nau %2s</string>
+
+  <string name="timeslots_drive24_datetime_formatter">EEEE d MMMM HH\'h\'mm</string>
+
+
+  <string name="timeslots_full">T_Complet</string>
+
+  <plurals name="timeslots_remainings">
+    <item quantity="one">T_1 créneau</item>
+    <item quantity="other">T_%s créneaux</item>
+  </plurals>
 
     <string name="error_service_unavailable">@string/error_ws</string>
     <string name="error_unexpected">Lamentamos, mas não nos foi possível apresentar a informação.</string>

@@ -26,7 +26,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
-import com.intermarche.moninter.ui.designsystem.showDrivePricingInfosOnClick
+import com.intermarche.moninter.ui.designsystem.showMoreInfosOnClick
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.designsystem.utils.toString
@@ -76,7 +76,11 @@ fun CardInfos(
                 Spacer(Modifier)
                 Row(
                     horizontalArrangement = spacedBy(4.dp),
-                    modifier = Modifier.showDrivePricingInfosOnClick(state.hasDeliveryPricingHelp)
+                    modifier = Modifier.showMoreInfosOnClick(
+                        activated = state.hasDeliveryPricingHelp,
+                        title = stringRes(R.string.delivery_card_infos_pricing_dialog_title),
+                        message = stringRes(R.string.delivery_card_infos_pricing_dialog_message)
+                    )
                 ) {
                     TextContentSB(labelRes = it)
                     if (state.hasDeliveryPricingHelp) {
@@ -99,6 +103,9 @@ fun CardInfos(
                 }
                 if (state.deliveryCostsConditions) {
                     TextContentSR(labelRes = R.string.delivery_card_shipping_pricing_conditions)
+                }
+                if (state.deliveryOfferedPdvOnly) {
+                    TextContentSR(labelRes = R.string.delivery_card_shipping_offered_pdv_only)
                 }
             }
         }
@@ -137,7 +144,7 @@ private fun PreviewShippingCardInfos() {
                 deliveryCost = listOf(
                     PricingDetailRowUiState(
                         label = stringRes(R.string.delivery_card_shipping_pricing_threshold_above, "150 €"),
-                        amount = stringRes(R.string.given_fee),
+                        amount = stringRes(R.string.delivery_card_shipping_pricing_first_offered),
                         amountColor = ItmColors.positiveColor
                     ),
                     PricingDetailRowUiState(
@@ -152,7 +159,8 @@ private fun PreviewShippingCardInfos() {
                     )
                 ),
                 hasDeliveryPricingHelp = false,
-                deliveryCostsConditions = true
+                deliveryCostsConditions = true,
+                deliveryOfferedPdvOnly = true
             )
         )
     }
@@ -185,7 +193,8 @@ private fun PreviewDriveCardInfos() {
                     )
                 ),
                 hasDeliveryPricingHelp = true,
-                deliveryCostsConditions = false
+                deliveryCostsConditions = false,
+                deliveryOfferedPdvOnly = false
             )
         )
     }
@@ -207,7 +216,8 @@ internal val mockDeliveryInfoShipping = DeliveryModeInfosUiState(
         )
     ),
     hasDeliveryPricingHelp = true,
-    deliveryCostsConditions = false
+    deliveryCostsConditions = true,
+    deliveryOfferedPdvOnly = false
 )
 
 @Preview

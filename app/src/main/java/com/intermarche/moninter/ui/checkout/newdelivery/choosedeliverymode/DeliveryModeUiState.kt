@@ -4,6 +4,7 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.ui.cart.MessageWithMoreInfoUiState
 import com.intermarche.moninter.ui.designsystem.PricingDetailRowUiState
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateModel
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
@@ -17,7 +18,7 @@ data class DeliveryModeUiState(
     val accessMode: Store.AccessMode,
     @DrawableRes val iconRes: Int,
     @StringRes val titleRes: Int,
-    val freeLabel: LabelHolder?,
+    val freeLabel: MessageWithMoreInfoUiState?,
     val deliveryAddress: String?,
     val timeslotsCountLabel: LabelHolder,
     val timeslotsStartLabel: LabelHolder,
@@ -34,7 +35,8 @@ data class DeliveryModeInfosUiState(
     @StringRes val deliveryCostSubtitle: Int?,
     val hasDeliveryPricingHelp: Boolean,
     val deliveryCost: List<PricingDetailRowUiState>,
-    val deliveryCostsConditions: Boolean
+    val deliveryCostsConditions: Boolean,
+    val deliveryOfferedPdvOnly: Boolean
 ) {
     companion object {
         val empty = DeliveryModeInfosUiState(
@@ -45,7 +47,8 @@ data class DeliveryModeInfosUiState(
             deliveryCostSubtitle = null,
             deliveryCost = emptyList(),
             hasDeliveryPricingHelp = false,
-            deliveryCostsConditions = false
+            deliveryCostsConditions = false,
+            deliveryOfferedPdvOnly = false
         )
     }
 }

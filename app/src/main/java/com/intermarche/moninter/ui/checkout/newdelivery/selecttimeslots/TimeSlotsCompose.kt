@@ -392,7 +392,7 @@ private fun TimeSlotShipping(
             )
             when {
                 !state.available -> TagDisabled(stringResource(R.string.timeslots_full))
-                state.offered -> TagLightenPositive(stringResource(R.string.given_fee))
+                state.offered -> TagLightenPositive(stringResource(R.string.timeslots_offered))
                 else -> TagLightenInformation(toString(labelResData = state.cost))
             }
         }

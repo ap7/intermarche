@@ -9,9 +9,10 @@ class DeliveryPricingDelegate(
 ) {
     data class PriceByCartSize(
         val price: Double,
-        val hasDeliveryCostsConditions: Boolean,
         val lowThreshold: Double,
-        val highThreshold: Double
+        val highThreshold: Double,
+        val hasDeliveryCostsConditions: Boolean,
+        val isFirstDeliveryOffered: Boolean = false,
     )
 
     val pricing = buildDeliveryCostPricing()
@@ -24,28 +25,19 @@ class DeliveryPricingDelegate(
             val pricings = listOf(
                 PriceByCartSize(
                     price = smallCartNormalPricing + extraCosts,
-                    hasDeliveryCostsConditions = (
-                        smallCartIncreasedPricing != smallCartNormalPricing ||
-                            smallCartPromoPricing != smallCartNormalPricing
-                        ),
+                    hasDeliveryCostsConditions = true,
                     lowThreshold = deliveryMethod.minAmount,
                     highThreshold = deliveryMethod.smallCartThreshold.toDouble(),
                 ),
                 PriceByCartSize(
                     price = deliveryMethod.normalCartNormalPricing + extraCosts,
-                    hasDeliveryCostsConditions = (
-                        normalCartIncreasedPricing != normalCartNormalPricing &&
-                            normalCartPromoPricing != normalCartNormalPricing
-                        ),
+                    hasDeliveryCostsConditions = true,
                     lowThreshold = deliveryMethod.smallCartThreshold.toDouble(),
                     highThreshold = deliveryMethod.bigCartThreshold.toDouble()
                 ),
                 PriceByCartSize(
                     price = deliveryMethod.bigCartNormalPricing + extraCosts,
-                    hasDeliveryCostsConditions = (
-                        bigCartIncreasedPricing != bigCartNormalPricing &&
-                            bigCartPromoPricing != bigCartNormalPricing
-                        ),
+                    hasDeliveryCostsConditions = true,
                     lowThreshold = deliveryMethod.bigCartThreshold.toDouble(),
                     highThreshold = Double.MAX_VALUE
                 ),
@@ -80,6 +72,7 @@ class DeliveryPricingDelegate(
             val freePricing = PriceByCartSize(
                 price = 0.0,
                 hasDeliveryCostsConditions = false,
+                isFirstDeliveryOffered = true,
                 lowThreshold = freeThreshold,
                 highThreshold = Double.MAX_VALUE
             )

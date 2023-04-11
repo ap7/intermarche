@@ -1,5 +1,10 @@
 package com.intermarche.moninter.domain.cart
 
+import android.content.SharedPreferences
+import com.intermarche.moninter.domain.checkout.deliveries.costsFixtures
+import com.intermarche.moninter.domain.checkout.deliveries.shippingMethodFixture
+import com.intermarche.moninter.domain.checkout.deliveries.timeSlotFixture
+import com.intermarche.moninter.domain.checkout.deliveries.timeSlotsFixtures
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsRepository
 import com.intermarche.moninter.domain.store.Data
 import com.intermarche.moninter.domain.store.Store
@@ -7,7 +12,10 @@ import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.CoroutinesTestRule
+import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Observable
@@ -15,6 +23,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -41,6 +50,9 @@ class FreeShippingConditionUseCaseTest {
     @Mock
     lateinit var remoteParamsRepository: RemoteParamsRepository
 
+    @Mock
+    lateinit var sharedPreferences: SharedPreferences
+
     lateinit var useCase: FreeShippingConditionUseCase
 
     @get:Rule
@@ -48,6 +60,8 @@ class FreeShippingConditionUseCaseTest {
 
     @Before
     fun setup() {
+        FeatureFlippingLocal.init(sharedPreferences)
+
         useCase = FreeShippingConditionUseCase(
             shoppingCart, storeRepository, storesManager, remoteParamsRepository
         )
@@ -289,24 +303,43 @@ class FreeShippingConditionUseCaseTest {
 
     @Test
     fun should_set_threshold_0_when_no_cost() = runTest {
-        val deliveryMethod: DeliveryMethod = mock()
-        given(deliveryMethod.locationFees).willReturn(0.0)
-        given(deliveryMethod.volumeFees).willReturn(0.0)
-        given(deliveryMethod.availableTimeslots()).willReturn(
-            listOf(Data.availableSlot1.copy(fees = 0.0))
+        val deliveryMethod = shippingMethodFixture.timeSlotsFixtures(
+            listOf(timeSlotFixture.costsFixtures(totalCost = 0.0))
+        )
+
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getNewTimeslotsId()), any()))
+            .willReturn(true)
+        given(storesManager.observeStoreStatus()).willReturn(
+            Observable.just(
+                StorePresent(Data.store)
+            )
+        )
+        given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
+            Result.success(
+                listOf(
+                    Data.timeSlot.copy(
+                        accessMode = Store.AccessMode.SHIPPING,
+                        freeDeliveryThresholdAmount = null
+                    )
+                )
+            )
         )
 
         // When
         val res = useCase.getThresholdForFreeShipping(deliveryMethod)
 
         // Then
-        assertEquals(0.0, res)
+        assertNotNull(res)
+        res?.let {
+            assertEquals(0.0, res.threshold, 0.01)
+            assertTrue(res.isAboveThreshold)
+            assertFalse(res.showRemainingAmount)
+        }
     }
 
     @Test
-    fun should_return_threshold_when_near() = runTest {
+    fun should_return_showRemaining_when_near() = runTest {
         val deliveryMethod: DeliveryMethod = mock()
-        given(deliveryMethod.locationFees).willReturn(1.0)
 
         // Given
         given(storesManager.observeStoreStatus()).willReturn(
@@ -332,14 +365,22 @@ class FreeShippingConditionUseCaseTest {
         val res = useCase.getThresholdForFreeShipping(deliveryMethod)
 
         // Then
-        assertEquals(50.0, res)
+        assertNotNull(res)
+        res?.let {
+            assertEquals(50.0, res.threshold, 0.01)
+            assertFalse(res.isAboveThreshold)
+            assertTrue(res.showRemainingAmount)
+        }
     }
 
     @Test
     fun should_return_null_when_no_threshold() = runTest {
-        val deliveryMethod: DeliveryMethod = mock()
-        given(deliveryMethod.locationFees).willReturn(1.0)
+        val deliveryMethod = shippingMethodFixture.timeSlotsFixtures(
+            listOf(timeSlotFixture.costsFixtures(totalCost = 3.0))
+        )
 
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getNewTimeslotsId()), any()))
+            .willReturn(true)
         // Given
         given(storesManager.observeStoreStatus()).willReturn(
             Observable.just(
@@ -365,9 +406,8 @@ class FreeShippingConditionUseCaseTest {
     }
 
     @Test
-    fun should_return_null_when_far_from_threshold() = runTest {
+    fun should_flags_false_when_far_from_threshold() = runTest {
         val deliveryMethod: DeliveryMethod = mock()
-        given(deliveryMethod.locationFees).willReturn(1.0)
 
         // Given
         given(storesManager.observeStoreStatus()).willReturn(
@@ -393,6 +433,11 @@ class FreeShippingConditionUseCaseTest {
         val res = useCase.getThresholdForFreeShipping(deliveryMethod)
 
         // Then
-        assertNull(res)
+        assertNotNull(res)
+        res?.let {
+            assertEquals(50.0, res.threshold, 0.01)
+            assertFalse(res.isAboveThreshold)
+            assertFalse(res.showRemainingAmount)
+        }
     }
 }

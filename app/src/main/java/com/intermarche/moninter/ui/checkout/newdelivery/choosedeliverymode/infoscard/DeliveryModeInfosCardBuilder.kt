@@ -19,9 +19,7 @@ class DeliveryModeInfosCardBuilder(
     private val firstDeliveryOfferedThreshold: Double? = null
 ) {
     fun buildInfos(): DeliveryModeInfosUiState {
-        val (deliveryCosts, deliveryCostSubtitle) = buildDeliveryCost()
-
-        return DeliveryModeInfosUiState(
+        val state = DeliveryModeInfosUiState(
             timetableLabelRes = if (deliveryMethod.accessMode == Store.AccessMode.DRIVE24) {
                 R.string.delivery_card_drive24_schedule
             } else null,
@@ -31,11 +29,14 @@ class DeliveryModeInfosCardBuilder(
                 buildStoreTimeTable() else null,
             conditions = buildConditions(),
             paymentModes = buildPaymentModes(),
-            deliveryCostSubtitle = deliveryCostSubtitle,
-            deliveryCost = deliveryCosts,
             hasDeliveryPricingHelp = deliveryMethod.accessMode != Store.AccessMode.SHIPPING,
-            deliveryCostsConditions = deliveryCosts.any { it.priceConditions }
+            deliveryCostSubtitle = null,
+            deliveryCost = emptyList(),
+            deliveryCostsConditions = false,
+            deliveryOfferedPdvOnly = false
         )
+
+        return addDeliveryCost(state)
     }
 
     private fun buildConditions(): List<LabelHolder> {
@@ -93,44 +94,59 @@ class DeliveryModeInfosCardBuilder(
         return paymentModes
     }
 
-    private fun buildDeliveryCost(): Pair<List<PricingDetailRowUiState>, Int?> {
+    private fun addDeliveryCost(state: DeliveryModeInfosUiState): DeliveryModeInfosUiState {
         return when (deliveryMethod.accessMode) {
             Store.AccessMode.DRIVE, Store.AccessMode.PICKUP ->
-                buildOfferedDeliveryCost(false) to null
+                addOfferedDeliveryCost(state, false, false)
             else -> {
                 val delegate =
                     DeliveryPricingDelegate(deliveryMethod, firstDeliveryOfferedThreshold)
 
                 delegate.buildDeliveryCostPricing()
                 delegate.allFreePricing?.let {
-                    buildOfferedDeliveryCost(it.hasDeliveryCostsConditions) to null
+                    addOfferedDeliveryCost(
+                        state = state,
+                        priceConditions = it.hasDeliveryCostsConditions,
+                        isFirstDeliveryOffered = it.isFirstDeliveryOffered
+                    )
                 } ?: run {
-                    buildDeliveryCostPricing(delegate.pricing.reversed())
+                    addDeliveryCostPricing(state, delegate.pricing.reversed())
                 }
             }
         }
     }
 
-    private fun buildOfferedDeliveryCost(priceConditions: Boolean = false): List<PricingDetailRowUiState> {
+    private fun addOfferedDeliveryCost(
+        state: DeliveryModeInfosUiState,
+        priceConditions: Boolean = false,
+        isFirstDeliveryOffered: Boolean = false
+    ): DeliveryModeInfosUiState {
         val labelRes = when (deliveryMethod.accessMode) {
             Store.AccessMode.DRIVE, Store.AccessMode.PICKUP ->
                 R.string.delivery_card_drives_pricing
             Store.AccessMode.DRIVE24 -> R.string.delivery_card_drive24_pricing
             Store.AccessMode.SHIPPING -> R.string.delivery_card_shipping_pricing
         }
-        return listOf(
-            PricingDetailRowUiState(
-                label = stringRes(labelRes),
-                amount = PricingDetailRowUiState.buildOfferableAmount(0.0),
-                amountColor = PricingDetailRowUiState.computeOfferableAmountColor(0.0),
-                priceConditions = priceConditions
-            )
+        return state.copy(
+            deliveryCost = listOf(
+                PricingDetailRowUiState(
+                    label = stringRes(labelRes),
+                    amount = if (isFirstDeliveryOffered) {
+                        stringRes(R.string.delivery_card_shipping_pricing_first_offered)
+                    } else PricingDetailRowUiState.buildOfferableAmount(0.0),
+                    amountColor = PricingDetailRowUiState.computeOfferableAmountColor(0.0),
+                    priceConditions = priceConditions
+                )
+            ),
+            deliveryCostsConditions = priceConditions,
+            deliveryOfferedPdvOnly = isFirstDeliveryOffered
         )
     }
 
-    private fun buildDeliveryCostPricing(
-        pricing: List<DeliveryPricingDelegate.PriceByCartSize>
-    ): Pair<List<PricingDetailRowUiState>, Int?> {
+    private fun addDeliveryCostPricing(
+        state: DeliveryModeInfosUiState,
+        pricing: List<DeliveryPricingDelegate.PriceByCartSize>,
+    ): DeliveryModeInfosUiState {
         val deliveryCostSubtitle = when (deliveryMethod.accessMode) {
             Store.AccessMode.SHIPPING ->
                 R.string.delivery_card_shipping_pricing_subtitle
@@ -141,16 +157,18 @@ class DeliveryModeInfosCardBuilder(
         return pricing.firstOrNull()?.takeIf {
             pricing.size == 1 && it.lowThreshold == 0.0 && it.highThreshold == Double.MAX_VALUE
         }?.let { onePricing ->
-            listOf(
-                PricingDetailRowUiState(
-                    label = stringRes(deliveryCostSubtitle),
-                    amount = PricingDetailRowUiState.buildOfferableAmount(onePricing.price),
-                    amountColor = PricingDetailRowUiState.computeOfferableAmountColor(onePricing.price),
-                    priceConditions = onePricing.hasDeliveryCostsConditions
+            state.copy(
+                deliveryCost = listOf(
+                    PricingDetailRowUiState(
+                        label = stringRes(deliveryCostSubtitle),
+                        amount = PricingDetailRowUiState.buildOfferableAmount(onePricing.price),
+                        amountColor = PricingDetailRowUiState.computeOfferableAmountColor(onePricing.price),
+                        priceConditions = onePricing.hasDeliveryCostsConditions
+                    )
                 )
-            ) to null
-        } ?: (
-            pricing.map { rowData ->
+            )
+        } ?: state.copy(
+            deliveryCost = pricing.map { rowData ->
                 PricingDetailRowUiState(
                     label = when {
                         rowData.lowThreshold == 0.0 -> stringRes(
@@ -176,11 +194,17 @@ class DeliveryModeInfosCardBuilder(
                             )
                         )
                     },
-                    amount = PricingDetailRowUiState.buildOfferableAmount(rowData.price),
+                    amount = if (rowData.isFirstDeliveryOffered) {
+                        stringRes(R.string.delivery_card_shipping_pricing_first_offered)
+                    } else PricingDetailRowUiState.buildOfferableAmount(rowData.price),
                     amountColor = PricingDetailRowUiState.computeOfferableAmountColor(rowData.price),
                     priceConditions = rowData.hasDeliveryCostsConditions
                 )
-            } to deliveryCostSubtitle
-            )
+            },
+            deliveryCostSubtitle = deliveryCostSubtitle,
+            deliveryCostsConditions = pricing.any { it.hasDeliveryCostsConditions },
+            deliveryOfferedPdvOnly = pricing.any { it.isFirstDeliveryOffered }
+
+        )
     }
 }

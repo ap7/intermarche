@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.shared.views.form
 
 import android.view.View
 import android.view.ViewGroup
+import androidx.annotation.UiThread
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
 import com.intermarche.moninter.ui.shared.views.OptionalSpinner
 import com.intermarche.moninter.utils.children
@@ -10,6 +11,7 @@ class FormValidator {
 
     private var fields = listOf<FormInputValidator>()
 
+    @UiThread
     fun validateForm(): Boolean {
         var fieldInError: View? = null
         fields.filter { it.view.isEnabled && it.view.visibility == View.VISIBLE }

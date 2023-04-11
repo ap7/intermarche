@@ -3,157 +3,232 @@ package com.intermarche.moninter.ui.designsystem.atoms
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.intermarche.moninter.design_system.R
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.Palette
 
 @Composable
-fun TagDisabled(text: String, modifier: Modifier = Modifier) {
+fun TagDisabled(
+    text: String,
+    modifier: Modifier = Modifier,
+    hasMoreInfos: Boolean = false,
+) {
     Tag(
         text,
         backgroundColor = ItmColors.outline,
         textColor = ItmColors.grey700,
-        modifier = modifier
+        modifier = modifier,
+        hasMoreInfos = hasMoreInfos,
     )
 }
 
 @Composable
-fun TagAccent(text: String, modifier: Modifier = Modifier) {
-    MonInterTheme {
-        Tag(
-            text,
-            textColor = MaterialTheme.colorScheme.onPrimary,
-            backgroundColor = MaterialTheme.colorScheme.primary,
-            modifier = modifier
-        )
-    }
+fun TagAccent(
+    text: String,
+    modifier: Modifier = Modifier,
+    hasMoreInfos: Boolean = false,
+) {
+    Tag(
+        text,
+        textColor = MaterialTheme.colorScheme.onPrimary,
+        backgroundColor = MaterialTheme.colorScheme.primary,
+        modifier = modifier,
+        hasMoreInfos = hasMoreInfos,
+    )
 }
 
 @Composable
-fun TagError(text: String, modifier: Modifier = Modifier) {
-    MonInterTheme {
-        Tag(
-            text,
-            textColor = MaterialTheme.colorScheme.onError,
-            backgroundColor = MaterialTheme.colorScheme.error,
-            modifier = modifier
-        )
-    }
+fun TagError(
+    text: String,
+    modifier: Modifier = Modifier,
+    hasMoreInfos: Boolean = false,
+) {
+    Tag(
+        text,
+        textColor = MaterialTheme.colorScheme.onError,
+        backgroundColor = MaterialTheme.colorScheme.error,
+        modifier = modifier,
+        hasMoreInfos = hasMoreInfos,
+    )
 }
 
 @Composable
-fun TagPositive(text: String, modifier: Modifier = Modifier) {
+fun TagPositive(
+    text: String,
+    modifier: Modifier = Modifier,
+    hasMoreInfos: Boolean = false,
+) {
     Tag(
         text,
         backgroundColor = ItmColors.positiveColor,
         textColor = ItmColors.white,
-        modifier = modifier
+        modifier = modifier,
+        hasMoreInfos = hasMoreInfos,
     )
 }
 
 @Composable
-fun TagWarning(text: String, modifier: Modifier = Modifier) {
+fun TagWarning(
+    text: String,
+    modifier: Modifier = Modifier,
+    hasMoreInfos: Boolean = false,
+) {
     Tag(
         text,
         backgroundColor = ItmColors.warningColor,
         textColor = ItmColors.grey800,
-        modifier = modifier
+        modifier = modifier,
+        hasMoreInfos = hasMoreInfos,
     )
 }
 
 @Composable
-fun TagInformation(text: String, modifier: Modifier = Modifier) {
+fun TagInformation(
+    text: String,
+    modifier: Modifier = Modifier,
+    hasMoreInfos: Boolean = false,
+) {
     Tag(
         text,
         backgroundColor = ItmColors.blueGrey,
         textColor = ItmColors.defaultTextColor,
-        modifier = modifier
+        modifier = modifier,
+        hasMoreInfos = hasMoreInfos,
     )
 }
 
 @Composable
-fun TagPromotions(text: String, modifier: Modifier = Modifier) {
+fun TagPromotions(
+    text: String,
+    modifier: Modifier = Modifier,
+    hasMoreInfos: Boolean = false,
+) {
     Tag(
         text,
         backgroundColor = ItmColors.benefitColor,
         textColor = ItmColors.defaultTextColor,
-        modifier = modifier
+        modifier = modifier,
+        hasMoreInfos = hasMoreInfos,
     )
 }
 
 @Composable
-fun TagLightenDisabled(text: String, modifier: Modifier = Modifier) {
+fun TagLightenDisabled(
+    text: String,
+    modifier: Modifier = Modifier,
+    hasMoreInfos: Boolean = false,
+) {
     Tag(
         text,
         backgroundColor = ItmColors.grey50,
         textColor = ItmColors.grey600,
-        modifier = modifier
+        modifier = modifier,
+        hasMoreInfos = hasMoreInfos,
     )
 }
 
 @Composable
-fun TagLightenAccent(text: String, modifier: Modifier = Modifier) {
-    MonInterTheme {
-        Tag(
-            text,
-            textColor = ItmColors.white,
-            backgroundColor = ItmColors.red400,
-            modifier = modifier
-        )
-    }
+fun TagLightenAccent(
+    text: String,
+    modifier: Modifier = Modifier,
+    hasMoreInfos: Boolean = false,
+) {
+    Tag(
+        text,
+        textColor = ItmColors.white,
+        backgroundColor = ItmColors.red400,
+        modifier = modifier,
+        hasMoreInfos = hasMoreInfos,
+    )
 }
 
 @Composable
-fun TagLightenError(text: String, modifier: Modifier = Modifier) {
-    MonInterTheme {
-        Tag(
-            text,
-            textColor = Palette.red600,
-            backgroundColor = ItmColors.red50,
-            modifier = modifier
-        )
-    }
+fun TagLightenError(
+    text: String,
+    modifier: Modifier = Modifier,
+    hasMoreInfos: Boolean = false,
+) {
+    Tag(
+        text,
+        textColor = Palette.red600,
+        backgroundColor = ItmColors.red50,
+        modifier = modifier,
+        hasMoreInfos = hasMoreInfos,
+    )
 }
 
 @Composable
-fun TagLightenPositive(text: String, modifier: Modifier = Modifier) {
+fun TagLightenPositive(
+    text: String,
+    modifier: Modifier = Modifier,
+    hasMoreInfos: Boolean = false,
+) {
     Tag(
         text,
         backgroundColor = ItmColors.green50,
         textColor = Palette.green600,
-        modifier = modifier
+        modifier = modifier,
+        hasMoreInfos = hasMoreInfos,
     )
 }
 
 @Composable
-fun TagLightenWarning(text: String, modifier: Modifier = Modifier) {
+fun TagLightenWarning(
+    text: String,
+    modifier: Modifier = Modifier,
+    hasMoreInfos: Boolean = false,
+) {
     Tag(
         text,
         backgroundColor = ItmColors.orange50,
         textColor = Palette.orange800,
-        modifier = modifier
+        modifier = modifier,
+        hasMoreInfos = hasMoreInfos,
     )
 }
 
 @Composable
-fun TagLightenInformation(text: String, modifier: Modifier = Modifier) {
-    TagInformation(text = text, modifier = modifier)
+fun TagLightenInformation(
+    text: String,
+    modifier: Modifier = Modifier,
+    hasMoreInfos: Boolean = false,
+) {
+    TagInformation(
+        text = text,
+        modifier = modifier,
+        hasMoreInfos = hasMoreInfos,
+    )
 }
 
 @Composable
-fun TagLightenPromotions(text: String, modifier: Modifier = Modifier) {
-    TagPromotions(text = text, modifier = modifier)
+fun TagLightenPromotions(
+    text: String,
+    modifier: Modifier = Modifier,
+    hasMoreInfos: Boolean = false,
+) {
+    TagPromotions(
+        text = text,
+        modifier = modifier,
+        hasMoreInfos = hasMoreInfos,
+    )
 }
 
 @Composable
@@ -161,16 +236,39 @@ private fun Tag(
     text: String,
     backgroundColor: Color,
     textColor: Color,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    hasMoreInfos: Boolean = false,
 ) {
-    Text(
-        text = text,
-        color = textColor,
-        style = ItmTextStyles.buttonS,
-        modifier = modifier
-            .background(color = backgroundColor, RoundedCornerShape(percent = 50))
-            .padding(horizontal = 12.dp, vertical = 4.dp)
-    )
+    val tagModifier = modifier
+        .background(color = backgroundColor, RoundedCornerShape(percent = 50))
+        .padding(vertical = 4.dp)
+
+    if (hasMoreInfos) {
+        Row(
+            modifier = tagModifier.padding(start = 12.dp, end = 4.dp),
+            horizontalArrangement = spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = text,
+                color = textColor,
+                style = ItmTextStyles.buttonS
+            )
+            Icon(
+                painterResource(id = R.drawable.ic_information_filled),
+                contentDescription = null,
+                tint = textColor,
+                modifier = Modifier.size(16.dp)
+            )
+        }
+    } else {
+        Text(
+            text = text,
+            color = textColor,
+            style = ItmTextStyles.buttonS,
+            modifier = tagModifier.padding(horizontal = 12.dp)
+        )
+    }
 }
 
 @Preview
@@ -181,8 +279,8 @@ private fun PreviewTagFilleds() {
             verticalArrangement = Arrangement.spacedBy(16.dp),
             modifier = Modifier.padding(16.dp)
         ) {
-            TagPositive("Positive")
-            TagWarning("Warning")
+            TagPositive("Positive", hasMoreInfos = true)
+            TagWarning("Warning", hasMoreInfos = true)
             TagError("Error")
             TagAccent("Accent")
             TagDisabled("Disabled")

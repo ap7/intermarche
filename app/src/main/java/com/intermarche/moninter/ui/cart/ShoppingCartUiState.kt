@@ -53,6 +53,11 @@ data class CartHeaderUiState(
     val cartsIndex: LabelHolder? = null,
     val productsCount: Int = 0,
     val onClickClearCart: ((String, String?) -> Unit)? = null,
-    val remainingAmountForFreeDelivery: LabelHolder? = null,
-    val onClickRemaingAmountForFreeDelivery: (() -> Unit)? = null
+    val remainingAmountForFreeDelivery: MessageWithMoreInfoUiState? = null,
+)
+
+data class MessageWithMoreInfoUiState(
+    val message: LabelHolder,
+    val moreInfosTitle: LabelHolder,
+    val moreInfosMessage: LabelHolder
 )

@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.signup
 
+import androidx.annotation.UiThread
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -58,16 +59,17 @@ abstract class FullFormViewModel(
 
     val isLoading = ObservableBoolean()
 
+    @UiThread
     private fun isFormValid(): Boolean = if (!form.validator.validateForm()) {
         listener?.onMissingMandatoryInfoError()
         false
     } else true
 
     fun submitForm() {
+        if (!isFormValid()) {
+            return
+        }
         viewModelScope.launch(backgroundDispatcher) {
-            if (!isFormValid()) {
-                return@launch
-            }
             isLoading.set(true)
             createAccount()
                 .onSuccess {

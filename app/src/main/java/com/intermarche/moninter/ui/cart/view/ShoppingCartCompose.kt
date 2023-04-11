@@ -5,7 +5,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
@@ -77,6 +76,7 @@ import com.intermarche.moninter.ui.designsystem.organisms.DialogProductList
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
 import com.intermarche.moninter.ui.designsystem.organisms.MoreMenu
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
+import com.intermarche.moninter.ui.designsystem.showMoreInfosOnClick
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
@@ -386,12 +386,8 @@ fun CartHeader(state: CartHeaderUiState) {
             }
             remainingAmountForFreeDelivery?.let {
                 val inlineContentId = "inlineContentId"
-                var modifier = Modifier.padding(start = 32.dp, end = 16.dp, top = 8.dp)
-                onClickRemaingAmountForFreeDelivery?.let {
-                    modifier = modifier.clickable(onClick = it)
-                }
                 TextContentMSB(
-                    labelAnnotatedString = toAnnotatedString(labelResData = it)
+                    labelAnnotatedString = toAnnotatedString(labelResData = it.message)
                         .plus(buildAnnotatedString { appendInlineContent(inlineContentId) }),
                     color = ItmColors.positiveColor,
                     inlineContent = mapOf(
@@ -410,7 +406,11 @@ fun CartHeader(state: CartHeaderUiState) {
                             )
                         }
                     ),
-                    modifier = modifier
+                    modifier = Modifier.padding(start = 32.dp, end = 16.dp, top = 8.dp).showMoreInfosOnClick(
+                        activated = true,
+                        title = it.moreInfosTitle,
+                        message = it.moreInfosMessage
+                    )
                 )
             }
         }

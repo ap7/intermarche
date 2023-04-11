@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.design_system.R as DSR
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.ui.cart.MessageWithMoreInfoUiState
 import com.intermarche.moninter.ui.checkout.delivery.rectifyaddress.RectifyAddressDialog
 import com.intermarche.moninter.ui.designsystem.TextButtonS
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
@@ -47,7 +48,7 @@ import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButtonBlack
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryOutlinedButtonBlack
-import com.intermarche.moninter.ui.designsystem.atoms.TagPositive
+import com.intermarche.moninter.ui.designsystem.atoms.TagLightenPositive
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
@@ -58,6 +59,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextTitle1
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
+import com.intermarche.moninter.ui.designsystem.showMoreInfosOnClick
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringRes
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
@@ -222,7 +224,17 @@ private fun DeliveryModeContent(
             verticalSpacing = 4.dp,
             leftContent = { TextTitle2(labelRes = state.titleRes) },
             rightContent = state.freeLabel?.let {
-                { TagPositive(toString(labelResData = it)) }
+                {
+                    TagLightenPositive(
+                        toString(labelResData = it.message),
+                        hasMoreInfos = true,
+                        modifier = Modifier.showMoreInfosOnClick(
+                            activated = true,
+                            title = it.moreInfosTitle,
+                            message = it.moreInfosMessage
+                        )
+                    )
+                }
             }
         )
 
@@ -436,7 +448,12 @@ val driveDeliveryModeFixture = DeliveryModeUiState(
     timeslotsCountLabel = quantityStringRes(R.plurals.delivery_card_timeslots_availables, 25, 25),
     timeslotsStartLabel = stringRes(R.string.delivery_card_timeslots_start, "aujourd'hui", "12h00"),
     timeslotsEndLabel = stringRes(R.string.delivery_card_timeslots_end, "vendredi 28 décembre", "20h00"),
-    freeLabel = LabelHolder.StringData("Offerte dès 150 € d'achats"),
+    freeLabel =
+    MessageWithMoreInfoUiState(
+        message = LabelHolder.StringData("Offerte dès 150 € d'achats"),
+        moreInfosTitle = stringRes(R.string.delivery_card_shipping_offered_more_info_title),
+        moreInfosMessage = stringRes(R.string.delivery_card_shipping_offered_more_info_message)
+    ),
     infos = mockDeliveryInfoShipping,
     error = null
 )

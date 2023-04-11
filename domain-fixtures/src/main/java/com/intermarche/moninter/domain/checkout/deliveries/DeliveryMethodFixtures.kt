@@ -42,6 +42,22 @@ val timeSlotFixture = Deliveries.TimeSlot(
 
 fun Deliveries.TimeSlot.unavailableFixture() = copy(available = false)
 
+fun Deliveries.TimeSlot.costsFixtures(
+    totalCost: Double = 0.0,
+    cost: Double = 0.0,
+    volumeCost: Double? = null,
+    housingCost: Double? = null,
+) = copy(
+    deliveryCosts = listOf(
+        Deliveries.DeliveryCosts(
+            cost = cost,
+            volumeCost = volumeCost,
+            housingCost = housingCost,
+            totalCost = totalCost,
+        )
+    )
+)
+
 val deliveryMethodFixture = DeliveryMethod(
     accessMode = Store.AccessMode.DRIVE,
     deliveryType = DeliveryType.DRIVE,

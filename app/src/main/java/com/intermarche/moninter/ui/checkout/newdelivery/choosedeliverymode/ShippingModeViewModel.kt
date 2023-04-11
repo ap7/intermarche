@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.cart.MessageWithMoreInfoUiState
 import com.intermarche.moninter.ui.checkout.delivery.rectifyaddress.RectifyAddressViewModel
 import com.intermarche.moninter.ui.checkout.newdelivery.DeliveryActivity
 import com.intermarche.moninter.ui.checkout.newdelivery.choosedeliverymode.infoscard.DeliveryModeInfosCardBuilder
@@ -72,14 +73,15 @@ class ShippingModeViewModel(
     }
 
     override suspend fun asynchronousInit() {
+        val freeThreshold = freeShippingConditionUseCase.getThresholdForFreeShipping(deliveryMethod)
         stateMutable.update {
             it.copy(
-                freeLabel = shippingOfferedLabel(),
+                freeLabel = if (it.error == null) shippingOfferedLabels(freeThreshold) else null,
                 infos = DeliveryModeInfosCardBuilder(
                     deliveryMethod = deliveryMethod,
                     chooseDeliveryUseCase = chooseDeliveryUseCase,
-                    firstDeliveryOfferedThreshold = freeShippingConditionUseCase
-                        .getFirstDeliveryOfferedThresholdAmount()
+                    firstDeliveryOfferedThreshold = freeThreshold?.threshold
+                        ?.takeIf { freeThreshold.isFristDeliveryOffered }
                 ).buildInfos()
             )
         }
@@ -127,15 +129,42 @@ class ShippingModeViewModel(
         return deliveryMethod.shippingAddress?.asOneLine()
     }
 
-    private suspend fun shippingOfferedLabel(): LabelHolder? {
-        val remainingAmount = freeShippingConditionUseCase.getThresholdForFreeShipping(deliveryMethod)
+    private fun shippingOfferedLabels(
+        thresholds: FreeShippingConditionUseCase.ThresholdForFreeShipping?
+    ): MessageWithMoreInfoUiState? {
         return when {
-            remainingAmount == null -> null
-            remainingAmount > 0 -> stringRes(
-                R.string.delivery_card_shipping_offered_threshold,
-                PriceFormatter.format(price = remainingAmount, round = true)
+            thresholds == null -> null
+            thresholds.showRemainingAmount ->
+                MessageWithMoreInfoUiState(
+                    message = stringRes(
+                        if (thresholds.isFristDeliveryOffered) R.string.delivery_card_shipping_first_offered_threshold
+                        else R.string.delivery_card_shipping_offered_threshold,
+                        PriceFormatter.format(price = thresholds.threshold, round = true)
+                    ),
+                    moreInfosTitle = stringRes(
+                        if (thresholds.isFristDeliveryOffered)
+                            R.string.delivery_card_shipping_first_offered_more_info_title
+                        else R.string.delivery_card_shipping_offered_more_info_title
+                    ),
+                    moreInfosMessage = stringRes(
+                        R.string.delivery_card_shipping_offered_more_info_message
+                    )
+                )
+            thresholds.isAboveThreshold -> MessageWithMoreInfoUiState(
+                message = stringRes(
+                    if (thresholds.isFristDeliveryOffered)
+                        R.string.delivery_card_shipping_first_offered
+                    else R.string.delivery_card_shipping_offered
+                ),
+                moreInfosTitle = stringRes(
+                    if (thresholds.isFristDeliveryOffered)
+                        R.string.delivery_card_shipping_first_offered_more_info_title
+                    else R.string.delivery_card_shipping_offered_more_info_title
+                ),
+                moreInfosMessage = stringRes(
+                    R.string.delivery_card_shipping_offered_more_info_message
+                )
             )
-            remainingAmount <= 0 -> stringRes(R.string.delivery_card_shipping_offered)
             else -> null
         }
     }

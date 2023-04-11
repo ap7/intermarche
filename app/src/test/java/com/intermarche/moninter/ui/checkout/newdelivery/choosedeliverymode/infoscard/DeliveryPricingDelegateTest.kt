@@ -98,7 +98,7 @@ class DeliveryPricingDelegateTest {
         assertEquals(
             DeliveryPricingDelegate.PriceByCartSize(
                 price = 0.0,
-                hasDeliveryCostsConditions = false,
+                hasDeliveryCostsConditions = true,
                 lowThreshold = 20.0,
                 highThreshold = Double.MAX_VALUE
             ),
@@ -224,6 +224,7 @@ class DeliveryPricingDelegateTest {
             DeliveryPricingDelegate.PriceByCartSize(
                 price = 0.0,
                 hasDeliveryCostsConditions = false,
+                isFirstDeliveryOffered = true,
                 lowThreshold = 140.0,
                 highThreshold = Double.MAX_VALUE
             ),
@@ -273,6 +274,7 @@ class DeliveryPricingDelegateTest {
             DeliveryPricingDelegate.PriceByCartSize(
                 price = 0.0,
                 hasDeliveryCostsConditions = false,
+                isFirstDeliveryOffered = true,
                 lowThreshold = 120.0,
                 highThreshold = Double.MAX_VALUE
             ),
@@ -312,6 +314,7 @@ class DeliveryPricingDelegateTest {
             DeliveryPricingDelegate.PriceByCartSize(
                 price = 0.0,
                 hasDeliveryCostsConditions = false,
+                isFirstDeliveryOffered = true,
                 lowThreshold = 20.0,
                 highThreshold = Double.MAX_VALUE
             ),
@@ -326,7 +329,7 @@ class DeliveryPricingDelegateTest {
 
         // Given
         val deliveryMethod = baseDeliveryMethod.copy(
-            smallCartThreshold =	80,
+            smallCartThreshold = 80,
             bigCartThreshold = 180,
             smallCartNormalPricing = 9.0,
             normalCartNormalPricing	= 9.0,
@@ -349,23 +352,24 @@ class DeliveryPricingDelegateTest {
         delegate.buildDeliveryCostPricing()
 
         // Then
+        assertEquals(2, delegate.pricing.size)
         assertEquals(
             listOf(
                 DeliveryPricingDelegate.PriceByCartSize(
                     price = 9.0,
-                    hasDeliveryCostsConditions = false,
+                    hasDeliveryCostsConditions = true,
                     lowThreshold = 0.0,
                     highThreshold = 80.0
                 ),
                 DeliveryPricingDelegate.PriceByCartSize(
                     price = 0.0,
                     hasDeliveryCostsConditions = false,
+                    isFirstDeliveryOffered = true,
                     lowThreshold = 80.0,
                     highThreshold = Double.MAX_VALUE
                 )
             ),
             delegate.pricing
         )
-        assertEquals(2, delegate.pricing.size)
     }
 }

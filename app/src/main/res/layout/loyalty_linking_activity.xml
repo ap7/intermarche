@@ -19,18 +19,6 @@
             android:orientation="vertical">
 
             <TextView
-                style="?attr/textAppearanceHeadlineMedium"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
-                android:lineSpacingMultiplier="1.31"
-                android:paddingEnd="@dimen/form_horizontal_margin"
-                android:paddingStart="@dimen/form_horizontal_margin"
-                android:text="@string/loyalty_linking_content_title"
-
-                />
-
-            <TextView
                 style="@style/AppTheme.TextAppearance"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -41,13 +29,35 @@
                 android:text="@string/loyalty_linking_content_msg" />
 
             <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+                android:id="@+id/loyalty_association_form_textinput_card_number"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="33dp"
+                android:paddingEnd="@dimen/form_horizontal_margin"
+                android:paddingStart="@dimen/form_horizontal_margin"
+                android:layout_marginBottom="@dimen/value_2dp"
+                app:isRequired="true">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/loyalty_association_edittext_card_number"
+                    style="@style/AppTheme.TextAppearance.EditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:drawableEnd="@drawable/ic_barcode"
+                    android:hint="@string/loyalty_linking_card_number"
+                    android:inputType="number"
+                    android:lineSpacingMultiplier="1.31"
+                    android:maxLines="1" />
+
+            </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+            <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                 android:id="@+id/loyalty_association_form_textinput_firstname"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="33dp"
                 android:paddingEnd="@dimen/form_horizontal_margin"
                 android:paddingStart="@dimen/form_horizontal_margin"
-
                 app:isRequired="true">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -78,30 +88,6 @@
                     android:layout_height="wrap_content"
                     android:hint="@string/full_form_field_lastname"
                     android:inputType="textPersonName"
-                    android:lineSpacingMultiplier="1.31"
-                    android:maxLines="1" />
-
-            </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
-
-            <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
-                android:id="@+id/loyalty_association_form_textinput_card_number"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="33dp"
-                android:paddingEnd="@dimen/form_horizontal_margin"
-                android:paddingStart="@dimen/form_horizontal_margin"
-                android:layout_marginBottom="@dimen/value_2dp"
-
-                app:isRequired="true">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/loyalty_association_edittext_card_number"
-                    style="@style/AppTheme.TextAppearance.EditText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:drawableEnd="@drawable/ic_barcode"
-                    android:hint="@string/loyalty_linking_card_number"
-                    android:inputType="number"
                     android:lineSpacingMultiplier="1.31"
                     android:maxLines="1" />
 

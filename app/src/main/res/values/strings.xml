@@ -626,8 +626,7 @@
     <string name="loyalty_validate_error_already_associated_title">La carte est déjà associée à un autre compte, veuillez contacter le service client.</string>
     <string name="loyalty_linking_button">@string/validate</string>
     <string name="loyalty_linking_card_number">Numéro de carte de fidélité</string>
-    <string name="loyalty_linking_content_msg">Votre carte de fidélité est associée à vos nom, prénom et date de naissance. Si vous les modifiez, elle ne sera plus associée à votre compte et vous ne pourrez plus profiter de ses avantages en ligne.</string>
-    <string name="loyalty_linking_content_title">Saisissez les informations telles qu’elles apparaissent sur votre carte.</string>
+    <string name="loyalty_linking_content_msg">Entrez le numéro de votre carte de fidélité pour l’associer à votre compte Intermarché et profiter de vos avantages, même en ligne.</string>
     <string name="loyalty_linking_title">Associer ma carte</string>
     <string name="loyalty_setup_linking_cta">Associer ma carte</string>
     <string name="loyalty_setup_linking_cta_primary">Associer ma carte de fidélité</string>

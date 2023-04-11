@@ -22,6 +22,7 @@ interface OnlinePreferences {
     fun removeAccount()
     fun containsAccount(): Boolean
     fun deleteLoyaltyCardFromLocalAccount()
+    fun saveLoyaltyCard(cardNumber: String)
 
     fun saveLoyaltyStore(store: Store)
     fun getLoyaltyStore(): Store?

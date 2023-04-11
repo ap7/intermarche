@@ -611,10 +611,6 @@ class TagManager(
     fun sendEditBillingAddressView() {
     }
 
-    fun sendLoyaltyTermsConfirmed(isCreation: Boolean) {
-        withBatch { loyaltyTermsConfirmed() }
-    }
-
     fun sendLoyaltyVouchersZonePressed() {
     }
 

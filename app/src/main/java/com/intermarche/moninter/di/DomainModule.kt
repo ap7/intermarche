@@ -94,6 +94,7 @@ import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.domain.incidents.IncidentsRepository
 import com.intermarche.moninter.domain.incidents.IncidentsUseCase
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
+import com.intermarche.moninter.domain.loyalty.CreateLoyaltyCardUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.mkpsellerinfo.GetMkpSellerEvaluationsUseCase
@@ -1149,4 +1150,10 @@ class DomainModule {
         shoppingCart: ShoppingCart,
         storesManager: UserStoresManager
     ) = CheckoutAuthenticationUseCase(shoppingCart, storesManager)
+
+    @Provides
+    fun provideCreateLoyaltyCardUseCase(
+        loyaltyRepository: LoyaltyRepository,
+        onlinePreferences: OnlinePreferences
+    ) = CreateLoyaltyCardUseCase(loyaltyRepository, onlinePreferences)
 }

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.loyalty
 
 import android.content.SharedPreferences
 import android.os.Build
+import app.cash.turbine.test
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.data.IntermarcheUserProfile
@@ -11,8 +12,8 @@ import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.account.TosData
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.domain.loyalty.CreateLoyaltyCardUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
@@ -33,10 +34,13 @@ import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
-import io.reactivex.observers.TestObserver
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
 import org.hamcrest.CoreMatchers.equalTo
 import org.junit.Assert.assertThat
 import org.junit.Before
@@ -51,10 +55,12 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.threeten.bp.LocalDate
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class LoyaltyFlowViewModelTest {
 
+    private val testDispatcher: TestDispatcher = StandardTestDispatcher()
     private val mockedAccountService = mock<AccountService>()
 
     @Mock
@@ -77,6 +83,9 @@ class LoyaltyFlowViewModelTest {
     private lateinit var viewModel: LoyaltyFlowViewModel
     private lateinit var barcodeViewModel: BarCodeViewModeSearch
     private lateinit var verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase
+
+    @Mock
+    private lateinit var createLoyaltyCardUseCase: CreateLoyaltyCardUseCase
     private lateinit var form: FullFormModel
     private lateinit var loyaltyRepository: LoyaltyRepository
 
@@ -104,36 +113,17 @@ class LoyaltyFlowViewModelTest {
         viewModel = LoyaltyFlowViewModel(
             mockedAccountService,
             verifyLoyaltyCardUseCase,
+            createLoyaltyCardUseCase,
             userProfile,
             termsOfServiceApi, UrlEnvConfig.QA,
             form = form,
             storesManager = storesManager,
             shouldResetLoyaltyFlow = true,
             loyaltyRepository = loyaltyRepository,
-            localPreferences = localPreferences
+            localPreferences = localPreferences,
+            backgroundDispatcher = testDispatcher
         )
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accountId"))
-    }
-
-    @Test
-    fun should_complete_when_no_errors() {
-        given(mockedAccountService.updateAccount(any(), any())).willReturn(Completable.complete())
-        val observer = TestObserver<Unit>()
-        viewModel.updateAccountWithLoyaltyInfo().subscribe(observer)
-        observer.assertComplete()
-    }
-
-    @Test
-    fun should_handle_unexpected_error() {
-        given(mockedAccountService.updateAccount(any(), any())).willReturn(
-            Completable.error(
-                Exception()
-            )
-        )
-        val observer = TestObserver<Unit>()
-        viewModel.updateAccountWithLoyaltyInfo().subscribe(observer)
-        observer.assertError(Exception::class.java)
-        observer.assertErrorMessage(null)
     }
 
     @Test
@@ -151,8 +141,9 @@ class LoyaltyFlowViewModelTest {
 
         // When
         val viewModel = LoyaltyFlowViewModel(
-            mockedAccountService, verifyLoyaltyCardUseCase, userProfile, termsOfServiceApi,
-            UrlEnvConfig.QA, formModel, storesManager, false, loyaltyRepository, localPreferences
+            mockedAccountService, verifyLoyaltyCardUseCase, createLoyaltyCardUseCase,
+            userProfile, termsOfServiceApi, UrlEnvConfig.QA, formModel, storesManager,
+            false, loyaltyRepository, localPreferences
         )
 
         // Then
@@ -243,29 +234,80 @@ class LoyaltyFlowViewModelTest {
     }
 
     @Test
-    fun should_not_update_information_when_it_is_same_as_account_data() {
+    fun should_attach_loyalty_card() = runTest(testDispatcher) {
         // Given
-        // -> barCodeviewModel is initialized with account data
-        given(mockedAccountService.updateAccount(any(), any())).willReturn(Completable.complete())
         viewModel.form.loyaltyCardNumber = "cardNumber"
+        viewModel.tosCode = "code"
+        viewModel.tosVersion = "version"
+        given(createLoyaltyCardUseCase.attachLoyaltyCard(any(), any()))
+            .willReturn(Result.success(Unit))
         viewModel.flowType = LINKING(false)
 
         // When
-        val test = viewModel.updateAccountWithLoyaltyInfo().test()
+        viewModel.submitRequest()
 
         // Then
-        test.assertComplete()
-        verify(mockedAccountService).updateAccount(
-            eq("accountId"),
-            argThat {
-                it.firstName == null && it.lastName == null &&
-                    it.birthDate == null && it.phone == null &&
-                    it.loyaltyCardNumber == "cardNumber" &&
-                    it.isCreatingLoyaltyCard == false &&
-                    it.listOfTos == emptyList<TosData>() &&
-                    it.activeCard == null && it.attachCard == true
-            }
-        )
+        viewModel.singleEvent.test {
+            advanceUntilIdle()
+            verify(createLoyaltyCardUseCase).attachLoyaltyCard(
+                eq("cardNumber"),
+                argThat {
+                    it.first().code == "code" &&
+                        it.first().version == "version"
+                }
+            )
+            val res = awaitItem()
+            Truth.assertThat(res).isInstanceOf(SingleEvent.AttachCardSuccess::class.java)
+        }
+    }
+
+    @Test
+    fun should_create_card() = runTest(testDispatcher) {
+        // Given
+        viewModel.tosCode = "code"
+        viewModel.tosVersion = "version"
+        given(createLoyaltyCardUseCase.createLoyaltyCard(any()))
+            .willReturn(Result.success(Unit))
+        viewModel.flowType = LoyaltyFlowViewModel.FlowType.CREATION(false)
+
+        // When
+        viewModel.submitRequest()
+
+        // Then
+        viewModel.singleEvent.test {
+            advanceUntilIdle()
+            verify(createLoyaltyCardUseCase).createLoyaltyCard(
+                argThat {
+                    it.first().code == "code" &&
+                        it.first().version == "version"
+                }
+            )
+            val res = awaitItem()
+            Truth.assertThat(res).isInstanceOf(SingleEvent.CreateCardSuccess::class.java)
+        }
+    }
+
+    @Test
+    fun should_create_card_with_account() = runTest(testDispatcher) {
+        // Given
+        given(mockedAccountService.createAccount(any()))
+            .willReturn(Result.success(Unit))
+        viewModel.flowType = LoyaltyFlowViewModel.FlowType.CREATION(true)
+
+        // When
+        viewModel.submitRequest()
+
+        // Then
+        viewModel.singleEvent.test {
+            advanceUntilIdle()
+            verify(mockedAccountService).createAccount(
+                argThat {
+                    it.isCreatingLoyaltyCard == true
+                }
+            )
+            val res = awaitItem()
+            Truth.assertThat(res).isInstanceOf(SingleEvent.CreateAccountWithCardSuccess::class.java)
+        }
     }
 }
 

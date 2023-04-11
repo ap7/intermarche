@@ -49,4 +49,10 @@ interface LoyaltyRepository {
     suspend fun getLoyaltyToken(
         customerId: String
     ): Result<String>
+
+    suspend fun issueLoyaltyCard(
+        accountId: String,
+        cardNumber: String?,
+        tosData: List<LoyaltyTosData>
+    ): Result<Unit>
 }

@@ -19,7 +19,6 @@ import com.intermarche.moninter.domain.account.InvalidCardException
 import com.intermarche.moninter.domain.account.InvalidCardException.Companion.ERROR_CARD_ALREADY_USED_CODE
 import com.intermarche.moninter.domain.account.UpdateAccountException
 import com.intermarche.moninter.domain.account.UpdateAccountException.Companion.ERROR_LINKED
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyCardActivationReceiver.Companion.ACTION_ACTIVATION_COLLAPSED
@@ -75,7 +74,6 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     private val button by bindView<LoadingButton>(R.id.loyalty_tos_accept_button)
     private var alertDialog: AlertDialog? = null
     private var isLinkingOperation = false
-    private var cardConflict = false
     private var isCardOperational = false
     private val compositeDisposable = CompositeDisposable()
     private var isReadOnly = false
@@ -93,7 +91,6 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
         super.onCreate(savedInstanceState)
         isLinkingOperation = viewModel.flowType !is CREATION
         isCardOperational = viewModel.flowType is LINKING
-        cardConflict = viewModel.userHasCardNumber()
         supportFragmentManager.commit {
             add(R.id.tos_container, LoyaltyTosFragment())
         }
@@ -116,9 +113,34 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                             )
                             onActivateCard(true)
                         }
+                        is SingleEvent.AttachCardFailure -> {
+                            button.revertAnimation()
+                            onErrorLinkingCard(throwable = it.throwable)
+                        }
+                        SingleEvent.AttachCardSuccess, SingleEvent.CreateAccountWithCardSuccess,
+                        SingleEvent.CreateCardSuccess -> {
+                            button.revertAnimation()
+                            manageSuccessRedirection()
+                        }
+                        is SingleEvent.CreateAccountWithCardFailure -> {
+                            button.revertAnimation()
+                            onErrorLinkingCard(throwable = it.throwable)
+                        }
+                        is SingleEvent.CreateCardFailure -> {
+                            button.revertAnimation()
+                            onErrorLinkingCard(throwable = it.throwable)
+                        }
                     }
                 }
             }
+        }
+    }
+
+    private fun manageSuccessRedirection() {
+        if (viewModel.userHasCardNumber())
+            goTo(LoyaltySuccessActivity.createIntent(this))
+        else {
+            leaveFlow()
         }
     }
 
@@ -168,27 +190,13 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
             if (viewModel.userHasCardNumber()) {
                 showConflictLoyatyDialog()
             } else {
-                var eventLabel = getString(R.string.op_card)
-                when (val localFlowType = viewModel.flowType) {
-                    is CREATION -> {
-                        updateAccount()
-                    }
-                    is LINKING -> {
-                        updateAccount()
-                    }
-                    is LS_CARD_FLOW -> {
-                        eventLabel = getString(R.string.ls_card)
-                        if (localFlowType.withAccountCreation) {
-                            updateAccount()
-                        } else {
-                            activateCard(attach = true)
-                        }
-                    }
-                }
                 tagManager.tagEvent(
                     getString(R.string.interaction_loyalty_cgu_validate),
-                    eventLabel
+                    if (viewModel.flowType is LS_CARD_FLOW) getString(R.string.ls_card) else
+                        getString(R.string.op_card)
                 )
+                button.startAnimation()
+                viewModel.submitRequest()
             }
         }
     }
@@ -277,28 +285,6 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
         }
     }
 
-    private fun updateAccount() {
-        compositeDisposable += viewModel.updateAccountWithLoyaltyInfo()
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .doOnSubscribe { button.startAnimation() }
-            .doFinally { button.revertAnimation() }
-            .subscribe(
-                {
-                    tagManager.sendLoyaltyTermsConfirmed(viewModel.flowType is CREATION)
-                    if (viewModel.userHasCardNumber())
-                        goTo(LoyaltySuccessActivity.createIntent(this))
-                    else {
-                        leaveFlow()
-                    }
-                },
-                { t ->
-                    Timber.e(t)
-                    onErrorLinkingCard(t)
-                }
-            )
-    }
-
     private fun showConflictLoyatyDialog() {
         tagManager.tagScreenView(getString(R.string.screen_sscard_has_card_choice))
         showAlertDialog {
@@ -310,7 +296,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
             setPositiveButton(R.string.card_conflit_attach_card) { dialogInterface, _ ->
                 if (isCardOperational) {
                     dialogInterface.dismiss()
-                    updateAccount()
+                    viewModel.submitRequest()
                 } else {
                     viewModel.removeLoyaltyCard()
                 }

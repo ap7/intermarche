@@ -4,7 +4,9 @@ import com.google.gson.Gson
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.ErrorJson
 import com.intermarche.moninter.data.network.executeNoBodyApiResponse
+import com.intermarche.moninter.data.network.executeSafeApiCall
 import com.intermarche.moninter.data.network.executeSafeApiResponse
+import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.IssueCardRequestJson
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ServiceUnavailableException
@@ -192,6 +194,28 @@ class NetworkLoyaltyRepository(
         }.map {
             it.encryptedLoyaltyCard
         }
+
+    override suspend fun issueLoyaltyCard(
+        accountId: String,
+        cardNumber: String?,
+        tosData: List<LoyaltyTosData>
+    ): Result<Unit> {
+        return executeSafeApiCall {
+            loyaltyApi.issueLoyaltyCard(
+                accountId,
+                IssueCardRequestJson(
+                    cardNumber,
+                    tosData.map {
+                        it.toTosJson()
+                    }
+                )
+            )
+        }.mapCatching {
+            it.cardNumber?.let { number ->
+                onlinePreferences.saveLoyaltyCard(number)
+            }
+        }
+    }
 }
 
 internal fun Response<*>.parseError(gson: Gson) =

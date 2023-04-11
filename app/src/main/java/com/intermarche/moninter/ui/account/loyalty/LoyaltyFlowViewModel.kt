@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.address.Floor
 import com.intermarche.moninter.domain.account.asMailInput
 import com.intermarche.moninter.domain.account.isMobilePhone
+import com.intermarche.moninter.domain.loyalty.CreateLoyaltyCardUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyActivationOptin
 import com.intermarche.moninter.domain.loyalty.LoyaltyIdentifiers
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
@@ -39,14 +40,14 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
-import kotlinx.coroutines.rx2.rxCompletable
 
 @Suppress("LongParameterList")
 class LoyaltyFlowViewModel(
     private val accountService: AccountService,
     private val verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase,
+    private val createLoyaltyCardUseCase: CreateLoyaltyCardUseCase,
     private val userProfile: UserProfile,
-    private val termsOfServiceApi: TermsOfServiceApi,
+    termsOfServiceApi: TermsOfServiceApi,
     urlEnvConfig: UrlEnvConfig,
     val form: FullFormModel,
     val storesManager: UserStoresManager,
@@ -212,18 +213,71 @@ class LoyaltyFlowViewModel(
         }
     }
 
-    fun updateAccountWithLoyaltyInfo(): Completable {
-        val accountRequest = buildAccountRequest()
-        return if (flowType.withAccountCreation) {
-            rxCompletable {
-                accountService.createAccount(accountRequest).getOrThrow()
-            }
+    fun submitRequest() {
+        if (flowType.withAccountCreation) {
+            createAccountWithLoyalty()
         } else {
-            accountService.updateAccount(userProfile.getAuthProfile()?.accountId!!, accountRequest)
-        }
-            .doOnComplete {
-                userProfile.removeLoyaltyStore()
+            val tos = tosCode?.let { code ->
+                tosVersion?.let { version ->
+                    listOf(
+                        LoyaltyTosData(
+                            code = code,
+                            version = version
+                        )
+                    )
+                }
+            } ?: emptyList()
+            if (flowType is LINKING) {
+                linkLoyaltyCardToAccount(tos)
+            } else {
+                createLoyaltyCardForAccount(tos)
             }
+        }
+    }
+
+    private fun createLoyaltyCardForAccount(tos: List<LoyaltyTosData>) {
+        viewModelScope.launch(backgroundDispatcher) {
+            createLoyaltyCardUseCase.createLoyaltyCard(tos)
+                .onSuccess {
+                    userProfile.removeLoyaltyStore()
+                    _singleEvent.emit(SingleEvent.CreateCardSuccess)
+                }.onFailure {
+                    userProfile.removeLoyaltyStore()
+                    _singleEvent.emit(SingleEvent.CreateCardFailure(it))
+                }
+        }
+    }
+
+    private fun linkLoyaltyCardToAccount(tos: List<LoyaltyTosData>) {
+        viewModelScope.launch(backgroundDispatcher) {
+            form.loyaltyCardNumber?.let { cardNumber ->
+                createLoyaltyCardUseCase.attachLoyaltyCard(
+                    cardNumber = cardNumber,
+                    loyaltyTosData = tos
+                ).onSuccess {
+                    userProfile.removeLoyaltyStore()
+                    _singleEvent.emit(SingleEvent.AttachCardSuccess)
+                }.onFailure {
+                    userProfile.removeLoyaltyStore()
+                    _singleEvent.emit(SingleEvent.AttachCardFailure(it))
+                }
+            } ?: _singleEvent.emit(SingleEvent.AttachCardFailure(NoLoyaltyCardException()))
+        }
+    }
+
+    private fun createAccountWithLoyalty() {
+        viewModelScope.launch(backgroundDispatcher) {
+            val accountRequest = buildAccountRequest()
+            accountService.createAccount(accountRequest)
+                .onSuccess {
+                    userProfile.removeLoyaltyStore()
+                    _singleEvent.emit(SingleEvent.CreateAccountWithCardSuccess)
+                }
+                .onFailure {
+                    userProfile.removeLoyaltyStore()
+                    _singleEvent.emit(SingleEvent.CreateAccountWithCardFailure(it))
+                }
+        }
     }
 
     fun activateLsCard(attach: Boolean = true): Completable {
@@ -343,6 +397,12 @@ class LoyaltyFlowViewModel(
 sealed class SingleEvent {
     object DetachCardSuccess : SingleEvent()
     data class DetachCardFailure(val throwable: Throwable) : SingleEvent()
+    data class AttachCardFailure(val throwable: Throwable) : SingleEvent()
+    object AttachCardSuccess : SingleEvent()
+    data class CreateCardFailure(val throwable: Throwable) : SingleEvent()
+    object CreateCardSuccess : SingleEvent()
+    data class CreateAccountWithCardFailure(val throwable: Throwable) : SingleEvent()
+    object CreateAccountWithCardSuccess : SingleEvent()
 }
 
 /**
@@ -365,6 +425,7 @@ internal fun formToQuadruplet(form: FullFormModel) = LoyaltyIdentifiers(
 )
 
 class UserNotConnectedException : Throwable("User not connected.")
+class NoLoyaltyCardException : Throwable("User has to put loyalty card number.")
 
 private val Floor.serverValue: String?
     get() = when (this) {

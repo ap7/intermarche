@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.loyalty
 
+import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.IssueCardRequestJson
 import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.LoyaltyRequestJson
 import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.ShareStickersRequestJson
 import io.reactivex.Completable
@@ -54,4 +55,10 @@ interface LoyaltyApi {
     suspend fun detachLoyaltyCardFromProfile(
         @Path("accountId") accountId: String
     ): HttpResponse<Unit>
+
+    @POST("profile/v1/profiles/{accountId}/loyalty_card/issue")
+    suspend fun issueLoyaltyCard(
+        @Path("accountId") accountId: String,
+        @Body issueCardRequest: IssueCardRequestJson
+    ): IssueLoyaltyCardResponseJson
 }

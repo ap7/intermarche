@@ -1,4 +1,5 @@
 @file:Suppress("TooManyFunctions")
+
 package com.intermarche.moninter.data.network.loyalty
 
 import com.intermarche.moninter.data.network.ErrorJson
@@ -13,6 +14,7 @@ import com.intermarche.moninter.data.network.loyalty.LoyaltyResponseExtendedJson
 import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.ClientIdentificationJson
 import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.HeaderJsonMainstream
 import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.LoyaltyRequestJson
+import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.TosJson
 import com.intermarche.moninter.data.util.AppVariantConfig
 import com.intermarche.moninter.data.util.isPTFlavor
 import com.intermarche.moninter.domain.loyalty.LoyaltyActivationOptin
@@ -21,7 +23,9 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.CHECK
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.StickersBalance
 import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
+import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import com.intermarche.moninter.utils.toLocalDate
 import org.threeten.bp.DateTimeException
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
@@ -119,7 +123,8 @@ internal fun LoyaltyResponseExtendedJson.getListBalance(): List<LoyaltyState.Loy
     return mutableList.toList()
 }
 
-private fun LoyaltyResponseExtendedJson.BalanceAvailable.toLoyaltyBalance(): LoyaltyState.LoyaltyBalance.Available? {
+private fun LoyaltyResponseExtendedJson.BalanceAvailable.toLoyaltyBalance():
+    LoyaltyState.LoyaltyBalance.Available? {
     val channel = this.channelCode?.toLoyaltyChannel()
     return if (channel == null || this.balance == null) null else {
         LoyaltyState.LoyaltyBalance.Available(
@@ -129,10 +134,12 @@ private fun LoyaltyResponseExtendedJson.BalanceAvailable.toLoyaltyBalance(): Loy
     }
 }
 
-private fun LoyaltyResponseExtendedJson.PendingBalances.toLoyaltyBalance(): LoyaltyState.LoyaltyBalance.Pending? {
+private fun LoyaltyResponseExtendedJson.PendingBalances.toLoyaltyBalance():
+    LoyaltyState.LoyaltyBalance.Pending? {
     val channel = this.channelCode?.toLoyaltyChannel()
     val startDateZonedDateTime = this.startDate?.toDateLoyalty()
-    return if (channel == null || startDateZonedDateTime == null || this.balance == null) null else {
+    return if (channel == null || startDateZonedDateTime == null || this.balance == null) null
+    else {
         LoyaltyState.LoyaltyBalance.Pending(
             value = this.balance,
             loyaltyChannel = channel,
@@ -142,7 +149,8 @@ private fun LoyaltyResponseExtendedJson.PendingBalances.toLoyaltyBalance(): Loya
 }
 
 @Suppress("ComplexCondition")
-private fun LoyaltyResponseExtendedJson.DeferredBalances.toLoyaltyBalance(): LoyaltyState.LoyaltyBalance.Deferred? {
+private fun LoyaltyResponseExtendedJson.DeferredBalances.toLoyaltyBalance():
+    LoyaltyState.LoyaltyBalance.Deferred? {
     val channel = this.channelCode?.toLoyaltyChannel()
     val startDateZonedDateTime = this.startDate?.toDateLoyalty()
     val endDateZonedDateTime = this.endDate?.toDateLoyalty()
@@ -171,7 +179,11 @@ internal fun String?.toLoyaltyChannel(): LoyaltyState.LoyaltyChannel? {
 }
 
 internal fun LoyaltyResponseExtendedJson.getBalanceReset(): LoyaltyState.BalanceReset? {
-    if (!isResetPeriod || resetBalance == null || resetBalanceMeasuredDate == null || resetEndDate == null) return null
+    if (!isResetPeriod ||
+        resetBalance == null ||
+        resetBalanceMeasuredDate == null ||
+        resetEndDate == null
+    ) return null
 
     return try {
         LoyaltyState.BalanceReset(
@@ -250,6 +262,14 @@ internal fun LoyaltyTosData.toJson(): LoyaltyActivationRequest.TosDataJson {
         version = version
     )
 }
+
+internal fun LoyaltyTosData.toTosJson(): TosJson = TosJson(
+    code = code,
+    agreementDate = dateOfAcceptation.toLocalDate(DateFormatter.formatter)
+        .format(DateFormatter.communityDateFormatter)
+        .toString(),
+    versionId = version
+)
 
 internal fun OperationBalance.toDomain() = StickersBalance(
     code = code,

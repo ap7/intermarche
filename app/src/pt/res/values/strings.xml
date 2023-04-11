@@ -560,8 +560,7 @@
     <string name="loyalty_validate_error_already_associated_title">O cartão já está associado a outra conta. Por favor, contacte o serviço de apoio ao cliente.</string>
     <string name="loyalty_linking_button">@string/validate</string>
     <string name="loyalty_linking_card_number">Número do cartão de fidelidade</string>
-    <string name="loyalty_linking_content_msg">O seu cartão de fidelidade está associado ao seu apelido, nome próprio e data de nascimento. Caso altere estas informações, o cartão deixará de estar associado à sua conta e não poderá usufruir das vantagens online.</string>
-    <string name="loyalty_linking_content_title">Introduza as informações tal como aparecem no seu cartão.</string>
+    <string name="loyalty_linking_content_msg">T_Entrez le numéro de votre carte de fidélité pour l’associer à votre compte Intermarché et profiter de vos avantages, même en ligne.</string>
     <string name="loyalty_linking_title">Associar o meu cartão</string>
     <string name="loyalty_setup_linking_cta">Ativar o meu cartão</string>
     <string name="loyalty_signup_desc">Antes de criar ou associar o seu cartão de fidelidade, tem de se registar. As vantagens Intermarché são suas.</string>

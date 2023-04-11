@@ -69,9 +69,6 @@ class BatchTagManager(private val sender: BatchTagSender) {
     fun showProspectus(prospectusName: String) {
     }
 
-    fun loyaltyTermsConfirmed() {
-    }
-
     fun universeVisited(universeName: String) {
     }
 

@@ -149,6 +149,14 @@ class IntermarcheOnlinePreferences(
         }
     }
 
+    override fun saveLoyaltyCard(cardNumber: String) {
+        synchronized(this) {
+            getAccount()?.let {
+                saveAccount(it.copy(loyaltyCard = Account.LoyaltyCard(cardNumber, it.storeId)))
+            }
+        }
+    }
+
     override fun saveLoyaltyStore(store: Store) {
         synchronized(this) {
             preferencesStorage.save(LOYALTY_STORE_KEY, gson.toJson(store))

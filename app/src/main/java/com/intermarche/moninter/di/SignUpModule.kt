@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.account.UpdateSocialAccountUseCase
 import com.intermarche.moninter.domain.account.address.UserAddressesRepository
 import com.intermarche.moninter.domain.account.defaultCountry
 import com.intermarche.moninter.domain.cart.CartsSyncerUseCase
+import com.intermarche.moninter.domain.loyalty.CreateLoyaltyCardUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -64,11 +65,13 @@ class SignUpModule {
         )
     }
 
+    @Suppress("LongParameterList")
     @SignUpScope
     @Provides
     fun provideLoyaltyViewModel(
         accountService: AccountService,
         verifyLoyaltyCardUseCase: VerifyLoyaltyCardUseCase,
+        createLoyaltyCardUseCase: CreateLoyaltyCardUseCase,
         userProfile: UserProfile,
         termsOfServiceApi: TermsOfServiceApi,
         urlEnvConfig: UrlEnvConfig,
@@ -89,6 +92,7 @@ class SignUpModule {
         return LoyaltyFlowViewModel(
             accountService,
             verifyLoyaltyCardUseCase,
+            createLoyaltyCardUseCase,
             userProfile,
             termsOfServiceApi,
             urlEnvConfig,

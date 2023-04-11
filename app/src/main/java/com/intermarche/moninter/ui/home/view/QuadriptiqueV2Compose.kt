@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
@@ -34,6 +35,7 @@ import com.intermarche.moninter.ui.designsystem.utils.DP_8
 import com.intermarche.moninter.ui.home.v3.homepromotion.SliderSeeMoreProductBloc
 import com.intermarche.moninter.ui.home.view.QuadriptiqueUiConfig.BRAND_CARD_BLOC_WIDTH
 import com.intermarche.moninter.ui.home.view.QuadriptiqueUiConfig.MORE_PRODUCT_CARD_WIDTH
+import com.intermarche.moninter.ui.home.view.QuadriptiqueUiConfig.QUADRIPTIQUE_BLOC_HEIGHT
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering.QUADRIPTIQUE_SLIDER
 import com.intermarche.moninter.ui.product.productcell.ProductItemViewCompose
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
@@ -55,7 +57,7 @@ fun QuadriptiqueV2Compose(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .defaultMinSize(minHeight = QuadriptiqueUiConfig.QUADRIPTIQUE_BLOC_HEIGHT)
+            .defaultMinSize(minHeight = QUADRIPTIQUE_BLOC_HEIGHT)
     ) {
         bannerBackgroundImage?.let {
             LoadImage(
@@ -67,9 +69,11 @@ fun QuadriptiqueV2Compose(
         val hasForeground = redirectionUiModel.foregroundImage.isNotBlank()
         Row(
             modifier = Modifier
-                .fillMaxSize()
+                .requiredHeight(QUADRIPTIQUE_BLOC_HEIGHT)
+                .fillMaxWidth()
                 .horizontalScroll(rememberScrollState())
-                .padding(horizontal = DP_16, vertical = DP_24),
+                .padding(horizontal = DP_16, vertical = DP_24)
+                .align(Alignment.Center),
             horizontalArrangement = if (productUiList.size == 1 && !hasForeground) {
                 Arrangement.Center
             } else Arrangement.spacedBy(DP_8)

@@ -290,7 +290,6 @@ dependencies {
     kapt "com.google.dagger:dagger-compiler:$dagger_version"
 
     implementation files('libs/mpandroidchart-3.1.0.aar')
-    implementation "com.google.mlkit:vision-common:$mlkit_version"
     //implementation "com.google.android.gms:play-services-ads:$play_services_ads_version"
     implementation "androidx.appcompat:appcompat:$androidx_appcompat_version"
     implementation "androidx.cardview:cardview:$androidx_version"

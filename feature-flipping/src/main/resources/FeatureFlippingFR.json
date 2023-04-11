@@ -25,18 +25,6 @@
       "isEnabled": true
     },
     {
-      "id": "bag_management",
-      "name": "Consigne Sac",
-      "description": "",
-      "isEnabled": true
-    },
-    {
-      "id": "bag_management_pilot",
-      "name": "Consigne Sac pdv pilot",
-      "description": "",
-      "isEnabled": true
-    },
-    {
       "id": "card_mes_offres_personnalisees",
       "name": "Card Mes offres personnalisées",
       "description": "",

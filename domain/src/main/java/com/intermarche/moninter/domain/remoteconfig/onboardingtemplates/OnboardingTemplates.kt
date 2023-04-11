@@ -14,7 +14,6 @@ data class OnboardingTemplates(
 ) : Parcelable {
 
     companion object {
-        const val BAG_MANAGEMENT_TEMPLATE_ID = "consigne_sac"
         const val STICKERS_TEMPLATE_ID = "op_vignette"
     }
 

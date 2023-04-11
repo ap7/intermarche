@@ -9,7 +9,6 @@ interface RemotePilotPdvRepo {
     @Keep
     enum class PilotPdvListType(val key: String) {
         PILOT_STICKERS("full_investi"),
-        PILOT_BAG_MANAGEMENT("consigne_sac"),
         PILOT_BILAN_CONSO("bilan_conso")
     }
 }

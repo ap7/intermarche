@@ -4,7 +4,6 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.remoteconfig.RemotePilotPdvRepo
 import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType.NoOnBoardingToShow
 import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.GetRemoteOnboardingTemplatesUseCase.OnBoardingResultType.ShowUpdateOnBoarding
-import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.OnboardingTemplates.Companion.BAG_MANAGEMENT_TEMPLATE_ID
 import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.OnboardingTemplates.Companion.STICKERS_TEMPLATE_ID
 import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.OnboardingTemplates.PageTemplate
 import com.intermarche.moninter.domain.remoteconfig.remotePilotPdv.GetRemotePilotPdvUseCase
@@ -115,7 +114,6 @@ class GetRemoteOnboardingTemplatesUseCase(
     private fun checkOnboardingUpdateCustomConditions(updateTemplates: PageTemplate): Single<Boolean> {
 
         return when (updateTemplates.id) {
-            BAG_MANAGEMENT_TEMPLATE_ID -> checkBagManagementConditions()
             STICKERS_TEMPLATE_ID -> checkStickersConditions()
             else -> {
                 checkStoreCondition(updateTemplates.storeIdCondition)
@@ -134,15 +132,6 @@ class GetRemoteOnboardingTemplatesUseCase(
                 pilotEnabledFF = true
             )
         }
-    }
-
-    private fun checkBagManagementConditions(): Single<Boolean> {
-        return GetRemotePilotPdvUseCase.isPilotPdv(
-            remotePilotPdvRepo, userLocalStoreRepository,
-            RemotePilotPdvRepo.PilotPdvListType.PILOT_BAG_MANAGEMENT.key,
-            FeatureFlippingConfig.isBagManagementEnabled(),
-            FeatureFlippingConfig.isBagManagementPilotEnabled()
-        )
     }
 
     private fun checkStickersConditions(): Single<Boolean> {

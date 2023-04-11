@@ -10,18 +10,18 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.games.instant.InstantGameActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.openWebView
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 import proguard.annotation.Keep
 
-class GamesHubActivity : NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
+class GamesHubActivity : BaseActivity(R.layout.generic_activity_nocart_compose) {
 
     companion object {
         const val KEY_GAMES_REDIRECTION = "games_redirection"
@@ -49,7 +49,7 @@ class GamesHubActivity : NavigableActivity(R.layout.generic_activity_nocart_comp
 
         lifecycleScope.launch {
             lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.urlRedirection.collect { openCustomTab(it) }
+                viewModel.urlRedirection.collect { openWebView(it, R.string.games_challenges_title) }
             }
         }
 
@@ -67,7 +67,7 @@ class GamesHubActivity : NavigableActivity(R.layout.generic_activity_nocart_comp
                 viewModel.getWinningChallenges()
             }
             GameHubEntry.BIG_GAMES -> {
-                openCustomTab(BuildConfig.GAMES_URL)
+                openWebView(BuildConfig.GAMES_URL, R.string.games_big_games_title)
             }
         }
     }

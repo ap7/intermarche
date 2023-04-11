@@ -146,6 +146,7 @@ import com.intermarche.moninter.ui.search.scanResult.ScanProductDetailsFragment
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.BooleanRadioGroup
+import com.intermarche.moninter.ui.shared.views.ItmWebViewActivity
 import com.intermarche.moninter.ui.splash.BaseAppLauncherActivity
 import com.intermarche.moninter.ui.splash.QueueActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
@@ -193,6 +194,7 @@ interface AppComponent {
 
     fun inject(activity: BuildTypeActivity)
     fun inject(activity: BaseAppLauncherActivity)
+    fun inject(activity: ItmWebViewActivity)
     fun inject(activity: StoreDetailActivity)
     fun inject(activity: StoreLocatorActivity)
     fun inject(fragment: StoreLocatorSearchAddressFragment)

@@ -661,6 +661,9 @@
             android:name=".ui.tos.TosActivity"
             android:label="@string/loyalty_tos_title"
             android:screenOrientation="sensorPortrait" />
+     <activity
+            android:name=".ui.shared.views.ItmWebViewActivity"
+            android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.checkout.packages.PackagesSellerActivity"
             android:label="Retrait et créneaux"

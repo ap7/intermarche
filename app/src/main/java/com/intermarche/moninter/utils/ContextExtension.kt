@@ -41,6 +41,7 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.signup.hintSubscriptionBirthDate
 import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
+import com.intermarche.moninter.ui.shared.views.ItmWebViewActivity
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.utils.android.buildCharSequence
 import com.intermarche.moninter.utils.android.toSpannable
@@ -103,6 +104,10 @@ fun Activity.hideKeyboard(view: View?) {
 
 fun Activity.goTo(intent: Intent) {
     startActivity(intent)
+}
+
+fun Activity.openWebView(url: String, title: Int) {
+    goTo(ItmWebViewActivity.createIntent(this, url, title))
 }
 
 fun Activity.goTo(intent: Intent, requestCode: Int) {

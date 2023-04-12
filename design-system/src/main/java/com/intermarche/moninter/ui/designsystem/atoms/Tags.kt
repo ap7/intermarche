@@ -252,7 +252,7 @@ private fun Tag(
             Text(
                 text = text,
                 color = textColor,
-                style = ItmTextStyles.buttonS
+                style = ItmTextStyles.buttonM
             )
             Icon(
                 painterResource(id = R.drawable.ic_information_filled),
@@ -265,7 +265,7 @@ private fun Tag(
         Text(
             text = text,
             color = textColor,
-            style = ItmTextStyles.buttonS,
+            style = ItmTextStyles.buttonM,
             modifier = tagModifier.padding(horizontal = 12.dp)
         )
     }

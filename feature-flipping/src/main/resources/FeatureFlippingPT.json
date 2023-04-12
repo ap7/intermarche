@@ -97,12 +97,6 @@
       "isEnabled": true
     },
     {
-      "id": "lad",
-      "name": "lad",
-      "description": "",
-      "isEnabled": true
-    },
-    {
       "id": "lucky_cart_search",
       "name": "lucky Cart dans la recherche",
       "description": "",

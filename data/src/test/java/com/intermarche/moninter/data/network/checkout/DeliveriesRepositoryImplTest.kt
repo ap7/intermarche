@@ -72,7 +72,7 @@ class DeliveriesRepositoryImplTest {
         ).willReturn(isNewTimeSlot)
 
         if (isNewTimeSlot) {
-            given(checkoutTunnelApi.getDeliveries(any(), any(), any())).willThrow(
+            given(checkoutTunnelApi.getDeliveries(any(), any())).willThrow(
                 HttpException(
                     Response.error<MessageResponse>(
                         409,
@@ -82,7 +82,7 @@ class DeliveriesRepositoryImplTest {
                 )
             )
         } else {
-            given(checkoutTunnelApi.getDeliveriesLegacy(any(), any(), any())).willThrow(
+            given(checkoutTunnelApi.getDeliveriesLegacy(any(), any())).willThrow(
                 HttpException(
                     Response.error<MessageResponse>(
                         409,
@@ -208,7 +208,7 @@ class DeliveriesRepositoryImplTest {
             )
         ).willReturn(true)
 
-        given(checkoutTunnelApi.getDeliveries(any(), any(), any())).willReturn(
+        given(checkoutTunnelApi.getDeliveries(any(), any())).willReturn(
             buildGson().fromJson(
                 readStringContentFile("tunnelachat_deliveries_200.json"),
                 CartDeliveryResponseJson::class.java
@@ -241,7 +241,7 @@ class DeliveriesRepositoryImplTest {
             )
         ).willReturn(true)
 
-        given(checkoutTunnelApi.getDeliveries(any(), any(), any())).willReturn(
+        given(checkoutTunnelApi.getDeliveries(any(), any())).willReturn(
             buildGson().fromJson(
                 readStringContentFile("tunnelachat_deliveries_200.json"),
                 CartDeliveryResponseJson::class.java
@@ -279,7 +279,7 @@ class DeliveriesRepositoryImplTest {
             )
         ).willReturn(true)
 
-        given(checkoutTunnelApi.getDeliveries(any(), any(), any())).willReturn(
+        given(checkoutTunnelApi.getDeliveries(any(), any())).willReturn(
             buildGson().fromJson(
                 readStringContentFile("tunnelachat_deliveries_200.json"),
                 CartDeliveryResponseJson::class.java
@@ -325,7 +325,7 @@ class DeliveriesRepositoryImplTest {
             )
         ).willReturn(true)
 
-        given(checkoutTunnelApi.getDeliveries(any(), any(), any())).willReturn(
+        given(checkoutTunnelApi.getDeliveries(any(), any())).willReturn(
             buildGson().fromJson(
                 readStringContentFile("tunnelachat_deliveries_200.json"),
                 CartDeliveryResponseJson::class.java
@@ -362,7 +362,7 @@ class DeliveriesRepositoryImplTest {
             )
         ).willReturn(true)
 
-        given(checkoutTunnelApi.getDeliveries(any(), any(), any())).willReturn(
+        given(checkoutTunnelApi.getDeliveries(any(), any())).willReturn(
             buildGson().fromJson(
                 readStringContentFile("tunnelachat_deliveries_200_shipping.json"),
                 CartDeliveryResponseJson::class.java

@@ -6,7 +6,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.databinding.DeliverySlotListItemBinding
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.utils.databinding.wording
 import com.intermarche.moninter.utils.DateFormatter
@@ -39,27 +38,20 @@ class TimeSlotItemView(
         if (item.slot.freeShipping) {
             timeSlotFeesView.go()
         } else {
-            if (FeatureFlippingConfig.isLadEnabled()) {
-                item.slot.minFees?.let {
-                    if (it > 0) {
-                        val fees = PriceFormatter.format(countryLocale, currency, it)
-                        timeSlotFeesView.show()
-                        if (item.slot.serviceProviders.size > 1) {
-                            timeSlotFeesView.wording = view.context.getString(
-                                R.string.delivery_shipping_slots_from_price,
-                                fees
-                            )
-                        } else {
-                            timeSlotFeesView.wording = fees
-                        }
-                    } else timeSlotFeesView.go()
-                } ?: run {
-                    if (item.slot.fees > 0) {
-                        timeSlotFeesView.show()
-                        timeSlotFeesView.wording = item.fees
-                    } else timeSlotFeesView.go()
-                }
-            } else {
+            item.slot.minFees?.let {
+                if (it > 0) {
+                    val fees = PriceFormatter.format(countryLocale, currency, it)
+                    timeSlotFeesView.show()
+                    if (item.slot.serviceProviders.size > 1) {
+                        timeSlotFeesView.wording = view.context.getString(
+                            R.string.delivery_shipping_slots_from_price,
+                            fees
+                        )
+                    } else {
+                        timeSlotFeesView.wording = fees
+                    }
+                } else timeSlotFeesView.go()
+            } ?: run {
                 if (item.slot.fees > 0) {
                     timeSlotFeesView.show()
                     timeSlotFeesView.wording = item.fees

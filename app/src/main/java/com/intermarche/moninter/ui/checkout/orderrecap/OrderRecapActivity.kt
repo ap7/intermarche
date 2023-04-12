@@ -16,7 +16,6 @@ import com.intermarche.moninter.databinding.OrderRecapActivityBinding
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
 import com.intermarche.moninter.domain.store.delivery.formatDeliveryDatePackages
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.checkout.CheckoutFlowActivity
@@ -107,7 +106,7 @@ class OrderRecapActivity :
     }
 
     override fun onDestroy() {
-        if (FeatureFlippingConfig.isLadEnabled() && isTagContextInitialized()) {
+        if (isTagContextInitialized()) {
             tagContext.updateUserDeliveryPartnerProperties(null)
             tagContext.updateStoreDeliveryPartners()
             tagContext.updateStoreSelectedSlotDeliveryPartners()

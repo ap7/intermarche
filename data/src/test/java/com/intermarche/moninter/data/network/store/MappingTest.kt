@@ -284,7 +284,7 @@ class MappingTest {
         FeatureFlippingLocal.init(sharedPreferences = mockPreferences)
         FeatureFlippingLocal.isTesting = true
         given(mockPreferences.getBoolean("lad", false)).willAnswer { false }
-        given(storeApi.storeTimeSlots(any(), lad = isNull())).willReturn(
+        given(storeApi.storeTimeSlots(any())).willReturn(
             Single.just(
                 responseCheckout
             )

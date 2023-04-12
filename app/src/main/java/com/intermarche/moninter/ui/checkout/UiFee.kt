@@ -4,7 +4,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.store.delivery.Amount
 import com.intermarche.moninter.domain.store.delivery.Fee
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
@@ -21,7 +20,7 @@ fun Fee.toUiFee(androidResources: AndroidResources, locale: Locale = countryLoca
             amount.toLabel(androidResources, hasPlusPrefix = true, locale = locale)
         )
         Fee.Type.DELIVERY -> UiFee(
-            androidResources.getString(if (FeatureFlippingConfig.isLadEnabled()) R.string.delivery_methods_fee_delivery_label else R.string.delivery_methods_fee_delivery_label_legacy),
+            androidResources.getString(R.string.delivery_methods_fee_delivery_label),
             amount.toLabel(androidResources, hasPlusPrefix = true, locale = locale)
         )
         Fee.Type.VOLUME -> UiFee(

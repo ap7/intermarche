@@ -7,7 +7,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.databinding.DeliverySlotDescBinding
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.checkout.UiDeliverySlotDesc
 import com.intermarche.moninter.ui.shared.widget.ViewHolderDelegate
 import com.intermarche.moninter.ui.utils.databinding.wording
@@ -26,7 +25,6 @@ class DeliverySlotDescView(override val view: View) : ViewHolderDelegate<UiDeliv
         binding.deliverySlotDescTitle.wording = item.title
 
         if (item.accessMode == Store.AccessMode.SHIPPING &&
-            FeatureFlippingConfig.isLadEnabled() &&
             item.shippingExtraCostViewModel?.isServiceProviderAvailable() == true
         ) {
             item.price?.let {

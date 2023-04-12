@@ -4,7 +4,6 @@ import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson
 import com.intermarche.moninter.data.network.checkout.deliveries.CartDeliveryResponseJson
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import retrofit2.http.Body
 import retrofit2.http.POST
 import retrofit2.http.Path
@@ -12,22 +11,16 @@ import retrofit2.http.Query
 
 interface CheckoutTunnelApi {
     @Deprecated("To clean when FF new_timeslots will be ON")
-    @POST("tunnelachat/v1/tunnels/{customerId}/deliveries")
+    @POST("tunnelachat/v1/tunnels/{customerId}/deliveries?externalLad=true")
     suspend fun getDeliveriesLegacy(
         @Path("customerId") customerId: String,
         @Body request: CheckoutRequestJson,
-        @Query("externalLad") lad: Boolean? = if (FeatureFlippingConfig.isLadEnabled()) {
-            true
-        } else null
     ): SynchronizeCartResponseJson.ShoppingCartJson
 
-    @POST("tunnelachat/v1/tunnels/{customerId}/deliveries")
+    @POST("tunnelachat/v1/tunnels/{customerId}/deliveries?externalLad=true")
     suspend fun getDeliveries(
         @Path("customerId") customerId: String,
         @Body request: CheckoutRequestJson,
-        @Query("externalLad") lad: Boolean? = if (FeatureFlippingConfig.isLadEnabled()) {
-            true
-        } else null
     ): CartDeliveryResponseJson
 
     @POST("tunnelachat/v1/tunnels/{customerId}/order")

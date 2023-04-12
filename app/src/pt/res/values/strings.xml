@@ -248,7 +248,6 @@
     <string name="delivery_fragment_validation_err_dialog_ok">@string/ok</string>
     <string name="delivery_fragment_validation_err_dialog_title">Mais devagar\u00a0!</string>
     <string name="delivery_fragment_validation_err_cumbersome">@string/delivery_drive24_cumbersome_recap_description</string>
-    <string name="delivery_methods_fee_delivery_label_legacy">Entrega</string>
     <string name="delivery_methods_fee_delivery_label">Taxa de entrega</string>
     <string name="delivery_methods_fee_expand_description_open">Apresenta a descrição</string>
     <string name="delivery_methods_fee_expand_description_close">Oculta a descrição</string>
@@ -272,7 +271,6 @@
     <string name="delivery_shipping_address_selected">Selecionada</string>
     <string name="delivery_shipping_fragment_desc_legacy">As suas compras quando quiser, onde quiser. Incluindo no 5.º andar.</string>
     <string name="delivery_shipping_fragment_desc">Aproveitar a entrega ao domicílio com o seu carrinho de %1$s.</string>
-    <string name="delivery_shipping_fragment_subtitle_legacy">Confortável\u00a0!</string>
     <string name="delivery_shipping_fragment_subtitle">O mais confortável\u00a0!</string>
     <string name="delivery_shipping_fragment_title">@string/delivery_access_mode_shipping</string>
     <string name="delivery_shipping_slots_from_price">A partir de +%1$s</string>
@@ -280,7 +278,6 @@
 
     <string name="delivery_method_error_authorized_payment">O método de entrega escolhido não permite a entrega integral do cesto de compras. Os produtos dos nossos parceiros beneficiam apenas de pagamento online unicamente Convidamo-lo a escolher outro método de recolha.</string>
 
-    <string name="delivery_slot_picker_list_header_count">(%1$d/%2$d)</string>
     <string name="delivery_slot_picker_list_header_full">Cheio</string>
     <string name="delivery_slot_picker_list_header_unavailable">Indisponível</string>
     <plurals name="shopping_cart_unavailable_products_title">

@@ -89,7 +89,7 @@ class UiFeeTest {
     fun should_be_delivery_fee() {
         // Given
         val fee = Fee(DELIVERY, Amount(1.0))
-        val expected = UiFee(if (BuildConfig.FLAVOR == "fr") "Livraison" else "Entrega", "+1,00 €")
+        val expected = UiFee(if (BuildConfig.FLAVOR == "fr") "Frais de livraison" else "Entrega", "+1,00 €")
         // Then
         Truth.assertThat(fee.toUiFee(androidResources, locale)).isEqualTo(expected)
     }

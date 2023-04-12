@@ -12,7 +12,6 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.shared.widget.MixedDelegate
@@ -61,7 +60,5 @@ private fun AccessMode.toSubtitle() = when (this) {
     Store.AccessMode.DRIVE -> R.string.delivery_drive_fragment_subtitle
     Store.AccessMode.DRIVE24 -> R.string.delivery_drive24_fragment_subtitle
     Store.AccessMode.PICKUP -> R.string.delivery_pickup_fragment_subtitle
-    Store.AccessMode.SHIPPING -> if (FeatureFlippingConfig.isLadEnabled()) {
-        R.string.delivery_shipping_fragment_subtitle
-    } else R.string.delivery_shipping_fragment_subtitle_legacy
+    Store.AccessMode.SHIPPING -> R.string.delivery_shipping_fragment_subtitle
 }

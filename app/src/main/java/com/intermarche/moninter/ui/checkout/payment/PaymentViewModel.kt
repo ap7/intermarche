@@ -55,6 +55,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.event.LiveEvent
+import com.intermarche.moninter.tools.isFrFlavor
 import com.intermarche.moninter.ui.checkout.delivery.CheckoutFooterUiState
 import com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapAddressesViewHolder
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity.Companion.PAYLINE_TOKEN_PARAMETER_NAME
@@ -165,6 +166,7 @@ class PaymentViewModel(
             SingleEvent.OpenUrl(url)
         )
     }
+    val isFrFlavor = isFrFlavor()
 
     val coupons = ObservableField<PaymentVouchersViewModel>()
     val isCouponsVisible = ObservableBoolean(false)

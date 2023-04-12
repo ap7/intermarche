@@ -8,7 +8,6 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
@@ -214,8 +213,6 @@ class HomeViewModel(
     private val nextSlotRetry = PublishSubject.create<Unit>()
     private var updateStoreDetails: Boolean = true
 
-    val isAlcoholVisible: Boolean = BuildConfig.FLAVOR == "fr"
-
     var quadriptiqueViewModel: QuadriptiqueViewModel? = null
     val onProspectusItemTitleClicked: LiveEvent<Unit> = LiveEvent()
     private val _homePromotionSliderState: MutableStateFlow<HomePromotionSliderState> =
@@ -248,6 +245,8 @@ class HomeViewModel(
             goToUrl.value = Pair(Uri.parse(url), null)
         }
     }
+
+    val isFrFlavor = isFRFlavor()
 
     val gasPricesViewModel = HomeGasPricesViewModel(gasStationUseCase, getDynamicUiUseCase)
 

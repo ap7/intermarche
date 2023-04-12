@@ -3,5 +3,5 @@
     <item android:color="@color/outline" android:state_checked="false" android:state_enabled="false" />
     <item android:color="@color/outline" android:state_checked="true" android:state_enabled="false" />
     <item android:color="@color/positive_color" android:state_checked="true" />
-    <item android:color="@color/grey100" />
+    <item android:color="@color/grey400" />
 </selector>

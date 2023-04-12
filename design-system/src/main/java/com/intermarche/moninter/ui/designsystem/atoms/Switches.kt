@@ -31,7 +31,7 @@ fun ItmSwitch(
         checkedThumbColor = ItmColors.white,
         checkedTrackColor = ItmColors.positiveColor,
         uncheckedThumbColor = ItmColors.white,
-        uncheckedTrackColor = ItmColors.grey100,
+        uncheckedTrackColor = ItmColors.grey400,
         uncheckedBorderColor = ItmColors.outline,
         disabledCheckedThumbColor = ItmColors.grey50,
         disabledCheckedTrackColor = ItmColors.outline,

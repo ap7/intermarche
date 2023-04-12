@@ -2055,6 +2055,10 @@ class TagManager(
         tagEvent(INTERACTION_TICKET_DOWNLOAD, trackingTranslation)
     }
 
+    fun tagWiningChallengesClicked() {
+        tagEvent(INTERACTION_WINNING_CHALLENGES)
+    }
+
     fun tagMergeCartsOption(userChoice: MergeCartsOnAuthUseCase.MergeOptions) {
         tagEvent(
             appellant = INTERACTION_MERGE_CARTS,
@@ -2292,6 +2296,10 @@ class TagManager(
         // Tickets
         const val SCREEN_TICKETS_LIST = "screen_tickets_list"
         const val INTERACTION_TICKET_DOWNLOAD = "interaction_ticket_download"
+
+        // Games
+        const val SCREEN_WINNING_CHALLENGES = "screen_winning_challenges"
+        const val INTERACTION_WINNING_CHALLENGES = "interaction_winning_challenges"
 
         // Slider Promotion
         private const val INTERACTION_HOME_SLIDER_PRODUCT = "interaction_home_slider_product"

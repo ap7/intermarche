@@ -10,8 +10,11 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.advantages.LoyaltyAdvantagesActivity
 import com.intermarche.moninter.ui.account.games.instant.InstantGameActivity
+import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -49,13 +52,28 @@ class GamesHubActivity : BaseActivity(R.layout.generic_activity_nocart_compose) 
 
         lifecycleScope.launch {
             lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.urlRedirection.collect { openWebView(it, R.string.games_challenges_title) }
+                viewModel.urlRedirection.collect {
+                    tagManager.tagScreenView(it.second)
+                    openWebView(it.first, R.string.games_challenges_title)
+                }
             }
         }
-
-        (intent.getSerializableExtra(KEY_GAMES_REDIRECTION) as? GameHubEntry)?.let {
-            listener.invoke(it)
+        lifecycleScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.signedOutRedirection.collect {
+                    goTo(AccountActivity.createIntent(this@GamesHubActivity))
+                    finish()
+                }
+            }
         }
+        lifecycleScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.gameRedirection.collect {
+                    listener.invoke(it)
+                }
+            }
+        }
+        viewModel.getLoyaltyStatus(intent.getSerializableExtra(KEY_GAMES_REDIRECTION) as? GameHubEntry)
     }
 
     private val listener: (GameHubEntry) -> Unit = {
@@ -64,7 +82,11 @@ class GamesHubActivity : BaseActivity(R.layout.generic_activity_nocart_compose) 
                 goTo(InstantGameActivity.createIntent(this))
             }
             GameHubEntry.CHALLENGES -> {
-                viewModel.getWinningChallenges()
+                if (viewModel.loyaltyStatus == LoyaltyStatus.None) {
+                    goTo(LoyaltyAdvantagesActivity.createIntent(this))
+                } else {
+                    viewModel.getWinningChallenges()
+                }
             }
             GameHubEntry.BIG_GAMES -> {
                 openWebView(BuildConfig.GAMES_URL, R.string.games_big_games_title)

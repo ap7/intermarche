@@ -34,8 +34,18 @@ class LoyaltyAdvantagesActivity : BaseActivity(R.layout.generic_activity_nocart_
         findViewById<ComposeView>(R.id.generic_compose_view).setContent {
             MonInterTheme {
                 GenericAdvantagesScreen({
+                    tagManager.tagEvent(
+                        getString(R.string.interaction_loyalty_new_card),
+                        getString(R.string.op_card),
+                        eventPageName = getString(R.string.screen_sscard_has_card_choice)
+                    )
                     goTo(LoyaltyFormActivity.createIntent(this, flowExpress = true))
                 }, {
+                    tagManager.tagEvent(
+                        getString(R.string.interaction_loyalty_keep_card),
+                        getString(R.string.op_card),
+                        eventPageName = getString(R.string.screen_sscard_has_card_choice)
+                    )
                     goTo(LoyaltyLinkingActivity.createIntent(this))
                 }, {
                     openCustomTab(urlEnvConfig.loyaltyAdvantagesUrl)

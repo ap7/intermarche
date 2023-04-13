@@ -9,6 +9,8 @@ import android.view.MenuItem
 import androidx.activity.viewModels
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACTION_ADVANTAGES
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_WINNING_CHALLENGES
 import com.intermarche.moninter.databinding.GenericActivityNocartComposeBinding
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -200,8 +202,8 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
 
         override fun tracking(activity: Activity, tagManager: TagManager) {
             tagManager.tagEvent(
-                appellant = activity.getString(R.string.interaction_sous_rubrique_mon_compte),
-                eventLabel = "mes_avantages::mes_vignettes"
+                appellant = INTERACTION_ADVANTAGES,
+                eventLabel = "les_operations_vignettes"
             )
         }
     }
@@ -218,19 +220,24 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
 
         override fun tracking(activity: Activity, tagManager: TagManager) {
             tagManager.tagEvent(
-                appellant = activity.getString(R.string.interaction_sous_rubrique_mon_compte),
-                eventLabel = "mes_avantages::mes_bons_d_achat"
+                appellant = INTERACTION_ADVANTAGES,
+                eventLabel = "mes_bons_d_achat"
             )
         }
     }
 
     object WinningChallengesLink : FidelityActions(true) {
         override fun action(activity: Activity) {
+
             Timber.d("Custom tabs for winning challenges")
         }
 
         override fun tracking(activity: Activity, tagManager: TagManager) {
-            // Nothing to track
+            tagManager.tagScreenView(appellant = SCREEN_WINNING_CHALLENGES)
+            tagManager.tagEvent(
+                appellant = INTERACTION_ADVANTAGES,
+                eventLabel = "mes_defis_gagnants"
+            )
         }
     }
 
@@ -246,8 +253,8 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
 
         override fun tracking(activity: Activity, tagManager: TagManager) {
             tagManager.tagEvent(
-                appellant = activity.getString(R.string.interaction_sous_rubrique_mon_compte),
-                eventLabel = "mes_avantages::mes_codes_de_reduction"
+                appellant = INTERACTION_ADVANTAGES,
+                eventLabel = "mes_codes_de_reduction"
             )
         }
     }
@@ -259,8 +266,8 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
 
         override fun tracking(activity: Activity, tagManager: TagManager) {
             tagManager.tagEvent(
-                appellant = activity.getString(R.string.interaction_sous_rubrique_mon_compte),
-                eventLabel = "mes_avantages::mes_offres_personnalisees"
+                appellant = INTERACTION_ADVANTAGES,
+                eventLabel = "mes_offres_personnalisees"
             )
         }
     }
@@ -288,19 +295,22 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
 
         override fun tracking(activity: Activity, tagManager: TagManager) {
             tagManager.tagEvent(
-                appellant = activity.getString(R.string.interaction_sous_rubrique_mon_compte),
-                eventLabel = "mes_avantages::l_avantage_petits_budgets"
+                appellant = INTERACTION_ADVANTAGES,
+                eventLabel = "l_avantage_petits_budgets"
             )
         }
     }
 
-    object SeeCommunitiesLink : FidelityActions() {
+    object SeeCommunitiesLink : FidelityActions(true) {
         override fun action(activity: Activity) {
             activity.goTo(CommunitiesActivity.createIntent(activity, false))
         }
 
         override fun tracking(activity: Activity, tagManager: TagManager) {
-            // Nothing to track
+            tagManager.tagEvent(
+                appellant = INTERACTION_ADVANTAGES,
+                eventLabel = "les_communautes"
+            )
         }
     }
 

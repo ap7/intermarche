@@ -2300,6 +2300,7 @@ class TagManager(
         // Games
         const val SCREEN_WINNING_CHALLENGES = "screen_winning_challenges"
         const val INTERACTION_WINNING_CHALLENGES = "interaction_winning_challenges"
+        const val INTERACTION_ADVANTAGES = "interaction_advantages_card"
 
         // Slider Promotion
         private const val INTERACTION_HOME_SLIDER_PRODUCT = "interaction_home_slider_product"

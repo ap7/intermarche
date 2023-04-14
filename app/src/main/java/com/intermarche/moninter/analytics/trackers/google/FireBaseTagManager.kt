@@ -40,7 +40,8 @@ class FireBaseTagManager(
 
     private val consentValue =
         PreferenceManager.getDefaultSharedPreferences(context).getString(CONSENT_KEY, null)
-    private var userProperties = Collections.synchronizedMap(mutableMapOf<String, Any?>())
+
+    private var userProperties: Map<String, Any?> = mapOf()
 
     private val queueTag = Collections.synchronizedList(mutableListOf<EventTrace>())
     private val dmpTagQueue = Collections.synchronizedList(mutableListOf<EventTrace>())
@@ -188,10 +189,9 @@ class FireBaseTagManager(
 
     fun sendUserPropriety(newUserProperties: MutableMap<String, Any?>) {
         val isGoogleAnalyticsEnabled = consentManager.checkVendor(Vendors.GoogleAnalytics)
-        synchronized(userProperties) {
-            userProperties.clear()
-            userProperties.putAll(newUserProperties)
-            userProperties.forEach {
+        synchronized(newUserProperties) {
+            userProperties = newUserProperties
+            newUserProperties.forEach {
                 val value = it.value
                 if (isGoogleAnalyticsEnabled) {
                     if (it.key == USER_ID_KEY) {

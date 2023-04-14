@@ -38,7 +38,7 @@ internal fun Loader(
         CircularProgressIndicator(
             color = color,
             strokeWidth = loaderStorkeWidth,
-            modifier = Modifier.size(
+            modifier = modifier.size(
                 loaderType.size
 
             )

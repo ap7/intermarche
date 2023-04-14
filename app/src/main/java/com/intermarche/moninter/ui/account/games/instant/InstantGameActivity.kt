@@ -3,11 +3,15 @@ package com.intermarche.moninter.ui.account.games.instant
 import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
+import androidx.activity.result.ActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.BaseBarCodeScannerActivity.Companion.EXTRA_BARCODE
+import com.intermarche.moninter.ui.account.loyalty.SimpleBarCodeScannerActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -45,13 +49,29 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
     private val listener: (InstantGameAction) -> Unit = {
         when (it) {
             InstantGameAction.ScanReceipt -> {
-                // Future US to scan
+                startForResult.launch(
+                    SimpleBarCodeScannerActivity.createIntent(
+                        this,
+                        getString(R.string.games_instant_title)
+                    )
+                )
             }
             InstantGameAction.ValidateReceipt -> {
                 viewModel.sendReceiptNumber()
             }
             is InstantGameAction.ReceiptNumberUpdate -> {
                 viewModel.updateReceiptNumber(it.value)
+            }
+        }
+    }
+
+    private val startForResult = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result: ActivityResult ->
+        if (result.resultCode == RESULT_OK && result.data?.hasExtra(EXTRA_BARCODE) == true) {
+            result.data?.let {
+                viewModel.updateReceiptNumber(it.getStringExtra(EXTRA_BARCODE) ?: "")
+                listener.invoke(InstantGameAction.ValidateReceipt)
             }
         }
     }
@@ -66,7 +86,8 @@ sealed class InstantGameAction {
 
 data class InstantGameUiState(
     val type: InstantGameType = InstantGameType.NO_CARD,
-    val receiptNumber: String = ""
+    val receiptNumber: String = "",
+    val loading: Boolean = false
 )
 
 enum class InstantGameType {

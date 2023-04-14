@@ -708,7 +708,7 @@
     <string name="winning_challenges_no_card_expl_1">Participez aux défis</string>
     <string name="winning_challenges_no_card_expl_2">Achetez des produits de vos marques préférées</string>
     <string name="winning_challenges_no_card_expl_3">Présentez votre carte de fidélité</string>
-    <string name="winning_challenges_no_card_expl_4">Recevez des euros</string>
+    <string name="winning_challenges_no_card_expl_4">Cumulez des euros supplémentaires</string>
 
 
     <string name="advantages_discount_visit_zero">Dès %1$s ou %2$s, vous bénéficiez de %3$s</string>
@@ -1779,7 +1779,7 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="account_dashboard_entry_conso_default_desc">Suivi personnalisé</string>
     <string name="account_dashboard_entry_conso_desc">€ économisés au %s</string>
     <string name="account_dashboard_entry_games_title">MES JEUX</string>
-    <string name="account_dashboard_entry_games_default_desc">Jouer et gagner des lots divers</string>
+    <string name="account_dashboard_entry_games_default_desc">Tous les jeux en cours</string>
     <string name="account_dashboard_entry_time">au %s</string>
     <string name="account_dashboard_default_value_euros">- €</string>
     <string name="account_dashboard_default_value_empty"></string>
@@ -1791,7 +1791,7 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="games_instant_title">Le jeu du moment</string>
     <string name="games_instant_desc">Des cadeaux à gagner à chaque passage en caisse</string>
     <string name="games_challenges_title">Les défis gagnants</string>
-    <string name="games_challenges_desc">Relevez des défis sur vos marques préférées et cumulez des euros supplémentaires</string>
+    <string name="games_challenges_desc">Relevez des défis sur vos marques préférées et cumulez des euros supplémentaire</string>
     <string name="games_big_games_title">Les grands jeux fidélité</string>
     <string name="games_big_games_desc">De nombreux lots à gagner tout au long de l’année</string>
     <string name="games_play">Participer</string>

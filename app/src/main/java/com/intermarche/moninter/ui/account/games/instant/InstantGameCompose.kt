@@ -95,6 +95,8 @@ fun InstantGameNoCard(uiState: InstantGameUiState, listener: (InstantGameAction)
             ItmFilledButton(
                 labelRes = R.string.games_instant_no_card_input_cta,
                 onClick = { listener.invoke(InstantGameAction.ValidateReceipt) },
+                enabled = !uiState.loading,
+                isLoading = uiState.loading,
                 modifier = Modifier.fillMaxWidth()
             )
         }

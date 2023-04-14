@@ -619,6 +619,16 @@
     <string name="advantages_explanation_cta">Ver as minhas vantagens em cartão</string>
     <string name="advantages_current_store">Na loja selecionada</string>
 
+  <string name="winning_challenges_no_card_title">T_Des euros à cumuler grâce à vos marques préférées</string>
+  <string name="winning_challenges_no_card_desc1">T_Commencez par</string>
+  <string name="winning_challenges_no_card_desc2">T_créer ou associer votre carte de fidélité</string>
+  <string name="winning_challenges_no_card_desc3">T_à votre compte Intermarché, pour participer !</string>
+  <string name="winning_challenges_no_card_expl">T_Comment ça marche ?</string>
+  <string name="winning_challenges_no_card_expl_1">T_Participez aux défis</string>
+  <string name="winning_challenges_no_card_expl_2">T_Achetez des produits de vos marques préférées</string>
+  <string name="winning_challenges_no_card_expl_3">T_Présentez votre carte de fidélité</string>
+  <string name="winning_challenges_no_card_expl_4">T_Cumulez des euros supplémentaires</string>
+
     <plurals name="advantages_v2_explanation_remaining_visits">
         <item quantity="one">Mais do que</item>
         <item quantity="other">Ainda</item>
@@ -1630,10 +1640,21 @@
     <string name="account_dashboard_entry_conso_title">CONSOMIEUX</string>
     <string name="account_dashboard_entry_conso_default_desc">Acompanhamento personalizado</string>
     <string name="account_dashboard_entry_conso_desc">€ poupados a %s</string>
+  <string name="account_dashboard_entry_games_title">T_MES JEUX</string>
+  <string name="account_dashboard_entry_games_default_desc">T_Tous les jeux en cours</string>
     <string name="account_dashboard_entry_time">a %s</string>
     <string name="account_dashboard_entry_infos_title">As minhas informações</string>
     <string name="account_dashboard_entry_sav_title">Ajuda e contacto</string>
     <string name="account_dashboard_entry_legal_notice">Aviso legal</string>
+
+  <string name="account_games_hub">T_Mes jeux</string>
+  <string name="games_instant_title">T_Le jeu du moment</string>
+  <string name="games_instant_desc">T_Des cadeaux à gagner à chaque passage en caisse</string>
+  <string name="games_challenges_title">T_Les défis gagnants</string>
+  <string name="games_challenges_desc">T_Relevez des défis sur vos marques préférées et cumulez des euros supplémentaire</string>
+  <string name="games_big_games_title">T_Les grands jeux fidélité</string>
+  <string name="games_big_games_desc">T_De nombreux lots à gagner tout au long de l’année</string>
+  <string name="games_play">T_Participer</string>
 
   <string name="games_instant_barcode">T_Numéro du code-barres</string>
   <string name="games_instant_no_card_title">T_Jouez avec votre ticket de caisse !</string>

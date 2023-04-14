@@ -136,7 +136,7 @@ class AccountAdvantagesUseCase(
                         ?.let { accountId ->
                             loyaltyRepository.getLoyaltyToken(accountId).getOrNull()
                                 ?.takeUnless { it.isBlank() }?.let { token ->
-                                    Result.success("$url?card_token=$token")
+                                    Result.success("$url?source=app_android&card_token=$token")
                                 }
                         }
                 } ?: kotlin.run {

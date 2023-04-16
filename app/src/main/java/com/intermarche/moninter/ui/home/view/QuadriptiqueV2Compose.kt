@@ -5,7 +5,6 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -30,7 +29,6 @@ import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.buttonShape
 import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.utils.DP_16
-import com.intermarche.moninter.ui.designsystem.utils.DP_24
 import com.intermarche.moninter.ui.designsystem.utils.DP_8
 import com.intermarche.moninter.ui.home.v3.homepromotion.SliderSeeMoreProductBloc
 import com.intermarche.moninter.ui.home.view.QuadriptiqueUiConfig.BRAND_CARD_BLOC_WIDTH
@@ -57,13 +55,13 @@ fun QuadriptiqueV2Compose(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .defaultMinSize(minHeight = QUADRIPTIQUE_BLOC_HEIGHT)
+            .requiredHeight(QUADRIPTIQUE_BLOC_HEIGHT)
     ) {
         bannerBackgroundImage?.let {
             LoadImage(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxSize(),
                 imageUrl = it,
-                imageOptions = ImageLoadingOptions(contentScale = ContentScale.FillWidth)
+                imageOptions = ImageLoadingOptions(contentScale = ContentScale.Crop)
             )
         }
         val hasForeground = redirectionUiModel.foregroundImage.isNotBlank()
@@ -72,7 +70,7 @@ fun QuadriptiqueV2Compose(
                 .requiredHeight(QUADRIPTIQUE_BLOC_HEIGHT)
                 .fillMaxWidth()
                 .horizontalScroll(rememberScrollState())
-                .padding(horizontal = DP_16, vertical = DP_24)
+                .padding(all = DP_16)
                 .align(Alignment.Center),
             horizontalArrangement = if (productUiList.size == 1 && !hasForeground) {
                 Arrangement.Center
@@ -104,11 +102,12 @@ fun QuadriptiqueV2Compose(
 
 @Composable
 fun QuadriptiqueRedirectionBloc(
+    modifier: Modifier = Modifier,
     uiData: QuadriptiqueRedirectionUiModel,
     onClick: (() -> Unit)? = null
 ) {
     ItmCard(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxHeight()
             .requiredWidth(BRAND_CARD_BLOC_WIDTH),
         containerColor = Color.Transparent,

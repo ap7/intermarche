@@ -8,7 +8,7 @@ import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
 import com.intermarche.moninter.databinding.GenericActivityComposeBinding
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
+import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.galleries.GalleriesViewModel.GalleriesViewModelFactory
 import com.intermarche.moninter.ui.utils.clickhandler.onGallerieSelected
@@ -17,10 +17,8 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class GalleriesActivity : NavigableShoppingCartToolbarActivity(
-    layoutId = R.layout.generic_activity_compose,
-    type = Type.SHELVES,
-    isRootActivity = false
+class GalleriesActivity : BaseShoppingCartToolbarActivity(
+    layoutId = R.layout.generic_activity_compose
 ) {
 
     @Inject

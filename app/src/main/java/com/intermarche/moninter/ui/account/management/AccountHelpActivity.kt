@@ -8,7 +8,7 @@ import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.databinding.AccountHelpActivityBinding
 import com.intermarche.moninter.system.createDialerIntent
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.sav.AccountContactFormThemesActivity
 import com.intermarche.moninter.ui.showAlertDialog
@@ -16,7 +16,7 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 
-class AccountHelpActivity : NavigableActivity(R.layout.account_help_activity, Type.ACCOUNT) {
+class AccountHelpActivity : BaseActivity(R.layout.account_help_activity) {
 
     companion object {
         const val NOT_LOGON_USER_UI = "not_logon_user_ui"

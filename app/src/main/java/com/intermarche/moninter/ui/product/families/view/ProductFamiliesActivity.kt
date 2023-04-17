@@ -22,7 +22,7 @@ import javax.inject.Inject
 import timber.log.Timber
 
 class ProductFamiliesActivity :
-    BaseProductFamiliesActivity(R.layout.product_families_activity, Type.SHELVES),
+    BaseProductFamiliesActivity(R.layout.product_families_activity),
     FiltersFragmentListener {
 
     companion object {

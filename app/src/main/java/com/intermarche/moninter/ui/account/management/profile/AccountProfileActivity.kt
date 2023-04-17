@@ -11,7 +11,7 @@ import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.UpdateProfileInteractor.WarningOnLostLoyaltyException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
@@ -28,7 +28,7 @@ import javax.inject.Inject
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
-class AccountProfileActivity : NavigableActivity(R.layout.account_profile_activity, Type.ACCOUNT) {
+class AccountProfileActivity : BaseActivity(R.layout.account_profile_activity) {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<AccountProfileActivity>()

@@ -30,7 +30,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.MemoInputActivityBinding
 import com.intermarche.moninter.domain.favourite.memo.MemoItem
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.molecule.AppBarSearchViewInteractiveExpanded
@@ -40,7 +40,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class MemoInputActivity :
-    NavigableActivity(layoutId = R.layout.memo_input_activity, type = Type.QUICK_SHOPPING) {
+    BaseActivity(layoutId = R.layout.memo_input_activity) {
     val binding by bind<MemoInputActivityBinding>(R.id.memo_input_activity)
 
     @Inject
@@ -79,7 +79,9 @@ class MemoInputActivity :
             this,
             Observer {
                 when (it) {
-                    is MemoInputViewModel.UserEvent.ClickAutoComlepteItem -> handleUserSubmitNewQuery(it.text)
+                    is MemoInputViewModel.UserEvent.ClickAutoComlepteItem -> handleUserSubmitNewQuery(
+                        it.text
+                    )
                 }
             }
         )

@@ -872,9 +872,13 @@ abstract class BaseActivity(
 
     fun initToolbar() {
         findViewById<Toolbar>(R.id.toolbar)?.let {
-            toolbar = it
-            setSupportActionBar(it)
+            updateToolbar(it)
         }
+    }
+
+    fun updateToolbar(toolbar: Toolbar) {
+        this.toolbar = toolbar
+        setSupportActionBar(toolbar)
     }
 
     fun displayUpAsBack(isEnabled: Boolean) {

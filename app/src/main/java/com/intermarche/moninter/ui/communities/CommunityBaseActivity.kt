@@ -14,7 +14,7 @@ import com.intermarche.moninter.domain.community.CommunityFamilyUseCase.Companio
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase.Companion.COMMUNITY_TYPE_BUDGET
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase.Companion.COMMUNITY_TYPE_FAMILY
 import com.intermarche.moninter.domain.community.CommunityStatus
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.MIME_ACCEPTED_GIF
 import com.intermarche.moninter.utils.MIME_ACCEPTED_JPEG
@@ -25,7 +25,7 @@ import com.intermarche.moninter.utils.TYPE_ACCEPTED_ALL
 import com.intermarche.moninter.utils.chooseAndOpenDocument
 
 abstract class CommunityBaseActivity :
-    NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
+    BaseActivity(R.layout.generic_activity_nocart_compose) {
 
     companion object {
         const val INTENT_KEY_CHILDREN = "intent_children"

@@ -6,7 +6,7 @@ import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.smartconsoDesignSystem.SmartConsoTheme
@@ -16,7 +16,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class AccountConsoMieuxActivity :
-    NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
+    BaseActivity(R.layout.generic_activity_nocart_compose) {
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<AccountConsoMieuxActivity>()

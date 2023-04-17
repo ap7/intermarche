@@ -12,7 +12,7 @@ import com.intermarche.moninter.databinding.FavouriteProductsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
+import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
@@ -49,7 +49,7 @@ import com.intermarche.moninter.utils.retrieveSignInFragment
 import javax.inject.Inject
 
 class FavouriteProductsActivity :
-    NavigableShoppingCartToolbarActivity(R.layout.favourite_products_activity, Type.QUICK_SHOPPING),
+    BaseShoppingCartToolbarActivity(R.layout.favourite_products_activity),
     QuantityPickerDialog.OnDialogInteractionListener,
     SignInDialog.Callbacks,
     ChooseBetweenShoppingListsDialogFragmentCallback {

@@ -13,7 +13,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.credential.ui.AccountChangeMailForm
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
@@ -24,7 +24,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class AccountChangeMailActivity :
-    NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
+    BaseActivity(R.layout.generic_activity_nocart_compose) {
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<AccountChangeMailActivity>()

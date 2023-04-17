@@ -9,7 +9,7 @@ import com.intermarche.moninter.databinding.AlternativesProductActivityBinding
 import com.intermarche.moninter.domain.bilanconso.AlternativesProductSource
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
+import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
@@ -23,7 +23,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class AlternativesProductActivity :
-    NavigableShoppingCartToolbarActivity(R.layout.alternatives_product_activity, Type.ACCOUNT),
+    BaseShoppingCartToolbarActivity(R.layout.alternatives_product_activity),
     QuantityPickerDialog.OnDialogInteractionListener {
 
     companion object {

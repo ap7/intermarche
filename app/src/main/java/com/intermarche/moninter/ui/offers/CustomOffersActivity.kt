@@ -11,20 +11,19 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.CUSTOM_OFFERS_ERROR
 import com.intermarche.moninter.analytics.TagManager.PDMData.CUSTOM_OFFERS_FAV
 import com.intermarche.moninter.analytics.TagManager.PDMData.CUSTOM_OFFERS_FAV_EMPTY
 import com.intermarche.moninter.databinding.GenericActivityNocartComposeBinding
-import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import com.intermarche.moninter.ui.store.shop.view.PromoShopActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class CustomOffersActivity :
-    NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
+    BaseActivity(R.layout.generic_activity_nocart_compose) {
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<CustomOffersActivity>()
@@ -44,11 +43,7 @@ class CustomOffersActivity :
             }
             CustomOffersAction.SeePromotions -> {
                 goTo(
-                    ShopActivity.createIntent(
-                        this,
-                        PROMOTION_SHOP_ID,
-                        contextType = Type.ACCOUNT
-                    )
+                    PromoShopActivity.createIntent(this)
                 )
             }
             is CustomOffersAction.ClickFavorite -> {

@@ -7,15 +7,14 @@ import android.os.Bundle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountSavThemesActivityBinding
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.NavigableActivity.Type.ACCOUNT
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class AccountSavThemesActivity : NavigableActivity(R.layout.account_sav_themes_activity, ACCOUNT) {
+class AccountSavThemesActivity : BaseActivity(R.layout.account_sav_themes_activity) {
 
     companion object {
         const val REQUEST_SHOW_SAV = 1220

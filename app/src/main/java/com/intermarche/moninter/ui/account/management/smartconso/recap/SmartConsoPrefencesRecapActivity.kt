@@ -21,7 +21,7 @@ import com.intermarche.moninter.R.string
 import com.intermarche.moninter.databinding.SmartconsoPreferencesScoreRecapActivityBinding
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.smartconso.form.recap.ConsoMieuxRecapActivity
@@ -49,7 +49,7 @@ import com.intermarche.moninter.utils.show
 import javax.inject.Inject
 
 class SmartConsoPrefencesRecapActivity :
-    NavigableActivity(R.layout.smartconso_preferences_score_recap_activity, Type.ACCOUNT, false) {
+    BaseActivity(R.layout.smartconso_preferences_score_recap_activity) {
     @Inject
     lateinit var factory: SmartConsoOptinViewModelFactory
 

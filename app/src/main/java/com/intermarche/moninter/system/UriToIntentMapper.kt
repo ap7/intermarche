@@ -21,7 +21,6 @@ import com.intermarche.moninter.tools.consent.Vendors
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.CallbackActivity
-import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
@@ -61,6 +60,7 @@ import com.intermarche.moninter.ui.stickers.StickersActivity
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.details.StoreDetailsActivityResultContract
 import com.intermarche.moninter.ui.store.details.StoreDetailsLauncherParams
+import com.intermarche.moninter.ui.store.shop.view.PromoShopActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
@@ -557,11 +557,8 @@ class UriToIntentMapper(
 
     private fun shopPromotionIntent(): Result<Intent> {
         return Result.success(
-            ShopActivity.createIntent(
-                activity,
-                shopId = com.intermarche.moninter.domain.product.category.PROMO_SHOP_ID,
-                contextType = NavigableActivity.Type.PROMO,
-                displayHome = true
+            PromoShopActivity.createIntent(
+                activity
             )
         )
     }

@@ -8,18 +8,17 @@ import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.databinding.BilanSavingsActivityBinding
-import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.showAlertDialog
-import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import com.intermarche.moninter.ui.store.shop.view.PromoShopActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class BilanConsoSavingsActivity : NavigableActivity(R.layout.bilan_savings_activity, Type.ACCOUNT) {
+class BilanConsoSavingsActivity : BaseActivity(R.layout.bilan_savings_activity) {
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<BilanConsoSavingsActivity>()
@@ -44,11 +43,7 @@ class BilanConsoSavingsActivity : NavigableActivity(R.layout.bilan_savings_activ
                     when (redirection) {
                         SavingsRedirection.SHOPPING -> {
                             goTo(
-                                ShopActivity.createIntent(
-                                    this,
-                                    PROMOTION_SHOP_ID,
-                                    contextType = Type.ACCOUNT
-                                )
+                                PromoShopActivity.createIntent(this)
                             )
                         }
                         SavingsRedirection.FID -> {

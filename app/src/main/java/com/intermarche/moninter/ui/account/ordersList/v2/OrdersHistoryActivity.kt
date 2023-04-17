@@ -9,9 +9,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TICKETS_LIST
 import com.intermarche.moninter.domain.account.tickets.StoreTicket
 import com.intermarche.moninter.domain.order.OrderPlaced
-import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFormActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
@@ -27,7 +26,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.order.itm.OrderDetailActivity
 import com.intermarche.moninter.ui.order.mkp.MKPOrderDetailActivity
-import com.intermarche.moninter.ui.store.shop.view.ShopActivity
+import com.intermarche.moninter.ui.store.shop.view.PromoShopActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -35,7 +34,7 @@ import com.intermarche.moninter.utils.valueOf
 import javax.inject.Inject
 
 class OrdersHistoryActivity :
-    NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
+    BaseActivity(R.layout.generic_activity_nocart_compose) {
 
     companion object {
         const val REDIRECTION_PAGE = "redirection_type"
@@ -125,7 +124,7 @@ class OrdersHistoryActivity :
             OrdersHistoryActions.SeePromos -> {
                 tagManager.tagGoToPromosFromEmptyOrderHistory()
                 goTo(
-                    ShopActivity.createIntent(this, PROMOTION_SHOP_ID, contextType = Type.ACCOUNT)
+                    PromoShopActivity.createIntent(this)
                 )
             }
 

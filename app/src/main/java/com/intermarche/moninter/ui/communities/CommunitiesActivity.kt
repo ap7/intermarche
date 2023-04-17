@@ -17,7 +17,7 @@ import com.intermarche.moninter.domain.community.CommunityType
 import com.intermarche.moninter.domain.store.shop.COMMUNITY_BABY_SHOP_ID
 import com.intermarche.moninter.domain.store.shop.COMMUNITY_FAMILY_SHOP_ID
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.communities.CommunityBaseActivity.Companion.COMMUNITIES_CANCELLATION_SUCCESS_CODE
@@ -39,7 +39,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class CommunitiesActivity :
-    NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
+    BaseActivity(R.layout.generic_activity_nocart_compose) {
 
     companion object {
         const val BUDGET_ONLY_COMMUNITY = "budget_community"
@@ -168,8 +168,7 @@ class CommunitiesActivity :
                 goTo(
                     ShopActivity.createIntent(
                         this,
-                        idShop,
-                        contextType = Type.ACCOUNT
+                        idShop
                     )
                 )
             }

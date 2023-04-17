@@ -14,7 +14,7 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
+import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.FavouriteProductsListener
@@ -44,9 +44,8 @@ import java.util.Currency
 import javax.inject.Inject
 
 class FavouriteShoppingListDetailsActivity :
-    NavigableShoppingCartToolbarActivity(
-        R.layout.favourite_list_details_activity,
-        Type.QUICK_SHOPPING
+    BaseShoppingCartToolbarActivity(
+        R.layout.favourite_list_details_activity
     ),
     QuantityPickerDialog.OnDialogInteractionListener,
     FavouriteProductsListener,

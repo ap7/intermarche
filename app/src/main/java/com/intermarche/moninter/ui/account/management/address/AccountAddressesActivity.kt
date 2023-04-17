@@ -10,7 +10,7 @@ import com.intermarche.moninter.databinding.AccountAddressesActivityBinding
 import com.intermarche.moninter.domain.account.address.BillingAddress
 import com.intermarche.moninter.domain.account.address.UserAddress
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.address.AccountAddressesViewModel.Listener
 import com.intermarche.moninter.utils.displaySnackbar
@@ -21,7 +21,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class AccountAddressesActivity :
-    NavigableActivity(R.layout.account_addresses_activity, Type.ACCOUNT) {
+    BaseActivity(R.layout.account_addresses_activity) {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<AccountAddressesActivity>()

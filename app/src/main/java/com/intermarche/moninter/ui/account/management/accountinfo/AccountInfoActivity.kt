@@ -8,7 +8,7 @@ import androidx.compose.ui.platform.ComposeView
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.PaylineNotConfiguredException
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.address.AccountAddressesActivity
 import com.intermarche.moninter.ui.account.management.credential.AccountCredentialsInfosActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
@@ -23,7 +23,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 
-class AccountInfoActivity : NavigableActivity(R.layout.account_info_activity, Type.ACCOUNT) {
+class AccountInfoActivity : BaseActivity(R.layout.account_info_activity) {
 
     companion object {
         const val MEANS_OF_PAYMENT_SCREEN_NAME = "screen_means_of_payment"
@@ -93,7 +93,7 @@ class AccountInfoActivity : NavigableActivity(R.layout.account_info_activity, Ty
                 displaySnackbar(
                     messageString = message,
                     duration = Snackbar.LENGTH_LONG,
-                    view = contentView
+                    view = rootView
                 )
             })
     }
@@ -104,7 +104,7 @@ class AccountInfoActivity : NavigableActivity(R.layout.account_info_activity, Ty
                 RESULT_OK -> displaySnackbar(
                     messageRes = R.string.account_profile_update_success,
                     duration = Snackbar.LENGTH_LONG,
-                    view = contentView
+                    view = rootView
                 )
             }
         }

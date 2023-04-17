@@ -10,7 +10,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ActivityGroceryMemoBinding
 import com.intermarche.moninter.domain.favourite.memo.MemoItem
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
+import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.favourite.memo.MemoInputActivity.Companion.MEMO_KEY
 import com.intermarche.moninter.ui.favourite.memo.MemoInputActivity.Companion.MEMO_QUERY_KEY
 import com.intermarche.moninter.ui.utils.SwipeLeftRightCallbacks
@@ -18,9 +18,8 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class GroceryMemoActivity : NavigableShoppingCartToolbarActivity(
-    layoutId = R.layout.activity_grocery_memo,
-    type = Type.QUICK_SHOPPING
+class GroceryMemoActivity : BaseShoppingCartToolbarActivity(
+    layoutId = R.layout.activity_grocery_memo
 ) {
     companion object {
         fun createIntent(source: Context) = source.intentFor<GroceryMemoActivity>()

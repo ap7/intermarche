@@ -8,7 +8,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.QuickShoppingActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.favourite.FavouriteShoppingListDetailsActivity
 import com.intermarche.moninter.ui.favourite.ShoppingListEditTextDialogFragment
@@ -29,7 +29,7 @@ import java.util.Currency
 import javax.inject.Inject
 
 class QuickShoppingActivity :
-    NavigableShoppingCartToolbarActivity(R.layout.quick_shopping_activity, Type.QUICK_SHOPPING),
+    BaseActivity(R.layout.quick_shopping_activity),
     QuantityPickerDialog.OnDialogInteractionListener,
     ShoppingListEditTextDialogFragment.GeneralFormDialogFragmentListener {
 
@@ -45,7 +45,6 @@ class QuickShoppingActivity :
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
-        shoppingCartToolbarViewModel.setUpSearchToolbar(isEnabled = false)
         super.onCreate(savedInstanceState)
         bindings.model = viewModel
         onStartRequest()

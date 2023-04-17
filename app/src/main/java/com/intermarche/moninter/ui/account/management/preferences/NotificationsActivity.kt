@@ -9,7 +9,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountPreferencesNotificationsActivityBinding
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModel.Listener
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
 import com.intermarche.moninter.ui.openCustomTab
@@ -22,7 +22,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class NotificationsActivity :
-    NavigableActivity(R.layout.account_preferences_notifications_activity, Type.ACCOUNT, false),
+    BaseActivity(R.layout.account_preferences_notifications_activity),
     RequestCellPhoneDialogFragment.Callbacks,
     Listener {
 

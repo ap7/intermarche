@@ -35,8 +35,8 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
-import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.asError
@@ -106,10 +106,8 @@ import timber.log.Timber
 
 @Suppress("LargeClass", "TooManyFunctions")
 class SearchActivity :
-    NavigableActivity(
-        R.layout.search_activity,
-        Type.SHELVES,
-        useNavigableCoordinatorLayout = false
+    BaseActivity(
+        R.layout.search_activity
     ),
     ProductListViewManager.Callbacks,
     OnDialogInteractionListener,
@@ -602,7 +600,7 @@ class SearchActivity :
             .filter { !it.isConnected }
             .subscribe({
                 snackbars += displaySnackbar(
-                    view = contentView,
+                    view = rootView,
                     messageRes = R.string.search_snackbar_no_network,
                     actionLabelRes = R.string.search_snackbar_cta_ok,
                     duration = Snackbar.LENGTH_INDEFINITE,

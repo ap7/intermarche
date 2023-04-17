@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.product.families.view
 
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
+import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
@@ -9,8 +9,8 @@ import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 
-abstract class BaseProductFamiliesActivity(val layoutId: Int, type: Type) :
-    NavigableShoppingCartToolbarActivity(layoutId = layoutId, type = type),
+abstract class BaseProductFamiliesActivity(val layoutId: Int) :
+    BaseShoppingCartToolbarActivity(layoutId = layoutId),
     QuantityPickerDialog.OnDialogInteractionListener,
     BaseListProductFragment.Delegate,
     ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback {

@@ -19,8 +19,8 @@ import com.intermarche.moninter.domain.sav.SavContactFormThemeType
 import com.intermarche.moninter.domain.store.StoreAutocomplete
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
-import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.SimpleBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.shared.views.form.Field
@@ -52,7 +52,7 @@ import org.threeten.bp.LocalDate
 import timber.log.Timber
 
 class AccountContactFormDetailsActivity :
-    NavigableActivity(R.layout.account_sav_contact_form_detail_layout, Type.ACCOUNT) {
+    BaseActivity(R.layout.account_sav_contact_form_detail_layout) {
 
     companion object {
         const val CONTACT_FORM_TYPES_EXTRA_KEY = "CONTACT_FORM_TYPES_EXTRA_KEY"

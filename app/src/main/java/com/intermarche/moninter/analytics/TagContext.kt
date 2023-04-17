@@ -1,4 +1,5 @@
 @file:SuppressWarnings("TooManyFunctions")
+
 package com.intermarche.moninter.analytics
 
 import android.annotation.SuppressLint
@@ -467,6 +468,12 @@ class TagContext(
         } ?: kotlin.run {
             screensVariables.remove(PAGE_SORT_KEY)
         }
+    }
+
+    fun clearShopContext() {
+        updateBoutiquePageName(null)
+        updateBoutiquePageCategory(null)
+        updateBoutiquePageId(null)
     }
 
     fun updateBoutiquePageName(pageName: String?) {

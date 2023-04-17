@@ -4,330 +4,100 @@ import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
-import androidx.core.view.isVisible
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.Observer
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.ProductShopActivityBinding
-import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.product.Product
-import com.intermarche.moninter.domain.store.shop.Shop
-import com.intermarche.moninter.domain.store.shop.hasValidCategory
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
-import com.intermarche.moninter.ui.NoEcommerceViewHolder
-import com.intermarche.moninter.ui.asError
-import com.intermarche.moninter.ui.asSuccess
-import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
+import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
+import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
-import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
-import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
-import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
-import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
-import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
-import com.intermarche.moninter.ui.shared.views.product.filter.showFilterFragment
-import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.ui.store.shop.ShopViewModelFactory
-import com.intermarche.moninter.ui.store.shop.defaultList.ShopProductDefaultListFragment
-import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
-import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
-import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
-import com.intermarche.moninter.utils.goTo
-import com.intermarche.moninter.utils.hide
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.isNullOrEmpty
-import com.intermarche.moninter.utils.show
-import com.intermarche.moninter.utils.unsafeLazy
-import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.launch
-import timber.log.Timber
 
 class ShopActivity :
-    NavigableShoppingCartToolbarActivity(
+    BaseShoppingCartToolbarActivity(
         R.layout.product_shop_activity,
-        Type.SHELVES,
-        useNavigableCoordinatorLayout = false
     ),
-    QuantityPickerDialog.OnDialogInteractionListener,
     BaseListProductFragment.Delegate,
-    ChooseBetweenShoppingListsDialogFragmentCallback {
+    QuantityPickerDialog.OnDialogInteractionListener,
+    ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback {
 
-    companion object {
-        private const val ARG_SHOP_ID = "x-shop_id"
-        private const val ARG_SHOP_IMAGE_URL = "x-image_url"
-        private const val ARG_CONTEXT_TYPE = "x-context-type"
-        private const val ARG_AUCTION_ID = "x-auction-id"
-        private const val DISPLAY_HOME = "showHomeAsUp"
-
-        fun createIntent(
-            source: Context,
-            shopId: String,
-            imageUrl: String? = null,
-            contextType: Type = Type.SHELVES,
-            auctionId: String? = null,
-            displayHome: Boolean? = null
-        ) = source.intentFor<ShopActivity>().apply {
-            putExtra(ARG_SHOP_ID, shopId)
-            putExtra(ARG_CONTEXT_TYPE, contextType.name)
-            putExtra(ARG_AUCTION_ID, auctionId)
-            imageUrl?.let { putExtra(ARG_SHOP_IMAGE_URL, it) }
-            putExtra(DISPLAY_HOME, displayHome)
-        }
-    }
+    private val shopActivityDelegate: ShopActivityDelegate = ShopActivityDelegate()
+    val bindings by bind<ProductShopActivityBinding>(R.id.shop_frame_layout)
 
     @Inject
     lateinit var viewModelFactory: ShopViewModelFactory
     val viewModel by viewModels<ShopViewModel> { viewModelFactory }
 
-    val bindings by bind<ProductShopActivityBinding>(R.id.product_shop_activity)
-    private val viewManager by unsafeLazy {
-        ShopViewManager(
-            rootView,
-            supportFragmentManager,
-            tagManager
-        )
-    }
-    private val noEcommerceViewHolder = NoEcommerceViewHolder {
-        goTo(
-            StoreLocatorActivityResultContract().createIntent(
-                this@ShopActivity,
-                StoreLocatorLauncherParams(StoreType.DRIVE)
-            )
-        )
+    companion object {
+        internal const val ARG_SHOP_ID = "x-shop_id"
+        internal const val ARG_SHOP_IMAGE_URL = "x-image_url"
+        internal const val ARG_AUCTION_ID = "x-auction-id"
+
+        fun createIntent(
+            source: Context,
+            shopId: String,
+            imageUrl: String? = null,
+            auctionId: String? = null
+        ) = source.intentFor<ShopActivity>().apply {
+            putExtra(ARG_SHOP_ID, shopId)
+            putExtra(ARG_AUCTION_ID, auctionId)
+            imageUrl?.let { putExtra(ARG_SHOP_IMAGE_URL, it) }
+        }
     }
 
-    private var isEcomAvailable: Boolean = true
+    var auctionId: String? = null
 
-    private val disposables = CompositeDisposable()
-    private lateinit var shopId: String
-    private var shopImageUrl: String? = null
-    private val showHomeAsUp: Boolean by lazy {
-        intent.extras?.getBoolean(DISPLAY_HOME) ?: false
-    }
-    /* ***************** */
-    /*     Life cycle    */
-    /* ***************** */
-
-    @SuppressWarnings("LongMethod")
     override fun onCreate(savedInstanceState: Bundle?) {
-        // Set nav bar type before super.onCreate, which will actually select the right tab.
-        type = intent?.getStringExtra(ARG_CONTEXT_TYPE)?.let {
-            Type.parse(it)
-        } ?: Type.SHELVES
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        shopId = intent.extras?.getString(ARG_SHOP_ID) ?: ""
-        shopImageUrl = intent.extras?.getString(ARG_SHOP_IMAGE_URL)
-        bindings.model = viewModel
-        bindings.noEcommerceViewHolder = noEcommerceViewHolder
-        shoppingCartToolbarViewModel.setUpSearchToolbar(isExpanded = showHomeAsUp)
-        // handle here the appBar dispolay
-        when (showHomeAsUp) {
-            true -> {
-                setDisplayHomeAsUpEnabled(false)
-            }
-            else -> {
-                setDisplayHomeAsUpEnabled(true)
-            }
-        }
-        bindings.fabFilter.setContent {
-            FABFiltersComponent(state = viewModel.filtersFabState) {
-                viewManager.currentFragment?.viewModel?.let {
-                    showFilterFragment(
-                        filterUseCase = it,
-                        fragmentManager = supportFragmentManager,
-                        mode = it.modeFilter
-                    )
-                }
-            }
-        }
-        viewModel.currentCategoryProductsCount.observe(this) { (categotyId, productsCount) ->
-            viewManager.setTabTitle(categotyId, productsCount)
-        }
-        viewModel.bannerImageRedirectionUrlObserver.observe(
-            this,
-            Observer {
-                openCustomTab(it)
-            }
+        val shopId = intent.extras?.getString(ARG_SHOP_ID) ?: ""
+        val shopImageUrl = intent.extras?.getString(ARG_SHOP_IMAGE_URL)
+        auctionId = intent.extras?.getString(ARG_AUCTION_ID) ?: ""
+        shopActivityDelegate.onCreate(
+            shopId,
+            shopImageUrl,
+            auctionId,
+            viewModel,
+            bindings,
+            supportFragmentManager,
+            true,
+            expandToolbar = false
         )
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                viewModel.redirectToProspectus.collectLatest {
-                    tagManager.tagOpenProspectusFromShop(it.prospectusTitle)
-                    goTo(
-                        FlutterProspectusActivity.createIntent(
-                            this@ShopActivity,
-                            title = it.prospectusTitle,
-                            id = it.prospectusId
-                        )
-                    )
-                }
-            }
-        }
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                viewModel.expandToolbar.collectLatest {
-                    bindings.familiesAppBar.setExpanded(it, true)
-                }
-            }
-        }
     }
-
-    fun setDisplayHomeAsUpEnabled(booleanValue: Boolean) =
-        supportActionBar?.setDisplayHomeAsUpEnabled(booleanValue)
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == android.R.id.home) onBackPressed()
         return true
     }
 
-    override fun onResume() {
-        super.onResume()
-
-        disposables += viewModel.isEcommerceAvailable()
-            .subscribe({
-                isEcomAvailable = it
-                if (!isEcomAvailable) {
-                    bindings.noEcommerceViewHolder?.visible?.set(true)
-                } else {
-                    bindings.noEcommerceViewHolder?.visible?.set(false)
-                    observeShop()
-                }
-            }, {
-                Timber.e(it)
-                CrashlyticsExceptionReporter.reportNotFatalException(
-                    it,
-                    "${this::class.java.simpleName}.isEcommerceAvailable()"
-                )
-            })
-    }
-
-    private fun observeShop() {
-        disposables += viewModel.observeShop(shopId, shopImageUrl)
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe({ state ->
-                when {
-                    state.success -> bindShop(state.asSuccess().data)
-
-                    state.error -> {
-                        onErrorGetShop(state.asError().throwable)
-                    }
-                    else -> {
-                        if (!isEcomAvailable) {
-                            bindings.noEcommerceViewHolder?.visible?.set(true)
-                        } else {
-                            bindings.emptyStateViewModel = null
-                            bindings.isGlobalLoading = true
-                        }
-                    }
-                }
-            }, {
-                Timber.e(it)
-                CrashlyticsExceptionReporter.reportNotFatalException(
-                    it,
-                    "${this::class.java.simpleName}.observeShop()"
-                )
-            })
-    }
-
-    private fun onErrorGetShop(throwable: Throwable) {
-        if (!isEcomAvailable) {
-            bindings.noEcommerceViewHolder?.visible?.set(true)
-        } else {
-            val emptyStateViewModel =
-                if (throwable is ServiceNotFoundException) {
-                    EmptyStateViewModel(
-                        imageRes = R.drawable.img_no_product,
-                        titleRes = R.string.shop_no_product
-                    )
-                } else {
-                    EmptyStateViewModel(
-                        titleRes = throwable.toCommonErrorStringRes(),
-                        actions = listOf(
-                            ActionViewModel(
-                                actionRes = R.string.retry,
-                                onClick = { viewModel.retry() }
-                            )
-                        )
-                    )
-                }
-            bindings.emptyStateViewModel = emptyStateViewModel
-        }
-        bindings.isGlobalLoading = false
-    }
-
-    private fun bindShop(shop: Shop) {
-        title = shop.title
-        tagContext.updatePageShopName(shop.title)
-        bindings.isGlobalLoading = false
-        if (shop.hasValidCategory()) {
-            if (!bindings.familiesContainer.isVisible) {
-                bindings.familiesContainer.show(true)
-            }
-            viewManager.setShop(shop)
-            bindings.emptyStateViewModel = null
-        } else {
-            if (shop.defaultCategoryProducts.isNullOrEmpty()) {
-                bindings.emptyStateViewModel = EmptyStateViewModel(
-                    imageRes = R.drawable.img_no_product,
-                    titleRes = R.string.shop_no_product
-                )
-            } else {
-                if (!bindings.defaultList.isVisible) {
-                    bindings.familiesContainer.hide()
-                    bindings.defaultList.show(true)
-                    supportFragmentManager.beginTransaction()
-                        .replace(
-                            R.id.default_list,
-                            ShopProductDefaultListFragment()
-                        )
-                        .commit()
-                }
-            }
-        }
-        viewModel.getBannerImage(
-            shopId = shopId,
-            imageUrl = shop.images.headerImageUrl
-                ?: shopImageUrl
-        )
-        bindings.shopImage
-    }
-
-    override fun onPause() {
-        disposables.clear()
-        super.onPause()
-    }
-
+    @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
         handleBack()
     }
 
     override fun onDestroy() {
-        tagContext.updateBoutiquePageName(null)
-        tagContext.updateBoutiquePageCategory(null)
-        tagContext.updateBoutiquePageId(null)
+        shopActivityDelegate.onDestroy(tagContext)
         super.onDestroy()
     }
 
     override fun onSupportNavigateUp() = finish().let { true }
-
-    /* ***************** */
-    /*  Quantity Picker  */
-    /* ***************** */
+    override fun showQuantityPicker(product: Product, offerId: String?, auctionId: String?) {
+        QuantityPickerDialog.show(
+            this,
+            product,
+            viewModel.getShoppingCartItemQuantity(product = product, offerId = offerId),
+            offerId = offerId,
+            auctionId = this@ShopActivity.auctionId
+        )
+    }
 
     override fun onQuantityItemPicked(
         product: Product,
@@ -341,24 +111,10 @@ class ShopActivity :
             product = product,
             newQuantity = 1,
             oldQuantity = 0,
-            auctionId = intent.getStringExtra(ARG_AUCTION_ID),
-            from = ADD_TO_CART_FROM.CLASSIC
+            auctionId = this.auctionId,
+            from = TagManager.ADD_TO_CART_FROM.CLASSIC
         )
     }
-
-    override fun showQuantityPicker(product: Product, offerId: String?, auctionId: String?) {
-        QuantityPickerDialog.show(
-            this,
-            product,
-            viewModel.getShoppingCartItemQuantity(product = product, offerId = offerId),
-            offerId = offerId,
-            auctionId = intent.getStringExtra(ARG_AUCTION_ID)
-        )
-    }
-
-    /* ****************************************
-     * Details
-     * ****************************************/
 
     override fun onAddToListSuccess(shoppingListItem: ListItemViewModel) {
         displayConfirmationSnackBar(this, shoppingListItem)

@@ -14,7 +14,6 @@ import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.databinding.BilanReportsActivityBinding
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.product.GaugeExplanationDialogFragment
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
@@ -24,7 +23,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class BilanConsoReportsActivity : NavigableActivity(R.layout.bilan_reports_activity, Type.ACCOUNT) {
+class BilanConsoReportsActivity : BaseActivity(R.layout.bilan_reports_activity) {
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<BilanConsoReportsActivity>()

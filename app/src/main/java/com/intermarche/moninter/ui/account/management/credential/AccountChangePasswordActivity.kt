@@ -16,7 +16,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountChangePasswordActivityBinding
 import com.intermarche.moninter.domain.account.UpdateAccountException
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.shared.views.form.Field
 import com.intermarche.moninter.ui.shared.views.form.FormPasswordLayout
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
@@ -35,7 +35,7 @@ import com.intermarche.moninter.utils.wording
 import javax.inject.Inject
 
 class AccountChangePasswordActivity :
-    NavigableActivity(R.layout.account_change_password_activity, Type.ACCOUNT, false) {
+    BaseActivity(R.layout.account_change_password_activity) {
 
     companion object {
         private const val MIN_SCROLL_OVERFLOW = 45

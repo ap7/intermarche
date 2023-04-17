@@ -393,8 +393,7 @@
             android:name=".ui.store.shop.view.ShopActivity"
             android:label=""
             android:parentActivityName=".ui.home.v2.HomeActivity"
-            android:screenOrientation="sensorPortrait"
-            android:theme="@style/AppTheme.NavigableActivity" />
+            android:screenOrientation="sensorPortrait"/>
         <activity
             android:name=".ui.store.details.StoreDetailActivity"
             android:screenOrientation="sensorPortrait" />
@@ -452,8 +451,8 @@
                 <data android:scheme="http" />
                 <data
                     android:host="${domainName}"
-                    android:path="/accueil"/>
-                
+                    android:path="/accueil" />
+
                 <data
                     android:host="${domainName}"
                     android:path="/commandes/panier" />
@@ -721,8 +720,8 @@
             android:name=".ui.favourite.memo.MemoInputActivity"
             android:parentActivityName=".ui.favourite.memo.GroceryMemoActivity"
             android:screenOrientation="sensorPortrait"
-            android:windowSoftInputMode="adjustPan"
-            android:theme="@style/AppTheme" />
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustPan" />
         <activity
             android:name=".ui.favourite.memo.search.MemoSearchActivity"
             android:label="@string/memo_search_label"
@@ -816,6 +815,11 @@
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.CriticalIncidentActivity"
+            android:screenOrientation="sensorPortrait" />
+        <activity
+            android:name=".ui.store.shop.view.PromoShopActivity"
+            android:label=""
+            android:theme="@style/AppTheme.NavigableActivity"
             android:screenOrientation="sensorPortrait" />
 
         <meta-data

@@ -9,7 +9,7 @@ import com.intermarche.moninter.databinding.OrdersListActivityBinding
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.sav.SavTheme
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModel
 import com.intermarche.moninter.ui.account.management.AccountOrdersViewModelFactory
 import com.intermarche.moninter.ui.account.sav.AccountContactFormDetailsActivity.Companion.ORDER_NUMBER_EXTRA_KEY
@@ -19,7 +19,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class OrdersListSavActivity : NavigableActivity(R.layout.orders_list_activity, Type.ACCOUNT) {
+class OrdersListSavActivity : BaseActivity(R.layout.orders_list_activity) {
 
     companion object {
         private const val EXTRA_SAV_THEME = "sav_theme"

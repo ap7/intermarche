@@ -22,7 +22,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.StickersActivityBinding
 import com.intermarche.moninter.system.event.EmptyEventObserver
 import com.intermarche.moninter.system.event.EventObserver
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.stickers.ShareStickersActivity.Companion.ARG_RESULT_MESSAGE
@@ -35,26 +35,22 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class StickersActivity : NavigableActivity(
-    R.layout.stickers_activity,
-    Type.ACCOUNT, false, false
+class StickersActivity : BaseActivity(
+    R.layout.stickers_activity
 ) {
     companion object {
         fun createIntent(
             source: Activity,
-            filterOperationCode: String? = null,
-            navTabType: Type = Type.ACCOUNT
+            filterOperationCode: String? = null
         ) = source.intentFor<StickersActivity>()
             .apply {
                 putExtra(PARAM_FILTER_OPERATION_CODE, filterOperationCode)
-                putExtra(PARAM_NAVTAB_TYPE, navTabType)
             }
 
         private const val TAG_FRAGMENT_MANUAL = "TAG_FRAGMENT_MANUAL"
         private const val REQUEST_CODE_SHARE_STICKERS = 1000
 
         private const val PARAM_FILTER_OPERATION_CODE = "operation_code"
-        private const val PARAM_NAVTAB_TYPE = "navtab_type"
     }
 
     private lateinit var binding: StickersActivityBinding
@@ -70,7 +66,6 @@ class StickersActivity : NavigableActivity(
     // ================================================
     override fun onCreate(savedInstanceState: Bundle?) {
         // Set nav bar type before super.onCreate, which will actually select the right tab.
-        type = intent.getSerializableExtra(PARAM_NAVTAB_TYPE) as? Type ?: type
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
 
@@ -96,7 +91,7 @@ class StickersActivity : NavigableActivity(
         viewModel.actionGoToShop.observe(
             this,
             EventObserver {
-                goTo(ShopActivity.createIntent(this, it, contextType = type))
+                goTo(ShopActivity.createIntent(this, it))
             }
         )
         viewModel.actionGoToShare.observe(

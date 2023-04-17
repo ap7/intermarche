@@ -8,7 +8,7 @@ import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
+import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModel
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModelFactory
@@ -24,7 +24,7 @@ import javax.inject.Inject
 import timber.log.Timber
 
 class ProductShelvesActivity :
-    NavigableShoppingCartToolbarActivity(R.layout.product_shelves_activity, Type.SHELVES) {
+    BaseShoppingCartToolbarActivity(R.layout.product_shelves_activity) {
 
     companion object {
         private const val ARG_CATEGORY = "x-category"

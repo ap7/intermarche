@@ -37,6 +37,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.home.v2.HomeActivity
+import com.intermarche.moninter.ui.store.shop.view.PromoShopActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.findById
 import com.intermarche.moninter.utils.goTo
@@ -193,7 +194,7 @@ abstract class NavigableActivity(
         }
     }
 
-    fun handleCustomContext(intent: Intent) {
+    private fun handleCustomContext(intent: Intent) {
         if (intent.extras?.containsKey(CUSTOM_CONTEXT) == true) {
             (intent.extras?.getSerializable(CUSTOM_CONTEXT) as? Type)?.let {
                 isRootActivity = false
@@ -259,11 +260,8 @@ abstract class NavigableActivity(
             drawable = R.drawable.ic_promos,
             actionSelection = {
                 it.goTo(
-                    com.intermarche.moninter.ui.store.shop.view.ShopActivity.createIntent(
-                        it,
-                        shopId = com.intermarche.moninter.domain.product.category.PROMO_SHOP_ID,
-                        contextType = PROMO,
-                        displayHome = true
+                    PromoShopActivity.createIntent(
+                        it
                     )
                 )
             },

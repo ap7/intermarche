@@ -10,7 +10,7 @@ import com.intermarche.moninter.domain.bilanconso.AlternativesProductSource
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReportEntry
 import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.consomieux.BilanConsoDateSelected
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -22,7 +22,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class BilanConsoProductByScoreActivity :
-    NavigableActivity(R.layout.bilan_conso_products_score_activity, Type.ACCOUNT) {
+    BaseActivity(R.layout.bilan_conso_products_score_activity) {
 
     companion object {
         const val SCORE_KEY_PARAM = "score_param"

@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.LocalContext
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
@@ -37,29 +38,30 @@ abstract class BaseShoppingCartToolbarActivity(layoutId: Int) : BaseActivity(lay
         findViewById<ComposeView>(R.id.toolbar_compose_content)?.apply {
             setContent {
                 MonInterTheme {
-                    updateToolbarContent()
+                    UpdateToolbarContent(shoppingCartToolbarViewModel)
                 }
             }
         }
     }
+}
 
-    @Composable
-    open fun updateToolbarContent() {
-        val searchState = shoppingCartToolbarViewModel.searchUiStateFlow.collectAsState()
-        val cartUiState = shoppingCartToolbarViewModel.cartSummaryUiState.collectAsState()
-        ShoppingCartTopAppBarContent(
-            modifier = Modifier,
-            cartSummaryUiState = cartUiState.value,
-            searchState = searchState.value,
-            onScanBarCodeRequest = { shoppingCartToolbarViewModel.onScanClicked() },
-            onSearchRequest = { shoppingCartToolbarViewModel.onSearchClicked() },
-            onCartClickListener = {
-                goTo(
-                    ShoppingCartActivity.createIntent(source = this)
-                )
-            }
-        )
-    }
+@Composable
+fun UpdateToolbarContent(shoppingCartToolbarViewModel: ShoppingCartToolbarViewModel) {
+    val searchState = shoppingCartToolbarViewModel.searchUiStateFlow.collectAsState()
+    val cartUiState = shoppingCartToolbarViewModel.cartSummaryUiState.collectAsState()
+    val localContext = LocalContext.current
+    ShoppingCartTopAppBarContent(
+        modifier = Modifier,
+        cartSummaryUiState = cartUiState.value,
+        searchState = searchState.value,
+        onScanBarCodeRequest = { shoppingCartToolbarViewModel.onScanClicked() },
+        onSearchRequest = { shoppingCartToolbarViewModel.onSearchClicked() },
+        onCartClickListener = {
+            localContext.startActivity(
+                ShoppingCartActivity.createIntent(source = localContext)
+            )
+        }
+    )
 }
 
 abstract class NavigableShoppingCartToolbarActivity(
@@ -92,30 +94,13 @@ abstract class NavigableShoppingCartToolbarActivity(
         findViewById<ComposeView>(R.id.toolbar_compose_content)?.apply {
             setContent {
                 MonInterTheme {
-                    updateToolbarContent()
+                    UpdateToolbarContent(shoppingCartToolbarViewModel)
                 }
             }
         }
     }
-
-    @Composable
-    open fun updateToolbarContent() {
-        val searchState = shoppingCartToolbarViewModel.searchUiStateFlow.collectAsState()
-        val cartUiState = shoppingCartToolbarViewModel.cartSummaryUiState.collectAsState()
-        ShoppingCartTopAppBarContent(
-            modifier = Modifier,
-            cartSummaryUiState = cartUiState.value,
-            searchState = searchState.value,
-            onScanBarCodeRequest = shoppingCartToolbarViewModel::onScanClicked,
-            onSearchRequest = shoppingCartToolbarViewModel::onSearchClicked,
-            onCartClickListener = {
-                goTo(
-                    ShoppingCartActivity.createIntent(source = this)
-                )
-            }
-        )
-    }
 }
+
 fun Activity.handleSearchType(searchType: SearchType?) {
     searchType?.let {
         when (it) {

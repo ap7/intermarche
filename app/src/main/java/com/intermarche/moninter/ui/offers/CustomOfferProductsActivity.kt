@@ -7,7 +7,7 @@ import androidx.activity.viewModels
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.GenericActivityNocartComposeBinding
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
@@ -21,7 +21,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class CustomOfferProductsActivity :
-    NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
+    BaseActivity(R.layout.generic_activity_nocart_compose) {
 
     companion object {
         private const val EXTRA_CUSTOM_OFFER_ID = "offer_id"

@@ -7,7 +7,7 @@ import android.view.MenuItem
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.discount.BenefitCode
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.utils.bindTitleToFragment
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.displaySnackbar
@@ -17,10 +17,8 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class AccountDiscountsActivityLegacy :
-    NavigableActivity(
-        layoutId = R.layout.account_discount_activity_legacy,
-        type = NavigableActivity.Type.ACCOUNT,
-        isRootActivity = false
+    BaseActivity(
+        layoutId = R.layout.account_discount_activity_legacy
     ),
     AccountDiscountsViewModel.Listener {
 

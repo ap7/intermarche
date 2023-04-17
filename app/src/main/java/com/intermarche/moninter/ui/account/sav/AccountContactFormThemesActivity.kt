@@ -6,7 +6,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountSavContactFormThemesLayoutBinding
 import com.intermarche.moninter.domain.sav.ContactFormTheme
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -16,7 +16,7 @@ import com.intermarche.moninter.utils.toJavaArrayList
 import javax.inject.Inject
 
 class AccountContactFormThemesActivity :
-    NavigableActivity(R.layout.account_sav_contact_form_themes_layout, Type.ACCOUNT) {
+    BaseActivity(R.layout.account_sav_contact_form_themes_layout) {
     companion object {
         const val UNDER_CONTACT_FORM_THEMES_EXTRAS_KEY = "UNDER_CONTACT_FORM_THEMES_EXTRAS_KEY"
         fun createIntent(source: Context) = source.intentFor<AccountContactFormThemesActivity>()

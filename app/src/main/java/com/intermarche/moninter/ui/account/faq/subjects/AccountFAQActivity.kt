@@ -6,7 +6,7 @@ import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountFaqActivityBinding
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailActivity
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
@@ -14,7 +14,7 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
-class AccountFAQActivity : NavigableActivity(R.layout.account_faq_activity, Type.ACCOUNT) {
+class AccountFAQActivity : BaseActivity(R.layout.account_faq_activity) {
 
     companion object {
         const val GO_TO_INNIT_FAQ_KEY = "go_to_innit_faq_key"

@@ -6,7 +6,7 @@ import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.credential.ui.AccountCredentialInfosAction
 import com.intermarche.moninter.ui.account.management.credential.ui.AccountCredentialsInfosScreenCompose
 import com.intermarche.moninter.utils.goTo
@@ -15,7 +15,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class AccountCredentialsInfosActivity :
-    NavigableActivity(R.layout.generic_activity_nocart_compose, Type.ACCOUNT) {
+    BaseActivity(R.layout.generic_activity_nocart_compose) {
 
     companion object {
         fun createIntent(source: Context) = source.intentFor<AccountCredentialsInfosActivity>()

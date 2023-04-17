@@ -21,8 +21,7 @@ import javax.inject.Inject
 
 class MemoSearchActivity :
     BaseProductFamiliesActivity(
-        layoutId = R.layout.activity_memo_search,
-        type = Type.QUICK_SHOPPING
+        layoutId = R.layout.activity_memo_search
     ),
     FiltersFragmentListener {
     companion object {

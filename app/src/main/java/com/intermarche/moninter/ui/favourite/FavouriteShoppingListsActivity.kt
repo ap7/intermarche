@@ -11,7 +11,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.favourite.FavouriteListsViewModel.FavouriteListsViewModelCallback
 import com.intermarche.moninter.ui.favourite.ShoppingListEditTextDialogFragment.GeneralFormDialogFragmentListener
 import com.intermarche.moninter.ui.favourite.ShoppingListEditTextDialogFragment.PopupContext
@@ -30,9 +30,8 @@ import com.intermarche.moninter.utils.showPopupMenu
 import javax.inject.Inject
 
 class FavouriteShoppingListsActivity :
-    NavigableShoppingCartToolbarActivity(
-        R.layout.favourite_shopping_lists_activity,
-        Type.QUICK_SHOPPING
+    BaseActivity(
+        R.layout.favourite_shopping_lists_activity
     ),
     FavouriteListsViewModelCallback,
     GeneralFormDialogFragmentListener {
@@ -107,10 +106,7 @@ class FavouriteShoppingListsActivity :
     override fun onListItemClick(shoppingListItem: ShoppingListItem) {
         goTo(
             FavouriteShoppingListDetailsActivity.createIntent(
-                this,
-                shoppingListItem.listId,
-                shoppingListItem.libelle,
-                shoppingListItem.nbProduct
+                this, shoppingListItem.listId, shoppingListItem.libelle, shoppingListItem.nbProduct
             )
         )
     }
@@ -118,8 +114,7 @@ class FavouriteShoppingListsActivity :
     override fun onCreateListClick() {
         notifyAdapter()
         ShoppingListEditTextDialogFragment.newInstance(
-            fragmentManager = supportFragmentManager,
-            popupContext = PopupContext.CREATE_LIST
+            fragmentManager = supportFragmentManager, popupContext = PopupContext.CREATE_LIST
         )
     }
 

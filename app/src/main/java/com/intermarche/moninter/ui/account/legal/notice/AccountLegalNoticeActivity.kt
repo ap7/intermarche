@@ -5,7 +5,7 @@ import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.NavigableActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.legal.notice.ui.LegalNoticeAction
 import com.intermarche.moninter.ui.account.legal.notice.ui.LegalNoticeCompose
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
@@ -16,7 +16,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class AccountLegalNoticeActivity :
-    NavigableActivity(R.layout.account_legal_notice_activity, Type.ACCOUNT) {
+    BaseActivity(R.layout.account_legal_notice_activity) {
 
     companion object {
         const val SCREEN_NAME_LEGAL_NOTICE_ITM = "screen_legal_notice_itm"

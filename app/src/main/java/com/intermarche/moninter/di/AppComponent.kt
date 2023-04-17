@@ -157,8 +157,10 @@ import com.intermarche.moninter.ui.store.delivery.TimeSlotsFragment
 import com.intermarche.moninter.ui.store.details.StoreDetailActivity
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordDialogFragment
 import com.intermarche.moninter.ui.store.shop.defaultList.ShopProductDefaultListFragment
+import com.intermarche.moninter.ui.store.shop.view.PromoShopActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopCategoryFragment
+import com.intermarche.moninter.ui.store.shop.view.ShopFragment
 import com.intermarche.moninter.ui.store.status.ChooseBetweenStoresDialogFragment
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivity
 import com.intermarche.moninter.ui.store.storeLocator.address.search.StoreLocatorSearchAddressFragment
@@ -370,4 +372,7 @@ interface AppComponent {
     fun inject(abTestInitializer: ABTestInitializer)
     fun inject(criticalIncidentActivity: CriticalIncidentActivity)
     fun inject(consentManagerInitializer: ConsentManagerInitializer)
+
+    fun inject(promoShopActivity: PromoShopActivity)
+    fun inject(shopFragment: ShopFragment)
 }

@@ -92,6 +92,8 @@ import com.intermarche.moninter.data.network.discount.NetworkDiscountCodeReposit
 import com.intermarche.moninter.data.network.dynamicui.DynamicUiRepositoryImp
 import com.intermarche.moninter.data.network.favourite.FavouriteListsApi
 import com.intermarche.moninter.data.network.favourite.NetworkFavouriteListsRepository
+import com.intermarche.moninter.data.network.games.GamesApi
+import com.intermarche.moninter.data.network.games.GamesRepositoryImpl
 import com.intermarche.moninter.data.network.gasstation.GasStationApi
 import com.intermarche.moninter.data.network.gasstation.GasStationRepositoryImp
 import com.intermarche.moninter.data.network.home.RemoteHomeRowRepoImpl
@@ -189,6 +191,7 @@ import com.intermarche.moninter.domain.dynamicui.DynamicUiRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.ShoppingListItem
 import com.intermarche.moninter.domain.favourite.memo.UserMemoRepository
+import com.intermarche.moninter.domain.games.GamesRepository
 import com.intermarche.moninter.domain.gasstation.GasPricesForStation
 import com.intermarche.moninter.domain.gasstation.GasStationRepository
 import com.intermarche.moninter.domain.home.TGTGRepository
@@ -917,6 +920,14 @@ class DataModule {
     @Provides
     fun provideTicketsRepository(api: TicketsApi): TicketsRepository {
         return TicketsRepositoryImpl(api)
+    }
+
+    @Provides
+    fun provideGamesRepository(
+        api: GamesApi,
+        exceptionReporter: ExceptionReporter
+    ): GamesRepository {
+        return GamesRepositoryImpl(api, exceptionReporter)
     }
 
     /* ****************************************

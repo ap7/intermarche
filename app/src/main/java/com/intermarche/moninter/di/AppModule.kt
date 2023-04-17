@@ -90,6 +90,7 @@ import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.faq.FAQRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.memo.UserMemoCrudUseCase
+import com.intermarche.moninter.domain.games.GamesUseCase
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.incidents.IncidentsUseCase
@@ -1489,9 +1490,7 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideInstantGameViewModelFactory(
-        useCase: AccountAdvantagesUseCase
-    ): InstantGameViewModelFactory {
+    fun provideInstantGameViewModelFactory(useCase: GamesUseCase): InstantGameViewModelFactory {
         return InstantGameViewModelFactory(useCase)
     }
 

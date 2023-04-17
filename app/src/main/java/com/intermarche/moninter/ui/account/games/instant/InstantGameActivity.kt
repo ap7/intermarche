@@ -8,14 +8,19 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity.Companion.EXTRA_BARCODE
 import com.intermarche.moninter.ui.account.loyalty.SimpleBarCodeScannerActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 import proguard.annotation.Keep
 
 class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compose) {
@@ -34,6 +39,13 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
         findViewById<ComposeView>(R.id.generic_compose_view).setContent {
             MonInterTheme {
                 InstantGameCompose(viewModel.instantGameUiState.collectAsState().value, listener)
+            }
+        }
+        lifecycleScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.singleMsgEvent.collect {
+                    displaySnackbar(it)
+                }
             }
         }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)

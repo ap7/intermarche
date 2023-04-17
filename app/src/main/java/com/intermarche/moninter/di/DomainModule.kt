@@ -89,6 +89,8 @@ import com.intermarche.moninter.domain.faq.FAQRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.memo.UserMemoCrudUseCase
 import com.intermarche.moninter.domain.favourite.memo.UserMemoRepository
+import com.intermarche.moninter.domain.games.GamesRepository
+import com.intermarche.moninter.domain.games.GamesUseCase
 import com.intermarche.moninter.domain.gasstation.GasStationRepository
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.domain.incidents.IncidentsRepository
@@ -914,6 +916,15 @@ class DomainModule {
         repository: TicketsRepository,
         userProfile: UserProfile,
     ) = TicketsUseCase(
+        repository,
+        userProfile
+    )
+
+    @Provides
+    fun provideGamesUseCase(
+        repository: GamesRepository,
+        userProfile: UserProfile,
+    ) = GamesUseCase(
         repository,
         userProfile
     )

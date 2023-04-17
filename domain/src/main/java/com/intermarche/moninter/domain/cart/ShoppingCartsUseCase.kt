@@ -21,7 +21,8 @@ class ShoppingCartsUseCase(
     private val productCategoryRepository: ProductCategoryRepository,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) {
-    fun popExceededQuantities(): List<ShoppingCart.Item> = shoppingCartRepository.popExceededQuantities()
+    fun popExceededQuantities(): List<ShoppingCart.Item> =
+        shoppingCartRepository.popExceededQuantities()
 
     fun addOrUpdateComment(product: Product, comment: String) {
         shoppingCartRepository.addOrUpdateComment(product = product, comment = comment)
@@ -76,7 +77,7 @@ class ShoppingCartsUseCase(
                 balance = balance,
                 itemsCount = filledCart.itemsCount,
                 total = balance + savings,
-                savings = - savings,
+                savings = -savings,
             )
         } ?: TotalCommand()
     }

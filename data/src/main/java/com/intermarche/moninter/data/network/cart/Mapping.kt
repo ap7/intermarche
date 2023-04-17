@@ -41,6 +41,7 @@ import com.intermarche.moninter.domain.shopAnimations.ShopAnimationAction
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.SHOP
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationActionType.URL_JACKPOT
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 
 const val VALORIZATION_STATUS_SUCCESS = "SUCCESS"
 
@@ -48,7 +49,9 @@ fun ShoppingCartJson.toSynchronizedItems() = SynchronizedItems.FilledSynchronize
     lastSynchronizedDateTime = lastSynchronizedDate,
     items = emptyList(),
     totalLoyaltyCardBenefit = if (valorization?.loyaltyStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalLoyaltyCardBenefit else null,
-    totalDiscount = if (valorization?.discountStatus == VALORIZATION_STATUS_SUCCESS) valorization.totalDiscount else null,
+    totalDiscount = if (valorization?.discountStatus == VALORIZATION_STATUS_SUCCESS &&
+        FeatureFlippingConfig.isAdvantagesCartEnabled()
+    ) valorization.totalDiscount else null,
     acceptsSubstitution = carts?.firstOrNull { it.cartType == PDV }?.acceptsSubstitution ?: true,
     amount = amount,
     itemsCount = numberItems,
@@ -180,7 +183,9 @@ private fun CartSellerJson.toDomain(isItm: Boolean, cartAmount: Double? = null) 
 
 fun ValorizationJson.toDomain(): Valorization =
     Valorization(
-        totalDiscount = if (discountStatus == VALORIZATION_STATUS_SUCCESS) totalDiscount else null,
+        totalDiscount = if (FeatureFlippingConfig.isAdvantagesCartEnabled()) {
+            if (discountStatus == VALORIZATION_STATUS_SUCCESS) totalDiscount else null
+        } else null,
         totalLoyaltyCardBenefit = if (loyaltyStatus == VALORIZATION_STATUS_SUCCESS) totalLoyaltyCardBenefit else null,
         collectors = collectors?.map { it.toCollector() }
             ?: emptyList()

@@ -25,6 +25,7 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
@@ -469,6 +470,13 @@ class NetworkShoppingCartSyncerTest {
     @Test
     fun should_call_force_synch_and_save_and_return_valorisation_when_force_sync() {
         // Given
+        FeatureFlippingLocal.isTesting = true
+        given(
+            sharedPreferences.getBoolean(
+                FeatureFlippingConfig.getAdvantagesCartId(),
+                false
+            )
+        ).willReturn(true)
         val totalDiscount = 3.50
         val totalLoyaltyBenefit = 4.08
         val cartSnapshot = CartSnapshot(

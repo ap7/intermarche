@@ -399,11 +399,17 @@
       "name": "Jeu du moment",
       "isEnabled": false
     },
-	{
-  	  "id": "realm_customers",
+    {
+      "id": "realm_customers",
       "name": "basculer sur le realm customers",
       "description": "permet de changer vers le realm customers",
       "isEnabled": false
-	}
+    },
+    {
+      "id": "advantages_cart",
+      "name": "aventages dans le panier",
+      "description": "afficher les avantages cumulés dans le panier pt off fr on",
+      "isEnabled": false
+    }
   ]
 }

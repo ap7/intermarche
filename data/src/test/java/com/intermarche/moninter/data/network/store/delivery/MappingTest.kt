@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.store.delivery
 
+import android.content.SharedPreferences
 import com.google.common.truth.Truth
 import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson
 import com.intermarche.moninter.data.network.cart.toDate
@@ -14,22 +15,34 @@ import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryType
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import com.intermarche.moninter.utils.given
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.mockito.Mock
+import org.mockito.junit.MockitoJUnitRunner
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 
+@RunWith(MockitoJUnitRunner.Silent::class)
+@Suppress("LargeClass")
 class MappingTest {
     private lateinit var data: Data
+
+    @Mock
+    lateinit var mockPref: SharedPreferences
 
     @Before
     fun before() {
         data = Data()
+        FeatureFlippingLocal.init(mockPref)
     }
 
     @Test
@@ -550,7 +563,11 @@ class MappingTest {
     }
 
     @Test
-    fun should_map_valorization_success() {
+    fun should_map_valorization_success_ff_on() {
+        given(mockPref.getBoolean(FeatureFlippingConfig.getAdvantagesCartId(), false))
+            .willReturn(
+                true
+            )
         // Given
         val response = StoreDeliveryJson.ShoppingCartJson(
             lastSynchronizedDate = "2017-08-31T15:00:53+01:00".toDate(),
@@ -595,6 +612,55 @@ class MappingTest {
     }
 
     @Test
+    fun should_map_valorization_success_ff_off() {
+        given(mockPref.getBoolean(FeatureFlippingConfig.getAdvantagesCartId(), false))
+            .willReturn(
+                false
+            )
+        // Given
+        val response = StoreDeliveryJson.ShoppingCartJson(
+            lastSynchronizedDate = "2017-08-31T15:00:53+01:00".toDate(),
+            products = emptyList(),
+            valorization = StoreDeliveryJson.ShoppingCartJson.ValorizationJson(
+                totalDiscount = 2.02,
+                totalDiscountStatus = "SUCCESS",
+                totalLoyaltyCardBenefit = 1.01,
+                totalLoyaltyCardBenefitStatus = "SUCCESS",
+                collectors = emptyList()
+            ),
+            acceptsSubstitution = true,
+            totalPrice = 7.43,
+            animations = emptyList(),
+            metaData = null,
+            detailPaniers = null
+        )
+        val expected = SynchronizedItems.FilledSynchronizedItems(
+            lastSynchronizedDateTime = ZonedDateTime.of(
+                2017,
+                8,
+                31,
+                15,
+                0,
+                53,
+                0,
+                ZoneId.of("+01:00")
+            ),
+            items = ArrayList(),
+            totalLoyaltyCardBenefit = 1.01,
+            totalDiscount = null,
+            acceptsSubstitution = true,
+            amount = 7.43,
+            itemsCount = 0,
+            animations = emptyList(),
+            lotProductsList = emptyList()
+        )
+        // When
+        val synchronizedItems = response.toSynchronizedItems()
+        // Then
+        Truth.assertThat(synchronizedItems).isEqualTo(expected)
+    }
+
+    @Test
     fun should_map_json_price_when_it_exists_inside_response() {
         // Given
         val response = StoreDeliveryJson.ShoppingCartJson(
@@ -614,7 +680,8 @@ class MappingTest {
         val synchronizedItems = response.toSynchronizedItems()
 
         // Then
-        Truth.assertThat(synchronizedItems).isInstanceOf(SynchronizedItems.FilledSynchronizedItems::class.java)
+        Truth.assertThat(synchronizedItems)
+            .isInstanceOf(SynchronizedItems.FilledSynchronizedItems::class.java)
         Truth.assertThat((synchronizedItems).items[0].price).isEqualTo(12.5)
     }
 
@@ -640,7 +707,8 @@ class MappingTest {
         val synchronizedItems = response.toSynchronizedItems()
 
         // Then
-        Truth.assertThat(synchronizedItems).isInstanceOf(SynchronizedItems.FilledSynchronizedItems::class.java)
+        Truth.assertThat(synchronizedItems)
+            .isInstanceOf(SynchronizedItems.FilledSynchronizedItems::class.java)
         Truth.assertThat((synchronizedItems).items[0].price).isEqualTo(7.2)
     }
 

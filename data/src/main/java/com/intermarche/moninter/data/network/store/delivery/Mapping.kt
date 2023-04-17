@@ -26,6 +26,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.ServiceProv
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
 import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import org.threeten.bp.LocalDate
 import org.threeten.bp.LocalTime
@@ -278,6 +279,7 @@ internal fun StoreDeliveryJson.ShoppingCartJson.toSynchronizedItems() =
         } else null,
         totalDiscount =
         if (
+            FeatureFlippingConfig.isAdvantagesCartEnabled() &&
             valorization?.totalDiscountStatus == VALORIZATION_STATUS_SUCCESS
         ) valorization.totalDiscount else null,
         acceptsSubstitution = acceptsSubstitution ?: true,

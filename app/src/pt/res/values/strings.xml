@@ -81,6 +81,7 @@
     <string name="account_menu_signout">Terminar sessão</string>
     <string name="account_menu_terms_of_service">Termos e condições gerais de utilização</string>
     <string name="account_menu_product_recall">Recolha de Produtos</string>
+    <string name="account_menu_contact_sav">T_Contacter le SAV</string>
     <string name="account_signout">Terminar sessão</string>
     <string name="account_signout_msg">Pretende terminar sessão na aplicação Intermarché\u00a0?</string>
     <string name="account_signout_title">Confirmar o encerramento da sessão</string>

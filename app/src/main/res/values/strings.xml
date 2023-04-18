@@ -86,7 +86,7 @@
     <string name="account_menu_signout">Déconnexion</string>
     <string name="account_menu_terms_of_service">Conditions générales d\'utilisation</string>
     <string name="account_menu_product_recall">Rappel produits</string>
-    <string name="account_menu_contact_sav">Contacter au SAV</string>
+    <string name="account_menu_contact_sav">Contacter le SAV</string>
     <string name="account_signout">Déconnexion</string>
     <string name="account_signout_msg">Souhaitez-vous vous déconnecter de l\'application Intermarché\u00a0?</string>
     <string name="account_signout_title">Confirmer la déconnexion</string>

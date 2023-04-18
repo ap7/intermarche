@@ -34,6 +34,7 @@ class StickersItemViewModel(
     else R.string.stickers_item_counter_label
 
     val digital = model.type == StickersOperation.Type.DIGITAL
+    val hasAssociatedProducts = !model.associatedStoreId.isNullOrBlank()
 
     val countDownIconRes = when (model.status) {
         EARN -> drawable.ic_time_remaining_ok

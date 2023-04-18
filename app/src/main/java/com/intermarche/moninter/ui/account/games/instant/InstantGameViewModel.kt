@@ -9,24 +9,19 @@ import com.intermarche.moninter.domain.games.GameSession
 import com.intermarche.moninter.domain.games.GamesUseCase
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class InstantGameViewModel(
-    val useCase: GamesUseCase,
+    useCase: GamesUseCase,
     @BackgroundDispatcher
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
-) : ViewModel() {
+    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) : BaseInstantGameViewModel(useCase, backgroundDispatcher) {
 
     private val _instantGameUiState = MutableStateFlow(InstantGameUiState())
     val instantGameUiState: StateFlow<InstantGameUiState> = _instantGameUiState
-
-    private val _singleMsgEvent = MutableSharedFlow<Int>()
-    val singleMsgEvent: SharedFlow<Int> = _singleMsgEvent
 
     fun updateReceiptNumber(value: String) {
         viewModelScope.launch(backgroundDispatcher) {
@@ -36,14 +31,14 @@ class InstantGameViewModel(
         }
     }
 
-    fun sendReceiptNumber(value: String? = null) {
+    fun sendReceiptNumber() {
         viewModelScope.launch(backgroundDispatcher) {
             val receipt = _instantGameUiState.value.receiptNumber
             val sessionRes = useCase.getSessionFromReceipt(receipt)
             if (sessionRes.isSuccess) {
                 sessionRes.getOrNull()?.let { playSession(it) }
             } else {
-                _singleMsgEvent.emit(R.string.error_operation_failed)
+                singleMsgEvent.emit(R.string.error_operation_failed)
             }
         }
     }
@@ -56,7 +51,7 @@ class InstantGameViewModel(
                 // Start game later with it.gameUrl
             }
         } else {
-            _singleMsgEvent.emit(R.string.error_operation_failed)
+            singleMsgEvent.emit(R.string.error_operation_failed)
         }
     }
 }

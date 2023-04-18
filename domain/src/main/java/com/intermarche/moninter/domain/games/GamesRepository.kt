@@ -13,4 +13,6 @@ interface GamesRepository {
         sessionId: String,
         chanceId: String?
     ): Result<GameSessionPlay>
+
+    suspend fun getCampaign(): Result<GameCampaign>
 }

@@ -30,6 +30,10 @@ class GamesUseCase(
             repo.playSession(accountId, sessionId, null)
         }
     }
+
+    suspend fun getCampaign(): Result<GameCampaign> {
+        return repo.getCampaign()
+    }
 }
 
 class NoSessionFoundForReceipt : BusinessException()

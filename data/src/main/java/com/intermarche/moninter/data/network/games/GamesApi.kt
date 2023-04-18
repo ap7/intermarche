@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.games
 
 import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Path
 
@@ -18,4 +19,7 @@ interface GamesApi {
         @Path("customerId") userId: String,
         @Body requestJson: GamesSessionPlayRequestJson
     ): Response<GameSessionPlayResponseJson>
+
+    @GET("/animations-commerciales/v1/gamesCampaign")
+    suspend fun getCampaign(): Response<GameCampaignResponseJson>
 }

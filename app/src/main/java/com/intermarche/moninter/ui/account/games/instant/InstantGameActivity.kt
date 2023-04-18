@@ -12,6 +12,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.games.GameCampaign
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity.Companion.EXTRA_BARCODE
 import com.intermarche.moninter.ui.account.loyalty.SimpleBarCodeScannerActivity
@@ -43,12 +44,13 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
         }
         lifecycleScope.launch {
             lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.singleMsgEvent.collect {
+                viewModel.msgEvent.collect {
                     displaySnackbar(it)
                 }
             }
         }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        viewModel.getCampaignTheme()
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -99,7 +101,8 @@ sealed class InstantGameAction {
 data class InstantGameUiState(
     val type: InstantGameType = InstantGameType.NO_CARD,
     val receiptNumber: String = "",
-    val loading: Boolean = false
+    val loading: Boolean = false,
+    val campaign: GameCampaign? = null
 )
 
 enum class InstantGameType {

@@ -1242,8 +1242,15 @@
     <string name="signup_success_header">Estamos quase lá!</string>
     <string name="signup_success_title">Parabéns\u00a0!</string>
     <string name="selected_store_information">Está agora na loja %s.</string>
-
     <string name="signup_type_title">A minha identidade</string>
+    <string name="signup_loyalty_card_section_title">T_Mon programme de fidélité</string>
+    <string name="signup_loyalty_user_has_card">T_J’ai déjà ma carte.</string>
+    <string name="signup_loyalty_user_card_creation">T_Je crée ma carte de fidélité.</string>
+    <string name="signup_loyalty_user_card_creation_title">T_Cumulez des euros et accédez immédiatement à tous les avantages de la fidélité Intermarché !</string>
+    <string name="signup_loyalty_user_card_creation_description">T_J’adhère au programme de fidélité Intermarché et j’accepte les conditions générales d’utilisation</string>
+    <string name="signup_loyalty_user_not_interested">T_Je ne suis pas interessé(e) OU je ne l’ai pas sous la main.</string>
+    <string name="signup_loyalty_user_not_interested_description">T_Pas de stress : vous pourrez toujours créer ou rattacher votre carte  ultérieurement et bénéficier de tous les avantages de la fidélité.</string>
+    <string name="signup_loyalty_global_warning">T_Veuillez indiquer si vous disposez d’une carte de fidélité Intermarché.</string>
 
     <!-- Splash -->
     <string name="splash_dialog_update_ok">Abrir</string>

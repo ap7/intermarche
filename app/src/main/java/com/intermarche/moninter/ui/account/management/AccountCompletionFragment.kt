@@ -8,7 +8,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.ui.account.signup.FullFormFragment
-import com.intermarche.moninter.ui.account.signup.FullFormViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
@@ -37,16 +36,16 @@ class AccountCompletionFragment : FullFormFragment(isAccountCompletionFlow = tru
         }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                viewModel.accountCreationState.collectLatest {
+                viewModel.singleEvent.collectLatest {
                     when (it) {
-                        is FullFormViewModel.SingleEvent.AccountCreationFailure -> {
+                        is AccountCompletionViewModel.SingleEvent.AccountCreationFailure -> {
                             requireActivity().displaySnackbar(
                                 messageString = it.throwable.toCommonErrorString(
                                     resources, true
                                 )
                             )
                         }
-                        FullFormViewModel.SingleEvent.AccountCreationSuccess -> {
+                        AccountCompletionViewModel.SingleEvent.AccountCreationSuccess -> {
                             requireActivity().setResult(Activity.RESULT_OK)
                             requireActivity().finish()
                         }

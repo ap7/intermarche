@@ -36,6 +36,7 @@ import dagger.Provides
 @Module
 class SignUpModule {
 
+    @Suppress("LongParameterList")
     @SignUpScope
     @Provides
     fun provideSignUpViewModel(
@@ -45,6 +46,7 @@ class SignUpModule {
         updateSocialAccountUseCase: UpdateSocialAccountUseCase,
         onlinePreferences: OnlinePreferences,
         cartsSyncerUseCase: CartsSyncerUseCase,
+        loyaltyCardUseCase: CreateLoyaltyCardUseCase,
         countries: List<Country>,
         genders: List<Gender>,
         tagManager: TagManager
@@ -60,7 +62,7 @@ class SignUpModule {
             accountService, storesManager, form, emailActivationService,
             updateSocialAccountUseCase,
             onlinePreferences,
-            shouldResetSignUpFlow = true,
+            createLoyaltyCardUseCase = loyaltyCardUseCase,
             cartsSyncerUseCase = cartsSyncerUseCase
         )
     }

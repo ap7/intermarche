@@ -12,9 +12,15 @@ import com.intermarche.moninter.domain.account.UpdateSocialAccountUseCase
 import com.intermarche.moninter.domain.account.asMailInput
 import com.intermarche.moninter.domain.account.isAccountIncomplete
 import com.intermarche.moninter.domain.cart.CartsSyncerUseCase
+import com.intermarche.moninter.domain.loyalty.CreateLoyaltyCardUseCase
+import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.ui.account.signup.loyalty.LoyaltyCardChoicesDelegate
+import com.intermarche.moninter.ui.account.signup.loyalty.LoyaltyCardChoicesDelegateImpl
+import com.intermarche.moninter.ui.account.signup.loyalty.UiLoyaltyChoiceState
+import com.intermarche.moninter.utils.runSuspendCatching
 import io.reactivex.Maybe
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -23,7 +29,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-@Suppress("LongParameterList")
+@Suppress("LongParameterList", "TooManyFunctions")
 class SignUpViewModel(
     private val accountService: AccountService,
     private val storesManager: UserStoresManager,
@@ -32,9 +38,10 @@ class SignUpViewModel(
     private val updateSocialAccountUseCase: UpdateSocialAccountUseCase,
     private val onlinePreferences: OnlinePreferences,
     private val cartsSyncerUseCase: CartsSyncerUseCase,
+    private val createLoyaltyCardUseCase: CreateLoyaltyCardUseCase,
     backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
-    var shouldResetSignUpFlow: Boolean
-) : FullFormViewModel(form, backgroundDispatcher) {
+) : FullFormViewModel(form, backgroundDispatcher),
+    LoyaltyCardChoicesDelegate by LoyaltyCardChoicesDelegateImpl() {
 
     private val _singleEvent = MutableSharedFlow<SingleEvent>()
     val singleEvent: SharedFlow<SingleEvent> = _singleEvent
@@ -44,35 +51,27 @@ class SignUpViewModel(
 
     val isProgressButtonEnabledWithStyle = ObservableBoolean(false)
     var isSocialAccountCompletion = false
+    var tos: LoyaltyTosData? = null
 
     override val isCreation: Boolean = true
 
     val isConnexionWithGoogleEnabled = FeatureFlippingConfig.isSocialLoginGoogleEnabled()
 
-    fun observePreferredStore(): Maybe<Store> = storesManager.getStoreOrError()
-        .toMaybe()
-        .onErrorComplete()
+    fun observePreferredStore(): Maybe<Store> =
+        storesManager.getStoreOrError().toMaybe().onErrorComplete()
 
     fun validateCredentials(captchaToken: String?) {
         viewModelScope.launch(backgroundDispatcher) {
             form.email?.asMailInput()?.let {
-                accountService.validateCredentials(it, form.password, captchaToken)
-                    .onSuccess {
-                        _singleEvent.emit(SingleEvent.EmailValidationSuccess)
-                    }
-                    .onFailure { throwable ->
-                        val error = handleError(throwable)
-                        _singleEvent.emit(
-                            SingleEvent.EmailValidationError(error)
-                        )
-                    }
+                accountService.validateCredentials(it, form.password, captchaToken).onSuccess {
+                    _singleEvent.emit(SingleEvent.EmailValidationSuccess)
+                }.onFailure { throwable ->
+                    val error = handleError(throwable)
+                    _singleEvent.emit(
+                        SingleEvent.EmailValidationError(error)
+                    )
+                }
             } ?: _singleEvent.emit(SingleEvent.EmailValidationError(InvalidEmailException()))
-        }
-    }
-
-    fun syncCart() {
-        viewModelScope.launch(backgroundDispatcher) {
-            cartsSyncerUseCase.runSync(false)
         }
     }
 
@@ -109,27 +108,160 @@ class SignUpViewModel(
     fun requestNewActivationLink() {
         viewModelScope.launch(backgroundDispatcher) {
             form.email?.let {
-                emailActivationService.requestNewActivationLink(it)
-                    .onSuccess {
-                        _singleEvent.emit(SingleEvent.ShowResendActivationMailSuccess)
-                    }
-                    .onFailure {
-                        _singleEvent.emit(SingleEvent.ShowResendActivationMailError(it))
-                    }
+                emailActivationService.requestNewActivationLink(it).onSuccess {
+                    _singleEvent.emit(SingleEvent.ShowResendActivationMailSuccess)
+                }.onFailure {
+                    _singleEvent.emit(SingleEvent.ShowResendActivationMailError(it))
+                }
             }
         }
     }
 
-    override suspend fun sendRequest(account: AccountRequest): Result<Unit> {
-        return withContext(backgroundDispatcher) {
-            if (isSocialAccountCompletion) {
-                updateSocialAccountUseCase.execute(account)
-            } else accountService.createAccount(account)
+    override fun sendRequest() {
+        if (isSocialAccountCompletion) {
+            submitSocialAccountCreation()
+        } else {
+            submitAccountCreation()
         }
     }
 
+    private fun submitSocialAccountCreation() {
+        isLoading.set(true)
+        viewModelScope.launch(backgroundDispatcher) {
+            val request = prepareAccountRequest()
+            updateSocialAccountUseCase.execute(request)
+                .onSuccess {
+                    runSuspendCatching {
+                        cartsSyncerUseCase.runSync(false)
+                    }
+                    handleSocialAccountCreationSuccess()
+                }
+                .onFailure {
+                    withContext(Dispatchers.Main) {
+                        isLoading.set(false)
+                    }
+                    val error = handleError(it)
+                    _singleEvent.emit(SingleEvent.SocialLoginFinalisationFailure(error))
+                }
+        }
+    }
+
+    private fun submitAccountCreation() {
+        isLoading.set(true)
+        viewModelScope.launch(backgroundDispatcher) {
+            val request = prepareRequestWithLoyalty()
+            accountService.createAccount(request)
+                .onSuccess {
+                    withContext(Dispatchers.Main) {
+                        isLoading.set(false)
+                    }
+                    _singleEvent.emit(SingleEvent.AccountCreationSuccess)
+                }
+                .onFailure {
+                    withContext(Dispatchers.Main) {
+                        isLoading.set(false)
+                    }
+                    val error = handleError(it)
+                    _singleEvent.emit(SingleEvent.AccountCreationFailure(error))
+                }
+        }
+    }
+
+    private fun prepareRequestWithLoyalty(): AccountRequest {
+        val request = prepareAccountRequest()
+        if (!isLoyaltySectionEnabled()) {
+            return request
+        }
+        return when (val choice = getSelectedChoice()) {
+            is UiLoyaltyChoiceState.AttachCardOption -> {
+                request.copy(loyaltyCardNumber = choice.cardNumber)
+            }
+            is UiLoyaltyChoiceState.CardCreationOption -> {
+                request.copy(isCreatingLoyaltyCard = true)
+            }
+            is UiLoyaltyChoiceState.NoCardOption -> request
+            else -> request
+        }
+    }
+
+    private suspend fun handleSocialAccountCreationSuccess() {
+        if (isLoyaltySectionEnabled()) {
+            when (val choice = getSelectedChoice()) {
+                is UiLoyaltyChoiceState.AttachCardOption -> {
+                    linkCardToSocialAccount(choice)
+                }
+                is UiLoyaltyChoiceState.CardCreationOption -> {
+                    createCardForSocialAccount()
+                }
+                else -> {
+                    isLoading.set(false)
+                    _singleEvent.emit(
+                        SingleEvent.SocialLoginFinalisationSuccess
+                    )
+                }
+            }
+        } else {
+            isLoading.set(false)
+            _singleEvent.emit(
+                SingleEvent.SocialLoginFinalisationSuccess
+            )
+        }
+    }
+
+    private suspend fun createCardForSocialAccount() {
+        withContext(backgroundDispatcher) {
+            createLoyaltyCardUseCase.createLoyaltyCard(
+                tos?.let { listOf(it) } ?: emptyList()
+            ).onSuccess {
+                isLoading.set(false)
+                _singleEvent.emit(
+                    SingleEvent.SocialLoginFinalisationSuccess
+                )
+            }.onFailure {
+                isLoading.set(false)
+                _singleEvent.emit(
+                    SingleEvent.SocialLoginCardCreationFailure(it)
+                )
+            }
+        }
+    }
+
+    private suspend fun linkCardToSocialAccount(choice: UiLoyaltyChoiceState.AttachCardOption) {
+        withContext(backgroundDispatcher) {
+            createLoyaltyCardUseCase.attachLoyaltyCard(
+                cardNumber = choice.cardNumber ?: "",
+                loyaltyTosData = tos?.let { listOf(it) } ?: emptyList()
+            ).onSuccess {
+                isLoading.set(false)
+                _singleEvent.emit(
+                    SingleEvent.SocialLoginFinalisationSuccess
+                )
+            }.onFailure {
+                isLoading.set(false)
+                _singleEvent.emit(
+                    SingleEvent.SocialLoginCardLinkingFailure(it)
+                )
+            }
+        }
+    }
+
+    override fun isLoyaltySectionValid(): Boolean {
+        return if (!isLoyaltySectionEnabled()) {
+            true
+        } else isLoyaltyChoicesValid()
+    }
+
+    private fun isLoyaltySectionEnabled(): Boolean =
+        !form.isPro && FeatureFlippingConfig.isLoyaltyInAccountCreationEnabled()
+
     @Keep
     sealed class SingleEvent {
+        @Keep
+        object AccountCreationSuccess : SingleEvent()
+
+        @Keep
+        data class AccountCreationFailure(val throwable: Throwable) : SingleEvent()
+
         @Keep
         object ShowResendActivationMailSuccess : SingleEvent()
 
@@ -141,5 +273,17 @@ class SignUpViewModel(
 
         @Keep
         data class EmailValidationError(val throwable: Throwable) : SingleEvent()
+
+        @Keep
+        object SocialLoginFinalisationSuccess : SingleEvent()
+
+        @Keep
+        data class SocialLoginCardCreationFailure(val throwable: Throwable) : SingleEvent()
+
+        @Keep
+        data class SocialLoginCardLinkingFailure(val throwable: Throwable) : SingleEvent()
+
+        @Keep
+        class SocialLoginFinalisationFailure(val throwable: Throwable) : SingleEvent()
     }
 }

@@ -10,7 +10,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.account.signup.FullFormModel
-import com.intermarche.moninter.ui.account.signup.FullFormViewModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -74,11 +73,11 @@ class AccountFullFormViewModelTest {
         viewModel.submitForm()
 
         // Then
-        viewModel.accountCreationState.test {
+        viewModel.singleEvent.test {
             advanceUntilIdle()
             val result = awaitItem()
             Truth.assertThat(result).isInstanceOf(
-                FullFormViewModel.SingleEvent.AccountCreationSuccess::class.java
+                AccountCompletionViewModel.SingleEvent.AccountCreationSuccess::class.java
             )
         }
     }
@@ -96,11 +95,11 @@ class AccountFullFormViewModelTest {
         viewModel.submitForm()
 
         // Then
-        viewModel.accountCreationState.test {
+        viewModel.singleEvent.test {
             advanceUntilIdle()
             val result = awaitItem()
             Truth.assertThat(result).isInstanceOf(
-                FullFormViewModel.SingleEvent.AccountCreationFailure::class.java
+                AccountCompletionViewModel.SingleEvent.AccountCreationFailure::class.java
             )
         }
     }

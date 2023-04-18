@@ -1,13 +1,16 @@
 package com.intermarche.moninter.ui.account.management
 
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.UpdateAccountInformationsUseCase
 import com.intermarche.moninter.ui.account.signup.FullFormModel
 import com.intermarche.moninter.ui.account.signup.FullFormViewModel
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.launch
+import proguard.annotation.Keep
 
 class AccountCompletionViewModel(
     private val updateAccountInformationsUseCase: UpdateAccountInformationsUseCase,
@@ -17,6 +20,9 @@ class AccountCompletionViewModel(
 ) : FullFormViewModel(form, backgroundDispatcher) {
 
     override val isCreation: Boolean = false
+
+    private val _singleEvent = MutableSharedFlow<SingleEvent>()
+    val singleEvent: SharedFlow<SingleEvent> = _singleEvent
 
     init {
         form.setupForm()
@@ -47,11 +53,34 @@ class AccountCompletionViewModel(
         }
     }
 
-    override suspend fun sendRequest(account: AccountRequest): Result<Unit> {
-        return withContext(backgroundDispatcher) {
+    override fun isLoyaltySectionValid(): Boolean {
+        return true
+    }
+
+    override fun sendRequest() {
+        isLoading.set(true)
+        viewModelScope.launch(backgroundDispatcher) {
+            val request = prepareAccountRequest()
             updateAccountInformationsUseCase.execute(
-                account
-            )
+                request
+            ).onSuccess {
+                isLoading.set(false)
+                _singleEvent.emit(SingleEvent.AccountCreationSuccess)
+            }
+                .onFailure {
+                    isLoading.set(false)
+                    val error = handleError(it)
+                    _singleEvent.emit(SingleEvent.AccountCreationFailure(error))
+                }
         }
+    }
+
+    @Keep
+    sealed class SingleEvent {
+        @Keep
+        object AccountCreationSuccess : SingleEvent()
+
+        @Keep
+        data class AccountCreationFailure(val throwable: Throwable) : SingleEvent()
     }
 }

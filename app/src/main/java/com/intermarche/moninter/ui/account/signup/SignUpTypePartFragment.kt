@@ -6,15 +6,30 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
+import com.intermarche.moninter.ui.account.loyalty.SimpleBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.management.socialAccount.SocialAccountCompletionActivity
+import com.intermarche.moninter.ui.account.signup.loyalty.LoyaltyCardChoicesCompose
+import com.intermarche.moninter.ui.account.signup.loyalty.LoyaltySingleEvent
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.shared.entities.parcelable
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.findView
+import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.show
 import javax.inject.Inject
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -27,6 +42,21 @@ class SignUpTypePartFragment : FullFormFragment() {
 
     @Inject
     override lateinit var viewModel: SignUpViewModel
+
+    private val tosLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            val tos = it.data?.parcelable<LoyaltyTosData>(LoyaltyTosActivity.TOS_EXTRA_KEY)
+            tos?.let {
+                viewModel.tos = it
+                viewModel.updateLoyaltyStateWithCGUResult(true)
+            }
+        }
+
+    private val cardScannerLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            val code = it.data?.getStringExtra(BaseBarCodeScannerActivity.EXTRA_BARCODE)
+            viewModel.checkAndUpdateCardNumber(code ?: "")
+        }
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -44,6 +74,11 @@ class SignUpTypePartFragment : FullFormFragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        initLoyaltySection()
+        collectEvents()
+    }
+
+    private fun collectEvents() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 viewModel.prefillAddress.collectLatest {
@@ -53,24 +88,84 @@ class SignUpTypePartFragment : FullFormFragment() {
         }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                viewModel.accountCreationState.collectLatest {
+                viewModel.singleEvent.collectLatest {
                     when (it) {
-                        is FullFormViewModel.SingleEvent.AccountCreationFailure -> {
-                            if (isAdded) {
-                                tagManager.tagAccountCreationStatus(false)
-                            }
-                            requireActivity().displaySnackbar(
-                                messageString = it.throwable.toCommonErrorString(
-                                    resources, true
-                                )
-                            )
+                        is SignUpViewModel.SingleEvent.AccountCreationFailure -> {
+                            onAccountCreationFailure(it.throwable)
                         }
-                        FullFormViewModel.SingleEvent.AccountCreationSuccess -> {
+                        SignUpViewModel.SingleEvent.AccountCreationSuccess -> {
                             onAccountCreated()
                         }
+                        is SignUpViewModel.SingleEvent.SocialLoginFinalisationFailure -> {
+                            onAccountCreationFailure(it.throwable)
+                        }
+                        SignUpViewModel.SingleEvent.SocialLoginFinalisationSuccess -> {
+                            if (isAdded) {
+                                tagManager.tagAccountCreationStatus(true)
+                            }
+                            requireActivity().goTo(
+                                SocialAccountCompletionActivity.finishSocialAccountCompletion(
+                                    requireActivity(),
+                                    true
+                                )
+                            )
+                            requireActivity().injector.releaseSignUpComponent()
+                            requireActivity().finish()
+                        }
+                        is SignUpViewModel.SingleEvent.SocialLoginCardCreationFailure -> {
+                            onAccountCreationFailure(it.throwable)
+                        }
+                        is SignUpViewModel.SingleEvent.SocialLoginCardLinkingFailure -> {
+                            onAccountCreationFailure(it.throwable)
+                        }
+                        else -> Unit
                     }
                 }
             }
+        }
+    }
+
+    private fun initLoyaltySection() {
+        findView<ComposeView>(R.id.full_form_loyalty_compose).apply {
+            if (FeatureFlippingConfig.isLoyaltyInAccountCreationEnabled()) {
+                setContent {
+                    MonInterTheme {
+                        LoyaltyCardChoicesCompose(
+                            state = viewModel.observeState(),
+                            event = {
+                                when (it) {
+                                    is LoyaltySingleEvent.OnLoyaltyChoice -> {
+                                        viewModel.updateLoyaltyChoice(it.uiLoyaltyChoiceState)
+                                    }
+                                    LoyaltySingleEvent.ScanCard -> {
+                                        cardScannerLauncher.launch(
+                                            SimpleBarCodeScannerActivity.createIntent(
+                                                requireActivity(),
+                                                null
+                                            )
+                                        )
+                                    }
+                                    LoyaltySingleEvent.ShowCGU -> {
+                                        tosLauncher.launch(
+                                            LoyaltyTosActivity.createIntent(
+                                                source = requireActivity(),
+                                                withResult = true
+                                            )
+                                        )
+                                    }
+                                    is LoyaltySingleEvent.OnCheckCGU -> {
+                                        viewModel.updateLoyaltyStateWithCGUResult(it.value)
+                                    }
+                                    is LoyaltySingleEvent.OnCardNumberChange -> {
+                                        viewModel.checkAndUpdateCardNumber(it.number)
+                                    }
+                                }
+                            }
+                        )
+                    }
+                }
+                show()
+            } else go()
         }
     }
 
@@ -78,24 +173,25 @@ class SignUpTypePartFragment : FullFormFragment() {
         if (isAdded) {
             tagManager.tagAccountCreationStatus(true)
         }
-        if (viewModel.isSocialAccountCompletion) {
-            viewModel.syncCart()
-            requireActivity().goTo(
-                SocialAccountCompletionActivity.finishSocialAccountCompletion(
-                    requireActivity(),
-                    true
-                )
+        activity?.setResult(Activity.RESULT_OK)
+        requireActivity().goTo(
+            EmailActivationActivity.createFirstStepIntent(
+                requireActivity(),
+                viewModel.form.email!!
             )
-        } else {
-            activity?.setResult(Activity.RESULT_OK)
-            requireActivity().goTo(
-                EmailActivationActivity.createFirstStepIntent(
-                    requireActivity(),
-                    viewModel.form.email!!
-                )
-            )
-        }
+        )
         requireActivity().injector.releaseSignUpComponent()
         requireActivity().finish()
+    }
+
+    private fun onAccountCreationFailure(throwable: Throwable) {
+        if (isAdded) {
+            tagManager.tagAccountCreationStatus(false)
+        }
+        requireActivity().displaySnackbar(
+            messageString = throwable.toCommonErrorString(
+                resources, true
+            )
+        )
     }
 }

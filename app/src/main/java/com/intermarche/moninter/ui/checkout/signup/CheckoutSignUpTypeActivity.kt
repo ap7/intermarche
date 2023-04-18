@@ -6,7 +6,7 @@ import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.R
-import com.intermarche.moninter.ui.account.signup.SignUpFlowActivity
+import com.intermarche.moninter.ui.PagerViewBaseActivity
 import com.intermarche.moninter.ui.account.signup.SignUpViewModel
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
@@ -14,7 +14,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class CheckoutSignUpTypeActivity :
-    SignUpFlowActivity(R.layout.signup_type_activity),
+    PagerViewBaseActivity(R.layout.signup_type_activity),
     OnTabSelectedListener {
     override var id: Int? = R.id.signup_identity_viewpager
     override var screenNamesList: List<String>? = null
@@ -26,7 +26,7 @@ class CheckoutSignUpTypeActivity :
     private val tabLayout by bindView<TabLayout>(R.id.signup_identity_tablayout)
 
     @Inject
-    override lateinit var viewModel: SignUpViewModel
+    lateinit var viewModel: SignUpViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)

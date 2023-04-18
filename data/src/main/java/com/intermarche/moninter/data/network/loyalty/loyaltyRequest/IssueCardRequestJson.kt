@@ -6,7 +6,7 @@ import com.google.gson.annotations.SerializedName
 @Keep
 data class IssueCardRequestJson(
     @SerializedName("loyaltyCardId") val cardNumber: String?,
-    @SerializedName("termsOfServices") val tosJson: List<TosJson>
+    @SerializedName("termsOfServices") val tosJson: List<TosJson>?
 )
 
 @Keep

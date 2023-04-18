@@ -9,6 +9,7 @@ import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_PARTICULAR_STEP
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_PROFESSIONAL_STEP
+import com.intermarche.moninter.ui.PagerViewBaseActivity
 import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegate
 import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegateImpl
 import com.intermarche.moninter.utils.bindView
@@ -17,7 +18,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class SignUpTypeActivity :
-    SignUpFlowActivity(R.layout.signup_type_activity),
+    PagerViewBaseActivity(R.layout.signup_type_activity),
     OnTabSelectedListener,
     SocialAccountSignoutDelegate by SocialAccountSignoutDelegateImpl() {
     override var id: Int? = R.id.signup_identity_viewpager
@@ -49,7 +50,7 @@ class SignUpTypeActivity :
     private val tabLayout by bindView<TabLayout>(R.id.signup_identity_tablayout)
 
     @Inject
-    override lateinit var viewModel: SignUpViewModel
+    lateinit var viewModel: SignUpViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
@@ -65,7 +66,6 @@ class SignUpTypeActivity :
         isAccountIncompleteFlow = intent.getBooleanExtra(IS_ACCOUNT_INCOMPLETE_FLOW_KEY, false)
         isFromStoreLoc = intent.getBooleanExtra(IS_FROM_STORE_LOC_KEY, false)
         if (isAccountIncompleteFlow) {
-            viewModel.shouldResetSignUpFlow = false
             viewModel.isSocialAccountCompletion = true
             viewModel.fillFormWithAccountInfo()
             setTitle(R.string.account_incomplete_title)

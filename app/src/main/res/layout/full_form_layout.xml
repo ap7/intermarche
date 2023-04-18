@@ -307,6 +307,13 @@
 
             </LinearLayout>
 
+            <androidx.compose.ui.platform.ComposeView
+                android:id="@+id/full_form_loyalty_compose"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/value_24dp"
+                android:visibility="gone" />
+
             <LinearLayout
                 android:id="@+id/optin_container"
                 android:layout_width="match_parent"

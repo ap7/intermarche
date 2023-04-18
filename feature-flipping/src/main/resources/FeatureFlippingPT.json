@@ -410,6 +410,12 @@
       "name": "aventages dans le panier",
       "description": "afficher les avantages cumulés dans le panier pt off fr on",
       "isEnabled": false
+    },
+    {
+      "id": "tech_loyalty_in_account_creation",
+      "name": "affichage de la creation de carte dans la creation de compte",
+      "description": "",
+      "isEnabled": false
     }
   ]
 }

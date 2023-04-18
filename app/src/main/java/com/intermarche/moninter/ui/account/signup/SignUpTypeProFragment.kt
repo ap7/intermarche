@@ -45,28 +45,6 @@ class SignUpTypeProFragment :
         const val SHOW_EMAIL_ACTIVATION_PRO = 1350
     }
 
-    private fun onSuccessValidation() {
-        if (viewModel.isSocialAccountCompletion) {
-            viewModel.syncCart()
-            requireActivity().goTo(
-                SocialAccountCompletionActivity.finishSocialAccountCompletion(
-                    requireActivity(),
-                    true
-                )
-            )
-        } else {
-            activity?.setResult(Activity.RESULT_OK)
-            goTo(
-                EmailActivationActivity.createFirstStepIntent(
-                    requireActivity(),
-                    viewModel.form.email!!
-                ),
-                SHOW_EMAIL_ACTIVATION_PRO
-            )
-        }
-        requireActivity().finish()
-    }
-
     private var alertDialog: AlertDialog? = null
 
     private lateinit var binding: SignupIdentityFormProFragmentBinding
@@ -144,14 +122,37 @@ class SignUpTypeProFragment :
         }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                viewModel.accountCreationState.collectLatest {
+                viewModel.singleEvent.collectLatest {
                     when (it) {
-                        is FullFormViewModel.SingleEvent.AccountCreationFailure -> {
+                        is SignUpViewModel.SingleEvent.AccountCreationFailure -> {
                             onAccountCreationError(it.throwable)
                         }
-                        FullFormViewModel.SingleEvent.AccountCreationSuccess -> {
+                        SignUpViewModel.SingleEvent.AccountCreationSuccess -> {
                             onAccountCreated()
                         }
+                        is SignUpViewModel.SingleEvent.SocialLoginFinalisationFailure -> {
+                            onAccountCreationError(it.throwable)
+                        }
+                        SignUpViewModel.SingleEvent.SocialLoginFinalisationSuccess -> {
+                            if (isAdded) {
+                                tagManager.tagAccountCreationStatus(true)
+                            }
+                            requireActivity().goTo(
+                                SocialAccountCompletionActivity.finishSocialAccountCompletion(
+                                    requireActivity(),
+                                    true
+                                )
+                            )
+                            requireActivity().injector.releaseSignUpComponent()
+                            requireActivity().finish()
+                        }
+                        is SignUpViewModel.SingleEvent.SocialLoginCardCreationFailure -> {
+                            onAccountCreationError(it.throwable)
+                        }
+                        is SignUpViewModel.SingleEvent.SocialLoginCardLinkingFailure -> {
+                            onAccountCreationError(it.throwable)
+                        }
+                        else -> Unit
                     }
                 }
             }
@@ -162,8 +163,16 @@ class SignUpTypeProFragment :
         if (isAdded) {
             tagManager.tagAccountCreationStatus(true)
         }
-        onSuccessValidation()
+        activity?.setResult(Activity.RESULT_OK)
+        requireActivity().goTo(
+            EmailActivationActivity.createFirstStepIntent(
+                requireActivity(),
+                viewModel.form.email!!
+            ),
+            SHOW_EMAIL_ACTIVATION_PRO
+        )
         requireActivity().injector.releaseSignUpComponent()
+        requireActivity().finish()
     }
 
     private fun onAccountCreationError(error: Throwable) {

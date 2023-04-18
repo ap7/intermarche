@@ -205,7 +205,9 @@ class NetworkLoyaltyRepository(
                 accountId,
                 IssueCardRequestJson(
                     cardNumber,
-                    tosData.map {
+                    if (tosData.isEmpty()) {
+                        null
+                    } else tosData.map {
                         it.toTosJson()
                     }
                 )

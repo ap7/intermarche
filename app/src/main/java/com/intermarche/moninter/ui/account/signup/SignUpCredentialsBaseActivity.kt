@@ -28,6 +28,7 @@ import com.intermarche.moninter.domain.store.StoreNotSelectedException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.ui.PagerViewBaseActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationManager
 import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsScreenCompose
 import com.intermarche.moninter.ui.home.v2.HomeActivity
@@ -56,7 +57,7 @@ import javax.inject.Inject
 import kotlinx.coroutines.launch
 
 abstract class SignUpCredentialsBaseActivity :
-    SignUpFlowActivity(R.layout.signup_email_activity),
+    PagerViewBaseActivity(R.layout.signup_email_activity),
     SignInDialog.Callbacks,
     RequestNewActivationMailServiceDelegate by RequestNewActivationMailServiceDelegateImpl() {
     override var id: Int? = null
@@ -102,7 +103,7 @@ abstract class SignUpCredentialsBaseActivity :
     private val formValidator = FormValidator()
 
     @Inject
-    override lateinit var viewModel: SignUpViewModel
+    lateinit var viewModel: SignUpViewModel
     private val bindings by bind<SignupEmailActivityBinding>(R.id.signup_email_layout)
     private var isFirstStartup = false
     protected var isFromLoyalty = false
@@ -113,7 +114,6 @@ abstract class SignUpCredentialsBaseActivity :
 
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
-        viewModel.shouldResetSignUpFlow = false
         super.onCreate(savedInstanceState)
         bindings.model = viewModel
         // Check if this is root activity to display or not back in toolbar
@@ -359,6 +359,7 @@ abstract class SignUpCredentialsBaseActivity :
                         viewModel.requestNewActivationLink()
                     }
                 }
+                else -> Unit
             }
         }
     }

@@ -19,6 +19,7 @@ import com.intermarche.moninter.domain.account.InvalidCardException
 import com.intermarche.moninter.domain.account.InvalidCardException.Companion.ERROR_CARD_ALREADY_USED_CODE
 import com.intermarche.moninter.domain.account.UpdateAccountException
 import com.intermarche.moninter.domain.account.UpdateAccountException.Companion.ERROR_LINKED
+import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyCardActivationReceiver.Companion.ACTION_ACTIVATION_COLLAPSED
@@ -53,11 +54,14 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
 
     companion object {
         private const val READ_ONLY_KEY = "READ_ONLY_KEY"
+        private const val TOS_WITH_RESULT_KEY = "TOS_WITH_RESULT_KEY"
+        const val TOS_EXTRA_KEY = "TOS_EXTRA_KEY"
         private const val CARD_CREATION_SCREEN_NAME = "creation_carte_fid_cgu_carte_fid"
         private const val CARD_LINKING_SCREEN_NAME = "rattachement_carte_fid_cgu_carte_fid"
-        fun createIntent(source: Context, readOnly: Boolean = false) =
+        fun createIntent(source: Context, readOnly: Boolean = false, withResult: Boolean = false) =
             source.intentFor<LoyaltyTosActivity>().apply {
                 putExtra(READ_ONLY_KEY, readOnly)
+                putExtra(TOS_WITH_RESULT_KEY, withResult)
             }
     }
 
@@ -77,6 +81,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     private var isCardOperational = false
     private val compositeDisposable = CompositeDisposable()
     private var isReadOnly = false
+    private var tosWithResult = false
 
     // ================================================
     // Lifecycle
@@ -85,7 +90,8 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.signUpComponent().inject(this)
         isReadOnly = intent.getBooleanExtra(READ_ONLY_KEY, false)
-        if (isReadOnly) {
+        tosWithResult = intent.getBooleanExtra(TOS_WITH_RESULT_KEY, false)
+        if (isReadOnly || tosWithResult) {
             viewModel.shouldResetLoyaltyFlow = false
         }
         super.onCreate(savedInstanceState)
@@ -94,7 +100,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
         supportFragmentManager.commit {
             add(R.id.tos_container, LoyaltyTosFragment())
         }
-        initViews(isReadOnly)
+        initViews()
         manageSingleEvent()
     }
 
@@ -181,23 +187,45 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     // Private
     // ================================================
 
-    private fun initViews(isReadOnly: Boolean) {
+    private fun initViews() {
         if (isReadOnly) {
             button.go()
             return
         }
         button.setOnClickListener {
-            if (viewModel.userHasCardNumber()) {
-                showConflictLoyatyDialog()
-            } else {
-                tagManager.tagEvent(
-                    getString(R.string.interaction_loyalty_cgu_validate),
-                    if (viewModel.flowType is LS_CARD_FLOW) getString(R.string.ls_card) else
-                        getString(R.string.op_card)
+            if (tosWithResult) {
+                setResult(
+                    RESULT_OK,
+                    Intent().apply {
+                        val tos = viewModel.tosCode?.let { code ->
+                            viewModel.tosVersion?.let { version ->
+                                LoyaltyTosData(
+                                    code = code,
+                                    version = version
+                                )
+                            }
+                        }
+                        putExtra(TOS_EXTRA_KEY, tos)
+                    }
                 )
-                button.startAnimation()
-                viewModel.submitRequest()
+                finish()
+            } else {
+                submitLoyaltyCardRequest()
             }
+        }
+    }
+
+    private fun submitLoyaltyCardRequest() {
+        if (viewModel.userHasCardNumber()) {
+            showConflictLoyatyDialog()
+        } else {
+            tagManager.tagEvent(
+                getString(R.string.interaction_loyalty_cgu_validate),
+                if (viewModel.flowType is LS_CARD_FLOW) getString(R.string.ls_card) else
+                    getString(R.string.op_card)
+            )
+            button.startAnimation()
+            viewModel.submitRequest()
         }
     }
 

@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.account.address.UserAddressesRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.account.management.address.EditCityViewModel.Listener
+import com.intermarche.moninter.utils.BuildConfig
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -34,10 +35,20 @@ class EditCityViewModelTest {
         viewModel = EditCityViewModel(repository, false)
     }
 
+    val zipCodeTest = if (BuildConfig.FLAVOR == "pt")
+        "1234-456" else "12345"
+    val zipCodeTest2 = if (BuildConfig.FLAVOR == "pt") "5678-999" else "56789"
+
     @Test
     fun should_fetch_addresses_into_cities_when_multiple_cities() {
         // Given
-        given(repository.getCityNamesForZipcode(eq("12345"))).willReturn(
+        given(
+            repository.getCityNamesForZipcode(
+                eq(
+                    zipCodeTest
+                )
+            )
+        ).willReturn(
             Single.just(
                 listOf(
                     "City1",
@@ -45,7 +56,7 @@ class EditCityViewModelTest {
                 )
             )
         )
-        viewModel.zipCode.set("12345")
+        viewModel.zipCode.set(zipCodeTest)
 
         // When
         val completedCities = viewModel.cities
@@ -60,14 +71,14 @@ class EditCityViewModelTest {
     @Test
     fun should_get_not_found_error_message_when_ServiceNotFoundException() {
         // Given
-        given(repository.getCityNamesForZipcode(eq("12345"))).willReturn(
+        given(repository.getCityNamesForZipcode(eq(zipCodeTest))).willReturn(
             Single.error(
                 ServiceNotFoundException(null, "Test error", RuntimeException())
             )
         )
 
         // When
-        viewModel.zipCode.set("12345")
+        viewModel.zipCode.set(zipCodeTest)
 
         // Then
         assertThat(viewModel.cities.get()?.size).isEqualTo(0)
@@ -78,12 +89,12 @@ class EditCityViewModelTest {
     @Test
     fun should_retry_on_next_character_when_error_occurred() {
         // Given
-        given(repository.getCityNamesForZipcode(eq("12345"))).willReturn(
+        given(repository.getCityNamesForZipcode(eq(zipCodeTest))).willReturn(
             Single.error(
                 RuntimeException("Test error")
             )
         )
-        given(repository.getCityNamesForZipcode(eq("56789"))).willReturn(
+        given(repository.getCityNamesForZipcode(eq(zipCodeTest2))).willReturn(
             Single.just(
                 listOf(
                     "City1",
@@ -93,8 +104,8 @@ class EditCityViewModelTest {
         )
 
         // When
-        viewModel.zipCode.set("12345")
-        viewModel.zipCode.set("56789")
+        viewModel.zipCode.set(zipCodeTest)
+        viewModel.zipCode.set(zipCodeTest2)
 
         // Then
         assertThat(viewModel.cities.get()?.size).isEqualTo(2)
@@ -105,14 +116,14 @@ class EditCityViewModelTest {
     @Test
     fun should_not_try_to_invoke_service_when_zipcode_is_not_french() {
         // Given
-        val nonFrenchZipCodes = arrayOf(
+        val nonFrenchOrProtugalZipCodes = arrayOf(
             "1234",
             "567890",
             "azert",
             "12345PPZ"
         )
         // When
-        nonFrenchZipCodes.forEach { viewModel.zipCode.set(it) }
+        nonFrenchOrProtugalZipCodes.forEach { viewModel.zipCode.set(it) }
 
         // Then
         assertThat(viewModel.error.get()).isEqualTo(0)
@@ -124,8 +135,8 @@ class EditCityViewModelTest {
     @Test
     fun should_force_city_value_when_one_city_possible() {
         // Given
-        given(repository.getCityNamesForZipcode(eq("12345"))).willReturn(Single.just(listOf("City1")))
-        viewModel.zipCode.set("12345")
+        given(repository.getCityNamesForZipcode(eq(zipCodeTest))).willReturn(Single.just(listOf("City1")))
+        viewModel.zipCode.set(zipCodeTest)
 
         // When
         val completedCities = viewModel.cities
@@ -140,11 +151,11 @@ class EditCityViewModelTest {
     @Test
     fun should_retry_when_first_call_failed() {
         // Given
-        given(repository.getCityNamesForZipcode(eq("12345"))).willReturn(
+        given(repository.getCityNamesForZipcode(eq(zipCodeTest))).willReturn(
             Single.error(RuntimeException("Test error")),
             Single.just(listOf("City1"))
         )
-        viewModel.zipCode.set("12345")
+        viewModel.zipCode.set(zipCodeTest)
 
         // given assertions
         assertThat(viewModel.cities.get()).isEmpty()
@@ -164,14 +175,14 @@ class EditCityViewModelTest {
         given(
             repository.isAvailableForCurrentStore(
                 eq("cityname"),
-                eq("12345")
+                eq(zipCodeTest)
             )
         ).willReturn(Single.just(false))
-        given(repository.getCityNamesForZipcode(eq("12345"))).willReturn(Single.just(listOf("cityname")))
+        given(repository.getCityNamesForZipcode(eq(zipCodeTest))).willReturn(Single.just(listOf("cityname")))
         val viewModel = EditCityViewModel(repository, true)
         val listener = mock<Listener>()
         viewModel.listener = listener
-        viewModel.zipCode.set("12345")
+        viewModel.zipCode.set(zipCodeTest)
 
         // When
         val error = viewModel.cityError.get()
@@ -187,14 +198,14 @@ class EditCityViewModelTest {
         given(
             repository.isAvailableForCurrentStore(
                 eq("cityname"),
-                eq("12345")
+                eq(zipCodeTest)
             )
         ).willReturn(Single.just(true))
-        given(repository.getCityNamesForZipcode(eq("12345"))).willReturn(Single.just(listOf("cityname")))
+        given(repository.getCityNamesForZipcode(eq(zipCodeTest))).willReturn(Single.just(listOf("cityname")))
         val viewModel = EditCityViewModel(repository, true)
         val listener = mock<Listener>()
         viewModel.listener = listener
-        viewModel.zipCode.set("12345")
+        viewModel.zipCode.set(zipCodeTest)
 
         // When
         val error = viewModel.cityError.get()
@@ -207,7 +218,7 @@ class EditCityViewModelTest {
     @Test
     fun should_remember_latest_entered_city_when_zipcode_changed_with_success() {
         // Given
-        given(repository.getCityNamesForZipcode(eq("12345"))).willReturn(
+        given(repository.getCityNamesForZipcode(eq(zipCodeTest))).willReturn(
             Single.just(
                 listOf(
                     "cityname1",
@@ -218,7 +229,7 @@ class EditCityViewModelTest {
         viewModel.city.set("cityname1")
 
         // When
-        viewModel.zipCode.set("12345")
+        viewModel.zipCode.set(zipCodeTest)
 
         // Then
         assertThat(viewModel.city.get()).isEqualTo("cityname1")

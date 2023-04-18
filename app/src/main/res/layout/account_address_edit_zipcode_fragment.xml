@@ -63,7 +63,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="@string/account_address_edit_zipcode"
-                android:inputType="number"
+                android:inputType="phone"
                 android:text="@={cityViewModel.zipCode}" />
 
         </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>

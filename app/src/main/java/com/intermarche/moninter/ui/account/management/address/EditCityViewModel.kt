@@ -10,6 +10,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.account.address.UserAddressesRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.tools.AppVariantConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.shared.views.form.Field.DelegatedField
 import com.intermarche.moninter.ui.utils.databinding.observe
@@ -18,6 +19,7 @@ import com.intermarche.moninter.utils.Either
 import io.reactivex.Single
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import java.util.regex.Pattern
 import timber.log.Timber
 
 class EditCityViewModel(
@@ -106,7 +108,7 @@ class EditCityViewModel(
                 error.set(0)
                 cities.set(emptyArray())
             }
-            .filter { it.isValidFrenchZipcode() }
+            .filter { it.isValidDefaultCountryZipcode() }
             .flatMapMaybe(::safelyGetCityNamesForZipcode)
             .subscribe({}, {
                 Timber.e(it)
@@ -155,4 +157,7 @@ class EditCityViewModel(
     }
 }
 
-private fun String.isValidFrenchZipcode(): Boolean = this.length == 5 && this.all { it.isDigit() }
+private fun String.isValidDefaultCountryZipcode(): Boolean = Pattern.matches(
+    AppVariantConfig.defaultPostalCode,
+    this
+)

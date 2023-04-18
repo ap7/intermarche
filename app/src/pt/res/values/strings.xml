@@ -151,7 +151,7 @@
     <string name="full_form_submit_success_message">As suas alterações foram registadas com sucesso</string>
     <string name="full_form_submit_long_terms_of_service"><![CDATA[<b>Política de dados pessoais</b><br/>
   "Os campos marcados com um asterisco são de preenchimento obrigatório. Na falta dos mesmos, o seu pedido de registo não será tido em conta.<br/>
-  O responsável pelo tratamento é a ITM ALIMENTAIRE INTERNATIONAL, com sede em 24 rue Auguste Chabrières 75015 PARIS.<br/><br/>
+  O responsável pelo tratamento é a ITMP Alimentar, S.A. – NIPC 503 882 003, situada em Lugar do Marrujo, Bugalhos - 2384-004 Alcanena.<br/><br/>
   Os seus dados pessoais são processados na criação da sua conta, nas encomendas realizadas através da aplicação móvel,
   na gestão da faturação, na comunicação e troca de informações, no acompanhamento da relação com o cliente, na gestão dos seus comentários
   sobre os nossos produtos ou serviços, na participação em concursos, na prospeção comercial (podendo ser personalizada em função das suas preferências)
@@ -315,13 +315,13 @@
     <string name="delivery_card_title_pickup">Ponto de Recolha</string>
     <string name="delivery_card_title_drive24">Cacifo</string>
     <string name="delivery_card_title_shipping">Entrega</string>
-  <string name="delivery_card_shipping_first_offered_threshold">T_1re livraison offerte dès %s d’achats</string>
-  <string name="delivery_card_shipping_offered_threshold">Grátis a partir de %s em compras</string>
-  <string name="delivery_card_shipping_first_offered">T_1re livraison offerte</string>
-  <string name="delivery_card_shipping_first_offered_more_info_title">T_1re livraison offerte</string>
-  <string name="delivery_card_shipping_offered_more_info_title">T_Livraison offerte</string>
+    <string name="delivery_card_shipping_first_offered_threshold">T_1re livraison offerte dès %s d’achats</string>
+    <string name="delivery_card_shipping_offered_threshold">Grátis a partir de %s em compras</string>
+    <string name="delivery_card_shipping_first_offered">T_1re livraison offerte</string>
+    <string name="delivery_card_shipping_first_offered_more_info_title">T_1re livraison offerte</string>
+    <string name="delivery_card_shipping_offered_more_info_title">T_Livraison offerte</string>
 
-  <string name="delivery_card_shipping_offered_more_info_message">T_Hors produits partenaires.</string>
+    <string name="delivery_card_shipping_offered_more_info_message">T_Hors produits partenaires.</string>
     <string name="delivery_card_shipping_offered">Grátis</string>
     <string name="delivery_card_change_address_cta">Alterar</string>
     <plurals name="delivery_card_timeslots_availables">
@@ -368,7 +368,7 @@
     <string name="delivery_card_shipping_pricing_first_offered">T_1re livraison offerte ⁽¹⁾</string>
     <string name="delivery_card_shipping_pricing_conditions">T_*Frais susceptibles de varier suivant le créneau choisi lors de la commande. Hors produits partenaires.</string>
 
-  <string name="delivery_card_shipping_offered_pdv_only">T_(1) Hors produits partenaires.</string>
+    <string name="delivery_card_shipping_offered_pdv_only">T_(1) Hors produits partenaires.</string>
 
 
     <string name="delivery_card_shipping_error_minimum_amount_message">Mais do que %s em compras de produtos Intermarché para usufruir da entrega.</string>
@@ -381,34 +381,34 @@
     <string name="delivery_card_drive24_pricing_subtitle">Taxa do Drive 24</string>
     <string name="delivery_card_drive24_pricing">Taxa do Drive 24</string>
 
-  <string name="delivery_card_drive24_error_max_volume_message">T_Votre panier contient plus de %s L. Réduisez les quantités pour bénéficier du Drive 24.</string>
+    <string name="delivery_card_drive24_error_max_volume_message">T_Votre panier contient plus de %s L. Réduisez les quantités pour bénéficier du Drive 24.</string>
 
-  <string name="timeslots_drive_label">%1s - %2s</string>
-  <string name="timeslots_drive_screen_title">T_Retrait Drive</string>
-  <string name="timeslots_drive_title">T_Sélectionnez un créneau  pour votre retrait Drive</string>
+    <string name="timeslots_drive_label">%1s - %2s</string>
+    <string name="timeslots_drive_screen_title">T_Retrait Drive</string>
+    <string name="timeslots_drive_title">T_Sélectionnez un créneau  pour votre retrait Drive</string>
 
-  <string name="timeslots_offered">T_Offert</string>
+    <string name="timeslots_offered">T_Offert</string>
 
-  <string name="timeslots_shipping_screen_title">T_Livraison</string>
-  <string name="timeslots_shipping_header_address_subtile">T_Mon adresse de livraison</string>
-  <string name="timeslots_shipping_title">T_Sélectionnez un créneau  pour votre livraison</string>
-  <string name="timeslots_pickup_screen_title">T_Drive piéton</string>
-  <string name="timeslots_pickup_title">T_Sélectionnez un créneau  pour votre retrait Drive piéton</string>
-  <string name="timeslots_drive24_screen_title">T_Drive 24/24</string>
-  <string name="timeslots_drive24_title">T_Sélectionnez un créneau  pour votre retrait Drive 24/24</string>
+    <string name="timeslots_shipping_screen_title">T_Livraison</string>
+    <string name="timeslots_shipping_header_address_subtile">T_Mon adresse de livraison</string>
+    <string name="timeslots_shipping_title">T_Sélectionnez un créneau  pour votre livraison</string>
+    <string name="timeslots_pickup_screen_title">T_Drive piéton</string>
+    <string name="timeslots_pickup_title">T_Sélectionnez un créneau  pour votre retrait Drive piéton</string>
+    <string name="timeslots_drive24_screen_title">T_Drive 24/24</string>
+    <string name="timeslots_drive24_title">T_Sélectionnez un créneau  pour votre retrait Drive 24/24</string>
 
-  <string name="timeslots_drive24_same_day">T_entre %1s et %2s</string>
-  <string name="timeslots_drive24_different_days">T_Du %1s \nau %2s</string>
+    <string name="timeslots_drive24_same_day">T_entre %1s et %2s</string>
+    <string name="timeslots_drive24_different_days">T_Du %1s \nau %2s</string>
 
-  <string name="timeslots_drive24_datetime_formatter">EEEE d MMMM HH\'h\'mm</string>
+    <string name="timeslots_drive24_datetime_formatter">EEEE d MMMM HH\'h\'mm</string>
 
 
-  <string name="timeslots_full">T_Complet</string>
+    <string name="timeslots_full">T_Complet</string>
 
-  <plurals name="timeslots_remainings">
-    <item quantity="one">T_1 créneau</item>
-    <item quantity="other">T_%s créneaux</item>
-  </plurals>
+    <plurals name="timeslots_remainings">
+        <item quantity="one">T_1 créneau</item>
+        <item quantity="other">T_%s créneaux</item>
+    </plurals>
 
     <string name="error_service_unavailable">@string/error_ws</string>
     <string name="error_unexpected">Lamentamos, mas não nos foi possível apresentar a informação.</string>
@@ -619,15 +619,15 @@
     <string name="advantages_explanation_cta">Ver as minhas vantagens em cartão</string>
     <string name="advantages_current_store">Na loja selecionada</string>
 
-  <string name="winning_challenges_no_card_title">T_Des euros à cumuler grâce à vos marques préférées</string>
-  <string name="winning_challenges_no_card_desc1">T_Commencez par</string>
-  <string name="winning_challenges_no_card_desc2">T_créer ou associer votre carte de fidélité</string>
-  <string name="winning_challenges_no_card_desc3">T_à votre compte Intermarché, pour participer !</string>
-  <string name="winning_challenges_no_card_expl">T_Comment ça marche ?</string>
-  <string name="winning_challenges_no_card_expl_1">T_Participez aux défis</string>
-  <string name="winning_challenges_no_card_expl_2">T_Achetez des produits de vos marques préférées</string>
-  <string name="winning_challenges_no_card_expl_3">T_Présentez votre carte de fidélité</string>
-  <string name="winning_challenges_no_card_expl_4">T_Cumulez des euros supplémentaires</string>
+    <string name="winning_challenges_no_card_title">T_Des euros à cumuler grâce à vos marques préférées</string>
+    <string name="winning_challenges_no_card_desc1">T_Commencez par</string>
+    <string name="winning_challenges_no_card_desc2">T_créer ou associer votre carte de fidélité</string>
+    <string name="winning_challenges_no_card_desc3">T_à votre compte Intermarché, pour participer !</string>
+    <string name="winning_challenges_no_card_expl">T_Comment ça marche ?</string>
+    <string name="winning_challenges_no_card_expl_1">T_Participez aux défis</string>
+    <string name="winning_challenges_no_card_expl_2">T_Achetez des produits de vos marques préférées</string>
+    <string name="winning_challenges_no_card_expl_3">T_Présentez votre carte de fidélité</string>
+    <string name="winning_challenges_no_card_expl_4">T_Cumulez des euros supplémentaires</string>
 
     <plurals name="advantages_v2_explanation_remaining_visits">
         <item quantity="one">Mais do que</item>
@@ -769,7 +769,7 @@
     <string name="community_family_attachment_valid_cta_conditions">Ao clicar em “Validar”, reconheço que li e aceitei os termos e condições gerais de utilização do cartão de fidelidade Intermarché, designadamente no que respeita ao tratamento dos meus dados pessoais</string>
     <string name="community_family_attachment_valid_cta_conditions_link">Ver os termos e condições gerais de utilização</string>
     <string name="community_family_attachment_size_suffix">.ko</string>
-    <string name="community_family_conditions_explanation">Todos os campos são obrigatórios. Na falta dos mesmos, o seu pedido de inscrição não será tido em conta. O responsável pelo tratamento é a ITM ALIMENTAIRE INTERNATIONAL, com sede em 24 rue Auguste Chabrières 75015 PARIS.\n\nOs seus dados pessoais são processados no âmbito da sua adesão às comunidades e às vantagens do programa de fidelidade selecionadas por si, na troca de informações e na gestão dos seus pedidos de exercício de direitos.\n\nO titular e os/as filhos/as relativamente aos/às quais forneceu informações dispõem do direito de acesso, retificação e apagamento dos seus dados pessoais, do direito à limitação do tratamento, do direito de oposição, do direito à portabilidade dos seus dados e do direito de definir indicações relativas à conservação, ao apagamento e à comunicação dos seus dados pessoais após o seu falecimento. Importa referir que se um/a dos/as filhos/as exercer um dos direitos que origine a remoção dos seus dados, poderemos ser obrigados a deixar de lhe atribuir as vantagens associadas às comunidades, caso as condições de elegibilidade deixem de estar reunidas.\n\nPara saber mais sobre o processamento dos seus dados e a gestão dos seus direitos:</string>
+    <string name="community_family_conditions_explanation">Todos os campos são obrigatórios. Na falta dos mesmos, o seu pedido de inscrição não será tido em conta. O responsável pelo tratamento é a ITMP Alimentar, S.A. – NIPC 503 882 003, situada em Lugar do Marrujo, Bugalhos - 2384-004 Alcanena.\n\nOs seus dados pessoais são processados no âmbito da sua adesão às comunidades e às vantagens do programa de fidelidade selecionadas por si, na troca de informações e na gestão dos seus pedidos de exercício de direitos.\n\nO titular e os/as filhos/as relativamente aos/às quais forneceu informações dispõem do direito de acesso, retificação e apagamento dos seus dados pessoais, do direito à limitação do tratamento, do direito de oposição, do direito à portabilidade dos seus dados e do direito de definir indicações relativas à conservação, ao apagamento e à comunicação dos seus dados pessoais após o seu falecimento. Importa referir que se um/a dos/as filhos/as exercer um dos direitos que origine a remoção dos seus dados, poderemos ser obrigados a deixar de lhe atribuir as vantagens associadas às comunidades, caso as condições de elegibilidade deixem de estar reunidas.\n\nPara saber mais sobre o processamento dos seus dados e a gestão dos seus direitos:</string>
     <string name="community_family_conditions_explanation_click">Clique aqui</string>
 
     <string name="community_baby_activity_title">Intermarché Bebés</string>
@@ -785,7 +785,7 @@
     <string name="community_baby_cgu_cta">Ver os termos e condições gerais de utilização</string>
     <string name="communities_baby_error_birth">A data de nascimento deve ser inferior a 2 anos e superior a 1 dia</string>
     <string name="communities_baby_error_pregnancy">A data prevista deve ser, no mínimo, de 1 dia e, no máximo, de 9 meses</string>
-    <string name="community_baby_conditions_explanation">Todos os campos são obrigatórios. Na falta dos mesmos, o seu pedido de inscrição não será tido em conta. O responsável pelo tratamento é a ITM ALIMENTAIRE INTERNATIONAL, com sede em 24 rue Auguste Chabrières 75015 PARIS.\n\nOs seus dados pessoais são processados no âmbito da adesão às comunidades e das vantagens do programa de fidelidade selecionadas por si, na troca de informações e na gestão dos seus pedidos de exercício de direitos.\n\nDispõe do direito de acesso, retificação e apagamento dos seus dados pessoais, do direito à limitação do tratamento, do direito de oposição, do direito à portabilidade dos seus dados e do direito de definir indicações relativas à conservação, ao apagamento e à comunicação dos seus dados pessoais após o seu falecimento. Para saber mais sobre o processamento dos seus dados e a gestão dos seus direitos:</string>
+    <string name="community_baby_conditions_explanation">Todos os campos são obrigatórios. Na falta dos mesmos, o seu pedido de inscrição não será tido em conta. O responsável pelo tratamento é a ITMP Alimentar, S.A. – NIPC 503 882 003, situada em Lugar do Marrujo, Bugalhos - 2384-004 Alcanena.\n\nOs seus dados pessoais são processados no âmbito da adesão às comunidades e das vantagens do programa de fidelidade selecionadas por si, na troca de informações e na gestão dos seus pedidos de exercício de direitos.\n\nDispõe do direito de acesso, retificação e apagamento dos seus dados pessoais, do direito à limitação do tratamento, do direito de oposição, do direito à portabilidade dos seus dados e do direito de definir indicações relativas à conservação, ao apagamento e à comunicação dos seus dados pessoais após o seu falecimento. Para saber mais sobre o processamento dos seus dados e a gestão dos seus direitos:</string>
 
     <string name="community_status_processing">A processar</string>
     <string name="community_status_processing_title">Falta-nos validar os seus comprovativos</string>
@@ -1326,7 +1326,7 @@
     <string name="store_locator_permission_rationale_action_label">@string/modify</string>
     <string name="store_locator_permission_go_to_param_action_label">Definições</string>
     <string name="store_locator_search_hint">Procure uma morada, um local</string>
-    <string name="store_locator_search_address_hint">1 rue des Dames 75001 Paris</string>
+    <string name="store_locator_search_address_hint">Rua do Carmo 285 Lisboa 1100-486</string>
     <string name="store_locator_map_zone_search_label">Zona geográfica do mapa</string>
     <string name="store_locator_around_me_search_label">@string/store_locator_around_me</string>
     <string name="store_locator_map_zone_search_button_label">Procurar nesta zona</string>
@@ -1471,13 +1471,13 @@
         <item quantity="other">Valider mes paniers (%s)</item>
     </plurals>
     <plurals name="exceededitems_products_count">
-        <item quantity="one">1 produit retiré</item>
-        <item quantity="other">%d produits retirés</item>
+        <item quantity="one">1 produto seguinte</item>
+        <item quantity="other">%d produtos seguintes</item>
     </plurals>
 
     <plurals name="exceededitems_message">
-        <item quantity="one">En raison d’un dépassement de la quantité maximum commandable, le produit suivant a été retiré de votre panier.</item>
-        <item quantity="other">En raison d’un dépassement de la quantité maximum commandable, les produits suivants ont été retirés de votre panier.</item>
+        <item quantity="one">Por ter excedido a quantidade máxima disponível para encomenda, o produto seguinte foram removidos do seu carrinho.</item>
+        <item quantity="other">Por ter excedido a quantidade máxima disponível para encomenda, os produtos seguintes foram removidos do seu carrinho.</item>
     </plurals>
 
     <string name="shopping_cart_unavailable_service_promo_title">Promoções indisponíveis</string>
@@ -1489,6 +1489,10 @@
         <item quantity="one">Manter o produto</item>
         <item quantity="other">Manter os produtos</item>
     </plurals>
+
+    <string name="delete_local_cart_before_auth_cta_fusion">Unir os 2 carrinhos</string>
+    <string name="delete_local_cart_before_auth_cta_local">Continuar com o carrinho atual</string>
+    <string name="delete_local_cart_before_auth_cta_remote">Continuar com o carrinho anterior</string>
     <string name="shopping_cart_unavailable_service_promo_cancel">Alterar o meu carrinho</string>
 
     <string name="shopping_cart_fixerror_max_volume_drive24">Le Drive 24 est maintenant disponible.</string>
@@ -1647,30 +1651,30 @@
     <string name="account_dashboard_entry_conso_title">CONSOMIEUX</string>
     <string name="account_dashboard_entry_conso_default_desc">Acompanhamento personalizado</string>
     <string name="account_dashboard_entry_conso_desc">€ poupados a %s</string>
-  <string name="account_dashboard_entry_games_title">T_MES JEUX</string>
-  <string name="account_dashboard_entry_games_default_desc">T_Tous les jeux en cours</string>
+    <string name="account_dashboard_entry_games_title">T_MES JEUX</string>
+    <string name="account_dashboard_entry_games_default_desc">T_Tous les jeux en cours</string>
     <string name="account_dashboard_entry_time">a %s</string>
     <string name="account_dashboard_entry_infos_title">As minhas informações</string>
     <string name="account_dashboard_entry_sav_title">Ajuda e contacto</string>
     <string name="account_dashboard_entry_legal_notice">Aviso legal</string>
 
-  <string name="account_games_hub">T_Mes jeux</string>
-  <string name="games_instant_title">T_Le jeu du moment</string>
-  <string name="games_instant_desc">T_Des cadeaux à gagner à chaque passage en caisse</string>
-  <string name="games_challenges_title">T_Les défis gagnants</string>
-  <string name="games_challenges_desc">T_Relevez des défis sur vos marques préférées et cumulez des euros supplémentaire</string>
-  <string name="games_big_games_title">T_Les grands jeux fidélité</string>
-  <string name="games_big_games_desc">T_De nombreux lots à gagner tout au long de l’année</string>
-  <string name="games_play">T_Participer</string>
+    <string name="account_games_hub">T_Mes jeux</string>
+    <string name="games_instant_title">T_Le jeu du moment</string>
+    <string name="games_instant_desc">T_Des cadeaux à gagner à chaque passage en caisse</string>
+    <string name="games_challenges_title">T_Les défis gagnants</string>
+    <string name="games_challenges_desc">T_Relevez des défis sur vos marques préférées et cumulez des euros supplémentaire</string>
+    <string name="games_big_games_title">T_Les grands jeux fidélité</string>
+    <string name="games_big_games_desc">T_De nombreux lots à gagner tout au long de l’année</string>
+    <string name="games_play">T_Participer</string>
 
-  <string name="games_instant_barcode">T_Numéro du code-barres</string>
-  <string name="games_instant_no_card_title">T_Jouez avec votre ticket de caisse !</string>
-  <string name="games_instant_no_card_desc">T_Scannez-le ou renseignez le numéro du code-barres pour tenter votre chance.</string>
-  <string name="games_instant_no_card_scan">T_Scanner mon ticket</string>
-  <string name="games_instant_no_card_input">T_Saisir le numéro du code-barres</string>
+    <string name="games_instant_barcode">T_Numéro du code-barres</string>
+    <string name="games_instant_no_card_title">T_Jouez avec votre ticket de caisse !</string>
+    <string name="games_instant_no_card_desc">T_Scannez-le ou renseignez le numéro du code-barres pour tenter votre chance.</string>
+    <string name="games_instant_no_card_scan">T_Scanner mon ticket</string>
+    <string name="games_instant_no_card_input">T_Saisir le numéro du code-barres</string>
 
-  <string name="games_instant_no_card_input_title">T_Saisissez le n° du code-barres</string>
-  <string name="games_instant_no_card_input_cta">T_Valider</string>
+    <string name="games_instant_no_card_input_title">T_Saisissez le n° du code-barres</string>
+    <string name="games_instant_no_card_input_cta">T_Valider</string>
 
     <string name="account_tickets_return">Talão de devolução</string>
     <string name="account_tickets_return_detail">A minha nota de crédito no valor de %s</string>

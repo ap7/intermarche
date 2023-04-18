@@ -7,11 +7,6 @@
         app:showAsAction="never" />
 
     <item
-        android:id="@+id/loyalty_activate_new_card"
-        android:title="@string/add_new_card"
-        app:showAsAction="never" />
-
-    <item
         android:id="@+id/loyalty_delete_menu_item_delete"
         android:icon="@drawable/ic_trash_filled"
         android:title="@string/loyalty_delete_title"

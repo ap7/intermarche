@@ -2422,7 +2422,6 @@ en cours</string>
     <string name="card_conflit_msg_ls_alert"> Vous avez déjà une carte de fidélité associée à votre compte.\nSouhaitez-vous la conserver ou associer votre nouvelle carte ?\nSi vous ne souhaitez pas changer la carte associée à votre compte, votre nouvelle carte sera associée et utilisable en magasin.\nSi vous souhaitez changer la carte associée à votre compte, votre ancienne carte reste active et vos euros cumulés restent utilisables en magasin.</string>
     <string name="card_conflit_attach_card">Associer la nouvelle carte</string>
     <string name="card_conflit_keep_card">Conserver mon ancienne carte</string>
-    <string name="add_new_card">Associer une nouvelle carte</string>
 
     <!--rating-->
     <string name="rating_dialog_title">Votre avis compte pour nous !</string>

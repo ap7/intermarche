@@ -2238,7 +2238,6 @@
     <string name="card_conflit_msg_ls_alert">Já tem um cartão de fidelidade associado à sua conta.\nPretende mantê-lo ou associar um cartão novo?\nSe não pretende alterar o cartão associado à sua conta, o cartão novo será ativado e pode ser utilizado em loja.\nSe pretende alterar o cartão associado à sua conta, o cartão anterior mantém-se ativo e o saldo acumulado pode ser utilizado em loja.</string>
     <string name="card_conflit_attach_card">Associar o cartão novo</string>
     <string name="card_conflit_keep_card">Manter o cartão antigo</string>
-    <string name="add_new_card">Ativar um cartão novo</string>
 
     <!--rating-->
     <string name="rating_dialog_title">A sua opinião conta para nós!</string>

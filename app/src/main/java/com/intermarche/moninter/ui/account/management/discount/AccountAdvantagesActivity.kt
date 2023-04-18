@@ -132,15 +132,6 @@ class AccountAdvantagesActivity :
                 goTo(LoyaltyTosActivity.createIntent(this, true))
                 true
             }
-            R.id.loyalty_activate_new_card -> {
-                tagManager.tagEvent(
-                    getString(R.string.interaction_loyalty_keep_card),
-                    getString(R.string.op_card),
-                    eventPageName = getString(R.string.screen_sscard_has_card_choice)
-                )
-                startActivity(LoyaltyLinkingActivity.createIntent(this))
-                true
-            }
             else -> super.onOptionsItemSelected(item)
         }
     }

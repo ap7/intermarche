@@ -76,13 +76,13 @@ fun LastOrderSection(orderInfo: UiLastOrder, onOrderClick: (OrderPlaced) -> Unit
                     Row {
                         Text(
                             text = stringResource(id = string.my_order_home_title),
-                            style = ItmTextStyles.contentMB,
+                            style = ItmTextStyles.contentMB
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
                             text = orderInfo.status,
                             color = Color(orderInfo.statusColorRes),
-                            style = ItmTextStyles.contentMB,
+                            style = ItmTextStyles.contentMB
                         )
                     }
                     Text(text = orderInfo.pickUpDateTime)

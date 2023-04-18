@@ -86,12 +86,12 @@ fun StoreAndLastOrderCompose(
                 LoadImage(
                     imageUrl = headerState.backgroundUrl.orEmpty(),
                     imagePlaceholders = ImageLoadingPlaceholders(
-                        error = R.drawable.ic_home_background_image,
+                        error = R.drawable.ic_home_background_image
                     ),
                     imageOptions = ImageLoadingOptions(contentScale = ContentScale.FillWidth),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .defaultMinSize(minHeight = 142.dp),
+                        .defaultMinSize(minHeight = 142.dp)
                 )
                 Column(
                     modifier = Modifier
@@ -124,19 +124,6 @@ fun StoreAndLastOrderCompose(
                         textAlign = TextAlign.Center
                     )
 
-                    NextTimeSlotView(
-                        store = store,
-                        driveTimeSlot = driveTimeSlot,
-                        ladTimeSlot = ladTimeSlot,
-                        onClick = onClickStoreDetails,
-                        onClickChangeStore = onClickChangeStore,
-                        onClickTimeSlots = onClickTimeSlots
-                    )
-
-                    storeMessage?.let {
-                        StoreMessageCompose(message = it)
-                    }
-
                     when (isRedoOrder) {
                         true -> RedoOrderCompose(
                             onRedoOrderClick = onRedoOrderClick
@@ -148,6 +135,19 @@ fun StoreAndLastOrderCompose(
                             )
                         }
                         else -> Unit
+                    }
+
+                    NextTimeSlotView(
+                        store = store,
+                        driveTimeSlot = driveTimeSlot,
+                        ladTimeSlot = ladTimeSlot,
+                        onClick = onClickStoreDetails,
+                        onClickChangeStore = onClickChangeStore,
+                        onClickTimeSlots = onClickTimeSlots
+                    )
+
+                    storeMessage?.let {
+                        StoreMessageCompose(message = it)
                     }
 
                     loyaltyState?.let { (loyaltyState, uiData, loyaltyPortugalUiState) ->
@@ -285,7 +285,7 @@ fun RedoOrderCompose(onRedoOrderClick: () -> Unit) {
                 ) {
                     Text(
                         text = stringResource(id = string.home_redo_order_title),
-                        style = ItmTextStyles.contentMB,
+                        style = ItmTextStyles.contentMB
                     )
                     Text(
                         text = stringResource(id = string.home_redo_order_action),
@@ -314,7 +314,7 @@ fun LoyaltyBalanceItem(loyaltyBalanceUiState: LoyaltyBalanceUiState) {
     ) {
         Text(
             text = loyaltyBalanceUiState.description,
-            style = ItmTextStyles.contentSR,
+            style = ItmTextStyles.contentSR
         )
         Text(
             text = loyaltyBalanceUiState.balance,
@@ -404,7 +404,8 @@ fun PreviewPortugalLoyaty() {
     HomeLoyaltyPortugal(
         loyaltyPortugalUiState = LoyaltyPortugalUiState(
             mainBalanceUiState = LoyaltyBalanceUiState(
-                "Saldo disponivel", "1,32 $"
+                "Saldo disponivel",
+                "1,32 $"
             ),
             listOf(
                 LoyaltyBalanceUiState("Disponível loja de 18/03/2023 a 19/03/2023", "12,0 $"),

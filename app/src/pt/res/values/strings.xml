@@ -2492,8 +2492,6 @@
 
     <!-- FAQ -->
     <string name="faq_choose_title">Escolha um tema</string>
-    <string name="faq_placeholder_title">Bem-vindo às nossas FAQ</string>
-    <string name="faq_placeholder_message">Veja aqui os futuros temas que poderão dar resposta a todas as suas perguntas sobre a aplicação Intermarché.</string>
     <string name="faq_feedback">A resposta foi útil?</string>
 
     <string name="payment_validation_error_retry">Ocorreu um erro, tente novamente</string>

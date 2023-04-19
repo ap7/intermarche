@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.store.shop.view
 
+import android.os.Build
 import android.os.Bundle
 import android.os.Parcelable
 import android.view.LayoutInflater
@@ -92,10 +93,16 @@ class ShopFragment :
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         val productShopFragmentArguments =
-            arguments?.getParcelable(
-                ARG_SHOP_FRAGMENT_KEY,
-                ProductShopFragmentArguments::class.java
-            )
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                arguments?.getParcelable(
+                    ARG_SHOP_FRAGMENT_KEY,
+                    ProductShopFragmentArguments::class.java
+                )
+            } else {
+                arguments?.getParcelable(
+                    ARG_SHOP_FRAGMENT_KEY,
+                )
+            }
         if (productShopFragmentArguments == null) {
             activity?.finish()
         } else {

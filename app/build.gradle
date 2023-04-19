@@ -430,7 +430,7 @@ private setupDefaultFRBuildConfig(variant) {
     variant.buildConfigField "String", "PAYMENT_ERROR_PATH", "\"/paiement/actionmobile/erreur\""
     variant.buildConfigField "String", "PAYMENT_TIMEOUT_PATH", "\"/paiement/actionmobile/timeout\""
 
-    variant.buildConfigField "String", "GAMES_URL", "\"https://www.intermarche.com/avantages-fidelite/jeux-concours/\""
+    variant.buildConfigField "String", "GAMES_URL", "\"https://www.intermarche.com/avantages-fidelite/jeux-concours-app/\""
 
     variant.buildConfigField "String", "CDN_URL", "\"https://cdn.intermarche.com/mobileAppAssets/\""
     variant.buildConfigField "String", "CDN_URL_BASE_URL", "\"https://cdn.intermarche.com/\""
@@ -557,7 +557,7 @@ private setupDebugFRBuildConfig(variant, defaultEnvironment) {
 }
 
 private setupDebugPTBuildConfig(variant, defaultEnvironment) {
-    variant.buildConfigField "String", "GAMES_URL", "\"https://www.intermarche.com/avantages-fidelite/jeux-concours/\""
+    variant.buildConfigField "String", "GAMES_URL", "\"https://www.intermarche.com/avantages-fidelite/jeux-concours-app/\""
 
     variant.buildConfigField "String", "CDN_URL", "\"https://int-cdn.dev.intermarche.pt/\""
     variant.buildConfigField "String", "CDN_URL_BASE_URL", "\"https://cdn.intermarche.com/\""
@@ -611,7 +611,7 @@ private setupReleaseFRBuildConfig(variant) {
 }
 
 private setupReleasePTBuildConfig(variant) {
-    variant.buildConfigField "String", "GAMES_URL", "\"https://www.intermarche.com/avantages-fidelite/jeux-concours/\""
+    variant.buildConfigField "String", "GAMES_URL", "\"https://www.intermarche.com/avantages-fidelite/jeux-concours-app/\""
 
     variant.buildConfigField "String", "CDN_URL", "\"https://cdn.intermarche.com/mobileAppAssets/\""
     variant.buildConfigField "String", "CDN_URL_BASE_URL", "\"https://cdn.intermarche.com/\""

@@ -1,7 +1,9 @@
 package com.intermarche.moninter.ui.account.games
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
+import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
@@ -11,6 +13,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.LoyaltyStatus
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.advantages.LoyaltyAdvantagesActivity
 import com.intermarche.moninter.ui.account.games.instant.InstantGameActivity
@@ -28,12 +31,17 @@ class GamesHubActivity : BaseActivity(R.layout.generic_activity_nocart_compose) 
 
     companion object {
         const val KEY_GAMES_REDIRECTION = "games_redirection"
-        fun createIntent(source: Context, redirectionType: GameHubEntry? = null) =
-            source.intentFor<GamesHubActivity>().apply {
-                redirectionType?.let {
-                    putExtra(KEY_GAMES_REDIRECTION, redirectionType)
+        fun createIntent(source: Context, redirectionType: GameHubEntry? = null): Intent {
+            return if (FeatureFlippingConfig.isGameHubEnabled()) {
+                source.intentFor<GamesHubActivity>().apply {
+                    redirectionType?.let {
+                        putExtra(KEY_GAMES_REDIRECTION, redirectionType)
+                    }
                 }
+            } else {
+                source.intentFor<AccountActivity>()
             }
+        }
     }
 
     @Inject
@@ -92,6 +100,15 @@ class GamesHubActivity : BaseActivity(R.layout.generic_activity_nocart_compose) 
                 openWebView(BuildConfig.GAMES_URL, R.string.games_big_games_title)
             }
         }
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == android.R.id.home) onBackPressed()
+        return super.onOptionsItemSelected(item)
+    }
+
+    override fun onBackPressed() {
+        handleBack(AccountActivity.createIntent(this))
     }
 }
 

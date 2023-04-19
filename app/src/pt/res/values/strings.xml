@@ -1661,9 +1661,9 @@
 
     <string name="account_games_hub">T_Mes jeux</string>
     <string name="games_instant_title">T_Le jeu du moment</string>
-    <string name="games_instant_desc">T_Des cadeaux à gagner à chaque passage en caisse</string>
+    <string name="games_instant_desc">T_Des chances de gagner à chaque passage en caisse</string>
     <string name="games_challenges_title">T_Les défis gagnants</string>
-    <string name="games_challenges_desc">T_Relevez des défis sur vos marques préférées et cumulez des euros supplémentaire</string>
+    <string name="games_challenges_desc">T_Des défis à relever sur vos marques préférées pour cumuler des euros supplémentaires</string>
     <string name="games_big_games_title">T_Les grands jeux fidélité</string>
     <string name="games_big_games_desc">T_De nombreux lots à gagner tout au long de l’année</string>
     <string name="games_play">T_Participer</string>

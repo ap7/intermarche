@@ -177,12 +177,9 @@ class UriToIntentMapper(
                         ShoppingCartActivity.createIntent(activity)
                     )
                     it.startsWith(LOYALTY_PATH, ignoreCase = true) -> manageLoyalty()
-                    it.startsWith(CHALLENGES_PATH, ignoreCase = true) -> Result.success(
-                        GamesHubActivity.createIntent(
-                            activity,
-                            GameHubEntry.CHALLENGES
-                        )
-                    )
+                    it.startsWith(CHALLENGES_PATH, ignoreCase = true) -> manageChallenges()
+                    it.startsWith(GAMES_HUB_PATH, ignoreCase = true) -> manageGames()
+                    it.startsWith(FID_GAMES_PATH, true) -> manageGames(GameHubEntry.BIG_GAMES)
                     it.startsWith(BILAN_CONSO_RECAP_PATH) -> manageBilanConso()
                     it.matches(ACCOUNT_STICKERS_PATH.toRegex()) -> Result.success(
                         StickersActivity.createIntent(activity)
@@ -372,6 +369,34 @@ class UriToIntentMapper(
         return withContext(backgroundDispatcher) {
             runSuspendCatching {
                 AccountAdvantagesActivity.createIntent(activity)
+            }
+        }
+    }
+
+    private suspend fun manageChallenges(): Result<Intent> {
+        return withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                if (userSession.isSignedIn()) {
+                    if (FeatureFlippingConfig.isGameHubEnabled()) {
+                        GamesHubActivity.createIntent(activity, GameHubEntry.CHALLENGES)
+                    } else {
+                        AccountAdvantagesActivity.createIntent(activity, true)
+                    }
+                } else {
+                    AccountActivity.createIntent(activity)
+                }
+            }
+        }
+    }
+
+    private suspend fun manageGames(type: GameHubEntry? = null): Result<Intent> {
+        return withContext(backgroundDispatcher) {
+            runSuspendCatching {
+                if (userSession.isSignedIn()) {
+                    GamesHubActivity.createIntent(activity, type)
+                } else {
+                    AccountActivity.createIntent(activity)
+                }
             }
         }
     }

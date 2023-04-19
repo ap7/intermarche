@@ -1800,9 +1800,9 @@ aux frais d’expédition de ce vendeur partenaire.</string>
 
     <string name="account_games_hub">Mes jeux</string>
     <string name="games_instant_title">Le jeu du moment</string>
-    <string name="games_instant_desc">Des cadeaux à gagner à chaque passage en caisse</string>
+    <string name="games_instant_desc">Des chances de gagner à chaque passage en caisse</string>
     <string name="games_challenges_title">Les défis gagnants</string>
-    <string name="games_challenges_desc">Relevez des défis sur vos marques préférées et cumulez des euros supplémentaire</string>
+    <string name="games_challenges_desc">Des défis à relever sur vos marques préférées pour cumuler des euros supplémentaires</string>
     <string name="games_big_games_title">Les grands jeux fidélité</string>
     <string name="games_big_games_desc">De nombreux lots à gagner tout au long de l’année</string>
     <string name="games_play">Participer</string>

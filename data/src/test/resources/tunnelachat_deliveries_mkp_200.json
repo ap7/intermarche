@@ -1,0 +1,113 @@
+{
+  "synchronizeDateTime": "2023-04-20T10:56:36.360838+02:00",
+  "amount": 40.00,
+  "itemsNumber": 1,
+  "animations": [],
+  "valuations": {
+    "collectors": [],
+    "discountAmount": 0.0,
+    "loyaltyAmount": 0.0,
+    "discountStatus": "SUCCESS",
+    "collectorsCountStatus": "FAIL",
+    "loyaltyStatus": "FAIL"
+  },
+  "carts": [{
+    "amount": 40.00,
+    "itemsNumber": 1,
+    "seller": {
+      "id": "2000",
+      "name": "Boutique de test"
+    },
+    "metaData": {
+      "invalid": {
+        "advantages": [],
+        "unavailables": [],
+        "stocks": [],
+        "partialStocks": []
+      },
+      "unsynchronized": {}
+    },
+    "items": [{
+      "id": "92387",
+      "itemParentId": "23316a4a-e211-422a-a138-b934a7142145",
+      "price": 40.0,
+      "amount": 40.00,
+      "item": {
+        "itemId": "92387",
+        "itemParentId": "23316a4a-e211-422a-a138-b934a7142145",
+        "idProduit": "23316a4a-e211-422a-a138-b934a7142145",
+        "produitEan13": "4051309409991",
+        "pviIncrement": 1,
+        "prix": 40.00,
+        "prixKg": 40.00,
+        "dispoCataloguePdv": true,
+        "stock": 5555,
+        "images": ["https://catalogue-assets-inte.oneplace.neo9-solutions.fr/media/image/5d11022678672de0133cbdd1/1798aef573e94b758678a71848f9ae88", "https://catalogue-assets-inte.oneplace.neo9-solutions.fr/media/image/5d110226f4471a8376a8136f/1e41e238a2b542a0a291f8ca3077ac74", "https://catalogue-assets-inte.oneplace.neo9-solutions.fr/media/image/5d11022630593e119a10b3b8/e020d9dcefae48d0bde23d48c0d9e7ea"],
+        "catalog": "MKP",
+        "libelle": "T-shirt d’entrainement polyester uhlsport essential",
+        "marque": "Uhlsport",
+        "marketplace": {
+          "offerId": "92387",
+          "seller": {
+            "id": "2000",
+            "name": "Boutique de test",
+            "rating": {
+              "rate": 3.58,
+              "reviewsCount": 12
+            },
+            "url": "https://int-mkt.mousquetaires.com/op/shops/Boutique de test-2000"
+          },
+          "delivery": {
+            "label": "Livraisons",
+            "shippingMode": "RETPDV",
+            "shippingPrice": 0.0,
+            "modes": [{
+              "code": "EXP",
+              "label": "Express",
+              "price": 35.0
+            }, {
+              "code": "PDOM",
+              "label": "Livraison au pied du domicile",
+              "price": 11.0
+            }, {
+              "code": "STD",
+              "label": "Standard",
+              "price": 6.1
+            }, {
+              "code": "RETPDV",
+              "label": "En magasin",
+              "price": 0.0
+            }]
+          },
+          "state": "Neuf",
+          "bestOffer": true,
+          "nombreOffres": 1,
+          "offers": [{
+            "offerId": "92387",
+            "price": 40.0,
+            "stock": 5555,
+            "unitPrice": 40.0
+          }],
+          "avantages": []
+        },
+        "isPresentAlcoholProduct": false,
+        "unitPrice": 40.0,
+        "unitePrixVente": {
+          "value": "€/Pièce"
+        },
+        "state": "Neuf"
+      },
+      "modificationDate": "2023-04-20T08:56:27.185886Z",
+      "quantity": 1
+    }],
+    "catalog": "MKP",
+    "delivery": {
+      "packages": [],
+      "catalog": "MKP"
+    },
+    "valuations": {
+      "discountAmount": 0.0,
+      "discountStatus": "SUCCESS"
+    }
+  }]
+}

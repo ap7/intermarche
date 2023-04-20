@@ -4,6 +4,7 @@ import android.os.Parcelable
 import androidx.annotation.Keep
 import com.intermarche.moninter.domain.account.address.AddressAutoComplete
 import com.intermarche.moninter.domain.account.address.UserAddress
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
@@ -209,6 +210,10 @@ data class DeliveryMethod(
         @Keep
         @Parcelize
         data class AddressNeedsRectification(val suggestions: List<AddressAutoComplete>) : Error()
+
+        @Keep
+        @Parcelize
+        data class CumbersomeProducts(val items: List<ShoppingCart.Item>) : Error()
     }
 }
 

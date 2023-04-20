@@ -62,6 +62,7 @@ class DeliveriesRepositoryImpl(
             }
     }
 
+    @Deprecated("To clean when FF new_timeslots will be ON")
     private suspend fun oldGetDeliveries(
         customerId: String,
         storeId: String,

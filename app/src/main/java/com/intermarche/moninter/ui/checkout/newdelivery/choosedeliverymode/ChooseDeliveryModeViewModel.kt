@@ -11,6 +11,7 @@ import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.account.address.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.address.UserAddress
 import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
+import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.store.Store
@@ -29,11 +30,13 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+@Suppress("LongParameterList")
 class ChooseDeliveryModeViewModel(
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
     private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
     private val getDeliveriesUseCase: GetDeliveriesUseCase,
     private val editShippingAddressUseCase: EditShippingAddressUseCase,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val tagManager: TagManager,
     private val resources: AndroidResources,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
@@ -122,6 +125,14 @@ class ChooseDeliveryModeViewModel(
                         resources = resources,
                         viewModelScope = viewModelScope
                     )
+                Store.AccessMode.DRIVE24 ->
+                    Drive24ModeViewModel(
+                        quantityUpdateUseCase = quantityUpdateUseCase,
+                        deliveryMethod = it,
+                        chooseDeliveryUseCase = chooseDeliveryUseCase,
+                        resources = resources,
+                        viewModelScope = viewModelScope
+                    )
                 else -> DeliveryModeViewModel(it, chooseDeliveryUseCase, resources, viewModelScope)
             }
         }
@@ -167,17 +178,26 @@ class ChooseDeliveryModeViewModel(
             is DeliveryMethod.Error.MinimumOrderAmount,
             is DeliveryMethod.Error.Unavailable,
             is DeliveryMethod.Error.VolumeConflict,
+            is DeliveryMethod.Error.CumbersomeProducts -> {
+                chooseDeliveryUseCase.getMethod(Store.AccessMode.DRIVE24)?.let {
+                    if (it.error == null) {
+                        _singleEvent.emit(SingleEvent.ToastPositive(R.string.delivery_mode_drive24_fixed_message))
+                    }
+                }
+            }
             null -> {}
         }
         errorToFix = null
     }
 }
 
+@Suppress("LongParameterList")
 class ChooseDeliveryModeViewModelFactory(
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
     private val freeShippingConditionUseCase: FreeShippingConditionUseCase,
     private val getDeliveriesUseCase: GetDeliveriesUseCase,
     private val editShippingAddressUseCase: EditShippingAddressUseCase,
+    private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val resources: AndroidResources,
     private val tagManager: TagManager
 ) : ViewModelProvider.Factory {
@@ -187,6 +207,7 @@ class ChooseDeliveryModeViewModelFactory(
             freeShippingConditionUseCase,
             getDeliveriesUseCase,
             editShippingAddressUseCase,
+            quantityUpdateUseCase,
             tagManager,
             resources
         ) as T

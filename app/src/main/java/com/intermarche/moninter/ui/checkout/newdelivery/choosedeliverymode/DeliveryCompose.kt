@@ -42,6 +42,7 @@ import com.intermarche.moninter.design_system.R as DSR
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.cart.MessageWithMoreInfoUiState
 import com.intermarche.moninter.ui.checkout.delivery.rectifyaddress.RectifyAddressDialog
+import com.intermarche.moninter.ui.checkout.newdelivery.choosedeliverymode.cumbersomeitems.CumbersomeItems
 import com.intermarche.moninter.ui.designsystem.TextButtonS
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
@@ -140,6 +141,10 @@ fun DeliveryModeCard(viewModel: DeliveryModeViewModel, modifier: Modifier = Modi
 
     shippingModeViewModel?.let {
         RectifyAddressDialog(it.rectifyAddressViewModel)
+    }
+
+    (viewModel as? Drive24ModeViewModel)?.let {
+        CumbersomeItems(it.cumbersomeProductsDialogViewModel)
     }
 
     DeliveryModeCard(

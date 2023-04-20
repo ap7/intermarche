@@ -329,6 +329,8 @@
     <string name="delivery_mode_screen_title">Retrait et créneaux</string>
     <string name="delivery_mode_title">Choisissez un mode de retrait\npour vos courses</string>
     <string name="delivery_mode_shipping_fixed_message">La livraison est maintenant disponible.</string>
+    <string name="delivery_mode_drive24_fixed_message">Drive 24/24 est maintenant disponible.</string>
+
     <string name="delivery_card_title_drive">Retrait Drive</string>
     <string name="delivery_card_title_pickup">Drive piéton</string>
     <string name="delivery_card_title_drive24">Drive 24</string>
@@ -432,9 +434,21 @@
     <string name="delivery_card_drive24_pricing_subtitle">Frais de Drive 24</string>
     <string name="delivery_card_drive24_pricing">Frais de Drive 24</string>
 
-    <string name="delivery_card_drive24_error_minimum_amount_message"><![CDATA[Plus que <b>%s</b> d’achats de produits Intermarché pour profiter du Drive 24.]]></string>
+    <string name="delivery_card_drive24_error_minimum_amount_message"><![CDATA[Plus que <b>%s</b> d’achats de produits Intermarché pour profiter du Drive 24/24.]]></string>
 
-    <string name="delivery_card_drive24_error_max_volume_message">Votre panier contient plus de %s L. Réduisez les quantités pour bénéficier du Drive 24.</string>
+    <string name="delivery_card_drive24_error_max_volume_message">Votre panier contient plus de %s L. Réduisez les quantités pour bénéficier du Drive 24/24.</string>
+
+    <plurals name="delivery_card_drive24_error_cumbersome_title">
+        <item quantity="one">1 produit non stockable en Drive 24/24</item><item quantity="other">%s produits non stockables en Drive 24/24</item>
+    </plurals>
+    <string name="delivery_card_drive24_error_cumbersome_message">Certains produits dans votre panier (encombrants, surgelés, traditionnels) ne peuvent pas êtres stockés en Drive 24/24.</string>
+    <string name="delivery_card_drive24_error_cumbersome_cta">Voir les produits concernés</string>
+    <plurals name="delivery_card_drive24_error_cumbersome_dialog_title">
+        <item quantity="one">1 produit non stockable en Drive 24/24</item><item quantity="other">%s produits non stockables en Drive 24/24</item>
+    </plurals>
+    <string name="delivery_card_drive24_error_cumbersome_dialog_message">Pour commander ces produits, choisissez un autre mode de retrait ou de livraison.   Si vous souhaitez tout de même bénéficier du retrait en Drive 24/24, supprimez ces produits de votre panier.</string>
+    <string name="delivery_card_drive24_error_cumbersome_dialog_cta">Supprimer ces produits</string>
+
 
     <string name="timeslots_drive_label">%1s - %2s</string>
     <string name="timeslots_drive_screen_title">Retrait Drive</string>
@@ -448,7 +462,7 @@
     <string name="timeslots_pickup_screen_title">Drive piéton</string>
     <string name="timeslots_pickup_title">Sélectionnez un créneau  pour votre retrait Drive piéton</string>
     <string name="timeslots_drive24_screen_title">Drive 24/24</string>
-    <string name="timeslots_drive24_title">Sélectionnez un créneau  pour votre retrait Drive 24/24</string>
+    <string name="timeslots_drive24_title">Sélectionnez un créneau  pour votre retrait Drive 24/24</string>
 
     <string name="timeslots_drive24_same_day">entre %1s et %2s</string>
     <string name="timeslots_drive24_different_days">Du %1s \nau %2s</string>

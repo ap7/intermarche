@@ -1,8 +1,7 @@
 package com.intermarche.moninter.domain.checkout.deliveries
 
 import com.intermarche.moninter.domain.cart.SynchronizedItems
-import com.intermarche.moninter.domain.product.ITM_SELLER_ID
-import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
+import com.intermarche.moninter.domain.cart.itmCartFixture
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
@@ -15,25 +14,7 @@ val deliveriesFixtures = Deliveries(
     valuations = null,
     itmDeliveryMethods = DeliveryMethods(
         deliveryMethods = mapOf(Store.AccessMode.DRIVE to deliveryMethodFixture),
-        cart = SynchronizedItems.Cart(
-            cartId = null,
-            lotProductsList = emptyList(),
-            animations = emptyList(),
-            valorization = null,
-            items = emptyList(),
-            acceptsSubstitution = true,
-            cartType = SynchronizedItems.CartType.PDV,
-            amount = 50.0,
-            numberItems = 0,
-            seller = SynchronizedItems.CartSeller(
-                id = ITM_SELLER_ID,
-                name = ITM_SELLER_NAME,
-                amount = 0.0
-            ),
-            conflict = null,
-            delivery = null,
-            volume = 0.0
-        ),
+        cart = itmCartFixture,
     ),
     mkpDeliveries = null,
     conflict = null,
@@ -48,12 +29,18 @@ fun Deliveries.setDeliveryMethodFixture(deliveryMethod: DeliveryMethod): Deliver
     } ?: this
 }
 
-fun Deliveries.setItmAmount(amount: Double): Deliveries {
+fun Deliveries.setItmAmountFixture(amount: Double): Deliveries {
     return itmDeliveryMethods?.cart?.let { cart ->
         copy(
             itmDeliveryMethods = itmDeliveryMethods?.copy(
                 cart = cart.copy(amount = amount)
             )
         )
+    } ?: this
+}
+
+fun Deliveries.setItmCartFixture(cart: SynchronizedItems.Cart): Deliveries {
+    return itmDeliveryMethods?.let { itmDeliveryMethods ->
+        copy(itmDeliveryMethods = itmDeliveryMethods.copy(cart = cart))
     } ?: this
 }

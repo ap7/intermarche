@@ -312,7 +312,10 @@
     <!-- New delivery -->
     <string name="delivery_mode_screen_title">Recolha e horários</string>
     <string name="delivery_mode_title">Escolha uma modalidade de recolha\npara as suas compras</string>
-    <string name="delivery_card_title_drive">Recolha Drive</string>
+  <string name="delivery_mode_shipping_fixed_message">T_La livraison est maintenant disponible.</string>
+  <string name="delivery_mode_drive24_fixed_message"><T_Drive 24/24 est maintenant disponible.</string>
+
+  <string name="delivery_card_title_drive">Recolha Drive</string>
     <string name="delivery_card_title_pickup">Ponto de Recolha</string>
     <string name="delivery_card_title_drive24">Cacifo</string>
     <string name="delivery_card_title_shipping">Entrega</string>
@@ -382,7 +385,20 @@
     <string name="delivery_card_drive24_pricing_subtitle">Taxa do Drive 24</string>
     <string name="delivery_card_drive24_pricing">Taxa do Drive 24</string>
 
-    <string name="delivery_card_drive24_error_max_volume_message">T_Votre panier contient plus de %s L. Réduisez les quantités pour bénéficier du Drive 24.</string>
+  <string name="delivery_card_drive24_error_max_volume_message">T_Votre panier contient plus de %s L. Réduisez les quantités pour bénéficier du Drive 24.</string>
+  <plurals name="delivery_card_drive24_error_cumbersome_title">
+    <item quantity="one">T_1 produit non stockable en Drive 24/24</item><item quantity="other">T_%s produits non stockables en Drive 24/24</item>
+  </plurals>
+
+  <string name="delivery_card_drive24_error_cumbersome_message">T_Certains produits dans votre panier (encombrants, surgelés, traditionnels) ne peuvent pas êtres stockés en Drive 24/24.</string>
+  <string name="delivery_card_drive24_error_cumbersome_cta">T_Voir les produits concernés</string>
+  <plurals name="delivery_card_drive24_error_cumbersome_dialog_title">
+    <item quantity="one">T_1 produit non stockable en Drive 24/24</item><item quantity="other">T_%s produits non stockables en Drive 24/24</item>
+  </plurals>
+  <string name="delivery_card_drive24_error_cumbersome_dialog_message">T_Pour commander ces produits, choisissez un autre mode de retrait ou de livraison.   Si vous souhaitez tout de même bénéficier du retrait en Drive 24/24, supprimez ces produits de votre panier.</string>
+  <string name="delivery_card_drive24_error_cumbersome_dialog_cta">T_Supprimer ces produits</string>
+
+
 
     <string name="timeslots_drive_label">%1s - %2s</string>
     <string name="timeslots_drive_screen_title">T_Retrait Drive</string>

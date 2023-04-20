@@ -43,7 +43,7 @@ data class CartDeliveryResponseJson(
         // ITM Only
         @SerializedName("valuations")
         val valuations: SynchronizeCartResponseJson.ShoppingCartJson.ValorizationJson? = null,
-        @SerializedName("items") val items: List<ItemJson>,
+        @SerializedName("items") val products: List<SynchronizeCartResponseJson.ShoppingCartJson.ItemJson>,
 
         // ITM Only
         @SerializedName("acceptSubstitution") val acceptsSubstitution: Boolean,

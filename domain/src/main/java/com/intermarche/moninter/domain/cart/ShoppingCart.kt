@@ -3,7 +3,6 @@ package com.intermarche.moninter.domain.cart
 import android.annotation.SuppressLint
 import android.os.Parcelable
 import androidx.annotation.Keep
-import com.intermarche.moninter.data.cart.EmptyShoppingCartException
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.CartType.ITM
@@ -14,6 +13,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.CartType.PDV
 import com.intermarche.moninter.domain.cart.SynchronizedItems.DetailsPaniers
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.LotProductItem
+import com.intermarche.moninter.domain.checkout.EmptyCartException
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.computePrice
@@ -271,7 +271,7 @@ class ShoppingCart(
                 }
                 updateValorisationValues(syncedItems)
             } else {
-                throw EmptyShoppingCartException()
+                throw EmptyCartException()
             }
         }.toCompletable()
     }

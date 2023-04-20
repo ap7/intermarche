@@ -103,7 +103,7 @@ private fun PackageJson.toDomain() = Package(
     items = items.map { it.toDomain() }
 )
 
-private fun PackageItemJson.toDomain() = PackageItem(
+fun PackageItemJson.toDomain() = PackageItem(
     id = id,
     catalog = catalog,
     unitPrice = price,
@@ -160,7 +160,7 @@ private fun AnimationActionJson.toActionEnum(): ShopAnimationActionType {
     }
 }
 
-private fun ShoppingCartJson.ItemJson.toItem(seller: CartSeller): Item {
+fun ShoppingCartJson.ItemJson.toItem(seller: CartSeller): Item {
     return product.toProduct().let { domainProduct ->
         Item(
             product = domainProduct,

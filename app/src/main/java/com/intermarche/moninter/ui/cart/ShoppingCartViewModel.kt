@@ -9,7 +9,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagError
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.data.cart.EmptyShoppingCartException
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.BusinessException
 import com.intermarche.moninter.domain.UserProfile
@@ -23,6 +22,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.checkout.AccountIncompleteException
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
+import com.intermarche.moninter.domain.checkout.EmptyCartException
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
 import com.intermarche.moninter.domain.checkout.MaximumItmProductsCountException
 import com.intermarche.moninter.domain.checkout.MinimumOrderAmountNotReachedException
@@ -770,6 +770,8 @@ class ShoppingCartViewModel(
             is MaximumItmProductsCountException ->
                 _singleEvent.emit(SingleEvent.ShowProductsCountExceededDialog(throwable.exceed))
 
+            is EmptyCartException -> {} // Empty cart view is explicit enough.
+
             is BusinessException -> {
                 val message: LabelHolder = when (throwable) {
                     is MinimumOrderAmountNotReachedException -> {
@@ -790,6 +792,7 @@ class ShoppingCartViewModel(
                         )
                         stringRes(R.string.shopping_cart_no_options_warning_dialog_msg)
                     }
+
                     else -> {
                         CrashlyticsExceptionReporter.reportNotFatalException(
                             throwable, "while calling getDeliveries in shoppingCart"
@@ -807,7 +810,6 @@ class ShoppingCartViewModel(
             }
             is DeliveriesConflictFoundException -> handleConflictsError(throwable)
 
-            is EmptyShoppingCartException -> {} // Empty cart view is explicit enough.
             else ->
                 _singleEvent.emit(SingleEvent.ToastCommonError(throwable))
         }

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.data.network.checkout.deliveries
 
 import com.intermarche.moninter.data.network.cart.toDomain
+import com.intermarche.moninter.data.network.cart.toItem
 import com.intermarche.moninter.data.network.store.delivery.toPaymentMethod
 import com.intermarche.moninter.data.network.store.delivery.toPaymentType
 import com.intermarche.moninter.data.network.store.delivery.toServiceStatus
@@ -24,6 +25,12 @@ fun CartDeliveryResponseJson.CartResponseJson.toItmDelivery(
 ): DeliveryMethods? {
     return kotlin.runCatching {
         with(delivery!!.deliveryMethods!!) {
+            val itmSeller = SynchronizedItems.CartSeller(
+                id = ITM_SELLER_ID,
+                name = ITM_SELLER_NAME,
+                amount = amount
+            )
+
             DeliveryMethods(
                 isLoyaltyActive = loyaltyActivated ?: false,
                 isDiscountActive = discountCodeActivated ?: false,
@@ -55,22 +62,18 @@ fun CartDeliveryResponseJson.CartResponseJson.toItmDelivery(
                 }.toMap(),
                 cart = SynchronizedItems.Cart(
                     cartId = null,
-                    lotProductsList = emptyList(),
+                    lotProductsList = lots?.map { it.toDomain() } ?: emptyList(),
                     animations = emptyList(),
                     valorization = valuations?.toDomain(),
-                    items = emptyList(),
+                    items = products.map { it.toItem(itmSeller) },
                     acceptsSubstitution = acceptsSubstitution,
                     cartType = SynchronizedItems.CartType.PDV,
                     amount = amount,
                     numberItems = numberItems,
-                    seller = SynchronizedItems.CartSeller(
-                        id = ITM_SELLER_ID,
-                        name = ITM_SELLER_NAME,
-                        amount = amount
-                    ),
+                    seller = itmSeller,
                     conflict = null,
                     delivery = null,
-                    volume = 0.0
+                    volume = volume
                 )
             )
         }

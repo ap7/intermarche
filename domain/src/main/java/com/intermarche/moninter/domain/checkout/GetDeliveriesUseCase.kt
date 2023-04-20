@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.cart.CartSnapshot
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
+import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
@@ -45,6 +46,8 @@ class GetDeliveriesUseCase(
 
             val cartSnapshot =
                 shoppingCartRepository.getCartsSnapshot() ?: throw ShoppingCartNotSynced()
+
+            if (cartSnapshot.syncedItems.isEmpty()) throw EmptyCartException()
 
             validateMaximumProductsCount(cartSnapshot)
 
@@ -88,7 +91,7 @@ class GetDeliveriesUseCase(
             validateDeliveries(deliveries)
         else deliveries.itmDeliveryMethods?.deliveryMethods?.entries
             ?.map { (accessMode, deliveryMethod) ->
-                accessMode to enrichDeliveryMethod(deliveryMethod, deliveries.itmDeliveryMethods.cart.amount)
+                accessMode to enrichDeliveryMethod(deliveryMethod, deliveries.itmDeliveryMethods.cart)
             }?.toMap()
             ?.let { deliveryMethods ->
                 deliveries.copy(
@@ -99,12 +102,15 @@ class GetDeliveriesUseCase(
             } ?: deliveries
     }
 
-    private suspend fun enrichDeliveryMethod(deliveryMethod: DeliveryMethod, amount: Double): DeliveryMethod {
+    private suspend fun enrichDeliveryMethod(
+        deliveryMethod: DeliveryMethod,
+        itmCart: SynchronizedItems.Cart
+    ): DeliveryMethod {
         val error = when {
-            deliveryMethod.minAmount > amount ->
+            deliveryMethod.minAmount > itmCart.amount ->
                 DeliveryMethod.Error.MinimumOrderAmount(
                     minimumOrderAmount = deliveryMethod.minAmount,
-                    amount = amount
+                    amount = itmCart.amount
                 )
             deliveryMethod.error != null -> deliveryMethod.error
             deliveryMethod.serviceStatus == DeliveryMethod.ServiceStatus.TEMPORARILY_UNAVAILABLE ||
@@ -112,6 +118,8 @@ class GetDeliveriesUseCase(
             !deliveryMethod.days.any { day ->
                 day.timeSlots.any { timeSlot -> timeSlot.available }
             } -> DeliveryMethod.Error.Full
+            deliveryMethod.accessMode == Store.AccessMode.DRIVE24 ->
+                buildCumbersomeProductsError(itmCart)
             else -> null
         }
 
@@ -122,6 +130,15 @@ class GetDeliveriesUseCase(
                 pickupAddress = localStoreRepository.getLocalStore()?.address
             )
         }
+    }
+
+    private fun buildCumbersomeProductsError(
+        itmCart: SynchronizedItems.Cart
+    ): DeliveryMethod.Error? {
+        return itmCart.items.filter { it.product.isCumbersome }.takeIf { it.isNotEmpty() }
+            ?.let { cumbersomeProducts ->
+                DeliveryMethod.Error.CumbersomeProducts(cumbersomeProducts)
+            }
     }
 
     private suspend fun setShippingAddress(shippingMethod: DeliveryMethod): DeliveryMethod {
@@ -159,6 +176,7 @@ class GetDeliveriesUseCase(
     }
 }
 
+class EmptyCartException : BusinessException()
 class MinimumOrderAmountNotReachedException(val minDeliveryAmount: Double) : BusinessException()
 class NoDeliveryOptionsException : BusinessException()
 class MaximumItmProductsCountException(val exceed: Int) : BusinessException()

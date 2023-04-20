@@ -389,6 +389,7 @@ class CheckoutModule {
         freeShippingConditionUseCase: FreeShippingConditionUseCase,
         getDeliveriesUseCase: GetDeliveriesUseCase,
         editShippingAddressUseCase: EditShippingAddressUseCase,
+        quantityUpdateUseCase: QuantityUpdateUseCase,
         resources: AndroidResources,
         tagManager: TagManager
     ) = ChooseDeliveryModeViewModelFactory(
@@ -396,6 +397,7 @@ class CheckoutModule {
         freeShippingConditionUseCase = freeShippingConditionUseCase,
         getDeliveriesUseCase = getDeliveriesUseCase,
         editShippingAddressUseCase = editShippingAddressUseCase,
+        quantityUpdateUseCase = quantityUpdateUseCase,
         resources = resources,
         tagManager = tagManager
     )

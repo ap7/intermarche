@@ -400,4 +400,68 @@ class DeliveriesRepositoryImplTest {
                 )
             }
     }
+
+    @Test
+    fun should_parse_itm_items() = runTest {
+        // given
+        given(
+            sharedPreferences.getBoolean(
+                eq(FeatureFlippingConfig.getNewTimeslotsId()), anyBoolean()
+            )
+        ).willReturn(true)
+
+        given(checkoutTunnelApi.getDeliveries(any(), any())).willReturn(
+            buildGson().fromJson(
+                readStringContentFile("tunnelachat_deliveries_200.json"),
+                CartDeliveryResponseJson::class.java
+            )
+        )
+
+        // When
+        val res = repository.getDeliveries(customerId, storeId, cartSnapshot)
+
+        // Then
+        assertTrue(res.isSuccess)
+
+        val itmCart = res.getOrNull()?.itmDeliveryMethods?.cart
+        assertNotNull(itmCart)
+        with(itmCart!!) {
+            assertEquals(58.70, itmCart.amount, 0.001)
+            assertEquals(1, numberItems)
+            assertEquals(1, items.size)
+            assertEquals("30685", items.first().product.itemId)
+        }
+    }
+
+    @Test
+    fun should_parse_mkp_items() = runTest {
+        // given
+        given(
+            sharedPreferences.getBoolean(
+                eq(FeatureFlippingConfig.getNewTimeslotsId()), anyBoolean()
+            )
+        ).willReturn(true)
+
+        given(checkoutTunnelApi.getDeliveries(any(), any())).willReturn(
+            buildGson().fromJson(
+                readStringContentFile("tunnelachat_deliveries_mkp_200.json"),
+                CartDeliveryResponseJson::class.java
+            )
+        )
+
+        // When
+        val res = repository.getDeliveries(customerId, storeId, cartSnapshot)
+
+        // Then
+        assertTrue(res.isSuccess)
+
+        val mkpCart = res.getOrNull()?.mkpDeliveries?.firstOrNull()?.cart
+        assertNotNull(mkpCart)
+        with(mkpCart!!) {
+            assertEquals(40.0, mkpCart.amount, 0.001)
+            assertEquals(1, numberItems)
+            assertEquals(1, items.size)
+            assertEquals("92387", items.first().product.itemId)
+        }
+    }
 }

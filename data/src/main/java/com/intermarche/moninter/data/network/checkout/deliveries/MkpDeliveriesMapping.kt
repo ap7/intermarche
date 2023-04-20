@@ -2,7 +2,7 @@ package com.intermarche.moninter.data.network.checkout.deliveries
 
 import com.intermarche.moninter.data.network.cart.shippingTypeToEnum
 import com.intermarche.moninter.data.network.cart.toDomain
-import com.intermarche.moninter.domain.cart.CatalogType
+import com.intermarche.moninter.data.network.cart.toItem
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 
@@ -38,23 +38,24 @@ private fun CartDeliveryResponseJson.ItemJson.toPackageItem(): SynchronizedItems
     }.getOrNull()
 }
 
-private fun CartDeliveryResponseJson.CartResponseJson.toMkpCart() = SynchronizedItems.Cart(
-    cartId = null,
-    lotProductsList = null, // null for MKPCart
-    animations = null, // null for MKPCart
-    valorization = valuations?.toDomain(),
-    items = emptyList(), // TODO items are lighter than shoppingCartItems.
-    acceptsSubstitution = acceptsSubstitution,
-    cartType = when (catalog) {
-        CatalogType.PDV -> SynchronizedItems.CartType.PDV
-        CatalogType.MKP -> SynchronizedItems.CartType.MKP
-    },
-    amount = amount,
-    numberItems = numberItems,
-    seller = SynchronizedItems.CartSeller(
+private fun CartDeliveryResponseJson.CartResponseJson.toMkpCart(): SynchronizedItems.Cart {
+    val seller = SynchronizedItems.CartSeller(
         id = seller.id,
         name = seller.name,
         amount = amount
-    ),
-    volume = 0.0
-)
+    )
+
+    return SynchronizedItems.Cart(
+        cartId = null,
+        lotProductsList = null, // null for MKPCart
+        animations = null, // null for MKPCart
+        valorization = valuations?.toDomain(),
+        items = products.map { it.toItem(seller) },
+        acceptsSubstitution = acceptsSubstitution,
+        cartType = SynchronizedItems.CartType.MKP,
+        amount = amount,
+        numberItems = numberItems,
+        seller = seller,
+        volume = volume
+    )
+}

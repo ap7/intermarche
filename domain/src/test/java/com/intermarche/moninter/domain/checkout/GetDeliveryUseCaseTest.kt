@@ -12,17 +12,22 @@ import com.intermarche.moninter.domain.account.address.userAddressFixture
 import com.intermarche.moninter.domain.account.address.userAddressesFixture
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.cartSnapshotFixture
+import com.intermarche.moninter.domain.cart.itemFixture
+import com.intermarche.moninter.domain.cart.itmCartFixture
+import com.intermarche.moninter.domain.cart.productFixture
 import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.domain.checkout.deliveries.deliveriesFixtures
 import com.intermarche.moninter.domain.checkout.deliveries.deliveryMethodFixture
 import com.intermarche.moninter.domain.checkout.deliveries.deliveryTypeFixture
 import com.intermarche.moninter.domain.checkout.deliveries.minAmountFixture
 import com.intermarche.moninter.domain.checkout.deliveries.setDeliveryMethodFixture
-import com.intermarche.moninter.domain.checkout.deliveries.setItmAmount
+import com.intermarche.moninter.domain.checkout.deliveries.setItmAmountFixture
+import com.intermarche.moninter.domain.checkout.deliveries.setItmCartFixture
 import com.intermarche.moninter.domain.checkout.deliveries.shippingMethodFixture
 import com.intermarche.moninter.domain.checkout.deliveries.timeSlotFixture
 import com.intermarche.moninter.domain.checkout.deliveries.timeSlotsFixtures
 import com.intermarche.moninter.domain.checkout.deliveries.unavailableFixture
+import com.intermarche.moninter.domain.product.productFixture
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryType
@@ -52,15 +57,23 @@ import org.mockito.junit.MockitoJUnitRunner
 @RunWith(MockitoJUnitRunner::class)
 class GetDeliveryUseCaseTest {
 
-    @Mock lateinit var deliveriesRepository: DeliveriesRepository
-    @Mock lateinit var userStoresManager: UserStoresManager
-    @Mock lateinit var onlinePreferences: OnlinePreferences
-    @Mock lateinit var shoppingCartRepository: ShoppingCartRepository
-    @Mock lateinit var userAddressRepository: UserAddressesRepository
-    @Mock lateinit var userLocalStoreRepository: UserLocalStoreRepository
-    @Mock lateinit var geolocationRepository: GeolocationRepository
+    @Mock
+    lateinit var deliveriesRepository: DeliveriesRepository
+    @Mock
+    lateinit var userStoresManager: UserStoresManager
+    @Mock
+    lateinit var onlinePreferences: OnlinePreferences
+    @Mock
+    lateinit var shoppingCartRepository: ShoppingCartRepository
+    @Mock
+    lateinit var userAddressRepository: UserAddressesRepository
+    @Mock
+    lateinit var userLocalStoreRepository: UserLocalStoreRepository
+    @Mock
+    lateinit var geolocationRepository: GeolocationRepository
 
-    @Mock lateinit var sharedPreferences: SharedPreferences
+    @Mock
+    lateinit var sharedPreferences: SharedPreferences
 
     lateinit var useCase: GetDeliveriesUseCase
 
@@ -100,7 +113,7 @@ class GetDeliveryUseCaseTest {
                 Result.success(
                     deliveriesFixtures.setDeliveryMethodFixture(
                         deliveryMethodFixture.minAmountFixture(minDeliveryAmount)
-                    ).setItmAmount(productPrice)
+                    ).setItmAmountFixture(productPrice)
                 )
             )
 
@@ -225,7 +238,7 @@ class GetDeliveryUseCaseTest {
 
         given(deliveriesRepository.getDeliveries(any(), any(), any())).willReturn(
             Result.success(
-                deliveriesFixtures.setItmAmount(amount)
+                deliveriesFixtures.setItmAmountFixture(amount)
                     .setDeliveryMethodFixture(
                         deliveryMethodFixture
                             .deliveryTypeFixture(DeliveryType.DRIVE)
@@ -516,5 +529,37 @@ class GetDeliveryUseCaseTest {
 
         assertNotNull(shippingAddress)
         assertEquals(userAddressFixture, shippingAddress)
+    }
+
+    @Test
+    fun should_set_cumbersome_items() = runTest {
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getNewTimeslotsId()), any()))
+            .willReturn(true)
+
+        val cumbersomeItems = listOf(
+            itemFixture.productFixture(
+                productFixture.copy(
+                    isCumbersome = true
+                )
+            )
+        )
+
+        given(deliveriesRepository.getDeliveries(any(), any(), any())).willReturn(
+            Result.success(
+                deliveriesFixtures.setDeliveryMethodFixture(
+                    deliveryMethodFixture.deliveryTypeFixture(DeliveryType.DRIVE24)
+                ).setItmCartFixture(itmCartFixture.copy(items = cumbersomeItems))
+            )
+        )
+
+        // When
+        val res = useCase.getDeliveries()
+
+        // then
+        assertTrue(res.isSuccess)
+        val error = res.getOrNull()?.itmDeliveryMethods?.deliveryMethods
+            ?.get(Store.AccessMode.DRIVE24)?.error as? DeliveryMethod.Error.CumbersomeProducts
+        assertNotNull(error)
+        assertEquals(cumbersomeItems, error?.items)
     }
 }

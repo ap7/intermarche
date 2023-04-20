@@ -6,6 +6,8 @@ import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
+import org.threeten.bp.ZoneId
+import org.threeten.bp.ZonedDateTime
 
 val deliveriesFixtures = Deliveries(
     amount = 50.0,
@@ -34,7 +36,8 @@ val deliveriesFixtures = Deliveries(
         ),
     ),
     mkpDeliveries = null,
-    conflict = null
+    conflict = null,
+    synchronizeDateTime = ZonedDateTime.now(ZoneId.of("Europe/Paris"))
 )
 
 fun Deliveries.setDeliveryMethodFixture(deliveryMethod: DeliveryMethod): Deliveries {

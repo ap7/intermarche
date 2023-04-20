@@ -1,7 +1,6 @@
 package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.cart.CartSnapshot
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -16,11 +15,10 @@ class PaymentUseCase(
     private val onlinePreferences: OnlinePreferences
 ) {
     suspend fun placeOrderOffline(isExceptionalFallback: Boolean? = null): Result<Unit> {
-        return getElementToInfoRequest()?.let { (cartSnapshot, customerInfo, storeId) ->
+        return getElementToInfoRequest()?.let { (customerInfo, storeId) ->
             orderRepository.offlineOrder(
                 customerInfo,
                 checkoutInfosRepository.checkoutData,
-                cartSnapshot,
                 storeId,
                 isExceptionalFallback
             ).mapCatching { response ->
@@ -31,11 +29,10 @@ class PaymentUseCase(
     }
 
     suspend fun placeOrderOnline(isRetry: Boolean = false): Result<String> {
-        return getElementToInfoRequest()?.let { (cartSnapshot, customerInfo, storeId) ->
+        return getElementToInfoRequest()?.let { (customerInfo, storeId) ->
             orderRepository.onlineOrder(
                 customerInfo,
                 checkoutInfosRepository.checkoutData,
-                cartSnapshot,
                 storeId,
                 isRetry
             )
@@ -100,15 +97,13 @@ class PaymentUseCase(
         }
     }
 
-    private suspend fun getElementToInfoRequest(): Triple<CartSnapshot, CustomerInfo, String>? {
+    private suspend fun getElementToInfoRequest(): Pair<CustomerInfo, String>? {
         return runSuspendCatching {
-            val snapshot = shoppingCartRepository.getElementsForSync(true).await()
-                .snapshot
             val customerInfo = getCustomerInfo()
             val storeId = userStoresManager.getStoreOrError().await().id
 
-            if (snapshot != null && customerInfo != null) {
-                Triple(snapshot, customerInfo, storeId)
+            if (customerInfo != null) {
+                Pair(customerInfo, storeId)
             } else null
         }.getOrNull()
     }

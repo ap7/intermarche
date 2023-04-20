@@ -14,11 +14,10 @@ fun CartDeliveryResponseJson.toDomain(): Deliveries {
         itemsCount = numberItems,
         valuations = valuations?.toDomain(),
         itmDeliveryMethods = carts?.firstOrNull { it.catalog == CatalogType.PDV }?.toItmDelivery(metaData),
-        mkpDeliveryMethods = null, // TO DO : before removing tech_ of newtimeslot FF,
-        // fill it to use the old packages choice screens.
         mkpDeliveries = carts?.filter { it.catalog == CatalogType.MKP }?.map { it.toMkpDelivery() },
         defaultPaymentTypes = defaultPayments?.map { it.paymentType.toPaymentType() } ?: emptyList(),
-        conflict = metaData?.toCheckoutConflicts()
+        conflict = metaData?.toCheckoutConflicts(),
+        synchronizeDateTime = lastSynchronizedDate
     )
 }
 

@@ -10,6 +10,7 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems.CartType.PDV
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
+import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.Product.LotType
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimation
@@ -173,18 +174,17 @@ sealed class SynchronizedItems {
 fun FilledSynchronizedItems.getTimeSlots() =
     carts?.firstOrNull { it.cartType == PDV }?.delivery?.timeSlots
 
-fun FilledSynchronizedItems.getMkpPackages(): Map<CartSeller, List<Package>> {
-    val map = mutableMapOf<CartSeller, List<Package>>()
-    carts?.filter {
+fun FilledSynchronizedItems.getMkpDeliveries(): List<Deliveries.MkpDelivery>? {
+    return carts?.filter {
         it.cartType == MKP
-    }?.map { cart ->
+    }?.mapNotNull { cart ->
         cart.delivery?.packages?.let { packages ->
-            cart.seller?.let { seller ->
-                map[seller] = packages
-            }
+            Deliveries.MkpDelivery(
+                cart = cart,
+                packages = packages
+            )
         }
     }
-    return map
 }
 
 @Keep

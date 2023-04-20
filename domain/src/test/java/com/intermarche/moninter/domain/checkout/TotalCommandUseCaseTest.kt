@@ -2,7 +2,6 @@ package com.intermarche.moninter.domain.checkout
 
 import android.content.SharedPreferences
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.checkout.deliveries.deliveriesFixtures
 import com.intermarche.moninter.domain.checkout.deliveries.deliveryMethodFixture
@@ -33,9 +32,6 @@ class TotalCommandUseCaseTest {
 
     @Mock
     lateinit var checkoutInfosRepository: CheckoutInfosRepository
-
-    @Mock
-    lateinit var shoppingCart: ShoppingCart
 
     @Mock
     lateinit var userProfile: UserProfile
@@ -126,7 +122,7 @@ class TotalCommandUseCaseTest {
             )
         )
 
-        useCase = TotalCommandUseCase(checkoutInfosRepository, shoppingCart, userProfile)
+        useCase = TotalCommandUseCase(checkoutInfosRepository, userProfile)
 
         // When
         val res = useCase.totalCommand.first()
@@ -184,7 +180,7 @@ class TotalCommandUseCaseTest {
             )
         )
 
-        useCase = TotalCommandUseCase(checkoutInfosRepository, shoppingCart, userProfile)
+        useCase = TotalCommandUseCase(checkoutInfosRepository, userProfile)
         // When
         val res = useCase.totalCommand.first()
 
@@ -243,7 +239,7 @@ class TotalCommandUseCaseTest {
             )
         )
 
-        useCase = TotalCommandUseCase(checkoutInfosRepository, shoppingCart, userProfile)
+        useCase = TotalCommandUseCase(checkoutInfosRepository, userProfile)
         // When
         val res = useCase.totalCommand.first()
 

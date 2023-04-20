@@ -1,7 +1,6 @@
 package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.LocalPreferences
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.checkout.deliveries.deliveryMethodFixture
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
@@ -31,9 +30,6 @@ class ChooseDeliveryUseCaseTest {
     lateinit var checkoutInfosRepository: CheckoutInfosRepository
 
     @Mock
-    lateinit var shoppingCart: ShoppingCart
-
-    @Mock
     lateinit var localPreferences: LocalPreferences
 
     @Mock
@@ -45,7 +41,7 @@ class ChooseDeliveryUseCaseTest {
     fun setUp() {
         ItmSchedulers.initForTests()
         useCase = ChooseDeliveryUseCase(
-            checkoutInfosRepository, shoppingCart, localPreferences, localStoreRepository
+            checkoutInfosRepository, localPreferences, localStoreRepository
         )
     }
 

@@ -3,11 +3,11 @@ package com.intermarche.moninter.ui.checkout
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.checkout.RemoveItemsForDeliveryUseCase
 
 class CheckoutFlowViewModel(
-    private val shoppingCart: ShoppingCart,
+    private val removeItemsForDeliveryUseCase: RemoveItemsForDeliveryUseCase,
     private val userProfile: UserProfile
 ) : ViewModel() {
     fun didUserSpendAnHourInTunnel(): Boolean {
@@ -18,15 +18,15 @@ class CheckoutFlowViewModel(
     }
 
     fun getItmItems(): List<ShoppingCart.Item> {
-        return shoppingCart.getItems(CartType.ITM).toList()
+        return removeItemsForDeliveryUseCase.getItmItems()
     }
 }
 
 class CheckoutFlowViewModelFactory(
-    private val shoppingCart: ShoppingCart,
+    private val removeItemsForDeliveryUseCase: RemoveItemsForDeliveryUseCase,
     private val userProfile: UserProfile
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return CheckoutFlowViewModel(shoppingCart, userProfile) as T
+        return CheckoutFlowViewModel(removeItemsForDeliveryUseCase, userProfile) as T
     }
 }

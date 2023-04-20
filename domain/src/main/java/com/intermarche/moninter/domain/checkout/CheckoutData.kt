@@ -3,7 +3,6 @@ package com.intermarche.moninter.domain.checkout
 import android.os.Parcelable
 import androidx.annotation.Keep
 import com.intermarche.moninter.domain.account.address.UserAddress
-import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.cart.SynchronizedItems.Delivery.Package
@@ -46,8 +45,7 @@ data class CheckoutData(
     // TODO: looks unused ?
     var pickedShippingAddress: UserAddress? = null,
     var orderRecap: OrderData? = null,
-    var cartItems: List<Item>? = emptyList(),
-    val isItmOnly: Boolean = deliveries.mkpDeliveryMethods?.keys?.isEmpty() ?: false
+    val isItmOnly: Boolean = deliveries.mkpDeliveries?.isEmpty() ?: false
 ) : Parcelable {
 
     fun getMethod(am: Store.AccessMode? = this.chosenAccessMode): DeliveryMethod? {
@@ -68,7 +66,7 @@ data class CheckoutData(
     }
 
     fun getSellerPackages(sellerId: String?): List<SynchronizedItems.Delivery.Package>? {
-        return deliveries.mkpDeliveryMethods?.entries?.find { it.key.id == sellerId }?.value
+        return deliveries.mkpDeliveries?.find { it.cart.seller.id == sellerId }?.packages
     }
 
     fun getPickedPackages(sellerId: String?): List<SynchronizedItems.Delivery.Package>? {

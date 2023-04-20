@@ -18,13 +18,13 @@ data class Deliveries(
     val itemsCount: Int,
     val valuations: SynchronizedItems.Valorization?,
     val itmDeliveryMethods: DeliveryMethods? = null,
-    val mkpDeliveryMethods: Map<SynchronizedItems.CartSeller, List<SynchronizedItems.Delivery.Package>>? = null,
-    val mkpDeliveries: List<MkpDelivery>?,
+    val mkpDeliveries: List<MkpDelivery>? = null,
     val defaultPaymentTypes: List<DeliveryMethod.PaymentOption.Type>? = null,
-    val conflict: CheckoutConflicts?
+    val conflict: CheckoutConflicts?,
+    val synchronizeDateTime: ZonedDateTime
 ) : Parcelable {
     val isNonBlockingConflict: Boolean get() = conflict?.isCommonError == true &&
-        (itmDeliveryMethods != null || mkpDeliveryMethods?.keys?.isNotEmpty() == true)
+        (itmDeliveryMethods != null || mkpDeliveries?.isNotEmpty() == true)
 
     @Keep
     @Parcelize

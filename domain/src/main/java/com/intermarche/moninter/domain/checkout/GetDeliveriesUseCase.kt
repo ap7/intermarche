@@ -11,7 +11,6 @@ import com.intermarche.moninter.domain.account.isMinimal
 import com.intermarche.moninter.domain.cart.CartSnapshot
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.domain.store.Store
@@ -31,7 +30,6 @@ class GetDeliveriesUseCase(
     private val userAddressesRepository: UserAddressesRepository,
     private val localStoreRepository: UserLocalStoreRepository,
     private val geolocationRepository: GeolocationRepository,
-    private val shoppingCart: ShoppingCart
 ) {
     @Suppress("TooGenericExceptionThrown", "ThrowsCount")
     suspend fun getDeliveries(): Result<Deliveries> {
@@ -77,7 +75,7 @@ class GetDeliveriesUseCase(
                     ?: throw NoDeliveryOptionsException()
             if (
                 !FeatureFlippingConfig.isNewTimeslotsEnabled() &&
-                minAmount > shoppingCart.totalPriceItm
+                minAmount > itmDeliveryMethods.cart.amount
             ) {
                 throw MinimumOrderAmountNotReachedException(minAmount)
             }
@@ -168,5 +166,5 @@ class UserNotConnectedException : BusinessException()
 class AccountIncompleteException : BusinessException()
 
 fun Deliveries.isNull(): Boolean {
-    return itmDeliveryMethods == null && mkpDeliveryMethods == null
+    return itmDeliveryMethods == null && mkpDeliveries == null
 }

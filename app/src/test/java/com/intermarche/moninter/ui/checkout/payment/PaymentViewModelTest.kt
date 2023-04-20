@@ -124,7 +124,6 @@ class PaymentViewModelTest {
             chooseDeliveryUseCase = mock(),
             recapUseCase = mock(),
             orderRecapUseCase = mock(),
-            shoppingCart = mock(),
             incidentsUseCase = incidentsUseCase,
             backgroundDispatcher = testDispatcher
         )

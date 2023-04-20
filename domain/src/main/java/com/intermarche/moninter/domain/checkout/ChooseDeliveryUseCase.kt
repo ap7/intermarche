@@ -8,10 +8,10 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.toSortedList
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
+import com.intermarche.moninter.utils.isNullOrEmpty
 
 class ChooseDeliveryUseCase(
     private val checkoutInfosRepository: CheckoutInfosRepository,
-    private val shoppingCart: ShoppingCart,
     private val localPreferences: LocalPreferences,
     private val localStoreRepository: UserLocalStoreRepository
 ) {
@@ -59,7 +59,8 @@ class ChooseDeliveryUseCase(
     // END Choose ITM Delivery
 
     // Choose MKP packages
-    val mkpSellers get() = data.deliveries.mkpDeliveryMethods?.keys ?: emptySet()
+    val mkpSellers get() = data.deliveries.mkpDeliveries?.map { it.cart.seller }?.toSet()
+        ?: emptySet()
 
     fun getSellerPackages(sellerId: String?): List<SynchronizedItems.Delivery.Package> {
         return data.getSellerPackages(sellerId) ?: emptyList()
@@ -73,11 +74,11 @@ class ChooseDeliveryUseCase(
         sellerId: String,
         packagesWithShippingChosen: List<SynchronizedItems.Delivery.Package>
     ) {
-        val seller = data.deliveries.mkpDeliveryMethods?.keys?.find { it.id == sellerId }
+        val mkpDelivery = data.deliveries.mkpDeliveries?.find { it.cart.seller.id == sellerId }
         val pickedPackages = data.pickedPackages.toMutableMap()
-        if (seller != null) {
+        if (mkpDelivery != null) {
             pickedPackages.put(
-                seller,
+                mkpDelivery.cart.seller,
                 packagesWithShippingChosen
             )
             checkoutInfosRepository.updateData(data.copy(pickedPackages = pickedPackages))
@@ -111,7 +112,8 @@ class ChooseDeliveryUseCase(
         sellerId: String,
         packageItems: List<SynchronizedItems.Delivery.Package.PackageItem>
     ): List<Pair<SynchronizedItems.Delivery.Package.PackageItem, ShoppingCart.Item>> {
-        val cartItems = shoppingCart.getItems(sellerId = sellerId)
+        val cartItems = data.deliveries.mkpDeliveries?.find { it.cart.seller.id == sellerId }
+            ?.cart?.items ?: emptyList()
         return packageItems.mapNotNull { packageItem ->
             cartItems.firstOrNull { it.product.itemId == packageItem.id }
                 ?.let {
@@ -133,8 +135,7 @@ class ChooseDeliveryUseCase(
     val hasItmDeliveries get() = data.deliveries.itmDeliveryMethods != null
 
     val hasMkpDeliveries
-        get() = !data.deliveries.mkpDeliveryMethods.isNullOrEmpty() &&
-            shoppingCart.countUniqueMkp > 0
+        get() = !data.deliveries.mkpDeliveries.isNullOrEmpty()
 
     fun refreshDeliveries(newDeliveries: Deliveries) {
         data.deliveries = newDeliveries

@@ -169,7 +169,8 @@ private fun ShoppingCartJson.ItemJson.toItem(seller: CartSeller): Item {
             isSynced = true,
             price = this.amount ?: domainProduct.computePrice(quantity),
             comment = comment,
-            seller = seller
+            seller = seller,
+            modificationDate = modificationDate
         )
     }
 }

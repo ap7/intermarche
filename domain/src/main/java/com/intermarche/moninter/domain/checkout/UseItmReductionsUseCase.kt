@@ -2,7 +2,6 @@ package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.DiscountCodeRepository
@@ -24,7 +23,6 @@ class UseItmReductionsUseCase(
     private val discountCodeRepository: DiscountCodeRepository,
     private val loyaltyRepository: LoyaltyRepository,
     private val userProfile: UserProfile,
-    shoppingCart: ShoppingCart
 ) {
     companion object {
         private const val MIN_ITM_AMOUNT = 1.0
@@ -34,7 +32,8 @@ class UseItmReductionsUseCase(
 
     class PaymentTotalMustBePositiveException : Exception()
 
-    private val itmCartPrice = shoppingCart.totalPriceItm
+    private val itmCartPrice = checkoutInfosRepository.checkoutData.deliveries.itmDeliveryMethods
+        ?.cart?.amount ?: 0.0
 
     val discountAmount: Double
         get() = checkoutInfosRepository.checkoutData.usedDiscount

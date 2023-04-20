@@ -10,7 +10,6 @@ import com.intermarche.moninter.domain.account.address.addressAutoCompleteFixtur
 import com.intermarche.moninter.domain.account.address.fixtureInvalid
 import com.intermarche.moninter.domain.account.address.userAddressFixture
 import com.intermarche.moninter.domain.account.address.userAddressesFixture
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.cartSnapshotFixture
 import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
@@ -60,7 +59,6 @@ class GetDeliveryUseCaseTest {
     @Mock lateinit var userAddressRepository: UserAddressesRepository
     @Mock lateinit var userLocalStoreRepository: UserLocalStoreRepository
     @Mock lateinit var geolocationRepository: GeolocationRepository
-    @Mock lateinit var shoppingCart: ShoppingCart
 
     @Mock lateinit var sharedPreferences: SharedPreferences
 
@@ -79,7 +77,6 @@ class GetDeliveryUseCaseTest {
                 userAddressRepository,
                 userLocalStoreRepository,
                 geolocationRepository,
-                shoppingCart
             )
 
             given(onlinePreferences.getAuthProfile())
@@ -103,10 +100,9 @@ class GetDeliveryUseCaseTest {
                 Result.success(
                     deliveriesFixtures.setDeliveryMethodFixture(
                         deliveryMethodFixture.minAmountFixture(minDeliveryAmount)
-                    )
+                    ).setItmAmount(productPrice)
                 )
             )
-        given(shoppingCart.totalPriceItm).willReturn(productPrice)
 
         // when
         return useCase.getDeliveries() // sub

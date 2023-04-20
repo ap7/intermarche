@@ -42,7 +42,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
 /**
@@ -144,9 +143,9 @@ class DeliveryMethodsMainViewModel(
         deselectTimeSlot()
     }
 
-    fun deleteCumbersomeProducts() {
+    fun deleteCumbersomeProducts() = viewModelScope.launch(backgroundDispatcher) {
         removeItemsForDeliveryUseCase.removeCumbersomeItems()
-        onCumbersomeDeletionEvent.value = true
+        onCumbersomeDeletionEvent.postValue(true)
     }
 
     fun getClosedRayonItems(): List<ShoppingCart.Item> {
@@ -385,9 +384,6 @@ class DeliveryMethodsViewModel(
     )
 
     val cumbersome get() = removeItemsForDeliveryUseCase.getCumbersomeItems()
-
-    fun getBenefitExpirationDate(): ZonedDateTime? =
-        removeItemsForDeliveryUseCase.getBenefitExpirationDate()
 
     fun onPageSelected(position: Int) {
         parentViewModel.resetAccessMode(getDeliveryMethod(position).accessMode)

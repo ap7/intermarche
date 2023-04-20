@@ -9,7 +9,7 @@ import com.intermarche.moninter.data.network.checkout.deliveries.toDomain
 import com.intermarche.moninter.data.network.executeSafeApiCall
 import com.intermarche.moninter.domain.CommonConflictFoundException
 import com.intermarche.moninter.domain.cart.CartSnapshot
-import com.intermarche.moninter.domain.cart.getMkpPackages
+import com.intermarche.moninter.domain.cart.getMkpDeliveries
 import com.intermarche.moninter.domain.cart.getTimeSlots
 import com.intermarche.moninter.domain.checkout.DeliveriesRepository
 import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
@@ -94,10 +94,10 @@ class DeliveriesRepositoryImpl(
                 itemsCount = carts?.sumOf { it.numberItems } ?: 0,
                 valuations = valorization?.toDomain(),
                 itmDeliveryMethods = getTimeSlots(),
-                mkpDeliveryMethods = getMkpPackages(),
-                mkpDeliveries = null,
+                mkpDeliveries = getMkpDeliveries(),
                 defaultPaymentTypes = defaultPayments,
                 conflict = conflict,
+                synchronizeDateTime = lastSynchronizedDateTime
             )
         }
     }

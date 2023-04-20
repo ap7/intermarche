@@ -28,6 +28,7 @@ import io.reactivex.disposables.Disposable
 import io.reactivex.subjects.BehaviorSubject
 import kotlinx.coroutines.rx2.rxSingle
 import kotlinx.parcelize.Parcelize
+import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
 /**
@@ -292,7 +293,8 @@ class ShoppingCart(
         val price: Double = product.computePrice(quantityIncrementCount),
         val comment: String? = "",
         val offerId: String? = null,
-        val seller: CartSeller? = null
+        val seller: CartSeller? = null,
+        val modificationDate: ZonedDateTime? = null
     ) : Parcelable
 
     @Parcelize

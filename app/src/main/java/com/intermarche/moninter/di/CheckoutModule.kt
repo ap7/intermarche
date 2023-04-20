@@ -17,7 +17,6 @@ import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.bagmanagement.OwnBagsChoiceUseCase
 import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.CheckoutInfosRepository
@@ -67,11 +66,11 @@ class CheckoutModule {
     @CheckoutScope
     @Provides
     fun provideCheckoutFlowViewModelFactory(
-        shoppingCart: ShoppingCart,
+        removeItemsForDeliveryUseCase: RemoveItemsForDeliveryUseCase,
         userProfile: UserProfile
     ): CheckoutFlowViewModelFactory {
         // TODO: 20211216 - start timer when entering tunnel.
-        return CheckoutFlowViewModelFactory(shoppingCart, userProfile)
+        return CheckoutFlowViewModelFactory(removeItemsForDeliveryUseCase, userProfile)
     }
 
     @Provides
@@ -214,7 +213,6 @@ class CheckoutModule {
         recapUseCase: RecapUseCase,
         orderRecapUseCase: OrderRecapUseCase,
         resources: AndroidResources,
-        shoppingCart: ShoppingCart,
         incidentsUseCase: IncidentsUseCase
     ) = PaymentViewModelFactory(
         userProfile,
@@ -228,7 +226,6 @@ class CheckoutModule {
         recapUseCase,
         orderRecapUseCase,
         resources,
-        shoppingCart,
         incidentsUseCase
     )
 
@@ -247,7 +244,6 @@ class CheckoutModule {
         invalidateCacheAfterOrderUseCase: InvalidateCacheAfterOrderUseCase,
         luckyCartUseCase: LuckyCartUseCase,
         orderRecapUseCase: OrderRecapUseCase,
-        shoppingCart: ShoppingCart,
         userStoresManager: UserStoresManager,
         orderTotalCommandUseCase: TotalCommandUseCase,
         chooseDeliveryUseCase: ChooseDeliveryUseCase,
@@ -263,7 +259,6 @@ class CheckoutModule {
         invalidateCacheAfterOrderUseCase,
         luckyCartUseCase,
         orderRecapUseCase,
-        shoppingCart,
         userStoresManager,
         orderTotalCommandUseCase,
         chooseDeliveryUseCase,
@@ -314,22 +309,19 @@ class CheckoutModule {
         discountCodeRepository: DiscountCodeRepository,
         loyaltyRepository: LoyaltyRepository,
         userProfile: UserProfile,
-        shoppingCart: ShoppingCart
     ) = UseItmReductionsUseCase(
         checkoutInfosRepository, couponRepository,
-        discountCodeRepository, loyaltyRepository, userProfile, shoppingCart
+        discountCodeRepository, loyaltyRepository, userProfile
     )
 
     @Provides
     @CheckoutScope
     fun provideChooseDeliveryUseCase(
         checkoutInfosRepository: CheckoutInfosRepository,
-        shoppingCart: ShoppingCart,
         localPreferences: LocalPreferences,
         localStoreRepository: UserLocalStoreRepository
     ) = ChooseDeliveryUseCase(
         checkoutInfosRepository = checkoutInfosRepository,
-        shoppingCart = shoppingCart,
         localPreferences = localPreferences,
         localStoreRepository = localStoreRepository
     )
@@ -338,21 +330,19 @@ class CheckoutModule {
     @CheckoutScope
     fun provideRemoveItemsForDeliveryUseCase(
         checkoutInfosRepository: CheckoutInfosRepository,
-        shoppingCart: ShoppingCart
+        quantityUpdateUseCase: QuantityUpdateUseCase
     ) = RemoveItemsForDeliveryUseCase(
         checkoutInfosRepository = checkoutInfosRepository,
-        shoppingCart = shoppingCart
+        quantityUpdateUseCase = quantityUpdateUseCase
     )
 
     @Provides
     @CheckoutScope
     fun provideTotalCommandUseCase(
         checkoutInfosRepository: CheckoutInfosRepository,
-        shoppingCart: ShoppingCart,
         userProfile: UserProfile
     ) = TotalCommandUseCase(
         checkoutInfosRepository = checkoutInfosRepository,
-        shoppingCart = shoppingCart,
         userProfile = userProfile
     )
 
@@ -366,9 +356,9 @@ class CheckoutModule {
     @Provides
     @CheckoutScope
     fun provideGetCheckoutStockChangedUseCase(
-        shoppingCart: ShoppingCart
+        checkoutInfosRepository: CheckoutInfosRepository
     ): GetCheckoutStockChangedUseCase {
-        return GetCheckoutStockChangedUseCase(shoppingCart)
+        return GetCheckoutStockChangedUseCase(checkoutInfosRepository)
     }
 
     @Provides

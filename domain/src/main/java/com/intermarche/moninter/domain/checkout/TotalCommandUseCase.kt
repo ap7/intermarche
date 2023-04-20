@@ -2,7 +2,6 @@ package com.intermarche.moninter.domain.checkout
 
 import androidx.annotation.Keep
 import com.intermarche.moninter.domain.UserProfile
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.discount.BenefitCode
 import com.intermarche.moninter.domain.discount.PaymentBenefit
 import com.intermarche.moninter.domain.discount.Type
@@ -33,24 +32,39 @@ data class TotalCommand(
 
 class TotalCommandUseCase(
     private val checkoutInfosRepository: CheckoutInfosRepository,
-    private val shoppingCart: ShoppingCart,
     private val userProfile: UserProfile
 ) {
+    private val deliveries get() = checkoutInfosRepository.checkoutData.deliveries
     val totalCommand = checkoutInfosRepository.checkoutDataObservable.asFlow()
         .map(::computeTotalCommand)
 
-    val sellerCount get() = shoppingCart.getSellerCount()
+    val sellerCount: Int get() {
+        var count = 0
+        if (deliveries.itmDeliveryMethods != null) {
+            count++
+        }
+        deliveries.mkpDeliveries?.size?.let { count = + it }
+        return count
+    }
 
     fun getCartPrice(sellerId: String = ITM_SELLER_ID): Double {
-        return checkoutInfosRepository.checkoutData.deliveries.itmDeliveryMethods?.cart?.amount
-            ?.takeIf { sellerId == ITM_SELLER_ID } ?: shoppingCart.getCartPrice(sellerId)
+        return if (sellerId == ITM_SELLER_ID) {
+            deliveries.itmDeliveryMethods?.cart?.amount ?: 0.0
+        } else {
+            deliveries.mkpDeliveries?.firstOrNull { it.cart.seller.id == sellerId }
+                ?.cart?.amount ?: 0.0
+        }
     }
 
     fun Double?.nullIfEqualsZero(): Double? = if (this == 0.0) null else this
 
     fun getProductCount(sellerId: String): Int {
-        return checkoutInfosRepository.checkoutData.deliveries.itmDeliveryMethods?.cart?.numberItems
-            ?.takeIf { sellerId == ITM_SELLER_ID } ?: shoppingCart.getItems(sellerId = sellerId).size
+        return if (sellerId == ITM_SELLER_ID) {
+            deliveries.itmDeliveryMethods?.cart?.numberItems ?: 0
+        } else {
+            deliveries.mkpDeliveries?.firstOrNull { it.cart.seller.id == sellerId }
+                ?.cart?.numberItems ?: 0
+        }
     }
 
     @Suppress("NestedBlockDepth", "ComplexMethod", "LongMethod")

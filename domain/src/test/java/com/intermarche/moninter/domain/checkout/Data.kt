@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.utils.now
 import org.threeten.bp.LocalDate
+import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 
 object Data {
@@ -72,9 +73,9 @@ object Data {
             collectors = emptyList()
         ),
         itmDeliveryMethods = deliveryMethods,
-        mkpDeliveryMethods = mapOf(seller to listOf(pkg)),
         mkpDeliveries = null,
-        conflict = null
+        conflict = null,
+        synchronizeDateTime = ZonedDateTime.now(ZoneId.of("Europe/Paris"))
     )
 
     val filledSynchronizedItems = SynchronizedItems.FilledSynchronizedItems(

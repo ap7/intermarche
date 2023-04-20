@@ -816,13 +816,13 @@ class ShoppingCartViewModel(
     private suspend fun handleConflictsError(throwable: DeliveriesConflictFoundException) {
         throwable.deliveries.conflict?.let {
             val itmDeliveries = throwable.deliveries.itmDeliveryMethods
-            val mkpDeliveries = throwable.deliveries.mkpDeliveryMethods
+            val mkpDeliveries = throwable.deliveries.mkpDeliveries
             val deliveries = throwable.deliveries
             this.deliveries = deliveries
 
             when {
                 it.isCommonError -> {
-                    if (itmDeliveries != null || mkpDeliveries?.keys?.isNotEmpty() == true) {
+                    if (itmDeliveries != null || mkpDeliveries?.isNotEmpty() == true) {
                         goToCheckout(deliveries)
                     } else {
                         _singleEvent.emit(SingleEvent.ToastCommonError(throwable))

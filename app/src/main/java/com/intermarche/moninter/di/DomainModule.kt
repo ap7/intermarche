@@ -501,7 +501,6 @@ class DomainModule {
         userAddressesRepository: UserAddressesRepository,
         localStoreRepository: UserLocalStoreRepository,
         geolocationRepository: GeolocationRepository,
-        shoppingCart: ShoppingCart
     ): GetDeliveriesUseCase =
         GetDeliveriesUseCase(
             deliveriesRepository,
@@ -511,7 +510,6 @@ class DomainModule {
             userAddressesRepository,
             localStoreRepository,
             geolocationRepository,
-            shoppingCart
         )
 
     @Provides

@@ -2,7 +2,6 @@ package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.auth.AuthProfile
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.coupon.CouponRepository
 import com.intermarche.moninter.domain.coupon.StoreCoupons
 import com.intermarche.moninter.domain.discount.BenefitCode
@@ -14,6 +13,7 @@ import com.intermarche.moninter.domain.utils.capture
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.utils.any
+import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import org.junit.Assert.assertEquals
@@ -23,7 +23,6 @@ import org.junit.runner.RunWith
 import org.mockito.ArgumentCaptor
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
-import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
@@ -44,23 +43,16 @@ class UseItmReductionsUseCaseTest {
     @Mock
     lateinit var userProfile: UserProfile
 
-    @Mock
-    lateinit var shoppingCart: ShoppingCart
-
     val checkoutDataBehavior = BehaviorSubject.create<CheckoutData>()
 
     lateinit var useCase: UseItmReductionsUseCase
 
-    val itmCartPrice = 20.0
-
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
-        checkoutDataBehavior.onNext(Data.checkoutData.copy())
+        checkoutDataBehavior.onNext(checkoutDataFixtures)
         given(checkoutInfosRepository.checkoutDataObservable).willReturn(checkoutDataBehavior)
         given(checkoutInfosRepository.checkoutData).willReturn(checkoutDataBehavior.value)
-
-        given(shoppingCart.totalPriceItm).willReturn(itmCartPrice)
 
         useCase = UseItmReductionsUseCase(
             checkoutInfosRepository,
@@ -68,7 +60,6 @@ class UseItmReductionsUseCaseTest {
             discountCodeRepository,
             loyaltyRepository,
             userProfile,
-            shoppingCart
         )
     }
 
@@ -95,7 +86,7 @@ class UseItmReductionsUseCaseTest {
     @Test
     fun should_set_discount_update_data() {
         // Given
-        val discount = mock(BenefitCode.DiscountBenefit::class.java)
+        val discount = mock<BenefitCode.DiscountBenefit>()
 
         given(discount.code).willReturn("test")
         given(discount.isImmediate).willReturn(true)
@@ -116,7 +107,7 @@ class UseItmReductionsUseCaseTest {
     @Test
     fun should_set_discount_emit_value_if_immediate_discount() {
         // Given
-        val discount = mock(BenefitCode.DiscountBenefit::class.java)
+        val discount = mock<BenefitCode.DiscountBenefit>()
 
         given(discount.code).willReturn("test")
         given(discount.isImmediate).willReturn(true)
@@ -127,7 +118,7 @@ class UseItmReductionsUseCaseTest {
         // When
         val maxVoucherAmount = useCase.maxVoucherAmount.test()
         useCase.setDiscount(discount)
-        checkoutDataBehavior.onNext(Data.checkoutData.copy(usedDiscount = discount))
+        checkoutDataBehavior.onNext(checkoutDataFixtures.copy(usedDiscount = discount))
 
         // Then
         val arg: ArgumentCaptor<CheckoutData> = ArgumentCaptor.forClass(CheckoutData::class.java)
@@ -141,7 +132,7 @@ class UseItmReductionsUseCaseTest {
     @Test
     fun should_set_discount_emit_value_if_immediate_percent_discount() {
         // Given
-        val discount = mock(BenefitCode.DiscountBenefit::class.java)
+        val discount = mock<BenefitCode.DiscountBenefit>()
 
         given(discount.code).willReturn("test")
         given(discount.isImmediate).willReturn(true)
@@ -152,7 +143,7 @@ class UseItmReductionsUseCaseTest {
         // When
         val maxVoucherAmount = useCase.maxVoucherAmount.test()
         useCase.setDiscount(discount)
-        checkoutDataBehavior.onNext(Data.checkoutData.copy(usedDiscount = discount))
+        checkoutDataBehavior.onNext(checkoutDataFixtures.copy(usedDiscount = discount))
 
         // Then
         val arg: ArgumentCaptor<CheckoutData> = ArgumentCaptor.forClass(CheckoutData::class.java)
@@ -166,7 +157,7 @@ class UseItmReductionsUseCaseTest {
     @Test
     fun should_set_discount_not_emit_value_if_discount_not_immediate() {
         // Given
-        val discount = mock(BenefitCode.DiscountBenefit::class.java)
+        val discount = mock<BenefitCode.DiscountBenefit>()
 
         given(discount.isImmediate).willReturn(false)
 
@@ -181,7 +172,7 @@ class UseItmReductionsUseCaseTest {
     @Test(expected = UseItmReductionsUseCase.PaymentTotalMustBePositiveException::class)
     fun should_set_discount_throw_total_must_be_positiv() {
         // Given
-        val discount = mock(BenefitCode.DiscountBenefit::class.java)
+        val discount = mock<BenefitCode.DiscountBenefit>()
 
         given(discount.isImmediate).willReturn(true)
         given(discount.type).willReturn(Type.AMOUNT)

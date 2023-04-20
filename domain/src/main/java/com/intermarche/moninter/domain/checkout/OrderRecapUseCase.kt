@@ -8,24 +8,16 @@ class OrderRecapUseCase(val checkoutInfosRepository: CheckoutInfosRepository) {
 
     fun getItmOrderId(): String? = orderRecap?.orders?.firstOrNull { it.seller.id == ITM_SELLER_ID }?.id
 
-    var cartItems: List<Item>?
-        get() {
-            return checkoutInfosRepository.checkoutData.cartItems
-        }
-        set(value) {
-            checkoutInfosRepository.checkoutData.cartItems = value
-        }
-
     val hasEarnedStickers: Boolean get() = orderRecap?.valuations?.collectors?.isNotEmpty() == true
 
     fun getItmSellerItems(): List<Item> {
-        return cartItems?.filter { it.seller?.id == ITM_SELLER_ID }
+        return checkoutInfosRepository.checkoutData.deliveries.itmDeliveryMethods?.cart?.items
             ?: emptyList()
     }
 
     fun getMkpSellerItems(sellerId: String? = null): List<Item> {
-        return cartItems?.filter { it.seller?.id == sellerId }
-            ?: emptyList()
+        return checkoutInfosRepository.checkoutData.deliveries.mkpDeliveries
+            ?.first { it.cart.seller.id == sellerId }?.cart?.items ?: emptyList()
     }
 
     val hasMkpOrder: Boolean

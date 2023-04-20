@@ -12,7 +12,6 @@ import com.intermarche.moninter.domain.ApiException
 import com.intermarche.moninter.domain.UnavailableServiceException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.address.BillingAddress
-import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems
@@ -94,7 +93,6 @@ class PaymentViewModel(
     private val chooseDeliveryUseCase: ChooseDeliveryUseCase,
     private val recapUseCase: RecapUseCase,
     val orderRecapUseCase: OrderRecapUseCase,
-    private val shoppingCart: ShoppingCart,
     private val incidentsUseCase: IncidentsUseCase,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel(), LifecycleObserver {
@@ -607,7 +605,6 @@ class PaymentViewModel(
                 )
             )
         }
-        orderRecapUseCase.cartItems = shoppingCart.getItems(ALL).toList()
         refreshData()
     }
 
@@ -631,7 +628,7 @@ class PaymentViewModel(
                     val message = when {
                         it.statusIncidents != LIVE -> R.string.incidents_pel_end
 
-                        shoppingCart.countUniqueMkp != 0 ||
+                        chooseDeliveryUseCase.hasMkpDeliveries ||
                             paymentMethodUseCase.paymentTypes == listOf(ONLINE) ->
                             R.string.incidents_pel_with_payment_online_only
 
@@ -880,7 +877,6 @@ class PaymentViewModelFactory(
     private val recapUseCase: RecapUseCase,
     private val orderRecapUseCase: OrderRecapUseCase,
     private val resources: AndroidResources,
-    private val shoppingCart: ShoppingCart,
     private val incidentsUseCase: IncidentsUseCase
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>) = PaymentViewModel(
@@ -895,7 +891,6 @@ class PaymentViewModelFactory(
         chooseDeliveryUseCase = chooseDeliveryUseCase,
         recapUseCase = recapUseCase,
         orderRecapUseCase = orderRecapUseCase,
-        shoppingCart = shoppingCart,
         incidentsUseCase = incidentsUseCase
     ) as T
 }

@@ -17,7 +17,6 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.advertisement.LuckyCartGameAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
-import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartSeller
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
 import com.intermarche.moninter.domain.checkout.ChooseDeliveryUseCase
@@ -66,7 +65,6 @@ class OrderRecapViewModel(
     private val invalidateCacheAfterOrderUseCase: InvalidateCacheAfterOrderUseCase,
     private val luckyCartUseCase: LuckyCartUseCase,
     val orderRecapUseCase: OrderRecapUseCase,
-    val shoppingCart: ShoppingCart,
     val userStoresManager: UserStoresManager,
     val orderTotalCommandUseCase: TotalCommandUseCase,
     val chooseDeliveryUseCase: ChooseDeliveryUseCase,
@@ -280,7 +278,6 @@ class OrderRecapViewModelFactory(
     val invalidateCacheAfterOrderUseCase: InvalidateCacheAfterOrderUseCase,
     val luckyCartUseCase: LuckyCartUseCase,
     val orderRecapUseCase: OrderRecapUseCase,
-    val shoppingCart: ShoppingCart,
     val userStoresManager: UserStoresManager,
     val orderTotalCommandUseCase: TotalCommandUseCase,
     val chooseDeliveryUseCase: ChooseDeliveryUseCase,
@@ -298,7 +295,6 @@ class OrderRecapViewModelFactory(
             invalidateCacheAfterOrderUseCase,
             luckyCartUseCase,
             orderRecapUseCase,
-            shoppingCart,
             userStoresManager,
             orderTotalCommandUseCase,
             chooseDeliveryUseCase,

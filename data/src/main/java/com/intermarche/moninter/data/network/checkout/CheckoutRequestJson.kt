@@ -18,6 +18,7 @@ import com.intermarche.moninter.data.network.product.ProductJson.BenefitJson
 import com.intermarche.moninter.domain.cart.CartSnapshot
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
+import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.SnapshotItem
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SynchronizedItems.CartType
@@ -31,6 +32,7 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.domain.utils.buildGson
+import com.intermarche.moninter.utils.now
 import org.threeten.bp.ZonedDateTime
 
 @Keep
@@ -174,6 +176,62 @@ private fun ShoppingCartJson.CartJson.toCheckoutCartJson(): CartJson = CartJson(
     seller = seller
 )
 
+fun CheckoutData.toCheckoutRequest(
+    storeId: String,
+    customerInfo: CustomerInfo? = null,
+): CheckoutRequestJson {
+    val carts = mutableListOf<CartJson>()
+
+    deliveries.itmDeliveryMethods?.let {
+        carts.add(
+            it.cart.toCartJson(
+                delivery = createItmDeliveryModel(this)
+            )
+        )
+    }
+
+    deliveries.mkpDeliveries?.forEach {
+        carts.add(
+            it.cart.toCartJson(
+                delivery = createMkpDeliveryModel(it.cart.seller.id, this)
+            )
+        )
+    }
+
+    return CheckoutRequestJson(
+        lastSynchronizedDate = deliveries.synchronizeDateTime,
+        amount = deliveries.amount,
+        numberItems = deliveries.itemsCount,
+        storeId = storeId,
+        carts = carts,
+        customerInfosJson = customerInfo?.toJson(),
+        paymentType = paymentType?.toJson()
+    )
+}
+
+private fun SynchronizedItems.Cart.toCartJson(delivery: CartJson.RequestDeliveryJson?): CartJson {
+    return CartJson(
+        cartType = cartType,
+        numberItems = numberItems,
+        amount = amount,
+        seller = CartSellerJson(seller.id, seller.name ?: ""),
+        products = items.map { it.toInfoProductRequestJson() },
+        delivery = delivery,
+        acceptSubstitution = acceptsSubstitution
+    )
+}
+
+private fun ShoppingCart.Item.toInfoProductRequestJson() = CartJson.ItemJson(
+    itemId = product.itemId,
+    itemParentId = product.itemParentId,
+    quantity = quantityIncrementCount,
+    itemInfo = toItemInfoJson(product.benefitsJson),
+    amount = price,
+    acceptSubstitution = acceptsSubstitution,
+    comment = comment,
+    modificationDate = modificationDate ?: now()
+)
+
 private fun ItemJson.toCheckoutItem() = CartJson.ItemJson(
     itemId = product.itemId,
     itemParentId = product.itemParentId,
@@ -263,7 +321,7 @@ private fun toItemInfoJson(benefitsJson: String?): ItemInfoJson {
     } ?: ItemInfoJson(emptyList())
 }
 
-private fun createMkpDeliveryModel(sellerId: String, checkoutData: CheckoutData): MkpDeliveryJson? {
+private fun createMkpDeliveryModel(sellerId: String, checkoutData: CheckoutData): MkpDeliveryJson {
     return MkpDeliveryJson(
         catalog = CatalogType.MKP,
         packages = checkoutData.getPickedPackages(sellerId)?.flatMap {

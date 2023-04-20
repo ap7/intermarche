@@ -4,7 +4,6 @@ import com.google.gson.Gson
 import com.intermarche.moninter.data.network.executeSafeApiCall
 import com.intermarche.moninter.domain.DataFormatException
 import com.intermarche.moninter.domain.account.Account.Country
-import com.intermarche.moninter.domain.cart.CartSnapshot
 import com.intermarche.moninter.domain.checkout.CheckoutData
 import com.intermarche.moninter.domain.checkout.CustomerInfo
 import com.intermarche.moninter.domain.checkout.ErrorMapper
@@ -26,19 +25,13 @@ class OrderRepositoryImpl(
     override suspend fun offlineOrder(
         customerInfo: CustomerInfo,
         checkoutData: CheckoutData,
-        cartSnapshot: CartSnapshot,
         storeId: String,
         isExceptionalFallback: Boolean?
     ): Result<OrderResponse> = withContext(backgroundDispatcher) {
         executeSafeApiCall {
             checkoutTunnelApi.offlineOrder(
                 customerId = customerInfo.id,
-                request = cartSnapshot.toJson(
-                    storeId,
-                    gson,
-                    customerInfo,
-                    checkoutData
-                ),
+                request = checkoutData.toCheckoutRequest(storeId, customerInfo),
                 isFallback = isExceptionalFallback == false,
                 isExceptionalFallback = isExceptionalFallback == true
             )
@@ -49,14 +42,13 @@ class OrderRepositoryImpl(
     override suspend fun onlineOrder(
         customerInfo: CustomerInfo,
         checkoutData: CheckoutData,
-        cartSnapshot: CartSnapshot,
         storeId: String,
         isRetry: Boolean
     ): Result<String> = withContext(backgroundDispatcher) {
         executeSafeApiCall {
             checkoutTunnelApi.onlineOrder(
                 customerInfo.id,
-                cartSnapshot.toJson(storeId, gson, customerInfo, checkoutData),
+                checkoutData.toCheckoutRequest(storeId, customerInfo),
                 isRetry
             )
         }.mapCatching { orderJson ->

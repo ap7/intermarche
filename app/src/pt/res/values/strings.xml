@@ -1169,6 +1169,8 @@
     <string name="signup_resend_activation_mail_success_message">Aceda à sua caixa de entrada e clique na ligação “Ativar a minha conta” (válida durante 7 dias).</string>
     <string name="signup_email_error_dialog_inactive_account_message">Introduza outro endereço ou ative a conta clicando na ligação recebida no e-mail de confirmação.</string>
     <string name="signup_email_error_dialog_inactive_account_title">Este endereço de e-mail já se encontra associado a uma conta.</string>
+    <string name="signup_email_error_dialog_already_linked_with_social_account_message">T_Cette adresse e-mail est associée à un compte Google ou Apple.</string>
+    <string name="signup_email_error_dialog_already_linked_with_social_account_description">T_Utilisez-le pour vous connecter.</string>
     <string name="signup_email_error_dialog_unkown_title">@string/error_ws</string>
     <string name="signup_email_title">Criar a minha conta</string>
     <string name="signup_error_address">38 carateres no máximo (letras e algarismos)</string>

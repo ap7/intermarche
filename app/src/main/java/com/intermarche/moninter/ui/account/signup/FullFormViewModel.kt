@@ -9,6 +9,7 @@ import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
+import com.intermarche.moninter.domain.account.EmailAlreadyUsedWithSocialAccountException
 import com.intermarche.moninter.domain.account.EmailDomainNotAcceptedException
 import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.account.isMobilePhone
@@ -133,6 +134,9 @@ abstract class FullFormViewModel(
                     }
                     InvalidEmailException.ERROR_CODE -> {
                         InvalidEmailException()
+                    }
+                    EmailAlreadyUsedWithSocialAccountException.ERROR_CODE -> {
+                        EmailAlreadyUsedWithSocialAccountException()
                     }
                     NOT_ACTIVE_ACCOUNT_ERROR_CODE, USER_NOT_ACTIVATED_ERROR_CODE -> {
                         InactiveAccountException()

@@ -56,6 +56,12 @@ class EmailDomainNotAcceptedException : Exception() {
     }
 }
 
+class EmailAlreadyUsedWithSocialAccountException : Exception() {
+    companion object {
+        const val ERROR_CODE = "EMAIL_ALREADY_USED_FOR_INCOMPLETE_ACCOUNT"
+    }
+}
+
 class InvalidCardException : Exception() {
     companion object {
         const val ERROR_CARD_ALREADY_USED_CODE = "LOYALTY_CARD_ALREADY_ASSOCIATED"

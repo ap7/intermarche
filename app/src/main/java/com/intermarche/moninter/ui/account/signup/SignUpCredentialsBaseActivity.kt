@@ -21,6 +21,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SignupEmailActivityBinding
+import com.intermarche.moninter.domain.account.EmailAlreadyUsedWithSocialAccountException
 import com.intermarche.moninter.domain.account.EmailDomainNotAcceptedException
 import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.store.Store
@@ -281,6 +282,7 @@ abstract class SignUpCredentialsBaseActivity :
         }
     }
 
+    @Suppress("LongMethod")
     private fun handleError(t: Throwable) {
         when (t) {
             is EmailAlreadyExistException -> {
@@ -304,6 +306,22 @@ abstract class SignUpCredentialsBaseActivity :
             }
             is EmailDomainNotAcceptedException -> {
                 emailInputLayout.error = getString(R.string.signup_email_domain_not_accepted)
+            }
+            is EmailAlreadyUsedWithSocialAccountException -> {
+                alertDialog = showAlertDialog {
+                    setTitle(
+                        R.string.signup_email_error_dialog_already_linked_with_social_account_title
+                    )
+                    setMessage(
+                        R.string
+                            .signup_email_error_dialog_already_linked_with_social_account_message
+                    )
+                    setPositiveButton(
+                        R.string.understood
+                    ) { dialog, _ ->
+                        dialog.dismiss()
+                    }
+                }
             }
             is InactiveAccountException -> {
                 alertDialog = showAlertDialog {

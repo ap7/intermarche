@@ -359,8 +359,6 @@ class FreeShippingConditionUseCaseTest {
         )
         given(shoppingCart.totalPriceItm).willReturn(7.0)
 
-        given(remoteParamsRepository.getCartFreeDeliveryThresholdDiff()).willReturn(45.0)
-
         // When
         val res = useCase.getThresholdForFreeShipping(deliveryMethod)
 
@@ -403,41 +401,5 @@ class FreeShippingConditionUseCaseTest {
 
         // Then
         assertNull(res)
-    }
-
-    @Test
-    fun should_flags_false_when_far_from_threshold() = runTest {
-        val deliveryMethod: DeliveryMethod = mock()
-
-        // Given
-        given(storesManager.observeStoreStatus()).willReturn(
-            Observable.just(
-                StorePresent(Data.store)
-            )
-        )
-        given(storeRepository.getNextTimeSlot(eq(Data.store.id))).willReturn(
-            Result.success(
-                listOf(
-                    Data.timeSlot.copy(
-                        accessMode = Store.AccessMode.SHIPPING,
-                        freeDeliveryThresholdAmount = 50.0
-                    )
-                )
-            )
-        )
-        given(shoppingCart.totalPriceItm).willReturn(7.0)
-
-        given(remoteParamsRepository.getCartFreeDeliveryThresholdDiff()).willReturn(5.0)
-
-        // When
-        val res = useCase.getThresholdForFreeShipping(deliveryMethod)
-
-        // Then
-        assertNotNull(res)
-        res?.let {
-            assertEquals(50.0, res.threshold, 0.01)
-            assertFalse(res.isAboveThreshold)
-            assertFalse(res.showRemainingAmount)
-        }
     }
 }

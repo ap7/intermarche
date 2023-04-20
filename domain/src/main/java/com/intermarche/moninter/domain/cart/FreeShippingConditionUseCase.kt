@@ -68,13 +68,11 @@ class FreeShippingConditionUseCase(
         return getNextLADTimeSlot()?.let { nextTimeSlot ->
             nextTimeSlot.freeDeliveryThresholdAmount?.let { threshold ->
                 val diff = threshold - shoppingCart.totalPriceItm
-                val maxDiff = remoteParamsRepository.getCartFreeDeliveryThresholdDiff()
-                    ?: REMAINING_AMOUNT_MAX_DIFF
 
                 ThresholdForFreeShipping(
                     threshold = threshold,
                     isFristDeliveryOffered = nextTimeSlot.firstOrderFreeDelivery,
-                    showRemainingAmount = (diff > 0.0 && diff <= maxDiff),
+                    showRemainingAmount = (diff > 0.0),
                     isAboveThreshold = diff <= 0.0
                 )
             }

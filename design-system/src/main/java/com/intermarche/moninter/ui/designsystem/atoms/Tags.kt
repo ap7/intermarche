@@ -15,6 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -239,8 +240,11 @@ private fun Tag(
     modifier: Modifier = Modifier,
     hasMoreInfos: Boolean = false,
 ) {
-    val tagModifier = modifier
-        .background(color = backgroundColor, RoundedCornerShape(percent = 50))
+    val shape = RoundedCornerShape(percent = 50)
+    val tagModifier = Modifier
+        .background(color = backgroundColor, shape = shape)
+        .clip(shape = shape)
+        .then(modifier)
         .padding(vertical = 4.dp)
 
     if (hasMoreInfos) {

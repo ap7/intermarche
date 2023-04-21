@@ -980,25 +980,29 @@ abstract class BaseActivity(
         } ?: false
     }
 
+    private val signOutLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) {
+        when (it.resultCode) {
+            RESULT_OK -> {
+                tagManager.sendSignInSuccess()
+                intent?.let {
+                    goTo(intent)
+                }
+            }
+            RESULT_CANCELED -> {
+                displaySnackbar(
+                    messageRes = R.string.signin_email_error_dialog_unknown_msg,
+                    duration = Snackbar.LENGTH_LONG
+                )
+            }
+            else -> Unit
+        }
+    }
+
     fun requestAuthentication(intent: Intent? = null) {
         if (FeatureFlippingConfig.isSocialLoginGoogleEnabled()) {
-            registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-                when (it.resultCode) {
-                    RESULT_OK -> {
-                        tagManager.sendSignInSuccess()
-                        intent?.let {
-                            goTo(intent)
-                        }
-                    }
-                    RESULT_CANCELED -> {
-                        displaySnackbar(
-                            messageRes = R.string.signin_email_error_dialog_unknown_msg,
-                            duration = Snackbar.LENGTH_LONG
-                        )
-                    }
-                    else -> Unit
-                }
-            }.launch(
+            signOutLauncher.launch(
                 OfflineScreenActivity.createIntent(this)
             )
         } else goTo(AuthenticationActivity.createIntent(this, intent))

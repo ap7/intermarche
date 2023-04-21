@@ -2109,6 +2109,10 @@ class TagManager(
         }
     }
 
+    fun tagLoyaltyChoiceInAccountCreation(status: String) {
+        tagEvent(INTERACTION_CREATE_ACCOUNT_LOYALTY_STATUS, status)
+    }
+
     companion object PDMData {
         const val PDM_FILE_NAME = "tag.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
@@ -2323,6 +2327,10 @@ class TagManager(
         private const val INTERACTION_SIGN_UP_WITH_PROVIDER = "interaction_sign_up_with_provider"
         private const val INTERACTION_CREATE_ACCOUNT =
             "interaction_account_creation_identity_create"
+
+        // loyalty in account creation
+        private const val INTERACTION_CREATE_ACCOUNT_LOYALTY_STATUS =
+            "interaction_create_account_loyalty_status"
     }
 
     private enum class StoreLocDisplayModes(val value: String) {

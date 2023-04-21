@@ -81,7 +81,8 @@ class SignUpViewModelTest {
             onlinePreferences = mock(),
             cartsSyncerUseCase = mock(),
             backgroundDispatcher = testDispatcher,
-            createLoyaltyCardUseCase = createLoyaltyCardUseCase
+            createLoyaltyCardUseCase = createLoyaltyCardUseCase,
+            tagManager = mock()
         )
         viewModel.form.email = email
         BDDMockito.given(

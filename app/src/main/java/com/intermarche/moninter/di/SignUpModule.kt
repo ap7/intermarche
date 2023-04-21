@@ -63,7 +63,8 @@ class SignUpModule {
             updateSocialAccountUseCase,
             onlinePreferences,
             createLoyaltyCardUseCase = loyaltyCardUseCase,
-            cartsSyncerUseCase = cartsSyncerUseCase
+            cartsSyncerUseCase = cartsSyncerUseCase,
+            tagManager = tagManager
         )
     }
 

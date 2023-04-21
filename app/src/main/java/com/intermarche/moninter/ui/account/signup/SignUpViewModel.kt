@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.account.signup
 import androidx.annotation.Keep
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountService
@@ -39,6 +40,7 @@ class SignUpViewModel(
     private val onlinePreferences: OnlinePreferences,
     private val cartsSyncerUseCase: CartsSyncerUseCase,
     private val createLoyaltyCardUseCase: CreateLoyaltyCardUseCase,
+    private val tagManager: TagManager,
     backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : FullFormViewModel(form, backgroundDispatcher),
     LoyaltyCardChoicesDelegate by LoyaltyCardChoicesDelegateImpl() {
@@ -118,10 +120,18 @@ class SignUpViewModel(
     }
 
     override fun sendRequest() {
+        tagSelectedLoyaltyChoice()
         if (isSocialAccountCompletion) {
             submitSocialAccountCreation()
         } else {
             submitAccountCreation()
+        }
+    }
+
+    private fun tagSelectedLoyaltyChoice() {
+        val choice = getSelectedChoice()
+        choice?.let {
+            tagManager.tagLoyaltyChoiceInAccountCreation(it.choiceTag)
         }
     }
 

@@ -143,6 +143,7 @@ class DeliveryModeInfosCardBuilder(
         )
     }
 
+    @Suppress("LongMethod")
     private fun addDeliveryCostPricing(
         state: DeliveryModeInfosUiState,
         pricing: List<DeliveryPricingDelegate.PriceByCartSize>,
@@ -164,8 +165,10 @@ class DeliveryModeInfosCardBuilder(
                         amount = PricingDetailRowUiState.buildOfferableAmount(onePricing.price),
                         amountColor = PricingDetailRowUiState.computeOfferableAmountColor(onePricing.price),
                         priceConditions = onePricing.hasDeliveryCostsConditions
-                    )
-                )
+                    ),
+                ),
+                deliveryCostsConditions = onePricing.hasDeliveryCostsConditions,
+                deliveryOfferedPdvOnly = onePricing.isFirstDeliveryOffered
             )
         } ?: state.copy(
             deliveryCost = pricing.map { rowData ->

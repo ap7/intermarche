@@ -12,7 +12,9 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsActivity
+import com.intermarche.moninter.ui.checkout.auth.AuthenticationActivity
 import com.intermarche.moninter.ui.checkout.signup.CheckoutSignUpCredentialsActivity
+import com.intermarche.moninter.ui.shared.entities.parcelable
 import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.ui.store.data.StoreType
@@ -34,7 +36,15 @@ class OfflineScreenActivity :
     companion object {
         const val LOGIN_PROVIDER_KEY = "LOGIN_PROVIDER_KEY"
         const val LOGIN_FAILURE_KEY = "LOGIN_FAILURE_KEY"
-        fun createIntent(source: Activity) = source.intentFor<OfflineScreenActivity>()
+        fun createIntent(source: Activity, intentAfterAuthentication: Intent? = null) =
+            source.intentFor<OfflineScreenActivity>().apply {
+                intentAfterAuthentication?.let {
+                    putExtra(
+                        AuthenticationActivity.INTENT_AFTER_AUTHENTICATION,
+                        intentAfterAuthentication
+                    )
+                }
+            }
     }
 
     private val storeLocLauncher = registerForActivityResult(StoreLocatorActivityResultContract()) {
@@ -89,7 +99,9 @@ class OfflineScreenActivity :
     }
 
     override fun onSignInSuccess(loginProvider: LoginProvider) {
-        setResult(
+        intent?.parcelable<Intent>(AuthenticationActivity.INTENT_AFTER_AUTHENTICATION)?.let {
+            goTo(it)
+        } ?: setResult(
             RESULT_OK,
             Intent().apply {
                 putExtra(LOGIN_PROVIDER_KEY, loginProvider)
@@ -132,10 +144,12 @@ class OfflineScreenActionDelegateImpl : OfflineScreenActionDelegate {
                 tagManager.tagInteractionSignInWithProvider(LoginProvider.ITM().trackingLabel)
                 activity.launchSignInFragment()
             }
+
             OfflineScreenActions.ConnectWithGoogle -> {
                 tagManager.tagInteractionSignInWithProvider(LoginProvider.Google().trackingLabel)
                 activity.launchSignInFragment(withGoogle = true)
             }
+
             OfflineScreenActions.CreateAccount -> {
                 if (isFromCart) {
                     activity.goTo(

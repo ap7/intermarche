@@ -1003,7 +1003,7 @@ abstract class BaseActivity(
     fun requestAuthentication(intent: Intent? = null) {
         if (FeatureFlippingConfig.isSocialLoginGoogleEnabled()) {
             signOutLauncher.launch(
-                OfflineScreenActivity.createIntent(this)
+                OfflineScreenActivity.createIntent(this, intent)
             )
         } else goTo(AuthenticationActivity.createIntent(this, intent))
     }

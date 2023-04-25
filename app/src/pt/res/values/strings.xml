@@ -1270,6 +1270,10 @@
     <string name="signup_loyalty_user_not_interested">T_Je ne suis pas interessé(e) OU je ne l’ai pas sous la main.</string>
     <string name="signup_loyalty_user_not_interested_description">T_Pas de stress : vous pourrez toujours créer ou rattacher votre carte  ultérieurement et bénéficier de tous les avantages de la fidélité.</string>
     <string name="signup_loyalty_global_warning">T_Veuillez indiquer si vous disposez d’une carte de fidélité Intermarché.</string>
+    <string name="signup_loyalty_user_card_creation_warning">T_Veuillez valider les conditions générales d’utilisation</string>
+    <string name="signup_loyalty_empty_card_number_warning">T_Veuillez renseigner les champs obligatoires</string>
+    <string name="signup_loyalty_invalid_card_number_warning">T_Le numéro de carte est invalide</string>
+    <string name="signup_loyalty_card_number_label">T_Numéro de carte de fidélité</string>
 
     <!-- Splash -->
     <string name="splash_dialog_update_ok">Abrir</string>

@@ -33,6 +33,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.SubtitleB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.molecules.ItmOutlinedTextField
+import com.intermarche.moninter.ui.shared.views.form.Field.LoyaltyCardField.MAX_CARD_NUMBER_LENGTH
 import kotlinx.coroutines.flow.StateFlow
 
 @Composable
@@ -239,9 +240,11 @@ fun LoyaltyAttachCardOptionCompose(
                 ItmOutlinedTextField(
                     value = attachCardOption.cardNumber ?: "",
                     onValueChange = {
-                        event(LoyaltySingleEvent.OnCardNumberChange(it))
+                        if (it.length <= MAX_CARD_NUMBER_LENGTH) {
+                            event(LoyaltySingleEvent.OnCardNumberChange(it))
+                        }
                     },
-                    placeholderRes = R.string.signup_loyalty_card_number_placeholder,
+                    labelRes = R.string.signup_loyalty_card_number_label,
                     trailingIcon = {
                         IconButton(
                             onClick = { event(LoyaltySingleEvent.ScanCard) },
@@ -255,7 +258,8 @@ fun LoyaltyAttachCardOptionCompose(
                             }
                         )
                     },
-                    keyboardType = KeyboardType.Number
+                    keyboardType = KeyboardType.Number,
+                    modifier = Modifier.fillMaxWidth()
                 )
                 attachCardOption.error?.let {
                     val warningText = when (it) {

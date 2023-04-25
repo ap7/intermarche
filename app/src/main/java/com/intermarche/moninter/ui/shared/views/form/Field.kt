@@ -311,6 +311,7 @@ sealed class Field<T> {
     }
 
     object LoyaltyCardField : Field<String>() {
+        const val MAX_CARD_NUMBER_LENGTH = 19
         override fun validate(value: String?, required: Boolean): Either<Boolean, Int> {
             return validateRequired(value, required) {
                 if (!Pattern.matches("\\d{19}", it)) {

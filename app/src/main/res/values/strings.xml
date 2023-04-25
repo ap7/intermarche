@@ -1392,7 +1392,7 @@
     <string name="signup_loyalty_user_card_creation_warning">Veuillez valider les conditions générales d’utilisation</string>
     <string name="signup_loyalty_empty_card_number_warning">Veuillez renseigner les champs obligatoires</string>
     <string name="signup_loyalty_invalid_card_number_warning">Le numéro de carte est invalide</string>
-    <string name="signup_loyalty_card_number_placeholder">3250 390 XXXX XXXX XXXX</string>
+    <string name="signup_loyalty_card_number_label">Numéro de carte de fidélité</string>
 
     <!-- Splash -->
     <string name="splash_dialog_update_ok">Ouvrir</string>

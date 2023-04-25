@@ -176,18 +176,29 @@ class UriToIntentMapper(
                     it.startsWith(CART_PATH, ignoreCase = true) -> Result.success(
                         ShoppingCartActivity.createIntent(activity)
                     )
-                    it.startsWith(LOYALTY_PATH, ignoreCase = true) -> manageLoyalty()
-                    it.startsWith(CHALLENGES_PATH, ignoreCase = true) -> manageChallenges()
-                    it.startsWith(GAMES_HUB_PATH, ignoreCase = true) -> manageGames()
-                    it.startsWith(FID_GAMES_PATH, true) -> manageGames(GameHubEntry.BIG_GAMES)
+                    it.startsWith(LOYALTY_PATH, ignoreCase = true) ->
+                        manageSignedInFeature(AccountAdvantagesActivity.createIntent(activity))
+                    it.startsWith(CHALLENGES_PATH, ignoreCase = true) ->
+                        manageSignedInFeature(
+                            if (FeatureFlippingConfig.isGameHubEnabled()) {
+                                GamesHubActivity.createIntent(activity, GameHubEntry.CHALLENGES)
+                            } else {
+                                AccountAdvantagesActivity.createIntent(activity, true)
+                            }
+                        )
+                    it.startsWith(GAMES_HUB_PATH, ignoreCase = true) ->
+                        manageSignedInFeature(GamesHubActivity.createIntent(activity))
+                    it.startsWith(FID_GAMES_PATH, true) ->
+                        manageSignedInFeature(
+                            GamesHubActivity.createIntent(activity, GameHubEntry.BIG_GAMES)
+                        )
                     it.startsWith(BILAN_CONSO_RECAP_PATH) -> manageBilanConso()
                     it.matches(ACCOUNT_STICKERS_PATH.toRegex()) -> Result.success(
                         StickersActivity.createIntent(activity)
                     )
 
-                    it.matches(ACCOUNT_CUSTOM_OFFERS_PATH.toRegex()) -> Result.success(
-                        CustomOffersActivity.createIntent(activity)
-                    )
+                    it.matches(ACCOUNT_CUSTOM_OFFERS_PATH.toRegex()) ->
+                        manageSignedInFeature(CustomOffersActivity.createIntent(activity))
                     it.matches(ACCOUNT_VOUCHER_PATH.toRegex()) -> Result.success(
                         AccountDiscountsActivityLegacy.createIntent(
                             activity, DiscountLegacyFragmentDisplay.Coupons
@@ -201,11 +212,20 @@ class UriToIntentMapper(
                         STORE_DETAIL_PATH, ignoreCase = true
                     ) -> storeDetailIntent()
 
-                    it.startsWith(ORDER_HISTORY_PATH, ignoreCase = true) -> ordersIntent()
+                    it.startsWith(ORDER_HISTORY_PATH, ignoreCase = true) ->
+                        manageSignedInFeature(
+                            OrdersHistoryActivity.createIntent(
+                                activity, OrdersRedirectionType.ORDERS
+                            )
+                        )
 
-                    it.startsWith(
-                        TICKETS_HISTORY_PATH, ignoreCase = true
-                    ) -> receiptsIntent()
+                    it.startsWith(TICKETS_HISTORY_PATH, ignoreCase = true) ->
+                        manageSignedInFeature(
+                            OrdersHistoryActivity.createIntent(
+                                activity,
+                                OrdersRedirectionType.RECEIPTS
+                            )
+                        )
 
                     it.matches(FAVOURITE_PATH.toRegex()) -> manageFavouritePath()
 
@@ -360,42 +380,6 @@ class UriToIntentMapper(
                     } ?: NotificationsActivity.createIntent(source = activity)
                 } else {
                     throw UserNoAuthenticated(NotificationsActivity.createIntent(source = activity))
-                }
-            }
-        }
-    }
-
-    private suspend fun manageLoyalty(): Result<Intent> {
-        return withContext(backgroundDispatcher) {
-            runSuspendCatching {
-                AccountAdvantagesActivity.createIntent(activity)
-            }
-        }
-    }
-
-    private suspend fun manageChallenges(): Result<Intent> {
-        return withContext(backgroundDispatcher) {
-            runSuspendCatching {
-                if (userSession.isSignedIn()) {
-                    if (FeatureFlippingConfig.isGameHubEnabled()) {
-                        GamesHubActivity.createIntent(activity, GameHubEntry.CHALLENGES)
-                    } else {
-                        AccountAdvantagesActivity.createIntent(activity, true)
-                    }
-                } else {
-                    AccountActivity.createIntent(activity)
-                }
-            }
-        }
-    }
-
-    private suspend fun manageGames(type: GameHubEntry? = null): Result<Intent> {
-        return withContext(backgroundDispatcher) {
-            runSuspendCatching {
-                if (userSession.isSignedIn()) {
-                    GamesHubActivity.createIntent(activity, type)
-                } else {
-                    AccountActivity.createIntent(activity)
                 }
             }
         }
@@ -632,25 +616,13 @@ class UriToIntentMapper(
         }
     }
 
-    private suspend fun ordersIntent(): Result<Intent> {
+    private suspend fun manageSignedInFeature(intent: Intent): Result<Intent> {
         return withContext(backgroundDispatcher) {
             runSuspendCatching {
                 if (userSession.isSignedIn()) {
-                    OrdersHistoryActivity.createIntent(activity, OrdersRedirectionType.ORDERS)
+                    intent
                 } else {
-                    AccountActivity.createIntent(activity, OrdersRedirectionType.ORDERS)
-                }
-            }
-        }
-    }
-
-    private suspend fun receiptsIntent(): Result<Intent> {
-        return withContext(backgroundDispatcher) {
-            runSuspendCatching {
-                if (userSession.isSignedIn()) {
-                    OrdersHistoryActivity.createIntent(activity, OrdersRedirectionType.RECEIPTS)
-                } else {
-                    AccountActivity.createIntent(activity, OrdersRedirectionType.RECEIPTS)
+                    throw UserNoAuthenticated(intent)
                 }
             }
         }

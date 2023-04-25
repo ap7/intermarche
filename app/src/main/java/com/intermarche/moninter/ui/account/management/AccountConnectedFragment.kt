@@ -188,7 +188,6 @@ class AccountConnectedFragment : BaseFragment() {
         if (isAdded) {
             initCustomTabsForLogout()
         }
-        (activity as? AccountActivity)?.redirecToOrdersIfNeeded()
         activityViewModel.actionShowLogoutTab.observe(viewLifecycleOwner) {
             context?.let { customTabsLogoutHelper.startCustomTabsForLogout(it) }
         }

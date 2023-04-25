@@ -40,7 +40,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.USABILLA_FORM_ID_SES_SURVEY
 import com.intermarche.moninter.ui.NavigableActivity
-import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.molecule.SearchUiConfig
@@ -53,7 +52,6 @@ import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.valueOf
 import com.usabilla.sdk.ubform.sdk.entity.FeedbackResult
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
@@ -74,18 +72,10 @@ class AccountActivity :
     // ================================================
 
     companion object {
-        private const val EXTRA_OPEN_ORDER_AFTER_SIGNIN = "EXTRA_OPEN_ORDER_AFTER_SIGNIN"
-
         private const val TAG_FRAGMENT_CONNECTED = "TAG_FRAGMENT_CONNECTED"
         private const val TAG_FRAGMENT_NOT_CONNECTED = "TAG_FRAGMENT_NOT_CONNECTED"
 
-        fun createIntent(
-            source: Context,
-            redirectionType: OrdersRedirectionType = OrdersRedirectionType.NONE
-        ) =
-            source.intentFor<AccountActivity>().apply {
-                putExtra(EXTRA_OPEN_ORDER_AFTER_SIGNIN, redirectionType.name)
-            }
+        fun createIntent(source: Context) = source.intentFor<AccountActivity>()
     }
 
     // ================================================
@@ -322,17 +312,6 @@ class AccountActivity :
                     TAG_FRAGMENT_NOT_CONNECTED
                 )
                 .commit()
-        }
-    }
-
-    fun redirecToOrdersIfNeeded() {
-        valueOf(
-            intent.getStringExtra(EXTRA_OPEN_ORDER_AFTER_SIGNIN),
-            OrdersRedirectionType.NONE
-        ).let { type ->
-            if (type != OrdersRedirectionType.NONE) {
-                goTo(OrdersHistoryActivity.createIntent(this, type))
-            }
         }
     }
 }

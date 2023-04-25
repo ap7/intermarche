@@ -28,8 +28,11 @@ import com.intermarche.moninter.tools.consent.Vendors
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
+import com.intermarche.moninter.ui.account.games.GameHubEntry
+import com.intermarche.moninter.ui.account.games.GamesHubActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
+import com.intermarche.moninter.ui.account.management.OrdersRedirectionType
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
@@ -64,6 +67,7 @@ import org.mockito.kotlin.willReturn
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
+@Suppress("LargeClass")
 @OptIn(ExperimentalCoroutinesApi::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 @RunWith(RobolectricTestRunner::class)
@@ -108,6 +112,11 @@ class UriToIntentMapperTest {
     private val homeLink = "${BuildConfig.APP_SCHEME}://intermarche.com/accueil"
     private val cartLink = "${BuildConfig.APP_SCHEME}://intermarche.com/panier"
     private val loyaltyLink = "${BuildConfig.APP_SCHEME}://intermarche.com/fidelite"
+    private val challengesLink = "${BuildConfig.APP_SCHEME}://intermarche.com/challenges"
+    private val gamesHubLink = "${BuildConfig.APP_SCHEME}://intermarche.com/mygames"
+    private val fidGamesLink = "${BuildConfig.APP_SCHEME}://intermarche.com/fidgames"
+    private val ordersLink = "${BuildConfig.APP_SCHEME}://intermarche.com/commandes"
+    private val receiptsLink = "${BuildConfig.APP_SCHEME}://intermarche.com/receipts"
     private val favouriteLink = "${BuildConfig.APP_SCHEME}://intermarche.com/mesproduits"
     private val accountLink = "${BuildConfig.APP_SCHEME}://intermarche.com/moncompte"
     private val storeLocatorLink = "${BuildConfig.APP_SCHEME}://intermarche.com/magasins"
@@ -258,10 +267,255 @@ class UriToIntentMapperTest {
     @Test
     fun should_dispatch_link_to_loyalty() {
         runTest {
+            given(userSession.isSignedIn()).willAnswer { true }
+
             Truth.assertThat(
                 intentMapper.dispatchData(Uri.parse(loyaltyLink))
                     .getOrNull()!!.component!!.className
             ).isEqualTo(AccountAdvantagesActivity::class.java.canonicalName)
+        }
+    }
+
+    @Test
+    fun should_dispatch_link_to_loyalty_from_account_redirection() {
+        runTest {
+            given(userSession.isSignedIn()).willAnswer { false }
+
+            val exception = intentMapper.dispatchData(Uri.parse(loyaltyLink)).exceptionOrNull()!!
+            Truth.assertThat(exception).isInstanceOf(UserNoAuthenticated::class.java)
+            Truth.assertThat((exception as UserNoAuthenticated).intent.component!!.className)
+                .isEqualTo(AccountAdvantagesActivity::class.java.canonicalName)
+        }
+    }
+
+    @Test
+    fun should_dispatch_link_to_challenges_hub() {
+        runTest {
+            given(userSession.isSignedIn()).willAnswer { true }
+            given(
+                mockPreferences.getBoolean(
+                    eq(FeatureFlippingConfig.getGameHubId()),
+                    any()
+                )
+            ).willReturn { true }
+
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(challengesLink))
+                    .getOrNull()!!.component!!.className
+            ).isEqualTo(GamesHubActivity::class.java.canonicalName)
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(challengesLink))
+                    .getOrNull()!!
+                    .getSerializableExtra(GamesHubActivity.KEY_GAMES_REDIRECTION)!!
+            ).isInstanceOf(GameHubEntry.CHALLENGES::class.java)
+        }
+    }
+
+    @Test
+    fun should_dispatch_link_to_challenges_advantages() {
+        runTest {
+            given(userSession.isSignedIn()).willAnswer { true }
+            given(
+                mockPreferences.getBoolean(
+                    eq(FeatureFlippingConfig.getGameHubId()),
+                    any()
+                )
+            ).willReturn { false }
+
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(challengesLink))
+                    .getOrNull()!!.component!!.className
+            ).isEqualTo(AccountAdvantagesActivity::class.java.canonicalName)
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(challengesLink))
+                    .getOrNull()!!
+                    .getSerializableExtra(AccountAdvantagesActivity.CHALLENGE_REDIRECTION_KEY)!!
+            ).isEqualTo(true)
+        }
+    }
+
+    @Test
+    fun should_dispatch_link_to_challenges_from_account_redirection() {
+        runTest {
+            given(userSession.isSignedIn()).willAnswer { false }
+            given(
+                mockPreferences.getBoolean(
+                    eq(FeatureFlippingConfig.getGameHubId()),
+                    any()
+                )
+            ).willReturn { true }
+
+            val exception = intentMapper.dispatchData(Uri.parse(challengesLink)).exceptionOrNull()!!
+            Truth.assertThat(exception).isInstanceOf(UserNoAuthenticated::class.java)
+            Truth.assertThat((exception as UserNoAuthenticated).intent.component!!.className)
+                .isEqualTo(GamesHubActivity::class.java.canonicalName)
+            Truth.assertThat((exception).intent.getSerializableExtra(GamesHubActivity.KEY_GAMES_REDIRECTION)!!)
+                .isEqualTo(GameHubEntry.CHALLENGES)
+        }
+    }
+
+    @Test
+    fun should_dispatch_link_to_challenges_advantages_from_account_redirection() {
+        runTest {
+            given(userSession.isSignedIn()).willAnswer { false }
+            given(
+                mockPreferences.getBoolean(
+                    eq(FeatureFlippingConfig.getGameHubId()),
+                    any()
+                )
+            ).willReturn { false }
+
+            val exception = intentMapper.dispatchData(Uri.parse(challengesLink)).exceptionOrNull()!!
+            Truth.assertThat(exception).isInstanceOf(UserNoAuthenticated::class.java)
+            Truth.assertThat((exception as UserNoAuthenticated).intent.component!!.className)
+                .isEqualTo(AccountAdvantagesActivity::class.java.canonicalName)
+            Truth.assertThat(
+                (exception).intent.getBooleanExtra(
+                    AccountAdvantagesActivity.CHALLENGE_REDIRECTION_KEY,
+                    false
+                )
+            ).isEqualTo(true)
+        }
+    }
+
+    @Test
+    fun should_dispatch_link_to_games_hub() {
+        runTest {
+            given(userSession.isSignedIn()).willAnswer { true }
+            given(
+                mockPreferences.getBoolean(
+                    eq(FeatureFlippingConfig.getGameHubId()),
+                    any()
+                )
+            ).willReturn { true }
+
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(gamesHubLink))
+                    .getOrNull()!!.component!!.className
+            ).isEqualTo(GamesHubActivity::class.java.canonicalName)
+        }
+    }
+
+    @Test
+    fun should_dispatch_link_to_games_hub_from_account_redirection() {
+        runTest {
+            given(userSession.isSignedIn()).willAnswer { false }
+            given(
+                mockPreferences.getBoolean(
+                    eq(FeatureFlippingConfig.getGameHubId()),
+                    any()
+                )
+            ).willReturn { true }
+
+            val exception = intentMapper.dispatchData(Uri.parse(gamesHubLink)).exceptionOrNull()!!
+            Truth.assertThat(exception).isInstanceOf(UserNoAuthenticated::class.java)
+            Truth.assertThat((exception as UserNoAuthenticated).intent.component!!.className)
+                .isEqualTo(GamesHubActivity::class.java.canonicalName)
+        }
+    }
+
+    @Test
+    fun should_dispatch_link_to_fid_games() {
+        runTest {
+            given(userSession.isSignedIn()).willAnswer { true }
+            given(
+                mockPreferences.getBoolean(
+                    eq(FeatureFlippingConfig.getGameHubId()),
+                    any()
+                )
+            ).willReturn { true }
+
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(fidGamesLink))
+                    .getOrNull()!!.component!!.className
+            ).isEqualTo(GamesHubActivity::class.java.canonicalName)
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(challengesLink))
+                    .getOrNull()!!
+                    .getSerializableExtra(GamesHubActivity.KEY_GAMES_REDIRECTION)!!
+            ).isInstanceOf(GameHubEntry.BIG_GAMES::class.java)
+        }
+    }
+
+    @Test
+    fun should_dispatch_link_to_fid_games_from_account_redirection() {
+        runTest {
+            given(userSession.isSignedIn()).willAnswer { false }
+            given(
+                mockPreferences.getBoolean(
+                    eq(FeatureFlippingConfig.getGameHubId()),
+                    any()
+                )
+            ).willReturn { true }
+
+            val exception = intentMapper.dispatchData(Uri.parse(fidGamesLink)).exceptionOrNull()!!
+            Truth.assertThat(exception).isInstanceOf(UserNoAuthenticated::class.java)
+            Truth.assertThat((exception as UserNoAuthenticated).intent.component!!.className)
+                .isEqualTo(GamesHubActivity::class.java.canonicalName)
+            Truth.assertThat((exception).intent.getSerializableExtra(GamesHubActivity.KEY_GAMES_REDIRECTION)!!)
+                .isEqualTo(GameHubEntry.BIG_GAMES)
+        }
+    }
+
+    @Test
+    fun should_dispatch_link_to_orders() {
+        runTest {
+            given(userSession.isSignedIn()).willAnswer { true }
+
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(ordersLink))
+                    .getOrNull()!!.component!!.className
+            ).isEqualTo(OrdersHistoryActivity::class.java.canonicalName)
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(ordersLink))
+                    .getOrNull()!!
+                    .getStringExtra(OrdersHistoryActivity.REDIRECTION_PAGE)!!
+            ).isEqualTo(OrdersRedirectionType.ORDERS.name)
+        }
+    }
+
+    @Test
+    fun should_dispatch_link_to_orders_from_account_redirection() {
+        runTest {
+            given(userSession.isSignedIn()).willAnswer { false }
+
+            val exception = intentMapper.dispatchData(Uri.parse(ordersLink)).exceptionOrNull()!!
+            Truth.assertThat(exception).isInstanceOf(UserNoAuthenticated::class.java)
+            Truth.assertThat((exception as UserNoAuthenticated).intent.component!!.className)
+                .isEqualTo(OrdersHistoryActivity::class.java.canonicalName)
+            Truth.assertThat((exception).intent.getSerializableExtra(OrdersHistoryActivity.REDIRECTION_PAGE)!!)
+                .isEqualTo(OrdersRedirectionType.ORDERS.name)
+        }
+    }
+
+    @Test
+    fun should_dispatch_link_to_receipts() {
+        runTest {
+            given(userSession.isSignedIn()).willAnswer { true }
+
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(receiptsLink))
+                    .getOrNull()!!.component!!.className
+            ).isEqualTo(OrdersHistoryActivity::class.java.canonicalName)
+            Truth.assertThat(
+                intentMapper.dispatchData(Uri.parse(receiptsLink))
+                    .getOrNull()!!
+                    .getStringExtra(OrdersHistoryActivity.REDIRECTION_PAGE)!!
+            ).isEqualTo(OrdersRedirectionType.RECEIPTS.name)
+        }
+    }
+
+    @Test
+    fun should_dispatch_link_to_receipts_from_account_redirection() {
+        runTest {
+            given(userSession.isSignedIn()).willAnswer { false }
+
+            val exception = intentMapper.dispatchData(Uri.parse(receiptsLink)).exceptionOrNull()!!
+            Truth.assertThat(exception).isInstanceOf(UserNoAuthenticated::class.java)
+            Truth.assertThat((exception as UserNoAuthenticated).intent.component!!.className)
+                .isEqualTo(OrdersHistoryActivity::class.java.canonicalName)
+            Truth.assertThat((exception).intent.getSerializableExtra(OrdersHistoryActivity.REDIRECTION_PAGE)!!)
+                .isEqualTo(OrdersRedirectionType.RECEIPTS.name)
         }
     }
 

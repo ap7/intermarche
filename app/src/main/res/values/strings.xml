@@ -1828,6 +1828,7 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="games_instant_no_card_desc">Scannez-le ou renseignez le numéro du code-barres pour tenter votre chance.</string>
     <string name="games_instant_no_card_scan">Scanner mon ticket</string>
     <string name="games_instant_no_card_input">Saisir le numéro du code-barres</string>
+    <string name="games_instant_how_to_play">Comment jouer ?</string>
 
     <string name="games_instant_no_card_input_title">Saisissez le n° du code-barres</string>
     <string name="games_instant_no_card_input_cta">Valider</string>

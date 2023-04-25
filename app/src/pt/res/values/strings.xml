@@ -1686,11 +1686,12 @@
     <string name="games_big_games_desc">T_De nombreux lots à gagner tout au long de l’année</string>
     <string name="games_play">T_Participer</string>
 
-    <string name="games_instant_barcode">T_Numéro du code-barres</string>
-    <string name="games_instant_no_card_title">T_Jouez avec votre ticket de caisse !</string>
-    <string name="games_instant_no_card_desc">T_Scannez-le ou renseignez le numéro du code-barres pour tenter votre chance.</string>
-    <string name="games_instant_no_card_scan">T_Scanner mon ticket</string>
-    <string name="games_instant_no_card_input">T_Saisir le numéro du code-barres</string>
+  <string name="games_instant_barcode">T_Numéro du code-barres</string>
+  <string name="games_instant_no_card_title">T_Jouez avec votre ticket de caisse !</string>
+  <string name="games_instant_no_card_desc">T_Scannez-le ou renseignez le numéro du code-barres pour tenter votre chance.</string>
+  <string name="games_instant_no_card_scan">T_Scanner mon ticket</string>
+  <string name="games_instant_no_card_input">T_Saisir le numéro du code-barres</string>
+  <string name="games_instant_how_to_play">T_Comment jouer ?</string>
 
     <string name="games_instant_no_card_input_title">T_Saisissez le n° du code-barres</string>
     <string name="games_instant_no_card_input_cta">T_Valider</string>

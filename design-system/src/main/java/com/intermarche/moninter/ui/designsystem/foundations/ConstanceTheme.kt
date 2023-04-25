@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -15,7 +16,8 @@ import com.intermarche.moninter.design_system.R
 
 val intermarcheFont = FontFamily(
     Font(R.font.intermarche_regular, FontWeight.Normal),
-    Font(R.font.intermarche_bold, FontWeight.Bold)
+    Font(R.font.intermarche_bold, FontWeight.Bold),
+    Font(R.font.intermarche_heavy_italic, FontWeight.Bold, FontStyle.Italic)
 )
 
 val opensansFont = FontFamily(

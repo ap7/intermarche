@@ -51,7 +51,11 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
         injector.appComponent().inject(this)
         findViewById<ComposeView>(R.id.generic_compose_view).setContent {
             MonInterTheme {
-                InstantGameCompose(viewModel.instantGameUiState.collectAsState().value, listener)
+                InstantGameCompose(
+                    viewModel.instantGameCampaign.collectAsState().value,
+                    viewModel.instantGameUiState.collectAsState().value,
+                    listener
+                )
             }
         }
         lifecycleScope.launch {

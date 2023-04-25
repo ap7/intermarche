@@ -110,6 +110,10 @@ fun Activity.openWebView(url: String, title: Int) {
     goTo(ItmWebViewActivity.createIntent(this, url, title))
 }
 
+fun Activity.webViewIntent(url: String, title: Int, overriderType: String = ""): Intent {
+    return ItmWebViewActivity.createIntent(this, url, title, overriderType)
+}
+
 fun Activity.goTo(intent: Intent, requestCode: Int) {
     startActivityForResult(intent, requestCode)
 }

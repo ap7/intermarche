@@ -9,7 +9,9 @@ import com.intermarche.moninter.domain.games.GameSession
 import com.intermarche.moninter.domain.games.GamesUseCase
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -22,6 +24,9 @@ class InstantGameViewModel(
 
     private val _instantGameUiState = MutableStateFlow(InstantGameUiState())
     val instantGameUiState: StateFlow<InstantGameUiState> = _instantGameUiState
+
+    private val _urlRedirection = MutableSharedFlow<String>()
+    val urlRedirection: SharedFlow<String> = _urlRedirection
 
     fun updateReceiptNumber(value: String) {
         viewModelScope.launch(backgroundDispatcher) {
@@ -48,7 +53,7 @@ class InstantGameViewModel(
         val playRes = useCase.playFromReceipt(sessionId)
         if (playRes.isSuccess) {
             playRes.getOrNull()?.let {
-                // Start game later with it.gameUrl
+                _urlRedirection.emit(it.gameUrl)
             }
         } else {
             singleMsgEvent.emit(R.string.error_operation_failed)

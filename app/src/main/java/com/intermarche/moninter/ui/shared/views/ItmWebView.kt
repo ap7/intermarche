@@ -15,7 +15,11 @@ import androidx.compose.ui.viewinterop.AndroidView
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
-fun ItmWebview(url: String) {
+fun ItmWebview(
+    url: String,
+    overrideUrl: String? = null,
+    actionAfterOverride: (String) -> Unit = {}
+) {
     var backEnabled by remember { mutableStateOf(false) }
     var webView: WebView? = null
 
@@ -31,6 +35,15 @@ fun ItmWebview(url: String) {
                 webViewClient = object : WebViewClient() {
                     override fun onPageStarted(view: WebView, url: String?, favicon: Bitmap?) {
                         backEnabled = view.canGoBack()
+                    }
+
+                    @Deprecated("Deprecated in Java")
+                    override fun shouldOverrideUrlLoading(view: WebView, url: String): Boolean {
+                        if (overrideUrl != null && url.startsWith(overrideUrl)) {
+                            actionAfterOverride.invoke(url)
+                            return true
+                        }
+                        return false
                     }
                 }
                 loadUrl(url)

@@ -17,12 +17,16 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity.Companion.EXTRA_BARCODE
 import com.intermarche.moninter.ui.account.loyalty.SimpleBarCodeScannerActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.shared.views.WebViewOverriderType.InstantGames.INSTANT_GAME_OVERRIDER
+import com.intermarche.moninter.ui.shared.views.WebViewOverriderType.InstantGames.INSTANT_GAME_RESULT_CODE
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.webViewIntent
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 import proguard.annotation.Keep
+import timber.log.Timber
 
 class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compose) {
 
@@ -33,6 +37,14 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
     @Inject
     lateinit var viewModelFactory: InstantGameViewModelFactory
     private val viewModel by viewModels<InstantGameViewModel> { viewModelFactory }
+
+    private val webviewResult = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result: ActivityResult ->
+        if (result.resultCode == INSTANT_GAME_RESULT_CODE) {
+            Timber.d("Next US, redirect to win / lose screen")
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -46,6 +58,15 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
             lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.msgEvent.collect {
                     displaySnackbar(it)
+                }
+            }
+        }
+        lifecycleScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.urlRedirection.collect {
+                    webviewResult.launch(
+                        webViewIntent(it, R.string.games_instant_title, INSTANT_GAME_OVERRIDER)
+                    )
                 }
             }
         }

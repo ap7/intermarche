@@ -17,6 +17,7 @@ data class Product(
     val idProduitNtf: String? = null,
     val itemId: String? = null,
     val itemParentId: String? = null,
+    val ean13: String? = null,
     val brand: String?,
     val label: String,
     val conditioning: String?,
@@ -65,7 +66,8 @@ data class Product(
     @Transient val description: String? = null,
     val tracking: Tracking? = null,
     val isSponsored: Boolean = false,
-    val sponsoredTrackingMetadata: String? = null
+    val sponsoredTrackingMetadata: String? = null,
+    val endCapProductLabel: String? = null
 ) : Parcelable, BaseScoreInnitObject(
     customProductScoreInnit = customProductScoreInnit,
     standardProductScoreInnit = standardProductScoreInnit

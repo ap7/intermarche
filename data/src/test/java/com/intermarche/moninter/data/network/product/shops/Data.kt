@@ -194,6 +194,7 @@ class Data {
             idProduit = "1111000000008",
             brand = "Paquito",
             label = "Lv hétérogène peu de coupon - 1111000000008 - Paquito",
+            ean13 = "1111000000008",
             conditioning = "Le lot",
             volume = 0,
             initialPrice = 7.4100,

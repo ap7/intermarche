@@ -45,7 +45,8 @@ fun Quantity(
             CellProductCartRendering.SLIDER,
             CellProductCartRendering.QUADRIPTIQUE_SLIDER,
             CellProductCartRendering.SCAN_HISTORY,
-            CellProductCartRendering.ALTERNATIVES_PREVIEW ->
+            CellProductCartRendering.ALTERNATIVES_PREVIEW,
+            CellProductCartRendering.END_CAPS_SUMMARY ->
                 ShelfQuantity(model = model, listener = listener, modifier = modifier)
 
             CellProductCartRendering.CART ->

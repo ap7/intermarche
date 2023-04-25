@@ -570,7 +570,15 @@ class HomeActivity :
     }
 
     private fun addToShoppingCart(product: Product, isInCart: Boolean, auctionId: String?) {
-        if (!isInCart) {
+        if (isInCart) {
+            QuantityPickerDialog.show(
+                this@HomeActivity,
+                product,
+                viewModel.shoppingCart[product.getIdProduct()]?.quantityIncrementCount,
+                offerId = null,
+                auctionId = auctionId
+            )
+        } else {
             addToShoppingCart(
                 product,
                 tagManager = tagManager,
@@ -582,14 +590,6 @@ class HomeActivity :
                 ),
                 auctionId = auctionId
             )?.show()
-        } else {
-            QuantityPickerDialog.show(
-                this@HomeActivity,
-                product,
-                viewModel.shoppingCart[product.getIdProduct()]?.quantityIncrementCount,
-                offerId = null,
-                auctionId = auctionId
-            )
         }
     }
 

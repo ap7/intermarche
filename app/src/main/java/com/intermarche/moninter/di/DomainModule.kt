@@ -85,6 +85,8 @@ import com.intermarche.moninter.domain.dmp.DmpRepository
 import com.intermarche.moninter.domain.dmp.DmpTagUseCase
 import com.intermarche.moninter.domain.dynamicui.DynamicUiRepository
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
+import com.intermarche.moninter.domain.endcap.EndCapRepository
+import com.intermarche.moninter.domain.endcap.EndCapUseCase
 import com.intermarche.moninter.domain.faq.FAQRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.memo.UserMemoCrudUseCase
@@ -1165,4 +1167,11 @@ class DomainModule {
         loyaltyRepository: LoyaltyRepository,
         onlinePreferences: OnlinePreferences
     ) = CreateLoyaltyCardUseCase(loyaltyRepository, onlinePreferences)
+
+    @Provides
+    fun provideEncapProductUseCase(
+        repo: EndCapRepository
+    ): EndCapUseCase {
+        return EndCapUseCase(repo)
+    }
 }

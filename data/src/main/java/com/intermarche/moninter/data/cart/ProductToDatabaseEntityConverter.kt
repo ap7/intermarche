@@ -39,6 +39,7 @@ private fun ProductEntity.asDomain() = Product(
     idProduit = ean13,
     idProduitNtf = idProductNtf,
     privateData = privateData,
+    ean13 = ean13,
     type = type,
     benefits = benefits.map { it.fromBenefitEntity() },
     benefitsJson = benefitsJson,

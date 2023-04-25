@@ -87,6 +87,7 @@ import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
 import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
 import com.intermarche.moninter.domain.dmp.DmpTagUseCase
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
+import com.intermarche.moninter.domain.endcap.EndCapUseCase
 import com.intermarche.moninter.domain.faq.FAQRepository
 import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.favourite.memo.UserMemoCrudUseCase
@@ -701,7 +702,8 @@ class AppModule(private val application: Application) {
         localPreferences: LocalPreferences,
         tagManager: TagManager,
         getShopUseCase: GetShopUseCase,
-        consentManager: ConsentManager
+        consentManager: ConsentManager,
+        endCapUseCase: EndCapUseCase
     ): ProductListViewModelFamilyFactory {
         return ProductListViewModelFamilyFactory(
             productSearchRepository = productSearchRepository,
@@ -717,7 +719,8 @@ class AppModule(private val application: Application) {
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,
             getShopUseCase = getShopUseCase,
-            consentManager = consentManager
+            consentManager = consentManager,
+            endCapUseCase = endCapUseCase
         )
     }
 

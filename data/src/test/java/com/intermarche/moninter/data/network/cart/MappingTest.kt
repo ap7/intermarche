@@ -193,6 +193,7 @@ class MappingTest {
                         Item(
                             product = Product(
                                 idProduit = "3410280026190",
+                                ean13 = "3410280026190",
                                 idProduitNtf = null,
                                 itemId = "itemId",
                                 itemParentId = "itemParentId",
@@ -314,6 +315,7 @@ class MappingTest {
                         Item(
                             product = Product(
                                 idProduit = "3410280026190",
+                                ean13 = "3410280026190",
                                 idProduitNtf = null,
                                 itemId = "itemId",
                                 itemParentId = "itemParentId",

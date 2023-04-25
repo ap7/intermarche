@@ -24,14 +24,14 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.rx2.asFlow
 
-class ShopProductDefaultListViewModel(
+class ProductDefaultListViewModel(
     productList: StateFlow<List<Product>?>,
     private val shoppingCart: ShoppingCart,
     private val userSession: UserSession,
-    private val appContenxt: Application,
+    private val application: Application,
     backDispatcher: CoroutineDispatcher = Dispatchers.IO
-) : AndroidViewModel(appContenxt) {
-    val shopDefaultListData: SharedFlow<ShopDefaultListData> =
+) : AndroidViewModel(application) {
+    val productListData: SharedFlow<ProductListData> =
         productList.filterNotNull().combine(
             shoppingCart.observeItems(CartType.ALL).asFlow().shareIn(
                 viewModelScope,
@@ -39,12 +39,12 @@ class ShopProductDefaultListViewModel(
                 0
             )
         ) { products: List<Product>, items: Collection<ShoppingCart.Item>? ->
-            ShopDefaultListData(
+            ProductListData(
                 list = products.map { product ->
                     product.toCellModel(
                         shoppingCart[product.getIdProduct()],
                         locale = countryLocale,
-                        AndroidResources(appContenxt)
+                        AndroidResources(application)
                     )
                 },
                 isUserSignIn = userSession.isSignedIn()
@@ -52,8 +52,8 @@ class ShopProductDefaultListViewModel(
         }.flowOn(
             backDispatcher
         ).catch {
-            ShopDefaultListData(emptyList(), userSession.isSignedIn())
+            ProductListData(emptyList(), userSession.isSignedIn())
         }.shareIn(viewModelScope, SharingStarted.Lazily, 0)
 }
 
-data class ShopDefaultListData(val list: List<CellProductModel>, val isUserSignIn: Boolean)
+data class ProductListData(val list: List<CellProductModel>, val isUserSignIn: Boolean)

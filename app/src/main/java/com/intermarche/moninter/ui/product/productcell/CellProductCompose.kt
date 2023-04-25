@@ -46,6 +46,7 @@ import com.intermarche.moninter.domain.product.details.isAvoidableScore
 import com.intermarche.moninter.ui.ImageLoadingOptions
 import com.intermarche.moninter.ui.ImageLoadingPlaceholders
 import com.intermarche.moninter.ui.LoadImage
+import com.intermarche.moninter.ui.designsystem.atoms.ItmBadge
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.TagDisabled
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
@@ -57,9 +58,11 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentLB
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.organisms.MoreMenu
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder.StringData
 import com.intermarche.moninter.ui.product.formattedScore
 import com.intermarche.moninter.ui.product.getScoreColor
 import com.intermarche.moninter.ui.product.productcell.CellProductActions.PRODUCT
+import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering.END_CAPS_SUMMARY
 import com.intermarche.moninter.ui.smartconsoDesignSystem.SmartConsoColors
 import com.intermarche.moninter.ui.utils.toComposeColor
 import com.intermarche.moninter.utils.ComposePackagePrivate
@@ -111,10 +114,17 @@ internal fun CellProduct(
                 "CellProductDecorated is not designed for Cart Items."
             )
         }
+        val clickableModifier = if (state.renderingMode == END_CAPS_SUMMARY) {
+            Modifier
+        } else {
+            Modifier.clickable {
+                listener.invoke(PRODUCT, state)
+            }
+        }
         Column(
             modifier = modifier
                 .background(ItmColors.white)
-                .clickable { listener.invoke(PRODUCT, state) }
+                .then(clickableModifier)
                 .padding(8.dp),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
@@ -137,10 +147,10 @@ internal fun CellProduct(
                         FlashSaleBloc(state.highlightBenefit, state.benefit)
                     }
                 }
-                if (state.scoreInnit != null ||
-                    state.pictos.isNotEmpty() ||
-                    state.shoppingListAllowed
-                ) {
+                val hasTopLeftBloc = state.scoreInnit != null || state.pictos.isNotEmpty()
+                val hasTopRightBloc = state.shoppingListAllowed ||
+                    !state.endCapLabel.isNullOrBlank()
+                if (hasTopRightBloc || hasTopLeftBloc) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -156,19 +166,27 @@ internal fun CellProduct(
                             }
                             PictosProductCompose(state.pictos)
                         }
-                        if (state.shoppingListAllowed && state.idProduit.isNotBlank()) {
-                            Image(
-                                painter = painterResource(id = R.drawable.ic_add_to_list),
-                                contentScale = ContentScale.Inside,
-                                contentDescription = stringResource(
-                                    R.string.product_details_add_to_list_image_content_description
-                                ),
-                                modifier = Modifier
-                                    .size(32.dp)
-                                    .clickable {
-                                        listener.invoke(CellProductActions.SHOPPING_LIST, state)
-                                    }
-                            )
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            if (!state.endCapLabel.isNullOrBlank()) {
+                                ItmBadge(labelResData = StringData(state.endCapLabel))
+                            }
+                            if (state.shoppingListAllowed && state.idProduit.isNotBlank()) {
+                                Image(
+                                    painter = painterResource(id = R.drawable.ic_add_to_list),
+                                    contentScale = ContentScale.Inside,
+                                    contentDescription = stringResource(
+                                        R.string.product_details_add_to_list_image_content_description
+                                    ),
+                                    modifier = Modifier
+                                        .size(32.dp)
+                                        .clickable {
+                                            listener.invoke(CellProductActions.SHOPPING_LIST, state)
+                                        }
+                                )
+                            }
                         }
                     }
                 }
@@ -716,7 +734,7 @@ fun CellProductUiState.shouldDisplayPrice(): Boolean {
 
 enum class CellProductCartRendering {
     NONE, SHELF, CART, ALTERNATIVES_PREVIEW, ALTERNATIVES_HISTORY, HISTORY, CUMBERSOME,
-    SCAN_HISTORY, SLIDER, QUADRIPTIQUE_SLIDER
+    SCAN_HISTORY, SLIDER, QUADRIPTIQUE_SLIDER, END_CAPS_SUMMARY
 }
 
 enum class CellProductActions {

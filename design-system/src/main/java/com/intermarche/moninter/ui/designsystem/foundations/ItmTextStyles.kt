@@ -123,4 +123,12 @@ object ItmTextStyles {
         fontWeight = FontWeight.W400,
         lineHeight = 17.7.sp
     )
+
+    internal val dsBadgeTextStyle = TextStyle(
+        fontFamily = intermarcheFont,
+        fontWeight = FontWeight.Bold,
+        fontSize = 10.sp,
+        lineHeight = 15.sp,
+        color = ItmColors.white
+    )
 }

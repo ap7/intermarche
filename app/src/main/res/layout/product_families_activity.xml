@@ -54,6 +54,11 @@
             app:layout_constraintTop_toBottomOf="@id/families_app_bar" />
 
 
+        <androidx.compose.ui.platform.ComposeView
+            android:id="@+id/end_caps_bottom_sheet"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:elevation="@dimen/value_16dp" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 </layout>
 

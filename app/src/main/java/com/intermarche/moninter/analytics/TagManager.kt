@@ -17,6 +17,7 @@ import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_CATEGORY_
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.ADS_MARRONNIERS
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.AUTO_COMPLETE
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CLASSIC
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.END_CAP
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.HISTORIC
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.POP_DISCOUNT
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.REGULAR_PRODUCTS
@@ -1190,6 +1191,7 @@ class TagManager(
                     ADD_TO_CART_FROM.RECOMMENDATION_STEP_1 -> "ecom_add_to_cart_recommandation_step_1"
                     ADD_TO_CART_FROM.HOME_SLIDER_ADD_TO_CART -> "home_slider_add_to_cart"
                     ADS_MARRONNIERS -> "ecom_add_to_cart_from_marronniers"
+                    END_CAP -> "ecom_add_to_cart_from_endcap"
                     ADD_TO_CART_FROM.LUCKY_CART -> "interaction_add_to_cart_from_luckycart"
                 },
                 extraBundle = bundleArray,
@@ -1705,6 +1707,34 @@ class TagManager(
         product: Product,
         position: Int
     ) {
+        tagEcommerceProductSelection(product, position, "ecom_select_item_from_marronniers")
+    }
+
+    fun tagEcommerceEndCapProductImpression(
+        products: List<Product>,
+        firstIndex: Int = 1,
+        shoppingCart: ShoppingCart
+    ) {
+        tagEcommerceProductListImpression(
+            products = products,
+            firstIndex = firstIndex,
+            shoppingCart = shoppingCart,
+            eventAction = EcommerceEventAction.ECOMMERCE_PRODUCT_IMPRESSION_END_CAP
+        )
+    }
+
+    fun tagEcommerceEndCapProductSelection(
+        product: Product,
+        position: Int
+    ) {
+        tagEcommerceProductSelection(product, position, "ecom_select_item_from_endcap")
+    }
+
+    private fun tagEcommerceProductSelection(
+        product: Product,
+        position: Int,
+        tagTechnicalName: String
+    ) {
         product.familyId?.toString()?.let {
             tagContext.screensVariables[PRODUCT_CATEGORY_ID_KEY] = it
         }
@@ -1716,7 +1746,7 @@ class TagManager(
             quantity = product.quantityIncrement,
         )
         tagEComEvent(
-            appellant = "ecom_select_item_from_marronniers",
+            appellant = tagTechnicalName,
             extraBundle = arrayListOf(bundle)
         )
     }
@@ -2366,6 +2396,7 @@ class TagManager(
         RECOMMENDATION_STEP_1,
         HOME_SLIDER_ADD_TO_CART,
         ADS_MARRONNIERS,
+        END_CAP,
         LUCKY_CART
     }
 

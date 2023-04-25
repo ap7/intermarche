@@ -36,9 +36,11 @@ import com.intermarche.moninter.utils.toZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
 
+@Suppress("LongMethod", "ComplexMethod")
 internal fun ProductJson.toProduct(
     scoreLevel: List<ScoreLevel> = emptyList(),
     provider: String? = null,
+    endCapTitle: String? = null,
     isRecommended: Boolean = false
 ): Product {
     // Clean Data : in json, product price is strikethroughPrice when discount is applied
@@ -69,6 +71,7 @@ internal fun ProductJson.toProduct(
         idProduit = productId ?: ean13 ?: "",
         itemId = itemId,
         itemParentId = itemParentId,
+        ean13 = ean13,
         brand = brand.nullIfEmpty(),
         label = label ?: "",
         idProduitNtf = productIdNtf,
@@ -129,7 +132,8 @@ internal fun ProductJson.toProduct(
             Tracking(type = Tracking.TrackingTypes.PREDIGGO.name, code = it)
         },
         isSponsored = sponsored ?: false,
-        sponsoredTrackingMetadata = metadataTracking
+        sponsoredTrackingMetadata = metadataTracking,
+        endCapProductLabel = endCapTitle
     )
 }
 

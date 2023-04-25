@@ -53,6 +53,7 @@ import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versionstatus.VersionStatusApi
 import com.intermarche.moninter.data.payment.PaymentApi
+import com.intermarche.moninter.data.product.endcap.EndCapApi
 import com.intermarche.moninter.data.remotedatabase.RemoteDataBaseContract
 import com.intermarche.moninter.data.retailmedia.XanderApi
 import com.intermarche.moninter.data.retailmedia.XanderCookieJar
@@ -747,5 +748,12 @@ class NetworkModule {
     @Singleton
     fun provideIncidentRemoteDataBaseContract(urlEnvConfig: UrlEnvConfig): RemoteDataBaseContract {
         return RemoteDataBaseContract(urlEnvConfig.remoteIncidentDataBaseUrl)
+    }
+
+    @Provides
+    fun provideEndCapApi(
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+    ): EndCapApi {
+        return retrofit.create(EndCapApi::class.java)
     }
 }

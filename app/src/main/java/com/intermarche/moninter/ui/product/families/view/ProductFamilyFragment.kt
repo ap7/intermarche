@@ -3,6 +3,9 @@ package com.intermarche.moninter.ui.product.families.view
 import android.os.Bundle
 import android.view.View
 import androidx.core.view.isVisible
+import androidx.lifecycle.Lifecycle.State
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
@@ -29,6 +32,7 @@ import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV2ViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatInteractionListener
 import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.EndCapViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_BANNER_POSITION
@@ -45,6 +49,8 @@ import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 import kotlin.properties.Delegates
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 @Suppress("TooManyFunctions")
@@ -87,10 +93,48 @@ class ProductFamilyFragment :
     }
     private var diptyqueViewModel: DiptyqueViewModel? = null
 
-    val compositeDisposable = CompositeDisposable()
+    private val compositeDisposable = CompositeDisposable()
 
     @Inject
     lateinit var wineProvider: WinePartnerProvider
+
+    private val endCapsProductListener: FavouriteProductsViewModel.ProductRegularListener by lazy {
+        object : FavouriteProductsViewModel.ProductRegularListener {
+
+            override fun onShoppingCartClick(
+                model: CellProductModel,
+                auctionId: String?
+            ) {
+                (this@ProductFamilyFragment).onShoppingCartClick(model, auctionId)
+            }
+
+            override fun onShoppingCartQuantityClick(
+                model: CellProductModel,
+                auctionId: String?
+            ) {
+                this@ProductFamilyFragment.onShoppingCartQuantityClick(
+                    model,
+                    auctionId
+                )
+            }
+
+            override fun onAddToFavouriteListClick(
+                product: Product
+            ) {
+                this@ProductFamilyFragment.onAddToFavouriteListClick(product)
+            }
+
+            override fun onRecommendationClick(product: Product) {
+                // NOTHING TO DO
+            }
+
+            override fun onShowDetails(
+                productItemViewModel: ProductItemViewModel
+            ) {
+                showAllEndCapProducts()
+            }
+        }
+    }
 
     /* ***************** */
     /*     Life cycle    */
@@ -114,6 +158,47 @@ class ProductFamilyFragment :
                 idCategory = shelf.id.toString()
             )
         }
+
+        viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
+            viewLifecycleOwner.repeatOnLifecycle(State.RESUMED) {
+                viewModel.endCapProductsFlow.collectLatest { products ->
+                    activityViewModel?.let { parentViewModel ->
+                        parentViewModel.updateEndCapProduct(products)
+                        products.firstOrNull()?.let { product ->
+                            handleEndCapBloc(product, parentViewModel)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private suspend fun handleEndCapBloc(
+        product: Product,
+        parentViewModel: ProductFamiliesViewModel
+    ) {
+        val endCapHolder = withContext(Dispatchers.IO) {
+            val holder = EndCapViewModel(
+                shoppingCart = parentViewModel.shoppingCart,
+                onlinePreferences = parentViewModel.onlinePreferences,
+                androidResources = AndroidResources(requireContext()),
+                tagManager = tagManager,
+                product = product,
+                productListener = endCapsProductListener,
+                showAllEndCapProducts = ::showAllEndCapProducts
+            )
+            tagManager.tagEcommerceEndCapProductImpression(
+                products = listOf(product), shoppingCart = parentViewModel.shoppingCart
+            )
+            holder
+        }
+        withContext(Dispatchers.Main) {
+            productListViewManager.updateEndCap(endCapHolder)
+        }
+    }
+
+    private fun showAllEndCapProducts() {
+        activityViewModel?.showAllEndCapProducts()
     }
 
     private fun buildRetailMediaRequest(selectedFilters: List<Query.Filter>): RetailMediaRequest {

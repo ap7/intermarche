@@ -67,7 +67,7 @@ class ProductDetailsActivity :
         fun createIntent(
             context: Context,
             product: Product,
-            from: OpenedFrom?,
+            from: OpenedFrom? = null,
             universeName: String? = null,
             shelfName: String? = null,
             familyName: String? = null,

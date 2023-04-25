@@ -8,6 +8,7 @@
         android:id="@+id/restartApplication"
         android:layout_height="wrap_content"
         android:layout_width="0dp"
+        android:layout_margin="16dp"
         android:text="@string/restart_application"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -17,7 +18,7 @@
         android:id="@+id/settings"
         android:layout_height="0dp"
         android:layout_width="0dp"
-        app:layout_constraintBottom_toBottomOf="@id/restartApplication"
+        app:layout_constraintBottom_toTopOf="@id/restartApplication"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />

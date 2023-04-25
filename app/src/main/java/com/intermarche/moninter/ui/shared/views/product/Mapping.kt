@@ -59,7 +59,7 @@ fun List<Product>.combineWithShoppingCart(
             it.toList()
         }
     return Observables.combineLatest(shoppingCartObservable, Observable.just(this))
-        .flatMap { (cart, products) ->
+        .map { (cart, products) ->
             val models = products.map { product ->
                 val item = cart.firstOrNull {
                     if (product.isMarketPlace) {
@@ -75,7 +75,7 @@ fun List<Product>.combineWithShoppingCart(
                     lotListProducts = shoppingCart.lotListProducts
                 )
             }
-            Observable.just(models)
+            models
         }
 }
 

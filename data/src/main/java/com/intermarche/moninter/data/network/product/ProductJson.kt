@@ -69,7 +69,8 @@ data class ProductJson(
     @SerializedName("tracking") val tracking: TrackingJson? = null,
     @SerializedName("metadataTracking") val metadataTracking: String? = null,
     @SerializedName("sponsored") val sponsored: Boolean? = null,
-    @SerializedName("everydayProductAtBestPrice") val isEverydayProductAtBestPrice: Boolean? = null
+    @SerializedName("everydayProductAtBestPrice") val isEverydayProductAtBestPrice: Boolean? = null,
+    @SerializedName("title") val gondolaLabel: String? = null
 ) : Parcelable {
 
     @Parcelize

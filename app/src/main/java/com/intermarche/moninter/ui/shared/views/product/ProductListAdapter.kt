@@ -15,6 +15,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.DiptyqueLayoutBinding
 import com.intermarche.moninter.databinding.DiptyqueV2LayoutBinding
+import com.intermarche.moninter.databinding.EndcapBlocLayoutBinding
 import com.intermarche.moninter.databinding.MarroniersLayoutBinding
 import com.intermarche.moninter.databinding.ProductListItemOldBinding
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
@@ -33,6 +34,7 @@ import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV1ViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV2ViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.MarronniersViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.EndCapViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.DisplayRetailMediaCompose
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DIPTYQUE_BANNER_POSITION
@@ -62,7 +64,8 @@ class ProductListAdapter(
 
     enum class ViewType {
         PRODUCT, LUCKY_CART, ALCOHOL_BANNER, DIPTYQUEV1, DISPLAY,
-        LOADER, ERROR, DIPTYQUEV2, MARRONNIERS, SEARCH_ERROR_MESSAGE
+        LOADER, ERROR, DIPTYQUEV2, MARRONNIERS, SEARCH_ERROR_MESSAGE,
+        END_CAP_PRODUCT
     }
 
     private var displayedModels: List<ItemListModels> = emptyList()
@@ -83,6 +86,8 @@ class ProductListAdapter(
     private var marronierViewModel: MarronniersViewModel? = null
     private var displayFormat: DisplayFormat? = null
     private var productNotFoundViewModel: ProductNotFoundViewModel? = null
+    private var endCapViewModel: EndCapViewModel? = null
+
     fun setLuckyCartBanner(banner: LuckyCartAd, position: Int, repeatAfter: Int = Int.MAX_VALUE) {
         bannerPosition = position - 1
         bannerRepeatAfterPosition = repeatAfter
@@ -140,6 +145,11 @@ class ProductListAdapter(
 
     fun updateMarroniersAds(marronniersViewModel: MarronniersViewModel?) {
         this.marronierViewModel = marronniersViewModel
+        regenerateListUiData()
+    }
+
+    fun updateEndCapProduct(gondolaViewModel: EndCapViewModel?) {
+        this.endCapViewModel = gondolaViewModel
         regenerateListUiData()
     }
 
@@ -326,6 +336,11 @@ class ProductListAdapter(
                     )
                 )
             }
+            ViewType.END_CAP_PRODUCT.ordinal -> {
+                GenericAutobindedViewHolder(
+                    EndcapBlocLayoutBinding.inflate(inflater, parent, false)
+                )
+            }
             else -> {
                 createErrorHolder(inflater = inflater, parent = parent)
             }
@@ -344,6 +359,7 @@ class ProductListAdapter(
             is LoaderListItem -> ViewType.LOADER.ordinal
             is ErrorListItem -> ViewType.ERROR.ordinal
             is ProductNotFoundViewModel -> ViewType.SEARCH_ERROR_MESSAGE.ordinal
+            is EndCapViewModel -> ViewType.END_CAP_PRODUCT.ordinal
             else -> -1
         }
     }
@@ -352,6 +368,7 @@ class ProductListAdapter(
         return displayedModels[position]
     }
 
+    @SuppressWarnings("ComplexMethod")
     fun updateData(
         models: List<CellProductModel>,
         containsAlcohol: Boolean = false,
@@ -403,6 +420,11 @@ class ProductListAdapter(
         productNotFoundViewModel?.let {
             updatedModels.add(0, it)
         }
+
+        endCapViewModel?.let {
+            updatedModels.add(0, it)
+        }
+
         toDisplayModels = updatedModels
         if (forceUpdate) {
             notifyDataSetChanged()

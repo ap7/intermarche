@@ -73,6 +73,7 @@ class MappingTest {
 
         val expectedProduct = data.domain.product.copy(strikethroughPrice = null)
         val expectedUnavailableProductWithoutPromo = expectedProduct.copy(
+            ean13 = "1111000000008",
             stock = 0,
             benefits = emptyList(),
             initialPrice = 3.0,

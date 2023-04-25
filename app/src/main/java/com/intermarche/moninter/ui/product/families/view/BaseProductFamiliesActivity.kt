@@ -18,10 +18,6 @@ abstract class BaseProductFamiliesActivity(val layoutId: Int) :
 
     abstract fun getCurrentFragment(): BaseListProductFragment<*>?
 
-    override fun onBackPressed() {
-        finish()
-    }
-
     abstract fun handelBack()
     /* ***************** */
     /*  Quantity Picker  */

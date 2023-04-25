@@ -18,12 +18,15 @@ import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.endcap.EndCapUseCase
 import com.intermarche.moninter.domain.product.FiltrableProductListUseCase
+import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ProductsFilters
 import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.category.MKP_UNIVERSE_ID
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
+import com.intermarche.moninter.domain.product.search.canFetchEndCapProducts
 import com.intermarche.moninter.domain.store.shop.BaseProductListRepository
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -53,6 +56,9 @@ import io.reactivex.subjects.BehaviorSubject
 import java.util.Locale
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import timber.log.Timber
@@ -74,7 +80,8 @@ open class BaseViewModelProductList(
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val getShopUseCase: GetShopUseCase,
-    private val consentManager: ConsentManager
+    private val consentManager: ConsentManager,
+    private val endCapUseCase: EndCapUseCase? = null
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
     FiltrableProductListUseCase {
     /**
@@ -100,8 +107,12 @@ open class BaseViewModelProductList(
     private val compositeDisposable by lazy { CompositeDisposable() }
     var shouldResetRecyclerPosition = false
 
+    private val _endCapProductsFlow = MutableStateFlow<List<Product>>(emptyList())
+    val endCapProductsFlow: StateFlow<List<Product>> = _endCapProductsFlow
+
     companion object {
         const val PROMOTIONS_ID = "1332"
+        private const val FIRST_TWO_EAN: Int = 2
     }
 
     override val isSortable: Boolean = true
@@ -144,22 +155,38 @@ open class BaseViewModelProductList(
                 .switchMap { pair ->
                     val query = pair.first
                     val itmOnly = pair.second
-                    storesManager.getStoreOrError().flatMap {
+                    storesManager.getStoreOrError().flatMap { store ->
                         productListRepository.getProductByQuery(
-                            it.id,
+                            store.id,
                             query = query,
                             withCache = withSearchCache.get()
-                        )
+                        ).flatMap { productList ->
+                            val isValid = query.canFetchEndCapProducts()
+                            if (isValid && endCapUseCase != null) {
+                                endCapUseCase.getEndCapProducts(
+                                    storeId = store.id,
+                                    familyId = query.categoryId as Int,
+                                    eans = productList.products.take(FIRST_TWO_EAN)
+                                        .mapNotNull { it.ean13 }
+                                ).onErrorReturn { emptyList() }
+                                    .map { products ->
+                                        _endCapProductsFlow.update { products }
+                                        productList
+                                    }
+                            } else {
+                                Single.just(productList)
+                            }
+                        }
                     }
                         .toObservable()
                         .subscribeOn(ItmSchedulers.io())
-                        .map {
+                        .map { productList ->
                             tagManager.tagProductList(
-                                it.products,
+                                productList.products,
                                 lastProductList.totalPageCount,
                                 shoppingCart
                             )
-                            onProductListUpdated(it)
+                            onProductListUpdated(productList = productList)
                         }
                         .doOnNext { productList -> lastProductList = productList }
                         .switchMap { productList ->

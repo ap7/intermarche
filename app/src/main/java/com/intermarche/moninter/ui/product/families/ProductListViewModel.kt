@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.endcap.EndCapUseCase
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
@@ -39,7 +40,8 @@ class ProductListViewModel(
     quantityUpdateUseCase: QuantityUpdateUseCase,
     backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
     getShopUseCase: GetShopUseCase,
-    consentManager: ConsentManager
+    consentManager: ConsentManager,
+    endCapUseCase: EndCapUseCase? = null
 ) : BaseViewModelProductList(
     productSearchRepository,
     shoppingCart,
@@ -56,7 +58,8 @@ class ProductListViewModel(
     quantityUpdateUseCase = quantityUpdateUseCase,
     backgroundDispatcher = backgroundDispatcher,
     getShopUseCase = getShopUseCase,
-    consentManager = consentManager
+    consentManager = consentManager,
+    endCapUseCase = endCapUseCase
 ) {
 
     override fun onProductListUpdated(productList: ProductList): ProductList {
@@ -72,7 +75,7 @@ class ProductListViewModelFamilyFactory(
     private val locale: Locale,
     private val resources: AndroidResources,
     private val exceptionReporter: ExceptionReporter,
-    private val userSession: UserSession,
+    val userSession: UserSession,
     private val tagContext: TagContext,
     private val storesManager: UserStoresManager,
     val luckyCartUseCase: LuckyCartUseCase,
@@ -80,7 +83,8 @@ class ProductListViewModelFamilyFactory(
     private val tagManager: TagManager,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val getShopUseCase: GetShopUseCase,
-    private val consentManager: ConsentManager
+    private val consentManager: ConsentManager,
+    private val endCapUseCase: EndCapUseCase
 ) : ProductListViewModelFactory {
     override fun supply(): BaseViewModelProductList {
         return ProductListViewModel(
@@ -98,7 +102,8 @@ class ProductListViewModelFamilyFactory(
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,
             getShopUseCase = getShopUseCase,
-            consentManager = consentManager
+            consentManager = consentManager,
+            endCapUseCase = endCapUseCase
         )
     }
 }

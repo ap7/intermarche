@@ -28,7 +28,6 @@ import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
-import com.intermarche.moninter.ui.store.shop.ShopDefaultProductListScreen
 import com.intermarche.moninter.ui.store.shop.ShopViewModel
 import com.intermarche.moninter.ui.store.shop.ShopViewModelFactory
 import com.intermarche.moninter.utils.goTo
@@ -48,12 +47,12 @@ class ShopProductDefaultListFragment : BaseFragment() {
     @Inject
     lateinit var shoppingCart: ShoppingCart
     private val activityViewModel by activityViewModels<ShopViewModel> { shopViewModelFactory }
-    private val shopDefaultListViewModel by viewModels<ShopProductDefaultListViewModel> {
+    private val shopDefaultListViewModel by viewModels<ProductDefaultListViewModel> {
         object : ViewModelProvider.Factory {
             override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                return ShopProductDefaultListViewModel(
+                return ProductDefaultListViewModel(
                     activityViewModel.defaultList,
-                    appContenxt = requireActivity().application,
+                    application = requireActivity().application,
                     userSession = userSession,
                     shoppingCart = shoppingCart
                 ) as T
@@ -145,10 +144,10 @@ class ShopProductDefaultListFragment : BaseFragment() {
         view.findViewById<ComposeView>(R.id.compose_view).setContent {
             MonInterTheme {
                 val listProductCell =
-                    shopDefaultListViewModel.shopDefaultListData.collectAsState(initial = null)
+                    shopDefaultListViewModel.productListData.collectAsState(initial = null)
                 val lazyListState = rememberLazyListState()
                 listProductCell.value?.list?.let { list ->
-                    ShopDefaultProductListScreen(
+                    DefaultProductListScreen(
                         list = list,
                         shoppingListAllowed = listProductCell.value?.isUserSignIn ?: false,
                         listener = cellListener,

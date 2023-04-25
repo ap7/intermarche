@@ -1960,6 +1960,7 @@
     <string name="product_cell_alternatifs_products">Produtos alternativos</string>
     <string name="product_cell_mkp_seller_prefix">Vendido por</string>
     <string name="product_cell_sponsored_label">Patrocinado</string>
+    <string name="product_list_shelves_endcap_bloc_title">T_Nos recommandations</string>
 
     <string name="product_details_delivery_free_text">Grátis a partir de %s de compra com este parceiro</string>
     <string name="product_details_section_infos">Informações</string>

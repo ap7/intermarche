@@ -2,16 +2,36 @@ package com.intermarche.moninter.ui.product.families.view
 
 import android.app.Activity
 import android.os.Bundle
+import androidx.activity.viewModels
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.platform.ComposeView
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagError
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.END_CAP
 import com.intermarche.moninter.databinding.ProductFamiliesActivityBinding
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.ui.addToShoppingCartList
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
+import com.intermarche.moninter.ui.product.families.endcaps.EndCapBottomSheetContent
+import com.intermarche.moninter.ui.product.families.endcaps.RoundModalBottomSheetCompose
+import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
+import com.intermarche.moninter.ui.recommendation.RecommendationActivity
+import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
+import com.intermarche.moninter.ui.shared.views.product.CellProductModel
+import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.FiltersFragmentListener
+import com.intermarche.moninter.ui.store.shop.defaultList.ProductDefaultListViewModel
+import com.intermarche.moninter.ui.store.shop.defaultList.ProductListData
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -19,6 +39,8 @@ import com.intermarche.moninter.utils.unsafeLazy
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 class ProductFamiliesActivity :
@@ -46,20 +68,100 @@ class ProductFamiliesActivity :
 
     @Inject
     override lateinit var viewModel: ProductFamiliesViewModel
+
+    @Inject
+    lateinit var userSession: UserSession
+
+    private val endCapProductListListener: (CellProductActions, CellProductModel) -> Unit =
+        { action, productCell ->
+            when (action) {
+                CellProductActions.PRODUCT -> {
+                    lifecycleScope.launch(Dispatchers.IO) {
+                        val product = productCell.product
+                        val index = viewModel.currentEndCapProducts.value.indexOfFirst {
+                            val key = it.itemId ?: it.idProduit
+                            key == (product.itemId ?: product.idProduit)
+                        }.takeUnless { it == -1 } ?: 0
+                        tagManager.tagEcommerceEndCapProductSelection(product, index)
+                    }
+                    goTo(
+                        ProductDetailsActivity.createIntent(
+                            context = this,
+                            product = productCell.product
+                        )
+                    )
+                }
+                CellProductActions.SHOPPING_LIST -> {
+                    addToShoppingCartList(
+                        product = productCell.product
+                    )
+                }
+                CellProductActions.ADD_CART -> {
+                    addToShoppingCart(
+                        product = productCell.product,
+                        tagManager = tagManager,
+                        from = END_CAP,
+                        action = { quantity ->
+                            viewModel.updateItemQuantity(
+                                productCell.product,
+                                quantity
+                            )
+                        }
+                    )
+                }
+                CellProductActions.ADD_CART_QUANTITY -> {
+                    showQuantityPicker(
+                        productCell.product,
+                        productCell.offerId,
+                        null
+                    )
+                }
+                CellProductActions.ALTERNATIVES -> {
+                    goTo(
+                        RecommendationActivity.createIntent(
+                            this,
+                            productCell.product,
+                            screenName = RecommendationScreenTag.SHOP
+                        )
+                    )
+                }
+                CellProductActions.DELETE -> {
+                    // Nothing to do
+                }
+                CellProductActions.COMMENT -> {
+                    // Nothing to do
+                }
+            }
+        }
+
     override fun getCurrentFragment(): BaseListProductFragment<*>? {
         return viewManager.currentFragment
+    }
+
+    // TO0DO(ANIS) create an injectable factory for this ViewModel.
+    private val endCapsListViewModel by viewModels<ProductDefaultListViewModel> {
+        object : ViewModelProvider.Factory {
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                return ProductDefaultListViewModel(
+                    productList = viewModel.currentEndCapProducts,
+                    application = application,
+                    userSession = userSession,
+                    shoppingCart = viewModel.shoppingCart
+                ) as T
+            }
+        }
     }
 
     val bindings by bind<ProductFamiliesActivityBinding>(R.id.root_families)
 
     private val viewManager by unsafeLazy {
         ProductFamiliesViewManager(
-            rootView,
-            supportFragmentManager,
-            tagManager,
-            shelf,
-            universe,
-            tagContext
+            view = rootView,
+            supportFragmentManager = supportFragmentManager,
+            tagManager = tagManager,
+            shelf = shelf,
+            universe = universe,
+            tagContext = tagContext
         )
     }
 
@@ -87,6 +189,34 @@ class ProductFamiliesActivity :
 
         viewModel.currentCategoryProductsCount.observe(this) { (categotyId, productsCount) ->
             viewManager.setTabTitle(categotyId, productsCount)
+        }
+
+        findViewById<ComposeView>(R.id.end_caps_bottom_sheet)?.let { composeView ->
+            composeView.setContent {
+                MonInterTheme {
+                    val listProductCell = endCapsListViewModel.productListData.collectAsState(
+                        initial = ProductListData(emptyList(), false)
+                    )
+                    RoundModalBottomSheetCompose(
+                        sheetOpeningState = viewModel.endcapsBottomSheetState,
+                        onContentVisible = {
+                            listProductCell.value.list.map { it.product }
+                                .takeUnless { it.isEmpty() }
+                                ?.let {
+                                    tagManager.tagEcommerceEndCapProductImpression(
+                                        products = it, shoppingCart = viewModel.shoppingCart
+                                    )
+                                }
+                        }
+                    ) {
+
+                        EndCapBottomSheetContent(
+                            data = listProductCell.value,
+                            listener = endCapProductListListener
+                        )
+                    }
+                }
+            }
         }
     }
 

@@ -1,5 +1,6 @@
-package com.intermarche.moninter.ui.store.shop
+package com.intermarche.moninter.ui.store.shop.defaultList
 
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
@@ -7,22 +8,28 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 
 @Composable
-fun ShopDefaultProductListScreen(
+fun DefaultProductListScreen(
+    modifier: Modifier = Modifier,
     list: List<CellProductModel>,
     shoppingListAllowed: Boolean,
     listener: (CellProductActions, CellProductModel) -> Unit,
     listState: LazyListState? = null
 ) {
-    LazyColumn(Modifier.fillMaxSize(), state = listState ?: rememberLazyListState()) {
-        items(list, { productCell: CellProductModel ->
-            productCell.product.let { product ->
-                product.itemId ?: product.idProduit
+    LazyColumn(
+        modifier = modifier.fillMaxSize(),
+        state = listState ?: rememberLazyListState(),
+        contentPadding = PaddingValues(bottom = 16.dp),
+    ) {
+        items(items = list, key = { productCell: CellProductModel ->
+            with(productCell.product) {
+                this.itemId ?: this.idProduit
             }
         }) { productCell ->
             CellProduct(

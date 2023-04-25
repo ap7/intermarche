@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.MarronniersViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.EndCapViewModel
 import com.intermarche.moninter.ui.widget.FilterChip
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.convertDpToPixel
@@ -83,6 +84,10 @@ class ProductListViewManager(
 
     fun updateMarroniersAds(marronniersViewModel: MarronniersViewModel?) {
         productsAdapter.updateMarroniersAds(marronniersViewModel)
+    }
+
+    fun updateEndCap(gondolaViewModel: EndCapViewModel?) {
+        productsAdapter.updateEndCapProduct(gondolaViewModel)
     }
 
     var loading = true

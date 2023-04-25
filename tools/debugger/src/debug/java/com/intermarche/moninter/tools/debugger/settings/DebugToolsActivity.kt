@@ -22,6 +22,9 @@ class DebugToolsActivity : AppCompatActivity() {
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
         findViewById<Button>(R.id.restartApplication)?.apply {
+            isClickable = true
+            isEnabled = true
+
             setOnClickListener {
                 RestartApplicationActivity.restartApplication(
                     context = context,

@@ -94,4 +94,8 @@ class MemoSearchActivity :
     override fun onDismiss() {
         getCurrentFragment()?.initDisposables()
     }
+
+    override fun onBackPressed() {
+        handelBack()
+    }
 }

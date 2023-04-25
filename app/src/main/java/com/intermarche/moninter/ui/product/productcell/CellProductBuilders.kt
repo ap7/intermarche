@@ -211,7 +211,8 @@ fun Product.toCellProductUiState(
         showProspectusMention = showProspectusMention,
         isSponsored = isSponsored,
         isSimilarProductAllowed = isAddToCartEnabled && marketPlace == null &&
-            FeatureFlippingConfig.isEmerchGlobalEnabled()
+            FeatureFlippingConfig.isEmerchGlobalEnabled(),
+        endCapLabel = endCapProductLabel
     )
 }
 

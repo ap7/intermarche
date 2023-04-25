@@ -81,7 +81,7 @@ class WelcomeActivity :
                 },
                 onLoginClick = {
                     tagManager.tagInteractionLoginOrPdvSelection(true)
-                    if (FeatureFlippingConfig.isSocialLoginGoogleEnabled()) {
+                    if (FeatureFlippingConfig.isSocialLoginWithGoogleEnabled()) {
                         offlineScreenActivityResultLauncher.launch(
                             OfflineScreenActivity.createIntent(this)
                         )

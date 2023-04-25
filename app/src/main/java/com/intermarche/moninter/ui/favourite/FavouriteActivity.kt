@@ -95,7 +95,7 @@ class FavouriteActivity :
     override fun onResume() {
         super.onResume()
         if (!favouriteViewModel.isConnected) {
-            if (FeatureFlippingConfig.isSocialLoginGoogleEnabled()) {
+            if (FeatureFlippingConfig.isSocialLoginWithGoogleEnabled()) {
                 bindings.offlineScreenCompose.apply {
                     setContent {
                         OfflineScreenCompose(onUserAction = {

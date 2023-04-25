@@ -986,9 +986,6 @@ abstract class BaseActivity(
         when (it.resultCode) {
             RESULT_OK -> {
                 tagManager.sendSignInSuccess()
-                intent?.let {
-                    goTo(intent)
-                }
             }
             RESULT_CANCELED -> {
                 displaySnackbar(
@@ -1001,7 +998,7 @@ abstract class BaseActivity(
     }
 
     fun requestAuthentication(intent: Intent? = null) {
-        if (FeatureFlippingConfig.isSocialLoginGoogleEnabled()) {
+        if (FeatureFlippingConfig.isSocialLoginWithGoogleEnabled()) {
             signOutLauncher.launch(
                 OfflineScreenActivity.createIntent(this, intent)
             )

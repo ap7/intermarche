@@ -313,7 +313,7 @@
       "isEnabled": false
     },
     {
-      "id": "social_login_google",
+      "id": "social_login_with_google",
       "name": "Social Login avec google",
       "description": "active la connexion avec google",
       "isEnabled": false

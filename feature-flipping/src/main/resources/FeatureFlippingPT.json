@@ -416,6 +416,12 @@
       "name": "affichage de la creation de carte dans la creation de compte",
       "description": "",
       "isEnabled": false
+    },
+    {
+      "id": "tech_delete_activation_mail_step",
+      "name": "suppression de l'étape d'activation d'email",
+      "description": "",
+      "isEnabled": false
     }
   ]
 }

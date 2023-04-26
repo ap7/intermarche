@@ -74,12 +74,14 @@ fun ConfirmationTemplateCompose(
             Spacer(modifier = Modifier.height(48.dp))
             template.description?.let {
                 TextContentMR(
-                    labelString = it
+                    labelString = it,
+                    textAlign = TextAlign.Center
                 )
             }
             template.annotatedDescription?.let {
                 TextContentMR(
-                    labelAnnotatedString = it
+                    labelAnnotatedString = it,
+                    textAlign = TextAlign.Center
                 )
             }
             Spacer(modifier = Modifier.height(48.dp))
@@ -113,7 +115,8 @@ fun ConfirmationTemplateCompose(
             TextContentSR(
                 labelString = template.indicationMessage,
                 color = ItmColors.grey600,
-                modifier = Modifier.align(CenterHorizontally)
+                modifier = Modifier.align(CenterHorizontally),
+                textAlign = TextAlign.Center
             )
         }
     }

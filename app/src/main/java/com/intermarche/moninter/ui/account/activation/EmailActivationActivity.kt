@@ -20,6 +20,7 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_ALREAD
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_CONFIRMATION
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_SUCCESS
 import com.intermarche.moninter.data.network.account.activation.EmailAlreadyActivatedException
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.activation.Step.AccountAlreadyActivatedErrorCase
 import com.intermarche.moninter.ui.account.activation.Step.FirstStep
@@ -78,8 +79,26 @@ class EmailActivationActivity :
     private var step by Delegates.observable<Step>(FirstStep) { _, _, newValue ->
         when (newValue) {
             is FirstStep -> {
-                val uiTemplate = UiTemplate(
-                    title = getString(
+                val uiTemplate = if (FeatureFlippingConfig.isDeleteActivationMailStepEnabled())
+                    UiTemplate(
+                        title = getString(
+                            string.confirmation_screen_creation_success_without_activation_title
+                        ),
+                        description = getString(
+                            string.confirmation_screen_creation_success_without_activation_body
+                        ),
+                        primaryButton = UiButton(
+                            title = getString(string.confirmation_screen_signup),
+                            interaction = UiConfirmationScreenInteraction.Login
+                        ),
+                        secondaryButton = UiButton(
+                            title = getString(string.confirmation_screen_go_home),
+                            interaction = UiConfirmationScreenInteraction.Home
+                        )
+                    )
+                else UiTemplate(
+                    title =
+                    getString(
                         string.confirmation_screen_creation_success_with_activation_title
                     ),
                     annotatedDescription = buildAnnotatedString {

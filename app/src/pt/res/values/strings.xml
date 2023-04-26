@@ -1700,6 +1700,14 @@
     <string name="games_instant_no_card_input_title">T_Saisissez le n° du code-barres</string>
     <string name="games_instant_no_card_input_cta">T_Valider</string>
 
+    <string name="games_instant_reward_win_title">T_C\'est gagné !</string>
+    <string name="games_instant_reward_win_desc">T_Votre bon d’achat vous sera envoyé par e-mail.</string>
+    <string name="games_instant_reward_lose_title">T_C\'est perdu !</string>
+    <string name="games_instant_reward_lose_desc">T_Vous aurez plus de chance la prochaine fois.</string>
+    <string name="games_instant_reward_no_card">T_Une autre chance de gagner à chaque passage en caisse ?</string>
+    <string name="games_instant_reward_no_card_cta">T_Créer ou associer ma carte</string>
+    <string name="games_instant_reward_no_card_play_again">T_Jouer avec un autre ticket</string>
+
     <string name="account_tickets_return">Talão de devolução</string>
     <string name="account_tickets_return_detail">A minha nota de crédito no valor de %s</string>
     <string name="account_tickets_return_paid_detail">O seu reembolso de %s</string>

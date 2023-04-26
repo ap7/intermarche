@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.games.GameSession
+import com.intermarche.moninter.domain.games.GameSessionPlay
 import com.intermarche.moninter.domain.games.GamesUseCase
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -27,6 +28,8 @@ class InstantGameViewModel(
 
     private val _urlRedirection = MutableSharedFlow<String>()
     val urlRedirection: SharedFlow<String> = _urlRedirection
+
+    private var currentSession: GameSessionPlay? = null
 
     fun updateReceiptNumber(value: String) {
         viewModelScope.launch(backgroundDispatcher) {
@@ -53,10 +56,35 @@ class InstantGameViewModel(
         val playRes = useCase.playFromReceipt(sessionId)
         if (playRes.isSuccess) {
             playRes.getOrNull()?.let {
+                currentSession = it
                 _urlRedirection.emit(it.gameUrl)
             }
         } else {
             singleMsgEvent.emit(R.string.error_operation_failed)
+        }
+    }
+
+    fun displayReward() {
+        viewModelScope.launch(backgroundDispatcher) {
+            currentSession?.let { result ->
+                _instantGameUiState.update {
+                    it.copy(
+                        type = if (result.winner == 1) InstantGameType.REWARD_WIN
+                        else InstantGameType.REWARD_LOSE
+                    )
+                }
+            }
+        }
+    }
+
+    fun resetStep() {
+        viewModelScope.launch(backgroundDispatcher) {
+            _instantGameUiState.update {
+                it.copy(
+                    type = InstantGameType.NO_CARD,
+                    receiptNumber = ""
+                )
+            }
         }
     }
 }

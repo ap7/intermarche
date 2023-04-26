@@ -1833,6 +1833,14 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="games_instant_no_card_input_title">Saisissez le n° du code-barres</string>
     <string name="games_instant_no_card_input_cta">Valider</string>
 
+    <string name="games_instant_reward_win_title">C\'est gagné !</string>
+    <string name="games_instant_reward_win_desc">Votre bon d’achat vous sera envoyé par e-mail.</string>
+    <string name="games_instant_reward_lose_title">C\'est perdu !</string>
+    <string name="games_instant_reward_lose_desc">Vous aurez plus de chance la prochaine fois.</string>
+    <string name="games_instant_reward_no_card">Une autre chance de gagner à chaque passage en caisse ?</string>
+    <string name="games_instant_reward_no_card_cta">Créer ou associer ma carte</string>
+    <string name="games_instant_reward_no_card_play_again">Jouer avec un autre ticket</string>
+
     <string name="account_tickets_return">Ticket retour</string>
     <string name="account_tickets_return_detail">Mon avoir d\'une valeur de %s</string>
     <string name="account_tickets_return_paid_detail">Votre remboursement de %s</string>

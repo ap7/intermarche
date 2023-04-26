@@ -39,6 +39,20 @@ fun InstantGameCompose(
                 }
             }
         }
+        InstantGameType.REWARD_WIN -> {
+            InstantGameContainer(campaignState) {
+                InstantGameRewardResultContainer(campaignState, listener) {
+                    InstantGameRewardWin()
+                }
+            }
+        }
+        InstantGameType.REWARD_LOSE -> {
+            InstantGameContainer(campaignState) {
+                InstantGameRewardResultContainer(campaignState, listener) {
+                    InstantGameRewardLose()
+                }
+            }
+        }
     }
 }
 
@@ -97,7 +111,10 @@ fun InstantGameNoCard(
 @Composable
 fun InstantGameNoCardComposePreview() {
     MonInterTheme {
-        InstantGameCompose(InstantGameThemeUiState(), InstantGameUiState(InstantGameType.NO_CARD)) {
+        InstantGameCompose(
+            InstantGameThemeUiState(),
+            InstantGameUiState(InstantGameType.NO_CARD)
+        ) {
         }
     }
 }

@@ -26,7 +26,6 @@ import com.intermarche.moninter.utils.webViewIntent
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 import proguard.annotation.Keep
-import timber.log.Timber
 
 class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compose) {
 
@@ -42,7 +41,7 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
         ActivityResultContracts.StartActivityForResult()
     ) { result: ActivityResult ->
         if (result.resultCode == INSTANT_GAME_RESULT_CODE) {
-            Timber.d("Next US, redirect to win / lose screen")
+            viewModel.displayReward()
         }
     }
 
@@ -95,11 +94,18 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
                     )
                 )
             }
+
             InstantGameAction.ValidateReceipt -> {
                 viewModel.sendReceiptNumber()
             }
+
             is InstantGameAction.ReceiptNumberUpdate -> {
                 viewModel.updateReceiptNumber(it.value)
+            }
+
+            InstantGameAction.ResetStep -> viewModel.resetStep()
+            InstantGameAction.CreateCard -> {
+                // Next US
             }
         }
     }
@@ -120,6 +126,8 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
 sealed class InstantGameAction {
     object ScanReceipt : InstantGameAction()
     object ValidateReceipt : InstantGameAction()
+    object ResetStep : InstantGameAction()
+    object CreateCard : InstantGameAction()
     class ReceiptNumberUpdate(val value: String) : InstantGameAction()
 }
 
@@ -133,4 +141,6 @@ data class InstantGameUiState(
 enum class InstantGameType {
     CARD,
     NO_CARD,
+    REWARD_WIN,
+    REWARD_LOSE
 }

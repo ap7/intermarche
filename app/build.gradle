@@ -307,6 +307,7 @@ dependencies {
     implementation "androidx.room:room-rxjava2:$androidx_room_version"
     implementation "androidx.autofill:autofill:$androidx_autofill_version"
     implementation "com.airbnb.android:lottie:$lottie_version"
+    implementation "com.airbnb.android:lottie-compose:$lottie_version"
     implementation "com.android.installreferrer:installreferrer:$installreferer_version"
     implementation "com.dynatrace.agent:agent-android:$dynatrace_version@aar"
     // Only used in old prospectus UI (pre-flutter)

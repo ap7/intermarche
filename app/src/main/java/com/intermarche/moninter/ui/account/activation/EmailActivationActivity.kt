@@ -4,40 +4,45 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
-import android.view.View.OnClickListener
+import androidx.activity.viewModels
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_ALREADY_ACTIVATED
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_CONFIRMATION
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_SUCCESS
-import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.data.network.account.activation.EmailAlreadyActivatedException
-import com.intermarche.moninter.databinding.EmailActivationActivityBinding
-import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.activation.Step.AccountAlreadyActivatedErrorCase
 import com.intermarche.moninter.ui.account.activation.Step.FirstStep
 import com.intermarche.moninter.ui.account.activation.Step.OtherErrorCase
 import com.intermarche.moninter.ui.account.activation.Step.SecondStep
+import com.intermarche.moninter.ui.account.management.AccountHelpActivity
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.ui.splash.view.SignInDialog
-import com.intermarche.moninter.ui.utils.databinding.wording
-import com.intermarche.moninter.utils.android.toHtmlSpanned
 import com.intermarche.moninter.utils.displaySnackbar
-import com.intermarche.moninter.utils.go
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
-import com.intermarche.moninter.utils.show
 import com.intermarche.moninter.utils.showAutoFillConfirmation
-import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 import kotlin.properties.Delegates
+import kotlinx.coroutines.launch
 
 class EmailActivationActivity :
-    BaseActivity(R.layout.email_activation_activity),
+    BaseActivity(R.layout.generic_compose_view),
     SignInDialog.Callbacks {
 
     companion object {
@@ -62,32 +67,50 @@ class EmailActivationActivity :
     }
 
     @Inject
-    lateinit var viewModel: EmailActivationViewModel
+    lateinit var factory: EmailActivationViewModelFactory
+    private val viewModel by viewModels<EmailActivationViewModel> { factory }
 
     private var stateName: String? = null
     var email: String = ""
     var token: String = ""
-    val compositeDisposable = CompositeDisposable()
-    var isLsFLowWithCreation: Boolean = false
-
-    private val bindings by bind<EmailActivationActivityBinding>(R.id.email_activation_activity)
+    private var isLsFLowWithCreation: Boolean = false
 
     private var step by Delegates.observable<Step>(FirstStep) { _, _, newValue ->
         when (newValue) {
             is FirstStep -> {
-                setTitle(R.string.email_activation_activity_lablel_step_1)
-                bindings.image.setImageResource(R.drawable.img_mail_step_1)
-                bindings.header.setText(R.string.signup_success_header)
-                bindings.body.text = MonInterApplication.getStringI18N(
-                    if (isLsFLowWithCreation) {
-                        R.string.loyalty_success_account_creation_card_attach_message
-                    } else R.string.signup_success_body,
-                    email
-                ).toHtmlSpanned()
-                with(bindings.principalAction) {
-                    setText(R.string.go_to_mail_button_label)
-                    setOnClickListener(showEmailClients)
-                }
+                val uiTemplate = UiTemplate(
+                    title = getString(
+                        string.confirmation_screen_creation_success_with_activation_title
+                    ),
+                    annotatedDescription = buildAnnotatedString {
+                        val text = if (isLsFLowWithCreation)
+                            getString(
+                                string.loyalty_success_account_creation_card_attach_message, email
+                            )
+                        else getString(
+                            string.confirmation_screen_creation_success_with_activation_body, email
+                        )
+                        append(text)
+                        addStyle(
+                            SpanStyle(
+                                fontFamily = opensansFont,
+                                fontWeight = FontWeight.Bold
+                            ),
+                            start = text.indexOf(email),
+                            end = text.indexOf(email) + email.length
+                        )
+                    },
+                    primaryButton = UiButton(
+                        title = getString(string.common_continue),
+                        interaction = UiConfirmationScreenInteraction.OpenEmailInbox
+                    ),
+                    secondaryButton = UiButton(
+                        title = getString(string.confirmation_screen_go_home),
+                        interaction = UiConfirmationScreenInteraction.Home
+                    ),
+                    indicationMessage = getString(string.confirmation_screen_cookies_text)
+                )
+                viewModel.updateStateWithTemplate(uiTemplate)
                 stateName = SCREEN_EVENT_CONFIRMATION
                 showAutoFillConfirmation()
             }
@@ -97,26 +120,38 @@ class EmailActivationActivity :
             }
 
             is AccountAlreadyActivatedErrorCase -> {
-                bindings.image.setImageResource(R.drawable.img_mail_step_2)
-                bindings.header.setText(R.string.email_activation_header_account_already_activated)
-                bindings.body.text = getString(R.string.email_activation_body_already_activated)
-                with(bindings.principalAction) {
-                    setText(R.string.email_acitvation_siginup)
-                    setOnClickListener(connectAction)
-                }
+                val uiTemplate = UiTemplate(
+                    title = getString(string.email_activation_header_account_already_activated),
+                    description = getString(string.email_activation_body_already_activated),
+                    primaryButton = UiButton(
+                        title = getString(string.confirmation_screen_signup),
+                        interaction = UiConfirmationScreenInteraction.Login
+                    ),
+                    secondaryButton = UiButton(
+                        title = getString(string.confirmation_screen_go_home),
+                        interaction = UiConfirmationScreenInteraction.Home
+                    )
+                )
                 stateName = SCREEN_EVENT_ALREADY_ACTIVATED
+                viewModel.updateStateWithTemplate(uiTemplate)
             }
 
             is OtherErrorCase -> {
-                bindings.image.setImageResource(R.drawable.img_error_email)
-                setTitle(R.string.email_activation_activity_lablel_error)
-                bindings.header.wording = getString(R.string.email_activation_error_header)
-                bindings.body.wording = getString(R.string.email_activation_error_body)
-                with(bindings.principalAction) {
-                    setText(R.string.email_error_rety)
-                    setOnClickListener(retryActivation)
-                }
+                val uiTemplate = UiTemplate(
+                    title = getString(string.email_activation_error_header),
+                    description = getString(string.email_activation_error_body),
+                    primaryButton = UiButton(
+                        title = getString(string.retry),
+                        interaction = UiConfirmationScreenInteraction.RetryActivation
+                    ),
+                    secondaryButton = UiButton(
+                        title = getString(string.confirmation_screen_go_home),
+                        interaction = UiConfirmationScreenInteraction.Home
+                    ),
+                    indicationMessage = getString(string.confirmation_screen_cookies_text)
+                )
                 stateName = SCREEN_EVENT_SUCCESS
+                viewModel.updateStateWithTemplate(uiTemplate)
             }
         }
     }
@@ -124,10 +159,66 @@ class EmailActivationActivity :
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
+        findViewById<ComposeView>(R.id.compose_view).setContent {
+            MonInterTheme {
+                EmailActivationScreenCompose(
+                    confirmationScreenUi = viewModel.uiState.collectAsState()
+                ) {
+                    when (it) {
+                        UiConfirmationScreenInteraction.GoBack -> {
+                            setResult(Activity.RESULT_OK)
+                            handleBack()
+                        }
+                        UiConfirmationScreenInteraction.GoToSav -> {
+                            goTo(AccountHelpActivity.createIntent(this))
+                        }
+                        UiConfirmationScreenInteraction.Home -> {
+                            goTo(HomeActivity.createIntent(this))
+                            finish()
+                        }
+                        UiConfirmationScreenInteraction.Login -> {
+                            tagManager.tagEvent(
+                                getString(string.interaction_create_account_activate),
+                                getString(string.event_label_succes)
+                            )
+                            launchSignInFragment()
+                        }
+                        UiConfirmationScreenInteraction.OpenEmailInbox -> {
+                            openEmailsApps()
+                        }
+                        UiConfirmationScreenInteraction.RetryActivation -> {
+                            tagManager.tagEvent(
+                                getString(string.interaction_create_account_activate),
+                                getString(string.event_label_fail)
+                            )
+                            viewModel.activateEmail(token)
+                        }
+                    }
+                }
+            }
+        }
         handleIntent(intent)
-        bindings.later.setOnClickListener {
-            setResult(Activity.RESULT_OK)
-            handleBack()
+        collectEvents()
+    }
+
+    private fun collectEvents() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                viewModel.singleEvent.collect {
+                    when (it) {
+                        is EmailActivationViewModel.SingleEvent.EmailActivationFailure -> {
+                            step = when (it.throwable) {
+                                is EmailAlreadyActivatedException ->
+                                    AccountAlreadyActivatedErrorCase
+                                else -> OtherErrorCase
+                            }
+                        }
+                        EmailActivationViewModel.SingleEvent.EmailActivationSuccess -> {
+                            setSuccessScreen()
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -166,61 +257,24 @@ class EmailActivationActivity :
         handleBack()
     }
 
-    override fun onDestroy() {
-        super.onDestroy()
-        compositeDisposable.dispose()
-    }
-
-    private val connectAction = OnClickListener {
-        tagManager.tagEvent(
-            getString(string.interaction_create_account_activate),
-            getString(string.event_label_succes)
-        )
-        launchSignInFragment()
-    }
-    private val showEmailClients = OnClickListener {
-        openEmailsApps()
-        onBackPressed()
-    }
-
-    private val retryActivation = OnClickListener {
-        tagManager.tagEvent(
-            getString(string.interaction_create_account_activate),
-            getString(string.event_label_fail)
-        )
-        launchActivation()
-    }
-
     private fun launchActivation() {
-        bindings.progress.show()
-        bindings.root.go()
-        compositeDisposable += viewModel.activateEmail(token)
-            .subscribe(
-                {
-                    setSuccessScreen()
-                    bindings.root.show(true)
-                    bindings.progress.go(true)
-                },
-                {
-                    step = when (it) {
-                        is EmailAlreadyActivatedException -> AccountAlreadyActivatedErrorCase
-                        else -> OtherErrorCase
-                    }
-                    bindings.progress.go(true)
-                    bindings.root.show(true)
-                }
-            )
+        viewModel.activateEmail(token)
     }
 
     private fun setSuccessScreen() {
-        setTitle(R.string.email_activation_activity_lablel_step_2)
-        bindings.image.setImageResource(R.drawable.img_mail_step_2)
-        bindings.header.setText(R.string.email_activation_header_sucess)
-        bindings.body.wording = getString(R.string.email_activation_body_sucess)
-        with(bindings.principalAction) {
-            setText(R.string.email_acitvation_siginup)
-            setOnClickListener(connectAction)
-        }
+        val uiTemplate = UiTemplate(
+            title = getString(string.email_activation_header_sucess),
+            description = getString(string.email_activation_body_sucess),
+            primaryButton = UiButton(
+                title = getString(string.confirmation_screen_signup),
+                interaction = UiConfirmationScreenInteraction.Login
+            ),
+            secondaryButton = UiButton(
+                title = getString(string.confirmation_screen_go_home),
+                interaction = UiConfirmationScreenInteraction.Home
+            )
+        )
+        viewModel.updateStateWithTemplate(uiTemplate)
     }
 
     private fun handleIntent(intent: Intent?) {
@@ -228,7 +282,6 @@ class EmailActivationActivity :
             it.getStringExtra(EMAIL_EXTRAT)?.let { emailExtra ->
                 email = emailExtra
                 isLsFLowWithCreation = it.getBooleanExtra(IS_LS_FLOW_KEY, false)
-                bindings.body.wording = getString(R.string.signup_success_body, email)
                 EmailActivationManager.isUserHasValidateFormActivation = true
                 step = FirstStep
             } ?: run {

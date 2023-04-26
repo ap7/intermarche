@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.account
 
+import com.intermarche.moninter.data.network.account.activation.EmailActivationRequestJson
 import com.intermarche.moninter.data.network.account.entity.NewAccountJson
 import com.intermarche.moninter.data.network.account.management.AccountCreationRequestJson
 import com.intermarche.moninter.data.network.account.management.AccountJson
@@ -102,8 +103,8 @@ interface AccountApi {
     @GET("gestiondecompte/v1/accounts/{accountId}/wallets")
     fun getPELWalletUrl(@Path("accountId") accountId: String): Single<MeansOfPaymentResponse>
 
-    @GET("gestiondecompte/v1/moncompte/activation")
-    fun activationEmail(@Query("jeton") token: String): Completable
+    @POST("registration/v2/users/activate_account")
+    suspend fun activationEmail(@Body request: EmailActivationRequestJson): Response<Unit>
 
     @GET("profile/v1/profiles/{userId}/newsletters")
     fun getNewsletterOptions(@Path("userId") accountId: String): Single<NewsletterOptionsJson>

@@ -581,7 +581,7 @@
     <string name="loyalty_success_button">Ver o cartão</string>
     <string name="loyalty_ls_attach_success_button">Continuar</string>
     <string name="loyalty_ls_activation_success_button">Ver a minha fidelidade</string>
-    <string name="loyalty_success_account_creation_card_attach_message">O seu cartão de fidelidade foi ativado com sucesso! Está quase a terminar o seu registo para usufruir de todas as suas vantagens online! Aceda à caixa de entrada para confirmar a criação da conta. A associação do cartão de fidelidade à sua conta digital pode demorar alguns minutos. Aceda à sua área pessoal para mais informações.</string>
+    <string name="loyalty_success_account_creation_card_attach_message">T_Votre carte de fidélité a bien été associée ! Terminez vite votre inscription pour profiter de tous vos avantages en ligne ! Rendez-vous dans votre boîte mail %s pour confirmer la création de compte. L’association de votre carte de fidélité à votre compte digital peut prendre quelques minutes. Rendez-vous dans votre espace fidélité pour plus d’informations.</string>
     <string name="loyalty_success_creation_msg">Irá receber um e-mail de confirmação no endereço %1$s assim que seja criado. Contém o número do seu cartão. Guarde-o num lugar seguro\u00a0!</string>
     <string name="loyalty_success_creation_title">O seu cartão foi criado com sucesso</string>
     <string name="loyalty_success_linking_msg">Consulte agora o seu saldo e vantagens na rubrica Fidelidade.</string>
@@ -2128,7 +2128,11 @@
     <string name="email_activation_header_account_already_activated">A sua conta já está ativada</string>
     <string name="email_activation_body_already_activated">Usufrua da sua nova aplicação Intermarché, iniciando sessão com as informações de acesso que acabou de criar.</string>
     <string name="email_activation_body_sucess">A sua conta foi ativada com sucesso.\n\nUsufrua da sua aplicação Intermarché, iniciando sessão com as informações de acesso que acabou de criar.</string>
-    <string name="email_acitvation_siginup">Iniciar sessão</string>
+    <string name="confirmation_screen_signup">T_Me connecter</string>
+    <string name="confirmation_screen_go_home">T_Revenir à l’accueil</string>
+    <string name="confirmation_screen_creation_success_with_activation_title">T_Plus qu’une étape :\nactivez votre compte.</string>
+    <string name="confirmation_screen_creation_success_with_activation_body">T_Vous allez recevoir un e-mail à l’adresse %s avec un lien d’activation.\nCe lien, valable 7 jours, vous permettra de valider la création de votre compte Intermarché.</string>
+    <string name="confirmation_screen_cookies_text">T_Pourquoi confirmer la création de votre compte ? Pour des raisons de sécurité, votre compte ne peut être activé sans action de votre part. Cela nous permet de nous assurer que vous êtes bien le ou la propriétaire de l’adresse e-mail mentionnée.</string>
     <string name="email_error_rety">Tentar novamente</string>
     <string name="chose_email_client">Escolher um cliente de e-mail</string>
     <string name="dissmis">Mais tarde</string>

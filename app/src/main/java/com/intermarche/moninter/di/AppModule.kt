@@ -173,6 +173,7 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.BarCodeViewModeSearchFactory
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
 import com.intermarche.moninter.ui.account.activation.EmailActivationViewModel
+import com.intermarche.moninter.ui.account.activation.EmailActivationViewModelFactory
 import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxViewModelFactory
 import com.intermarche.moninter.ui.account.consomieux.BilanConsoReportsFragmentViewModelFactory
 import com.intermarche.moninter.ui.account.consomieux.BilanConsoReportsViewModelFactory
@@ -2162,4 +2163,9 @@ class AppModule(private val application: Application) {
     fun provideOfflineScreenViewModelFactory(
         isFreshVisitorUseCase: IsFreshVisitorUseCase
     ): OfflineScreenViewModelFactory = OfflineScreenViewModelFactory(isFreshVisitorUseCase)
+
+    @Provides
+    fun provideEmailActivationViewModelFactory(
+        emailActivationService: EmailActivationService
+    ): EmailActivationViewModelFactory = EmailActivationViewModelFactory(emailActivationService)
 }

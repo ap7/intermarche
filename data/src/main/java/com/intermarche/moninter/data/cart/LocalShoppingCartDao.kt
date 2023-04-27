@@ -40,7 +40,7 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
         private const val SNAPSHOT_PRICE = "snapshot price"
         private const val PRICE_FACTOR = 10000.0
         private const val CART_ID = "cart identifier"
-        private const val SERVER_CART_ID = "anonymous_cart_id"
+        private const val ANONYMOUS_CART_ID = "anonymous_cart_id"
         private const val ALCOHOL_PRESENT_PRODUCT = "alcohol_presesnt_product"
     }
 
@@ -88,10 +88,10 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
             sharedPref.edit().putString(CART_ID, value).apply()
         }
 
-    var serverCartId: String?
-        get() = sharedPref.getString(SERVER_CART_ID, null)
+    var anonymousCartId: String?
+        get() = sharedPref.getString(ANONYMOUS_CART_ID, null)
         set(value) {
-            sharedPref.edit().putString(SERVER_CART_ID, value).apply()
+            sharedPref.edit().putString(ANONYMOUS_CART_ID, value).apply()
         }
 
     fun insert(event: DaoCartEvent): Completable = Completable.create { emitter ->
@@ -163,7 +163,6 @@ class LocalShoppingCartDao(private val wrappedDao: ShoppingCartItemsDao, context
         writeSnapshotPrice(snapshotPrice)
         writeIsPresentAlcoholProduct(isPresentAlcoholProduct)
         if (cartId != null) this.cartId = cartId
-        if (isPersistedCart) this.serverCartId = cartId
         emitter.onComplete()
     }
 

@@ -141,7 +141,7 @@ class CartsSyncerUseCaseTest {
     private suspend fun givenOkSynchronizeCarts() {
         given(onlinePreferences.getAuthProfile())
             .willReturn(com.intermarche.moninter.domain.account.Data.authProfile)
-        given(cartRepository.serverCartId).willReturn("anonymousCartId")
+        given(cartRepository.anonymousCartId).willReturn("anonymousCartId")
 
         given(userStoreManager.getStoreOrError())
             .willReturn(Single.just(com.intermarche.moninter.domain.store.Data.store))

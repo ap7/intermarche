@@ -72,7 +72,7 @@ class MergeCartsOnAuthUseCaseTest {
     @Test
     fun should_not_ask_merge_when_no_anonymous_carts() = runTest {
         // Given
-        given(shoppingCartRepository.serverCartId).willReturn(null)
+        given(shoppingCartRepository.anonymousCartId).willReturn(null)
 
         givenGetConnectedCartsRequirements()
 
@@ -86,7 +86,7 @@ class MergeCartsOnAuthUseCaseTest {
     @Test
     fun should_take_connected_carts_when_no_anonymous_carts() = runTest {
         // Given
-        given(shoppingCartRepository.serverCartId).willReturn(null)
+        given(shoppingCartRepository.anonymousCartId).willReturn(null)
         givenGetConnectedCartsRequirements()
         given(serverCartsRepository.getCarts(store.id, authProfile.accountId, null))
             .willReturn(Result.success(Data.filledSynchronizedItems))
@@ -100,14 +100,15 @@ class MergeCartsOnAuthUseCaseTest {
         verify(shoppingCartRepository).updateCartsSnapshot(
             eq(emptyList()),
             eq(Data.filledSynchronizedItems),
-            eq(Data.filledSynchronizedItems.cartId)
+            eq(Data.filledSynchronizedItems.cartId),
+            any()
         )
     }
 
     @Test
     fun should_not_ask_merge_when_anonymous_carts_empty() = runTest {
         // Given
-        given(shoppingCartRepository.serverCartId).willReturn("anonymousCartId")
+        given(shoppingCartRepository.anonymousCartId).willReturn("anonymousCartId")
         val snapshot: CartSnapshot = mock()
         given(snapshot.price).willReturn(0.0)
         given(shoppingCartRepository.snapshot).willReturn(snapshot)
@@ -127,7 +128,7 @@ class MergeCartsOnAuthUseCaseTest {
     @Test
     fun should_take_connected_carts_when_anonymous_carts_empty() = runTest {
         // Given
-        given(shoppingCartRepository.serverCartId).willReturn("anonymousCartId")
+        given(shoppingCartRepository.anonymousCartId).willReturn("anonymousCartId")
         val snapshot: CartSnapshot = mock()
         given(snapshot.price).willReturn(0.0)
         given(shoppingCartRepository.snapshot).willReturn(snapshot)
@@ -143,7 +144,8 @@ class MergeCartsOnAuthUseCaseTest {
         verify(shoppingCartRepository).updateCartsSnapshot(
             eq(emptyList()),
             eq(Data.filledSynchronizedItems),
-            eq(Data.filledSynchronizedItems.cartId)
+            eq(Data.filledSynchronizedItems.cartId),
+            any()
         )
     }
 
@@ -152,7 +154,7 @@ class MergeCartsOnAuthUseCaseTest {
         // Given
         val connectedCarts = Data.filledSynchronizedItems.copy(amount = 0.0)
 
-        given(shoppingCartRepository.serverCartId).willReturn("anonymousCartId")
+        given(shoppingCartRepository.anonymousCartId).willReturn("anonymousCartId")
         val snapshot: CartSnapshot = mock()
         given(snapshot.price).willReturn(10.0)
         given(shoppingCartRepository.snapshot).willReturn(snapshot)
@@ -184,7 +186,7 @@ class MergeCartsOnAuthUseCaseTest {
         // Given
         val connectedCarts = Data.filledSynchronizedItems.copy(amount = 20.0, itemsCount = 5)
 
-        given(shoppingCartRepository.serverCartId).willReturn("anonymousCartId")
+        given(shoppingCartRepository.anonymousCartId).willReturn("anonymousCartId")
         val snapshot: CartSnapshot = mock()
         given(snapshot.price).willReturn(10.0)
         given(shoppingCartRepository.getTotalItems()).willReturn(3)
@@ -212,7 +214,7 @@ class MergeCartsOnAuthUseCaseTest {
     @Test
     fun should_keep_connected_cart_on_errors() = runTest {
         // Given
-        given(shoppingCartRepository.serverCartId).willReturn("anonymousCartId")
+        given(shoppingCartRepository.anonymousCartId).willReturn("anonymousCartId")
         val snapshot: CartSnapshot = mock()
         given(snapshot.price).willReturn(10.0)
         given(shoppingCartRepository.snapshot).willReturn(snapshot)
@@ -232,7 +234,7 @@ class MergeCartsOnAuthUseCaseTest {
     @Test
     fun should_merge_update_snapshot() = runTest {
         // Given
-        given(shoppingCartRepository.serverCartId).willReturn("anonymousCartId")
+        given(shoppingCartRepository.anonymousCartId).willReturn("anonymousCartId")
 
         givenGetConnectedCartsRequirements()
 
@@ -252,14 +254,15 @@ class MergeCartsOnAuthUseCaseTest {
         verify(shoppingCartRepository).updateCartsSnapshot(
             eq(emptyList()),
             eq(Data.filledSynchronizedItems),
-            eq(Data.filledSynchronizedItems.cartId)
+            eq(Data.filledSynchronizedItems.cartId),
+            any()
         )
     }
 
     @Test
     fun should_send_continue_with_anonymous_carts() = runTest {
         // Given
-        given(shoppingCartRepository.serverCartId).willReturn("anonymousCartId")
+        given(shoppingCartRepository.anonymousCartId).willReturn("anonymousCartId")
 
         givenGetConnectedCartsRequirements()
 
@@ -278,7 +281,7 @@ class MergeCartsOnAuthUseCaseTest {
     @Test
     fun should_send_merge_carts() = runTest {
         // Given
-        given(shoppingCartRepository.serverCartId).willReturn("anonymousCartId")
+        given(shoppingCartRepository.anonymousCartId).willReturn("anonymousCartId")
 
         givenGetConnectedCartsRequirements()
 
@@ -297,7 +300,7 @@ class MergeCartsOnAuthUseCaseTest {
     @Test
     fun should_delete_anonymous_carts() = runTest {
         // Given
-        given(shoppingCartRepository.serverCartId).willReturn("anonymousCartId")
+        given(shoppingCartRepository.anonymousCartId).willReturn("anonymousCartId")
 
         givenGetConnectedCartsRequirements()
 
@@ -328,7 +331,8 @@ class MergeCartsOnAuthUseCaseTest {
         verify(shoppingCartRepository).updateCartsSnapshot(
             eq(emptyList()),
             eq(Data.filledSynchronizedItems),
-            eq(Data.filledSynchronizedItems.cartId)
+            eq(Data.filledSynchronizedItems.cartId),
+            any()
         )
     }
 }

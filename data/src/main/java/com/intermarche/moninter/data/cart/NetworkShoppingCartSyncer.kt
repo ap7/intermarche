@@ -116,7 +116,7 @@ class NetworkShoppingCartSyncer(
         ) else getElementsForSync(
             isAlreadyPersistedCart = (
                 isUserConnected ||
-                    (cartRepository.isAnonymousCartEnabled && cartRepository.serverCartId != null)
+                    (cartRepository.isAnonymousCartEnabled && cartRepository.anonymousCartId != null)
                 )
         ).flatMap { (cartSnapshot, events) ->
             synchronizeAndWriteRepository(
@@ -167,7 +167,7 @@ class NetworkShoppingCartSyncer(
     ): Single<ShoppingCartJson> {
         val minimumEventDate = cartSnapshot?.lastSyncDate?.plusSeconds(1)
         val rcId = onlinePreferences.getAuthProfile()?.accountId
-        val anonymousCartId = cartRepository.serverCartId?.takeIf {
+        val anonymousCartId = cartRepository.anonymousCartId?.takeIf {
             rcId == null && cartRepository.isAnonymousCartEnabled
         }
         return storeManager.getStoreOrError()

@@ -44,7 +44,7 @@ class ShoppingCartsUseCase(
             val rcId = onlinePreferences.getAuthProfile()?.accountId ?: ""
             serverCartsRepository.deleteCarts(rcId = rcId, sellerId = sellerId)
         } else if (shoppingCartRepository.isAnonymousCartEnabled) {
-            shoppingCartRepository.serverCartId?.let {
+            shoppingCartRepository.anonymousCartId?.let {
                 serverCartsRepository.deleteAnonymousCarts(it, sellerId)
             } ?: Result.success(Unit)
         } else Result.success(Unit)

@@ -68,7 +68,7 @@ class ShoppingCartsUseCaseTest {
         // Given
         given(onlinePreferences.containsAccount()).willReturn(false)
         given(shoppingCartRepository.isAnonymousCartEnabled).willReturn(true)
-        given(shoppingCartRepository.serverCartId).willReturn("anonymousCartId")
+        given(shoppingCartRepository.anonymousCartId).willReturn("anonymousCartId")
         // When
         val res = useCase.clearSellerCart("SellerID")
 
@@ -81,7 +81,7 @@ class ShoppingCartsUseCaseTest {
         // Given
         given(onlinePreferences.containsAccount()).willReturn(false)
         given(shoppingCartRepository.isAnonymousCartEnabled).willReturn(true)
-        given(shoppingCartRepository.serverCartId).willReturn("anonymousCartId")
+        given(shoppingCartRepository.anonymousCartId).willReturn("anonymousCartId")
         // When
         useCase.clearSellerCart("SellerID")
 
@@ -108,7 +108,7 @@ class ShoppingCartsUseCaseTest {
         // Given
         given(onlinePreferences.containsAccount()).willReturn(false)
         given(shoppingCartRepository.isAnonymousCartEnabled).willReturn(true)
-        given(shoppingCartRepository.serverCartId).willReturn(null)
+        given(shoppingCartRepository.anonymousCartId).willReturn(null)
 
         // When
         useCase.clearSellerCart("SellerID")

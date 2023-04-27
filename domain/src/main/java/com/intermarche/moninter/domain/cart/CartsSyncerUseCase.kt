@@ -103,7 +103,8 @@ class CartsSyncerUseCase(
             throw SocialAccountIncompleteException()
         }
         val rcId = onlinePreferences.getAuthProfile()?.accountId
-        val anonymousCartId = cartRepository.serverCartId?.takeIf { rcId == null }
+        val isAnonymous = rcId == null
+        val anonymousCartId = cartRepository.anonymousCartId?.takeIf { isAnonymous }
 
         val store = userStoreManager.getStoreOrError().await()
 
@@ -121,7 +122,8 @@ class CartsSyncerUseCase(
             cartRepository.updateCartsSnapshot(
                 validatedItems = events,
                 synchronizedItems = it,
-                cartId = it.cartId
+                cartId = it.cartId,
+                anonymousCartId = it.cartId.takeIf { isAnonymous }
             ).getOrThrow()
             it
         }.recover { throwable ->

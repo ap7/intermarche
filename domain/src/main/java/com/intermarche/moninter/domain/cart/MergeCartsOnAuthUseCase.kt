@@ -50,7 +50,7 @@ class MergeCartsOnAuthUseCase(
         val connectedCarts = getConnectedCarts()
 
         return when {
-            shoppingCartRepository.serverCartId == null || anonymousCartsAmount == 0.0 -> {
+            shoppingCartRepository.anonymousCartId == null || anonymousCartsAmount == 0.0 -> {
                 connectedCarts?.let { applyConnectedCart(it) }
                 null
             }
@@ -85,7 +85,8 @@ class MergeCartsOnAuthUseCase(
         shoppingCartRepository.updateCartsSnapshot(
             validatedItems = emptyList(),
             synchronizedItems = carts,
-            cartId = carts.cartId
+            cartId = carts.cartId,
+            anonymousCartId = null
         )
     }
 
@@ -94,14 +95,14 @@ class MergeCartsOnAuthUseCase(
     }
 
     suspend fun continueWithConnectedCart() {
-        shoppingCartRepository.serverCartId?.let {
+        shoppingCartRepository.anonymousCartId?.let {
             serverCartsRepository.deleteAnonymousCarts(anonymousCartId = it)
         }
         getConnectedCarts()?.let { applyConnectedCart(it) }
     }
 
     suspend fun keepAllCarts() {
-        val anonymousCartId = shoppingCartRepository.serverCartId
+        val anonymousCartId = shoppingCartRepository.anonymousCartId
         if (anonymousCartId == null) {
             continueWithConnectedCart()
         } else {
@@ -114,7 +115,7 @@ class MergeCartsOnAuthUseCase(
             val rcId = onlinePreferences.getAuthProfile()?.accountId
                 ?: return
             val store = userStoreManager.getStoreOrError().await()
-            val anonymousCartId = shoppingCartRepository.serverCartId
+            val anonymousCartId = shoppingCartRepository.anonymousCartId
                 ?: return
 
             serverCartsRepository.merge(
@@ -126,7 +127,8 @@ class MergeCartsOnAuthUseCase(
                 shoppingCartRepository.updateCartsSnapshot(
                     validatedItems = emptyList(),
                     synchronizedItems = it,
-                    cartId = it.cartId
+                    cartId = it.cartId,
+                    anonymousCartId = null
                 )
             }
         }

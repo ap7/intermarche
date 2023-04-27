@@ -117,7 +117,7 @@ interface SyncingCartRepository {
     /**
      * Get the identifier of the anonymous cart, sended by service.
      */
-    val serverCartId: String?
+    val anonymousCartId: String?
 
     /**
      * Get elements that are ready to be synced with distant service
@@ -153,7 +153,8 @@ interface SyncingCartRepository {
     suspend fun updateCartsSnapshot(
         validatedItems: List<CartEvent>,
         synchronizedItems: SynchronizedItems.FilledSynchronizedItems,
-        cartId: String?
+        cartId: String?,
+        anonymousCartId: String?
     ): Result<Unit>
 
     suspend fun clearCartsSnapshot(): Result<Unit>

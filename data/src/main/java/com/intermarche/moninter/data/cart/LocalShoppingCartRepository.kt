@@ -105,7 +105,7 @@ class LocalShoppingCartRepository(
             return@run anonymousCartId
         }
 
-    override val serverCartId: String? get() = dao.serverCartId
+    override val anonymousCartId: String? get() = dao.anonymousCartId
 
     override val isAnonymousCartEnabled: Boolean get() = FeatureFlippingConfig.isAnonymousCartEnabled()
 
@@ -740,10 +740,12 @@ class LocalShoppingCartRepository(
     override suspend fun updateCartsSnapshot(
         validatedItems: List<CartEvent>,
         synchronizedItems: FilledSynchronizedItems,
-        cartId: String?
+        cartId: String?,
+        anonymousCartId: String?
     ): Result<Unit> = withContext(backgroundDispatcher) {
         runSuspendCatching {
             synchronizedItems.conflict?.exceededQuantities?.let(::saveExceededQuantities)
+            dao.anonymousCartId = anonymousCartId
             dao.replaceSnapshot(
                 validatedEventIds = validatedItems.map { it.id },
                 newEvents = getNewSnapshotEvents(synchronizedItems),
@@ -763,7 +765,7 @@ class LocalShoppingCartRepository(
     override suspend fun clearCartsSnapshot(): Result<Unit> = withContext(backgroundDispatcher) {
         runSuspendCatching {
             popExceededQuantities()
-
+            dao.anonymousCartId = null
             dao.replaceSnapshot(
                 validatedEventIds = emptyList(),
                 newEvents = emptyList(),

@@ -2144,7 +2144,7 @@
     <string name="confirmation_screen_creation_success_without_activation_body">T_Connectez-vous à votre compte pour faire vos courses, découvrir les promotions et bien plus encore.</string>
     <string name="confirmation_screen_cookies_text">T_Pourquoi confirmer la création de votre compte ? Pour des raisons de sécurité, votre compte ne peut être activé sans action de votre part. Cela nous permet de nous assurer que vous êtes bien le ou la propriétaire de l’adresse e-mail mentionnée.</string>
     <string name="email_error_rety">Tentar novamente</string>
-    <string name="chose_email_client">Escolher um cliente de e-mail</string>
+    <string name="choose_email_client">T_Continuer avec</string>
     <string name="dissmis">Mais tarde</string>
     <string name="rayons_items_delet">Os produtos indisponíveis foram eliminados</string>
 

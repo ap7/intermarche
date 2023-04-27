@@ -1038,7 +1038,7 @@ abstract class BaseActivity(
         val intent = Intent(Intent.ACTION_MAIN)
         intent.addCategory(Intent.CATEGORY_APP_EMAIL)
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        startActivity(Intent.createChooser(intent, getString(string.chose_email_client)))
+        startActivity(Intent.createChooser(intent, getString(string.choose_email_client_title)))
     }
 
     fun hideKeyBoard() {

@@ -2313,7 +2313,7 @@ en cours</string>
     <string name="confirmation_screen_creation_success_without_activation_body">Connectez-vous à votre compte pour faire vos courses, découvrir les promotions et bien plus encore.</string>
     <string name="confirmation_screen_cookies_text">Pourquoi confirmer la création de votre compte ? Pour des raisons de sécurité, votre compte ne peut être activé sans action de votre part. Cela nous permet de nous assurer que vous êtes bien le ou la propriétaire de l’adresse e-mail mentionnée.</string>
     <string name="email_error_rety">Réesayer</string>
-    <string name="chose_email_client">Choisir un client mail</string>
+    <string name="choose_email_client_title">Continuer avec</string>
     <string name="dissmis">Plus tard</string>
     <string name="rayons_items_delet">Vos produits indisponibles ont été supprimés</string>
 

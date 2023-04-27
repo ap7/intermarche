@@ -259,7 +259,8 @@ fun LoyaltyAttachCardOptionCompose(
                         )
                     },
                     keyboardType = KeyboardType.Number,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true
                 )
                 attachCardOption.error?.let {
                     val warningText = when (it) {

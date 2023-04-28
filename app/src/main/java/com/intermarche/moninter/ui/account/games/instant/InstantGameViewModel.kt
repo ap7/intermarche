@@ -17,6 +17,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
+const val RECEIPT_LENGTH = 24
+
 class InstantGameViewModel(
     useCase: GamesUseCase,
     @BackgroundDispatcher
@@ -34,15 +36,15 @@ class InstantGameViewModel(
     fun updateReceiptNumber(value: String) {
         viewModelScope.launch(backgroundDispatcher) {
             _instantGameUiState.update {
-                it.copy(receiptNumber = value)
+                it.copy(receiptInfos = Pair(value, value.length == RECEIPT_LENGTH))
             }
         }
     }
 
     fun sendReceiptNumber() {
         viewModelScope.launch(backgroundDispatcher) {
-            val receipt = _instantGameUiState.value.receiptNumber
-            val sessionRes = useCase.getSessionFromReceipt(receipt)
+            val receipt = _instantGameUiState.value.receiptInfos
+            val sessionRes = useCase.getSessionFromReceipt(receipt.first)
             if (sessionRes.isSuccess) {
                 sessionRes.getOrNull()?.let { playSession(it) }
             } else {
@@ -52,15 +54,22 @@ class InstantGameViewModel(
     }
 
     private suspend fun playSession(session: GameSession) {
-        val sessionId = session.sessionId.toString()
-        val playRes = useCase.playFromReceipt(sessionId)
-        if (playRes.isSuccess) {
-            playRes.getOrNull()?.let {
-                currentSession = it
-                _urlRedirection.emit(it.gameUrl)
+        viewModelScope.launch(backgroundDispatcher) {
+            val sessionId = session.sessionId.toString()
+            val playRes = useCase.playFromReceipt(sessionId)
+            if (playRes.isSuccess) {
+                playRes.getOrNull()?.let {
+                    _instantGameUiState.update {
+                        it.copy(
+                            receiptInfos = Pair("", false)
+                        )
+                    }
+                    currentSession = it
+                    _urlRedirection.emit(it.gameUrl)
+                }
+            } else {
+                singleMsgEvent.emit(R.string.error_operation_failed)
             }
-        } else {
-            singleMsgEvent.emit(R.string.error_operation_failed)
         }
     }
 
@@ -70,7 +79,8 @@ class InstantGameViewModel(
                 _instantGameUiState.update {
                     it.copy(
                         type = if (result.winner == 1) InstantGameType.REWARD_WIN
-                        else InstantGameType.REWARD_LOSE
+                        else InstantGameType.REWARD_LOSE,
+                        backHandlerEnabled = true
                     )
                 }
             }
@@ -82,10 +92,16 @@ class InstantGameViewModel(
             _instantGameUiState.update {
                 it.copy(
                     type = InstantGameType.NO_CARD,
-                    receiptNumber = ""
+                    backHandlerEnabled = false,
+                    receiptInfos = Pair("", false)
                 )
             }
         }
+    }
+
+    fun goBack() {
+        // For now only reset, additional screens will handle back differently
+        resetStep()
     }
 }
 

@@ -1,5 +1,6 @@
-package com.intermarche.moninter.ui.account.games.instant
+package com.intermarche.moninter.ui.account.games.instant.views
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,10 +17,15 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.account.games.instant.InstantGameAction
+import com.intermarche.moninter.ui.account.games.instant.InstantGameThemeUiState
+import com.intermarche.moninter.ui.account.games.instant.InstantGameType
+import com.intermarche.moninter.ui.account.games.instant.InstantGameUiState
+import com.intermarche.moninter.ui.account.games.instant.RECEIPT_LENGTH
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentLB
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
+import com.intermarche.moninter.ui.designsystem.foundations.TextSubtitle
 import com.intermarche.moninter.ui.designsystem.molecules.ItmOutlinedTextField
 
 @Composable
@@ -28,31 +34,29 @@ fun InstantGameCompose(
     uiState: InstantGameUiState,
     listener: (InstantGameAction) -> Unit
 ) {
-    when (uiState.type) {
-        InstantGameType.CARD -> {
-            // Next US
-        }
-        InstantGameType.NO_CARD -> {
-            InstantGameContainer(campaignState) {
+    InstantGameContainer(campaignState) {
+        when (uiState.type) {
+            InstantGameType.CARD -> {
+                // Next US
+            }
+
+            InstantGameType.NO_CARD -> {
                 InstantGameRewardContainer(campaignState) {
                     InstantGameNoCard(campaignState, uiState, listener)
                 }
             }
-        }
-        InstantGameType.REWARD_WIN -> {
-            InstantGameContainer(campaignState) {
+
+            InstantGameType.REWARD_LOSE,
+            InstantGameType.REWARD_WIN -> {
                 InstantGameRewardResultContainer(campaignState, listener) {
-                    InstantGameRewardWin()
+                    if (uiState.type == InstantGameType.REWARD_WIN) InstantGameRewardWin()
+                    else InstantGameRewardLose()
                 }
             }
         }
-        InstantGameType.REWARD_LOSE -> {
-            InstantGameContainer(campaignState) {
-                InstantGameRewardResultContainer(campaignState, listener) {
-                    InstantGameRewardLose()
-                }
-            }
-        }
+    }
+    BackHandler(enabled = uiState.backHandlerEnabled) {
+        listener.invoke(InstantGameAction.GoBack)
     }
 }
 
@@ -70,39 +74,44 @@ fun InstantGameNoCard(
                 .fillMaxWidth()
                 .padding(24.dp)
         ) {
-            TextContentLB(
+            TextSubtitle(
                 labelRes = R.string.games_instant_no_card_title,
                 modifier = Modifier.fillMaxWidth()
             )
-            TextContentMR(
+            TextContentLR(
                 labelRes = R.string.games_instant_no_card_desc,
                 modifier = Modifier.fillMaxWidth()
             )
             Box(modifier = Modifier.fillMaxWidth()) {
                 ItmOutlinedTextField(
-                    value = uiState.receiptNumber,
+                    value = uiState.receiptInfos.first,
                     onValueChange = {
                         listener.invoke(InstantGameAction.ReceiptNumberUpdate(it))
                     },
                     labelRes = R.string.games_instant_no_card_input_title,
                     modifier = Modifier.fillMaxWidth(),
                     keyboardType = KeyboardType.Number,
-                    imeAction = ImeAction.Done
-                )
-                Icon(
-                    painterResource(R.drawable.ic_search_barcode_scan),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .padding(top = 8.dp, end = 8.dp)
-                        .align((Alignment.CenterEnd))
-                        .clickable {
-                            listener.invoke(InstantGameAction.ScanReceipt)
-                        }
+                    imeAction = ImeAction.Done,
+                    maxChars = RECEIPT_LENGTH,
+                    trailingIcon = {
+                        Icon(
+                            painterResource(R.drawable.ic_search_barcode_scan),
+                            contentDescription = null,
+                            modifier = Modifier
+                                .clickable {
+                                    listener.invoke(InstantGameAction.ScanReceipt)
+                                }
+                        )
+                    }
                 )
             }
-            InstantGameButtonPlay({
-                listener.invoke(InstantGameAction.ValidateReceipt)
-            }, modifier = Modifier.fillMaxWidth(), campaignState)
+            InstantGameButtonPlay(
+                campaignState,
+                uiState.receiptInfos.second,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                if (uiState.receiptInfos.second) listener.invoke(InstantGameAction.ValidateReceipt)
+            }
         }
     }
 }

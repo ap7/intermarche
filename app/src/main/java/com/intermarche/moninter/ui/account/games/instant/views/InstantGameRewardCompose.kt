@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account.games.instant
+package com.intermarche.moninter.ui.account.games.instant.views
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -32,12 +30,12 @@ import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.LottieConstants
 import com.airbnb.lottie.compose.rememberLottieComposition
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.account.games.instant.InstantGameAction
+import com.intermarche.moninter.ui.account.games.instant.InstantGameThemeUiState
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
-import com.intermarche.moninter.ui.designsystem.atoms.buttonShape
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextSubtitle
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle1
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
@@ -54,7 +52,7 @@ fun InstantGameRewardResultContainer(
             ItmCard(modifier = Modifier.padding(24.dp), withElevation = true) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(24.dp),
                     modifier = Modifier.padding(16.dp)
                 ) {
                     TextTitle1(
@@ -66,21 +64,11 @@ fun InstantGameRewardResultContainer(
                         contentDescription = "",
                         modifier = Modifier.width(80.dp)
                     )
-                    Button(
-                        {
-                            listener.invoke(InstantGameAction.CreateCard)
-                        },
-                        shape = buttonShape,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = campaignState.colorCode,
-                            disabledContainerColor = ItmColors.outline,
-                            disabledContentColor = ItmColors.grey700
-                        ),
+                    InstantGameRegularButton(
+                        R.string.games_instant_reward_no_card_cta,
+                        campaignState
                     ) {
-                        TextContentMB(
-                            labelRes = R.string.games_instant_reward_no_card_cta,
-                            color = ItmColors.white
-                        )
+                        // listener.invoke(InstantGameAction.SeeCardOptions)
                     }
                 }
             }

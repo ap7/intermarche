@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.account.games.instant
+package com.intermarche.moninter.ui.account.games.instant.views
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -28,12 +30,15 @@ import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.ImageLoadingOptions
 import com.intermarche.moninter.ui.LoadImage
+import com.intermarche.moninter.ui.account.games.instant.InstantGameThemeUiState
+import com.intermarche.moninter.ui.designsystem.atoms.buttonShape
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextSubtitle
-import com.intermarche.moninter.ui.gamesDesignSystem.GamesCustomColor.gamesBackgroundShade
-import com.intermarche.moninter.ui.gamesDesignSystem.GamesRewardSubtitle
-import com.intermarche.moninter.ui.gamesDesignSystem.GamesRewardTitle
+import com.intermarche.moninter.ui.gamesDesignSystem.GameTextSubtitle
+import com.intermarche.moninter.ui.gamesDesignSystem.GameTextTitle
+import com.intermarche.moninter.ui.gamesDesignSystem.gamesBackgroundShade
 
 @Composable
 fun InstantGameContainer(
@@ -74,7 +79,7 @@ fun InstantGameRewardContainer(
     content: @Composable () -> Unit
 ) {
     Column(
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier
             .fillMaxSize()
             .padding(horizontal = 24.dp)
@@ -85,7 +90,7 @@ fun InstantGameRewardContainer(
             LoadImage(
                 imageUrl = it,
                 modifier = Modifier
-                    .size(64.dp)
+                    .size(80.dp)
                     .align(Alignment.CenterHorizontally)
             )
         } ?: kotlin.run {
@@ -101,7 +106,7 @@ fun InstantGameRewardContainer(
             color = ItmColors.white,
             modifier = Modifier.fillMaxWidth()
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(4.dp))
         content()
         Row(
             horizontalArrangement = Arrangement.Center,
@@ -112,7 +117,7 @@ fun InstantGameRewardContainer(
                 .padding(vertical = 8.dp)
         ) {
             Icon(
-                painterResource(id = R.drawable.ic_info),
+                painterResource(id = R.drawable.ic_community_infos),
                 contentDescription = null,
                 tint = ItmColors.white,
                 modifier = Modifier
@@ -131,28 +136,23 @@ fun InstantGameRewardContainer(
 @Composable
 fun InstantGameRewardText(uiState: InstantGameThemeUiState) {
     Column(
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier.fillMaxWidth()
     ) {
         Spacer(modifier = Modifier.height(8.dp))
-        uiState.prefix?.takeIf { it.isNotBlank() }?.let {
-            GamesRewardSubtitle(it)
-        }
-        uiState.description?.takeIf { it.isNotBlank() }?.let {
-            GamesRewardTitle(it)
-        }
-        uiState.suffix?.takeIf { it.isNotBlank() }?.let {
-            GamesRewardSubtitle(it)
-        }
+        uiState.prefix?.takeIf { it.isNotBlank() }?.let { GameTextSubtitle(it) }
+        uiState.description?.takeIf { it.isNotBlank() }?.let { GameTextTitle(it) }
+        uiState.suffix?.takeIf { it.isNotBlank() }?.let { GameTextSubtitle(it) }
     }
 }
 
 @Composable
 fun InstantGameButtonPlay(
-    listener: () -> Unit,
+    uiState: InstantGameThemeUiState,
+    enabled: Boolean,
     modifier: Modifier = Modifier,
-    uiState: InstantGameThemeUiState
+    listener: () -> Unit,
 ) {
     Box(
         modifier = Modifier.clickable {
@@ -163,14 +163,40 @@ fun InstantGameButtonPlay(
             painterResource(id = R.drawable.img_games_button_play_bg),
             contentScale = ContentScale.FillWidth,
             contentDescription = null,
-            colorFilter = ColorFilter.tint(uiState.colorCode),
+            colorFilter = ColorFilter.tint(if (enabled) uiState.colorCode else ItmColors.grey300),
             modifier = modifier
         )
         Image(
-            painterResource(id = R.drawable.img_games_button_play),
+            painterResource(
+                id = if (enabled) R.drawable.img_games_button_play
+                else R.drawable.img_games_button_play_disabled
+            ),
             contentScale = ContentScale.FillWidth,
             contentDescription = null,
             modifier = modifier
+        )
+    }
+}
+
+@Composable
+fun InstantGameRegularButton(
+    wordingRes: Int,
+    uiState: InstantGameThemeUiState,
+    listener: () -> Unit,
+) {
+    Button(
+        { listener.invoke() },
+        shape = buttonShape,
+        colors = ButtonDefaults.buttonColors(
+            containerColor = uiState.colorCode,
+            disabledContainerColor = ItmColors.outline,
+            disabledContentColor = ItmColors.grey700
+        ),
+    ) {
+        TextContentMB(
+            labelRes = wordingRes,
+            color = ItmColors.white,
+            modifier = Modifier
         )
     }
 }

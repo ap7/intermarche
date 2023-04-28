@@ -17,7 +17,8 @@ import com.intermarche.moninter.design_system.R
 val intermarcheFont = FontFamily(
     Font(R.font.intermarche_regular, FontWeight.Normal),
     Font(R.font.intermarche_bold, FontWeight.Bold),
-    Font(R.font.intermarche_heavy_italic, FontWeight.Bold, FontStyle.Italic)
+    Font(R.font.intermarche_heavy_italic, FontWeight.ExtraBold, FontStyle.Italic),
+    Font(R.font.intermarche_heavy, FontWeight.ExtraBold)
 )
 
 val opensansFont = FontFamily(

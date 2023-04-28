@@ -1830,11 +1830,11 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="games_instant_no_card_input">Saisir le numéro du code-barres</string>
     <string name="games_instant_how_to_play">Comment jouer ?</string>
 
-    <string name="games_instant_no_card_input_title">Saisissez le n° du code-barres</string>
+    <string name="games_instant_no_card_input_title">Numéro du code-barres</string>
     <string name="games_instant_no_card_input_cta">Valider</string>
 
     <string name="games_instant_reward_win_title">C\'est gagné !</string>
-    <string name="games_instant_reward_win_desc">Votre bon d’achat vous sera envoyé par e-mail.</string>
+    <string name="games_instant_reward_win_desc">Votre gain vous sera envoyé par e-mail.</string>
     <string name="games_instant_reward_lose_title">C\'est perdu !</string>
     <string name="games_instant_reward_lose_desc">Vous aurez plus de chance la prochaine fois.</string>
     <string name="games_instant_reward_no_card">Une autre chance de gagner à chaque passage en caisse ?</string>

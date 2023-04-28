@@ -12,9 +12,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.games.GameCampaign
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity.Companion.EXTRA_BARCODE
+import com.intermarche.moninter.ui.account.games.instant.views.InstantGameCompose
 import com.intermarche.moninter.ui.account.loyalty.SimpleBarCodeScannerActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.shared.views.WebViewOverriderType.InstantGames.INSTANT_GAME_OVERRIDER
@@ -107,6 +107,8 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
             InstantGameAction.CreateCard -> {
                 // Next US
             }
+
+            InstantGameAction.GoBack -> viewModel.goBack()
         }
     }
 
@@ -124,6 +126,7 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
 
 @Keep
 sealed class InstantGameAction {
+    object GoBack : InstantGameAction()
     object ScanReceipt : InstantGameAction()
     object ValidateReceipt : InstantGameAction()
     object ResetStep : InstantGameAction()
@@ -133,9 +136,8 @@ sealed class InstantGameAction {
 
 data class InstantGameUiState(
     val type: InstantGameType = InstantGameType.NO_CARD,
-    val receiptNumber: String = "",
-    val loading: Boolean = false,
-    val campaign: GameCampaign? = null
+    val receiptInfos: Pair<String, Boolean> = Pair("", false),
+    val backHandlerEnabled: Boolean = false
 )
 
 enum class InstantGameType {

@@ -104,7 +104,7 @@ class RetailMediaUseCase(
                         productVariant.add(it)
                     }
             }
-            productVariant.toList()
+            productVariant.map { it.copy(isSponsored = true) }.toList()
         }.onErrorReturnItem(emptyList())
     }
 

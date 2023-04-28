@@ -244,7 +244,6 @@ fun LoyaltyAttachCardOptionCompose(
                             event(LoyaltySingleEvent.OnCardNumberChange(it))
                         }
                     },
-                    labelRes = R.string.signup_loyalty_card_number_label,
                     trailingIcon = {
                         IconButton(
                             onClick = { event(LoyaltySingleEvent.ScanCard) },

@@ -1273,7 +1273,6 @@
     <string name="signup_loyalty_user_card_creation_warning">T_Veuillez valider les conditions générales d’utilisation</string>
     <string name="signup_loyalty_empty_card_number_warning">T_Veuillez renseigner les champs obligatoires</string>
     <string name="signup_loyalty_invalid_card_number_warning">T_Le numéro de carte est invalide</string>
-    <string name="signup_loyalty_card_number_label">T_Numéro de carte de fidélité</string>
 
     <!-- Splash -->
     <string name="splash_dialog_update_ok">Abrir</string>

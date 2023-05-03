@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.product.productcell.CellProduct
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
+import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 
 @Composable
@@ -20,7 +21,8 @@ fun DefaultProductListScreen(
     list: List<CellProductModel>,
     shoppingListAllowed: Boolean,
     listener: (CellProductActions, CellProductModel) -> Unit,
-    listState: LazyListState? = null
+    listState: LazyListState? = null,
+    cellRenderingMode: CellProductCartRendering = CellProductCartRendering.SHELF
 ) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -35,7 +37,8 @@ fun DefaultProductListScreen(
             CellProduct(
                 cellModel = productCell,
                 shoppingListAllowed = shoppingListAllowed,
-                listener = listener
+                listener = listener,
+                cartRendering = cellRenderingMode
             )
             ItmDivider()
         }

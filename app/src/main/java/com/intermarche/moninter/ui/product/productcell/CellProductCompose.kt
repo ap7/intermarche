@@ -62,7 +62,6 @@ import com.intermarche.moninter.ui.designsystem.utils.LabelHolder.StringData
 import com.intermarche.moninter.ui.product.formattedScore
 import com.intermarche.moninter.ui.product.getScoreColor
 import com.intermarche.moninter.ui.product.productcell.CellProductActions.PRODUCT
-import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering.END_CAPS_SUMMARY
 import com.intermarche.moninter.ui.smartconsoDesignSystem.SmartConsoColors
 import com.intermarche.moninter.ui.utils.toComposeColor
 import com.intermarche.moninter.utils.ComposePackagePrivate
@@ -114,13 +113,14 @@ internal fun CellProduct(
                 "CellProductDecorated is not designed for Cart Items."
             )
         }
-        val clickableModifier = if (state.renderingMode == END_CAPS_SUMMARY) {
-            Modifier
-        } else {
-            Modifier.clickable {
-                listener.invoke(PRODUCT, state)
+        val clickableModifier =
+            if (state.renderingMode == CellProductCartRendering.END_CAPS_SUMMARY) {
+                Modifier
+            } else {
+                Modifier.clickable {
+                    listener.invoke(PRODUCT, state)
+                }
             }
-        }
         Column(
             modifier = modifier
                 .background(ItmColors.white)
@@ -135,7 +135,12 @@ internal fun CellProduct(
                     .padding(bottom = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                if (state.renderingMode != CellProductCartRendering.QUADRIPTIQUE_SLIDER) {
+                val showBannerBloc = state.renderingMode !in listOf(
+                    CellProductCartRendering.QUADRIPTIQUE_SLIDER,
+                    CellProductCartRendering.END_CAPS_LIST,
+                    CellProductCartRendering.END_CAPS_SUMMARY
+                )
+                if (showBannerBloc) {
                     val banner = state.customBanner
                     if (banner != null) {
                         ProductCellHighlightedBloc(
@@ -734,7 +739,7 @@ fun CellProductUiState.shouldDisplayPrice(): Boolean {
 
 enum class CellProductCartRendering {
     NONE, SHELF, CART, ALTERNATIVES_PREVIEW, ALTERNATIVES_HISTORY, HISTORY, CUMBERSOME,
-    SCAN_HISTORY, SLIDER, QUADRIPTIQUE_SLIDER, END_CAPS_SUMMARY
+    SCAN_HISTORY, SLIDER, QUADRIPTIQUE_SLIDER, END_CAPS_SUMMARY, END_CAPS_LIST
 }
 
 enum class CellProductActions {

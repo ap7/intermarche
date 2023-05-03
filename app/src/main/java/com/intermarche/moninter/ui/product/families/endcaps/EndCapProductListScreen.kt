@@ -37,6 +37,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.SubtitleB
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
+import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
 import com.intermarche.moninter.ui.product.productcell.previewCell1
 import com.intermarche.moninter.ui.product.productcell.previewCell2
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
@@ -135,7 +136,8 @@ fun EndCapBottomSheetContent(
                 .background(ItmColors.white),
             list = data.list,
             shoppingListAllowed = data.isUserSignIn,
-            listener = listener
+            listener = listener,
+            cellRenderingMode = CellProductCartRendering.END_CAPS_LIST
         )
     }
 }

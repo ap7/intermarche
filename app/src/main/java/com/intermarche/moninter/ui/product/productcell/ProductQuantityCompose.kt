@@ -46,7 +46,8 @@ fun Quantity(
             CellProductCartRendering.QUADRIPTIQUE_SLIDER,
             CellProductCartRendering.SCAN_HISTORY,
             CellProductCartRendering.ALTERNATIVES_PREVIEW,
-            CellProductCartRendering.END_CAPS_SUMMARY ->
+            CellProductCartRendering.END_CAPS_SUMMARY,
+            CellProductCartRendering.END_CAPS_LIST ->
                 ShelfQuantity(model = model, listener = listener, modifier = modifier)
 
             CellProductCartRendering.CART ->
@@ -59,7 +60,7 @@ fun Quantity(
             CellProductCartRendering.CUMBERSOME ->
                 QuantityOrdered(quantityLabel = model.quantityLabel, modifier = modifier)
 
-            CellProductCartRendering.NONE -> {}
+            CellProductCartRendering.NONE -> Unit
         }
     }
 }

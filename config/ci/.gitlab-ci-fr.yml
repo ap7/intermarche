@@ -34,6 +34,7 @@ appdistrib_fr_auto:
     - .bin_cache_pull_push
   script:
     - ./gradlew appDistributionUploadFrAuto --serviceCredentialsFile=app/dev-fr.json --groups=team-mobile --appId=1:961318148718:android:86893a39c4a793e462247f
+    - ./gradlew updateAppVersionDebug
 
 build_fr_rc:
   stage: build
@@ -82,6 +83,7 @@ appdistrib_fr_rc:
     - .rules_env_rc
   script:
     - ./gradlew appDistributionUploadFrRc --serviceCredentialsFile=app/recette-fr.json --groups=team-mobile,homologateurs-tnr --appId=1:1053044486004:android:5655a240d7b07834078621
+    - ./gradlew updateAppVersionDebug
 
 build_fr_ct:
   stage: build
@@ -103,6 +105,7 @@ appdistrib_fr_ct:
     - .rules_env_rc
   script:
     - ./gradlew appDistributionUploadFrRc --serviceCredentialsFile=app/recette-fr.json --groups=tests-de-charge --appId=1:1053044486004:android:5655a240d7b07834078621
+    - ./gradlew updateAppVersionDebug
 
 publish_fr_release:
   stage: release
@@ -116,5 +119,6 @@ publish_fr_release:
     - |
       version=$(./gradlew -q getAppVersionName)
       ./gradlew publishFrApk --release-name "${version}#$BUILD_NUMBER" --info --stacktrace > publish.log
+    - ./gradlew updateAppVersionRelease
   dependencies:
     - get_build_number

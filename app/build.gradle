@@ -234,13 +234,23 @@ android {
         viewBinding true
     }
     applicationVariants.all { variant ->
-        if (variant.buildType.name != "debug") {
-            variant.outputs.each { output ->
-                output.versionCodeOverride = generateVersionCode()
-            }
+        switch (variant.buildType.name) {
+            case "debug":
+                break
+            case "release":
+                variant.outputs.each { output ->
+                    output.versionCodeOverride = generateVersionCode("version_code_release")
+                }
+                break
+            default:
+                variant.outputs.each { output ->
+                    output.versionCodeOverride = generateVersionCode("version_code_debug")
+                }
+                break
         }
     }
 }
+
 
 android.applicationVariants.all { variant ->
     if (variant.flavorName == "fr") {
@@ -647,14 +657,37 @@ private String generateVersion() {
     return version
 }
 
-private int generateVersionCode() {
-    String year = "20"
-    String currentYear = new Date().format("yy")
-    int diff = Integer.parseInt(currentYear) - Integer.parseInt(year)
-    String month = (Integer.parseInt(new Date().format("MM")) + (12 * diff)).toString()
-    String day = new Date().format("ddHHmm")
-    String vc = year + month + day
-    return Integer.parseInt(vc)
+private int generateVersionCode(versionCodeKey) {
+    def url = "https://intermarche-tools.firebaseio.com/${versionCodeKey}.json"
+    def result = ""
+    try {
+        result = new ByteArrayOutputStream()
+        exec {
+            commandLine "curl", url
+            standardOutput = result
+            ignoreExitValue true
+        }
+    } catch (IOException e) {
+        println "Error occurred generateVersionCode: ${e.message}"
+        ext.versionCode = 1
+        return 1
+    }
+    return Integer.parseInt(result.toString())
+}
+
+private void updateRemoteVersionCode(versionCodeKey) {
+    def url = "https://intermarche-tools.firebaseio.com/${versionCodeKey}.json"
+    def previousVersionCode = generateVersionCode(versionCodeKey)
+    if (previousVersionCode != 1) {
+        try {
+            exec {
+                commandLine "curl", "-X", "PUT", "-d", previousVersionCode + 1, url
+                ignoreExitValue true
+            }
+        } catch (IOException e) {
+            println "Error occurred updateRemoteVersionCode: ${e.message}"
+        }
+    }
 }
 
 private boolean dynatraceEnabled() {
@@ -723,5 +756,18 @@ task projectDependencies {
 task getAppVersionName {
     doLast {
         print generateVersion()
+    }
+}
+
+
+task updateAppVersionRelease {
+    doLast {
+        updateRemoteVersionCode("version_code_release")
+    }
+}
+
+task updateAppVersionDebug {
+    doLast {
+        updateRemoteVersionCode("version_code_debug")
     }
 }

@@ -25,7 +25,8 @@ data class IdentityJson(
     @SerializedName("businessName") val businessName: String?,
     @SerializedName("siren") val siren: String?,
     @SerializedName("loyaltyCardId") val loyaltyCardId: String?,
-    @SerializedName("createLoyaltyCard") val createLoyaltyCard: Boolean?
+    @SerializedName("createLoyaltyCard") val createLoyaltyCard: Boolean?,
+    @SerializedName("nif") val nif: String?
 )
 
 @Keep

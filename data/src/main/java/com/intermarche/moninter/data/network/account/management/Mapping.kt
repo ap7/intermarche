@@ -256,10 +256,11 @@ internal fun AccountRequest.toAccountCreationRequestJson() = AccountCreationRequ
         firstName = firstName,
         lastName = lastName,
         birthdate = birthDate?.toLocalDate(formatter)?.format(communityDateFormatter),
-        siren = corporation?.companyId,
+        siren = if (BuildConfig.FLAVOR == "pt") null else corporation?.companyId,
         businessName = corporation?.companyName,
         loyaltyCardId = loyaltyCardNumber,
-        createLoyaltyCard = isCreatingLoyaltyCard
+        createLoyaltyCard = isCreatingLoyaltyCard,
+        nif = if (BuildConfig.FLAVOR == "pt") corporation?.companyId ?: nif else null
     ),
     credentials = CredentialsJson(
         email = email,

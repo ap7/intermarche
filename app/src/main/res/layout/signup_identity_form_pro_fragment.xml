@@ -328,29 +328,6 @@
                         android:text="@={model.form.phone}" />
 
                 </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
-
-                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
-                    android:id="@+id/signup_pro_textinput_nif"
-                    visible="@{model.form.nifVisible}"
-                    fieldValidator="@{model.form.nifValidator}"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/form_field_vertical_margin"
-                    app:isRequired="true">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        style="@style/AppTheme.TextAppearance.EditText"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:hint="@string/full_form_field_nif"
-                        android:inputType="number"
-                        android:importantForAutofill="no"
-                        android:lineSpacingMultiplier="1.31"
-                        android:text="@={model.form.nif}"
-                        android:maxLines="1" />
-
-                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
-
             </LinearLayout>
 
             <LinearLayout

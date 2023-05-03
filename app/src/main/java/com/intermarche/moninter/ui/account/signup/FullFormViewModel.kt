@@ -108,7 +108,7 @@ abstract class FullFormViewModel(
             }
         }
 
-        nif = form.nif
+        nif = form.companyId ?: form.nif
 
         optins {
             emailPartner = form.optinEmailPartner ?: false

@@ -2205,6 +2205,8 @@ class TagManager(
         const val SCREEN_QUESTIONNAIRE_50 = "mon_score_innit_mi_parcours"
         const val SCREEN_QUESTIONNAIRE_100 = "mon_score_innit_fin_parcours"
         const val SCREEN_RECAP_SMART_CONSO_QUESTIONNAIRE_FINISHED_EVENT = "questionnaire_completed"
+        const val INTERACT_CHANGE_STORE_EVENT = "interaction_home_pdv_bloc_change_pdv"
+        const val INTERACT_SHOW_TIME_SLOT_EVENT = "interaction_home_pdv_bloc_view_creneaux"
         const val INTERACT_ALTERNATIVE_PRODUCTS_SECTION_EVENT = "interact_alternative_section"
         const val INTERACTION_CHECKOUT_NEXT = "interaction_checkout_next"
         const val INTERACTION_CHOOSE_PARTNER_CLICK = "interaction_choose_partner_click"

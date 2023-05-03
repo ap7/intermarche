@@ -520,6 +520,7 @@
     <string name="home_next_lad_timeslot">Entrega ao domicílio</string>
     <string name="home_next_timeslot_error_title">Recolha de compras online</string>
     <string name="home_next_timeslot_error_message">Temporariamente indisponível</string>
+    <string name="home_see_next_slots_message">T_Voir les prochains créneaux</string>
 
     <string name="home_loyalty_desc_bravo_optim_fid_compose"><![CDATA[
       Parabéns! Até ao fim do mês, pode usufruir de 10% na fruta e legumes, tanto na loja como online.
@@ -2200,7 +2201,7 @@
 
     <string name="txt_label_commandes_home">Todas as suas compras começam aqui!</string>
 
-
+    <string name="welcome_home_screen">T_Bienvenue!</string>
     <string name="bonjour_home_screen">Bom dia</string>
     <string name="bonsoir_home_screen">Boa tarde</string>
     <string name="label_search_product">Procurar um produto…</string>
@@ -2209,8 +2210,6 @@
     <string name="my_order_home_title">A minha encomenda</string>
     <string name="my_order_home_title_customisation">As minhas encomendas</string>
     <string name="promo_gallery_title">Todas as nossas promoções</string>
-    <string name="home_redo_order_title">Compras rápidas</string>
-    <string name="home_redo_order_action">Repetir uma encomenda</string>
 
     <!-- Home Content Description-->
     <string name="promo_univer_card_item_content_desc">promo_univer_card_item</string>

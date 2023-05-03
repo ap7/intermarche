@@ -36,11 +36,15 @@ import com.intermarche.moninter.utils.now
 import java.util.Currency
 
 @Composable
-fun LastOrderSection(orderInfo: UiLastOrder, onOrderClick: (OrderPlaced) -> Unit) {
+fun LastOrderSection(
+    modifier: Modifier = Modifier,
+    orderInfo: UiLastOrder,
+    onOrderClick: (OrderPlaced) -> Unit
+) {
     MonInterTheme {
         ItmCard(
             withElevation = true,
-            modifier = Modifier
+            modifier = modifier
                 .fillMaxWidth(),
             onClick = { onOrderClick.invoke(orderInfo.order) }
         ) {

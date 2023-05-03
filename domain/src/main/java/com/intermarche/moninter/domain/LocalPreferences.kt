@@ -50,9 +50,6 @@ interface LocalPreferences {
     fun updateNumberOfShowSubstutionAlertUser()
     fun getNumberOfShowSubstutionAlertUser(): Long
 
-    // Redo Order new Feature
-    fun isRedoOrderNewFeatureVisible(): Boolean
-
     // Scan Innit Usabilla feedback
     fun storeInnitFeedbackLatestDisplayDate(date: Long)
     fun getInnitFeedbackLatestDisplayDate(): Long

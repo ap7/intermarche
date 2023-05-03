@@ -2,8 +2,6 @@ package com.intermarche.moninter.ui.home
 
 import android.content.SharedPreferences
 import android.os.Build
-import com.google.common.truth.Truth
-import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.UserProfile
@@ -584,29 +582,5 @@ class HomeViewModelTest {
             .assertValueCount(1)
             .assertValueAt(0) { it == emptyList<ShopAnimation>() }
         verify(shopAnimationsRepository, never()).getHomeShopAnimations(any(), any())
-    }
-
-    @Test
-    fun should_get_welcome_message() {
-        // Given
-        given(currentTime.get(Calendar.HOUR_OF_DAY)).willReturn(5)
-
-        // when
-        val result = viewModel.getWelcomeMsg()
-
-        // then
-        Truth.assertThat(result).isEqualTo(R.string.bonjour_home_screen)
-    }
-
-    @Test
-    fun should_get_good_evening_message() {
-        // Given
-        given(currentTime.get(Calendar.HOUR_OF_DAY)).willReturn(20)
-
-        // when
-        val result = viewModel.getWelcomeMsg()
-
-        // then
-        Truth.assertThat(result).isEqualTo(R.string.bonsoir_home_screen)
     }
 }

@@ -11,18 +11,14 @@ data class HomeUiState(
     val store: Store? = null,
     val driveTimeSlot: NextTimeSlot? = null,
     val ladTimeSlot: NextTimeSlot? = null,
-    val storeMessage: String? = null,
-    val isRedoOrder: Boolean? = null,
-    val isRedoOrderNewFeatureVisible: Boolean = false,
     val orderInfo: UiLastOrder? = null,
     val loyaltyState: Triple<LoyaltyState?, VisitDiscountUIData?, LoyaltyPortugalUiState?>? = null,
     val headerState: HomeHeaderState = HomeHeaderState()
 )
 
 data class HomeHeaderState(
-    val backgroundUrl: String? = null,
-    val titleText: String? = null,
-    @StringRes val titlePrefixRes: Int = R.string.bonjour_home_screen
+    val userName: String? = null,
+    @StringRes val messagePrefixRes: Int = R.string.welcome_home_screen
 )
 
 // Special Portugal

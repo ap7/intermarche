@@ -19468,6 +19468,54 @@
           }
         ]
       }
+    },
+    {
+      "technicalName": "interaction_home_pdv_bloc_view_creneaux",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "home"
+          },
+          {
+            "key": "event_action",
+            "value": "bloc_pdv_home"
+          },
+          {
+            "key": "event_label",
+            "value": "voir_creneaux"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_home_pdv_bloc_change_pdv",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "home"
+          },
+          {
+            "key": "event_action",
+            "value": "bloc_pdv_home"
+          },
+          {
+            "key": "event_label",
+            "value": "changer_magasin"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
     }
   ],
   "ecom": [

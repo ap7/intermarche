@@ -39,11 +39,6 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.INELIGIBLE
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NO_LOYALTY
 import com.intermarche.moninter.domain.loyalty.toLoyaltyIdentifiers
-import com.intermarche.moninter.domain.order.OrderPlaced
-import com.intermarche.moninter.domain.order.OrderPlaced.Status.CANCELED
-import com.intermarche.moninter.domain.order.OrderPlaced.Status.CONTACT_STORE
-import com.intermarche.moninter.domain.order.OrderPlaced.Status.DELIVERED
-import com.intermarche.moninter.domain.order.OrderPlaced.Status.DENIED
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
@@ -71,7 +66,6 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.domain.store.user.getStoreMessageHome
 import com.intermarche.moninter.domain.store.user.toStore
 import com.intermarche.moninter.domain.store.user.toStoreOrException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -116,7 +110,6 @@ import io.reactivex.Completable
 import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Single
-import io.reactivex.SingleSource
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.disposables.Disposable
 import io.reactivex.rxkotlin.plusAssign
@@ -146,8 +139,6 @@ import kotlinx.coroutines.withContext
 import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
-
-private const val DaysInWeek = 7L
 
 @Suppress("LongParameterList", "LargeClass", "TooManyFunctions")
 class HomeViewModel(
@@ -189,7 +180,6 @@ class HomeViewModel(
     ProductRegularListener {
     companion object {
         const val SIZE_OF_PRODUCT_SHOP_SLIDER = 5
-        private const val HOME_IMAGE_PATH = "home/newheader.png"
     }
 
     val viewModelItems: ObservableArrayList<AutobindedViewModel> = ObservableArrayList()
@@ -345,11 +335,10 @@ class HomeViewModel(
                 .distinctUntilChanged()
                 .subscribe({ (lastOrder, loyaltyState, numberVisitToBonus) ->
                     updateFidAndLastOrderUi(
-                        lastOrder.first,
-                        loyaltyState,
-                        numberVisitToBonus,
-                        lastOrder.second,
-                        null
+                        lastOrder = lastOrder,
+                        loyaltyState = loyaltyState,
+                        numberVisitToBonus = numberVisitToBonus,
+                        loyaltyPortugalUiState = null
                     )
                 }, {
                     Timber.e(it.toString())
@@ -363,18 +352,17 @@ class HomeViewModel(
             uiLifeCycleDisposable += Observable.zip(
                 lastOrderMaybe,
                 loyaltyMaybe
-            ) { uiPendingOrder: Pair<Optional<UiLastOrder>, Long>, loyaltyState: LoyaltyState ->
+            ) { uiPendingOrder: Optional<UiLastOrder>, loyaltyState: LoyaltyState ->
                 Triple(uiPendingOrder, loyaltyState, loyaltyState.infos?.mapToPortugalUiState())
             }.distinctUntilChanged()
                 .subscribeOn(ItmSchedulers.io())
                 .observeOn(ItmSchedulers.mainThread())
                 .subscribe({
                     updateFidAndLastOrderUi(
-                        it.first.first,
-                        it.second,
-                        -1,
-                        null,
-                        it.third
+                        lastOrder = it.first,
+                        loyaltyState = it.second,
+                        numberVisitToBonus = -1,
+                        loyaltyPortugalUiState = it.third
                     )
                 }, {
                     Timber.e(it.toString())
@@ -397,19 +385,20 @@ class HomeViewModel(
                 { Timber.e(it, "Account sync failed") }
             )
         updateUserWelcomeMessage()
-        loadHomeHeaderImage()
     }
 
     private fun updateUserWelcomeMessage() {
-        val userFirstName: String? = userProfile.getAccount()?.firstName
-        val welcomeMsgRes = getWelcomeMsg()
-        _state.update {
-            it.copy(
-                headerState = it.headerState.copy(
-                    titleText = userFirstName,
-                    titlePrefixRes = welcomeMsgRes
+        viewModelScope.launch(backgroundDispatcher) {
+            val userFirstName: String? = userProfile.getAccount()?.firstName
+            val welcomeMsgRes = getWelcomeMsg(!userFirstName.isNullOrBlank())
+            _state.update {
+                it.copy(
+                    headerState = it.headerState.copy(
+                        userName = userFirstName,
+                        messagePrefixRes = welcomeMsgRes
+                    )
                 )
-            )
+            }
         }
     }
 
@@ -436,7 +425,7 @@ class HomeViewModel(
     }
 
     fun observeLastOrder(): Observable<Optional<UiLastOrder>> {
-        return lastOrderRetry.flatMap {
+        return lastOrderRetry.flatMapSingle {
             if (userSession.isSignedIn()) {
                 orderPlacedRepository.placedOrders(
                     accountId = userProfile.getAuthProfile()!!.accountId,
@@ -450,36 +439,22 @@ class HomeViewModel(
                         ?: ""
                 )
                     .subscribeOn(ItmSchedulers.io())
-                    .flatMap { orderList ->
-                        val singleSource: SingleSource<out Optional<UiLastOrder>> =
-                            (
-                                orderList.firstOrNull()?.let { order ->
-                                    Single.create {
-                                        it.onSuccess(
-                                            Optional(
-                                                order.toUiLastOrder(
-                                                    androidResources,
-                                                    userProfile.getAccount()?.firstName,
-                                                    remoteOrderStatusConfig =
-                                                    remoteOrderStatusConfigUseCase
-                                                        .remoteOrderStatusConfig
-                                                )
-                                            )
-                                        )
-                                    }
-                                }
-                                    ?: Single.create<Optional<UiLastOrder>> {
-                                        it.onSuccess(
-                                            Optional()
-                                        )
-                                    }
+                    .map { orderList ->
+                        orderList.firstOrNull()?.let { order ->
+                            Optional(
+                                order.toUiLastOrder(
+                                    androidResources,
+                                    userProfile.getAccount()?.firstName,
+                                    remoteOrderStatusConfig =
+                                    remoteOrderStatusConfigUseCase
+                                        .remoteOrderStatusConfig
                                 )
-                        singleSource
+                            )
+                        } ?: Optional()
                     }
             } else {
-                Single.create { it.onSuccess(Optional()) }
+                Single.just(Optional())
             }
-                .toObservable()
         }
     }
 
@@ -498,29 +473,14 @@ class HomeViewModel(
         lastOrder: Optional<UiLastOrder>,
         loyaltyState: LoyaltyState?,
         numberVisitToBonus: Int,
-        redoOrderDaysNumber: Long?,
         loyaltyPortugalUiState: LoyaltyPortugalUiState?
     ) {
         loyaltyState?.infos?.stickersBalances?.let {
             _singleEvent.tryEmit(SingleEvent.TagStickersBalance(it))
         }
         _state.update {
-            if (lastOrder.isPresent) {
-                it.copy(
-                    isRedoOrder = doShowRedoOrderSection(
-                        lastOrder.get().order,
-                        redoOrderDaysNumber ?: DaysInWeek
-
-                    ),
-                    isRedoOrderNewFeatureVisible = userProfile.isRedoOrderNewFeatureVisible(),
-                    orderInfo = lastOrder.get()
-                )
-            } else {
-                it.copy(
-                    isRedoOrder = null,
-                    orderInfo = null
-                )
-            }.copy(
+            it.copy(
+                orderInfo = lastOrder.value,
                 loyaltyState = Triple(
                     loyaltyState,
                     if (isFRFlavor()) formatVisitsInfos(
@@ -538,10 +498,9 @@ class HomeViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             val store = storeStatus.toStore()
             val nextTimeSlots = storeNextTimeSlotInteractor.getNextTimeSlots(store?.id)
-            _state.update {
-                it.copy(
+            _state.update { oldState ->
+                oldState.copy(
                     store = store,
-                    storeMessage = storeStatus.getStoreMessageHome(),
                     driveTimeSlot = nextTimeSlots.firstOrNull {
                         it.accessMode != Store.AccessMode.SHIPPING
                     },
@@ -581,16 +540,10 @@ class HomeViewModel(
     }
 
     private val lastOrderMaybe = observeLastOrder()
-        .flatMapSingle { optional: Optional<UiLastOrder> ->
-            remoteParamsUseCase.getRemoteRedoOrderDaysNumber()
-                .map {
-                    Pair(optional, it)
-                }
-        }
         .subscribeOn(ItmSchedulers.io())
         .onErrorReturn {
             Timber.e(it)
-            Pair(empty(), 0)
+            empty()
         }
 
     val loyaltyMaybe = observeLoyalty()
@@ -605,26 +558,10 @@ class HomeViewModel(
         loyaltyMaybe,
         remoteParamsUseCase.getRemoteNumberVisitToBonus()
             .toObservable()
-    ) { uiPendingOrder: Pair<Optional<UiLastOrder>, Long>, loyaltyState: LoyaltyState?, nbToBonus: Int ->
+    ) { uiPendingOrder: Optional<UiLastOrder>, loyaltyState: LoyaltyState?, nbToBonus: Int ->
         Triple(uiPendingOrder, loyaltyState, nbToBonus)
     }.subscribeOn(ItmSchedulers.io())
         .observeOn(ItmSchedulers.mainThread())
-
-    private fun doShowRedoOrderSection(orderPlaced: OrderPlaced, numberOfDays: Long): Boolean {
-
-        val nowDate = ZonedDateTime.now()
-        return when (orderPlaced.status) {
-            DELIVERED -> nowDate.isAfter(orderPlaced.deliveryDateTime?.plusDays(numberOfDays))
-            CANCELED -> nowDate.isAfter(orderPlaced.cancellationDateTime?.plusDays(numberOfDays))
-            DENIED, CONTACT_STORE -> nowDate.isAfter(
-                (
-                    orderPlaced.cancellationDateTime
-                        ?: orderPlaced.creationDateTime
-                    ).plusDays(numberOfDays)
-            )
-            else -> false
-        }
-    }
 
     fun observeHomeShopAnimations(): Observable<List<ShopAnimation>> {
         return storesManager.observeStoreStatus()
@@ -649,14 +586,20 @@ class HomeViewModel(
     }
 
     @StringRes
-    fun getWelcomeMsg(): Int {
-        val currentHourIn24Format = calendar.get(Calendar.HOUR_OF_DAY)
-        return if (currentHourIn24Format in 3..18) {
-            R.string.bonjour_home_screen
-        } else {
-            R.string.bonsoir_home_screen
+    private fun getWelcomeMsg(isUserLoggedIn: Boolean): Int =
+        when {
+            !isUserLoggedIn -> {
+                R.string.welcome_home_screen
+            }
+            else -> {
+                val currentHourIn24Format = calendar.get(Calendar.HOUR_OF_DAY)
+                if (currentHourIn24Format in 3..18) {
+                    R.string.bonjour_home_screen
+                } else {
+                    R.string.bonsoir_home_screen
+                }
+            }
         }
-    }
 
     fun requestAccountSync(): Completable = syncAccountInteractor.doSync()
 
@@ -724,16 +667,6 @@ class HomeViewModel(
 
     private fun hideHomeRemoteItem(id: Int) {
         onlinePreferences.hideHomeRemoteRow(id)
-    }
-
-    fun loadHomeHeaderImage() {
-        uiLifeCycleDisposable += remoteAssetsRepo.fetchRemoteAsset(HOME_IMAGE_PATH)
-            .subscribeOn(ItmSchedulers.io())
-            .subscribe { uri ->
-                _state.update {
-                    it.copy(headerState = it.headerState.copy(backgroundUrl = uri.toString()))
-                }
-            }
     }
 
     fun observeRemoteActions(): Single<Triple<RemoteActions, String, Boolean>> {

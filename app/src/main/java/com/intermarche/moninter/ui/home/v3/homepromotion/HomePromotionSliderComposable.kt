@@ -51,13 +51,17 @@ fun HomePromotionSliderComposable(
 ) {
     if (shopsState.homeShops.isNotEmpty()) {
         Column(
-            Modifier.fillMaxWidth().background(ItmColors.blueGrey)
-                .padding(vertical = 24.dp)
+            Modifier
+                .fillMaxWidth()
+                .background(ItmColors.blueGrey)
+                .padding(top = 8.dp, bottom = 16.dp)
 
         ) {
             TextTitle2(
                 stringResource(R.string.home_promo_shops_slider_title),
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
             )
 
             Spacer(Modifier.height(8.dp))
@@ -105,7 +109,9 @@ fun HomePromotionSliderComposable(
                         }
                     } else {
                         HomePromotionEmptyState(
-                            modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp)
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(horizontal = 8.dp)
                         )
                     }
                 }
@@ -121,9 +127,11 @@ fun HomePromotionProductListSlider(
     listenerCellProduct: (CellProductActions, CellProductModel) -> Unit
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier
+            .fillMaxWidth()
             .horizontalScroll(rememberScrollState())
-            .height(IntrinsicSize.Max).padding(horizontal = 8.dp),
+            .height(IntrinsicSize.Max)
+            .padding(horizontal = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         shopsState.selectedHomeShopId?.let { shopId ->

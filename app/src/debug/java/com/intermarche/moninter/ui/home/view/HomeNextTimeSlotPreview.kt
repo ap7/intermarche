@@ -148,9 +148,8 @@ private fun PreviewNextTimeSlot() {
             modifier = Modifier.fillMaxWidth()
         ) {
             // Not ecommerce
-            NextTimeSlotView(
+            StoreInformationView(
                 store = storeFixtureMin.fixtureStoreState().fixtureNotECommerce(),
-                driveTimeSlot = null,
                 ladTimeSlot = null,
                 onClick = { },
                 onClickChangeStore = { },
@@ -158,30 +157,27 @@ private fun PreviewNextTimeSlot() {
             )
 
             // ecomm + Err
-            NextTimeSlotView(
+            StoreInformationView(
                 store = storeFixtureMin.fixtureStoreState().fixtureECommerce()
                     .fixtureLabel("ECommerce", "Erreur livraison"),
-                driveTimeSlot = null,
                 ladTimeSlot = null,
                 onClick = { },
                 onClickChangeStore = { },
                 onClickTimeSlots = {}
             )
             // ecom drive
-            NextTimeSlotView(
+            StoreInformationView(
                 store = storeFixtureMin.fixtureStoreState().fixtureECommerce()
                     .fixtureLabel("ECommerce", "Drive"),
-                driveTimeSlot = nextTimeSlotFixtureMin,
                 ladTimeSlot = null,
                 onClick = { },
                 onClickChangeStore = { },
                 onClickTimeSlots = {}
             )
             // ecom drive + lad
-            NextTimeSlotView(
+            StoreInformationView(
                 store = storeFixtureMin.fixtureStoreState().fixtureECommerce()
                     .fixtureLabel("ECommerce", "Drive et LAD"),
-                driveTimeSlot = nextTimeSlotFixtureMin,
                 ladTimeSlot = nextTimeSlotFixtureMin.fixtureLAD(),
                 onClick = { },
                 onClickChangeStore = { },
@@ -189,10 +185,9 @@ private fun PreviewNextTimeSlot() {
             )
 
             // ecom lad
-            NextTimeSlotView(
+            StoreInformationView(
                 store = storeFixtureMin.fixtureStoreState().fixtureECommerce()
                     .fixtureLabel("ECommerce", "LAD"),
-                driveTimeSlot = null,
                 ladTimeSlot = nextTimeSlotFixtureMin.fixtureLAD(),
                 onClick = { },
                 onClickChangeStore = { },
@@ -216,10 +211,9 @@ private fun PreviewNextTimeSlotFreeShip() {
             // No
             // 1st command
 
-            NextTimeSlotView(
+            StoreInformationView(
                 store = storeFixtureMin.fixtureStoreState().fixtureECommerce()
                     .fixtureLabel("Free shipping", "1e commande"),
-                driveTimeSlot = nextTimeSlotFixtureMin,
                 ladTimeSlot = nextTimeSlotFixtureMin.fixtureLAD().fixture1stFreeShipping(),
                 onClick = { },
                 onClickChangeStore = { },
@@ -227,10 +221,9 @@ private fun PreviewNextTimeSlotFreeShip() {
             )
 
             // other
-            NextTimeSlotView(
+            StoreInformationView(
                 store = storeFixtureMin.fixtureStoreState().fixtureECommerce()
                     .fixtureLabel("Free shipping", "si commande > 150e"),
-                driveTimeSlot = nextTimeSlotFixtureMin,
                 ladTimeSlot = nextTimeSlotFixtureMin.fixtureLAD().fixtureFreeShipping(
                     existExtraCost = false,
                     existIncreasedPricing = false
@@ -240,10 +233,9 @@ private fun PreviewNextTimeSlotFreeShip() {
                 onClickTimeSlots = {}
             )
             // other extra
-            NextTimeSlotView(
+            StoreInformationView(
                 store = storeFixtureMin.fixtureStoreState().fixtureECommerce()
                     .fixtureLabel("Free shipping", "+ extra cost"),
-                driveTimeSlot = nextTimeSlotFixtureMin,
                 ladTimeSlot = nextTimeSlotFixtureMin.fixtureLAD().fixtureFreeShipping(
                     existExtraCost = true,
                     existIncreasedPricing = false
@@ -254,10 +246,9 @@ private fun PreviewNextTimeSlotFreeShip() {
             )
 
             // other check timelsout
-            NextTimeSlotView(
+            StoreInformationView(
                 store = storeFixtureMin.fixtureStoreState().fixtureECommerce()
                     .fixtureLabel("Free shipping", "+ condition selon TS"),
-                driveTimeSlot = nextTimeSlotFixtureMin,
                 ladTimeSlot = nextTimeSlotFixtureMin.fixtureLAD().fixtureFreeShipping(
                     existExtraCost = false,
                     existIncreasedPricing = true
@@ -267,10 +258,9 @@ private fun PreviewNextTimeSlotFreeShip() {
                 onClickTimeSlots = {}
             )
             // other extra, timeslot
-            NextTimeSlotView(
+            StoreInformationView(
                 store = storeFixtureMin.fixtureStoreState().fixtureECommerce()
                     .fixtureLabel("Free shipping", "+ extra cost et selon TS"),
-                driveTimeSlot = nextTimeSlotFixtureMin,
                 ladTimeSlot = nextTimeSlotFixtureMin.fixtureLAD().fixtureFreeShipping(
                     existExtraCost = true,
                     existIncreasedPricing = true
@@ -295,10 +285,9 @@ private fun PreviewNextTimeSlotStoreState() {
             // Cas
 
             // Store state OPEN
-            NextTimeSlotView(
+            StoreInformationView(
                 store = storeFixtureMin.fixtureStoreState(StoreState.OPEN)
                     .fixtureLabel("Le magasin est :", "ouvert"),
-                driveTimeSlot = null,
                 ladTimeSlot = null,
                 onClick = { },
                 onClickChangeStore = { },
@@ -306,11 +295,10 @@ private fun PreviewNextTimeSlotStoreState() {
             )
 
             // Store state
-            NextTimeSlotView(
+            StoreInformationView(
                 store = storeFixtureMin
                     .fixtureStoreState(StoreState.CLOSED_WILL_OPEN_SAME_DAY)
                     .fixtureLabel("Le magasin est :", "bientot ouvert"),
-                driveTimeSlot = null,
                 ladTimeSlot = null,
                 onClick = { },
                 onClickChangeStore = { },
@@ -318,11 +306,10 @@ private fun PreviewNextTimeSlotStoreState() {
             )
 
             // Store state
-            NextTimeSlotView(
+            StoreInformationView(
                 store = storeFixtureMin
                     .fixtureStoreState(StoreState.CLOSED_WILL_OPEN_NEXT_DAYS)
                     .fixtureLabel("Le magasin est :", "ouvert demain"),
-                driveTimeSlot = null,
                 ladTimeSlot = null,
                 onClick = { },
                 onClickChangeStore = { },
@@ -330,10 +317,9 @@ private fun PreviewNextTimeSlotStoreState() {
             )
 
             // Store state
-            NextTimeSlotView(
+            StoreInformationView(
                 store = storeFixtureMin.fixtureStoreState(StoreState.UNDEFINED)
                     .fixtureLabel("Le magasin est :", "---"),
-                driveTimeSlot = null,
                 ladTimeSlot = null,
                 onClick = { },
                 onClickChangeStore = { },
@@ -353,12 +339,11 @@ private fun PreviewNextTimeSlotExceptionalDate() {
             modifier = Modifier.fillMaxWidth()
         ) {
             // Store exceptional open date
-            NextTimeSlotView(
+            StoreInformationView(
                 store = storeFixtureMin
                     .fixtureStoreState(StoreState.OPEN)
                     .fixtureExceptionalDate(open = true)
                     .fixtureLabel("Ouverture exceptionelle", ""),
-                driveTimeSlot = null,
                 ladTimeSlot = null,
                 onClick = { },
                 onClickChangeStore = { },
@@ -366,12 +351,11 @@ private fun PreviewNextTimeSlotExceptionalDate() {
             )
 
             // Store exceptional close date
-            NextTimeSlotView(
+            StoreInformationView(
                 store = storeFixtureMin
                     .fixtureStoreState(StoreState.OPEN)
                     .fixtureExceptionalDate(open = false)
                     .fixtureLabel("Fermeture exceptionelle", ""),
-                driveTimeSlot = null,
                 ladTimeSlot = null,
                 onClick = { },
                 onClickChangeStore = { },

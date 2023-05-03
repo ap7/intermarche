@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.home.view
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.material.Text
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -19,7 +20,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.StoreState
@@ -35,23 +39,22 @@ import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
+import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMSB
 import com.intermarche.moninter.ui.designsystem.organisms.MoreMenu
 import com.intermarche.moninter.ui.designsystem.utils.getContentDescriptionForAutomation
 import com.intermarche.moninter.ui.designsystem.utils.htmlStringResource
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.TimeFormatter
-import com.intermarche.moninter.utils.capitalize
-import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.uiFormat
-import org.threeten.bp.format.DateTimeFormatter
 
 @Composable
-fun NextTimeSlotView(
+fun StoreInformationView(
     store: Store?,
-    driveTimeSlot: NextTimeSlot?,
     ladTimeSlot: NextTimeSlot?,
     onClick: () -> Unit,
     onClickChangeStore: () -> Unit,
@@ -61,24 +64,41 @@ fun NextTimeSlotView(
         withElevation = true,
         modifier = Modifier
             .fillMaxWidth()
-            .wrapContentHeight()
+            .wrapContentHeight(),
+        onClick = onClick
     ) {
         Column(
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.clickable(onClick = onClick).padding(vertical = 8.dp)
+            modifier = Modifier.fillMaxWidth()
         ) {
-            StoreStateRow(store, onClickChangeStore, onClickTimeSlots)
-
+            StoreStateRow(store, onClickChangeStore)
             if (store?.eCommerceIsAvailable() == true) {
-                driveTimeSlot?.let { NextDriveTimeSlotRow(driveTimeSlot = it) }
-                ladTimeSlot?.let { NextLADTimeSlotRow(ladTimeSlot = it) }
-
-                // Error
-                if (driveTimeSlot == null && ladTimeSlot == null) {
+                ladTimeSlot?.freeDeliveryThresholdAmount?.let {
+                    ItmDivider()
+                    LADFreeDeliveryRow(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 8.dp),
+                        ladTimeSlot = ladTimeSlot
+                    )
+                }
+                ItmDivider()
+                if (ladTimeSlot != null) {
+                    TextContentMSB(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                onClickTimeSlots.invoke()
+                            }
+                            .padding(vertical = 8.dp),
+                        labelRes = R.string.home_see_next_slots_message,
+                        textAlign = TextAlign.Center
+                    )
+                } else {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(start = 52.dp, end = 16.dp)
+                            .padding(vertical = 8.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         TextContentMB(labelRes = R.string.home_next_timeslot_error_title)
                         TextContentMR(labelRes = R.string.home_next_timeslot_error_message)
@@ -91,11 +111,13 @@ fun NextTimeSlotView(
 
 @Composable
 private fun NextTimeSlotRow(
+    modifier: Modifier = Modifier,
     @DrawableRes iconRes: Int,
     contentDescription: String? = null,
     rightContent: @Composable RowScope.() -> Unit
 ) {
     Row(
+        modifier = modifier,
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
@@ -103,8 +125,8 @@ private fun NextTimeSlotRow(
             contentDescription = contentDescription,
             tint = ItmColors.defaultTextColor,
             modifier = Modifier
-                .padding(horizontal = 16.dp)
-                .size(24.dp)
+                .padding(end = 8.dp)
+                .size(16.dp)
         )
         rightContent()
     }
@@ -113,78 +135,66 @@ private fun NextTimeSlotRow(
 @Composable
 private fun StoreStateRow(
     store: Store?,
-    onClickChangeStore: () -> Unit,
-    onClickTimeSlots: () -> Unit
+    onClickChangeStore: () -> Unit
 ) {
-    NextTimeSlotRow(
-        iconRes = R.drawable.ic_magasin,
-        contentDescription = getContentDescriptionForAutomation(
-            id = R.string.home_store_image_content_desc
-        )
-    ) {
-        Column(
-            modifier = Modifier
-                .weight(1f)
-        ) {
-            store?.let {
-                val storeNameContentDesc = getContentDescriptionForAutomation(
-                    id = R.string.home_store_name_content_desc
-                )
-                TextContentMB(
-                    store.fullStoreName,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.semantics {
-                        contentDescription = storeNameContentDesc ?: store.fullStoreName
-                    }
-                )
-                TextContentMR(labelAnnotatedString = storeOpenUntilText(store = store))
-                StoreNextExceptionalDate(store = store)
+    store?.let { currentStore ->
+        Box {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 12.dp),
+            ) {
+                HomeStoreNameCompose(currentStore)
+                TextContentMR(labelAnnotatedString = storeOpenUntilText(store = currentStore))
+                StoreNextExceptionalDate(store = currentStore)
             }
-        }
-
-        val actions = mutableListOf(
-            stringResource(R.string.home_store_menu_change) to onClickChangeStore
-        )
-        if (store?.eCommerceIsAvailable() == true) {
-            actions.add(stringResource(R.string.home_store_menu_time_slots) to onClickTimeSlots)
-        }
-
-        MoreMenu(
-            actions,
-            modifier = Modifier.align(Alignment.Top),
-            contentDescription = getContentDescriptionForAutomation(
-                id = R.string.home_store_menu_content_desc
+            val actions = mutableListOf(
+                stringResource(R.string.home_store_menu_change) to onClickChangeStore
             )
-        )
+            MoreMenu(
+                actions = actions,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(top = 8.dp),
+                contentDescription = getContentDescriptionForAutomation(
+                    id = R.string.home_store_menu_content_desc
+                ),
+                iconModifier = Modifier.size(16.dp)
+            )
+        }
     }
 }
 
 @Composable
-private fun NextDriveTimeSlotRow(driveTimeSlot: NextTimeSlot) {
-    NextTimeSlotRow(iconRes = driveTimeSlot.accessMode.toImageRes()) {
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .padding(end = 16.dp)
-        ) {
-            TextContentMB(
-                labelRes = R.string.home_next_timeslot,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            TextContentMR(
-                driveTimeSlot.timeSlot.start.format(
-                    DateTimeFormatter.ofPattern(
-                        stringResource(R.string.home_next_timeslot_date_format),
-                        countryLocale
-                    )
-                ).capitalize(),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+private fun HomeStoreNameCompose(store: Store) {
+    val storeNameContentDesc = getContentDescriptionForAutomation(
+        id = R.string.home_store_name_content_desc
+    )
+    Text(
+        text = buildAnnotatedString {
+            withStyle(
+                style =
+                ItmTextStyles
+                    .subtitleB
+                    .toSpanStyle()
+                    .copy(color = ItmColors.primary)
+            ) {
+                append(store.modelLabel)
+                append(" ")
+            }
+            withStyle(
+                style = ItmTextStyles.subtitleB.toSpanStyle()
+                    .copy(color = ItmColors.defaultTextColor)
+            ) {
+                append(store.address.townLabel ?: "")
+            }
+        },
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.semantics {
+            contentDescription = storeNameContentDesc ?: store.fullStoreName
         }
-    }
+    )
 }
 
 @Composable
@@ -216,11 +226,10 @@ private fun StoreNextExceptionalDate(store: Store) {
     store.getNextExceptionalDate()?.let {
         val dateLabel = (
             if (it.date?.from == it.date?.to) it.date?.getLabelFrom(
-                true,
-                true,
-                forceShowYear = true
+                showMonth = true,
+                canShowYear = false
             )
-            else it.date?.getLabel(forceShowYear = true)
+            else it.date?.getLabel()
             ).toString()
         var slotLabel = it.slots
             ?.filterNotNull()
@@ -255,39 +264,23 @@ private fun StoreNextExceptionalDate(store: Store) {
 }
 
 @Composable
-private fun NextLADTimeSlotRow(ladTimeSlot: NextTimeSlot) {
+private fun LADFreeDeliveryRow(modifier: Modifier = Modifier, ladTimeSlot: NextTimeSlot) {
     NextTimeSlotRow(
+        modifier = modifier,
         iconRes = ladTimeSlot.accessMode.toImageRes()
     ) {
-        Column(
+        FreeDelivery(
             modifier = Modifier
-                .weight(1f)
-                .padding(end = 16.dp)
-        ) {
-            TextContentMB(
-                labelRes = R.string.home_next_lad_timeslot,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            TextContentMR(
-                ladTimeSlot.timeSlot.start.format(
-                    DateTimeFormatter.ofPattern(
-                        stringResource(R.string.home_next_timeslot_date_format),
-                        countryLocale
-                    )
-                ).capitalize(),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            FreeDelivery(ladTimeSlot)
-        }
+                .fillMaxWidth(),
+            timeSlot = ladTimeSlot
+        )
     }
 }
 
 @Suppress("ComplexMethod")
 @Composable
-private fun FreeDelivery(timeSlot: NextTimeSlot?, modifier: Modifier = Modifier) {
-    timeSlot?.apply {
+private fun FreeDelivery(timeSlot: NextTimeSlot, modifier: Modifier = Modifier) {
+    timeSlot.run {
         freeDeliveryThresholdAmount?.let { thresholdAmount ->
             val threshold =
                 PriceFormatter.itmPriceFormat(price = thresholdAmount, fractionDigits = 0)

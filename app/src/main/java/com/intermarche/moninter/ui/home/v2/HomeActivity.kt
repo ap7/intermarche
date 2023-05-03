@@ -20,6 +20,8 @@ import com.batch.android.Batch
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
+import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACT_CHANGE_STORE_EVENT
+import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACT_SHOW_TIME_SLOT_EVENT
 import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.data.tag.BatchTagSender.Companion.BATCH_ECOM_ATTRIBUTE_NAME
 import com.intermarche.moninter.databinding.HomeActivityBinding
@@ -57,7 +59,6 @@ import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FLAGSHIP
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.prospectus.prosprectusList.ProspectusListActivity
-import com.intermarche.moninter.ui.quickShopping.QuickShoppingActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
@@ -246,11 +247,9 @@ class HomeActivity :
         bindings.homeStoreAndLastOrderCompose.setContent {
             StoreAndLastOrderCompose(
                 viewModel.state,
-                onRedoOrderClick = { goTo(QuickShoppingActivity.createIntent(this)) },
                 onOrderClick = { orderPlaced ->
                     goTo(OrderDetailActivity.createIntent(this, orderPlaced.orderNumber))
                 },
-
                 onClickStoreDetails = {
                     val storeItm = tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]
                     val storeCity = tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]
@@ -269,13 +268,17 @@ class HomeActivity :
                 },
 
                 onClickChangeStore = {
+                    tagManager.tagEvent(INTERACT_CHANGE_STORE_EVENT)
                     storeLocatorActivityResultLauncher.launch(
                         StoreLocatorLauncherParams(
                             StoreType.DRIVE
                         )
                     )
                 },
-                onClickTimeSlots = { goTo(TimeSlotsActivity.createIntent(this)) },
+                onClickTimeSlots = {
+                    tagManager.tagEvent(INTERACT_SHOW_TIME_SLOT_EVENT)
+                    goTo(TimeSlotsActivity.createIntent(this))
+                },
                 onClickNoLoyalty = {
                     goTo(AccountActivity.createIntent(this@HomeActivity))
                 },
@@ -560,7 +563,6 @@ class HomeActivity :
                 }, {
                     Timber.e(it)
                 })
-            loadHomeHeaderImage()
         }
         swipeRefresh.isRefreshing = false
     }

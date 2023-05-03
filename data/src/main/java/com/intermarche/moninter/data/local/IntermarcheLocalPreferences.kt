@@ -30,7 +30,6 @@ class IntermarcheLocalPreferences(
         private const val USER_SHELVES_DISPLAY_CHOICE = "USER_SHELVES_DISPLAY_CHOICE"
         private const val NUMBER_OF_TIME_SNACK_BAR_SUBSTITUTION_SHOWED =
             "number_of_time_snack_bar_substitution_showed"
-        private const val REDO_ORDER_NEW_FEATURE_KEY = "REDO_ORDER_NEW_FEATURE_KEY"
         private const val SCAN_INNIT_FEEDBACK_DATE = "scan_innit_feedback_date"
         private const val SCAN_INNIT_FEEDBACK_NUMBER = "scan_innit_feedback_number"
         private const val ONLY_ITM_PRODUCT_KEY = "only_itm_product_key"
@@ -233,16 +232,6 @@ class IntermarcheLocalPreferences(
     override fun getNumberOfShowSubstutionAlertUser(): Long {
         synchronized(this) {
             return preferencesStorage.getLong(NUMBER_OF_TIME_SNACK_BAR_SUBSTITUTION_SHOWED)
-        }
-    }
-
-    override fun isRedoOrderNewFeatureVisible(): Boolean {
-        synchronized(this) {
-            val isVisible = preferencesStorage.getBoolean(REDO_ORDER_NEW_FEATURE_KEY, true)
-            if (isVisible) {
-                preferencesStorage.save(REDO_ORDER_NEW_FEATURE_KEY, false)
-            }
-            return isVisible
         }
     }
 

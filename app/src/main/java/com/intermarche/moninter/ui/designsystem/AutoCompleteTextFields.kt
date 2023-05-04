@@ -1,7 +1,9 @@
 package com.intermarche.moninter.ui.designsystem
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -12,6 +14,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.ImeAction
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
@@ -34,14 +37,15 @@ fun AutoCompleteOutlinedTextField(
     @StringRes errorMessageRes: Int? = null,
     errorMessageAnnotatedString: AnnotatedString? = null,
     errorMessageResData: LabelHolder? = null,
-    imeAction: ImeAction = ImeAction.Done
+    imeAction: ImeAction = ImeAction.Done,
+    keyboardActions: KeyboardActions? = null
 ) {
     var expanded by remember { mutableStateOf(false) }
 
     ExposedDropdownMenuBox(
         expanded = expanded,
         onExpandedChange = { expanded = !expanded },
-        modifier = modifier
+        modifier = modifier.focusable(false)
     ) {
         ItmOutlinedTextField(
             labelString = labelString,
@@ -60,9 +64,17 @@ fun AutoCompleteOutlinedTextField(
             errorMessageRes = errorMessageRes,
             errorMessageAnnotatedString = errorMessageAnnotatedString,
             errorMessageResData = errorMessageResData,
-            modifier = Modifier.fillMaxWidth().menuAnchor(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .menuAnchor()
+                .onFocusChanged { focusState ->
+                    if (!focusState.hasFocus) {
+                        expanded = false
+                    }
+                },
             imeAction = imeAction,
-            singleLine = true
+            singleLine = true,
+            keyboardActions = keyboardActions
         )
         ExposedDropdownMenu(
             expanded = expanded && suggestions.isNotEmpty(),

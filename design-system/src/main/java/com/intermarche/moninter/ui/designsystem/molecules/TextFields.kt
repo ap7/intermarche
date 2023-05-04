@@ -68,7 +68,8 @@ fun ItmOutlinedTextField(
     keyboardType: KeyboardType = KeyboardType.Text,
     imeAction: ImeAction = ImeAction.Done,
     singleLine: Boolean = false,
-    maxLines: Int = Int.MAX_VALUE
+    maxLines: Int = Int.MAX_VALUE,
+    keyboardActions: KeyboardActions? = null
 ) {
     val colors = TextFieldDefaults.textFieldColors(
         textColor = ItmColors.defaultTextColor,
@@ -157,7 +158,7 @@ fun ItmOutlinedTextField(
                 imeAction = imeAction,
                 keyboardType = keyboardType
             ),
-            keyboardActions = KeyboardActions(onDone = { keyboardController?.hide() }),
+            keyboardActions = keyboardActions ?: KeyboardActions(onDone = { keyboardController?.hide() }),
             singleLine = singleLine,
             maxLines = maxLines,
             modifier = Modifier.fillMaxWidth()

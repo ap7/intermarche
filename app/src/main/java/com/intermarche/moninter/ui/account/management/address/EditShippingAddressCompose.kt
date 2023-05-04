@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
@@ -21,7 +22,9 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
@@ -91,6 +94,7 @@ fun EditShippingAddressCompose(
             snackbarHost = { ItmSnackbarHost(snackbarData) },
             modifier = Modifier.fillMaxSize()
         ) {
+            val focusManager = LocalFocusManager.current
             Column(
                 verticalArrangement = spacedBy(16.dp),
                 modifier = Modifier
@@ -106,7 +110,10 @@ fun EditShippingAddressCompose(
                     maxChars = labelMaxLength,
                     isError = labelError,
                     errorMessageRes = R.string.signup_error_field_required,
-                    imeAction = ImeAction.Next
+                    imeAction = ImeAction.Next,
+                    keyboardActions = KeyboardActions(onNext = {
+                        focusManager.moveFocus(FocusDirection.Next)
+                    })
                 )
 
                 ItmOutlinedTextField(
@@ -117,7 +124,10 @@ fun EditShippingAddressCompose(
                     isError = addressMainErrorMessage != null,
                     errorMessageRes = addressMainErrorMessage,
                     modifier = Modifier.fillMaxWidth(),
-                    imeAction = ImeAction.Next
+                    imeAction = ImeAction.Next,
+                    keyboardActions = KeyboardActions(onNext = {
+                        focusManager.moveFocus(FocusDirection.Next)
+                    })
                 )
 
                 AutoCompleteOutlinedTextField(
@@ -126,7 +136,10 @@ fun EditShippingAddressCompose(
                     value = supplement ?: "",
                     onValueChange = onSelectSupplement,
                     modifier = Modifier.fillMaxWidth(),
-                    imeAction = ImeAction.Done
+                    imeAction = ImeAction.Done,
+                    keyboardActions = KeyboardActions(onDone = {
+                        focusManager.moveFocus(FocusDirection.Down)
+                    })
                 )
 
                 ItmOutlinedTextField(
@@ -271,7 +284,9 @@ fun SearchScreen(
                     itemsIndexed(suggestions) { index, (suggestion, label) ->
                         if (index == suggestions.size - 1) {
                             ItmDivider(
-                                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(horizontal = 16.dp)
                             )
                         }
                         TextContentSR(

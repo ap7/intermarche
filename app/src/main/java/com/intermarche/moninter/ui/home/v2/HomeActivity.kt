@@ -36,7 +36,6 @@ import com.intermarche.moninter.domain.store.user.StoreStatusUnknown
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserShouldChooseBetween
 import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.ShortcutFactory
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.LuckyCartBannerCompose
@@ -52,7 +51,6 @@ import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.home.HomeViewModel
 import com.intermarche.moninter.ui.home.v3.homepromotion.HomePromotionSliderComposable
-import com.intermarche.moninter.ui.home.v3.homepromotion.HomeTileProspectusComposable
 import com.intermarche.moninter.ui.home.view.StoreAndLastOrderCompose
 import com.intermarche.moninter.ui.order.itm.OrderDetailActivity
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FLAGSHIP
@@ -284,7 +282,8 @@ class HomeActivity :
                 },
                 onClickLoyatyOk = {
                     goTo(AccountAdvantagesActivity.createIntent(this@HomeActivity))
-                }
+                },
+                onProspectusRedirection = ::redirectToProspectus
             )
         }
 
@@ -349,20 +348,7 @@ class HomeActivity :
                 }
             }
         }
-        if (FeatureFlippingConfig.isAbTestSliderHomePageEnabled()) {
-            viewModel.homePromotionSliderState.map { it.isVisible }.distinctUntilChanged().onEach {
-                bindings.homeTileProspectus.isVisible = it
-            }.launchIn(lifecycleScope)
-            bindings.homeTileProspectus.setContent {
-                MonInterTheme {
-                    HomeTileProspectusComposable(
-                        onProspectusRedirection = {
-                            redirectToProspectus()
-                        }
-                    )
-                }
-            }
-        }
+
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 viewModel.showAccountIncompleteFlow.collectLatest {

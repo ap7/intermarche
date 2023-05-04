@@ -34,6 +34,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.home.HomeUiState
 import com.intermarche.moninter.ui.home.LoyaltyBalanceUiState
 import com.intermarche.moninter.ui.home.LoyaltyPortugalUiState
+import com.intermarche.moninter.ui.home.v3.homepromotion.HomeTileProspectusComposable
 import kotlinx.coroutines.flow.StateFlow
 
 @Composable
@@ -45,7 +46,8 @@ fun StoreAndLastOrderCompose(
     onClickChangeStore: () -> Unit,
     onClickTimeSlots: () -> Unit,
     onClickNoLoyalty: () -> Unit,
-    onClickLoyatyOk: () -> Unit
+    onClickLoyatyOk: () -> Unit,
+    onProspectusRedirection: () -> Unit
 ) {
     val currentState = state.collectAsState()
 
@@ -118,6 +120,10 @@ fun StoreAndLastOrderCompose(
                             onClickNoLoyalty()
                         }
                     }
+                    HomeTileProspectusComposable(
+                        onProspectusRedirection = onProspectusRedirection
+
+                    )
                 }
             }
         }

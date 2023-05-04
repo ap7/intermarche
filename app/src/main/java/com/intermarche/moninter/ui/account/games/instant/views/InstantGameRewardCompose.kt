@@ -52,7 +52,7 @@ fun InstantGameRewardResultContainer(
             ItmCard(modifier = Modifier.padding(24.dp), withElevation = true) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(24.dp),
+                    verticalArrangement = Arrangement.spacedBy(32.dp),
                     modifier = Modifier.padding(16.dp)
                 ) {
                     TextTitle1(
@@ -62,13 +62,14 @@ fun InstantGameRewardResultContainer(
                     Image(
                         painter = painterResource(id = R.drawable.img_fid_card),
                         contentDescription = "",
-                        modifier = Modifier.width(80.dp)
+                        modifier = Modifier.width(96.dp)
                     )
                     InstantGameRegularButton(
                         R.string.games_instant_reward_no_card_cta,
-                        campaignState
+                        campaignState,
+                        Modifier.fillMaxWidth().padding(horizontal = 16.dp)
                     ) {
-                        // listener.invoke(InstantGameAction.SeeCardOptions)
+                        listener.invoke(InstantGameAction.SeeCardOptions)
                     }
                 }
             }
@@ -113,7 +114,7 @@ fun InstantGameRewardBase(
                         fontFamily = intermarcheFont,
                         fontSize = 32.sp,
                         fontStyle = FontStyle.Italic,
-                        fontWeight = FontWeight.Bold
+                        fontWeight = FontWeight.ExtraBold
                     )
                     TextContentLR(labelRes = subtitle, textAlign = TextAlign.Center)
                 }

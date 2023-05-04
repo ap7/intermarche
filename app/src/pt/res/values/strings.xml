@@ -1709,6 +1709,10 @@
     <string name="games_instant_reward_no_card_cta">T_Créer ou associer ma carte</string>
     <string name="games_instant_reward_no_card_play_again">T_Jouer avec un autre ticket</string>
 
+    <string name="games_instant_card_created_title">T_ET HOP !</string>
+    <string name="games_instant_card_created_subtitle">T_Une chance supplémentaire\nde gagner à chaque passage\nen caisse.</string>
+    <string name="c">T_Retourner à mon compte</string>
+
     <string name="account_tickets_return">Talão de devolução</string>
     <string name="account_tickets_return_detail">A minha nota de crédito no valor de %s</string>
     <string name="account_tickets_return_paid_detail">O seu reembolso de %s</string>

@@ -32,6 +32,11 @@ fun GameTextTitle(value: String) {
 }
 
 @Composable
+fun GameTextTitle2(value: String) {
+    Text(value, fontSize = 32.sp, fontStyle = FontStyle.Italic, style = gameTextStyle)
+}
+
+@Composable
 fun GameTextSubtitle(value: String) {
     Text(value, fontSize = 32.sp, style = gameTextStyle)
 }

@@ -96,6 +96,7 @@ import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.domain.home.TGTGRepository
 import com.intermarche.moninter.domain.incidents.IncidentsUseCase
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
+import com.intermarche.moninter.domain.loyalty.CreateLoyaltyCardUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.mkpsellerinfo.GetMkpSellerEvaluationsUseCase
 import com.intermarche.moninter.domain.notification.NotificationRepository
@@ -1494,8 +1495,11 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideInstantGameViewModelFactory(useCase: GamesUseCase): InstantGameViewModelFactory {
-        return InstantGameViewModelFactory(useCase)
+    fun provideInstantGameViewModelFactory(
+        useCase: GamesUseCase,
+        loyaltyUseCase: CreateLoyaltyCardUseCase
+    ): InstantGameViewModelFactory {
+        return InstantGameViewModelFactory(useCase, loyaltyUseCase)
     }
 
     @Provides

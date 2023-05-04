@@ -439,12 +439,14 @@
     <string name="delivery_card_drive24_error_max_volume_message">Votre panier contient plus de %s L. Réduisez les quantités pour bénéficier du Drive 24/24.</string>
 
     <plurals name="delivery_card_drive24_error_cumbersome_title">
-        <item quantity="one">1 produit non stockable en Drive 24/24</item><item quantity="other">%s produits non stockables en Drive 24/24</item>
+        <item quantity="one">1 produit non stockable en Drive 24/24</item>
+        <item quantity="other">%s produits non stockables en Drive 24/24</item>
     </plurals>
     <string name="delivery_card_drive24_error_cumbersome_message">Certains produits dans votre panier (encombrants, surgelés, traditionnels) ne peuvent pas êtres stockés en Drive 24/24.</string>
     <string name="delivery_card_drive24_error_cumbersome_cta">Voir les produits concernés</string>
     <plurals name="delivery_card_drive24_error_cumbersome_dialog_title">
-        <item quantity="one">1 produit non stockable en Drive 24/24</item><item quantity="other">%s produits non stockables en Drive 24/24</item>
+        <item quantity="one">1 produit non stockable en Drive 24/24</item>
+        <item quantity="other">%s produits non stockables en Drive 24/24</item>
     </plurals>
     <string name="delivery_card_drive24_error_cumbersome_dialog_message">Pour commander ces produits, choisissez un autre mode de retrait ou de livraison.   Si vous souhaitez tout de même bénéficier du retrait en Drive 24/24, supprimez ces produits de votre panier.</string>
     <string name="delivery_card_drive24_error_cumbersome_dialog_cta">Supprimer ces produits</string>
@@ -1840,6 +1842,10 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="games_instant_reward_no_card">Une autre chance de gagner à chaque passage en caisse ?</string>
     <string name="games_instant_reward_no_card_cta">Créer ou associer ma carte</string>
     <string name="games_instant_reward_no_card_play_again">Jouer avec un autre ticket</string>
+
+    <string name="games_instant_card_created_title">ET HOP !</string>
+    <string name="games_instant_card_created_subtitle">Une chance supplémentaire\nde gagner à chaque passage\nen caisse.</string>
+    <string name="games_instant_card_created_account">Retourner à mon compte</string>
 
     <string name="account_tickets_return">Ticket retour</string>
     <string name="account_tickets_return_detail">Mon avoir d\'une valeur de %s</string>

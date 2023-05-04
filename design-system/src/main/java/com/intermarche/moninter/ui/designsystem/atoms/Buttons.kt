@@ -319,6 +319,53 @@ fun SecondaryOutlinedButtonBlack(
     }
 }
 
+@Composable
+fun SecondaryOutlinedButtonWhite(
+    label: String,
+    onClick: () -> Unit,
+    isLoading: Boolean = false,
+    isLarge: Boolean = false,
+    enabled: Boolean = true,
+    @DrawableRes iconRes: Int? = null,
+    ignoreDrawableTint: Boolean = false,
+    isTransparentContainer: Boolean = true,
+    modifier: Modifier = Modifier
+) {
+    OutlinedButton(
+        onClick = {
+            if (!isLoading) onClick.invoke()
+        },
+        shape = buttonShape,
+        border = BorderStroke(1.dp, if (enabled) ItmColors.white else ItmColors.grey500),
+        colors = ButtonDefaults.outlinedButtonColors(
+            containerColor = if (isTransparentContainer) Color.Transparent else ItmColors.white,
+            contentColor = ItmColors.white,
+            disabledContentColor = ItmColors.grey500
+        ),
+        enabled = enabled,
+        modifier = modifier.semantics { contentDescription = label }
+
+    ) {
+        if (isLoading) {
+            ItmLoaderBlackSmall(withContaner = false)
+        } else {
+            iconRes?.let {
+                Icon(
+                    painterResource(iconRes),
+                    contentDescription = null,
+                    modifier = Modifier.padding(end = 8.dp),
+                    tint = if (ignoreDrawableTint) Color.Unspecified else LocalContentColor.current
+                )
+            }
+            Text(
+                label,
+                style = getButtonTextStyle(isLarge),
+                textAlign = TextAlign.Center
+            )
+        }
+    }
+}
+
 fun getButtonTextStyle(isLarge: Boolean): TextStyle {
     return if (isLarge) ItmTextStyles.buttonL else ItmTextStyles.buttonM
 }

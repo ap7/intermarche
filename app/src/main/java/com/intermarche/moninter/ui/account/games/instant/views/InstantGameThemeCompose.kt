@@ -182,16 +182,20 @@ fun InstantGameButtonPlay(
 fun InstantGameRegularButton(
     wordingRes: Int,
     uiState: InstantGameThemeUiState,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     listener: () -> Unit,
 ) {
     Button(
         { listener.invoke() },
+        enabled = enabled,
         shape = buttonShape,
         colors = ButtonDefaults.buttonColors(
             containerColor = uiState.colorCode,
             disabledContainerColor = ItmColors.outline,
             disabledContentColor = ItmColors.grey700
         ),
+        modifier = modifier
     ) {
         TextContentMB(
             labelRes = wordingRes,

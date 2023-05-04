@@ -55,7 +55,7 @@ open class BaseInstantGameViewModel(
 data class InstantGameThemeUiState(
     val backgroundUrl: String? = null,
     val logoUrl: String? = null,
-    val colorCode: Color = Color.Transparent,
+    val colorCode: Color = Color.DarkGray,
     val prefix: String? = null,
     val description: String? = null,
     val suffix: String? = null,

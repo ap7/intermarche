@@ -4,7 +4,7 @@ import com.intermarche.moninter.domain.BusinessException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.checkout.UserNotConnectedException
 
-const val GAME_REQUEST_RECEIPT_TYPE = "1"
+const val GAME_REQUEST_RECEIPT_TYPE = "RECEIPT"
 
 class GamesUseCase(
     private val repo: GamesRepository,
@@ -27,7 +27,7 @@ class GamesUseCase(
         return if (accountId?.isEmpty() != false) {
             Result.failure(UserNotConnectedException())
         } else {
-            repo.playSession(accountId, sessionId, null)
+            repo.playSession(accountId, sessionId)
         }
     }
 

@@ -24,7 +24,7 @@ class GamesRepositoryImpl(
         value: String,
     ): Result<GameSessions> {
         return executeSafeApiResponse {
-            api.getSessions(userId, GamesSessionRequestJson(type, value))
+            api.getSessions(userId, type, value)
         }.mapCatching { sessionJson ->
             sessionJson.toDomain() ?: kotlin.run {
                 val exception = GameMalFormedDataException(
@@ -38,11 +38,10 @@ class GamesRepositoryImpl(
 
     override suspend fun playSession(
         userId: String,
-        sessionId: String,
-        chanceId: String?
+        sessionId: String
     ): Result<GameSessionPlay> {
         return executeSafeApiResponse {
-            api.playSession(userId, GamesSessionPlayRequestJson(sessionId, chanceId))
+            api.playSession(userId, sessionId)
         }.mapCatching { burnSession ->
             burnSession.toDomain() ?: kotlin.run {
                 val exception = PlaySessionMalFormedDataException(

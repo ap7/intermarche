@@ -78,7 +78,7 @@ class InstantGameViewModel(
             currentSession?.let { result ->
                 _instantGameUiState.update {
                     it.copy(
-                        type = if (result.winner == 1) InstantGameType.REWARD_WIN
+                        type = if (result.winner) InstantGameType.REWARD_WIN
                         else InstantGameType.REWARD_LOSE,
                         backHandlerEnabled = true
                     )

@@ -13,14 +13,14 @@ data class GameSessionsJson(
 
 @Keep
 data class GameSessionJson(
-    @SerializedName("order_date") val date: String?,
-    @SerializedName("session_id") val sessionId: Int?,
-    @SerializedName("list_chance") val listChances: List<GameSessionChanceJson>?,
+    @SerializedName("orderDate") val date: String?,
+    @SerializedName("sessionId") val sessionId: Int?,
+    @SerializedName("chances") val listChances: List<GameSessionChanceJson>?,
 )
 
 @Keep
 data class GameSessionChanceJson(
-    @SerializedName("chance_id") val chanceId: Int?,
+    @SerializedName("chanceId") val chanceId: Int?,
     @SerializedName("nbr_try") val nbTries: Int?
 )
 

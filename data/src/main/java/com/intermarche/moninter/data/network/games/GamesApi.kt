@@ -1,23 +1,24 @@
 package com.intermarche.moninter.data.network.games
 
 import retrofit2.Response
-import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Path
+import retrofit2.http.Query
 
 interface GamesApi {
 
-    @POST("games/v1/customers/{customerId}/games")
+    @POST("animations-commerciales/v1/customers/{customerId}/games/sessions")
     suspend fun getSessions(
         @Path("customerId") userId: String,
-        @Body requestJson: GamesSessionRequestJson
+        @Query("type") type: String,
+        @Query("code") code: String,
     ): Response<GameSessionsJson>
 
-    @POST("games/v1/customers/{customerId}/play")
+    @POST("animations-commerciales/v1/customers/{customerId}/sessions/{sessionId}/play")
     suspend fun playSession(
         @Path("customerId") userId: String,
-        @Body requestJson: GamesSessionPlayRequestJson
+        @Path("sessionId") sessionId: String,
     ): Response<GameSessionPlayResponseJson>
 
     @GET("/animations-commerciales/v1/gamesCampaign")

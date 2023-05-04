@@ -6,8 +6,8 @@ import com.intermarche.moninter.domain.games.GameSessionPlay
 
 @Keep
 data class GameSessionPlayResponseJson(
-    @SerializedName("winner") val winner: Int?,
-    @SerializedName("game_url") val gameUrl: String?,
+    @SerializedName("winner") val winner: Boolean?,
+    @SerializedName("gameUrl") val gameUrl: String?,
 )
 
 fun GameSessionPlayResponseJson.toDomain(): GameSessionPlay? {

@@ -22,6 +22,6 @@ data class GameSessionChance(
 
 @Keep
 data class GameSessionPlay(
-    val winner: Int,
+    val winner: Boolean,
     val gameUrl: String,
 )

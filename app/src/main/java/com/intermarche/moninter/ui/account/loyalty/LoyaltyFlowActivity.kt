@@ -2,8 +2,6 @@ package com.intermarche.moninter.ui.account.loyalty
 
 import android.os.Bundle
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.account.management.AccountActivity
-import com.intermarche.moninter.utils.goTo
 
 abstract class LoyaltyFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
     companion object {
@@ -15,12 +13,6 @@ abstract class LoyaltyFlowActivity(layoutId: Int) : BaseActivity(layoutId) {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (isFlowExpress()) {
-            viewModel.shouldResetLoyaltyFlow = false
-        } else if (viewModel.shouldResetLoyaltyFlow) {
-            goTo(AccountActivity.createIntent(this))
-            finish()
-        }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
     }
 

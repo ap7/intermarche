@@ -7,8 +7,8 @@ import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyFormActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.loyalty.GenericAdvantagesScreen
 import com.intermarche.moninter.ui.openCustomTab
@@ -39,7 +39,7 @@ class LoyaltyAdvantagesActivity : BaseActivity(R.layout.generic_activity_nocart_
                         getString(R.string.op_card),
                         eventPageName = getString(R.string.screen_sscard_has_card_choice)
                     )
-                    goTo(LoyaltyFormActivity.createIntent(this, flowExpress = true))
+                    goTo(LoyaltyTosActivity.createIntent(this))
                 }, {
                     tagManager.tagEvent(
                         getString(R.string.interaction_loyalty_keep_card),

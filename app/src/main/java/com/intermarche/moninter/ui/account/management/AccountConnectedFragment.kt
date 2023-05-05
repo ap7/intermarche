@@ -35,8 +35,8 @@ import com.intermarche.moninter.ui.account.games.GamesHubActivity
 import com.intermarche.moninter.ui.account.legal.notice.AccountLegalNoticeActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyFormActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.account.management.AccountConnectedViewModel.AccountDashboardActions
 import com.intermarche.moninter.ui.account.management.accountdashboard.AccountDashboardCompose
 import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoActivity
@@ -142,7 +142,7 @@ class AccountConnectedFragment : BaseFragment() {
                     getString(R.string.op_card),
                     eventPageName = getString(R.string.screen_sscard_has_card_choice)
                 )
-                goTo(LoyaltyFormActivity.createIntent(requireActivity(), flowExpress = true))
+                goTo(LoyaltyTosActivity.createIntent(requireActivity()))
             }
             AccountDashboardActions.GoToLinkCard -> {
                 tagManager.tagEvent(

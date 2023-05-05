@@ -101,7 +101,6 @@ class SignUpModule {
             urlEnvConfig,
             form,
             storesManager,
-            true,
             loyaltyRepository,
             localPreferences
         )

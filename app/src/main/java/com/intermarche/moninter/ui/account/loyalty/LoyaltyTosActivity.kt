@@ -91,9 +91,6 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
         injector.signUpComponent().inject(this)
         isReadOnly = intent.getBooleanExtra(READ_ONLY_KEY, false)
         tosWithResult = intent.getBooleanExtra(TOS_WITH_RESULT_KEY, false)
-        if (isReadOnly || tosWithResult) {
-            viewModel.shouldResetLoyaltyFlow = false
-        }
         super.onCreate(savedInstanceState)
         isLinkingOperation = viewModel.flowType !is CREATION
         isCardOperational = viewModel.flowType is LINKING

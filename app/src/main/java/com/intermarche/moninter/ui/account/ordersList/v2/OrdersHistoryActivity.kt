@@ -11,8 +11,8 @@ import com.intermarche.moninter.domain.account.tickets.StoreTicket
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyFormActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
+import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.OrdersRedirectionType
 import com.intermarche.moninter.ui.account.ordersList.v2.itm.OrdersHistoryViewModel
@@ -142,7 +142,7 @@ class OrdersHistoryActivity :
                 openCustomTab(urlEnvConfig.loyaltyAdvantagesUrl)
             }
             OrdersHistoryActions.CardCreate -> {
-                goTo(LoyaltyFormActivity.createIntent(this, flowExpress = true))
+                goTo(LoyaltyTosActivity.createIntent(this))
             }
             OrdersHistoryActions.CardLink -> {
                 goTo(LoyaltyLinkingActivity.createIntent(this))

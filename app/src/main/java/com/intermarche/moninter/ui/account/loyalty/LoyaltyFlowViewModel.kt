@@ -51,7 +51,6 @@ class LoyaltyFlowViewModel(
     urlEnvConfig: UrlEnvConfig,
     val form: FullFormModel,
     val storesManager: UserStoresManager,
-    var shouldResetLoyaltyFlow: Boolean,
     private val loyaltyRepository: LoyaltyRepository,
     private val localPreferences: LocalPreferences,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
@@ -227,7 +226,7 @@ class LoyaltyFlowViewModel(
                     )
                 }
             } ?: emptyList()
-            if (flowType is LINKING) {
+            if (flowType is LINKING || flowType is LS_CARD_FLOW) {
                 linkLoyaltyCardToAccount(tos)
             } else {
                 createLoyaltyCardForAccount(tos)

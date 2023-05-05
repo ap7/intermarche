@@ -124,7 +124,6 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
         } ?: kotlin.run {
             viewModel.flowType = LINKING(false)
         }
-        viewModel.shouldResetLoyaltyFlow = false
         if (intent.extras?.containsKey(CUSTOM_CONTEXT) == true) {
             viewModel.customContext =
                 intent.extras?.getSerializable(CUSTOM_CONTEXT) as? NavigableActivity.Type
@@ -192,17 +191,10 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                         } else {
                             viewModel.operationalCardStoreId = it.infos?.storeId
                         }
-
-                        if ((viewModel.isAccountMinimal() || flowAccountCreation) &&
-                            (viewModel.flowType is LINKING)
-                        ) {
+                        if (viewModel.isAccountMinimal() || flowAccountCreation) {
                             goTo(LoyaltyFormActivity.createIntent(this))
                         } else {
-                            if (viewModel.flowType is LS_CARD_FLOW) goTo(
-                                LoyaltyFormActivity.createIntent(
-                                    this
-                                )
-                            ) else goTo(LoyaltyTosActivity.createIntent(this))
+                            goTo(LoyaltyTosActivity.createIntent(this))
                         }
                         tagManager.tagEvent(
                             if (viewModel.flowType is LS_CARD_FLOW) getString(

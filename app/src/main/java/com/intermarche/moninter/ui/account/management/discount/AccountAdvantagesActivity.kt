@@ -20,7 +20,6 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.advantages.LoyaltyAdvantagesActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyFormActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
@@ -160,7 +159,7 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
 
     object CardCreate : FidelityActions(true) {
         override fun action(activity: Activity) {
-            activity.goTo(LoyaltyFormActivity.createIntent(activity, flowExpress = true))
+            activity.goTo(LoyaltyTosActivity.createIntent(activity))
         }
 
         override fun tracking(activity: Activity, tagManager: TagManager) {

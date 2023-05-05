@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.store.delivery
 import androidx.annotation.Keep
 import com.intermarche.moninter.data.network.cart.SynchronizeCartResponseJson
 import com.intermarche.moninter.data.network.cart.toDomain
+import com.intermarche.moninter.data.network.cart.toItem
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.data.network.shopAnimations.toShopAnimation
 import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson.DeliveryCostJson
@@ -37,6 +38,11 @@ fun StoreDeliveryJson.toCheckoutMethods(
     cartJson: SynchronizeCartResponseJson.ShoppingCartJson.CartJson? = null,
     metadata: SynchronizeCartResponseJson.ShoppingCartJson.MetaDataJson? = null
 ): DeliveryMethods {
+    val seller = SynchronizedItems.CartSeller(
+        id = cartJson?.seller?.id ?: ITM_SELLER_ID,
+        name = cartJson?.seller?.name ?: ITM_SELLER_NAME,
+        amount = cartJson?.amount
+    )
     return DeliveryMethods(
         isLoyaltyActive = isLoyaltyActive ?: false,
         isDiscountActive = isDiscountActive ?: false,
@@ -52,7 +58,7 @@ fun StoreDeliveryJson.toCheckoutMethods(
             lotProductsList = emptyList(),
             animations = emptyList(),
             valorization = cartJson?.valorization?.toDomain(),
-            items = emptyList(),
+            items = cartJson?.products?.map { it.toItem(seller) } ?: emptyList(),
             acceptsSubstitution = true,
             cartType = SynchronizedItems.CartType.PDV,
             amount = cartJson?.amount ?: 0.0,

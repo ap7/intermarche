@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.CurrentlyBenefit
+import com.intermarche.moninter.domain.product.GoodDealBenefit
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
 import com.intermarche.moninter.domain.product.details.isAvoidableScore
 import com.intermarche.moninter.ui.ImageLoadingOptions
@@ -348,7 +349,7 @@ fun BenefitPrice(
     state: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit
 ) {
-    val benefit = state.benefit.takeIf { it !is CurrentlyBenefit }
+    val benefit = state.benefit.takeUnless { it is CurrentlyBenefit || it is GoodDealBenefit }
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,

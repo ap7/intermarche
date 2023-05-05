@@ -29,6 +29,7 @@ interface AccountApi {
     @GET("/auth/v2/identity/verify_email")
     suspend fun validateEmail(
         @Query("email", encoded = true) email: String,
+        @Query("scope") scope: String = VERIFY_EMAIL_SCOPE,
         @Header(CAPTCHA_HEADER_KEY) captchaToken: String?
     ): Response<Unit>
 
@@ -129,3 +130,4 @@ interface AccountApi {
 }
 
 const val CAPTCHA_HEADER_KEY = "X-ITM-CAPTCHA"
+const val VERIFY_EMAIL_SCOPE = "IDENTITY_CREATION"

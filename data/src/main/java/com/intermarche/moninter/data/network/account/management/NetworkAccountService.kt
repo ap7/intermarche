@@ -149,7 +149,7 @@ class NetworkAccountService(
                     }
                     accountApi.validateFields(account.toJson(), captchaToken = recaptchaToken)
                 } else {
-                    accountApi.validateEmail(email, recaptchaToken)
+                    accountApi.validateEmail(email = email, captchaToken = recaptchaToken)
                 }
             }.recoverCatching {
                 throw handleAccountCreationError(it)

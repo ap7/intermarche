@@ -29,23 +29,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
-import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.SubtitleB
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
-import com.intermarche.moninter.ui.product.productcell.previewCell1
-import com.intermarche.moninter.ui.product.productcell.previewCell2
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.store.shop.defaultList.DefaultProductListScreen
 import com.intermarche.moninter.ui.store.shop.defaultList.ProductListData
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
@@ -163,37 +157,5 @@ private fun Scrim(
             .then(dismissModifier)
     ) {
         drawRect(color = color, alpha = alpha)
-    }
-}
-
-@Composable
-@Preview
-fun BottomSheetPreview() {
-    MonInterTheme {
-        val productListFixture = ProductListData(
-            list = listOf(previewCell1, previewCell2),
-            isUserSignIn = true
-        )
-        EndCapBottomSheetContent(productListFixture)
-    }
-}
-
-@Preview
-@Composable
-fun PreviewScreen() {
-    MonInterTheme {
-        val state = MutableStateFlow(false)
-        RoundModalBottomSheetCompose(state) {
-            val productListFixture = ProductListData(
-                list = listOf(previewCell1, previewCell2),
-                isUserSignIn = true
-            )
-            EndCapBottomSheetContent(productListFixture)
-        }
-
-        LaunchedEffect(key1 = Unit, block = {
-            delay(2000)
-            state.emit(true)
-        })
     }
 }

@@ -20,7 +20,7 @@ class UrlEnvConfig private constructor(
 ) {
 
     companion object {
-        val defautTermsOfServiceUrl = "https://www.intermarche.com/home.getCguData.do/"
+        val defautTermsOfServiceUrl = "https://www.loja-online.intermarche.pt/stores/tos"
         val defautLoyaltyAdvantagesUrl = "https://pp-www.intermarche.com/contents/" +
             "la-carte/programme-fidelite.adaptative.html"
         val catalinaKey = "1320686422602744"

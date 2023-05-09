@@ -269,7 +269,7 @@ fun InstantGameNoCard(
 
 @Preview
 @Composable
-fun InstantGameNoCardComposePreview() {
+private fun InstantGameNoCardComposePreview() {
     MonInterTheme {
         InstantGameCompose(
             InstantGameThemeUiState(),
@@ -281,7 +281,7 @@ fun InstantGameNoCardComposePreview() {
 
 @Preview
 @Composable
-fun InstantGameRewardLoseComposePreview() {
+private fun InstantGameRewardLoseComposePreview() {
     MonInterTheme {
         InstantGameCompose(
             InstantGameThemeUiState(),
@@ -293,7 +293,7 @@ fun InstantGameRewardLoseComposePreview() {
 
 @Preview
 @Composable
-fun InstantGameRewardWinComposePreview() {
+private fun InstantGameRewardWinComposePreview() {
     MonInterTheme {
         InstantGameCompose(
             InstantGameThemeUiState(),
@@ -305,7 +305,7 @@ fun InstantGameRewardWinComposePreview() {
 
 @Preview
 @Composable
-fun InstantGameCardCreationComposePreview() {
+private fun InstantGameCardCreationComposePreview() {
     MonInterTheme {
         InstantGameCompose(
             InstantGameThemeUiState(),
@@ -317,7 +317,7 @@ fun InstantGameCardCreationComposePreview() {
 
 @Preview
 @Composable
-fun InstantGameCardCreatedComposePreview() {
+private fun InstantGameCardCreatedComposePreview() {
     MonInterTheme {
         InstantGameCompose(
             InstantGameThemeUiState(),

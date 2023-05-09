@@ -47,12 +47,15 @@ fun InstantGameRewardResultContainer(
     content: @Composable () -> Unit
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
-        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(24.dp),
+            modifier = Modifier.fillMaxSize()
+        ) {
             content()
-            ItmCard(modifier = Modifier.padding(24.dp), withElevation = true) {
+            ItmCard(modifier = Modifier.padding(horizontal = 24.dp), withElevation = true) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(32.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
                     modifier = Modifier.padding(16.dp)
                 ) {
                     TextTitle1(
@@ -67,7 +70,9 @@ fun InstantGameRewardResultContainer(
                     InstantGameRegularButton(
                         R.string.games_instant_reward_no_card_cta,
                         campaignState,
-                        Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp)
                     ) {
                         listener.invoke(InstantGameAction.SeeCardOptions)
                     }
@@ -102,13 +107,20 @@ fun InstantGameRewardBase(
             modifier = Modifier.fillMaxWidth()
         ) {
             Spacer(modifier = Modifier.height(80.dp))
-            ItmCard(modifier = Modifier.padding(24.dp), withElevation = true) {
+            ItmCard(
+                modifier = Modifier
+                    .padding(horizontal = 24.dp)
+                    .fillMaxWidth(),
+                withElevation = true
+            ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.spacedBy(16.dp),
-                    modifier = Modifier.padding(16.dp)
+                    modifier = Modifier
+                        .padding(16.dp)
+                        .fillMaxWidth()
                 ) {
-                    Spacer(modifier = Modifier.height(24.dp))
+                    Spacer(modifier = Modifier.height(40.dp))
                     Text(
                         stringResource(id = title).uppercase(),
                         fontFamily = intermarcheFont,
@@ -155,7 +167,7 @@ fun InstantGameRewardLose() {
 
 @Preview
 @Composable
-fun InstantGameRewardPreview() {
+private fun InstantGameRewardPreview() {
     MonInterTheme {
         InstantGameRewardWin()
     }
@@ -163,8 +175,22 @@ fun InstantGameRewardPreview() {
 
 @Preview
 @Composable
-fun InstantGameRewardLosePreview() {
+private fun InstantGameRewardLosePreview() {
     MonInterTheme {
         InstantGameRewardLose()
+    }
+}
+
+@Preview
+@Composable
+private fun InstantGameRewardContainerPreview() {
+    MonInterTheme {
+        InstantGameRewardResultContainer(
+            InstantGameThemeUiState(),
+            {},
+            {
+                InstantGameRewardWin()
+            },
+        )
     }
 }

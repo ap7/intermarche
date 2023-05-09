@@ -207,7 +207,7 @@ fun InstantGameRegularButton(
 
 @Preview
 @Composable
-fun InstantGameRewardContainerFillPreview() {
+private fun InstantGameRewardContainerFillPreview() {
     MonInterTheme {
         InstantGameContainer(InstantGameThemeUiState()) {
             InstantGameRewardContainer(InstantGameThemeUiState()) {}

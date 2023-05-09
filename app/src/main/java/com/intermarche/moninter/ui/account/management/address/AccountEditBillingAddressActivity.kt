@@ -83,7 +83,8 @@ class AccountEditBillingAddressActivity :
             viewModel = AccountEditBillingAddressViewModelPlacesFactory(
                 editBillingAddressViewModelAssets = vmAssets,
                 placeSearch = placeSearch,
-                locationSource = locationSource
+                locationSource = locationSource,
+                application = application
             ).supply(initialAddress = it, floors = mapFloorsText())
         } ?: run {
             finish()

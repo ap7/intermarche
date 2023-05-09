@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.management.address
 
+import android.app.Application
 import androidx.annotation.VisibleForTesting
 import androidx.databinding.Observable
 import androidx.databinding.Observable.OnPropertyChangedCallback
@@ -33,7 +34,8 @@ data class EditBillingAddressViewModelAssets(
 class AccountEditBillingAddressViewModelPlacesFactory(
     private val editBillingAddressViewModelAssets: EditBillingAddressViewModelAssets,
     val placeSearch: PlaceSearch,
-    val locationSource: LocationSource
+    val locationSource: LocationSource,
+    val application: Application
 ) {
     fun supply(
         initialAddress: BillingAddress,
@@ -45,10 +47,12 @@ class AccountEditBillingAddressViewModelPlacesFactory(
             initialAddress,
             placeSearch = placeSearch,
             locationSource = locationSource,
-            floors = floors
+            floors = floors,
+            application = application
         )
 }
 
+@Suppress("LongParameterList")
 class AccountEditBillingAddressViewModel(
     countries: List<Country>,
     private val updateInteractor: UpdateUserBillingAddressInteractor,
@@ -56,8 +60,9 @@ class AccountEditBillingAddressViewModel(
     @get:VisibleForTesting val validator: FormValidator = FormValidator(),
     placeSearch: PlaceSearch,
     locationSource: LocationSource,
-    private val floors: Map<Floor?, String>
-) : PlacesViewModel(placeSearch, locationSource) {
+    private val floors: Map<Floor?, String>,
+    application: Application
+) : PlacesViewModel(placeSearch, locationSource, application) {
 
     private val compositeDisposable = CompositeDisposable()
 

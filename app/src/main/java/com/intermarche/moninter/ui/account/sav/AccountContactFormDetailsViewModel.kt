@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.sav
 
 import android.annotation.SuppressLint
+import android.app.Application
 import androidx.databinding.Observable
 import androidx.databinding.Observable.OnPropertyChangedCallback
 import androidx.databinding.ObservableBoolean
@@ -39,7 +40,8 @@ class AccountContactFormDetailsViewModelFactory(
     private val localStoreRepository: UserLocalStoreRepository,
     private val userProfile: UserProfile,
     private val googlePlaceSearch: PlaceSearch,
-    private val locationSource: LocationSource
+    private val locationSource: LocationSource,
+    private val application: Application
 ) {
     fun supply(contactFormTypesList: List<ContactFormType>, theme: SavContactFormThemeType) =
         AccountContactFormDetailsViewModel(
@@ -49,10 +51,12 @@ class AccountContactFormDetailsViewModelFactory(
             googlePlaceSearch,
             locationSource,
             contactFormTypesList,
-            theme
+            theme,
+            application = application
         )
 }
 
+@Suppress("LongParameterList")
 class AccountContactFormDetailsViewModel(
     private val savRepository: SavRepository,
     localStoreRepository: UserLocalStoreRepository,
@@ -60,8 +64,9 @@ class AccountContactFormDetailsViewModel(
     placeSearch: PlaceSearch,
     locationSource: LocationSource,
     private val contactFormTypesList: List<ContactFormType>,
-    private val theme: SavContactFormThemeType
-) : PlacesViewModel(placeSearch, locationSource), LifecycleObserver {
+    private val theme: SavContactFormThemeType,
+    application: Application
+) : PlacesViewModel(placeSearch, locationSource, application = application), LifecycleObserver {
 
     companion object {
         private const val CAPTCHA = "captchaResponse"

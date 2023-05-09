@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
@@ -21,7 +22,8 @@ import timber.log.Timber
 open class PlacesViewModel(
     private val placeSearch: PlaceSearch,
     private val locationSource: LocationSource,
-) : ViewModel() {
+    application: Application
+) : AndroidViewModel(application) {
 
     val DEFAULT_BOUNDARIES = LatLonBounds(
         northEast = LatLon(

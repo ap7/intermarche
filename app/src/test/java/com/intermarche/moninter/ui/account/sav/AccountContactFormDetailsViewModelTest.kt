@@ -16,7 +16,10 @@ import org.robolectric.annotation.Config
 class AccountContactFormDetailsViewModelTest {
 
     val viewModel: AccountContactFormDetailsViewModel =
-        AccountContactFormDetailsViewModel(mock(), mock(), mock(), mock(), mock(), mock(), mock())
+        AccountContactFormDetailsViewModel(
+            mock(), mock(), mock(), mock(), mock(), mock(), mock(),
+            mock()
+        )
 
     @Test
     fun test_form_visibility() {

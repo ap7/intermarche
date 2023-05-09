@@ -1739,9 +1739,15 @@ class AppModule(private val application: Application) {
         localStoreRepository: UserLocalStoreRepository,
         userProfile: UserProfile,
         googlePlaceSearch: PlaceSearch,
-        locationSource: LocationSource
+        locationSource: LocationSource,
+        application: Application
     ): AccountContactFormDetailsViewModelFactory = AccountContactFormDetailsViewModelFactory(
-        savRepository, localStoreRepository, userProfile, googlePlaceSearch, locationSource
+        savRepository,
+        localStoreRepository,
+        userProfile,
+        googlePlaceSearch,
+        locationSource,
+        application
     )
 
     @Provides

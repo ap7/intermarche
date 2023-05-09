@@ -73,7 +73,8 @@ class AccountEditBillingAddressViewModelTest {
             validator = validator,
             placeSearch = placeSearch,
             locationSource = locationSource,
-            floors = floors
+            floors = floors,
+            mock()
         )
 
         // Then
@@ -103,7 +104,8 @@ class AccountEditBillingAddressViewModelTest {
             validator = validator,
             placeSearch = placeSearch,
             locationSource = locationSource,
-            floors = floors
+            floors = floors,
+            application = mock()
         )
         given(validator.validateForm()).willReturn(true)
         given(updateInteractor.forceUpdateAddress(any(), any(), any(), any(), any(), any(), any()))
@@ -136,7 +138,8 @@ class AccountEditBillingAddressViewModelTest {
             validator = validator,
             placeSearch = placeSearch,
             locationSource = locationSource,
-            floors = floors
+            floors = floors,
+            application = mock()
         )
         given(validator.validateForm()).willReturn(false)
 
@@ -167,7 +170,8 @@ class AccountEditBillingAddressViewModelTest {
             validator = validator,
             placeSearch = placeSearch,
             locationSource = locationSource,
-            floors = floors
+            floors = floors,
+            application = mock()
         )
         val listener = mock<Listener>()
         viewModel.listener = listener
@@ -196,7 +200,8 @@ class AccountEditBillingAddressViewModelTest {
             validator = validator,
             placeSearch = placeSearch,
             locationSource = locationSource,
-            floors = floors
+            floors = floors,
+            application = mock()
         )
         val listener = mock<Listener>()
         viewModel.listener = listener

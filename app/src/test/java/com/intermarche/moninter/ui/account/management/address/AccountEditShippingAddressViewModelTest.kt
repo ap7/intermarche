@@ -1,7 +1,9 @@
 package com.intermarche.moninter.ui.account.management.address
 
+import android.os.Build
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
+import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.address.EditShippingAddressUseCase
 import com.intermarche.moninter.domain.account.address.Floor
@@ -33,9 +35,13 @@ import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers.isNull
 import org.mockito.Mock
 import org.mockito.Mockito.verify
-import org.mockito.junit.MockitoJUnitRunner
+import org.mockito.MockitoAnnotations
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment.getApplication
+import org.robolectric.annotation.Config
 
-@RunWith(MockitoJUnitRunner.Silent::class)
+@RunWith(RobolectricTestRunner::class)
+@Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class AccountEditShippingAddressViewModelTest {
 
     @Mock
@@ -58,6 +64,7 @@ class AccountEditShippingAddressViewModelTest {
 
     @Before
     fun setUp() {
+        MockitoAnnotations.openMocks(this)
         ItmSchedulers.initForTests()
         given(userAddressesRepository.getCityNamesForZipcode(any())).willReturn(
             Single.error(
@@ -302,6 +309,7 @@ class AccountEditShippingAddressViewModelTest {
             restrictToStore = false,
             placeSearch = mock(),
             locationSource = mock(),
-            floors = floors
+            floors = floors,
+            application = getApplication()
         )
 }

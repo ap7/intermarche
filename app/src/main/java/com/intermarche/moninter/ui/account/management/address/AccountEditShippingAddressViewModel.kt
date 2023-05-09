@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.account.management.address
 
-import android.content.Context
+import android.app.Application
 import androidx.databinding.Observable
 import androidx.databinding.Observable.OnPropertyChangedCallback
 import androidx.databinding.ObservableBoolean
@@ -52,6 +52,7 @@ data class EditShippingAddressAssets(
     val userAddressesRepository: UserAddressesRepository
 )
 
+@Suppress("LongParameterList")
 class AccountEditShippingAddressViewModelPlacesFactory(
     val editShippingAddressAssets: EditShippingAddressAssets,
     val initialAddress: UserAddress?,
@@ -59,7 +60,8 @@ class AccountEditShippingAddressViewModelPlacesFactory(
     val restrictToStore: Boolean = false,
     val placeSearch: PlaceSearch,
     val locationSource: LocationSource,
-    val floors: Map<Floor?, String>
+    val floors: Map<Floor?, String>,
+    val application: Application
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return AccountEditShippingAddressViewModel(
@@ -72,7 +74,8 @@ class AccountEditShippingAddressViewModelPlacesFactory(
             restrictToStore,
             locationSource = locationSource,
             placeSearch = placeSearch,
-            floors = floors
+            floors = floors,
+            application = application
         ) as T
     }
 }
@@ -93,10 +96,12 @@ class AccountEditShippingAddressViewModel(
     placeSearch: PlaceSearch,
     locationSource: LocationSource,
     private val floors: Map<Floor?, String>,
-    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    application: Application
 ) : PlacesViewModel(
     placeSearch,
-    locationSource
+    locationSource,
+    application = application
 ) {
 
     private val disposables = CompositeDisposable()
@@ -151,10 +156,14 @@ class AccountEditShippingAddressViewModel(
             }
         })
     }
+    val flatLabel =
+        getApplication<Application>().getString(R.string.account_address_edit_flat)
+    val houseLabel =
+        getApplication<Application>().getString(R.string.account_address_edit_house)
     val addressTypeValueText: ObservableString =
-        ObservableString(if (isFlat.get()) "Appartement" else "Maison")
+        ObservableString(if (isFlat.get()) flatLabel else houseLabel)
     val addressTypePossibleValue: ObservableField<Array<String>> =
-        ObservableField(arrayOf("Appartement", "Maison"))
+        ObservableField(arrayOf(flatLabel, houseLabel))
 
     override fun newAutoCompleteQuery(text: String): Boolean {
         mainAddress.set(text)
@@ -164,7 +173,7 @@ class AccountEditShippingAddressViewModel(
     init {
         addressTypeValueText.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
             override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
-                isFlat.set((addressTypeValueText.get() == "Appartement"))
+                isFlat.set((addressTypeValueText.get() == flatLabel))
             }
         })
         floorText.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
@@ -298,9 +307,9 @@ class AccountEditShippingAddressViewModel(
      * *********************************************/
     val floorsLabels: ObservableField<Array<String>> = ObservableField(floors.values.toTypedArray())
 
-    fun getAddressTypeValues(context: Context): List<Pair<Boolean, String>> = listOf(
-        true to context.getString(R.string.account_address_edit_flat),
-        false to context.getString(R.string.account_address_edit_house)
+    fun getAddressTypeValues(): List<Pair<Boolean, String>> = listOf(
+        true to flatLabel,
+        false to houseLabel
     )
 
     fun getCountriesLabels() = countries.map { it.label }.toTypedArray()

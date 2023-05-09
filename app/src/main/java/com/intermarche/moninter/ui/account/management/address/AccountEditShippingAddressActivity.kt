@@ -79,7 +79,8 @@ class AccountEditShippingAddressActivity :
                 ?: false,
             placeSearch,
             locationSource,
-            floors = mapFloorsText()
+            floors = mapFloorsText(),
+            application = application
         )
     }
 

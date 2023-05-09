@@ -49,7 +49,8 @@ abstract class BasePlacesFragment : BaseFragment(), OnConnectionFailedListener {
             )
         )
 
-        addressSearchViewModel = PlacesViewModel(placeSearch, localSource)
+        addressSearchViewModel =
+            PlacesViewModel(placeSearch, localSource, application = requireActivity().application)
     }
 
     abstract fun getAutoCompleteAddress(): MaterialAutoCompleteTextView?

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.domain.offers
+package com.intermarche.moninter.domain.advantages
 
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.product.Product
@@ -8,7 +8,7 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import kotlinx.coroutines.rx2.await
 
 class CustomOffersUseCase(
-    private val repo: CustomOffersRepository,
+    private val repo: AdvantagesRepository,
     private val userProfile: UserProfile,
     private val storesManager: UserStoresManager,
     private val scoreLevelsRepository: ScoreLevelsRepository

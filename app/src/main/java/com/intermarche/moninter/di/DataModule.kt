@@ -73,6 +73,8 @@ import com.intermarche.moninter.data.network.account.score.SmartConsoPreferences
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDataBase
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.account.util.GeolocationRepositoryImpl
+import com.intermarche.moninter.data.network.advantages.AdvantagesAPI
+import com.intermarche.moninter.data.network.advantages.AdvantagesRepositoryImpl
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoApi
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoReportsRepositoryImp
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoSavingsRepositoryImp
@@ -105,8 +107,6 @@ import com.intermarche.moninter.data.network.loyalty.NetworkStickersOperationsRe
 import com.intermarche.moninter.data.network.mkp.seller.offer.MkpSellerOfferRepository
 import com.intermarche.moninter.data.network.mkp.seller.offer.MkpSellerProductApi
 import com.intermarche.moninter.data.network.notification.NotificationRepositoryImpl
-import com.intermarche.moninter.data.network.offers.CustomOffersApi
-import com.intermarche.moninter.data.network.offers.CustomOffersRepositoryImpl
 import com.intermarche.moninter.data.network.order.NetworkOrdersPlacedRepository
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
 import com.intermarche.moninter.data.network.order.PagedOrderPlacedRepositoryImpl
@@ -174,6 +174,7 @@ import com.intermarche.moninter.domain.account.GeolocationRepository
 import com.intermarche.moninter.domain.account.ResetPasswordRepository
 import com.intermarche.moninter.domain.account.SyncAccountService
 import com.intermarche.moninter.domain.account.tickets.TicketsRepository
+import com.intermarche.moninter.domain.advantages.AdvantagesRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.auth.AuthStateRepository
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReportsRepository
@@ -203,7 +204,6 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.mkpsellerinfo.MkpSellerInfoRepository
 import com.intermarche.moninter.domain.notification.NotificationRepository
-import com.intermarche.moninter.domain.offers.CustomOffersRepository
 import com.intermarche.moninter.domain.onboarding.OnboardingRepository
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.order.PagedOrderPlacedRepository
@@ -915,8 +915,8 @@ class DataModule {
     }
 
     @Provides
-    fun provideCustomOffersRepository(api: CustomOffersApi): CustomOffersRepository {
-        return CustomOffersRepositoryImpl(api)
+    fun provideCustomOffersRepository(api: AdvantagesAPI, exceptionReporter: ExceptionReporter): AdvantagesRepository {
+        return AdvantagesRepositoryImpl(api, exceptionReporter)
     }
 
     @Provides

@@ -1,9 +1,11 @@
 package com.intermarche.moninter.domain.account
 
 import com.intermarche.moninter.domain.UserProfile
+import com.intermarche.moninter.domain.advantages.AdvantagesRepository
+import com.intermarche.moninter.domain.advantages.BenefitsAdvantages
+import com.intermarche.moninter.domain.checkout.UserNotConnectedException
 import com.intermarche.moninter.domain.coupon.GetUserCouponsInteractor
 import com.intermarche.moninter.domain.coupon.StoreCoupons
-import com.intermarche.moninter.domain.discount.GetUserDiscountCodesInteractor
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyWallet
@@ -14,13 +16,14 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.runSuspendCatching
 import io.reactivex.Maybe
 import io.reactivex.Single
+import kotlinx.coroutines.rx2.await
 import org.threeten.bp.ZonedDateTime
 
 @Suppress("LongParameterList")
 class AccountAdvantagesUseCase(
     private val loyaltyRepository: LoyaltyRepository,
+    private val advantagesRepository: AdvantagesRepository,
     private val couponsInteractor: GetUserCouponsInteractor,
-    private val discountCodeInteractor: GetUserDiscountCodesInteractor,
     private val userProfile: UserProfile,
     private val accountService: AccountService,
     private val remoteParamsRepository: RemoteParamsRepository,
@@ -62,32 +65,14 @@ class AccountAdvantagesUseCase(
         )
     }
 
-    fun getAllVouchersInfos(): Single<VouchersAdvantagesData> {
-        return couponsInteractor.getAllCoupons().map { listStoreCoupons ->
-            val matchingVoucher = listStoreCoupons.firstOrNull {
-                it.storeId == userProfile.getAccount()?.storeId ?: ""
-            }
-            val nbVouchers = matchingVoucher?.coupons?.size ?: 0
-            var closestUsageDate: ZonedDateTime? = null
-            var vouchersUsableCount = 0
-            matchingVoucher?.coupons?.forEach { coupon ->
-                closestUsageDate?.let {
-                    if (coupon.endDate.isEqual(it)) vouchersUsableCount++
+    suspend fun getStoreVoucher(): Result<StoreCoupons> =
+        runSuspendCatching {
+            couponsInteractor.getAllCoupons().map { listStoreCoupons ->
+                listStoreCoupons.first {
+                    it.storeId == (userProfile.getAccount()?.storeId ?: "")
                 }
-                if (closestUsageDate == null || coupon.endDate.isBefore(closestUsageDate)
-                ) {
-                    vouchersUsableCount = 1
-                    closestUsageDate = coupon.endDate
-                }
-            }
-            VouchersAdvantagesData(
-                nbVouchers,
-                matchingVoucher,
-                closestUsageDate,
-                vouchersUsableCount
-            )
+            }.await()
         }
-    }
 
     fun getCurrentMonth(): Single<Int> {
         return Single.just(
@@ -98,29 +83,6 @@ class AccountAdvantagesUseCase(
     fun getUserDisplayName(): Single<String> {
         return Single.fromCallable {
             userProfile.getAccount()?.firstName ?: ""
-        }
-    }
-
-    fun getDiscountCodes(): Single<VouchersAdvantagesData> {
-        return discountCodeInteractor.execute().map { listBenefits ->
-            val nbCodes = listBenefits.size
-            var closestUsageDate: ZonedDateTime? = null
-            var codesUsableCount = 0
-            listBenefits.forEach { code ->
-                closestUsageDate?.let {
-                    if (code.endDate?.isEqual(it) == true) codesUsableCount++
-                }
-                if (closestUsageDate == null || code.endDate?.isBefore(closestUsageDate) == true) {
-                    codesUsableCount = 1
-                    closestUsageDate = code.endDate
-                }
-            }
-            VouchersAdvantagesData(
-                nbCodes,
-                null,
-                closestUsageDate,
-                codesUsableCount
-            )
         }
     }
 
@@ -144,6 +106,16 @@ class AccountAdvantagesUseCase(
             }
         }
     }
+
+    suspend fun getBenefits(): Result<BenefitsAdvantages> {
+        runSuspendCatching {
+            return userProfile.getAuthProfile()?.accountId?.let {
+                advantagesRepository.getBenefits(it)
+            } ?: kotlin.run {
+                Result.failure(UserNotConnectedException())
+            }
+        }
+    }
 }
 
 sealed class LoyaltyStatus {
@@ -153,10 +125,3 @@ sealed class LoyaltyStatus {
     object Activating : LoyaltyStatus()
     object SignedOut : LoyaltyStatus()
 }
-
-data class VouchersAdvantagesData(
-    val nbVouchers: Int,
-    val storeCoupons: StoreCoupons?,
-    val dateEndUsage: ZonedDateTime?,
-    val nbVouchersUsage: Int
-)

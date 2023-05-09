@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.network.offers
+package com.intermarche.moninter.data.network.advantages
 
 import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName

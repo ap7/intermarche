@@ -23,6 +23,7 @@ import com.intermarche.moninter.data.network.account.orders.TicketsApi
 import com.intermarche.moninter.data.network.account.sav.SavApi
 import com.intermarche.moninter.data.network.account.score.SmartConsoPreferencesQuestionnaireDao
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
+import com.intermarche.moninter.data.network.advantages.AdvantagesAPI
 import com.intermarche.moninter.data.network.bilanconso.BilanConsoApi
 import com.intermarche.moninter.data.network.cart.CartApi
 import com.intermarche.moninter.data.network.checkout.CheckoutTunnelApi
@@ -36,7 +37,6 @@ import com.intermarche.moninter.data.network.games.GamesApi
 import com.intermarche.moninter.data.network.gasstation.GasStationApi
 import com.intermarche.moninter.data.network.loyalty.LoyaltyApi
 import com.intermarche.moninter.data.network.mkp.seller.offer.MkpSellerProductApi
-import com.intermarche.moninter.data.network.offers.CustomOffersApi
 import com.intermarche.moninter.data.network.order.OrdersPlacedApi
 import com.intermarche.moninter.data.network.order.marketplace.contact.MkpSellerContactApi
 import com.intermarche.moninter.data.network.order.marketplace.rating.MkpSellerRatingApi
@@ -390,8 +390,8 @@ class NetworkModule {
     @Singleton
     fun provideCustomOffersApi(
         @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
-    ): CustomOffersApi {
-        return retrofit.create(CustomOffersApi::class.java)
+    ): AdvantagesAPI {
+        return retrofit.create(AdvantagesAPI::class.java)
     }
 
     @Provides

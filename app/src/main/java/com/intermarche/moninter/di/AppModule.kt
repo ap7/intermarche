@@ -66,6 +66,7 @@ import com.intermarche.moninter.domain.account.address.UpdateUserBillingAddressI
 import com.intermarche.moninter.domain.account.address.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.address.UserAddressesRepository
 import com.intermarche.moninter.domain.account.tickets.TicketsUseCase
+import com.intermarche.moninter.domain.advantages.CustomOffersUseCase
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.advertisement.TensionCartUseCase
 import com.intermarche.moninter.domain.bilanconso.AlternativesProductUseCase
@@ -100,7 +101,6 @@ import com.intermarche.moninter.domain.loyalty.CreateLoyaltyCardUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.mkpsellerinfo.GetMkpSellerEvaluationsUseCase
 import com.intermarche.moninter.domain.notification.NotificationRepository
-import com.intermarche.moninter.domain.offers.CustomOffersUseCase
 import com.intermarche.moninter.domain.onboarding.ActionOnAddToCartUseCase
 import com.intermarche.moninter.domain.onboarding.IsFreshVisitorUseCase
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
@@ -1425,11 +1425,10 @@ class AppModule(private val application: Application) {
     @Singleton
     fun provideAccountAdvantagesViewModelFactory(
         useCase: AccountAdvantagesUseCase,
-        customOffersUseCase: CustomOffersUseCase,
         remoteParamsUseCase: RemoteParamsUseCase
     ): AccountAdvantagesViewModelFactory {
         return AccountAdvantagesViewModelFactory(
-            useCase, customOffersUseCase, remoteParamsUseCase
+            useCase, remoteParamsUseCase
         )
     }
 

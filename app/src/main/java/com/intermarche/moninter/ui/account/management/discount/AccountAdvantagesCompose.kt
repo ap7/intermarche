@@ -42,6 +42,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.data.util.isFRFlavor
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.account.management.AdvantageTileTypeUI
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
@@ -55,38 +56,9 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentLB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
-import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
 import com.intermarche.moninter.ui.home.view.LoyaltyBalanceItem
-import com.intermarche.moninter.ui.offers.CustomOffersUIData
 import com.intermarche.moninter.utils.isNullOrEmpty
-
-@Composable
-fun AccountAdvantagesPlaceholderActivityCompose(
-    data: CustomOffersUIData,
-    listenerPrefs: () -> Unit,
-    listenerPromos: () -> Unit
-) {
-    if (data.optout) {
-        EmptyState(
-            titleRes = R.string.custom_offers_optout_empty_title,
-            descRes = R.string.custom_offers_optout_empty_message,
-            imageRef = R.drawable.ic_custom_offers_empty,
-            primaryActionLabelRes = R.string.custom_offers_optout_empty_message_cta,
-            primaryAction = { listenerPrefs.invoke() },
-            modifier = Modifier.fillMaxSize()
-        )
-    } else {
-        EmptyState(
-            titleRes = R.string.custom_offers_holidays_empty_title,
-            descRes = R.string.custom_offers_holidays_empty_message,
-            imageRef = R.drawable.ic_custom_offers_empty,
-            primaryActionLabelRes = R.string.custom_offers_holidays_empty_message_cta,
-            primaryAction = { listenerPromos.invoke() },
-            modifier = Modifier.fillMaxSize()
-        )
-    }
-}
 
 @OptIn(ExperimentalMaterialApi::class)
 @Composable

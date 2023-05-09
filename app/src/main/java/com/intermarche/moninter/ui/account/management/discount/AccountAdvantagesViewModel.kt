@@ -11,22 +11,17 @@ import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
 import com.intermarche.moninter.domain.account.LoyaltyStatus
-import com.intermarche.moninter.domain.coupon.StoreCoupons
+import com.intermarche.moninter.domain.advantages.BenefitsAdvantages
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
-import com.intermarche.moninter.domain.offers.CustomOffersUseCase
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
-import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.account.management.AdvantageTileTypeUI
 import com.intermarche.moninter.ui.home.LoyaltyBalanceUiState
 import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.loyalty.mapToUiState
-import com.intermarche.moninter.ui.offers.CustomOfferUnavailabilityType
-import com.intermarche.moninter.ui.offers.getUnavailabilityType
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.formatPrice
 import com.intermarche.moninter.utils.formatPriceFromDecimals
-import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -34,7 +29,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
-import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
 const val MaxVisitNumber = 4
@@ -43,12 +37,11 @@ const val RegularBonus = 5
 
 class AccountAdvantagesViewModelFactory(
     private val useCase: AccountAdvantagesUseCase,
-    private val customOffersUseCase: CustomOffersUseCase,
     private val remoteParamsUseCase: RemoteParamsUseCase,
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
         return AccountAdvantagesViewModel(
-            useCase, customOffersUseCase, remoteParamsUseCase
+            useCase, remoteParamsUseCase
         ) as T
     }
 }
@@ -56,14 +49,11 @@ class AccountAdvantagesViewModelFactory(
 @Suppress("TooManyFunctions")
 class AccountAdvantagesViewModel(
     private val useCase: AccountAdvantagesUseCase,
-    private val customOffersUseCase: CustomOffersUseCase,
     private val remoteParamsUseCase: RemoteParamsUseCase,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel(),
     LifecycleObserver {
-
-    private val compositeDisposable = CompositeDisposable()
 
     val updateOptionsMenu = MutableLiveData<Boolean>()
     val signedOutRedirection = MutableLiveData<Boolean>()
@@ -80,10 +70,8 @@ class AccountAdvantagesViewModel(
 
     private val _listAdvantagesTiles = MutableStateFlow<List<AdvantageTileTypeUI>>(emptyList())
     val listAdvantagesTiles: StateFlow<List<AdvantageTileTypeUI>> = _listAdvantagesTiles
-    val tilesDataHolder = AdvantageTiles()
 
     var winningChallengesUrl: String = ""
-    var hasCustomOffers: Boolean = false
 
     fun getWinningChallenges(redirect: Boolean) {
         viewModelScope.launch(backgroundDispatcher) {
@@ -95,44 +83,22 @@ class AccountAdvantagesViewModel(
     }
 
     fun prepareAccountAdvantagesInfos() {
-        getLoyaltyStatus()
-        getVouchers()
-        getDiscountCodes()
+        viewModelScope.launch(backgroundDispatcher) {
+            getLoyaltyStatus()
+            getVouchers()
+            useCase.getBenefits()
+                .onSuccess { updateTiles(it) }
+                .onFailure { Timber.e("Error while fetching benefits") }
+        }
     }
 
-    /**
-     * Each card has a mandatory Feature Flipping condition
-     * and sometimes another one that depends on the fidelity status of the user
-     */
     @Suppress("ComplexMethod")
-    private fun updateTiles() {
+    private fun updateTiles(benefits: BenefitsAdvantages? = null) {
         viewModelScope.launch(backgroundDispatcher) {
-            val listTiles = arrayListOf<AdvantageTileTypeUI>()
-            if (loyaltyStatus.value is LoyaltyStatus.Card) {
-                if (winningChallengesUrl.isNotBlank() && !FeatureFlippingConfig.isGameHubEnabled()) {
-                    listTiles.add(AdvantageTileTypeUI.WinningChallenges)
-                }
-                if (FeatureFlippingConfig.isCardVignettesEnabled()) {
-                    listTiles.add(AdvantageTileTypeUI.Stickers)
-                }
-                if (FeatureFlippingConfig.isCardCommunautesEnabled()) {
-                    listTiles.add(AdvantageTileTypeUI.Communities)
-                }
-                listTiles.add(AdvantageTileTypeUI.CommunityBudget)
-                if (FeatureFlippingConfig.isCardMesOffresPersonnaliseesEnabled() && hasCustomOffers) {
-                    listTiles.add(AdvantageTileTypeUI.CustomOffers(tilesDataHolder.customOffers))
-                }
-            }
-            if (loyaltyStatus.value is LoyaltyStatus.None) {
-                listTiles.add(AdvantageTileTypeUI.WinningChallenges)
-            }
-            listTiles.add(AdvantageTileTypeUI.Vouchers(tilesDataHolder.vouchers))
-            listTiles.add(AdvantageTileTypeUI.DiscountCode(tilesDataHolder.discountCode))
-
-            listTiles.sortedBy {
-                it.order
-            }
-            _listAdvantagesTiles.emit(listTiles.toList().filter { it.isVisible })
+            val listTiles = AdvantageTileTypeUI.values()
+                .sortedBy { it.pos }
+                .filter { it.isVisible(benefits) }
+            _listAdvantagesTiles.emit(listTiles)
         }
     }
 
@@ -141,10 +107,9 @@ class AccountAdvantagesViewModel(
             kotlin.runCatching {
                 val status = useCase.getLoyaltyStatus(true).await()
                 _loyaltyStatus.emit(status)
-                updateTiles()
                 updateOptionsMenu.postValue(true)
                 if (status is LoyaltyStatus.Card) {
-                    getLoyaltyRelatedInfos(status)
+                    getLoyaltyInfos(status.account)
                 } else {
                     _loyaltyState.emit(State.Success(LoyaltyInfosUIData()))
                 }
@@ -152,30 +117,6 @@ class AccountAdvantagesViewModel(
             }.onFailure {
                 _loyaltyState.emit(State.Error(it, null))
                 Timber.e("Error while fetching loyalty status")
-            }
-        }
-    }
-
-    private fun getLoyaltyRelatedInfos(status: LoyaltyStatus.Card) {
-        getLoyaltyInfos(status.account)
-        if (FeatureFlippingConfig.isCardMesOffresPersonnaliseesEnabled()) {
-            getCustomOffers(status)
-        }
-    }
-
-    fun getCustomOffers(card: LoyaltyStatus.Card) {
-        viewModelScope.launch(backgroundDispatcher) {
-            val userId = customOffersUseCase.getAccountID()
-            val cardId = card.account.loyaltyCard?.cardNumber
-
-            if (userId != null && cardId != null) {
-                val customOffers = customOffersUseCase.getCustomOffers(userId, cardId)
-                val offersNb = customOffers.map { it.offersTotalNumber }.getOrDefault(0)
-                hasCustomOffers = customOffers.getOrNull()?.offers?.any {
-                    it.getUnavailabilityType() == CustomOfferUnavailabilityType.AVAILABLE
-                } ?: false
-                tilesDataHolder.customOffers = CustomOffersInfosUIData(offersNb.toInt())
-                updateTiles()
             }
         }
     }
@@ -234,68 +175,14 @@ class AccountAdvantagesViewModel(
     }
 
     private fun getVouchers() {
-        compositeDisposable += useCase
-            .getAllVouchersInfos()
-            .map { voucherDataHolder ->
-                val voucherStore = formatVoucherInfo(voucherDataHolder.storeCoupons)
-                val voucherTileStore = formatVoucherTileInfo(
-                    voucherDataHolder.nbVouchers,
-                    voucherDataHolder.dateEndUsage,
-                    voucherDataHolder.nbVouchersUsage
+        viewModelScope.launch(backgroundDispatcher) {
+            useCase.getStoreVoucher().onSuccess { voucher ->
+                voucherInfosData.value = VoucherInfosUIData(
+                    voucher.coupons.sumOf { it.amount }.formatPrice(),
+                    "${voucher.vocation} ${voucher.cityName}"
                 )
-                Pair(voucherStore, voucherTileStore)
-            }
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe({ (storeVoucher, vouchersInfos) ->
-                voucherInfosData.value = storeVoucher
-                tilesDataHolder.vouchers = vouchersInfos
-                updateTiles()
-            }, {
-                Timber.e("Error while fetching vouchers infos")
-            })
-    }
-
-    private fun formatVoucherInfo(voucher: StoreCoupons?): VoucherInfosUIData {
-        if (voucher == null) return VoucherInfosUIData()
-        return VoucherInfosUIData(
-            voucher.coupons.sumOf { it.amount }.formatPrice(),
-            voucher.vocation + " " + voucher.cityName
-        )
-    }
-
-    private fun formatVoucherTileInfo(
-        nbVouchers: Int,
-        usageDate: ZonedDateTime?,
-        nbVouchersUsage: Int
-    ): VouchersTileUIData {
-        val date = if (usageDate == null) "" else DateFormatter.format(usageDate)
-        return VouchersTileUIData(nbVouchers, date, nbVouchersUsage)
-    }
-
-    private fun getDiscountCodes() {
-        compositeDisposable += useCase
-            .getDiscountCodes()
-            .map { voucherDataHolder ->
-                formatVoucherTileInfo(
-                    voucherDataHolder.nbVouchers,
-                    voucherDataHolder.dateEndUsage,
-                    voucherDataHolder.nbVouchersUsage
-                )
-            }
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe({ vouchersInfos ->
-                tilesDataHolder.discountCode = vouchersInfos
-                updateTiles()
-            }, {
-                Timber.e("Error while fetching discount codes infos")
-            })
-    }
-
-    override fun onCleared() {
-        super.onCleared()
-        compositeDisposable.clear()
+            }.onFailure { Timber.e("Error while fetching vouchers infos") }
+        }
     }
 }
 
@@ -310,36 +197,4 @@ data class LoyaltyInfosUIData(
 data class VoucherInfosUIData(
     val amount: String? = 0.0.formatPrice(),
     val store: String? = null
-)
-
-data class VouchersTileUIData(
-    val nbVouchers: Int = 0,
-    val endDateClosestVoucher: String = "",
-    val endDateVoucherQuantity: Int = 0
-)
-
-data class CustomOffersInfosUIData(val nbOffers: Int)
-
-@Suppress("MagicNumber")
-sealed class AdvantageTileTypeUI(val order: Int, val isVisible: Boolean) {
-    object Stickers : AdvantageTileTypeUI(10, isFRFlavor())
-    object WinningChallenges : AdvantageTileTypeUI(1, isFRFlavor())
-    object CommunityBudget : AdvantageTileTypeUI(21, isFRFlavor())
-    object Communities : AdvantageTileTypeUI(20, isFRFlavor())
-    class Vouchers(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI(30, true)
-    class DiscountCode(var data: VouchersTileUIData? = null) : AdvantageTileTypeUI(
-        31,
-        isFRFlavor()
-    )
-
-    class CustomOffers(var data: CustomOffersInfosUIData? = null) : AdvantageTileTypeUI(
-        40,
-        isFRFlavor()
-    )
-}
-
-data class AdvantageTiles(
-    var vouchers: VouchersTileUIData? = null,
-    var discountCode: VouchersTileUIData? = null,
-    var customOffers: CustomOffersInfosUIData? = null
 )

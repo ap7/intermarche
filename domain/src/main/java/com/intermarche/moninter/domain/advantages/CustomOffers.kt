@@ -1,4 +1,4 @@
-package com.intermarche.moninter.domain.offers
+package com.intermarche.moninter.domain.advantages
 
 import android.os.Parcelable
 import androidx.annotation.Keep

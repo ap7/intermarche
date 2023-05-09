@@ -1,4 +1,4 @@
-package com.intermarche.moninter.data.network.offers
+package com.intermarche.moninter.data.network.advantages
 
 import retrofit2.Response
 import retrofit2.http.Body
@@ -7,7 +7,7 @@ import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.Path
 
-interface CustomOffersApi {
+interface AdvantagesAPI {
 
     @POST("/avantages/v1/customers/{userId}/loyalty_card/{cardId}/offers")
     suspend fun getCustomOffers(
@@ -34,4 +34,9 @@ interface CustomOffersApi {
         @Path("userId") userId: String,
         @Path("offerId") offerId: String
     ): Response<Unit>
+
+    @GET("/avantages/v1/customers/{userId}/benefits")
+    suspend fun getBenefits(
+        @Path("userId") userId: String
+    ): Response<BenefitsResponseJson>
 }

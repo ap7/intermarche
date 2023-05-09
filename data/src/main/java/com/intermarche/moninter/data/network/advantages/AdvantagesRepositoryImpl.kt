@@ -1,15 +1,20 @@
-package com.intermarche.moninter.data.network.offers
+package com.intermarche.moninter.data.network.advantages
 
 import com.intermarche.moninter.data.network.executeNoBodyApiResponse
 import com.intermarche.moninter.data.network.executeSafeApiResponse
 import com.intermarche.moninter.data.network.product.toProduct
-import com.intermarche.moninter.domain.offers.CustomOffer
-import com.intermarche.moninter.domain.offers.CustomOfferResponse
-import com.intermarche.moninter.domain.offers.CustomOffersRepository
+import com.intermarche.moninter.domain.advantages.AdvantagesRepository
+import com.intermarche.moninter.domain.advantages.BenefitsAdvantages
+import com.intermarche.moninter.domain.advantages.CustomOffer
+import com.intermarche.moninter.domain.advantages.CustomOfferResponse
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevel
+import com.intermarche.moninter.tools.log.ExceptionReporter
 
-class CustomOffersRepositoryImpl(private val api: CustomOffersApi) : CustomOffersRepository {
+class AdvantagesRepositoryImpl(
+    private val api: AdvantagesAPI,
+    val exceptionReporter: ExceptionReporter
+) : AdvantagesRepository {
 
     override suspend fun getCustomOffers(
         userId: String,
@@ -59,5 +64,10 @@ class CustomOffersRepositoryImpl(private val api: CustomOffersApi) : CustomOffer
                 userId,
                 offerId
             )
+        }
+
+    override suspend fun getBenefits(userId: String): Result<BenefitsAdvantages> =
+        executeSafeApiResponse { api.getBenefits(userId) }.mapCatching { response ->
+            response.toDomain()
         }
 }

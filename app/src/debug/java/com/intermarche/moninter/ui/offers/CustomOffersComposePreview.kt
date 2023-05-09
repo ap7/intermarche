@@ -3,10 +3,10 @@ package com.intermarche.moninter.ui.offers
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.offers.CustomOffer
-import com.intermarche.moninter.domain.offers.CustomOfferDiscount
-import com.intermarche.moninter.domain.offers.CustomOfferType
-import com.intermarche.moninter.domain.offers.CustomOfferUnit
+import com.intermarche.moninter.domain.advantages.CustomOffer
+import com.intermarche.moninter.domain.advantages.CustomOfferDiscount
+import com.intermarche.moninter.domain.advantages.CustomOfferType
+import com.intermarche.moninter.domain.advantages.CustomOfferUnit
 import org.threeten.bp.LocalDateTime
 import org.threeten.bp.Month
 

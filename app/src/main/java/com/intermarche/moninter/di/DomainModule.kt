@@ -47,6 +47,8 @@ import com.intermarche.moninter.domain.account.address.UpsertShippingAddressInte
 import com.intermarche.moninter.domain.account.address.UserAddressesRepository
 import com.intermarche.moninter.domain.account.tickets.TicketsRepository
 import com.intermarche.moninter.domain.account.tickets.TicketsUseCase
+import com.intermarche.moninter.domain.advantages.AdvantagesRepository
+import com.intermarche.moninter.domain.advantages.CustomOffersUseCase
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.advertisement.TensionCartUseCase
@@ -105,8 +107,6 @@ import com.intermarche.moninter.domain.mkpsellerinfo.GetMkpSellerEvaluationsUseC
 import com.intermarche.moninter.domain.mkpsellerinfo.GetMkpSellerInfoUseCase
 import com.intermarche.moninter.domain.mkpsellerinfo.MkpSellerInfoRepository
 import com.intermarche.moninter.domain.mobileLanding.MobileLandingRepository
-import com.intermarche.moninter.domain.offers.CustomOffersRepository
-import com.intermarche.moninter.domain.offers.CustomOffersUseCase
 import com.intermarche.moninter.domain.onboarding.ActionOnAddToCartUseCase
 import com.intermarche.moninter.domain.onboarding.IsFreshVisitorUseCase
 import com.intermarche.moninter.domain.onboarding.IsHighlightShownUseCase
@@ -887,16 +887,16 @@ class DomainModule {
     @Provides
     fun provideAccountAdvantagesUseCase(
         loyaltyRepository: LoyaltyRepository,
+        advantagesRepository: AdvantagesRepository,
         couponsInteractor: GetUserCouponsInteractor,
-        discountCodeInteractor: GetUserDiscountCodesInteractor,
         userProfile: UserProfile,
         accountService: AccountService,
         remoteParamsRepository: RemoteParamsRepository,
         now: Now
     ) = AccountAdvantagesUseCase(
         loyaltyRepository,
+        advantagesRepository,
         couponsInteractor,
-        discountCodeInteractor,
         userProfile,
         accountService,
         remoteParamsRepository,
@@ -905,7 +905,7 @@ class DomainModule {
 
     @Provides
     fun provideCustomOffersUseCase(
-        repo: CustomOffersRepository,
+        repo: AdvantagesRepository,
         userProfile: UserProfile,
         storesManager: UserStoresManager,
         scoreLevelsRepository: ScoreLevelsRepository

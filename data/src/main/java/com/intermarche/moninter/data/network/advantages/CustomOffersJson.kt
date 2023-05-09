@@ -1,13 +1,13 @@
-package com.intermarche.moninter.data.network.offers
+package com.intermarche.moninter.data.network.advantages
 
 import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
-import com.intermarche.moninter.domain.offers.CustomOffer
-import com.intermarche.moninter.domain.offers.CustomOfferDiscount
-import com.intermarche.moninter.domain.offers.CustomOfferProduct
-import com.intermarche.moninter.domain.offers.CustomOfferResponse
-import com.intermarche.moninter.domain.offers.CustomOfferType
-import com.intermarche.moninter.domain.offers.CustomOfferUnit
+import com.intermarche.moninter.domain.advantages.CustomOffer
+import com.intermarche.moninter.domain.advantages.CustomOfferDiscount
+import com.intermarche.moninter.domain.advantages.CustomOfferProduct
+import com.intermarche.moninter.domain.advantages.CustomOfferResponse
+import com.intermarche.moninter.domain.advantages.CustomOfferType
+import com.intermarche.moninter.domain.advantages.CustomOfferUnit
 import com.intermarche.moninter.utils.DateFormatter.helenaDateFormatter
 import com.intermarche.moninter.utils.toLocalDateTime
 

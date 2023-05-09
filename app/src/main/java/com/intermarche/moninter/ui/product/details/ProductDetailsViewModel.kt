@@ -34,14 +34,14 @@ import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.NetworkBaseException
 import com.intermarche.moninter.domain.UserSession
+import com.intermarche.moninter.domain.advantages.CustomOffer
+import com.intermarche.moninter.domain.advantages.toBenefit
 import com.intermarche.moninter.domain.cart.CartType.ITM
 import com.intermarche.moninter.domain.cart.CartType.MKP
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
-import com.intermarche.moninter.domain.offers.CustomOffer
-import com.intermarche.moninter.domain.offers.toBenefit
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Product

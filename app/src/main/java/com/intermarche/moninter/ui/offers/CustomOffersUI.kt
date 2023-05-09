@@ -2,12 +2,12 @@ package com.intermarche.moninter.ui.offers
 
 import androidx.compose.ui.graphics.Color
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.offers.CustomOffer
-import com.intermarche.moninter.domain.offers.CustomOfferDiscount
-import com.intermarche.moninter.domain.offers.CustomOfferType
-import com.intermarche.moninter.domain.offers.CustomOfferUnit
-import com.intermarche.moninter.domain.offers.getFreeBundleQty
-import com.intermarche.moninter.domain.offers.isFreeBundle
+import com.intermarche.moninter.domain.advantages.CustomOffer
+import com.intermarche.moninter.domain.advantages.CustomOfferDiscount
+import com.intermarche.moninter.domain.advantages.CustomOfferType
+import com.intermarche.moninter.domain.advantages.CustomOfferUnit
+import com.intermarche.moninter.domain.advantages.getFreeBundleQty
+import com.intermarche.moninter.domain.advantages.isFreeBundle
 import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.utils.DateFormatter

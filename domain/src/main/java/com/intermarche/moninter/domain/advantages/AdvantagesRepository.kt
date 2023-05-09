@@ -1,9 +1,9 @@
-package com.intermarche.moninter.domain.offers
+package com.intermarche.moninter.domain.advantages
 
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ScoreLevel
 
-interface CustomOffersRepository {
+interface AdvantagesRepository {
 
     suspend fun getCustomOffers(
         userId: String,
@@ -22,4 +22,6 @@ interface CustomOffersRepository {
     suspend fun favOffer(userId: String, body: CustomOffer): Result<Unit>
 
     suspend fun unfavOffer(userId: String, offerId: String): Result<Unit>
+
+    suspend fun getBenefits(userId: String): Result<BenefitsAdvantages>
 }

@@ -10,9 +10,9 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
 import com.intermarche.moninter.domain.account.LoyaltyStatus
-import com.intermarche.moninter.domain.offers.CustomOffer
-import com.intermarche.moninter.domain.offers.CustomOfferResponse
-import com.intermarche.moninter.domain.offers.CustomOffersUseCase
+import com.intermarche.moninter.domain.advantages.CustomOffer
+import com.intermarche.moninter.domain.advantages.CustomOfferResponse
+import com.intermarche.moninter.domain.advantages.CustomOffersUseCase
 import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.State

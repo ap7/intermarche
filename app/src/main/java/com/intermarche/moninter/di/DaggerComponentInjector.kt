@@ -35,7 +35,7 @@ object DaggerComponentInjector {
     }
 
     fun checkoutComponent(): CheckoutComponent {
-        return checkoutComponent?.let { it }
+        return checkoutComponent
             ?: throw UninitializedComponent(
                 "Checkout component need to be initialized, use initializeCheckoutComponent()"
             )
@@ -49,7 +49,8 @@ object DaggerComponentInjector {
             .checkoutModule(CheckoutModule())
             .setDeliveries(deliveries)
             .setCommercialGameIds(commercialGameIds)
-            .build().apply { checkoutComponent = this }
+            .build()
+            .also { checkoutComponent = it }
     }
 
     fun releaseCheckoutComponent() {

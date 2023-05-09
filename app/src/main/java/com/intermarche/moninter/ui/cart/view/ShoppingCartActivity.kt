@@ -86,6 +86,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 
 @Suppress("LargeClass", "TooManyFunctions", "MaxLineLength")
@@ -485,7 +486,6 @@ class ShoppingCartActivity :
         noItm: Boolean,
         showAlcoholWarning: Boolean
     ) {
-        injector.initializeCheckoutComponent(deliveries, commercialGameIds)
         var nextStepIntent = if (FeatureFlippingConfig.isNewTimeslotsEnabled()) {
             this.intentFor<DeliveryActivity>()
         } else if (noItm) {
@@ -501,7 +501,17 @@ class ShoppingCartActivity :
                 requestCode = CHECKOUT_REQUEST_CODE
             )
         }
-        checkoutLauncher.launch(nextStepIntent)
+
+        lifecycleScope.launch {
+            // Wait for Checkout Dagger component to be initialized
+            this.launch {
+                injector.initializeCheckoutComponent(deliveries, commercialGameIds)
+            }.join()
+            // Proceed to Checkout
+            withContext(Dispatchers.Main) {
+                checkoutLauncher.launch(nextStepIntent)
+            }
+        }
     }
 
     internal fun onCommentClicked(shoppingCartItem: ShoppingCart.Item) {

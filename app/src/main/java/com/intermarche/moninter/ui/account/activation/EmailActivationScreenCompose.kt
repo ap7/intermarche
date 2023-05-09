@@ -74,14 +74,12 @@ fun ConfirmationTemplateCompose(
             Spacer(modifier = Modifier.height(48.dp))
             template.description?.let {
                 TextContentMR(
-                    labelString = it,
-                    textAlign = TextAlign.Center
+                    labelString = it
                 )
             }
             template.annotatedDescription?.let {
                 TextContentMR(
-                    labelAnnotatedString = it,
-                    textAlign = TextAlign.Center
+                    labelAnnotatedString = it
                 )
             }
             Spacer(modifier = Modifier.height(48.dp))
@@ -100,6 +98,7 @@ fun ConfirmationTemplateCompose(
                     .padding(horizontal = 32.dp)
             )
             template.secondaryButton?.let {
+                Spacer(modifier = Modifier.height(16.dp))
                 SecondaryOutlinedButtonBlack(
                     label = it.title,
                     isLarge = true,
@@ -114,9 +113,7 @@ fun ConfirmationTemplateCompose(
         if (!template.indicationMessage.isNullOrBlank()) {
             TextContentSR(
                 labelString = template.indicationMessage,
-                color = ItmColors.grey600,
-                modifier = Modifier.align(CenterHorizontally),
-                textAlign = TextAlign.Center
+                color = ItmColors.grey600
             )
         }
     }
@@ -156,7 +153,7 @@ fun ErrorSectionCompose(
 
 @Preview
 @Composable
-fun ErrorSectionComposePreview() {
+private fun ErrorSectionComposePreview() {
     MonInterTheme {
         ErrorSectionCompose(
             errorSection = ErrorSection(

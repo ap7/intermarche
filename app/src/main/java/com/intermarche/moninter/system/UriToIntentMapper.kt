@@ -39,6 +39,7 @@ import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
 import com.intermarche.moninter.ui.account.resetPassword.NewPasswordActivity
 import com.intermarche.moninter.ui.account.resetPassword.PasswordResetRequestActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
+import com.intermarche.moninter.ui.communities.CommunitiesActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
 import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
 import com.intermarche.moninter.ui.favourite.FavouriteShoppingListDetailsActivity
@@ -188,6 +189,10 @@ class UriToIntentMapper(
                         )
                     it.startsWith(GAMES_HUB_PATH, ignoreCase = true) ->
                         manageSignedInFeature(GamesHubActivity.createIntent(activity))
+                    it.startsWith(COMMUNITIES_PATH, ignoreCase = true) ->
+                        manageSignedInFeature(CommunitiesActivity.createIntent(activity, false))
+                    it.startsWith(COMMUNITIES_BUDGET_PATH, ignoreCase = true) ->
+                        manageSignedInFeature(CommunitiesActivity.createIntent(activity, true))
                     it.startsWith(FID_GAMES_PATH, true) ->
                         manageSignedInFeature(
                             GamesHubActivity.createIntent(activity, GameHubEntry.BIG_GAMES)

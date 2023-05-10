@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -29,10 +28,11 @@ import androidx.compose.material3.Divider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
@@ -67,7 +67,6 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextDisplay
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
-import kotlin.math.min
 import kotlinx.coroutines.flow.StateFlow
 
 const val HeaderScrollOffsetTrigger = 100
@@ -103,6 +102,12 @@ fun AccountDashboardCompose(
                 )
             )
         val scrollState = rememberLazyListState()
+        val isHeaderExpanded = remember {
+            derivedStateOf {
+                scrollState.firstVisibleItemScrollOffset < HeaderScrollOffsetTrigger &&
+                    (headerStateObserver.value as? State.Success)?.data?.headerExpandedVisible ?: false
+            }
+        }
         ConstraintLayout(
             modifier = Modifier
                 .fillMaxSize()
@@ -121,6 +126,7 @@ fun AccountDashboardCompose(
             ) {
                 AccountDashboardCollapsedHeader(headerStateObserver.value, actionListener)
             }
+
             val heightOffset = when (val headerData = headerStateObserver.value) {
                 is State.Success -> if (headerData.data.loyaltyStatus !is LoyaltyStatus.Card) {
                     HeaderHeightNoFidOffset
@@ -191,12 +197,17 @@ fun AccountDashboardCompose(
                     }
                 }
             }
-            AccountDashboardHeader(
-                headerStateObserver.value,
-                actionListener,
-                scrollState,
-                heightOffset
-            )
+            AnimatedVisibility(
+                visible = isHeaderExpanded.value,
+                enter = fadeIn(),
+                exit = fadeOut()
+            ) {
+                AccountDashboardHeader(
+                    headerStateObserver.value,
+                    actionListener,
+                    heightOffset
+                )
+            }
         }
     }
 }
@@ -265,149 +276,130 @@ fun AccountDashboardCollapsedHeader(
 fun AccountDashboardHeader(
     headerStateObserver: State<DashBoardHeaderAccountDisplay>,
     actionListener: (AccountDashboardActions) -> Unit,
-    scrollState: LazyListState,
     heightOffset: Int
 ) {
-    val alphaModifier =
-        min(
-            1f,
-            1f - (
-                scrollState.firstVisibleItemScrollOffset /
-                    HeaderScrollOffsetTrigger.toFloat()
-                )
-        )
-    AnimatedVisibility(
-        visible = scrollState.firstVisibleItemScrollOffset < HeaderScrollOffsetTrigger &&
-            (headerStateObserver as? State.Success)?.data?.headerExpandedVisible ?: false,
-        enter = fadeIn(),
-        exit = fadeOut()
+    Card(
+        elevation = CardDefaults.cardElevation(8.dp),
+        shape = RoundedCornerShape(0.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(white)
+            .height(140.dp + heightOffset.dp)
     ) {
-        Card(
-            elevation = CardDefaults.cardElevation(8.dp),
-            shape = RoundedCornerShape(0.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .graphicsLayer {
-                    alpha = alphaModifier
-                }
-                .background(white)
-                .height(140.dp + heightOffset.dp)
-        ) {
-            when (headerStateObserver) {
-                is State.Success -> {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier
-                            .padding(6.dp)
-                            .fillMaxWidth()
-                    ) {
-                        Text(
-                            text = stringResource(
-                                R.string.home_hello_title,
-                                headerStateObserver.data.displayName
-                            ),
-                            fontFamily = intermarcheFont,
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 18.sp,
-                            modifier = Modifier.padding(top = 16.dp)
-                        )
-                        if (headerStateObserver.data.loyaltyStatus is LoyaltyStatus.Card) {
-                            Spacer(modifier = Modifier.height(20.dp))
+        when (headerStateObserver) {
+            is State.Success -> {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier
+                        .padding(6.dp)
+                        .fillMaxWidth()
+                ) {
+                    Text(
+                        text = stringResource(
+                            R.string.home_hello_title,
+                            headerStateObserver.data.displayName
+                        ),
+                        fontFamily = intermarcheFont,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 18.sp,
+                        modifier = Modifier.padding(top = 16.dp)
+                    )
+                    if (headerStateObserver.data.loyaltyStatus is LoyaltyStatus.Card) {
+                        Spacer(modifier = Modifier.height(20.dp))
+                        Box(
+                            modifier = Modifier
+                                .clickable {
+                                    actionListener.invoke(AccountDashboardActions.GoToCard)
+                                }
+                                .height(58.dp)
+                                .width(86.dp)
+                        ) {
+                            Image(
+                                painter = painterResource(id = R.drawable.img_fid_card),
+                                contentDescription = "",
+                                modifier = Modifier
+                                    .align(Alignment.TopStart)
+                                    .size(width = 74.dp, height = 46.dp)
+                            )
+                            Image(
+                                painter = painterResource(id = R.drawable.ic_eye_black),
+                                contentDescription = "",
+                                modifier = Modifier
+                                    .align(Alignment.BottomEnd)
+                                    .size(24.dp)
+                            )
+                        }
+                    } else {
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier
+                                .width(IntrinsicSize.Max)
+                                .padding(horizontal = 8.dp)
+                        ) {
+                            val isNotPro =
+                                headerStateObserver.data.loyaltyStatus !is LoyaltyStatus.Pro
+                            val isActivating =
+                                headerStateObserver.data.loyaltyStatus is LoyaltyStatus.Activating
+                            Spacer(modifier = Modifier.height(12.dp))
                             Box(
-                                modifier = Modifier
-                                    .clickable {
-                                        actionListener.invoke(AccountDashboardActions.GoToCard)
-                                    }
-                                    .height(58.dp)
-                                    .width(86.dp)
+                                contentAlignment = Alignment.BottomCenter
                             ) {
                                 Image(
-                                    painter = painterResource(id = R.drawable.img_fid_card),
+                                    painter = painterResource(
+                                        id = R.drawable.img_fid_card
+                                    ),
                                     contentDescription = "",
                                     modifier = Modifier
-                                        .align(Alignment.TopStart)
                                         .size(width = 74.dp, height = 46.dp)
+                                        .align(Alignment.TopCenter)
                                 )
-                                Image(
-                                    painter = painterResource(id = R.drawable.ic_eye_black),
-                                    contentDescription = "",
-                                    modifier = Modifier
-                                        .align(Alignment.BottomEnd)
-                                        .size(24.dp)
-                                )
-                            }
-                        } else {
-                            Column(
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                                modifier = Modifier
-                                    .width(IntrinsicSize.Max)
-                                    .padding(horizontal = 8.dp)
-                            ) {
-                                val isNotPro =
-                                    headerStateObserver.data.loyaltyStatus !is LoyaltyStatus.Pro
-                                val isActivating =
-                                    headerStateObserver.data.loyaltyStatus is LoyaltyStatus.Activating
-                                Spacer(modifier = Modifier.height(12.dp))
-                                Box(
-                                    contentAlignment = Alignment.BottomCenter
-                                ) {
-                                    Image(
-                                        painter = painterResource(
-                                            id = R.drawable.img_fid_card
-                                        ),
-                                        contentDescription = "",
+                                if (isNotPro && !isActivating) {
+                                    Column(
                                         modifier = Modifier
-                                            .size(width = 74.dp, height = 46.dp)
-                                            .align(Alignment.TopCenter)
-                                    )
-                                    if (isNotPro && !isActivating) {
-                                        Column(
-                                            modifier = Modifier
-                                                .fillMaxWidth()
-                                                .padding(top = 24.dp)
-                                        ) {
-                                            ItmFilledButton(
-                                                labelRes = R.string.loyalty_create_card,
-                                                modifier = Modifier.fillMaxWidth(),
-                                                onClick = {
-                                                    actionListener.invoke(
-                                                        AccountDashboardActions.GoToCreateCard
-                                                    )
-                                                }
-                                            )
+                                            .fillMaxWidth()
+                                            .padding(top = 24.dp)
+                                    ) {
+                                        ItmFilledButton(
+                                            labelRes = R.string.loyalty_create_card,
+                                            modifier = Modifier.fillMaxWidth(),
+                                            onClick = {
+                                                actionListener.invoke(
+                                                    AccountDashboardActions.GoToCreateCard
+                                                )
+                                            }
+                                        )
 
-                                            SecondaryOutlinedButtonBlack(
-                                                label = stringResource(
-                                                    R.string.loyalty_setup_linking_cta
-                                                ),
-                                                modifier = Modifier.fillMaxWidth(),
-                                                onClick = {
-                                                    actionListener.invoke(
-                                                        AccountDashboardActions.GoToLinkCard
-                                                    )
-                                                }
-                                            )
-                                        }
+                                        SecondaryOutlinedButtonBlack(
+                                            label = stringResource(
+                                                R.string.loyalty_setup_linking_cta
+                                            ),
+                                            modifier = Modifier.fillMaxWidth(),
+                                            onClick = {
+                                                actionListener.invoke(
+                                                    AccountDashboardActions.GoToLinkCard
+                                                )
+                                            }
+                                        )
                                     }
                                 }
-                                if (isActivating) {
-                                    Spacer(modifier = Modifier.height(8.dp))
-                                    Text(
-                                        stringResource(id = R.string.loyalty_setup_activating),
-                                        fontFamily = opensansFont,
-                                        fontWeight = FontWeight.Bold,
-                                        textAlign = TextAlign.Center,
-                                        fontSize = 12.sp,
-                                        modifier = Modifier
-                                            .padding(8.dp)
-                                    )
-                                }
+                            }
+                            if (isActivating) {
+                                Spacer(modifier = Modifier.height(8.dp))
+                                Text(
+                                    stringResource(id = R.string.loyalty_setup_activating),
+                                    fontFamily = opensansFont,
+                                    fontWeight = FontWeight.Bold,
+                                    textAlign = TextAlign.Center,
+                                    fontSize = 12.sp,
+                                    modifier = Modifier
+                                        .padding(8.dp)
+                                )
                             }
                         }
                     }
                 }
-                else -> ItmLoaderLarge()
             }
+            else -> ItmLoaderLarge()
         }
     }
 }

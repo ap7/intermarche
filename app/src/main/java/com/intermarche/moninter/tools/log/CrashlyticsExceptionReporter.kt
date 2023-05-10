@@ -18,6 +18,10 @@ class CrashlyticsExceptionReporter : ExceptionReporter {
         }
     }
 
+    init {
+        ExceptionReporter.defaultReporter = this
+    }
+
     override fun reportError(error: String) {
         reportNotFatalException(Throwable(error), null)
     }

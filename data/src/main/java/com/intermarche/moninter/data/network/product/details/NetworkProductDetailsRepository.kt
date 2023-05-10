@@ -21,7 +21,7 @@ import io.reactivex.Single
 
 class NetworkProductDetailsRepository(
     private val productSearchApi: ProductSearchApi,
-    val itmInterceptor: ItmInterceptor
+    private val itmInterceptor: ItmInterceptor,
 ) : ProductDetailsRepository {
 
     override fun getProductDetails(

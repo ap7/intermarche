@@ -498,7 +498,7 @@ open class ProductDetailsViewModel(
         } else {
             setDetails(productDetails)
         }
-        getShopSpotLightInfo(productDetails)
+        updateShopSpotLightInfo(productDetails)
         productDetails?.product?.marketPlace?.let { updateStateProduct(it) }
     }
 
@@ -710,7 +710,7 @@ open class ProductDetailsViewModel(
                     val productDetails = handleCustomOfferData(it)
                     setDetails(productDetails)
                     isLoading.set(false)
-                    getShopSpotLightInfo(productDetails)
+                    updateShopSpotLightInfo(productDetails)
                     productDetails.product.marketPlace?.let { productMkp -> updateStateProduct(productMkp) }
                 }
             }, { error ->
@@ -725,24 +725,37 @@ open class ProductDetailsViewModel(
                         isLoading.set(false)
                     }
                     // If we have PRODUCT_NOT_FOUND
-                    getShopSpotLightInfo(productDetails)
+                    updateShopSpotLightInfo(productDetails)
                 }
             })
     }
 
-    private fun getShopSpotLightInfo(productDetails: ProductDetails?) {
+    private fun updateShopSpotLightInfo(productDetails: ProductDetails?) {
         val listOfShop = mutableListOf<ShopSpotLightUIData>()
+        // Sponsored Shop
+        productDetails?.sponsoredShop?.let { sponsoredShop ->
+            listOfShop.add(
+                ShopSpotLightUIData(
+                    label = sponsoredShop.label,
+                    shopId = sponsoredShop.shopId
+                )
+            )
+        }
         // MDD
         productDetails?.shopId?.let { shopId ->
             productDetails.product.brand?.let { brand ->
-                listOfShop.add(ShopSpotLightUIData(brand, shopId))
+                listOfShop.add(ShopSpotLightUIData(label = brand, shopId = shopId))
             }
         }
         // Custom Banner
-        (productDetails?.product?.customBanner ?: product.customBanner)?.let {
-            headBandProduct ->
+        (productDetails?.product?.customBanner ?: product.customBanner)?.let { headBandProduct ->
             headBandProduct.redirectionId?.takeIf { it.isNotBlank() }?.let { redirectionId ->
-                listOfShop.add(ShopSpotLightUIData(headBandProduct.title, redirectionId))
+                listOfShop.add(
+                    ShopSpotLightUIData(
+                        label = headBandProduct.title,
+                        shopId = redirectionId
+                    )
+                )
             }
         }
         _shopSpotLightState.update { listOfShop }
@@ -961,10 +974,8 @@ open class ProductDetailsViewModel(
         updateScoreInit(productDetails)
         productDetails.getScoreInnit()?.let { productScoreInnit ->
             val productInnitLabelsKeys = mutableListOf<Int>()
-            if (productDetails.getScoreInnitType() == STANDARD) {
-                if (productScoreInnit.isBio) {
-                    productInnitLabelsKeys.add(BIO_KEY_JSON)
-                }
+            if (productDetails.getScoreInnitType() == STANDARD && productScoreInnit.isBio) {
+                productInnitLabelsKeys.add(BIO_KEY_JSON)
             }
             // In case if we have "one day" avoidables in scroe Standard also
             productInnitLabelsKeys.addAll(
@@ -1169,7 +1180,7 @@ open class ProductDetailsViewModel(
         prepareTabsForNavigation()
         liveDataCanDisplayHighlights.value = true
         updatePrivateCopyTax(productDetails.privateCopyTax)
-        getShopSpotLightInfo(productDetails)
+        updateShopSpotLightInfo(productDetails)
     }
 
     // Once every component is loaded,

@@ -4,7 +4,7 @@ import com.intermarche.moninter.data.network.product.CustomBannerJson
 import com.intermarche.moninter.data.network.product.ProductJson
 import com.intermarche.moninter.data.network.product.SimilarOfferJson
 
-object Data {
+internal object Data {
     val unitSalesPriceType2 by lazy { ProductJson.UnitSalesPriceTypeJson(value = "€/Kg") }
     val productType2 by lazy { ProductJson.ProductTypeJson("PUP", "Pièce avec poids") }
     val productCategoriesJson = ProductCategoriesJson(

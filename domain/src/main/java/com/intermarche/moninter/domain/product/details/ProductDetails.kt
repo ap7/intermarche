@@ -51,7 +51,8 @@ data class ProductDetails(
     val repairIndex: String? = null,
     val energyClass: String? = null,
     val privateCopyTax: Double? = null,
-    val shopId: String? = null
+    val shopId: String? = null,
+    val sponsoredShop: SponsoredShop? = null,
 ) : BaseScoreInnitObject(standardProductScoreInnit, customProductScoreInnit), Parcelable
 
 @Parcelize
@@ -95,6 +96,13 @@ data class NutritionFacts(
     val fibers: String?,
     val polyols: String?,
     val fat: String?
+) : Parcelable
+
+@Parcelize
+@Keep
+data class SponsoredShop(
+    val label: String,
+    val shopId: String
 ) : Parcelable
 
 @Parcelize
@@ -232,9 +240,8 @@ enum class TYPE_FLASH_SALE {
 }
 
 enum class INNIT_NUTRITION_RATING(val key: String) {
-    EXCELLENT("excellent"), GOOD("good"), INSIGNIFICANT("insignificant"), OK("ok"), WEAK("weak"), BAD(
-        "bad"
-    )
+    EXCELLENT("excellent"), GOOD("good"), INSIGNIFICANT("insignificant"),
+    OK("ok"), WEAK("weak"), BAD("bad")
 }
 
 enum class INNIT_ADDITIVE_RATING(val key: String) {

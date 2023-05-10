@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.product.details
 
+import androidx.annotation.Keep
 import com.intermarche.moninter.data.network.product.toProduct
 import com.intermarche.moninter.data.network.product.toProducts
 import com.intermarche.moninter.domain.product.Product
@@ -21,12 +22,14 @@ import com.intermarche.moninter.domain.product.details.ProductNutrition
 import com.intermarche.moninter.domain.product.details.ProductNutritionSection
 import com.intermarche.moninter.domain.product.details.ProductNutritionSectionValue
 import com.intermarche.moninter.domain.product.details.ProductScoreInnit
+import com.intermarche.moninter.domain.product.details.SponsoredShop
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.utils.nullIfEmpty
 
 // N.B. Tested in NetworkProductsDetailsRepository
 
-fun ProductDetailsJson.toDomain(scoreLevels: List<ScoreLevel>): ProductDetails {
+internal fun ProductDetailsJson.toDomain(scoreLevels: List<ScoreLevel>): ProductDetails {
     val product = toProductJson().toProduct(scoreLevels)
     return ProductDetails(
         informations = extension?.informations?.toDomain(extension.features),
@@ -62,11 +65,12 @@ fun ProductDetailsJson.toDomain(scoreLevels: List<ScoreLevel>): ProductDetails {
         }?.privateCopyTax
             ?: extension?.features?.sections?.firstOrNull {
                 it.id == PRIVATE_COPY_TAX_ID
-            }?.value?.toDoubleOrNull()
+            }?.value?.toDoubleOrNull(),
+        sponsoredShop = sponsoredShop?.toDomain(this)
     )
 }
 
-fun ProductDetailsJson.mapOrigin(): Map<String, String>? {
+internal fun ProductDetailsJson.mapOrigin(): Map<String, String>? {
     val originInfoDto = categories?.origin?.entries ?: return null
     val mutableMap: MutableMap<String, String> = mutableMapOf()
 
@@ -131,20 +135,20 @@ private fun List<ProductInfoSectionsJson>.toDomain(features: ProductFeaturesJson
     return listOfInformations.toList()
 }
 
-fun ProductNutriscoreDetailsJson.toDomain() = ProductNutriscoreDetails(
+internal fun ProductNutriscoreDetailsJson.toDomain() = ProductNutriscoreDetails(
     referenceUnit = referenceUnit,
     label = label,
     percentage = percentage
 )
 
-fun ProductInfoSectionsJson.toDomain() = ProductInfoSection(
+internal fun ProductInfoSectionsJson.toDomain() = ProductInfoSection(
     id = id,
     type = type,
     label = label,
-    value = value.toString()
+    value = value
 )
 
-fun ProductNutritionSectionsJson.toDomain() = ProductNutritionSection(
+internal fun ProductNutritionSectionsJson.toDomain() = ProductNutritionSection(
     type = type,
     label = label,
     groups = groups?.map {
@@ -154,7 +158,7 @@ fun ProductNutritionSectionsJson.toDomain() = ProductNutritionSection(
     }
 )
 
-fun ProductNutritionSectionsValuesJson.toDomain() = ProductNutritionSectionValue(
+internal fun ProductNutritionSectionsValuesJson.toDomain() = ProductNutritionSectionValue(
     label = label,
     value = value?.checkVal()
         ?: "",
@@ -173,7 +177,7 @@ private fun String.checkVal(): String {
     } else this
 }
 
-fun ProductScoreInnitJson?.toDomain(scoreLevels: List<ScoreLevel>? = emptyList()):
+internal fun ProductScoreInnitJson?.toDomain(scoreLevels: List<ScoreLevel>? = emptyList()):
     ProductScoreInnit? {
     if (!FeatureFlippingConfig.isGlobalSmartConsoEnabled()) return null
     return this?.default?.let { score ->
@@ -231,3 +235,19 @@ fun AdditiveJson.toDomain(): Additive? {
         null
     }
 }
+
+internal fun SponsoredShopJson.toDomain(productDetail: ProductDetailsJson): SponsoredShop? =
+    if (this.label.isNullOrBlank() || this.shopId.isNullOrBlank()) {
+        ExceptionReporter.defaultReporter.reportException(
+            SponsoredShopMalformedDataException(
+                message = productDetail.toString()
+            )
+        )
+        null
+    } else {
+        SponsoredShop(label = label, shopId = shopId)
+    }
+
+@Keep
+internal class SponsoredShopMalformedDataException(override val message: String? = null) :
+    IllegalStateException()

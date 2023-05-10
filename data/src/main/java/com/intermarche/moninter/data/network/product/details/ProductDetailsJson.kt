@@ -1,6 +1,5 @@
 package com.intermarche.moninter.data.network.product.details
 
-import android.os.Parcelable
 import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.product.CatalogProduct.MKP
@@ -12,7 +11,6 @@ import com.intermarche.moninter.data.network.product.ProductJson.PictogramJson
 import com.intermarche.moninter.data.network.product.ProductJson.ProductTypeJson
 import com.intermarche.moninter.data.network.product.ProductJson.UnitSalesPriceTypeJson
 import com.intermarche.moninter.data.network.product.ProductMarketPlaceJson
-import kotlinx.parcelize.Parcelize
 
 @Keep
 data class ProductDetailsJson(
@@ -56,7 +54,7 @@ data class ProductDetailsJson(
     ) val alternativeProductsJson: List<AlternativeProductJson>? = emptyList(),
     @SerializedName("produitsLot") val lotListProductsJson: List<ProductJson>? = emptyList(),
     @SerializedName("marketplace") val marketPlace: ProductMarketPlaceJson?,
-    @SerializedName("venteFlash") val FlashSaleJson: FlashSaleJson? = null,
+    @SerializedName("venteFlash") val flashSaleJson: FlashSaleJson? = null,
     @SerializedName("score") val productScoreInnitDefaultJson: ProductScoreInnitJson? = null,
     @SerializedName("itemId") val itemId: String? = null,
     @SerializedName("itemParentId") val itemParentId: String? = null,
@@ -65,7 +63,8 @@ data class ProductDetailsJson(
     @SerializedName("energyClass") val energyClass: String? = null,
     @SerializedName("repairIndex") val repairIndex: RepairIndexJson? = null,
     @SerializedName("retailerBrand") val retailerBrandJson: RetailerBrandJson? = null,
-    @SerializedName("everydayProductAtBestPrice") val isEverydayProductAtBestPrice: Boolean? = null
+    @SerializedName("everydayProductAtBestPrice") val isEverydayProductAtBestPrice: Boolean? = null,
+    @SerializedName("sponsoredShop") val sponsoredShop: SponsoredShopJson? = null,
 
 )
 
@@ -196,7 +195,6 @@ data class ProductNutritionSectionsValuesJson(
     @SerializedName("rating") val rating: String? = null
 )
 
-@Parcelize
 @Keep
 data class ProductScoreInnitJson(
     @SerializedName("fit") val fit: Float?,
@@ -206,57 +204,56 @@ data class ProductScoreInnitJson(
     @SerializedName("additives") val additiveJson: List<AdditiveJson>? = emptyList(),
     @SerializedName("labels") val labelsJson: ProductInnitLabelsJson? = null,
     @SerializedName("qualifications") val qualificationJson: List<ProductInnitQualificationJson>? = emptyList()
-) : Parcelable
+)
 
-@Parcelize
 @Keep
-data class ProductInnitQualificationJson(val key: String?) : Parcelable
+data class ProductInnitQualificationJson(val key: String?)
 
-@Parcelize
 @Keep
 data class ProductInnitKeyValueJson(
     @SerializedName("key") val key: String?,
     @SerializedName("display") val label: String?,
     @SerializedName("type") val type: String?,
     @SerializedName("displayDetails") val displayDetails: String?
-) : Parcelable
+)
 
-@Parcelize
 @Keep
 data class ProductInnitLabelsJson(
     @SerializedName("desirable") val desirables: List<ProductInnitKeyValueJson>?,
     @SerializedName("undesirable") val undesirable: List<ProductInnitKeyValueJson>?,
     @SerializedName("avoidable") val avoidables: List<ProductInnitKeyValueJson>?,
     @SerializedName("qualification") val qualification: List<ProductInnitKeyValueJson>?
-) : Parcelable
+)
 
-@Parcelize
 @Keep
-data class AdditiveLevelJson(@SerializedName("key") val key: String?) : Parcelable
+data class AdditiveLevelJson(@SerializedName("key") val key: String?)
 
-@Parcelize
 @Keep
 data class AdditiveNameJson(
     @SerializedName("key") val key: String?,
     @SerializedName("display") val label: String?,
     @SerializedName("code") val code: String?
-) : Parcelable
+)
 
-@Parcelize
 @Keep
 data class AdditiveJson(
     @SerializedName("name") val nameJson: AdditiveNameJson?,
     @SerializedName("level") val levelJson: AdditiveLevelJson?
-) : Parcelable
+)
 
-@Parcelize
 @Keep
 data class ScoreInnitRatingJson(
     @SerializedName("key") val key: String?,
     @SerializedName("display") val display: String?
-) : Parcelable
+)
 
-fun ProductDetailsJson.toProductJson(): ProductJson {
+@Keep
+data class SponsoredShopJson(
+    @SerializedName("label") val label: String?,
+    @SerializedName("shopId") val shopId: String?
+)
+
+internal fun ProductDetailsJson.toProductJson(): ProductJson {
     return ProductJson(
         productId = productId,
         type = type,

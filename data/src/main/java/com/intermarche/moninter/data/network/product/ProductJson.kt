@@ -1,6 +1,5 @@
 package com.intermarche.moninter.data.network.product
 
-import android.os.Parcelable
 import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.product.ProductJson.BenefitJson
@@ -9,9 +8,7 @@ import com.intermarche.moninter.data.network.product.details.ProductScoreInnitJs
 import com.intermarche.moninter.domain.product.Delivery
 import com.intermarche.moninter.domain.product.Product.LotType
 import com.intermarche.moninter.domain.product.Seller
-import kotlinx.parcelize.Parcelize
 
-@Parcelize
 @Keep
 data class ProductJson(
     @SerializedName("idProduit") val productId: String? = null,
@@ -71,17 +68,14 @@ data class ProductJson(
     @SerializedName("sponsored") val sponsored: Boolean? = null,
     @SerializedName("everydayProductAtBestPrice") val isEverydayProductAtBestPrice: Boolean? = null,
     @SerializedName("title") val gondolaLabel: String? = null
-) : Parcelable {
+) {
 
-    @Parcelize
     @Keep
-    data class ProductTypeJson(val code: String, val value: String) : Parcelable
+    data class ProductTypeJson(val code: String, val value: String)
 
-    @Parcelize
     @Keep
-    data class UnitSalesPriceTypeJson(val code: String? = null, val value: String) : Parcelable
+    data class UnitSalesPriceTypeJson(val code: String? = null, val value: String)
 
-    @Parcelize
     @Keep
     data class BenefitJson(
         @SerializedName("categorie", alternate = ["category"]) val category: String,
@@ -100,9 +94,8 @@ data class ProductJson(
         ) val flashSaleJson: FlashSaleJson? = null,
         @SerializedName("dateDebut", alternate = ["startDate"]) val startDate: String? = null,
         @SerializedName("notOutOfDate") val notOutOfDate: Boolean? = null
-    ) : Parcelable
+    )
 
-    @Parcelize
     @Keep
     data class PictogramJson(
         @SerializedName("idPicto") val idPicto: Int,
@@ -111,10 +104,9 @@ data class ProductJson(
         @SerializedName("image") val imageUrl: String?,
         @SerializedName("idZone") val idZone: Int,
         @SerializedName("infoBulle") val tooltip: String?
-    ) : Parcelable
+    )
 }
 
-@Parcelize
 @Keep
 data class CustomBannerJson(
     @SerializedName("backgroundColor") val backgroundColor: String?,
@@ -122,7 +114,7 @@ data class CustomBannerJson(
     @SerializedName("title") val title: String?,
     @SerializedName("redirectionId") val redirectionId: String?,
     @SerializedName("type") val type: String
-) : Parcelable {
+) {
     @Keep
     enum class Type(val key: String) {
         SHOP("BOUTIQUE"),
@@ -131,7 +123,6 @@ data class CustomBannerJson(
     }
 }
 
-@Parcelize
 @Keep
 data class ProductMarketPlaceJson(
     val delivery: Delivery?,
@@ -140,9 +131,8 @@ data class ProductMarketPlaceJson(
     val state: String?,
     @SerializedName("avantages") val benefits: List<BenefitJson>?,
     val seller: Seller?
-) : Parcelable
+)
 
-@Parcelize
 @Keep
 data class SimilarOfferJson(
     val bestOffer: Boolean,
@@ -160,7 +150,7 @@ data class SimilarOfferJson(
     @SerializedName("ecoparticipationDeee") val ecoparticipationDeee: Double? = null,
     @SerializedName("taxeCopiePrivee") val privateCopyTax: Double? = null,
     @SerializedName("avantages") val benefits: List<BenefitJson>?
-) : Parcelable
+)
 
 @Keep
 enum class CatalogProduct(value: String) {
@@ -168,9 +158,8 @@ enum class CatalogProduct(value: String) {
     PDV(value = "PDV")
 }
 
-@Parcelize
 @Keep
 data class TrackingJson(
     @SerializedName("code") val code: String?,
     @SerializedName("type") val type: String?
-) : Parcelable
+)

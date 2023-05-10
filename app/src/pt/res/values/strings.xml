@@ -1719,7 +1719,8 @@
     <string name="account_tickets_no_tickets_no_data">Informação não disponível</string>
     <string name="account_tickets_at">%1$s a %2$s</string>
     <string name="account_tickets_no_tickets">Não tem talões de compra.</string>
-    <string name="account_tickets_no_tickets_desc"><![CDATA[Para aceder a todos os talões de compra na sua conta, não se esqueça de <b>apresentar sempre o seu cartão de fidelidade</b> quando passa na caixa.]]></string>
+    <string name="account_tickets_no_tickets_desc"><![CDATA[Para aceder a todos os talões de compra na sua conta, não se esqueça de <b>apresentar sempre o seu cartão de fidelidade</b> quando passa na caixa.<br /><br /><br />%s]]></string>
+    <string name="account_tickets_no_tickets_desc_card"><![CDATA[<b>T_Votre numéro de carte fidélité associée : %s</b>]]></string>
     <string name="account_tickets_no_tickets_no_card">Não encontra os seus talões de compra?</string>
     <string name="account_tickets_no_tickets_no_card_desc"><![CDATA[Comece por <b>associar o seu cartão de fidelidade</b> à sua conta Intermarché. E não se esqueça de o apresentar quando passa na caixa.]]></string>
 

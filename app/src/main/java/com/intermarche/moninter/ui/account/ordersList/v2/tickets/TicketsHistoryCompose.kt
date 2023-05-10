@@ -20,6 +20,7 @@ import androidx.compose.material.rememberBottomSheetScaffoldState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.LoyaltyStatus
@@ -53,9 +54,15 @@ fun TicketsHistory(
                         .background(ItmColors.blueGrey)
                 ) {
                     if (orders.cardStatus is LoyaltyStatus.Card) {
+                        val cardWording = if (orders.cardNumber.isNotBlank()) {
+                            stringResource(
+                                id = R.string.account_tickets_no_tickets_desc_card,
+                                orders.cardNumber
+                            )
+                        } else ""
                         EmptyState(
                             titleRes = R.string.account_tickets_no_tickets,
-                            descResData = htmlRes(R.string.account_tickets_no_tickets_desc),
+                            descResData = htmlRes(R.string.account_tickets_no_tickets_desc, cardWording),
                             imageRef = R.drawable.ic_contact_receipts,
                             modifier = Modifier.background(ItmColors.blueGrey)
                         )

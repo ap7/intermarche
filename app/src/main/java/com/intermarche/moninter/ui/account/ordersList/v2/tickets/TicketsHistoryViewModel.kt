@@ -66,7 +66,12 @@ class TicketsHistoryViewModel(
             runSuspendCatching {
                 val loyaltyStatus = advantagesUseCase.getLoyaltyStatus().await()
                 if (loyaltyStatus is LoyaltyStatus.Card) {
-                    _ticketsHistory.update { it.copy(cardStatus = loyaltyStatus) }
+                    _ticketsHistory.update {
+                        it.copy(
+                            cardStatus = loyaltyStatus,
+                            cardNumber = loyaltyStatus.account.loyaltyCard?.cardNumber ?: ""
+                        )
+                    }
                     requestTickets()
                 } else {
                     _ticketsHistory.update {
@@ -158,5 +163,6 @@ data class TicketDetailHistoryUIData(
 data class TicketsHistoryUIData(
     val listTickets: State<Map<String, List<TicketDetailHistoryUIData>>> = loading(),
     val cardStatus: LoyaltyStatus = LoyaltyStatus.None,
-    val refreshing: Boolean = false
+    val refreshing: Boolean = false,
+    val cardNumber: String = ""
 )

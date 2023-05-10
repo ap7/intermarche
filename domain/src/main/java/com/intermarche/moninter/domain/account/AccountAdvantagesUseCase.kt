@@ -90,7 +90,7 @@ class AccountAdvantagesUseCase(
         return loyaltyRepository.getWalletActivationUrl(userId)
     }
 
-    suspend fun getWinningChallengesUrl(): Result<String> {
+    suspend fun getWinningChallengesUrl(dateInstall: String): Result<String> {
         runSuspendCatching {
             return remoteParamsRepository.getWinningChallengesUrl()?.takeUnless { it.isBlank() }
                 ?.let { url ->
@@ -98,7 +98,7 @@ class AccountAdvantagesUseCase(
                         ?.let { accountId ->
                             loyaltyRepository.getLoyaltyToken(accountId).getOrNull()
                                 ?.takeUnless { it.isBlank() }?.let { token ->
-                                    Result.success("$url?source=app_android&card_token=$token")
+                                    Result.success("$url?source=app_android&card_token=$token&sourced_at=$dateInstall")
                                 }
                         }
                 } ?: kotlin.run {

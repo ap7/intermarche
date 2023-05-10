@@ -28,6 +28,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.offers.CustomOffersActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.stickers.StickersActivity
+import com.intermarche.moninter.utils.getInstallTime
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -70,7 +71,10 @@ class AccountAdvantagesActivity :
         viewModel.updateOptionsMenu.observe(this) { invalidateOptionsMenu() }
         viewModel.signedOutRedirection.observe(this) { onBackPressed() }
         viewModel.redirectToUrl.observe(this) { openCustomTab(it) }
-        viewModel.getWinningChallenges(intent.getBooleanExtra(CHALLENGE_REDIRECTION_KEY, false))
+        viewModel.getWinningChallenges(
+            intent.getBooleanExtra(CHALLENGE_REDIRECTION_KEY, false),
+            getInstallTime().toString()
+        )
     }
 
     override fun onResume() {

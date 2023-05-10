@@ -19,6 +19,7 @@ import com.intermarche.moninter.ui.account.advantages.LoyaltyAdvantagesActivity
 import com.intermarche.moninter.ui.account.games.instant.InstantGameActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.utils.getInstallTime
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -93,7 +94,7 @@ class GamesHubActivity : BaseActivity(R.layout.generic_activity_nocart_compose) 
                 if (viewModel.loyaltyStatus == LoyaltyStatus.None) {
                     goTo(LoyaltyAdvantagesActivity.createIntent(this))
                 } else {
-                    viewModel.getWinningChallenges()
+                    viewModel.getWinningChallenges(getInstallTime().toString())
                 }
             }
             GameHubEntry.BIG_GAMES -> {

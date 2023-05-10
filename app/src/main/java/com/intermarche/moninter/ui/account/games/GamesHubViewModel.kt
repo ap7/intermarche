@@ -70,11 +70,11 @@ class GamesHubViewModel(
         }
     }
 
-    fun getWinningChallenges() {
+    fun getWinningChallenges(dateInstall: String) {
         tagManager.tagWiningChallengesClicked()
         viewModelScope.launch(backgroundDispatcher) {
             updateGamesAvailable(true)
-            useCase.getWinningChallengesUrl().onSuccess {
+            useCase.getWinningChallengesUrl(dateInstall).onSuccess {
                 _urlRedirection.emit(Pair(it, SCREEN_WINNING_CHALLENGES))
                 updateGamesAvailable(false)
             }.onFailure {

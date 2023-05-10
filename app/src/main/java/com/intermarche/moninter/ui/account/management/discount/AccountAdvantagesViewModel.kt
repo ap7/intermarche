@@ -73,9 +73,9 @@ class AccountAdvantagesViewModel(
 
     var winningChallengesUrl: String = ""
 
-    fun getWinningChallenges(redirect: Boolean) {
+    fun getWinningChallenges(redirect: Boolean, dateInstall: String) {
         viewModelScope.launch(backgroundDispatcher) {
-            useCase.getWinningChallengesUrl().onSuccess {
+            useCase.getWinningChallengesUrl(dateInstall).onSuccess {
                 winningChallengesUrl = it
                 if (redirect) redirectToUrl.postValue(it)
             }

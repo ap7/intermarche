@@ -316,9 +316,9 @@ sealed class Field<T> {
             return validateRequired(value, required) {
                 if (!Pattern.matches("\\d{19}", it)) {
                     Either(false, R.string.loyalty_form_error_card_format)
-                } else {
-                    Either.OK
-                }
+                } else if (!validateWithLhunAlgorithm(it)) {
+                    Either(false, R.string.signup_loyalty_invalid_card_number_warning)
+                } else Either.OK
             }
         }
     }

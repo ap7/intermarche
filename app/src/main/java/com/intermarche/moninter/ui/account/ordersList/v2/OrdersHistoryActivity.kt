@@ -22,6 +22,7 @@ import com.intermarche.moninter.ui.account.ordersList.v2.mkp.MkpHistoryViewModel
 import com.intermarche.moninter.ui.account.ordersList.v2.tickets.TicketsHistoryViewModel
 import com.intermarche.moninter.ui.account.ordersList.v2.tickets.TicketsHistoryViewModelFactory
 import com.intermarche.moninter.ui.account.ordersList.v2.tickets.details.TicketDetailActivity
+import com.intermarche.moninter.ui.account.sav.AccountContactFormThemesActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.order.itm.OrderDetailActivity
@@ -150,6 +151,9 @@ class OrdersHistoryActivity :
             OrdersHistoryActions.SeeMoreTicketsOrders -> {
                 viewModelTickets.requestTickets(override = false)
             }
+            OrdersHistoryActions.SupportLink -> {
+                goTo(AccountContactFormThemesActivity.createIntent(this))
+            }
         }
     }
 }
@@ -168,4 +172,5 @@ sealed class OrdersHistoryActions {
     object CardCreate : OrdersHistoryActions()
     object CardLink : OrdersHistoryActions()
     object CardAdvantages : OrdersHistoryActions()
+    object SupportLink : OrdersHistoryActions()
 }

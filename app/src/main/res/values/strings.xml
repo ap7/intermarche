@@ -1857,6 +1857,9 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="account_tickets_no_tickets_desc_card"><![CDATA[<b>Votre numéro de carte fidélité associée : %s</b>]]></string>
     <string name="account_tickets_no_tickets_no_card">Vous ne voyez pas vos tickets de caisse ?</string>
     <string name="account_tickets_no_tickets_no_card_desc"><![CDATA[Commencez par <b>associer votre carte de fidélité</b> à votre compte Intermarché. Et n’oubliez pas de la présenter lors de vos passages en caisse.]]></string>
+    <string name="account_tickets_error_no_retry">Impossible d’afficher\nvos tickets de caisse</string>
+    <string name="account_tickets_error_no_retry_desc">Merci de contacter le service client\npour trouver une solution.</string>
+    <string name="account_tickets_error_no_retry_action">Nous contacter</string>
 
     <string name="account_ticket_download_title">Mon ticket du</string>
     <string name="account_ticket_download_title_return">Mon ticket retour du</string>

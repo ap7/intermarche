@@ -82,13 +82,26 @@ fun TicketsHistory(
             }
         }
         is State.Error -> {
-            ErrorState(
-                titleRef = R.string.error_title,
-                descRef = R.string.error_tech_message,
-                imageRef = null,
-                onClickPrimaryAction = { listener.invoke(OrdersHistoryActions.RetryTicketsOrders) },
-                modifier = Modifier.background(ItmColors.blueGrey)
-            )
+            if (orders.listTickets.throwable.message.toString().contains("NOT_FOUND_LIMPIDIUS_CUSTOMER") ||
+                orders.listTickets.throwable.message.toString().contains("NOT_FOUND_GLOBAL_ID")
+            ) {
+                ErrorState(
+                    titleRef = R.string.account_tickets_error_no_retry,
+                    descRef = R.string.account_tickets_error_no_retry_desc,
+                    imageRef = null,
+                    onClickPrimaryAction = { listener.invoke(OrdersHistoryActions.SupportLink) },
+                    modifier = Modifier.background(ItmColors.blueGrey),
+                    primaryActionLabelRef = R.string.account_tickets_error_no_retry_action
+                )
+            } else {
+                ErrorState(
+                    titleRef = R.string.error_title,
+                    descRef = R.string.error_tech_message,
+                    imageRef = null,
+                    onClickPrimaryAction = { listener.invoke(OrdersHistoryActions.RetryTicketsOrders) },
+                    modifier = Modifier.background(ItmColors.blueGrey)
+                )
+            }
         }
         is State.Loading -> {
             ItmLoaderLarge()

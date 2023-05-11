@@ -1723,6 +1723,9 @@
     <string name="account_tickets_no_tickets_desc_card"><![CDATA[<b>T_Votre numéro de carte fidélité associée : %s</b>]]></string>
     <string name="account_tickets_no_tickets_no_card">Não encontra os seus talões de compra?</string>
     <string name="account_tickets_no_tickets_no_card_desc"><![CDATA[Comece por <b>associar o seu cartão de fidelidade</b> à sua conta Intermarché. E não se esqueça de o apresentar quando passa na caixa.]]></string>
+    <string name="account_tickets_error_no_retry">T_Impossible d’afficher\nvos tickets de caisse</string>
+    <string name="account_tickets_error_no_retry_desc">T_Merci de contacter le service client\npour trouver une solution.</string>
+    <string name="account_tickets_error_no_retry_action">T_Nous contacter</string>
 
     <string name="account_ticket_download_title">O meu talão de</string>
     <string name="account_ticket_download_receipt">Descarregar o meu talão de compra</string>

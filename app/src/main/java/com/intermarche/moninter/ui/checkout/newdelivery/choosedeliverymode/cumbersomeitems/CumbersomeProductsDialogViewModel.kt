@@ -38,6 +38,14 @@ class CumbersomeProductsDialogViewModel(
                     R.plurals.delivery_card_drive24_error_cumbersome_dialog_title,
                     error.items.size,
                     error.items.size
+                ),
+                message = quantityStringRes(
+                    R.plurals.delivery_card_drive24_error_cumbersome_dialog_message,
+                    error.items.size,
+                ),
+                ctaLabel = quantityStringRes(
+                    R.plurals.delivery_card_drive24_error_cumbersome_dialog_cta,
+                    error.items.size,
                 )
             )
         }

@@ -14,14 +14,18 @@ import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCartRepository
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
+import com.intermarche.moninter.domain.checkout.deliveries.DeliveriesConflictFoundException
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.isNullOrEmpty
+import com.intermarche.moninter.utils.recoverSuspendCatching
 import com.intermarche.moninter.utils.runSuspendCatching
+import kotlin.contracts.ExperimentalContracts
 import kotlinx.coroutines.rx2.await
+
 @Suppress("LongParameterList")
 class GetDeliveriesUseCase(
     private val deliveriesRepository: DeliveriesRepository,
@@ -32,6 +36,7 @@ class GetDeliveriesUseCase(
     private val localStoreRepository: UserLocalStoreRepository,
     private val geolocationRepository: GeolocationRepository,
 ) {
+    @OptIn(ExperimentalContracts::class)
     @Suppress("TooGenericExceptionThrown", "ThrowsCount")
     suspend fun getDeliveries(): Result<Deliveries> {
         return runSuspendCatching {
@@ -55,9 +60,36 @@ class GetDeliveriesUseCase(
                 customerId = rcId,
                 storeId = store.id,
                 cartSnapshot = cartSnapshot
-            ).map { enrichDeliveries(it) }
+            ).recoverSuspendCatching { recoverConflictErrors(it).getOrThrow() }
+                .map { enrichDeliveries(it) }
                 .getOrThrow()
         }
+    }
+
+    private suspend fun recoverConflictErrors(error: Throwable): Result<Deliveries> {
+        return (error as? DeliveriesConflictFoundException)?.deliveries?.conflict?.let { conflict ->
+            when {
+                conflict.isCommonError -> Result.success(error.deliveries)
+                !conflict.servicePromoUnavailable.isNullOrEmpty() ->
+                    Result.failure(
+                        ServicePromoUnavailableException(
+                            deliveries = enrichDeliveries(error.deliveries),
+                            errorBody = error.errorBody,
+                            throwable = error.cause ?: error,
+                            message = error.message ?: ""
+                        )
+                    )
+                conflict.invalidAdvantagesProducts.isNotEmpty() -> Result.failure(
+                    InvalidAdvantageException(
+                        deliveries = enrichDeliveries(error.deliveries),
+                        errorBody = error.errorBody,
+                        throwable = error.cause ?: error,
+                        message = error.message ?: ""
+                    )
+                )
+                else -> Result.failure(error)
+            }
+        } ?: Result.failure(error)
     }
 
     private fun validateMaximumProductsCount(cartSnapshot: CartSnapshot) {
@@ -182,6 +214,18 @@ class NoDeliveryOptionsException : BusinessException()
 class MaximumItmProductsCountException(val exceed: Int) : BusinessException()
 class UserNotConnectedException : BusinessException()
 class AccountIncompleteException : BusinessException()
+class InvalidAdvantageException(
+    deliveries: Deliveries,
+    errorBody: String?,
+    throwable: Throwable,
+    message: String
+) : DeliveriesConflictFoundException(deliveries, errorBody, throwable, message)
+class ServicePromoUnavailableException(
+    deliveries: Deliveries,
+    errorBody: String?,
+    throwable: Throwable,
+    message: String
+) : DeliveriesConflictFoundException(deliveries, errorBody, throwable, message)
 
 fun Deliveries.isNull(): Boolean {
     return itmDeliveryMethods == null && mkpDeliveries == null

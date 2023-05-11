@@ -24,9 +24,11 @@ import com.intermarche.moninter.domain.checkout.AccountIncompleteException
 import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.checkout.EmptyCartException
 import com.intermarche.moninter.domain.checkout.GetDeliveriesUseCase
+import com.intermarche.moninter.domain.checkout.InvalidAdvantageException
 import com.intermarche.moninter.domain.checkout.MaximumItmProductsCountException
 import com.intermarche.moninter.domain.checkout.MinimumOrderAmountNotReachedException
 import com.intermarche.moninter.domain.checkout.NoDeliveryOptionsException
+import com.intermarche.moninter.domain.checkout.ServicePromoUnavailableException
 import com.intermarche.moninter.domain.checkout.UserNotConnectedException
 import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
 import com.intermarche.moninter.domain.checkout.deliveries.DeliveriesConflictFoundException
@@ -560,7 +562,7 @@ class ShoppingCartViewModel(
         viewModelScope.launch { _singleEvent.emit(SingleEvent.GoToSubstitution) }
     }
 
-    fun onContinueWithoutServicePromo() {
+    fun onContinueWithoutServicePromo() = viewModelScope.launch(backgroundDispatcher) {
         _state.update { it.copy(unavailableServicePromoItems = null) }
         validate()
     }
@@ -761,6 +763,7 @@ class ShoppingCartViewModel(
         }
     }
 
+    @Suppress("ComplexMethod", "LongMethod")
     private suspend fun handleDeliveriesErrors(throwable: Throwable) {
         when (throwable) {
             is UserNotConnectedException ->
@@ -772,6 +775,24 @@ class ShoppingCartViewModel(
 
             is EmptyCartException -> {} // Empty cart view is explicit enough.
 
+            is ServicePromoUnavailableException -> {
+                this.deliveries = throwable.deliveries
+                throwable.deliveries.conflict?.servicePromoUnavailable?.let { itemIds ->
+                    _state.update { s ->
+                        s.copy(
+                            unavailableServicePromoItems = shoppingCartsUseCase.getItemsByIds(
+                                itemIds
+                            )
+                        )
+                    }
+                }
+            }
+            is InvalidAdvantageException -> {
+                this.deliveries = throwable.deliveries
+                throwable.deliveries.conflict?.let {
+                    _singleEvent.emit(SingleEvent.GoToCheckoutConflict(throwable.deliveries, it))
+                }
+            }
             is BusinessException -> {
                 val message: LabelHolder = when (throwable) {
                     is MinimumOrderAmountNotReachedException -> {
@@ -840,17 +861,6 @@ class ShoppingCartViewModel(
 
                 it.unavailableProducts.isNotEmpty() ->
                     _singleEvent.emit(SingleEvent.GoToCheckoutConflict(deliveries, it))
-
-                !it.servicePromoUnavailable.isNullOrEmpty() ->
-                    it.servicePromoUnavailable?.let { itemIds ->
-                        _state.update { s ->
-                            s.copy(
-                                unavailableServicePromoItems = shoppingCartsUseCase.getItemsByIds(
-                                    itemIds
-                                )
-                            )
-                        }
-                    }
 
                 else ->
                     _singleEvent.emit(SingleEvent.GoToCheckoutConflict(deliveries, it))

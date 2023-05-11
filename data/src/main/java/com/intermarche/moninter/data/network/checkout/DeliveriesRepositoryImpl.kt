@@ -51,8 +51,7 @@ class DeliveriesRepositoryImpl(
                     val deliveries = gson.fromJson(
                         throwable.errorBody, CartDeliveryResponseJson::class.java
                     ).toDomain()
-                    if (deliveries.isNonBlockingConflict) deliveries
-                    else throw DeliveriesConflictFoundException(
+                    throw DeliveriesConflictFoundException(
                         deliveries = deliveries,
                         errorBody = throwable.errorBody,
                         throwable = throwable.cause ?: throwable,

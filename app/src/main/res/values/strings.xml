@@ -335,10 +335,10 @@
     <string name="delivery_card_title_pickup">Drive piéton</string>
     <string name="delivery_card_title_drive24">Drive 24</string>
     <string name="delivery_card_title_shipping">Livraison</string>
-    <string name="delivery_card_shipping_first_offered_threshold">1re livraison offerte dès %s d’achats</string>
+    <string name="delivery_card_shipping_first_offered_threshold">1ʳᵉ livraison offerte dès %s d’achats</string>
     <string name="delivery_card_shipping_offered_threshold">Offerte dès %s d’achats</string>
-    <string name="delivery_card_shipping_first_offered">1re livraison offerte</string>
-    <string name="delivery_card_shipping_first_offered_more_info_title">1re livraison offerte</string>
+    <string name="delivery_card_shipping_first_offered">1ʳᵉ livraison offerte</string>
+    <string name="delivery_card_shipping_first_offered_more_info_title">1ʳᵉ livraison offerte</string>
     <string name="delivery_card_shipping_offered_more_info_title">Livraison offerte</string>
 
     <string name="delivery_card_shipping_offered_more_info_message">Hors produits partenaires.</string>
@@ -407,7 +407,7 @@
     <string name="delivery_card_shipping_pricing_threshold_above">dès %s</string>
     <string name="delivery_card_shipping_pricing_threshold_below">jusqu\'à %s</string>
 
-    <string name="delivery_card_shipping_pricing_first_offered">1re livraison offerte ⁽¹⁾</string>
+    <string name="delivery_card_shipping_pricing_first_offered">1ʳᵉ livraison offerte ⁽¹⁾</string>
 
     <string name="delivery_card_shipping_pricing_conditions">*Frais susceptibles de varier suivant le créneau choisi lors de la commande. Hors produits partenaires.</string>
 
@@ -443,13 +443,20 @@
         <item quantity="other">%s produits non stockables en Drive 24/24</item>
     </plurals>
     <string name="delivery_card_drive24_error_cumbersome_message">Certains produits dans votre panier (encombrants, surgelés, traditionnels) ne peuvent pas êtres stockés en Drive 24/24.</string>
-    <string name="delivery_card_drive24_error_cumbersome_cta">Voir les produits concernés</string>
+    <string name="delivery_card_drive24_error_cumbersome_cta">Voir le produit concerné</string>
+    <string name="delivery_card_drive24_error_cumbersomes_cta">Voir les produits concernés</string>
     <plurals name="delivery_card_drive24_error_cumbersome_dialog_title">
         <item quantity="one">1 produit non stockable en Drive 24/24</item>
         <item quantity="other">%s produits non stockables en Drive 24/24</item>
     </plurals>
-    <string name="delivery_card_drive24_error_cumbersome_dialog_message">Pour commander ces produits, choisissez un autre mode de retrait ou de livraison.   Si vous souhaitez tout de même bénéficier du retrait en Drive 24/24, supprimez ces produits de votre panier.</string>
-    <string name="delivery_card_drive24_error_cumbersome_dialog_cta">Supprimer ces produits</string>
+    <plurals name="delivery_card_drive24_error_cumbersome_dialog_message">
+        <item quantity="one">Pour commander ce produit, choisissez un autre mode de retrait ou de livraison.   Si vous souhaitez tout de même bénéficier du retrait en Drive 24/24, supprimez ce produit de votre panier.</item>
+        <item quantity="other">Pour commander ces produits, choisissez un autre mode de retrait ou de livraison.   Si vous souhaitez tout de même bénéficier du retrait en Drive 24/24, supprimez ces produits de votre panier.</item>
+    </plurals>
+    <plurals name="delivery_card_drive24_error_cumbersome_dialog_cta">
+        <item quantity="one">Supprimer ce produit</item>
+        <item quantity="other">Supprimer ces produits</item>
+    </plurals>
 
 
     <string name="timeslots_drive_label">%1s - %2s</string>

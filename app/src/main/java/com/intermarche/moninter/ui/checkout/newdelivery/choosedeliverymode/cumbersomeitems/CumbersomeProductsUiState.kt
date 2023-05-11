@@ -6,5 +6,7 @@ import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 data class CumbersomeProductsUiState(
     val items: List<ShoppingCart.Item> = emptyList(),
     val showDialog: Boolean = false,
-    val title: LabelHolder? = null
+    val title: LabelHolder? = null,
+    val message: LabelHolder? = null,
+    val ctaLabel: LabelHolder? = null
 )

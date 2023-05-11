@@ -17,9 +17,9 @@ fun CumbersomeItems(
                 onDismissRequest = viewModel::onClickCancel,
                 titleResData = title,
                 products = items,
-                messageRes = R.string.delivery_card_drive24_error_cumbersome_dialog_message,
+                messageResData = message,
                 primaryAction = viewModel::onClickDeleteItems,
-                primaryActionLabelRes = R.string.delivery_card_drive24_error_cumbersome_dialog_cta,
+                primaryActionLabelResData = ctaLabel,
                 secondaryAction = viewModel::onClickCancel,
                 secondaryActionLabelRes = R.string.cancel
             )

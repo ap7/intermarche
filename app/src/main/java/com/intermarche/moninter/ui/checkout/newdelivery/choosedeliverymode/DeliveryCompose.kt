@@ -347,7 +347,7 @@ private fun DeliveryModeErrorContent(
                 painterResource(id = DSR.drawable.ic_information_system),
                 contentDescription = null,
                 tint = ItmColors.warningColor,
-                modifier = Modifier.size(16.dp)
+                modifier = Modifier.padding(top = 2.dp).size(16.dp)
             )
             TextContentMSB(
                 labelResData = state.title,

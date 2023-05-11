@@ -58,7 +58,7 @@ data class Deliveries(
     ) : Parcelable
 }
 
-class DeliveriesConflictFoundException(
+open class DeliveriesConflictFoundException(
     val deliveries: Deliveries,
     errorBody: String?,
     throwable: Throwable,

@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.checkout.deliveries
 
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.itmCartFixture
+import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethods
@@ -43,4 +44,8 @@ fun Deliveries.setItmCartFixture(cart: SynchronizedItems.Cart): Deliveries {
     return itmDeliveryMethods?.let { itmDeliveryMethods ->
         copy(itmDeliveryMethods = itmDeliveryMethods.copy(cart = cart))
     } ?: this
+}
+
+fun Deliveries.setConflictFixture(conflict: CheckoutConflicts): Deliveries {
+    return copy(conflict = conflict)
 }

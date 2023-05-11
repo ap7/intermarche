@@ -391,15 +391,20 @@
         <item quantity="other">T_%s produits non stockables en Drive 24/24</item>
     </plurals>
 
-    <string name="delivery_card_drive24_error_cumbersome_message">T_Certains produits dans votre panier (encombrants, surgelés, traditionnels) ne peuvent pas êtres stockés en Drive 24/24.</string>
-    <string name="delivery_card_drive24_error_cumbersome_cta">T_Voir les produits concernés</string>
-    <plurals name="delivery_card_drive24_error_cumbersome_dialog_title">
-        <item quantity="one">T_1 produit non stockable en Drive 24/24</item>
-        <item quantity="other">T_%s produits non stockables en Drive 24/24</item>
-    </plurals>
-    <string name="delivery_card_drive24_error_cumbersome_dialog_message">T_Pour commander ces produits, choisissez un autre mode de retrait ou de livraison.   Si vous souhaitez tout de même bénéficier du retrait en Drive 24/24, supprimez ces produits de votre panier.</string>
-    <string name="delivery_card_drive24_error_cumbersome_dialog_cta">T_Supprimer ces produits</string>
-
+  <string name="delivery_card_drive24_error_cumbersome_message">T_Certains produits dans votre panier (encombrants, surgelés, traditionnels) ne peuvent pas êtres stockés en Drive 24/24.</string>
+  <string name="delivery_card_drive24_error_cumbersome_cta">T_Voir le produit concerné</string>
+  <string name="delivery_card_drive24_error_cumbersomes_cta">T_Voir les produits concernés</string>
+  <plurals name="delivery_card_drive24_error_cumbersome_dialog_title">
+    <item quantity="one">T_1 produit non stockable en Drive 24/24</item><item quantity="other">T_%s produits non stockables en Drive 24/24</item>
+  </plurals>
+  <plurals name="delivery_card_drive24_error_cumbersome_dialog_message">
+    <item quantity="one">T_Pour commander ce produit, choisissez un autre mode de retrait ou de livraison.   Si vous souhaitez tout de même bénéficier du retrait en Drive 24/24, supprimez ce produit de votre panier.</item>
+    <item quantity="other">T_Pour commander ces produits, choisissez un autre mode de retrait ou de livraison.   Si vous souhaitez tout de même bénéficier du retrait en Drive 24/24, supprimez ces produits de votre panier.</item>
+  </plurals>
+  <plurals name="delivery_card_drive24_error_cumbersome_dialog_cta">
+    <item quantity="one">T_Supprimer ce produit</item>
+    <item quantity="other">T_Supprimer ces produits</item>
+  </plurals>
 
     <string name="timeslots_drive_label">%1s - %2s</string>
     <string name="timeslots_drive_screen_title">T_Retrait Drive</string>

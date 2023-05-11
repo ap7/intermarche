@@ -16,10 +16,12 @@ import com.intermarche.moninter.domain.cart.itemFixture
 import com.intermarche.moninter.domain.cart.itmCartFixture
 import com.intermarche.moninter.domain.cart.productFixture
 import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
+import com.intermarche.moninter.domain.checkout.deliveries.DeliveriesConflictFoundException
 import com.intermarche.moninter.domain.checkout.deliveries.deliveriesFixtures
 import com.intermarche.moninter.domain.checkout.deliveries.deliveryMethodFixture
 import com.intermarche.moninter.domain.checkout.deliveries.deliveryTypeFixture
 import com.intermarche.moninter.domain.checkout.deliveries.minAmountFixture
+import com.intermarche.moninter.domain.checkout.deliveries.setConflictFixture
 import com.intermarche.moninter.domain.checkout.deliveries.setDeliveryMethodFixture
 import com.intermarche.moninter.domain.checkout.deliveries.setItmAmountFixture
 import com.intermarche.moninter.domain.checkout.deliveries.setItmCartFixture
@@ -561,5 +563,72 @@ class GetDeliveryUseCaseTest {
             ?.get(Store.AccessMode.DRIVE24)?.error as? DeliveryMethod.Error.CumbersomeProducts
         assertNotNull(error)
         assertEquals(cumbersomeItems, error?.items)
+    }
+
+    @Test
+    fun should_set_address_on_unavailable_service_promo_error() = runTest {
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getNewTimeslotsId()), any()))
+            .willReturn(true)
+
+        given(userAddressRepository.getUserAddresses(eq(true))).willReturn(
+            Single.just(userAddressesFixture)
+        )
+
+        given(deliveriesRepository.getDeliveries(any(), any(), any())).willReturn(
+            Result.failure(
+                DeliveriesConflictFoundException(
+                    deliveries = deliveriesFixtures.setDeliveryMethodFixture(shippingMethodFixture)
+                        .setConflictFixture(CheckoutConflicts(servicePromoUnavailable = listOf("123"))),
+                    errorBody = null,
+                    throwable = Exception(),
+                )
+            )
+        )
+
+        // When
+        val res = useCase.getDeliveries()
+
+        // then
+        assertTrue(res.isFailure)
+
+        val shippingAddress = (res.exceptionOrNull() as? ServicePromoUnavailableException)
+            ?.deliveries?.itmDeliveryMethods?.deliveryMethods
+            ?.get(Store.AccessMode.SHIPPING)?.shippingAddress
+
+        assertNotNull(shippingAddress)
+        assertEquals(userAddressFixture, shippingAddress)
+    }
+
+    @Test
+    fun should_set_address_on_invalid_advantage_error() = runTest {
+        given(sharedPreferences.getBoolean(eq(FeatureFlippingConfig.getNewTimeslotsId()), any()))
+            .willReturn(true)
+
+        given(userAddressRepository.getUserAddresses(eq(true))).willReturn(
+            Single.just(userAddressesFixture)
+        )
+
+        given(deliveriesRepository.getDeliveries(any(), any(), any())).willReturn(
+            Result.failure(
+                DeliveriesConflictFoundException(
+                    deliveries = deliveriesFixtures.setDeliveryMethodFixture(shippingMethodFixture)
+                        .setConflictFixture(CheckoutConflicts(invalidAdvantagesProducts = listOf("123"))),
+                    errorBody = null,
+                    throwable = Exception(),
+                )
+            )
+        )
+
+        // When
+        val res = useCase.getDeliveries()
+
+        // then
+        assertTrue(res.isFailure)
+        val shippingAddress = (res.exceptionOrNull() as? InvalidAdvantageException)
+            ?.deliveries?.itmDeliveryMethods?.deliveryMethods
+            ?.get(Store.AccessMode.SHIPPING)?.shippingAddress
+
+        assertNotNull(shippingAddress)
+        assertEquals(userAddressFixture, shippingAddress)
     }
 }

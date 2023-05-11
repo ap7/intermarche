@@ -78,7 +78,8 @@ class Drive24ModeViewModel(
                 items.size
             ),
             message = stringRes(R.string.delivery_card_drive24_error_cumbersome_message),
-            cta = R.string.payment_max_volume_cta,
+            cta = if (items.size == 1) R.string.delivery_card_drive24_error_cumbersome_cta
+            else R.string.delivery_card_drive24_error_cumbersomes_cta,
             isBlocking = false,
         )
     }

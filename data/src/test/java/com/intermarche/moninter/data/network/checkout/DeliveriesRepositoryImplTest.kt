@@ -103,9 +103,10 @@ class DeliveriesRepositoryImplTest {
         val res = repository.getDeliveries(customerId, storeId, cartSnapshot)
 
         // Then
-        assertTrue(res.isSuccess)
+        assertTrue(res.isFailure)
         val error = (
-            res.getOrNull()?.itmDeliveryMethods?.deliveryMethods?.get(SHIPPING)
+            (res.exceptionOrNull() as? DeliveriesConflictFoundException)?.deliveries
+                ?.itmDeliveryMethods?.deliveryMethods?.get(SHIPPING)
                 ?.error as? DeliveryMethod.Error.VolumeConflict
             )
         assertNotNull(error)

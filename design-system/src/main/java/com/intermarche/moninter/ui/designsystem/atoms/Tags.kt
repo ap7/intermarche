@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -242,6 +243,7 @@ private fun Tag(
 ) {
     val shape = RoundedCornerShape(percent = 50)
     val tagModifier = Modifier
+        .wrapContentWidth()
         .background(color = backgroundColor, shape = shape)
         .clip(shape = shape)
         .then(modifier)
@@ -249,11 +251,12 @@ private fun Tag(
 
     if (hasMoreInfos) {
         Row(
-            modifier = tagModifier.padding(start = 12.dp, end = 4.dp),
-            horizontalArrangement = spacedBy(8.dp),
+            modifier = tagModifier.padding(start = 12.dp, end = 6.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
+                modifier = Modifier.padding(end = 4.dp),
                 text = text,
                 color = textColor,
                 style = ItmTextStyles.buttonM

@@ -1,9 +1,14 @@
 package com.intermarche.moninter.ui.account.activation
 
+import androidx.lifecycle.DEFAULT_ARGS_KEY
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.CreationExtras
 import com.intermarche.moninter.domain.account.EmailActivationService
+import com.intermarche.moninter.ui.account.activation.EmailActivationActivity.Companion.EMAIL_EXTRA
+import com.intermarche.moninter.ui.account.activation.EmailActivationActivity.Companion.LOYALTY_ERROR_CASE_KEY
+import com.intermarche.moninter.ui.shared.entities.parcelable
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -15,6 +20,8 @@ import kotlinx.coroutines.launch
 import proguard.annotation.Keep
 
 class EmailActivationViewModel(
+    val email: String?,
+    val errorCase: LoyaltyErrorCase? = null,
     private val emailActivationService: EmailActivationService,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
@@ -64,7 +71,15 @@ class EmailActivationViewModel(
 
 class EmailActivationViewModelFactory(private val emailActivationService: EmailActivationService) :
     ViewModelProvider.Factory {
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return EmailActivationViewModel(emailActivationService) as T
+    override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
+        val email = extras[DEFAULT_ARGS_KEY]?.getString(EMAIL_EXTRA)
+        val errorCase = extras[DEFAULT_ARGS_KEY]?.parcelable<LoyaltyErrorCase>(
+            LOYALTY_ERROR_CASE_KEY
+        )
+        return EmailActivationViewModel(
+            email = email,
+            errorCase = errorCase,
+            emailActivationService = emailActivationService
+        ) as T
     }
 }

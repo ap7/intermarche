@@ -802,14 +802,12 @@ class DomainModule {
     fun provideSignOutUseCase(
         authStateManager: AuthStateRepository,
         onlinePreferences: OnlinePreferences,
-        localPreferences: LocalPreferences,
         userSession: UserSession,
         syncAccountInteractor: SyncAccountInteractor,
         loyaltyRepository: LoyaltyRepository
     ) = SignOutUseCase(
         authStateManager,
         onlinePreferences,
-        localPreferences,
         userSession,
         syncAccountInteractor,
         loyaltyRepository

@@ -119,7 +119,6 @@ class LoyaltyFlowViewModelTest {
             form = form,
             storesManager = storesManager,
             loyaltyRepository = loyaltyRepository,
-            localPreferences = localPreferences,
             backgroundDispatcher = testDispatcher
         )
         given(userProfile.getAuthProfile()).willReturn(AuthProfile("accountId"))
@@ -142,7 +141,7 @@ class LoyaltyFlowViewModelTest {
         val viewModel = LoyaltyFlowViewModel(
             mockedAccountService, verifyLoyaltyCardUseCase, createLoyaltyCardUseCase,
             userProfile, termsOfServiceApi, UrlEnvConfig.QA, formModel, storesManager,
-            loyaltyRepository, localPreferences
+            loyaltyRepository
         )
 
         // Then

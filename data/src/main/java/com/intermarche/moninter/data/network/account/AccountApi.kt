@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.account
 
+import com.intermarche.moninter.data.network.ErrorJson
 import com.intermarche.moninter.data.network.account.activation.EmailActivationRequestJson
 import com.intermarche.moninter.data.network.account.entity.NewAccountJson
 import com.intermarche.moninter.data.network.account.management.AccountCreationRequestJson
@@ -40,7 +41,7 @@ interface AccountApi {
     ): Response<Unit>
 
     @POST("registration/v2/users")
-    suspend fun createAccount(@Body request: AccountCreationRequestJson): Response<Unit>
+    suspend fun createAccount(@Body request: AccountCreationRequestJson): Response<ErrorJson>
 
     @GET("profile/v1/profiles/{accountId}")
     fun getAccount(@Path("accountId") accountId: String): Single<NewAccountJson>

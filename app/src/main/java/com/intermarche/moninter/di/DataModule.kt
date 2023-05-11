@@ -830,15 +830,13 @@ class DataModule {
         loyaltyApi: LoyaltyApi,
         onlinePreferences: OnlinePreferences,
         gson: Gson,
-        cache: Cache<LoyaltyState>,
-        localPreferences: LocalPreferences
+        cache: Cache<LoyaltyState>
     ): LoyaltyRepository {
         return NetworkLoyaltyRepository(
             loyaltyApi,
             onlinePreferences,
             gson,
-            cache,
-            localPreferences
+            cache
         )
     }
 

@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 import android.app.Activity
-import android.content.IntentFilter
 import android.os.Bundle
 import android.widget.Button
 import android.widget.ImageView
@@ -16,7 +15,6 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
-import timber.log.Timber
 
 class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_activity) {
 
@@ -27,8 +25,6 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
     private val msg by bindView<TextView>(R.id.loyalty_success_msg)
     private val button by bindView<Button>(R.id.loyalty_success_button)
     private val image by bindView<ImageView>(R.id.activity_success_image)
-
-    private var loyaltyReceiver: LoyaltyCardActivationReceiver? = null
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<LoyaltySuccessActivity>()
@@ -75,27 +71,6 @@ class LoyaltySuccessActivity : LoyaltyFlowActivity(R.layout.loyalty_success_acti
         button.setOnClickListener {
             leaveFlow()
         }
-    }
-
-    override fun onStart() {
-        super.onStart()
-        loyaltyReceiver = viewModel.loyaltyActivationReceiverRegistration {
-            Timber.d("Loyalty card activated, profile updated")
-            leaveFlow()
-        }?.also {
-            registerReceiver(
-                it,
-                IntentFilter(LoyaltyCardActivationReceiver.ACTION_ACTIVATION_COLLAPSED)
-            )
-        }
-    }
-
-    override fun onStop() {
-        loyaltyReceiver?.let {
-            unregisterReceiver(it)
-            loyaltyReceiver = null
-        }
-        super.onStop()
     }
 
     private fun leaveFlow() {

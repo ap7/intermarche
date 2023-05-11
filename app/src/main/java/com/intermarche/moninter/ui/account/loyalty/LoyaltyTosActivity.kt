@@ -1,35 +1,31 @@
 package com.intermarche.moninter.ui.account.loyalty
 
 import android.app.Activity
-import android.app.AlarmManager
-import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import android.os.SystemClock
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.commit
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.local.IntermarcheLocalPreferences
-import com.intermarche.moninter.domain.BadRequestException
-import com.intermarche.moninter.domain.account.InvalidCardException
-import com.intermarche.moninter.domain.account.InvalidCardException.Companion.ERROR_CARD_ALREADY_USED_CODE
 import com.intermarche.moninter.domain.account.UpdateAccountException
 import com.intermarche.moninter.domain.account.UpdateAccountException.Companion.ERROR_LINKED
+import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
+import com.intermarche.moninter.domain.loyalty.shouldRedirectToSav
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
-import com.intermarche.moninter.ui.account.loyalty.LoyaltyCardActivationReceiver.Companion.ACTION_ACTIVATION_COLLAPSED
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.CREATION
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
 import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.tos.BaseTosFragment
 import com.intermarche.moninter.ui.tos.ToSWebView.OnScrollListener
+import com.intermarche.moninter.ui.utils.error.toMessageRes
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
@@ -37,10 +33,8 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 import kotlinx.coroutines.launch
-import timber.log.Timber
 
 class LoyaltyTosFragment : BaseTosFragment<LoyaltyFlowViewModel>() {
     @Inject
@@ -77,7 +71,6 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
 
     private val button by bindView<LoadingButton>(R.id.loyalty_tos_accept_button)
     private var alertDialog: AlertDialog? = null
-    private var isLinkingOperation = false
     private var isCardOperational = false
     private val compositeDisposable = CompositeDisposable()
     private var isReadOnly = false
@@ -92,7 +85,6 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
         isReadOnly = intent.getBooleanExtra(READ_ONLY_KEY, false)
         tosWithResult = intent.getBooleanExtra(TOS_WITH_RESULT_KEY, false)
         super.onCreate(savedInstanceState)
-        isLinkingOperation = viewModel.flowType !is CREATION
         isCardOperational = viewModel.flowType is LINKING
         supportFragmentManager.commit {
             add(R.id.tos_container, LoyaltyTosFragment())
@@ -106,7 +98,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 viewModel.singleEvent.collect {
                     when (it) {
-                        is SingleEvent.DetachCardFailure -> onErrorLinkingCard(it.throwable)
+                        is SingleEvent.DetachCardFailure -> onError(it.throwable)
                         SingleEvent.DetachCardSuccess -> {
                             tagManager.tagEvent(
                                 getString(R.string.interaction_loyalty_new_card),
@@ -114,11 +106,11 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                                 else getString(R.string.ls_card),
                                 eventPageName = getString(R.string.screen_sscard_has_card_choice)
                             )
-                            onActivateCard(true)
+                            viewModel.submitRequest()
                         }
                         is SingleEvent.AttachCardFailure -> {
                             button.revertAnimation()
-                            onErrorLinkingCard(throwable = it.throwable)
+                            onError(throwable = it.throwable)
                         }
                         SingleEvent.AttachCardSuccess, SingleEvent.CreateAccountWithCardSuccess,
                         SingleEvent.CreateCardSuccess -> {
@@ -127,11 +119,11 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                         }
                         is SingleEvent.CreateAccountWithCardFailure -> {
                             button.revertAnimation()
-                            onErrorLinkingCard(throwable = it.throwable)
+                            onError(throwable = it.throwable)
                         }
                         is SingleEvent.CreateCardFailure -> {
                             button.revertAnimation()
-                            onErrorLinkingCard(throwable = it.throwable)
+                            onError(throwable = it.throwable)
                         }
                     }
                 }
@@ -214,7 +206,7 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
 
     private fun submitLoyaltyCardRequest() {
         if (viewModel.userHasCardNumber()) {
-            showConflictLoyatyDialog()
+            showConflictLoyaltyDialog()
         } else {
             tagManager.tagEvent(
                 getString(R.string.interaction_loyalty_cgu_validate),
@@ -235,112 +227,62 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
         } else CARD_LINKING_SCREEN_NAME
     }
 
-    private fun startActivationAlarm() {
-        val alarmManager: AlarmManager = getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        val pendingIntent: PendingIntent = PendingIntent.getBroadcast(
-            this,
-            100,
-            Intent().apply { action = ACTION_ACTIVATION_COLLAPSED },
-            (
-                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
-                    PendingIntent.FLAG_IMMUTABLE
-                } else 0
-                ).or(PendingIntent.FLAG_UPDATE_CURRENT)
-        )
-        alarmManager.set(
-            AlarmManager.ELAPSED_REALTIME,
-            SystemClock.elapsedRealtime() + IntermarcheLocalPreferences.LS_ATTACHMENT_DELAY,
-            pendingIntent
-        )
-    }
-
-    private fun activateCard(attach: Boolean = true) {
-        compositeDisposable += viewModel.activateLsCard(attach)
-            .doOnSubscribe { button.startAnimation() }
-            .doFinally { button.revertAnimation() }
-            .subscribe({
-                onActivateCard(attach)
-            }, { t ->
-                Timber.e(t)
-                onErrorLinkingCard(t)
-            })
-    }
-
-    private fun onActivateCard(attach: Boolean) {
-        goTo(LoyaltySuccessActivity.createIntent(this))
-        if (attach) {
-            startActivationAlarm()
-        }
-    }
-
-    private fun onErrorLinkingCard(throwable: Throwable) {
-        Timber.e(throwable)
+    private fun onError(throwable: Throwable) {
         if (throwable is UserNotConnectedException) leaveFlow()
-        val wording = when {
-            throwable is UpdateAccountException && throwable.apiErrorCode == ERROR_LINKED -> {
-                Pair(
-                    R.string.loyalty_validate_error_already_linked_title,
-                    R.string.loyalty_validate_error_already_linked
-                )
-            }
-            (throwable is BadRequestException && throwable.code == ERROR_CARD_ALREADY_USED_CODE) ||
-                throwable is InvalidCardException -> {
-                Pair(
-                    R.string.loyalty_validate_error_already_linked_title,
-                    R.string.loyalty_validate_error_already_associated_title
-                )
-            }
-            isLinkingOperation -> {
-                Pair(
-                    R.string.loyalty_form_error_dialog_unkown_title,
-                    R.string.loyalty_linking_error_dialog_unkown_msg
-                )
-            }
-            else -> {
-                Pair(
-                    R.string.loyalty_form_error_dialog_unkown_title,
-                    R.string.loyalty_form_error_dialog_unkown_msg
-                )
-            }
-        }
+        val wording = generateErrorBody(throwable)
         alertDialog = showAlertDialog {
             setTitle(wording.first)
             setMessage(wording.second)
-            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+            if ((throwable as? LoyaltyException)?.shouldRedirectToSav() == true) {
+                setPositiveButton(R.string.loyalty_error_dialog_contact_sav) { dialog, _ ->
+                    dialog.dismiss()
+                    goTo(AccountHelpActivity.createIntent(this@LoyaltyTosActivity))
+                }
+                setNegativeButton(R.string.close_dialog) { dialog, _ -> dialog.dismiss() }
+            } else {
+                setPositiveButton(R.string.understood) { dialog, _ -> dialog.dismiss() }
+            }
         }
     }
 
-    private fun showConflictLoyatyDialog() {
+    private fun generateErrorBody(throwable: Throwable) = when {
+        throwable is UpdateAccountException && throwable.apiErrorCode == ERROR_LINKED -> {
+            Pair(
+                R.string.loyalty_validate_error_already_linked_title,
+                R.string.loyalty_validate_error_already_linked
+            )
+        }
+        throwable is LoyaltyException -> {
+            val title = when (viewModel.flowType) {
+                is LINKING -> R.string.loyalty_error_dialog_card_linking_title
+                is CREATION -> R.string.loyalty_error_dialog_card_creation_title
+                else -> R.string.error_ws
+            }
+            Pair(
+                title,
+                throwable.toMessageRes()
+            )
+        }
+        else -> {
+            Pair(
+                R.string.loyalty_form_error_dialog_unkown_title,
+                R.string.loyalty_error_dialog_general_error
+            )
+        }
+    }
+
+    private fun showConflictLoyaltyDialog() {
         tagManager.tagScreenView(getString(R.string.screen_sscard_has_card_choice))
         showAlertDialog {
             setTitle(R.string.card_conflit_title_alert)
-            setMessage(
-                if (isCardOperational) R.string.card_conflit_msg_opreational_alert else
-                    R.string.card_conflit_msg_ls_alert
-            )
+            setMessage(R.string.card_conflit_msg_opreational_alert)
             setPositiveButton(R.string.card_conflit_attach_card) { dialogInterface, _ ->
-                if (isCardOperational) {
-                    dialogInterface.dismiss()
-                    viewModel.submitRequest()
-                } else {
-                    viewModel.removeLoyaltyCard()
-                }
+                dialogInterface.dismiss()
+                viewModel.removeLoyaltyCard()
             }
             setNegativeButton(R.string.card_conflit_keep_card) { dialogInterface, _ ->
-                tagManager.tagEvent(
-                    getString(R.string.interaction_loyalty_new_card),
-                    if (isCardOperational) getString(R.string.op_card)
-                    else getString(R.string.ls_card)
-                )
-                if (isCardOperational) {
-                    dialogInterface.dismiss()
-                    leaveFlow()
-                } else {
-                    if (viewModel.flowType is LS_CARD_FLOW) {
-                        (viewModel.flowType as LS_CARD_FLOW).isActivationOnly = true
-                    }
-                    activateCard(false)
-                }
+                dialogInterface.dismiss()
+                leaveFlow()
             }
         }
     }
@@ -349,13 +291,11 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
         injector.releaseSignUpComponent()
         compositeDisposable.clear()
         if (viewModel.flowType.withAccountCreation) {
-            val isLsCardFlow = viewModel.flowType is LS_CARD_FLOW
             setResult(Activity.RESULT_OK)
             goTo(
                 EmailActivationActivity.createFirstStepIntent(
                     this,
-                    viewModel.getUserEmail(),
-                    isLsCardFlow
+                    viewModel.getUserEmail()
                 )
             )
             finishAffinity()

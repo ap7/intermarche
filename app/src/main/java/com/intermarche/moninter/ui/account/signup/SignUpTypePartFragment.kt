@@ -12,15 +12,18 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
+import com.intermarche.moninter.ui.account.activation.LoyaltyErrorCase
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.account.loyalty.SimpleBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.management.socialAccount.SocialAccountCompletionActivity
 import com.intermarche.moninter.ui.account.signup.loyalty.LoyaltyCardChoicesCompose
 import com.intermarche.moninter.ui.account.signup.loyalty.LoyaltySingleEvent
+import com.intermarche.moninter.ui.account.signup.loyalty.UiLoyaltyChoiceState
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.shared.entities.parcelable
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
@@ -91,7 +94,9 @@ class SignUpTypePartFragment : FullFormFragment() {
                 viewModel.singleEvent.collectLatest {
                     when (it) {
                         is SignUpViewModel.SingleEvent.AccountCreationFailure -> {
-                            onAccountCreationFailure(it.throwable)
+                            if (it.throwable is LoyaltyException) {
+                                onAccountCreated(it.throwable.type)
+                            } else onAccountCreationFailure(it.throwable)
                         }
                         SignUpViewModel.SingleEvent.AccountCreationSuccess -> {
                             onAccountCreated()
@@ -113,10 +118,14 @@ class SignUpTypePartFragment : FullFormFragment() {
                             requireActivity().finish()
                         }
                         is SignUpViewModel.SingleEvent.SocialLoginCardCreationFailure -> {
-                            onAccountCreationFailure(it.throwable)
+                            if (it.throwable is LoyaltyException) {
+                                onAccountCreated(it.throwable.type)
+                            } else onAccountCreated(LoyaltyException.Type.UNKNOWN_ERROR)
                         }
                         is SignUpViewModel.SingleEvent.SocialLoginCardLinkingFailure -> {
-                            onAccountCreationFailure(it.throwable)
+                            if (it.throwable is LoyaltyException) {
+                                onAccountCreated(it.throwable.type)
+                            } else onAccountCreated(LoyaltyException.Type.UNKNOWN_ERROR)
                         }
                         else -> Unit
                     }
@@ -169,15 +178,27 @@ class SignUpTypePartFragment : FullFormFragment() {
         }
     }
 
-    private fun onAccountCreated() {
+    private fun onAccountCreated(type: LoyaltyException.Type? = null) {
         if (isAdded) {
             tagManager.tagAccountCreationStatus(true)
         }
         activity?.setResult(Activity.RESULT_OK)
+        val loyaltyErrorCase = type?.let {
+            viewModel.getSelectedChoice()?.let {
+                when (it) {
+                    is UiLoyaltyChoiceState.AttachCardOption ->
+                        LoyaltyErrorCase.CardLinking(type)
+                    is UiLoyaltyChoiceState.CardCreationOption ->
+                        LoyaltyErrorCase.CardCreation(type)
+                    else -> null
+                }
+            }
+        }
         requireActivity().goTo(
             EmailActivationActivity.createFirstStepIntent(
                 requireActivity(),
-                viewModel.form.email!!
+                viewModel.form.email!!,
+                loyaltyErrorCase = loyaltyErrorCase
             )
         )
         requireActivity().injector.releaseSignUpComponent()

@@ -11,9 +11,6 @@ interface LocalPreferences {
     fun saveTimeStartTunnel(startTime: Long)
     fun getTimeStartTunnel(): Long
     fun removeTimeStartTunnel()
-    fun requestLSCardUpdate()
-    fun isLSUpdateRequested(): Boolean
-    fun removeLsUpdateRequest()
 
     fun isDeliveryMessageAccepted(): Boolean
     fun setDeliveryMessageAccepted()

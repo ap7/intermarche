@@ -13,6 +13,7 @@ import com.intermarche.moninter.domain.account.EmailAlreadyUsedWithSocialAccount
 import com.intermarche.moninter.domain.account.EmailDomainNotAcceptedException
 import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.account.isMobilePhone
+import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import kotlinx.coroutines.CoroutineDispatcher
 
@@ -125,10 +126,10 @@ abstract class FullFormViewModel(
         }
     }
 
-    protected fun handleError(t: Throwable): Throwable {
-        return when (t) {
+    protected fun handleError(throwable: Throwable): Throwable {
+        return when (throwable) {
             is NetworkAccountService.FieldValidationException -> {
-                when (t.code) {
+                when (throwable.code) {
                     EMAIL_ALREADY_USED_ERROR_CODE -> {
                         EmailAlreadyExistException()
                     }
@@ -147,6 +148,7 @@ abstract class FullFormViewModel(
                     else -> UnexpectedAccountException()
                 }
             }
+            is LoyaltyException -> throwable
             else -> UnexpectedAccountException()
         }
     }

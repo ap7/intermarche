@@ -29,7 +29,8 @@ data class UiButton(
 @Keep
 data class ErrorSection(
     val title: String,
-    val message: AnnotatedString,
+    val message: String? = null,
+    val annotatedMessage: AnnotatedString? = null,
     val interaction: UiConfirmationScreenInteraction? = null
 )
 

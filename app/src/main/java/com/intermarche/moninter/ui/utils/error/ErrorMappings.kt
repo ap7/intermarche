@@ -13,7 +13,6 @@ import com.intermarche.moninter.domain.ServiceUnavailableException
 import com.intermarche.moninter.domain.TechnicalException
 import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
-import com.intermarche.moninter.ui.account.loyalty.toMessageRes
 
 /**
  * Get the common transverse error resId translation for a given error. This method does not manage specific per-screen
@@ -49,6 +48,25 @@ fun Throwable.toCommonErrorString(
             showServiceMessage
         )
         else -> resources.getString(toCommonErrorStringRes(isWriteOperation, specificMessageRes))
+    }
+}
+
+fun LoyaltyException.toMessageRes(): Int {
+    return when (type) {
+        LoyaltyException.Type.BAD_MATCHING ->
+            R.string.loyalty_error_dialog_user_info_incorrect
+        LoyaltyException.Type.CARD_RESILATED ->
+            R.string.loyalty_error_dialog_card_resiliated
+        LoyaltyException.Type.CARD_INVALID ->
+            R.string.loyalty_error_dialog_invalid_card
+        LoyaltyException.Type.CARD_OUTDATED ->
+            R.string.loyalty_error_dialog_card_expired
+        LoyaltyException.Type.LOYALTY_CARD_ALREADY_ASSOCIATED ->
+            R.string.loyalty_error_dialog_card_already_associated
+        LoyaltyException.Type.LOYALTY_CLOSED_STORE,
+        LoyaltyException.Type.UNKNOWN_ERROR,
+        LoyaltyException.Type.INVALID_CARD_STATUS,
+        LoyaltyException.Type.BIN_INVALID -> R.string.loyalty_error_dialog_general_error
     }
 }
 

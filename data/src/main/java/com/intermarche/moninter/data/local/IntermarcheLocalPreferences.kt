@@ -21,7 +21,6 @@ class IntermarcheLocalPreferences(
         private const val USER_PRIVATE_STORES = "user_private_stores"
         private const val USER_BETA_QUESTIONS_ANSWERED = "user_beta_questions_answered"
         private const val START_TIME_TUNNEL = "start_time_tunnel"
-        private const val LS_CARD_ACTIVATION_DATE_KEY = "ls_card_activation_date_key"
         private const val DELIVERY_MESSAGE_ACCEPTED = "delivery_message_accepted"
         private const val USE_OWN_BAGS = "use_own_bags"
         const val LS_ATTACHMENT_DELAY = 1000 * 60 * 6 // 6 min
@@ -118,26 +117,6 @@ class IntermarcheLocalPreferences(
     override fun removeTimeStartTunnel() {
         synchronized(this) {
             preferencesStorage.remove(START_TIME_TUNNEL)
-        }
-    }
-
-    override fun requestLSCardUpdate() {
-        synchronized(this) {
-            preferencesStorage.save(LS_CARD_ACTIVATION_DATE_KEY, System.currentTimeMillis())
-        }
-    }
-
-    override fun isLSUpdateRequested(): Boolean {
-        synchronized(this) {
-            return preferencesStorage.getLong(LS_CARD_ACTIVATION_DATE_KEY).let {
-                (System.currentTimeMillis() - it) < LS_ATTACHMENT_DELAY
-            }
-        }
-    }
-
-    override fun removeLsUpdateRequest() {
-        synchronized(this) {
-            preferencesStorage.remove(LS_CARD_ACTIVATION_DATE_KEY)
         }
     }
 

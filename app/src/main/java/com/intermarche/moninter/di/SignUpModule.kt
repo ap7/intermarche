@@ -2,7 +2,6 @@ package com.intermarche.moninter.di
 
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.Account.Country
@@ -82,8 +81,7 @@ class SignUpModule {
         storesManager: UserStoresManager,
         genders: List<Gender>,
         tagManager: TagManager,
-        loyaltyRepository: LoyaltyRepository,
-        localPreferences: LocalPreferences
+        loyaltyRepository: LoyaltyRepository
     ): LoyaltyFlowViewModel {
         val form =
             FullFormModel(
@@ -101,8 +99,7 @@ class SignUpModule {
             urlEnvConfig,
             form,
             storesManager,
-            loyaltyRepository,
-            localPreferences
+            loyaltyRepository
         )
     }
 

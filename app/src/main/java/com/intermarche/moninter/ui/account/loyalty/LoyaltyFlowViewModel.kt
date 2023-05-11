@@ -3,16 +3,13 @@ package com.intermarche.moninter.ui.account.loyalty
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceResponseJson
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.account.address.Floor
 import com.intermarche.moninter.domain.account.asMailInput
 import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.domain.loyalty.CreateLoyaltyCardUseCase
-import com.intermarche.moninter.domain.loyalty.LoyaltyActivationOptin
 import com.intermarche.moninter.domain.loyalty.LoyaltyIdentifiers
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
@@ -30,8 +27,6 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
 import com.intermarche.moninter.ui.account.signup.FullFormModel
 import com.intermarche.moninter.ui.tos.TosViewModel
-import com.intermarche.moninter.utils.runSuspendCatching
-import io.reactivex.Completable
 import io.reactivex.Observable
 import io.reactivex.Single
 import kotlinx.coroutines.CoroutineDispatcher
@@ -39,7 +34,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.rx2.await
 
 @Suppress("LongParameterList")
 class LoyaltyFlowViewModel(
@@ -52,7 +46,6 @@ class LoyaltyFlowViewModel(
     val form: FullFormModel,
     val storesManager: UserStoresManager,
     private val loyaltyRepository: LoyaltyRepository,
-    private val localPreferences: LocalPreferences,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : TosViewModel(termsOfServiceApi = termsOfServiceApi, urlEnvConfig = urlEnvConfig) {
 
@@ -279,62 +272,6 @@ class LoyaltyFlowViewModel(
         }
     }
 
-    fun activateLsCard(attach: Boolean = true): Completable {
-        return userProfile.getAuthProfile()?.let {
-            val userAccount = userProfile.getAccount()
-            loyaltyRepository.activateLoyaltyCard(
-                accountNumber = it.accountId,
-                attachCard = attach,
-                activeCard = true,
-                optins = LoyaltyActivationOptin(
-                    form.optinMail
-                        ?: userAccount?.optins?.mail,
-                    form.optinSms
-                        ?: userAccount?.optins?.mail,
-                    form.optinEmail
-                        ?: userAccount?.optins?.mail,
-                    form.optinEmail
-                        ?: userAccount?.optins?.mail,
-                    form.optinEmail
-                        ?: userAccount?.optins?.mail
-                ),
-                birthDate = userAccount?.birthDate,
-                firstName = userAccount?.firstName,
-                lastName = userAccount?.lastName,
-                pdvId = form.loyaltyStoreId ?: lsCardPdvId ?: userAccount?.storeId,
-                fidNumber = form.loyaltyCardNumber,
-                email = form.email ?: userAccount?.email,
-                gender = form.gender?.value ?: userAccount?.gender?.value,
-                address1 = userAccount?.address?.floor?.serverValue,
-                address3 = form.address ?: userAccount?.address?.address,
-                address2 = form.building ?: userAccount?.address?.building,
-                address4 = form.sublocality ?: userAccount?.address?.sublocality,
-                mob = form.phone?.takeIf { it.isMobilePhone(form.country) }
-                    ?: userAccount?.cellPhone,
-                tel = form.phone?.takeIf { !it.isMobilePhone(form.country) } ?: userAccount?.phone,
-                tosData = tosCode?.let { code ->
-                    tosVersion?.let { version ->
-                        listOf(LoyaltyTosData(code = code, version = version))
-                    } ?: emptyList()
-                } ?: emptyList()
-            )
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-        } ?: Completable.error(UserNotConnectedException())
-            .doOnComplete {
-                if (attach) userProfile.removeLoyaltyStore()
-            }
-    }
-
-    fun loyaltyActivationReceiverRegistration(activationAction: () -> Unit):
-        LoyaltyCardActivationReceiver? {
-        return if (localPreferences.isLSUpdateRequested()) {
-            LoyaltyCardActivationReceiver(
-                localPreferences, accountService, userProfile, activationAction
-            )
-        } else null
-    }
-
     fun verifyLoyaltyCard(): Single<LoyaltyState> {
         return Single.fromCallable {
             formToQuadruplet(form)
@@ -361,10 +298,6 @@ class LoyaltyFlowViewModel(
             ?: storesManager.getStoreOrError().doOnSuccess { userProfile.saveLoyaltyStore(it) }
     }
 
-    fun getStoreInfos(storeId: String): Single<Store> {
-        return storesManager.getStore(storeId)
-    }
-
     fun getUserEmail(): String {
         return userProfile.getAccount()?.email ?: newEmail ?: ""
     }
@@ -380,9 +313,6 @@ class LoyaltyFlowViewModel(
                         oldCartNumber = account.loyaltyCard?.cardNumber
                     ).onSuccess {
                         userProfile.removeLoyaltyStore()
-                        runSuspendCatching {
-                            activateLsCard(true).await()
-                        }
                         _singleEvent.emit(SingleEvent.DetachCardSuccess)
                     }.onFailure {
                         _singleEvent.emit(SingleEvent.DetachCardFailure(it))
@@ -425,18 +355,3 @@ internal fun formToQuadruplet(form: FullFormModel) = LoyaltyIdentifiers(
 
 class UserNotConnectedException : Throwable("User not connected.")
 class NoLoyaltyCardException : Throwable("User has to put loyalty card number.")
-
-private val Floor.serverValue: String?
-    get() = when (this) {
-        Floor.GROUND -> "rez de chaussée"
-        Floor.FLOOR_1 -> "1er étage"
-        Floor.FLOOR_2 -> "2ème étage"
-        Floor.FLOOR_3 -> "3ème étage"
-        Floor.FLOOR_4 -> "4ème étage"
-        Floor.FLOOR_5 -> "5ème étage"
-        Floor.FLOOR_6 -> "6ème étage"
-        Floor.FLOOR_7 -> "7ème étage"
-        Floor.FLOOR_8 -> "8ème étage"
-        Floor.FLOOR_9 -> "9ème étage"
-        Floor.FLOOR_10_PLUS -> "10ème étage"
-    }

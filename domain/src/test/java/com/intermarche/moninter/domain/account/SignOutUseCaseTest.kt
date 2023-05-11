@@ -51,7 +51,6 @@ class SignOutUseCaseTest {
         useCase = SignOutUseCase(
             authStateManager,
             onlinePreferences,
-            localPreferences,
             userSession,
             syncAccountInteractor,
             loyaltyRepository
@@ -127,11 +126,10 @@ class SignOutUseCaseTest {
         given(onlinePreferences.getAccount()).willReturn(null)
 
         // When
-        val res = useCase.doSignOut().test()
+        useCase.doSignOut().test()
 
         // Then
         verify(userSession).signOut()
         verify(syncAccountInteractor).reinitCache()
-        verify(localPreferences).removeLsUpdateRequest()
     }
 }

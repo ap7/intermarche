@@ -6,6 +6,8 @@ import com.intermarche.moninter.data.network.ErrorJson
 import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.executeNoBodyApiResponse
 import com.intermarche.moninter.data.network.executeSafeApiCall
+import com.intermarche.moninter.data.network.loyalty.toException
+import com.intermarche.moninter.data.network.utils.GlobalNetworkErrorMapper
 import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PaylineNotConfiguredException
@@ -18,13 +20,16 @@ import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
 import com.intermarche.moninter.domain.account.MeansOfPaymentResponse
+import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.utils.runSuspendCatching
 import io.reactivex.Completable
 import io.reactivex.Single
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import retrofit2.HttpException
 
 class NetworkAccountService(
     private val accountApi: AccountApi,
@@ -40,6 +45,7 @@ class NetworkAccountService(
         private const val PEL_NOT_CONFIGURED_ERROR_CODE = "PAYLINE_NOT_CONFIGURED"
         private const val ACCOUNT_PROFILE_NOT_FOUND_ERROR_CODE = "PROFILE_NOT_FOUND"
         private const val ACCOUNT_PROFILE_NOT_FOUND_ERROR_CODE_LEGACY = "erreur.identifiant.inconnu"
+        private const val LOYALTY_RESPONSE_CODE = 207
     }
 
     override fun fetchAccount(accountId: String): Single<Account> {
@@ -73,8 +79,15 @@ class NetworkAccountService(
     }
 
     override suspend fun createAccount(account: AccountRequest): Result<Unit> {
-        return executeNoBodyApiResponse {
+        return runSuspendCatching {
             accountApi.createAccount(account.toAccountCreationRequestJson())
+        }.mapCatching {
+            if (it.isSuccessful) {
+                if (it.code() == LOYALTY_RESPONSE_CODE) {
+                    throw it.body()?.toException(checkErrorList = true)
+                        ?: LoyaltyException(LoyaltyException.Type.UNKNOWN_ERROR)
+                } else Unit
+            } else throw GlobalNetworkErrorMapper.handleError(HttpException(it))
         }.recoverCatching {
             val throwable = handleAccountCreationError(it)
             throw throwable

@@ -3,12 +3,6 @@
 package com.intermarche.moninter.data.network.loyalty
 
 import com.intermarche.moninter.data.network.ErrorJson
-import com.intermarche.moninter.data.network.account.management.OPTIN_EMAIL
-import com.intermarche.moninter.data.network.account.management.OPTIN_GROUPEMENT
-import com.intermarche.moninter.data.network.account.management.OPTIN_MAIL
-import com.intermarche.moninter.data.network.account.management.OPTIN_PHONE
-import com.intermarche.moninter.data.network.account.management.OPTIN_SHARE
-import com.intermarche.moninter.data.network.account.management.OPTIN_SMS
 import com.intermarche.moninter.data.network.loyalty.LoyaltyResponseExtendedJson.Companion.STATUS_CARD_OPERATIONAL
 import com.intermarche.moninter.data.network.loyalty.LoyaltyResponseExtendedJson.OperationBalance
 import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.ClientIdentificationJson
@@ -17,7 +11,6 @@ import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.LoyaltyReque
 import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.TosJson
 import com.intermarche.moninter.data.util.AppVariantConfig
 import com.intermarche.moninter.data.util.isPTFlavor
-import com.intermarche.moninter.domain.loyalty.LoyaltyActivationOptin
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.CHECK
@@ -197,71 +190,20 @@ internal fun LoyaltyResponseExtendedJson.getBalanceReset(): LoyaltyState.Balance
     }
 }
 
-internal fun ErrorJson.toException() = when (code) {
-    "CARD_INVALID" -> LoyaltyException(LoyaltyException.Type.UNKNOWN_CARD)
-    "CARD_OUTDATED" -> LoyaltyException(LoyaltyException.Type.CARD_OUTDATED)
-    "CARD_RESILATED" -> LoyaltyException(LoyaltyException.Type.CANCELED)
-    "INVALID-USER-DATA", "USER_INFO_INCORRECT" -> LoyaltyException(LoyaltyException.Type.BAD_MATCHING)
-    else -> Exception()
-}
-
-internal fun createLoyaltyActivationRequest(
-    attachCard: Boolean,
-    activeCard: Boolean,
-    optins: LoyaltyActivationOptin?,
-    birthDate: LocalDate?,
-    firstName: String?,
-    lastName: String?,
-    pdvId: String?,
-    fidNumber: String?,
-    email: String?,
-    gender: Int?,
-    address1: String?,
-    address2: String?,
-    address3: String?,
-    address4: String?,
-    tel: String?,
-    mob: String?,
-    tosData: List<LoyaltyTosData>?
-): LoyaltyActivationRequest {
-    return LoyaltyActivationRequest(
-        attachCard,
-        activeCard,
-        optins?.toOptinsJson(),
-        birthDate?.toJson(false),
-        firstName,
-        lastName,
-        pdvId,
-        fidNumber,
-        email,
-        gender,
-        address1,
-        address2,
-        address3,
-        address4,
-        tel,
-        mob,
-        tosData?.map { it.toJson() }
-    )
-}
-
-internal fun LoyaltyActivationOptin.toOptinsJson(): List<LoyaltyActivationRequest.OptinJson> =
-    mutableListOf<LoyaltyActivationRequest.OptinJson>().apply {
-        mail?.let { add(LoyaltyActivationRequest.OptinJson(OPTIN_MAIL, it)) }
-        email?.let { add(LoyaltyActivationRequest.OptinJson(OPTIN_EMAIL, it)) }
-        sms?.let { add(LoyaltyActivationRequest.OptinJson(OPTIN_SMS, it)) }
-        groupement?.let { add(LoyaltyActivationRequest.OptinJson(OPTIN_GROUPEMENT, it)) }
-        shareDetails?.let { add(LoyaltyActivationRequest.OptinJson(OPTIN_SHARE, it)) }
-        phone?.let { add(LoyaltyActivationRequest.OptinJson(OPTIN_PHONE, it)) }
+internal fun ErrorJson.toException(checkErrorList: Boolean = false) =
+    when (if (checkErrorList) errors?.firstOrNull()?.code else code) {
+        "CARD_INVALID" -> LoyaltyException(LoyaltyException.Type.CARD_INVALID)
+        "LOYALTY_CARD_ALREADY_ASSOCIATED" ->
+            LoyaltyException(LoyaltyException.Type.LOYALTY_CARD_ALREADY_ASSOCIATED)
+        "CARD_OUTDATED" -> LoyaltyException(LoyaltyException.Type.CARD_OUTDATED)
+        "CARD_RESILATED" -> LoyaltyException(LoyaltyException.Type.CARD_RESILATED)
+        "BIN_INVALID" -> LoyaltyException(LoyaltyException.Type.BIN_INVALID)
+        "INVALID_CARD_STATUS" -> LoyaltyException(LoyaltyException.Type.INVALID_CARD_STATUS)
+        "LOYALTY_CLOSED_STORE" -> LoyaltyException(LoyaltyException.Type.LOYALTY_CLOSED_STORE)
+        "INVALID-USER-DATA", "USER_INFO_INCORRECT" ->
+            LoyaltyException(LoyaltyException.Type.BAD_MATCHING)
+        else -> LoyaltyException(LoyaltyException.Type.UNKNOWN_ERROR)
     }
-
-internal fun LoyaltyTosData.toJson(): LoyaltyActivationRequest.TosDataJson {
-    return LoyaltyActivationRequest.TosDataJson(
-        code = code,
-        dateAcceptation = dateOfAcceptation,
-        version = version
-    )
-}
 
 internal fun LoyaltyTosData.toTosJson(): TosJson = TosJson(
     code = code,

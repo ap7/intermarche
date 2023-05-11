@@ -1,6 +1,5 @@
 package com.intermarche.moninter.domain.account
 
-import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.auth.AuthStateRepository
@@ -13,7 +12,6 @@ import io.reactivex.Single
 class SignOutUseCase(
     private val authStateManager: AuthStateRepository,
     private val onlinePreferences: OnlinePreferences,
-    private val localPreferences: LocalPreferences,
     private val userSession: UserSession,
     private val syncAccountInteractor: SyncAccountInteractor,
     private val loyaltyRepository: LoyaltyRepository
@@ -25,7 +23,6 @@ class SignOutUseCase(
             val loyaltyId = onlinePreferences.getAccount()?.toLoyaltyIdentifiers()
             userSession.signOut()
             syncAccountInteractor.reinitCache()
-            localPreferences.removeLsUpdateRequest()
             Pair(rcId, loyaltyId)
         }.flatMap { (rcId, loyaltyId) ->
             if (loyaltyId != null)

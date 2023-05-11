@@ -4,9 +4,11 @@ import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.os.Parcelable
 import androidx.activity.viewModels
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -20,6 +22,7 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_ALREAD
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_CONFIRMATION
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_SUCCESS
 import com.intermarche.moninter.data.network.account.activation.EmailAlreadyActivatedException
+import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.activation.Step.AccountAlreadyActivatedErrorCase
@@ -27,6 +30,7 @@ import com.intermarche.moninter.ui.account.activation.Step.FirstStep
 import com.intermarche.moninter.ui.account.activation.Step.OtherErrorCase
 import com.intermarche.moninter.ui.account.activation.Step.SecondStep
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.home.v2.HomeActivity
@@ -41,22 +45,24 @@ import com.intermarche.moninter.utils.showAutoFillConfirmation
 import javax.inject.Inject
 import kotlin.properties.Delegates
 import kotlinx.coroutines.launch
+import kotlinx.parcelize.Parcelize
+import proguard.annotation.Keep
 
 class EmailActivationActivity :
     BaseActivity(R.layout.generic_compose_view),
     SignInDialog.Callbacks {
 
     companion object {
-        const val EMAIL_EXTRAT = "newEmail"
-        private const val IS_LS_FLOW_KEY = "isLsFlow"
+        const val EMAIL_EXTRA = "newEmail"
+        const val LOYALTY_ERROR_CASE_KEY = "LOYALTY_ERROR_CASE_KEY"
         fun createFirstStepIntent(
             source: Activity,
             email: String,
-            isLsFLowWithCreation: Boolean = false
+            loyaltyErrorCase: LoyaltyErrorCase? = null
         ): Intent {
             return source.intentFor<EmailActivationActivity>().apply {
-                putExtra(EMAIL_EXTRAT, email)
-                putExtra(IS_LS_FLOW_KEY, isLsFLowWithCreation)
+                putExtra(EMAIL_EXTRA, email)
+                putExtra(LOYALTY_ERROR_CASE_KEY, loyaltyErrorCase)
             }
         }
 
@@ -72,19 +78,22 @@ class EmailActivationActivity :
     private val viewModel by viewModels<EmailActivationViewModel> { factory }
 
     private var stateName: String? = null
-    var email: String = ""
     var token: String = ""
-    private var isLsFLowWithCreation: Boolean = false
 
     private var step by Delegates.observable<Step>(FirstStep) { _, _, newValue ->
         when (newValue) {
             is FirstStep -> {
+                val errorSection = viewModel.errorCase?.let {
+                    manageErrorCase(it)
+                }
                 val uiTemplate = if (FeatureFlippingConfig.isDeleteActivationMailStepEnabled())
                     UiTemplate(
                         title = getString(
-                            string.confirmation_screen_creation_success_without_activation_title
+                            if (errorSection != null)
+                                string.confirmation_screen_without_activation_title_with_error
+                            else string.confirmation_screen_without_activation_title
                         ),
-                        description = getString(
+                        description = if (errorSection != null) null else getString(
                             string.confirmation_screen_creation_success_without_activation_body
                         ),
                         primaryButton = UiButton(
@@ -94,19 +103,15 @@ class EmailActivationActivity :
                         secondaryButton = UiButton(
                             title = getString(string.confirmation_screen_go_home),
                             interaction = UiConfirmationScreenInteraction.Home
-                        )
+                        ),
+                        errorSection = errorSection
                     )
                 else UiTemplate(
                     title =
-                    getString(
-                        string.confirmation_screen_creation_success_with_activation_title
-                    ),
+                    getString(string.confirmation_screen_creation_success_with_activation_title),
                     annotatedDescription = buildAnnotatedString {
-                        val text = if (isLsFLowWithCreation)
-                            getString(
-                                string.loyalty_success_account_creation_card_attach_message, email
-                            )
-                        else getString(
+                        val email = viewModel.email ?: ""
+                        val text = getString(
                             string.confirmation_screen_creation_success_with_activation_body, email
                         )
                         append(text)
@@ -127,7 +132,8 @@ class EmailActivationActivity :
                         title = getString(string.confirmation_screen_go_home),
                         interaction = UiConfirmationScreenInteraction.Home
                     ),
-                    indicationMessage = getString(string.confirmation_screen_cookies_text)
+                    indicationMessage = getString(string.confirmation_screen_cookies_text),
+                    errorSection = errorSection
                 )
                 viewModel.updateStateWithTemplate(uiTemplate)
                 stateName = SCREEN_EVENT_CONFIRMATION
@@ -280,6 +286,76 @@ class EmailActivationActivity :
         viewModel.activateEmail(token)
     }
 
+    private fun manageErrorCase(errorCase: LoyaltyErrorCase): ErrorSection {
+        val errorTitle = getString(
+            if (errorCase is LoyaltyErrorCase.CardLinking) {
+                string.confirmation_screen_card_linking_error_title
+            } else string.confirmation_screen_card_creation_error_title
+        )
+        var errorInteraction: UiConfirmationScreenInteraction? = null
+        var errorDescription: String? = null
+        var errorAnnotatedDescription: AnnotatedString? = null
+        when (errorCase.errorCode) {
+            LoyaltyException.Type.CARD_RESILATED -> {
+                errorInteraction = UiConfirmationScreenInteraction.GoToSav
+                errorAnnotatedDescription = generateTextWithErrorLink(
+                    getString(string.confirmation_screen_card_resiliated_description),
+                    getString(string.confirmation_screen_sav_link)
+                )
+            }
+            LoyaltyException.Type.BAD_MATCHING -> {
+                errorInteraction = UiConfirmationScreenInteraction.GoToSav
+                errorAnnotatedDescription = generateTextWithErrorLink(
+                    getString(string.confirmation_screen_invalid_user_info_description),
+                    getString(string.confirmation_screen_sav_link)
+                )
+            }
+            LoyaltyException.Type.CARD_INVALID -> {
+                errorInteraction = UiConfirmationScreenInteraction.GoToSav
+                errorAnnotatedDescription = generateTextWithErrorLink(
+                    getString(string.confirmation_screen_invalid_card_number_description),
+                    getString(string.confirmation_screen_sav_link)
+                )
+            }
+            LoyaltyException.Type.CARD_OUTDATED -> {
+                errorDescription = getString(string.confirmation_screen_card_outdated_description)
+            }
+            LoyaltyException.Type.UNKNOWN_ERROR,
+            LoyaltyException.Type.LOYALTY_CLOSED_STORE,
+            LoyaltyException.Type.INVALID_CARD_STATUS,
+            LoyaltyException.Type.BIN_INVALID -> {
+                errorDescription = getString(
+                    string.confirmation_screen_card_unknown_error_description
+                )
+            }
+            LoyaltyException.Type.LOYALTY_CARD_ALREADY_ASSOCIATED -> {
+                errorDescription = getString(
+                    string.confirmation_screen_card_already_used_description
+                )
+            }
+            null -> {}
+        }
+        return ErrorSection(
+            title = errorTitle,
+            message = errorDescription,
+            annotatedMessage = errorAnnotatedDescription,
+            interaction = errorInteraction
+        )
+    }
+
+    private fun generateTextWithErrorLink(text: String, link: String) = buildAnnotatedString {
+        append(text)
+        addStyle(
+            SpanStyle(
+                color = ItmColors.primary,
+                fontFamily = opensansFont,
+                fontWeight = FontWeight.Bold
+            ),
+            start = text.indexOf(link),
+            end = text.indexOf(link) + link.length
+        )
+    }
+
     private fun setSuccessScreen() {
         val uiTemplate = UiTemplate(
             title = getString(string.email_activation_header_sucess),
@@ -298,9 +374,7 @@ class EmailActivationActivity :
 
     private fun handleIntent(intent: Intent?) {
         intent?.let {
-            it.getStringExtra(EMAIL_EXTRAT)?.let { emailExtra ->
-                email = emailExtra
-                isLsFLowWithCreation = it.getBooleanExtra(IS_LS_FLOW_KEY, false)
+            viewModel.email?.let { emailExtra ->
                 EmailActivationManager.isUserHasValidateFormActivation = true
                 step = FirstStep
             } ?: run {
@@ -318,4 +392,16 @@ sealed class Step {
     object SecondStep : Step()
     object AccountAlreadyActivatedErrorCase : Step()
     object OtherErrorCase : Step()
+}
+
+@Keep
+@Parcelize
+sealed class LoyaltyErrorCase(open val errorCode: LoyaltyException.Type? = null) : Parcelable {
+    @Keep
+    data class CardCreation(override val errorCode: LoyaltyException.Type?) :
+        LoyaltyErrorCase(errorCode)
+
+    @Keep
+    data class CardLinking(override val errorCode: LoyaltyException.Type?) :
+        LoyaltyErrorCase(errorCode)
 }

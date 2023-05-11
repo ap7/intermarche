@@ -27,6 +27,7 @@ import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.shared.views.getDrawableRightOnTouchListener
 import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.utils.error.toMessageRes
 import com.intermarche.moninter.ui.widget.LoadingButton
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.bindView
@@ -299,19 +300,10 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     }
 }
 
-fun LoyaltyException.toMessageRes(): Int {
-    return when (type) {
-        LoyaltyException.Type.BAD_MATCHING -> R.string.loyalty_form_error_dialog_verify_msg_bad_matching
-        LoyaltyException.Type.CANCELED -> R.string.loyalty_form_error_dialog_verify_msg_canceled
-        LoyaltyException.Type.UNKNOWN_CARD -> R.string.loyalty_form_error_dialog_verify_msg_wrong_car_number
-        LoyaltyException.Type.CARD_OUTDATED -> R.string.loyalty_form_error_dialog_verify_msg_canceled
-    }
-}
-
 internal fun Throwable.toMessage(): Int {
     return when (this) {
         is LoyaltyException -> this.toMessageRes()
-        is ServiceUnavailableException -> R.string.loyalty_form_error_dialog_verify_msg_unavailable
+        is ServiceUnavailableException -> R.string.loyalty_error_dialog_verify_msg_unavailable
         else -> R.string.loyalty_form_error_dialog_verify_msg
     }
 }

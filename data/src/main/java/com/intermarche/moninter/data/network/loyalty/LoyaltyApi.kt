@@ -35,12 +35,6 @@ interface LoyaltyApi {
         @Body query: LoyaltyRequestJson
     ): Single<HttpResponse<LoyaltyResponseMinimumJson>>
 
-    @POST("cartefidelite/v1/activate_card/account/{accountNumber}")
-    fun activateLoyaltyCard(
-        @Path("accountNumber") accountNumber: String,
-        @Body query: LoyaltyActivationRequest
-    ): Single<HttpResponse<LoyaltyActivationResponse>>
-
     @GET("cartefidelite/v1/customers/{customerId}/loyalty_card/issue_pass")
     suspend fun getWalletActivationUrl(
         @Path("customerId") customerId: String

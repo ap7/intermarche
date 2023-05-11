@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -76,15 +77,15 @@ fun ConfirmationTemplateCompose(
                 TextContentMR(
                     labelString = it
                 )
+                Spacer(modifier = Modifier.height(48.dp))
             }
             template.annotatedDescription?.let {
                 TextContentMR(
                     labelAnnotatedString = it
                 )
+                Spacer(modifier = Modifier.height(48.dp))
             }
-            Spacer(modifier = Modifier.height(48.dp))
             template.errorSection?.let {
-                Spacer(modifier = Modifier.height(32.dp))
                 ErrorSectionCompose(it, event = event)
                 Spacer(modifier = Modifier.height(32.dp))
             }
@@ -131,13 +132,18 @@ fun ErrorSectionCompose(
             .background(ItmColors.orange50)
             .padding(16.dp)
     ) {
-        Icon(painter = painterResource(id = R.drawable.ic_warning_icon), contentDescription = null)
+        Icon(
+            painter = painterResource(id = R.drawable.ic_warning_icon),
+            tint = Color.Unspecified,
+            contentDescription = null
+        )
         Spacer(modifier = Modifier.width(8.dp))
         Column {
             TextContentMB(labelString = errorSection.title)
             Spacer(modifier = Modifier.height(8.dp))
             TextContentMR(
-                labelAnnotatedString = errorSection.message,
+                labelString = errorSection.message,
+                labelAnnotatedString = errorSection.annotatedMessage,
                 modifier = Modifier.clickable(
                     enabled = errorSection.interaction != null,
                     onClick = {
@@ -158,7 +164,7 @@ private fun ErrorSectionComposePreview() {
         ErrorSectionCompose(
             errorSection = ErrorSection(
                 title = "Nous n’avons pas pu associer votre carte de fidélité à votre compte.",
-                message = buildAnnotatedString {
+                annotatedMessage = buildAnnotatedString {
                     append(
                         "Le numéro de carte est invalide. Merci de réessayer plus tard " +
                             "depuis votre compte. En cas de difficultés," +

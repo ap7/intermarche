@@ -146,12 +146,6 @@ class SignUpTypeProFragment :
                             requireActivity().injector.releaseSignUpComponent()
                             requireActivity().finish()
                         }
-                        is SignUpViewModel.SingleEvent.SocialLoginCardCreationFailure -> {
-                            onAccountCreationError(it.throwable)
-                        }
-                        is SignUpViewModel.SingleEvent.SocialLoginCardLinkingFailure -> {
-                            onAccountCreationError(it.throwable)
-                        }
                         else -> Unit
                     }
                 }

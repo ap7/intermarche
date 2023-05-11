@@ -3,7 +3,7 @@ package com.intermarche.moninter.ui.store
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.FragmentManager
-import com.intermarche.moninter.domain.loyalty.LoyaltyException.Type.CANCELED
+import com.intermarche.moninter.domain.loyalty.LoyaltyException.Type.CARD_RESILATED
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.StoreStatusUnknown
@@ -22,7 +22,7 @@ fun BaseActivity.handleStoreStatus(storeStatus: StoreStatus, snackbarLocation: V
         is StoreStatusUnknown -> showErrorSnackbar(snackbarLocation, storeStatus)
         is StorePresent -> {
             storeStatus.loyaltyException?.let {
-                if (it.type == CANCELED) {
+                if (it.type == CARD_RESILATED) {
                     showLoyaltyCardCanceled()
                 }
             }
@@ -47,7 +47,7 @@ private fun showChooserDialog(
     if (supportFragmentManager.findFragmentByTag(TAG_CHOOSER_DIALOG) == null) {
         ChooseBetweenStoresDialogFragment.newInstance(
             storeStatus.stores,
-            shouldShowLoyaltyCanceled = storeStatus.loyaltyException?.type == CANCELED
+            shouldShowLoyaltyCanceled = storeStatus.loyaltyException?.type == CARD_RESILATED
         )
             .apply {
                 show(supportFragmentManager, TAG_CHOOSER_DIALOG)

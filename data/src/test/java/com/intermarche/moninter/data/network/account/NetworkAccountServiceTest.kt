@@ -181,16 +181,6 @@ class NetworkAccountServiceTest {
     }
 
     @Test
-    fun should_complete_after_creation_account() = runTest {
-        // given
-        val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = "aNewStore" }
-        // when
-        val result = accountService.createAccount(accountRequest)
-        // then
-        Assert.assertTrue(result.isSuccess)
-    }
-
-    @Test
     fun should_get_error_after_creation_account_failure() = runTest {
         // given
         val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = "aNewStore" }

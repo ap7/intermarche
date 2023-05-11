@@ -173,7 +173,6 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.BarCodeViewModeSearchFactory
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
-import com.intermarche.moninter.ui.account.activation.EmailActivationViewModel
 import com.intermarche.moninter.ui.account.activation.EmailActivationViewModelFactory
 import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxViewModelFactory
 import com.intermarche.moninter.ui.account.consomieux.BilanConsoReportsFragmentViewModelFactory
@@ -1552,11 +1551,6 @@ class AppModule(private val application: Application) {
         return GalleriesViewModelFactory(
             interactor = galleriesInteractor
         )
-    }
-
-    @Provides
-    fun provideEmailActivationViewModel(emailActivationService: EmailActivationService): EmailActivationViewModel {
-        return EmailActivationViewModel(emailActivationService)
     }
 
     @Provides

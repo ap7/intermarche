@@ -7,22 +7,19 @@ import com.intermarche.moninter.data.network.executeNoBodyApiResponse
 import com.intermarche.moninter.data.network.executeSafeApiCall
 import com.intermarche.moninter.data.network.executeSafeApiResponse
 import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.IssueCardRequestJson
-import com.intermarche.moninter.domain.LocalPreferences
+import com.intermarche.moninter.domain.BadRequestException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ServiceUnavailableException
 import com.intermarche.moninter.domain.UnexpectedException
-import com.intermarche.moninter.domain.loyalty.LoyaltyActivationOptin
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyIdentifiers
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
 import com.intermarche.moninter.domain.loyalty.LoyaltyWallet
-import io.reactivex.Completable
 import io.reactivex.Single
 import io.reactivex.SingleSource
 import java.net.HttpURLConnection.HTTP_UNAVAILABLE
-import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import retrofit2.Response
 
@@ -30,8 +27,7 @@ class NetworkLoyaltyRepository(
     private val loyaltyApi: LoyaltyApi,
     private val onlinePreferences: OnlinePreferences,
     private val gson: Gson,
-    private val cache: Cache<LoyaltyState>,
-    private val localPreferences: LocalPreferences
+    private val cache: Cache<LoyaltyState>
 ) : LoyaltyRepository {
 
     companion object {
@@ -128,56 +124,6 @@ class NetworkLoyaltyRepository(
         return "$cardNumber:$firstName:$lastName"
     }
 
-    override fun activateLoyaltyCard(
-        accountNumber: String,
-        attachCard: Boolean,
-        activeCard: Boolean,
-        optins: LoyaltyActivationOptin?,
-        birthDate: LocalDate?,
-        firstName: String?,
-        lastName: String?,
-        pdvId: String?,
-        fidNumber: String?,
-        email: String?,
-        gender: Int?,
-        address1: String?,
-        address2: String?,
-        address3: String?,
-        address4: String?,
-        tel: String?,
-        mob: String?,
-        tosData: List<LoyaltyTosData>?
-    ): Completable {
-        return loyaltyApi.activateLoyaltyCard(
-            accountNumber,
-            createLoyaltyActivationRequest(
-                attachCard,
-                activeCard,
-                optins,
-                birthDate,
-                firstName,
-                lastName,
-                pdvId,
-                fidNumber,
-                email,
-                gender,
-                address1,
-                address2,
-                address3,
-                address4,
-                tel,
-                mob,
-                tosData
-            )
-        ).map {
-            if (it.isSuccessful) {
-                if (attachCard) localPreferences.requestLSCardUpdate()
-            } else {
-                error(it.message())
-            }
-        }.ignoreElement()
-    }
-
     override suspend fun getWalletActivationUrl(customerId: String): Result<LoyaltyWallet> =
         executeSafeApiResponse {
             loyaltyApi.getWalletActivationUrl(customerId)
@@ -216,6 +162,17 @@ class NetworkLoyaltyRepository(
             it.cardNumber?.let { number ->
                 onlinePreferences.saveLoyaltyCard(number)
             }
+            Unit
+        }.recoverCatching { throwable ->
+            val error = if (throwable is BadRequestException) {
+                kotlin.runCatching {
+                    Gson().fromJson(
+                        throwable.errorBody,
+                        ErrorJson::class.java
+                    ).toException(true)
+                }.getOrElse { throwable }
+            } else throwable
+            throw error
         }
     }
 }

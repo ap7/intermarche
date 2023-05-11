@@ -1,7 +1,10 @@
 package com.intermarche.moninter.domain.loyalty
 
+import android.os.Parcelable
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.utils.Now
 import io.reactivex.Single
+import kotlinx.parcelize.Parcelize
 
 class VerifyLoyaltyCardUseCase(
     private val repository: LoyaltyRepository,
@@ -18,6 +21,19 @@ class VerifyLoyaltyCardUseCase(
     }
 }
 
+@Keep
 data class LoyaltyException(val type: Type) : Exception() {
-    enum class Type { CANCELED, BAD_MATCHING, UNKNOWN_CARD, CARD_OUTDATED }
+    @Keep
+    @Parcelize
+    enum class Type : Parcelable {
+        CARD_RESILATED, BAD_MATCHING, CARD_INVALID, CARD_OUTDATED, UNKNOWN_ERROR,
+        LOYALTY_CARD_ALREADY_ASSOCIATED, LOYALTY_CLOSED_STORE, INVALID_CARD_STATUS, BIN_INVALID
+    }
+}
+
+fun LoyaltyException.shouldRedirectToSav() = when (type) {
+    LoyaltyException.Type.CARD_RESILATED,
+    LoyaltyException.Type.BAD_MATCHING,
+    LoyaltyException.Type.CARD_INVALID -> true
+    else -> false
 }

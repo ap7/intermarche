@@ -29,23 +29,23 @@ class LoyaltyLinkingActivityTest {
     fun should_map_bad_matching_exception() {
         Truth.assertThat(LoyaltyException(LoyaltyException.Type.BAD_MATCHING).toMessage())
             .isEqualTo(
-                R.string.loyalty_form_error_dialog_verify_msg_bad_matching
+                R.string.loyalty_error_dialog_user_info_incorrect
             )
     }
 
     @Test
     fun should_map_canceled_exception() {
-        Truth.assertThat(LoyaltyException(LoyaltyException.Type.CANCELED).toMessage())
+        Truth.assertThat(LoyaltyException(LoyaltyException.Type.CARD_RESILATED).toMessage())
             .isEqualTo(
-                R.string.loyalty_form_error_dialog_verify_msg_canceled
+                R.string.loyalty_error_dialog_card_resiliated
             )
     }
 
     @Test
     fun should_map_bad_card_number_exception() {
-        Truth.assertThat(LoyaltyException(LoyaltyException.Type.UNKNOWN_CARD).toMessage())
+        Truth.assertThat(LoyaltyException(LoyaltyException.Type.CARD_INVALID).toMessage())
             .isEqualTo(
-                R.string.loyalty_form_error_dialog_verify_msg_wrong_car_number
+                R.string.loyalty_error_dialog_invalid_card
             )
     }
 
@@ -53,7 +53,7 @@ class LoyaltyLinkingActivityTest {
     fun should_map_service_unavailable_exception() {
         Truth.assertThat(ServiceUnavailableException().toMessage())
             .isEqualTo(
-                R.string.loyalty_form_error_dialog_verify_msg_unavailable
+                R.string.loyalty_error_dialog_verify_msg_unavailable
             )
     }
 

@@ -26,11 +26,41 @@ debug_tests_and_sonar:
       - domain/build/coverage-report
       - data/build/coverage-report
       - app/build/coverage-report
+      - app/build/reports/jacoco/jacocoGenerateReport/jacocoGenerateReport.xml
+      - domain/build/reports/jacoco/jacocoGenerateReport/jacocoGenerateReport.xml
+      - data/build/reports/jacoco/jacocoGenerateReport/jacocoGenerateReport.xml
     reports:
       junit:
         - app/build/test-results/testFrDebugUnitTest/TEST-*.xml
         - domain/build/test-results/testFrDebugUnitTest/TEST-*.xml
         - data/build/test-results/testFrDebugUnitTest/TEST-*.xml
+
+coverage-visualize:
+  stage: quality
+  image: registry.gitlab.com/haynes/jacoco2cobertura:1.0.7
+  extends:
+    - .rules_quality_fr
+    - .build_cache_pull
+  script:
+    - python -m ensurepip --upgrade
+    - pip install lxml
+    - python /opt/cover2cover.py app/build/reports/jacoco/jacocoGenerateReport/jacocoGenerateReport.xml app/src/main/java/ > app/build/cobertura.xml
+    - python /opt/cover2cover.py domain/build/reports/jacoco/jacocoGenerateReport/jacocoGenerateReport.xml domain/src/main/java/ > domain/build/cobertura.xml
+    - python /opt/cover2cover.py data/build/reports/jacoco/jacocoGenerateReport/jacocoGenerateReport.xml data/src/main/java/ > data/build/cobertura.xml
+    - python3 split-by-package.py app/build/cobertura.xml app/build/split_cobertura
+    - python3 split-by-package.py domain/build/cobertura.xml domain/build/split_cobertura
+    - python3 split-by-package.py data/build/cobertura.xml data/build/split_cobertura
+
+  needs: [ "debug_tests_and_sonar" ]
+  artifacts:
+    paths:
+      - app/build/cobertura.xml
+      - domain/build/cobertura.xml
+      - data/build/cobertura.xml
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: "**/build/split_cobertura/cobertura-**.xml"
 
 debug_tests_pt:
   interruptible: true

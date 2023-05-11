@@ -17,6 +17,7 @@ data class BenefitUiState(
     val value: String,
     val label: LabelHolder,
     val enabled: Boolean,
+    val clickable: Boolean = false
 )
 
 fun mapBenefits(
@@ -33,6 +34,7 @@ fun mapBenefits(
                 value = PriceFormatter.format(price = it, round = true),
                 enabled = userProfile.hasLoyaltyCard(),
                 label = stringRes(R.string.shopping_cart_benefit_loyalty_text),
+                clickable = true
             )
         )
     }

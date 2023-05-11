@@ -83,7 +83,7 @@ fun BenefitItem(
             .background(ItmColors.grey50)
             .border(width = 1.dp, color = ItmColors.outline).let { currentModifier ->
                 onClick?.let {
-                    currentModifier.clickable { onClick() }
+                    currentModifier.clickable(enabled = state.clickable) { onClick() }
                 } ?: currentModifier
             }
             .padding(4.dp)

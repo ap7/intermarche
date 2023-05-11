@@ -91,7 +91,7 @@ val previewCell1 = CellProductModel(
 )
 
 val previewProduct2 = Product(
-    idProduit = "3571492480009",
+    idProduit = "3571492480019",
     brand = "labeyrie",
     label = "Saumon fumé BIO",
     conditioning = "La barquette de 4 tranches ",
@@ -155,7 +155,7 @@ val previewCell2 = CellProductModel(
 )
 
 val previewProduct3 = Product(
-    idProduit = "3571492480009",
+    idProduit = "3571492480029",
     brand = "labeyrie",
     label = "Saumon fumé BIO",
     conditioning = "La barquette de 4 tranches ",
@@ -220,7 +220,7 @@ val previewCell3 = CellProductModel(
 )
 
 val previewProduct4 = Product(
-    idProduit = "3571492480009",
+    idProduit = "3571492480039",
     brand = "labeyrie",
     label = "Saumon fumé BIO",
     conditioning = "La barquette de 4 tranches ",

@@ -43,7 +43,7 @@ data class OrderPlacedV2Json(
         @SerializedName("picture") val picture: String,
         @SerializedName("brandName") val brandName: String,
         @SerializedName("amount") val amount: Double,
-        @SerializedName("status") val status: String
+        @SerializedName("status") val status: String?
     )
 
     @Keep

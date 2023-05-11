@@ -12,4 +12,6 @@ class MKPOrderItemViewHolder(
     fun getTitle(): CharSequence {
         return item.description
     }
+
+    fun isStatusVisible() = !item.status.isNullOrBlank()
 }

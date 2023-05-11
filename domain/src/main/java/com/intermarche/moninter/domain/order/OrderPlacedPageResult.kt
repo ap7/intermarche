@@ -70,7 +70,7 @@ data class OrderPlacedV2Created(
         val picture: String?,
         val brandName: String?,
         val amount: Double,
-        val status: String
+        val status: String?
     ) : Parcelable
 
     @Keep

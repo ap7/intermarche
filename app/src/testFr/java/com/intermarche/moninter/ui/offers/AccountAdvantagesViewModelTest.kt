@@ -104,7 +104,13 @@ class AccountAdvantagesViewModelTest {
                 )
             ).willReturn { true }
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
-
+            given(useCase.getBenefits()).willReturn(
+                Result.success(
+                    baseBenefitsJson.copy(
+                        operationSticker = false
+                    )
+                )
+            )
             // When
             viewModel.prepareAccountAdvantagesInfos()
 
@@ -112,6 +118,27 @@ class AccountAdvantagesViewModelTest {
             Truth.assertThat(
                 viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.STICKERS)
             ).isFalse()
+        }
+    }
+    @Test
+    fun should_show_default_stickers_api() {
+        runTest(testDispatcher) {
+            // Given
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            com.intermarche.moninter.utils.given(
+                sharedPreferences.getBoolean(
+                    eq(FeatureFlippingConfig.getCardVignettesId()),
+                    any()
+                )
+            ).willReturn { true }
+            given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
+            // When
+            viewModel.prepareAccountAdvantagesInfos()
+
+            // Then
+            Truth.assertThat(
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.STICKERS)
+            ).isTrue()
         }
     }
 
@@ -267,7 +294,13 @@ class AccountAdvantagesViewModelTest {
             // Given
             viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
-
+            given(useCase.getBenefits()).willReturn(
+                Result.success(
+                    baseBenefitsJson.copy(
+                        discountCodes = false
+                    )
+                )
+            )
             // When
             viewModel.prepareAccountAdvantagesInfos()
 
@@ -303,7 +336,7 @@ class AccountAdvantagesViewModelTest {
     }
 
     @Test
-    fun should_hide_discount_api() {
+    fun should_show_default_discount() {
         runTest(testDispatcher) {
             // Given
             viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
@@ -315,7 +348,46 @@ class AccountAdvantagesViewModelTest {
             // Then
             Truth.assertThat(
                 viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.DISCOUNT_CODES)
+            ).isTrue()
+        }
+    }
+
+    @Test
+    fun should_hide_discount_api() {
+        runTest(testDispatcher) {
+            // Given
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
+            given(useCase.getBenefits()).willReturn(
+                Result.success(
+                    baseBenefitsJson.copy(
+                        discountCodes = false
+                    )
+                )
+            )
+            // When
+            viewModel.prepareAccountAdvantagesInfos()
+
+            // Then
+            Truth.assertThat(
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.DISCOUNT_CODES)
             ).isFalse()
+        }
+    }
+    @Test
+    fun should_show_default_discount_api() {
+        runTest(testDispatcher) {
+            // Given
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
+
+            // When
+            viewModel.prepareAccountAdvantagesInfos()
+
+            // Then
+            Truth.assertThat(
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.DISCOUNT_CODES)
+            ).isTrue()
         }
     }
 
@@ -361,6 +433,13 @@ class AccountAdvantagesViewModelTest {
                 )
             ).willReturn { true }
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
+            given(useCase.getBenefits()).willReturn(
+                Result.success(
+                    baseBenefitsJson.copy(
+                        personalizedOffers = false
+                    )
+                )
+            )
 
             // When
             viewModel.prepareAccountAdvantagesInfos()
@@ -369,6 +448,28 @@ class AccountAdvantagesViewModelTest {
             Truth.assertThat(
                 viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.CUSTOM_OFFERS)
             ).isFalse()
+        }
+    }
+    @Test
+    fun should_show_default_offers_api() {
+        runTest(testDispatcher) {
+            // Given
+            viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
+            com.intermarche.moninter.utils.given(
+                sharedPreferences.getBoolean(
+                    eq(FeatureFlippingConfig.getCardMesOffresPersonnaliseesId()),
+                    any()
+                )
+            ).willReturn { true }
+            given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
+
+            // When
+            viewModel.prepareAccountAdvantagesInfos()
+
+            // Then
+            Truth.assertThat(
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.CUSTOM_OFFERS)
+            ).isTrue()
         }
     }
 

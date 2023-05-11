@@ -88,7 +88,10 @@ class AccountAdvantagesViewModel(
             getVouchers()
             useCase.getBenefits()
                 .onSuccess { updateTiles(it) }
-                .onFailure { Timber.e("Error while fetching benefits") }
+                .onFailure {
+                    updateTiles()
+                    Timber.e("Error while fetching benefits")
+                }
         }
     }
 

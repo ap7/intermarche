@@ -32,7 +32,7 @@ enum class AdvantageTileTypeUI(
         R.drawable.ic_tile_stickers
     ) {
         override fun isVisible(benefits: BenefitsAdvantages?) =
-            isFRFlavor() && benefits?.operationSticker ?: false &&
+            isFRFlavor() && benefits?.operationSticker ?: true &&
                 FeatureFlippingConfig.isCardVignettesEnabled()
     },
     COMMUNITIES(
@@ -62,7 +62,7 @@ enum class AdvantageTileTypeUI(
         R.drawable.ic_tile_vouchers
     ) {
         override fun isVisible(benefits: BenefitsAdvantages?) =
-            isFRFlavor() && benefits?.voucher ?: false
+            isFRFlavor() && benefits?.voucher ?: true
     },
     DISCOUNT_CODES(
         6,
@@ -72,7 +72,7 @@ enum class AdvantageTileTypeUI(
         R.drawable.ic_tile_discount
     ) {
         override fun isVisible(benefits: BenefitsAdvantages?) =
-            isFRFlavor() && benefits?.discountCodes ?: false
+            isFRFlavor() && benefits?.discountCodes ?: true
     },
     CUSTOM_OFFERS(
         7,
@@ -82,7 +82,7 @@ enum class AdvantageTileTypeUI(
         R.drawable.ic_tile_custom_offers
     ) {
         override fun isVisible(benefits: BenefitsAdvantages?) =
-            isFRFlavor() && benefits?.personalizedOffers ?: false &&
+            isFRFlavor() && benefits?.personalizedOffers ?: true &&
                 FeatureFlippingConfig.isCardMesOffresPersonnaliseesEnabled()
     };
 

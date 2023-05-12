@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
@@ -62,11 +64,12 @@ fun ConfirmationTemplateCompose(
     event: (UiConfirmationScreenInteraction) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(modifier = modifier) {
+    Column(
+        modifier = modifier.verticalScroll(rememberScrollState())
+    ) {
         Column(
             verticalArrangement = Arrangement.Center,
-            horizontalAlignment = CenterHorizontally,
-            modifier = Modifier.weight(1f, true)
+            horizontalAlignment = CenterHorizontally
         ) {
             TextDisplay(
                 labelString = template.title,
@@ -112,6 +115,7 @@ fun ConfirmationTemplateCompose(
             }
         }
         if (!template.indicationMessage.isNullOrBlank()) {
+            Spacer(modifier = Modifier.height(16.dp))
             TextContentSR(
                 labelString = template.indicationMessage,
                 color = ItmColors.grey600

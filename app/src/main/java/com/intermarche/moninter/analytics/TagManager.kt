@@ -72,6 +72,7 @@ import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.statup.RxStartAppWorker
+import com.intermarche.moninter.tools.isFrFlavor
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate.ECOM
@@ -332,19 +333,21 @@ class TagManager(
 
     @SuppressLint("CheckResult")
     private fun sendOrderFloodlight(orderId: String, totalPrice: Double, items: List<Item>) {
-        retailMediaUseCase.sendOrderTag(
-            BuildConfig.DEBUG,
-            orderId = orderId,
-            orderAmount = totalPrice,
-            items = items
-        )
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe({
-                Timber.d("Floodlight sent")
-            }, {
-                Timber.e("Floodlight error $it")
-            })
+        if (isFrFlavor()) {
+            retailMediaUseCase.sendOrderTag(
+                BuildConfig.DEBUG,
+                orderId = orderId,
+                orderAmount = totalPrice,
+                items = items
+            )
+                .subscribeOn(ItmSchedulers.io())
+                .observeOn(ItmSchedulers.mainThread())
+                .subscribe({
+                    Timber.d("Floodlight sent")
+                }, {
+                    Timber.e("Floodlight error $it")
+                })
+        }
     }
 
     fun sendRetailMediaImpression(
@@ -1081,6 +1084,7 @@ class TagManager(
                             values = null
                         )
                     )
+
                     EVENT_SCREEN_KEY -> if (eventPageName != null) {
                         newParams.add(FieldJson(it.key, value = eventPageName, values = null))
                     } else {
@@ -1096,6 +1100,7 @@ class TagManager(
                             )
                         )
                     }
+
                     else -> newParams.add(
                         FieldJson(
                             key = it.key,

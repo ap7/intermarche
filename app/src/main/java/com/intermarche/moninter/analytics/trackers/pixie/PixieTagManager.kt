@@ -17,6 +17,7 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.statup.RxStartAppWorker
+import com.intermarche.moninter.tools.isFrFlavor
 import com.xandr.pixie.Pixie
 import com.xandr.pixie.PixieParams
 import kotlinx.coroutines.CoroutineDispatcher
@@ -56,28 +57,33 @@ class PixieTagManager(
         const val CART_KEY = "cart"
     }
 
+    private var isPixieInitialized = false
+
     @SuppressLint("CheckResult")
     override fun startupWork() {
-        Pixie.initialize(
-            BuildConfig.PIXIE_ID,
-            context
-        )
-        ProcessLifecycleOwner.get().lifecycleScope.launch {
+        if (isFrFlavor()) {
+            Pixie.initialize(
+                BuildConfig.PIXIE_ID,
+                context
+            )
+            isPixieInitialized = true
+            ProcessLifecycleOwner.get().lifecycleScope.launch {
 
-            onlinePreferences.observeAccountId()
-                .map { accountId ->
-                    if (accountId == null) {
-                        val uniqueId = uniqueIdGenerator.getAdvertisingId().await()
-                        Pair(ANONYMOUS_USER_ID_PARAM_KEY, uniqueId)
-                    } else {
-                        Pair(USER_ID_PARAM_KEY, accountId)
+                onlinePreferences.observeAccountId()
+                    .map { accountId ->
+                        if (accountId == null) {
+                            val uniqueId = uniqueIdGenerator.getAdvertisingId().await()
+                            Pair(ANONYMOUS_USER_ID_PARAM_KEY, uniqueId)
+                        } else {
+                            Pair(USER_ID_PARAM_KEY, accountId)
+                        }
+                    }.flowOn(Dispatchers.IO).distinctUntilChanged().collectLatest {
+                        val pixieParams = PixieParams()
+                        pixieParams.put(it.first, it.second)
+                        val eventSent = Pixie.fireEvent(IDENTIFY_EVENT, pixieParams, context)
+                        Timber.i("event $IDENTIFY_EVENT $eventSent")
                     }
-                }.flowOn(Dispatchers.IO).distinctUntilChanged().collectLatest {
-                    val pixieParams = PixieParams()
-                    pixieParams.put(it.first, it.second)
-                    val eventSent = Pixie.fireEvent(IDENTIFY_EVENT, pixieParams, context)
-                    Timber.i("event $IDENTIFY_EVENT $eventSent")
-                }
+            }
         }
     }
 
@@ -87,22 +93,24 @@ class PixieTagManager(
         items: List<ShoppingCart.Item>
     ) {
         ProcessLifecycleOwner.get().lifecycleScope.launch(backgroundDispatcher) {
-            onlinePreferences.getAuthProfile()?.accountId?.let {
-                val orderTag = OrderPixieTag(
-                    orderId = orderId,
-                    currency = currency.displayName,
-                    userId = it,
-                    products = items.map { it.toProductOrderPixie() }
-                )
-                val pixieParams = PixieParams()
-                pixieParams.put(USER_ID_PARAM_KEY, it)
-                pixieParams.put(ORDER_KEY, gson.toJson(orderTag))
-                val eventSent = Pixie.fireEvent(
-                    ORDER_EVENT,
-                    pixieParams,
-                    context
-                )
-                Timber.i("event $ORDER_EVENT $eventSent")
+            if (isPixieInitialized) {
+                onlinePreferences.getAuthProfile()?.accountId?.let {
+                    val orderTag = OrderPixieTag(
+                        orderId = orderId,
+                        currency = currency.displayName,
+                        userId = it,
+                        products = items.map { it.toProductOrderPixie() }
+                    )
+                    val pixieParams = PixieParams()
+                    pixieParams.put(USER_ID_PARAM_KEY, it)
+                    pixieParams.put(ORDER_KEY, gson.toJson(orderTag))
+                    val eventSent = Pixie.fireEvent(
+                        ORDER_EVENT,
+                        pixieParams,
+                        context
+                    )
+                    Timber.i("event $ORDER_EVENT $eventSent")
+                }
             }
         }
     }
@@ -110,30 +118,32 @@ class PixieTagManager(
     @DelicateCoroutinesApi
     fun sendAddToCart(product: Product, auctionId: String, quantity: Int) {
         ProcessLifecycleOwner.get().lifecycleScope.launch(backgroundDispatcher) {
-            val pixieParams = PixieParams()
+            if (isPixieInitialized) {
+                val pixieParams = PixieParams()
 
-            onlinePreferences.getAuthProfile()?.accountId?.let {
-                pixieParams.put(USER_ID_PARAM_KEY, it)
-            } ?: kotlin.run {
+                onlinePreferences.getAuthProfile()?.accountId?.let {
+                    pixieParams.put(USER_ID_PARAM_KEY, it)
+                } ?: kotlin.run {
+                    pixieParams.put(
+                        ANONYMOUS_USER_ID_PARAM_KEY,
+                        uniqueIdGenerator.getAdvertisingId().onErrorReturn { "" }.await()
+                    )
+                }
                 pixieParams.put(
-                    ANONYMOUS_USER_ID_PARAM_KEY,
-                    uniqueIdGenerator.getAdvertisingId().onErrorReturn { "" }.await()
-                )
-            }
-            pixieParams.put(
-                CART_KEY,
-                gson.toJson(
-                    AddToCartPixie(
-                        price = product.price,
-                        quantity = quantity,
-                        productID = product.idProduit,
-                        currency = currency.currencyCode,
-                        auctionID = auctionId
+                    CART_KEY,
+                    gson.toJson(
+                        AddToCartPixie(
+                            price = product.price,
+                            quantity = quantity,
+                            productID = product.idProduit,
+                            currency = currency.currencyCode,
+                            auctionID = auctionId
+                        )
                     )
                 )
-            )
-            val eventSent = Pixie.fireEvent(ADD_CART_EVENT, pixieParams, context)
-            Timber.i("event $ADD_CART_EVENT $eventSent")
+                val eventSent = Pixie.fireEvent(ADD_CART_EVENT, pixieParams, context)
+                Timber.i("event $ADD_CART_EVENT $eventSent")
+            }
         }
     }
 }

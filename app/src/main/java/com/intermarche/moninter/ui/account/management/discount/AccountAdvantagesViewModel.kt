@@ -22,7 +22,6 @@ import com.intermarche.moninter.ui.loyalty.mapToUiState
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.formatPrice
 import com.intermarche.moninter.utils.formatPriceFromDecimals
-import io.reactivex.rxkotlin.plusAssign
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -100,7 +99,9 @@ class AccountAdvantagesViewModel(
         viewModelScope.launch(backgroundDispatcher) {
             val listTiles = AdvantageTileTypeUI.values()
                 .sortedBy { it.pos }
-                .filter { it.isVisible(benefits) }
+                .filter {
+                    it.isVisible(benefits, _loyaltyStatus.value)
+                }
             _listAdvantagesTiles.emit(listTiles)
         }
     }

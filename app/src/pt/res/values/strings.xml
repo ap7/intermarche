@@ -573,7 +573,7 @@
     <string name="loyalty_error_dialog_user_info_incorrect">T_Les informations de votre compte ne correspondent pas à celles de votre carte fidélité. Merci de les vérifier dans votre espace compte. En cas de difficultés, contactez le service client.</string>
     <string name="loyalty_error_dialog_card_resiliated">T_Votre carte de fidélité est résiliée. Pour plus d’informations, contactez le service client.</string>
     <string name="loyalty_error_dialog_card_expired">T_Votre carte a expiré. La carte doit être associée à un compte dans les deux mois suivant sa première utilisation.</string>
-    <string name="loyalty_error_dialog_card_already_associated">T_La carte est actuellement attachée à un autre compte. Pour profiter de la fidélité Intermarché, créez ou associez une autre carte.</string>
+    <string name="loyalty_error_dialog_card_already_associated">T_La carte est actuellement associée à un autre compte. Pour profiter de la fidélité Intermarché, créez ou associez une autre carte.</string>
     <string name="loyalty_error_dialog_general_error">T_Un problème technique est survenu. Merci de réessayer plus tard depuis votre compte.</string>
     <string name="loyalty_error_dialog_invalid_card">T_Le numéro de carte est invalide. Merci de réessayer plus tard depuis votre compte. En cas de difficultés, contactez le service client.</string>
     <string name="loyalty_error_dialog_card_linking_title">T_Nous n’avons pas pu associer votre carte de fidélité à votre compte.</string>
@@ -2169,14 +2169,14 @@
     <string name="rayons_items_delet">Os produtos indisponíveis foram eliminados</string>
     <string name="confirmation_screen_card_linking_error_title">@string/loyalty_error_dialog_card_linking_title</string>
     <string name="confirmation_screen_card_creation_error_title">@string/loyalty_error_dialog_card_creation_title</string>
-    <string name="confirmation_screen_card_resiliated_description">Votre carte de fidélité est résiliée. Pour plus d’informations, contactez le service client.</string>
-    <string name="confirmation_screen_invalid_user_info_description">Les informations de votre compte ne correspondent pas à celles de votre carte fidélité. Merci de les vérifier dans votre espace compte. En cas de difficultés, contactez le service client.</string>
-    <string name="confirmation_screen_invalid_card_number_description">Le numéro de carte est invalide. Merci de réessayer plus tard depuis votre compte. En cas de difficultés, contactez le service client.</string>
-    <string name="confirmation_screen_card_outdated_description">Votre carte a expiré. La carte doit être associée à un compte dans les deux mois suivant sa première utilisation.</string>
-    <string name="confirmation_screen_card_unknown_error_description">Un problème technique est survenu. Merci de réessayer plus tard depuis votre compte.</string>
-    <string name="confirmation_screen_card_already_used_description">La carte est actuellement attachée à un autre compte. Pour profiter de la fidélité Intermarché, créez ou associez une autre carte.</string>
-    <string name="confirmation_screen_invalid_card_status_description">Un problème technique est survenu. Merci de réessayer plus tard depuis votre compte.</string>
-    <string name="confirmation_screen_sav_link">contactez le service client.</string>
+    <string name="confirmation_screen_card_resiliated_description">T_Votre carte de fidélité est résiliée. Pour plus d’informations, contactez le service client.</string>
+    <string name="confirmation_screen_invalid_user_info_description">T_Les informations de votre compte ne correspondent pas à celles de votre carte fidélité. Merci de les vérifier dans votre espace compte. En cas de difficultés, contactez le service client.</string>
+    <string name="confirmation_screen_invalid_card_number_description">T_Le numéro de carte est invalide. Merci de réessayer plus tard depuis votre compte. En cas de difficultés, contactez le service client.</string>
+    <string name="confirmation_screen_card_outdated_description">T_Votre carte a expiré. La carte doit être associée à un compte dans les deux mois suivant sa première utilisation.</string>
+    <string name="confirmation_screen_card_unknown_error_description">T_Un problème technique est survenu. Merci de réessayer plus tard depuis votre compte.</string>
+    <string name="confirmation_screen_card_already_used_description">T_La carte est actuellement associée à un autre compte. Pour profiter de la fidélité Intermarché, créez ou associez une autre carte.</string>
+    <string name="confirmation_screen_invalid_card_status_description">T_Un problème technique est survenu. Merci de réessayer plus tard depuis votre compte.</string>
+    <string name="confirmation_screen_sav_link">T_contactez le service client.</string>
 
     <!-- checkout conflict -->
 

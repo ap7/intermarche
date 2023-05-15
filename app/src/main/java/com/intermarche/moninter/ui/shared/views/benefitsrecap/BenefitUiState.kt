@@ -34,7 +34,7 @@ fun mapBenefits(
                 value = PriceFormatter.format(price = it, round = true),
                 enabled = userProfile.hasLoyaltyCard(),
                 label = stringRes(R.string.shopping_cart_benefit_loyalty_text),
-                clickable = true
+                clickable = !userProfile.hasLoyaltyCard()
             )
         )
     }

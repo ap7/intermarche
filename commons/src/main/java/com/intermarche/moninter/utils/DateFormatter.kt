@@ -60,7 +60,7 @@ object DateFormatter {
     }
 
     fun format(dateTime: ZonedDateTime): String {
-        return dateTime.withZoneSameInstant(ZoneId.systemDefault()).format(formatter)
+        return dateTime.toLocalDateTime().format(formatter)
     }
 
     fun formatSlotTag(dateTime: ZonedDateTime): String {

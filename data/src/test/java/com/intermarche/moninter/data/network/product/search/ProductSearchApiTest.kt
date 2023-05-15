@@ -42,7 +42,7 @@ class ProductSearchApiTest {
             createDefaultMockResponse(
                 request = request,
                 fileName = "product_search.json",
-                pathMatcher = "/produits/v2/pdvs/pdvId/products/byKeywordAndCategory"
+                pathMatcher = "/produits/v4/pdvs/pdvId/products/byKeywordAndCategory"
             )
         }
         api.search("pdvId", anyRequestBody).test()

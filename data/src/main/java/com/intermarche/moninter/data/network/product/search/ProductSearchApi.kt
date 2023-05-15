@@ -22,7 +22,7 @@ import retrofit2.http.Query
 @Suppress("TooManyFunctions")
 interface ProductSearchApi {
 
-    @POST("produits/v2/pdvs/{storeId}/products/byKeywordAndCategory")
+    @POST("produits/v4/pdvs/{storeId}/products/byKeywordAndCategory")
     fun search(
         @Path("storeId") storeId: String,
         @Body body: ProductSearchRequestJson

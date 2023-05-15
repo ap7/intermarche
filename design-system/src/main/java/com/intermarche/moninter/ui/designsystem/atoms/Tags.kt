@@ -1,11 +1,11 @@
 @file:Suppress("TooManyFunctions")
+
 package com.intermarche.moninter.ui.designsystem.atoms
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Arrangement.spacedBy
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentWidth
@@ -250,13 +250,14 @@ private fun Tag(
         .padding(vertical = 4.dp)
 
     if (hasMoreInfos) {
-        Row(
-            modifier = tagModifier.padding(start = 12.dp, end = 6.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+        Box(
+            modifier = tagModifier.padding(start = 8.dp, end = 4.dp),
         ) {
+
             Text(
-                modifier = Modifier.padding(end = 4.dp),
+                modifier = Modifier
+                    .align(Alignment.CenterStart)
+                    .padding(end = 24.dp),
                 text = text,
                 color = textColor,
                 style = ItmTextStyles.buttonM
@@ -265,7 +266,9 @@ private fun Tag(
                 painterResource(id = R.drawable.ic_information_filled),
                 contentDescription = null,
                 tint = textColor,
-                modifier = Modifier.size(16.dp)
+                modifier = Modifier
+                    .align(Alignment.CenterEnd)
+                    .size(16.dp)
             )
         }
     } else {

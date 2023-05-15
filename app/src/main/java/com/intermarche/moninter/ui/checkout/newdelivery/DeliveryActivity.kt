@@ -2,13 +2,13 @@ package com.intermarche.moninter.ui.checkout.newdelivery
 
 import android.os.Bundle
 import android.os.Parcelable
+import androidx.annotation.Keep
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.injector
 import kotlinx.android.parcel.Parcelize
-import proguard.annotation.Keep
 
 class DeliveryActivity : BaseActivity(R.layout.delivery_activity) {
 

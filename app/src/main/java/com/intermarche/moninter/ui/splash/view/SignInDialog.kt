@@ -9,6 +9,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.Keep
 import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
@@ -23,7 +24,6 @@ import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 import kotlinx.parcelize.Parcelize
-import proguard.annotation.Keep
 
 class SignInDialog : DialogFragment() {
 

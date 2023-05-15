@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.prospectus
 
 import android.content.Context
+import androidx.annotation.Keep
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
@@ -372,6 +373,7 @@ class ProspectusViewModelFactory(
     )
 }
 
+@Keep
 data class FlutterCartItem(
     val itemId: String,
     val quantityLabel: String,

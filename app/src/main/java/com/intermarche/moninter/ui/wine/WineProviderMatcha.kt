@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.wine
 
 import android.content.Context
+import androidx.annotation.Keep
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
@@ -33,7 +34,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
 import kotlinx.coroutines.withContext
-import proguard.annotation.Keep
 
 class WineProviderMatcha(
     val context: Context,

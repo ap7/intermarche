@@ -1,6 +1,6 @@
 package com.intermarche.moninter.ui.account.management.deletion
 
-import proguard.annotation.Keep
+import androidx.annotation.Keep
 
 @Keep
 sealed class AccountDeletionUiState {

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.management.address
 
 import android.app.Application
+import androidx.annotation.Keep
 import androidx.databinding.Observable
 import androidx.databinding.Observable.OnPropertyChangedCallback
 import androidx.databinding.ObservableBoolean
@@ -42,7 +43,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
-import proguard.annotation.Keep
 import timber.log.Timber
 
 data class EditShippingAddressAssets(

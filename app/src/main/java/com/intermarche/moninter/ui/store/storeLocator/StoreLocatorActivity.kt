@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
+import androidx.annotation.Keep
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.NavHostFragment
 import com.intermarche.moninter.R
@@ -28,7 +29,6 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import javax.inject.Inject
 import kotlinx.coroutines.launch
-import proguard.annotation.Keep
 import timber.log.Timber
 
 class StoreLocatorActivity :

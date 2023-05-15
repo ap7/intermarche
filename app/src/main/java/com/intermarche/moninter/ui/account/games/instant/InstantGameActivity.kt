@@ -6,6 +6,7 @@ import android.view.MenuItem
 import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.annotation.Keep
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.Lifecycle
@@ -31,7 +32,6 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.webViewIntent
 import javax.inject.Inject
 import kotlinx.coroutines.launch
-import proguard.annotation.Keep
 
 class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compose) {
 

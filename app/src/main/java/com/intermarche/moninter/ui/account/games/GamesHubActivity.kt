@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
+import androidx.annotation.Keep
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.Lifecycle
@@ -26,7 +27,6 @@ import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.openWebView
 import javax.inject.Inject
 import kotlinx.coroutines.launch
-import proguard.annotation.Keep
 
 class GamesHubActivity : BaseActivity(R.layout.generic_activity_nocart_compose) {
 

@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import androidx.activity.result.contract.ActivityResultContract
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.shared.entities.parcelable
 import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_STORE
@@ -11,7 +12,6 @@ import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_STOR
 import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_STORE_TYPE
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.utils.intentFor
-import proguard.annotation.Keep
 
 class StoreLocatorActivityResultContract :
     ActivityResultContract<StoreLocatorLauncherParams, Store?>() {

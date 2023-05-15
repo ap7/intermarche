@@ -1,10 +1,10 @@
 package com.intermarche.moninter.ui.shared.views.product.filter
 
+import androidx.annotation.Keep
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.domain.product.search.FilterType
 import com.intermarche.moninter.tools.AppVariantConfig
-import proguard.annotation.Keep
 
 enum class SortCriteria { NONE, PRICE, ALL }
 

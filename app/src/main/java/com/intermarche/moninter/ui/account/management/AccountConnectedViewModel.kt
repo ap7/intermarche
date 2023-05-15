@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.account.management
 
+import androidx.annotation.Keep
 import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -39,7 +40,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import net.openid.appauth.AppAuthConfiguration
-import proguard.annotation.Keep
 import timber.log.Timber
 
 @Suppress("LongParameterList")

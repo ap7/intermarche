@@ -2157,6 +2157,7 @@
     <string name="email_activation_body_already_activated">Usufrua da sua nova aplicação Intermarché, iniciando sessão com as informações de acesso que acabou de criar.</string>
     <string name="email_activation_body_sucess">A sua conta foi ativada com sucesso.\n\nUsufrua da sua aplicação Intermarché, iniciando sessão com as informações de acesso que acabou de criar.</string>
     <string name="confirmation_screen_signup">T_Me connecter</string>
+    <string name="confirmation_screen_begin_shopping">T_Faire mes courses</string>
     <string name="confirmation_screen_go_home">T_Revenir à l’accueil</string>
     <string name="confirmation_screen_creation_success_with_activation_title">T_Plus qu’une étape :\nactivez votre compte.</string>
     <string name="confirmation_screen_creation_success_with_activation_body">T_Vous allez recevoir un e-mail à l’adresse %s avec un lien d’activation.\nCe lien, valable 7 jours, vous permettra de valider la création de votre compte Intermarché.</string>

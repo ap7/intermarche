@@ -53,4 +53,7 @@ sealed class UiConfirmationScreenInteraction {
 
     @Keep
     object RetryActivation : UiConfirmationScreenInteraction()
+
+    @Keep
+    object GoShop : UiConfirmationScreenInteraction()
 }

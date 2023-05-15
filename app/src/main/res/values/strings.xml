@@ -2328,6 +2328,7 @@ en cours</string>
     <string name="email_activation_body_already_activated">Profitez de votre nouvelle application Intermarché en vous connectant avec vos identifiants tout juste créés.</string>
     <string name="email_activation_body_sucess">Votre compte est bien activé.\n\nProfitez de votre application Intermarché en vous connectant avec vos identifiants tout juste créés.</string>
     <string name="confirmation_screen_signup">Me connecter</string>
+    <string name="confirmation_screen_begin_shopping">Faire mes courses</string>
     <string name="confirmation_screen_go_home">Revenir à l’accueil</string>
     <string name="confirmation_screen_creation_success_with_activation_title">Plus qu’une étape :\nactivez votre compte.</string>
     <string name="confirmation_screen_creation_success_with_activation_body">Vous allez recevoir un e-mail à l’adresse %s avec un lien d’activation.\nCe lien, valable 7 jours, vous permettra de valider la création de votre compte Intermarché.</string>

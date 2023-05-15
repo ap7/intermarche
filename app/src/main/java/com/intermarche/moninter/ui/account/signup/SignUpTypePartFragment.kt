@@ -96,14 +96,19 @@ class SignUpTypePartFragment : FullFormFragment() {
                         is SignUpViewModel.SingleEvent.AccountCreationFailure -> {
                             if (it.throwable is LoyaltyException) {
                                 onAccountCreated(it.throwable.type)
-                            } else onAccountCreationFailure(it.throwable)
+                            } else {
+                                onAccountCreationFailure(it.throwable)
+                            }
                         }
+
                         SignUpViewModel.SingleEvent.AccountCreationSuccess -> {
                             onAccountCreated()
                         }
+
                         is SignUpViewModel.SingleEvent.SocialLoginFinalisationFailure -> {
                             onAccountCreationFailure(it.throwable)
                         }
+
                         SignUpViewModel.SingleEvent.SocialLoginFinalisationSuccess -> {
                             if (isAdded) {
                                 tagManager.tagAccountCreationStatus(true)
@@ -117,16 +122,23 @@ class SignUpTypePartFragment : FullFormFragment() {
                             requireActivity().injector.releaseSignUpComponent()
                             requireActivity().finish()
                         }
+
                         is SignUpViewModel.SingleEvent.SocialLoginCardCreationFailure -> {
                             if (it.throwable is LoyaltyException) {
-                                onAccountCreated(it.throwable.type)
-                            } else onAccountCreated(LoyaltyException.Type.UNKNOWN_ERROR)
+                                onAccountCreated(it.throwable.type, true)
+                            } else {
+                                onAccountCreated(LoyaltyException.Type.UNKNOWN_ERROR, true)
+                            }
                         }
+
                         is SignUpViewModel.SingleEvent.SocialLoginCardLinkingFailure -> {
                             if (it.throwable is LoyaltyException) {
-                                onAccountCreated(it.throwable.type)
-                            } else onAccountCreated(LoyaltyException.Type.UNKNOWN_ERROR)
+                                onAccountCreated(it.throwable.type, true)
+                            } else {
+                                onAccountCreated(LoyaltyException.Type.UNKNOWN_ERROR, true)
+                            }
                         }
+
                         else -> Unit
                     }
                 }
@@ -146,6 +158,7 @@ class SignUpTypePartFragment : FullFormFragment() {
                                     is LoyaltySingleEvent.OnLoyaltyChoice -> {
                                         viewModel.updateLoyaltyChoice(it.uiLoyaltyChoiceState)
                                     }
+
                                     LoyaltySingleEvent.ScanCard -> {
                                         cardScannerLauncher.launch(
                                             SimpleBarCodeScannerActivity.createIntent(
@@ -154,6 +167,7 @@ class SignUpTypePartFragment : FullFormFragment() {
                                             )
                                         )
                                     }
+
                                     LoyaltySingleEvent.ShowCGU -> {
                                         tosLauncher.launch(
                                             LoyaltyTosActivity.createIntent(
@@ -162,9 +176,11 @@ class SignUpTypePartFragment : FullFormFragment() {
                                             )
                                         )
                                     }
+
                                     is LoyaltySingleEvent.OnCheckCGU -> {
                                         viewModel.updateLoyaltyStateWithCGUResult(it.value)
                                     }
+
                                     is LoyaltySingleEvent.OnCardNumberChange -> {
                                         viewModel.checkAndUpdateCardNumber(it.number)
                                     }
@@ -174,11 +190,16 @@ class SignUpTypePartFragment : FullFormFragment() {
                     }
                 }
                 show()
-            } else go()
+            } else {
+                go()
+            }
         }
     }
 
-    private fun onAccountCreated(type: LoyaltyException.Type? = null) {
+    private fun onAccountCreated(
+        type: LoyaltyException.Type? = null,
+        isSocialAccountFlow: Boolean = false
+    ) {
         if (isAdded) {
             tagManager.tagAccountCreationStatus(true)
         }
@@ -187,9 +208,11 @@ class SignUpTypePartFragment : FullFormFragment() {
             viewModel.getSelectedChoice()?.let {
                 when (it) {
                     is UiLoyaltyChoiceState.AttachCardOption ->
-                        LoyaltyErrorCase.CardLinking(type)
+                        LoyaltyErrorCase.CardLinking(type, isSocialAccountFlow)
+
                     is UiLoyaltyChoiceState.CardCreationOption ->
-                        LoyaltyErrorCase.CardCreation(type)
+                        LoyaltyErrorCase.CardCreation(type, isSocialAccountFlow)
+
                     else -> null
                 }
             }
@@ -211,7 +234,8 @@ class SignUpTypePartFragment : FullFormFragment() {
         }
         requireActivity().displaySnackbar(
             messageString = throwable.toCommonErrorString(
-                resources, true
+                resources,
+                true
             )
         )
     }

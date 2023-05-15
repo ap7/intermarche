@@ -13,12 +13,14 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.ServiceUnavailableException
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
+import com.intermarche.moninter.domain.loyalty.shouldRedirectToSav
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity
 import com.intermarche.moninter.ui.CUSTOM_CONTEXT
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
+import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.LastNameField
@@ -42,7 +44,6 @@ import io.reactivex.rxkotlin.plusAssign
 import java.util.Locale
 import javax.inject.Inject
 import org.threeten.bp.LocalDate
-import timber.log.Timber
 
 class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_activity) {
 
@@ -136,11 +137,12 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     }
 
     private fun initTitle() {
-        setTitle(
-            MonInterApplication.getStringI18N(
-                if (viewModel.flowType == LINKING(false)) R.string.activate_loyalty_card_title
-                else R.string.associate_loyalty_card_title
-            )
+        title = MonInterApplication.getStringI18N(
+            if (viewModel.flowType == LINKING(false)) {
+                R.string.activate_loyalty_card_title
+            } else {
+                R.string.associate_loyalty_card_title
+            }
         )
     }
 
@@ -198,34 +200,72 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                             goTo(LoyaltyTosActivity.createIntent(this))
                         }
                         tagManager.tagEvent(
-                            if (viewModel.flowType is LS_CARD_FLOW) getString(
-                                R.string.interaction_ss_card_activate_card
-                            ) else getString(
-                                R.string.interaction_loyalty_link_validate
-                            ),
+                            if (viewModel.flowType is LS_CARD_FLOW) {
+                                getString(
+                                    R.string.interaction_ss_card_activate_card
+                                )
+                            } else {
+                                getString(
+                                    R.string.interaction_loyalty_link_validate
+                                )
+                            },
                             getString(R.string.event_label_succes)
                         )
                     },
                     { error ->
                         tagManager.tagEvent(
-                            if (viewModel.flowType is LS_CARD_FLOW) getString(
-                                R.string.interaction_ss_card_activate_card
-                            ) else getString(
-                                R.string.interaction_loyalty_link_validate
-                            ),
+                            if (viewModel.flowType is LS_CARD_FLOW) {
+                                getString(
+                                    R.string.interaction_ss_card_activate_card
+                                )
+                            } else {
+                                getString(
+                                    R.string.interaction_loyalty_link_validate
+                                )
+                            },
                             getString(R.string.event_label_fail)
                         )
-                        Timber.e(error)
                         alertDialog = showAlertDialog {
-                            setTitle(R.string.loyalty_form_error_dialog_unkown_title)
-                            setMessage(
-                                this@LoyaltyLinkingActivity.getString(
-                                    if (error is LoyaltyException)
-                                        error.toMessageRes()
-                                    else error.toMessage()
+                            if (error is LoyaltyException) {
+                                val title = when (viewModel.flowType) {
+                                    is LINKING -> R.string.loyalty_error_dialog_card_linking_title
+                                    is LoyaltyFlowViewModel.FlowType.CREATION ->
+                                        R.string.loyalty_error_dialog_card_creation_title
+
+                                    else -> R.string.error_ws
+                                }
+                                setTitle(title)
+                                setMessage(error.toMessageRes())
+                                if (error.shouldRedirectToSav()) {
+                                    setPositiveButton(
+                                        R.string.loyalty_error_dialog_contact_sav
+                                    ) { dialog, _ ->
+                                        dialog.dismiss()
+                                        goTo(
+                                            AccountHelpActivity.createIntent(
+                                                this@LoyaltyLinkingActivity
+                                            )
+                                        )
+                                    }
+                                    setNegativeButton(R.string.close_dialog) { dialog, _ ->
+                                        dialog.dismiss()
+                                    }
+                                } else {
+                                    setPositiveButton(R.string.understood) { dialog, _ ->
+                                        dialog.dismiss()
+                                    }
+                                }
+                            } else {
+                                setTitle(R.string.loyalty_form_error_dialog_unkown_title)
+                                setMessage(
+                                    this@LoyaltyLinkingActivity.getString(
+                                        error.toMessage()
+                                    )
                                 )
-                            )
-                            setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
+                                setPositiveButton(R.string.understood) { dialog, _ ->
+                                    dialog.dismiss()
+                                }
+                            }
                         }
                     }
                 )

@@ -44,9 +44,9 @@ coverage-visualize:
   script:
     - python -m ensurepip --upgrade
     - pip install lxml
-    - python /opt/cover2cover.py app/build/reports/jacoco/jacocoGenerateReport/jacocoGenerateReport.xml app/src/main/java/ > app/build/cobertura.xml
-    - python /opt/cover2cover.py domain/build/reports/jacoco/jacocoGenerateReport/jacocoGenerateReport.xml domain/src/main/java/ > domain/build/cobertura.xml
-    - python /opt/cover2cover.py data/build/reports/jacoco/jacocoGenerateReport/jacocoGenerateReport.xml data/src/main/java/ > data/build/cobertura.xml
+    - python /opt/cover2cover.py app/build/reports/jacoco/jacocoGenerateReport/jacocoGenerateReport.xml $CI_PROJECT_DIR/app/src/main/java/ > app/build/cobertura.xml
+    - python /opt/cover2cover.py domain/build/reports/jacoco/jacocoGenerateReport/jacocoGenerateReport.xml $CI_PROJECT_DIR/domain/src/main/java/ > domain/build/cobertura.xml
+    - python /opt/cover2cover.py data/build/reports/jacoco/jacocoGenerateReport/jacocoGenerateReport.xml $CI_PROJECT_DIR/data/src/main/java/ > data/build/cobertura.xml
     - python3 split-by-package.py app/build/cobertura.xml app/build/split_cobertura
     - python3 split-by-package.py domain/build/cobertura.xml domain/build/split_cobertura
     - python3 split-by-package.py data/build/cobertura.xml data/build/split_cobertura

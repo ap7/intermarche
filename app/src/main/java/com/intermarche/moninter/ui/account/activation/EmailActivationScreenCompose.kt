@@ -65,7 +65,8 @@ fun ConfirmationTemplateCompose(
     modifier: Modifier = Modifier
 ) {
     Column(
-        modifier = modifier.verticalScroll(rememberScrollState())
+        modifier = modifier.verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.SpaceBetween
     ) {
         Column(
             verticalArrangement = Arrangement.Center,
@@ -98,7 +99,8 @@ fun ConfirmationTemplateCompose(
                 onClick = {
                     event(template.primaryButton.interaction)
                 },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
                     .padding(horizontal = 32.dp)
             )
             template.secondaryButton?.let {
@@ -109,7 +111,8 @@ fun ConfirmationTemplateCompose(
                     onClick = {
                         event(it.interaction)
                     },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier
+                        .fillMaxWidth()
                         .padding(horizontal = 32.dp)
                 )
             }

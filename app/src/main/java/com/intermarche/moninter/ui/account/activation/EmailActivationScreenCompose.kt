@@ -75,18 +75,18 @@ fun ConfirmationTemplateCompose(
                 labelString = template.title,
                 textAlign = TextAlign.Center
             )
-            Spacer(modifier = Modifier.height(48.dp))
+            Spacer(modifier = Modifier.height(32.dp))
             template.description?.let {
                 TextContentMR(
                     labelString = it
                 )
-                Spacer(modifier = Modifier.height(48.dp))
+                Spacer(modifier = Modifier.height(32.dp))
             }
             template.annotatedDescription?.let {
                 TextContentMR(
                     labelAnnotatedString = it
                 )
-                Spacer(modifier = Modifier.height(48.dp))
+                Spacer(modifier = Modifier.height(32.dp))
             }
             template.errorSection?.let {
                 ErrorSectionCompose(it, event = event)
@@ -115,7 +115,7 @@ fun ConfirmationTemplateCompose(
             }
         }
         if (!template.indicationMessage.isNullOrBlank()) {
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(32.dp))
             TextContentSR(
                 labelString = template.indicationMessage,
                 color = ItmColors.grey600

@@ -1,22 +1,50 @@
 package com.intermarche.moninter.ui.account.management.accountinfo
 
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
-import com.intermarche.moninter.domain.account.AccountWalletUseCase
-import com.intermarche.moninter.domain.account.MeansOfPaymentResponse
-import com.intermarche.moninter.ext.rx.ItmSchedulers
-import io.reactivex.Single
+import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.domain.account.wallet.AccountWalletUseCase
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+import proguard.annotation.Keep
 
-class AccountInfoViewModel(private val accountWalletUseCase: AccountWalletUseCase) : ViewModel() {
-    private val _isLoading = MutableLiveData(false)
-    val isLoading = _isLoading
-    fun observeAccountMeansOfPayment(): Single<MeansOfPaymentResponse> =
-        accountWalletUseCase.observeMeansOfPayments()
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .doOnSubscribe { _isLoading.postValue(true) }
-            .doFinally { _isLoading.postValue(false) }
+class AccountInfoViewModel(
+    private val accountWalletUseCase: AccountWalletUseCase,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) : ViewModel() {
+    private val _singleEvent = MutableSharedFlow<SingleEvent>()
+    val singleEvent: SharedFlow<SingleEvent> = _singleEvent
+
+    private val _isLoading = MutableStateFlow(false)
+    val isLoading: StateFlow<Boolean> = _isLoading
+    fun fetchAccountMeansOfPayment() {
+        viewModelScope.launch(backgroundDispatcher) {
+            _isLoading.emit(true)
+            accountWalletUseCase.getAccountMeansOfPayments()
+                .onSuccess {
+                    _isLoading.emit(false)
+                    _singleEvent.emit(SingleEvent.FetchWalletSuccess(it))
+                }
+                .onFailure {
+                    _isLoading.emit(false)
+                    _singleEvent.emit(SingleEvent.FetchWalletFailure(it))
+                }
+        }
+    }
+
+    @Keep
+    sealed class SingleEvent {
+        @Keep
+        data class FetchWalletSuccess(val url: String) : SingleEvent()
+
+        @Keep
+        data class FetchWalletFailure(val throwable: Throwable) : SingleEvent()
+    }
 }
 
 @Suppress("UNCHECKED_CAST")

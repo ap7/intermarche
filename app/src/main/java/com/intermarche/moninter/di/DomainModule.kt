@@ -23,7 +23,6 @@ import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
 import com.intermarche.moninter.domain.account.AccountIdentityRepository
 import com.intermarche.moninter.domain.account.AccountIdentityUseCases
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.account.AccountWalletUseCase
 import com.intermarche.moninter.domain.account.EmailActivationRepository
 import com.intermarche.moninter.domain.account.EmailActivationService
 import com.intermarche.moninter.domain.account.GeolocationRepository
@@ -47,6 +46,7 @@ import com.intermarche.moninter.domain.account.address.UpsertShippingAddressInte
 import com.intermarche.moninter.domain.account.address.UserAddressesRepository
 import com.intermarche.moninter.domain.account.tickets.TicketsRepository
 import com.intermarche.moninter.domain.account.tickets.TicketsUseCase
+import com.intermarche.moninter.domain.account.wallet.AccountWalletUseCase
 import com.intermarche.moninter.domain.advantages.AdvantagesRepository
 import com.intermarche.moninter.domain.advantages.CustomOffersUseCase
 import com.intermarche.moninter.domain.advertisement.LuckyCartRepository
@@ -252,7 +252,7 @@ class DomainModule {
     @Provides
     fun provideAccountIdentityUseCases(
         userProfile: UserProfile,
-        identityRepository: AccountIdentityRepository,
+        identityRepository: AccountIdentityRepository
     ): AccountIdentityUseCases {
         return AccountIdentityUseCases(
             userProfile = userProfile,
@@ -502,7 +502,7 @@ class DomainModule {
         shoppingCartRepository: ShoppingCartRepository,
         userAddressesRepository: UserAddressesRepository,
         localStoreRepository: UserLocalStoreRepository,
-        geolocationRepository: GeolocationRepository,
+        geolocationRepository: GeolocationRepository
     ): GetDeliveriesUseCase =
         GetDeliveriesUseCase(
             deliveriesRepository,
@@ -511,7 +511,7 @@ class DomainModule {
             shoppingCartRepository,
             userAddressesRepository,
             localStoreRepository,
-            geolocationRepository,
+            geolocationRepository
         )
 
     @Provides
@@ -879,8 +879,9 @@ class DomainModule {
     @Provides
     fun provideAccountWalletUseCase(
         onlinePreferences: OnlinePreferences,
-        accountService: AccountService
-    ) = AccountWalletUseCase(onlinePreferences, accountService)
+        accountService: AccountService,
+        userLocalStoreRepository: UserLocalStoreRepository
+    ) = AccountWalletUseCase(onlinePreferences, accountService, userLocalStoreRepository)
 
     @Provides
     fun provideAccountAdvantagesUseCase(
@@ -912,7 +913,7 @@ class DomainModule {
     @Provides
     fun provideTicketsUseCase(
         repository: TicketsRepository,
-        userProfile: UserProfile,
+        userProfile: UserProfile
     ) = TicketsUseCase(
         repository,
         userProfile
@@ -921,7 +922,7 @@ class DomainModule {
     @Provides
     fun provideGamesUseCase(
         repository: GamesRepository,
-        userProfile: UserProfile,
+        userProfile: UserProfile
     ) = GamesUseCase(
         repository,
         userProfile

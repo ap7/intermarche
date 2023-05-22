@@ -1,6 +1,5 @@
 package com.intermarche.moninter.ui.account.management.accountinfo
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -22,7 +21,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -33,7 +32,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.R
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
@@ -41,14 +39,15 @@ import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun AccountInfoCompose(
     actionListener: (AccountInfoEntries) -> Unit,
-    loading: MutableLiveData<Boolean>
+    loading: StateFlow<Boolean>
 ) {
-    val isLoading = loading.observeAsState()
+    val isLoading = loading.collectAsState().value
     MonInterTheme {
         Column(
             modifier = Modifier
@@ -69,7 +68,7 @@ fun AccountInfoCompose(
                 }
             }
         }
-        if (isLoading.value == true) {
+        if (isLoading) {
             ItmLoaderLarge()
         }
     }
@@ -170,6 +169,6 @@ fun PreviewAccountInfoItem() {
 @Composable
 fun PreviewAccountInfoCompose() {
     MonInterTheme {
-        AccountInfoCompose({}, MutableLiveData(false))
+        AccountInfoCompose({}, MutableStateFlow(false))
     }
 }

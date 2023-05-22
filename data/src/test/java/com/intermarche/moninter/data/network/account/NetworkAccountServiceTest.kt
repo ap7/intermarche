@@ -11,6 +11,7 @@ import com.intermarche.moninter.data.network.account.management.NetworkAccountSe
 import com.intermarche.moninter.data.network.account.management.willInvalidateToken
 import com.intermarche.moninter.data.utils.MockServer
 import com.intermarche.moninter.domain.OnlinePreferences
+import com.intermarche.moninter.domain.PaylineNotConfiguredException
 import com.intermarche.moninter.domain.PreferencesStorage
 import com.intermarche.moninter.domain.UnexpectedException
 import com.intermarche.moninter.domain.account.Account
@@ -260,14 +261,16 @@ class NetworkAccountServiceTest {
                 sublocality = null,
                 postalCode = null,
                 city = null,
-                country = null,
+                country = null
             ),
             optins = null,
             optouts = null,
             companyName = null,
             storeId = "12345",
             loyaltyCard = NewAccountJson.LoyaltyCardJson(
-                "123456789", "", 0
+                "123456789",
+                "",
+                0
             ),
             profileType = Account.ProfileType.NATURAL,
             userId = "accountId",
@@ -335,5 +338,46 @@ class NetworkAccountServiceTest {
         test.assertNoErrors().assertValueCount(1).assertValueAt(0) { it.email == "email" }
         verify(onlinePreferences).saveAccount(argThat { it.email == "email" })
         verify(saveLoyaltyStoreInteractor, never()).execute(any<String>())
+    }
+
+    @Test
+    fun should_throw_PaylineNotConfiguredException_when_parsing_fail() = runTest {
+        mockServer.setDispatcher {
+            MockResponse().setResponseCode(400).setBody(
+                "{\n" + "\t\"errors\": [{\n" +
+                    "\t\t\"code\": \"PAYLINE_NOT_CONFIGURED\",\n" +
+                    "\t\t\"message\": \"\"\n" +
+                    "\t}]\n" + "}"
+            )
+        }
+        val res = accountService.getPELWalletUrl(
+            "firstname",
+            "lastname",
+            "accountId",
+            "storeId"
+        )
+        assertThat(res.isFailure).isTrue()
+        assertThat(res.exceptionOrNull()).isInstanceOf(PaylineNotConfiguredException::class.java)
+    }
+
+    @Test
+    fun should_get_wallet_url() = runTest {
+        mockServer.setDispatcher {
+            MockResponse().setResponseCode(200).setBody(
+                """
+                     {
+                     "redirectURL" : "url"
+                     }
+                """
+            )
+        }
+        val res = accountService.getPELWalletUrl(
+            "firstname",
+            "lastname",
+            "accountId",
+            "storeId"
+        )
+        assertThat(res.isSuccess).isTrue()
+        assertThat(res.getOrNull()).isEqualTo("url")
     }
 }

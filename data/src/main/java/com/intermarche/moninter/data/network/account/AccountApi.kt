@@ -11,7 +11,8 @@ import com.intermarche.moninter.data.network.account.newsletter.NewsletterOption
 import com.intermarche.moninter.data.network.account.resetPassword.EmailRequestJson
 import com.intermarche.moninter.data.network.account.resetPassword.NewPasswordRequestJson
 import com.intermarche.moninter.data.network.store.StoreJson
-import com.intermarche.moninter.domain.account.MeansOfPaymentResponse
+import com.intermarche.moninter.domain.account.wallet.MeansOfPaymentRequestJson
+import com.intermarche.moninter.domain.account.wallet.MeansOfPaymentResponseJson
 import io.reactivex.Completable
 import io.reactivex.Single
 import retrofit2.Response
@@ -102,8 +103,9 @@ interface AccountApi {
     /* *****************************************************
      * wallet
      * *****************************************************/
-    @GET("gestiondecompte/v1/accounts/{accountId}/wallets")
-    fun getPELWalletUrl(@Path("accountId") accountId: String): Single<MeansOfPaymentResponse>
+    @POST("payment/v2/wallets")
+    suspend fun getPELWalletUrl(@Body meansOfPaymentRequestJson: MeansOfPaymentRequestJson):
+        MeansOfPaymentResponseJson
 
     @POST("registration/v2/users/activate_account")
     suspend fun activationEmail(@Body request: EmailActivationRequestJson): Response<Unit>

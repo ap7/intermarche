@@ -5,6 +5,9 @@ import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.PaylineNotConfiguredException
@@ -20,8 +23,8 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 
 class AccountInfoActivity : BaseActivity(R.layout.account_info_activity) {
 
@@ -41,7 +44,39 @@ class AccountInfoActivity : BaseActivity(R.layout.account_info_activity) {
         injector.appComponent().inject(this)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         findViewById<ComposeView>(R.id.account_info_layout).setContent {
-            AccountInfoCompose(actionListener = actionListener, viewModel.isLoading)
+            AccountInfoCompose(
+                actionListener = actionListener,
+                loading = viewModel.isLoading
+            )
+        }
+        collectEvents()
+    }
+
+    private fun collectEvents() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.singleEvent.collect {
+                    when (it) {
+                        is AccountInfoViewModel.SingleEvent.FetchWalletFailure -> {
+                            val message = if (it.throwable is PaylineNotConfiguredException) {
+                                resources.getString(R.string.error_pel_not_configured)
+                            } else {
+                                it.throwable.toCommonErrorString(resources)
+                            }
+                            displaySnackbar(
+                                messageString = message,
+                                duration = Snackbar.LENGTH_LONG,
+                                view = rootView
+                            )
+                        }
+
+                        is AccountInfoViewModel.SingleEvent.FetchWalletSuccess -> {
+                            tagManager.tagScreenView(MEANS_OF_PAYMENT_SCREEN_NAME)
+                            openCustomTab(it.url)
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -58,44 +93,29 @@ class AccountInfoActivity : BaseActivity(R.layout.account_info_activity) {
                     AccountProfileActivity.createIntent(this)
                 )
             }
+
             AccountInfoEntries.ADDRESS -> {
                 goTo(
                     AccountAddressesActivity.createIntent(this)
                 )
             }
+
             AccountInfoEntries.CREDENTIALS -> {
                 goTo(
                     AccountCredentialsInfosActivity.createIntent(this)
                 )
             }
+
             AccountInfoEntries.CONSENT -> {
                 goTo(
                     NotificationsActivity.createIntent(this)
                 )
             }
+
             AccountInfoEntries.PAYMENT -> {
-                openWallet()
+                viewModel.fetchAccountMeansOfPayment()
             }
         }
-    }
-
-    private fun openWallet() {
-        disposable += viewModel.observeAccountMeansOfPayment()
-            .subscribe({
-                tagManager.tagScreenView(MEANS_OF_PAYMENT_SCREEN_NAME)
-                openCustomTab(it.redirectURL)
-            }, {
-                val message = if (it is PaylineNotConfiguredException) {
-                    resources.getString(R.string.error_pel_not_configured)
-                } else {
-                    it.toCommonErrorString(resources)
-                }
-                displaySnackbar(
-                    messageString = message,
-                    duration = Snackbar.LENGTH_LONG,
-                    view = rootView
-                )
-            })
     }
 
     private val accountProfileActivityLauncher =

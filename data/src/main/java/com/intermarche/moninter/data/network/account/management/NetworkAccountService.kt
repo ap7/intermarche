@@ -19,7 +19,7 @@ import com.intermarche.moninter.domain.account.Account.Gender
 import com.intermarche.moninter.domain.account.AccountRequest
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.AccountService
-import com.intermarche.moninter.domain.account.MeansOfPaymentResponse
+import com.intermarche.moninter.domain.account.wallet.MeansOfPaymentRequestJson
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -72,8 +72,11 @@ class NetworkAccountService(
                     } ?: false
 
                 Single.error(
-                    if (isProfileError) AccountNotFoundException(throwable)
-                    else throwable
+                    if (isProfileError) {
+                        AccountNotFoundException(throwable)
+                    } else {
+                        throwable
+                    }
                 )
             }
     }
@@ -86,8 +89,12 @@ class NetworkAccountService(
                 if (it.code() == LOYALTY_RESPONSE_CODE) {
                     throw it.body()?.toException(checkErrorList = true)
                         ?: LoyaltyException(LoyaltyException.Type.UNKNOWN_ERROR)
-                } else Unit
-            } else throw GlobalNetworkErrorMapper.handleError(HttpException(it))
+                } else {
+                    Unit
+                }
+            } else {
+                throw GlobalNetworkErrorMapper.handleError(HttpException(it))
+            }
         }.recoverCatching {
             val throwable = handleAccountCreationError(it)
             throw throwable
@@ -189,27 +196,48 @@ class NetworkAccountService(
                     UnexpectedException(e)
                 }
             }
+
             else -> throwable
         }
     }
 
     data class FieldValidationException(val code: String) : Exception()
 
-    override fun getPELWalletUrl(accountId: String): Single<MeansOfPaymentResponse> {
-        return accountApi.getPELWalletUrl(accountId)
-            .onErrorResumeNext { throwable ->
-                val exception = if (throwable is BadRequestException) {
-                    Gson().fromJson(
-                        throwable.errorBody,
-                        ErrorJson::class.java
-                    )?.errors?.firstOrNull()?.code?.let {
-                        if (it == PEL_NOT_CONFIGURED_ERROR_CODE) {
-                            PaylineNotConfiguredException(null, throwable)
-                        } else throwable
-                    } ?: throwable
-                } else throwable
-                Single.error(exception)
+    override suspend fun getPELWalletUrl(
+        firstName: String,
+        lastName: String,
+        accountId: String,
+        storeId: String
+    ):
+        Result<String> {
+        return executeSafeApiCall {
+            accountApi.getPELWalletUrl(
+                meansOfPaymentRequestJson = MeansOfPaymentRequestJson(
+                    lastName = lastName,
+                    firstName = firstName,
+                    walletId = accountId,
+                    storeId = storeId
+                )
+            )
+        }.recoverCatching {
+            val exception = if (it is BadRequestException) {
+                Gson().fromJson(
+                    it.errorBody,
+                    ErrorJson::class.java
+                )?.errors?.firstOrNull()?.code?.let { code ->
+                    if (code == PEL_NOT_CONFIGURED_ERROR_CODE) {
+                        PaylineNotConfiguredException(null, it)
+                    } else {
+                        it
+                    }
+                } ?: it
+            } else {
+                it
             }
+            throw exception
+        }.map {
+            it.redirectURL
+        }
     }
 }
 

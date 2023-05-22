@@ -42,9 +42,14 @@ class AccountViewModelTest {
     @Before
     fun before() {
         viewModel = AccountViewModel(
-            userSession, userProfile, storesManager,
-            syncAccountInteractor, mock(), mock(), mock(),
-            adsFactory, mock()
+            userSession,
+            userProfile,
+            storesManager,
+            syncAccountInteractor,
+            mock(),
+            mock(),
+            adsFactory,
+            mock()
         )
     }
 

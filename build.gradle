@@ -308,7 +308,7 @@ task jenkinsTest(type: GradleBuild) {
 }
 
 
-static Tuple2<Integer, Integer> getCoverageOfModule(File file) {
+static Tuple2<Integer, Integer> getCoverageOfModuleInfo(File file) {
     def missedCovred = 0
     def allInstructions = 0
 
@@ -326,18 +326,33 @@ static Tuple2<Integer, Integer> getCoverageOfModule(File file) {
     return Tuple2.tuple(missedCovred, allInstructions)
 }
 
+task getCoverageModule {
+    try {
+        dependsOn = [":${module}:jacocoGenerateReport"]
+        doLast {
+            def coverageInfo = getCoverageOfModuleInfo(new File("${rootDir}/${module}/build/coverage-report/index.html"))
+            def missedCovered = coverageInfo.v1
+            def allInstructions = coverageInfo.v2
+            def coverageLinePercent = (((allInstructions - missedCovered)) / allInstructions) * 100
+            def formattedValue = String.format("%.2f", coverageLinePercent)
+            new File(projectDir, "coverage_${module}.txt").text = "${formattedValue}"
+        }
+    } catch (Exception e) {
+    }
+}
+
 task totalCoverage {
     dependsOn = [":app:jacocoGenerateReport", ":domain:jacocoGenerateReport", ":data:jacocoGenerateReport"]
     doLast {
-        def coverageDomain = getCoverageOfModule(new File("${rootDir}/domain/build/coverage-report/index.html"))
-        def coverageData = getCoverageOfModule(new File("${rootDir}/app/build/coverage-report/index.html"))
-        def coverageApp = getCoverageOfModule(new File("${rootDir}/data/build/coverage-report/index.html"))
+        def coverageDomain = getCoverageOfModuleInfo(new File("${rootDir}/domain/build/coverage-report/index.html"))
+        def coverageData = getCoverageOfModuleInfo(new File("${rootDir}/app/build/coverage-report/index.html"))
+        def coverageApp = getCoverageOfModuleInfo(new File("${rootDir}/data/build/coverage-report/index.html"))
         def missedCovered = coverageApp.v1 + coverageDomain.v1 + coverageData.v1
         def allInstructions = coverageApp.v2 + coverageDomain.v2 + coverageData.v2
         def coverageLinePercent = (((allInstructions - missedCovered)) / allInstructions) * 100
         def formattedValue = String.format("%.2f", coverageLinePercent)
         println("Code coverage: $formattedValue %")
-        new File(projectDir, "coverage_total.txt").text = "${formattedValue}"
+        new File(projectDir, "coverage.txt").text = "${formattedValue}"
     }
 }
 

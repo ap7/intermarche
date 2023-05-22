@@ -102,8 +102,13 @@
     paths:
       - assemble.log
       - app/build/outputs/apk/*
-      - coverage_total.txt
     expire_in: 1 day
+
+.artifacts_coverage_develop:
+  artifacts:
+    when: always
+    paths:
+      - coverage*.txt
 
 .artifacts_publish:
   artifacts:

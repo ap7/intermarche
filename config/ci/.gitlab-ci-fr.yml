@@ -10,10 +10,8 @@ build_fr_auto:
       ./gradlew assembleFrAuto -P build_number=$CI_PIPELINE_ID --info --stacktrace > assemble.log
 
 coverage_develop:
-  stage: build
+  stage: coverage
   interruptible: true
-  needs:
-    - build_fr_auto
   extends:
     - .rules_build_fr_auto
     - .artifacts_coverage_develop
@@ -28,7 +26,7 @@ coverage_develop:
 
 badge_fr_auto:
   interruptible: true
-  stage: build
+  stage: coverage
   image: registry.gitlab.com/python-gitlab/python-gitlab:latest
   needs:
     - coverage_develop

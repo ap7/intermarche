@@ -102,25 +102,32 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
                         SingleEvent.DetachCardSuccess -> {
                             tagManager.tagEvent(
                                 getString(R.string.interaction_loyalty_new_card),
-                                if (isCardOperational) getString(R.string.op_card)
-                                else getString(R.string.ls_card),
+                                if (isCardOperational) {
+                                    getString(R.string.op_card)
+                                } else {
+                                    getString(R.string.ls_card)
+                                },
                                 eventPageName = getString(R.string.screen_sscard_has_card_choice)
                             )
                             viewModel.submitRequest()
                         }
+
                         is SingleEvent.AttachCardFailure -> {
                             button.revertAnimation()
                             onError(throwable = it.throwable)
                         }
+
                         SingleEvent.AttachCardSuccess, SingleEvent.CreateAccountWithCardSuccess,
                         SingleEvent.CreateCardSuccess -> {
                             button.revertAnimation()
                             manageSuccessRedirection()
                         }
+
                         is SingleEvent.CreateAccountWithCardFailure -> {
                             button.revertAnimation()
                             onError(throwable = it.throwable)
                         }
+
                         is SingleEvent.CreateCardFailure -> {
                             button.revertAnimation()
                             onError(throwable = it.throwable)
@@ -132,9 +139,9 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
     }
 
     private fun manageSuccessRedirection() {
-        if (viewModel.userHasCardNumber())
+        if (viewModel.userHasCardNumber()) {
             goTo(LoyaltySuccessActivity.createIntent(this))
-        else {
+        } else {
             leaveFlow()
         }
     }
@@ -210,8 +217,11 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
         } else {
             tagManager.tagEvent(
                 getString(R.string.interaction_loyalty_cgu_validate),
-                if (viewModel.flowType is LS_CARD_FLOW) getString(R.string.ls_card) else
+                if (viewModel.flowType is LS_CARD_FLOW) {
+                    getString(R.string.ls_card)
+                } else {
                     getString(R.string.op_card)
+                }
             )
             button.startAnimation()
             viewModel.submitRequest()
@@ -224,15 +234,17 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
         }
         screenName = if (viewModel.flowType is CREATION) {
             CARD_CREATION_SCREEN_NAME
-        } else CARD_LINKING_SCREEN_NAME
+        } else {
+            CARD_LINKING_SCREEN_NAME
+        }
     }
 
     private fun onError(throwable: Throwable) {
         if (throwable is UserNotConnectedException) leaveFlow()
-        val wording = generateErrorBody(throwable)
+        val error = generateErrorBody(throwable)
         alertDialog = showAlertDialog {
-            setTitle(wording.first)
-            setMessage(wording.second)
+            setTitle(error.first)
+            setMessage(error.second)
             if ((throwable as? LoyaltyException)?.shouldRedirectToSav() == true) {
                 setPositiveButton(R.string.loyalty_error_dialog_contact_sav) { dialog, _ ->
                     dialog.dismiss()
@@ -245,30 +257,24 @@ class LoyaltyTosActivity : LoyaltyFlowActivity(R.layout.loyalty_tos_activity), O
         }
     }
 
-    private fun generateErrorBody(throwable: Throwable) = when {
-        throwable is UpdateAccountException && throwable.apiErrorCode == ERROR_LINKED -> {
-            Pair(
-                R.string.loyalty_validate_error_already_linked_title,
+    private fun generateErrorBody(throwable: Throwable): Pair<Int, Int> {
+        val title = when (viewModel.flowType) {
+            is LINKING, is LS_CARD_FLOW -> R.string.loyalty_error_dialog_card_linking_title
+            is CREATION -> R.string.loyalty_error_dialog_card_creation_title
+        }
+        val message = when {
+            throwable is UpdateAccountException && throwable.apiErrorCode == ERROR_LINKED ->
                 R.string.loyalty_validate_error_already_linked
-            )
-        }
-        throwable is LoyaltyException -> {
-            val title = when (viewModel.flowType) {
-                is LINKING -> R.string.loyalty_error_dialog_card_linking_title
-                is CREATION -> R.string.loyalty_error_dialog_card_creation_title
-                else -> R.string.error_ws
-            }
-            Pair(
-                title,
+
+            throwable is LoyaltyException -> {
                 throwable.toMessageRes()
-            )
-        }
-        else -> {
-            Pair(
-                R.string.loyalty_form_error_dialog_unkown_title,
+            }
+
+            else -> {
                 R.string.loyalty_error_dialog_general_error
-            )
+            }
         }
+        return Pair(title, message)
     }
 
     private fun showConflictLoyaltyDialog() {

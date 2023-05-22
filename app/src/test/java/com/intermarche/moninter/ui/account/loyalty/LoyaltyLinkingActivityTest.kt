@@ -61,7 +61,7 @@ class LoyaltyLinkingActivityTest {
     fun should_map_generic_exception() {
         Truth.assertThat(Exception().toMessage())
             .isEqualTo(
-                R.string.loyalty_form_error_dialog_verify_msg
+                R.string.loyalty_error_dialog_general_error
             )
     }
 }

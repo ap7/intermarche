@@ -72,26 +72,27 @@ fun ConfirmationTemplateCompose(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = CenterHorizontally
         ) {
+            Spacer(modifier = Modifier.height(24.dp))
             TextDisplay(
                 labelString = template.title,
                 textAlign = TextAlign.Center
             )
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(24.dp))
             template.description?.let {
                 TextContentMR(
                     labelString = it
                 )
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(24.dp))
             }
             template.annotatedDescription?.let {
                 TextContentMR(
                     labelAnnotatedString = it
                 )
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(24.dp))
             }
             template.errorSection?.let {
                 ErrorSectionCompose(it, event = event)
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(24.dp))
             }
             ItmFilledButton(
                 labelString = template.primaryButton.title,
@@ -101,10 +102,10 @@ fun ConfirmationTemplateCompose(
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 32.dp)
+                    .padding(horizontal = 24.dp)
             )
             template.secondaryButton?.let {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(8.dp))
                 SecondaryOutlinedButtonBlack(
                     label = it.title,
                     isLarge = true,
@@ -113,12 +114,12 @@ fun ConfirmationTemplateCompose(
                     },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 32.dp)
+                        .padding(horizontal = 24.dp)
                 )
             }
         }
         if (!template.indicationMessage.isNullOrBlank()) {
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(24.dp))
             TextContentSR(
                 labelString = template.indicationMessage,
                 color = ItmColors.grey600

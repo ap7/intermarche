@@ -226,15 +226,15 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                             getString(R.string.event_label_fail)
                         )
                         alertDialog = showAlertDialog {
-                            if (error is LoyaltyException) {
-                                val title = when (viewModel.flowType) {
-                                    is LINKING -> R.string.loyalty_error_dialog_card_linking_title
-                                    is LoyaltyFlowViewModel.FlowType.CREATION ->
-                                        R.string.loyalty_error_dialog_card_creation_title
+                            val title = when (viewModel.flowType) {
+                                is LINKING, is LS_CARD_FLOW ->
+                                    R.string.loyalty_error_dialog_card_linking_title
 
-                                    else -> R.string.error_ws
-                                }
-                                setTitle(title)
+                                is LoyaltyFlowViewModel.FlowType.CREATION ->
+                                    R.string.loyalty_error_dialog_card_creation_title
+                            }
+                            setTitle(title)
+                            if (error is LoyaltyException) {
                                 setMessage(error.toMessageRes())
                                 if (error.shouldRedirectToSav()) {
                                     setPositiveButton(
@@ -256,7 +256,6 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
                                     }
                                 }
                             } else {
-                                setTitle(R.string.loyalty_form_error_dialog_unkown_title)
                                 setMessage(
                                     this@LoyaltyLinkingActivity.getString(
                                         error.toMessage()
@@ -344,6 +343,6 @@ internal fun Throwable.toMessage(): Int {
     return when (this) {
         is LoyaltyException -> this.toMessageRes()
         is ServiceUnavailableException -> R.string.loyalty_error_dialog_verify_msg_unavailable
-        else -> R.string.loyalty_form_error_dialog_verify_msg
+        else -> R.string.loyalty_error_dialog_general_error
     }
 }

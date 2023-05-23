@@ -1,6 +1,5 @@
 package com.intermarche.moninter.tools.consent
 
-import com.intermarche.moninter.tools.Purposes
 import com.intermarche.moninter.ui.BaseActivity
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow

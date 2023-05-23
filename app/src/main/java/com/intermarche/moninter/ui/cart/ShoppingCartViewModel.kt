@@ -43,8 +43,8 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.tools.Purposes
 import com.intermarche.moninter.tools.consent.ConsentManager
+import com.intermarche.moninter.tools.consent.Purposes
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.cart.advertising.TensionCartViewModel
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity

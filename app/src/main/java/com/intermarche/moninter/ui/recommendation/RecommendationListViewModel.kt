@@ -23,8 +23,8 @@ import com.intermarche.moninter.domain.recommendation.RecommendationScope
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.tools.Purposes
 import com.intermarche.moninter.tools.consent.ConsentManager
+import com.intermarche.moninter.tools.consent.Purposes
 import com.intermarche.moninter.ui.productList.ErrorStateProductListViewModel
 import com.intermarche.moninter.ui.search.scanResult.BaseProductInteractionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel

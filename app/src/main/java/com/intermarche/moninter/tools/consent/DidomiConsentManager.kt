@@ -1,6 +1,6 @@
 @file:Suppress("TooGenericExceptionCaught")
 
-package com.intermarche.moninter.tools
+package com.intermarche.moninter.tools.consent
 
 import android.app.Application
 import androidx.lifecycle.DefaultLifecycleObserver
@@ -8,8 +8,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.BuildConfig
-import com.intermarche.moninter.tools.consent.ConsentManager
-import com.intermarche.moninter.tools.consent.Vendors
+import com.intermarche.moninter.tools.UserConsentEventListener
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import io.didomi.sdk.Didomi
@@ -36,7 +35,7 @@ class DidomiConsentManager(
 ) : ConsentManager,
     DefaultLifecycleObserver {
     private var isDidomiInitialized = false
-    private val _needToShowConstDialog: MutableStateFlow<Boolean> = MutableStateFlow<Boolean>(false)
+    private val _needToShowConstDialog: MutableStateFlow<Boolean> = MutableStateFlow(false)
 
     private val userConsentChanged: MutableSharedFlow<Boolean> =
         MutableSharedFlow(replay = 0, extraBufferCapacity = 1, BufferOverflow.DROP_OLDEST)
@@ -99,7 +98,7 @@ class DidomiConsentManager(
                         }
                         listenerPurposes.forEach { item ->
                             item.value.update {
-                                checkPurposes(item.key)
+                                checkPurposesDidomi(item.key)
                             }
                         }
                         _needToShowConstDialog.value = didomi.shouldConsentBeCollected()

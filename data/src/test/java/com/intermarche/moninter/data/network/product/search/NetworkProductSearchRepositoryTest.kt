@@ -24,7 +24,13 @@ class NetworkProductSearchRepositoryTest {
     fun before() {
         api = mock()
         scoreLevelsRepository = mock()
-        repository = NetworkProductSearchRepository(api, mock(), mock(), scoreLevelsRepository)
+        repository = NetworkProductSearchRepository(
+            productSearchApi = api,
+            cacheSearch = mock(),
+            cacheUsualProducts = mock(),
+            scoreLevelsRepository = scoreLevelsRepository,
+            trackingContextCollector = mock()
+        )
         data = Data()
         FeatureFlippingLocal.init(mock())
         given(scoreLevelsRepository.getScoreLevels()).willReturn(Single.just(emptyList()))

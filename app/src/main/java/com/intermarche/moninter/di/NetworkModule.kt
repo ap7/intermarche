@@ -63,6 +63,7 @@ import com.intermarche.moninter.domain.dmp.DmpRepository
 import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
+import com.intermarche.moninter.domain.tools.analytics.partner.PartnerTrackingContextCollector
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.ItmConnectTokenProvider
@@ -141,12 +142,14 @@ class NetworkModule {
         urlEnvConfig: UrlEnvConfig
     ) =
         ItmInterceptor(
-            tokenProvider,
-            ItmInterceptor.Config(BuildConfig.PLATFORM_ID, BuildConfig.HEADER_VERSION),
-            reporter,
-            onlinePreferences,
-            uniqueIdGenerator,
-            urlEnvConfig.baseAuthorizationDomain
+            tokenProvider = tokenProvider,
+            config = ItmInterceptor.Config(BuildConfig.PLATFORM_ID, BuildConfig.HEADER_VERSION),
+            reporter = reporter,
+            onlinePreferences = onlinePreferences,
+            uniqueIdGenerator = uniqueIdGenerator,
+            authorizationDomain = urlEnvConfig.baseAuthorizationDomain,
+            partnerTrackingProvider = PartnerTrackingContextCollector.defaultTrackingProvider
+
         )
 
     @Provides

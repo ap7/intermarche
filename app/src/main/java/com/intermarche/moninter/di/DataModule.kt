@@ -257,6 +257,7 @@ import com.intermarche.moninter.domain.store.storeLocator.repository.DqeSearchAd
 import com.intermarche.moninter.domain.store.storeLocator.repository.GooglePlaceSearchRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.domain.tools.analytics.partner.PartnerTrackingContextCollector
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.utils.buildGson
 import com.intermarche.moninter.domain.versioning.AppVersioningRepository
@@ -683,10 +684,11 @@ class DataModule {
         scoreLevelsRepository: ScoreLevelsRepository
     ): ProductSearchRepository {
         return NetworkProductSearchRepository(
-            productSearchApi,
-            cacheSearch,
-            cacheUsualProduct,
-            scoreLevelsRepository
+            productSearchApi = productSearchApi,
+            cacheSearch = cacheSearch,
+            cacheUsualProducts = cacheUsualProduct,
+            scoreLevelsRepository = scoreLevelsRepository,
+            trackingContextCollector = PartnerTrackingContextCollector.defaultTrackingProvider
         )
     }
 
@@ -696,7 +698,11 @@ class DataModule {
         productSearchApi: ProductSearchApi,
         itmInterceptor: ItmInterceptor
     ): ProductDetailsRepository {
-        return NetworkProductDetailsRepository(productSearchApi, itmInterceptor)
+        return NetworkProductDetailsRepository(
+            productSearchApi = productSearchApi,
+            itmInterceptor = itmInterceptor,
+            trackingContextCollector = PartnerTrackingContextCollector.defaultTrackingProvider
+        )
     }
 
     @Provides

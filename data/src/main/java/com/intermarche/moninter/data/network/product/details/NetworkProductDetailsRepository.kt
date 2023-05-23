@@ -16,12 +16,15 @@ import com.intermarche.moninter.domain.product.ScoreLevel
 import com.intermarche.moninter.domain.product.Tracking
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ProductDetailsRepository
+import com.intermarche.moninter.domain.tools.analytics.partner.OriginType
+import com.intermarche.moninter.domain.tools.analytics.partner.PartnerTrackingContextCollector
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Single
 
 class NetworkProductDetailsRepository(
     private val productSearchApi: ProductSearchApi,
     private val itmInterceptor: ItmInterceptor,
+    private val trackingContextCollector: PartnerTrackingContextCollector
 ) : ProductDetailsRepository {
 
     override fun getProductDetails(
@@ -48,6 +51,8 @@ class NetworkProductDetailsRepository(
             )
         } else {
             itmInterceptor.trackingHeader = tracking
+            trackingContextCollector.generateTrackingData(originType = OriginType.Product)
+
             productSearchApi.productDetails(
                 storeId,
                 productId,

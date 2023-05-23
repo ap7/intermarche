@@ -4,6 +4,7 @@ import androidx.annotation.Keep
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.product.Tracking
+import com.intermarche.moninter.domain.tools.analytics.partner.PartnerTrackingContextCollector
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import java.net.HttpURLConnection
@@ -19,13 +20,15 @@ import okhttp3.ResponseBody.Companion.toResponseBody
 import org.threeten.bp.ZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
+@SuppressWarnings("LongParameterList")
 class ItmInterceptor(
     private val tokenProvider: TokenProvider,
     private val config: Config,
     private val reporter: ExceptionReporter,
     private val onlinePreferences: OnlinePreferences,
     private val uniqueIdGenerator: UniqueIdGenerator,
-    private val authorizationDomain: String
+    private val authorizationDomain: String,
+    private val partnerTrackingProvider: PartnerTrackingContextCollector
 ) : Interceptor {
 
     companion object {
@@ -148,6 +151,10 @@ class ItmInterceptor(
                 accessToken?.let {
                     addHeader("Authorization", "Bearer $it")
                 }
+                partnerTrackingProvider.retrieveTrackingValues()
+                    .forEach {
+                        addHeader(it.key, it.value)
+                    }
             }.build()
 
     data class Config(val platformId: String, val appVersion: String)

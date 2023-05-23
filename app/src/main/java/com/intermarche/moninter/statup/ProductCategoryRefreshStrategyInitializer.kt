@@ -16,6 +16,6 @@ class ProductCategoryRefreshStrategyInitializer : Initializer<ProductCategoryRef
     }
 
     override fun dependencies(): MutableList<Class<out Initializer<*>>> {
-        return mutableListOf(DaggerStartup::class.java)
+        return mutableListOf(DaggerStartup::class.java, ConsentManagerInitializer::class.java)
     }
 }

@@ -14,6 +14,8 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.SearchSuggestions
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.tools.analytics.partner.OriginType
+import com.intermarche.moninter.domain.tools.analytics.partner.PartnerTrackingContextCollector
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.utils.Optional
 import io.reactivex.Completable
@@ -29,7 +31,8 @@ class NetworkProductSearchRepository(
     private val cacheSearch: Cache<ProductsSearchResponseJson>,
     private val cacheUsualProducts: Cache<Array<ProductJson>>,
     private val scoreLevelsRepository: ScoreLevelsRepository,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    private val trackingContextCollector: PartnerTrackingContextCollector
 ) : ProductSearchRepository {
     override fun getProductsByIdsNtf(
         storeId: String,
@@ -75,7 +78,14 @@ class NetworkProductSearchRepository(
                         it.toProductList(scoreLevels)
                     }
                 } else {
-                    scoreLevelsRepository
+                    if (query.pageIndex == 1) {
+                        val originType = if (query.text.isNullOrBlank()) {
+                            OriginType.ListProduct
+                        } else {
+                            OriginType.Search
+                        }
+                        trackingContextCollector.generateTrackingData(originType = originType)
+                    }
                     productSearchApi.search(storeId, queryJson).map {
                         if (withCache) {
                             cacheSearch.put(key, it)

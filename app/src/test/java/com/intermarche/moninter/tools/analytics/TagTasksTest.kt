@@ -67,7 +67,6 @@ class TagTasksTest {
         tagTasks.startupWork()
         status.onNext(StorePresent(store))
         status.onNext(StorePresent(store))
-
         // Then
         verify(tagManager, once()).sendUserActiveStore()
     }

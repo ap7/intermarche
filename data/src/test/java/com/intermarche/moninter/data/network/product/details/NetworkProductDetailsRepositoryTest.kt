@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.product.details
 
 import android.content.SharedPreferences
 import com.google.common.truth.Truth
+import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.product.ProductMarketPlaceJson
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.CATEGORISATION
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.FEATURES
@@ -12,6 +13,8 @@ import com.intermarche.moninter.data.network.product.details.NetworkProductDetai
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.PRIX
 import com.intermarche.moninter.data.network.product.search.ProductSearchApi
 import com.intermarche.moninter.domain.product.Seller
+import com.intermarche.moninter.domain.tools.analytics.partner.OriginType
+import com.intermarche.moninter.domain.tools.analytics.partner.PartnerTrackingContextCollector
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
@@ -20,11 +23,14 @@ import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import io.reactivex.Single
+import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers
 import org.mockito.Mock
+import org.mockito.Mockito.verify
+import org.mockito.Mockito.verifyNoMoreInteractions
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
@@ -35,13 +41,28 @@ class NetworkProductDetailsRepositoryTest {
 
     @Mock
     private lateinit var mockPreferences: SharedPreferences
+
+    @Mock
+    private lateinit var trackingProvider: PartnerTrackingContextCollector
+
+    @Mock
+    private lateinit var itmInterceptor: ItmInterceptor
     private lateinit var repository: NetworkProductDetailsRepository
 
     @Before
     fun setUp() {
         ItmSchedulers.initForTests()
         FeatureFlippingLocal.init(mockPreferences)
-        repository = NetworkProductDetailsRepository(api, mock())
+        repository = NetworkProductDetailsRepository(
+            productSearchApi = api,
+            itmInterceptor = mock(),
+            trackingContextCollector = trackingProvider
+        )
+    }
+
+    @After
+    fun tearDown() {
+        verifyNoMoreInteractions(trackingProvider)
     }
 
     @Test
@@ -107,6 +128,7 @@ class NetworkProductDetailsRepositoryTest {
                     it.get().informations!!.sections ==
                     detailsJson.extension!!.informations!!.sections
             }
+        verify(trackingProvider).generateTrackingData(originType = OriginType.Product)
     }
 
     @Test
@@ -151,6 +173,7 @@ class NetworkProductDetailsRepositoryTest {
                     "origin" to "France"
                 )
             }
+        verify(trackingProvider).generateTrackingData(originType = OriginType.Product)
     }
 
     @Test
@@ -197,6 +220,7 @@ class NetworkProductDetailsRepositoryTest {
             .assertValueAt(0) {
                 it.get().privateCopyTax == 1.0
             }
+        verify(trackingProvider).generateTrackingData(originType = OriginType.Product)
     }
 
     @Test
@@ -253,6 +277,7 @@ class NetworkProductDetailsRepositoryTest {
             .assertValueAt(0) {
                 it.get().privateCopyTax == 3.0
             }
+        verify(trackingProvider).generateTrackingData(originType = OriginType.Product)
     }
 
     @Test
@@ -269,6 +294,7 @@ class NetworkProductDetailsRepositoryTest {
 
         // Then
         test.assertError(RuntimeException::class.java)
+        verify(trackingProvider).generateTrackingData(originType = OriginType.Product)
     }
 
     @Test

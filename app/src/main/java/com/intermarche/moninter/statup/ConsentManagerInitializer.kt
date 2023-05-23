@@ -8,6 +8,7 @@ import androidx.startup.Initializer
 import com.adjust.sdk.Adjust
 import com.batch.android.Batch
 import com.intermarche.moninter.di.DaggerComponentInjector
+import com.intermarche.moninter.tools.analytics.partner.PepsPartnerTrackingContextCollector
 import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.consent.Vendors
 import javax.inject.Inject
@@ -24,6 +25,7 @@ class ConsentManagerInitializer : Initializer<Unit> {
             Batch.getBroadcastPermissionName(context),
             null
         )
+        PepsPartnerTrackingContextCollector(consentManager = consentManager)
     }
 
     override fun dependencies(): MutableList<Class<out Initializer<*>>> {

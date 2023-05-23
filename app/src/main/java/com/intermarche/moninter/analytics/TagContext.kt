@@ -7,9 +7,11 @@ import android.content.Context
 import android.os.Bundle
 import androidx.core.os.bundleOf
 import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.intermarche.moninter.analytics.TagContext.Companion.GALLERY_FROM_HOME
@@ -119,7 +121,8 @@ class TagContext(
     private val batchTagSender: BatchTagSender,
     private val userStoresManager: UserStoresManager,
     private val fetchDataLayerUseCase: FetchDataLayerUseCase,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    private val lifecycleOwner: LifecycleOwner = ProcessLifecycleOwner.get()
 ) : DefaultLifecycleObserver {
 
     private var isDataLayerFetchingOngoing = false
@@ -142,43 +145,44 @@ class TagContext(
     init {
         observeCategories()
         observeLoyaltyStore()
-        ProcessLifecycleOwner.get().lifecycle.addObserver(this)
-        ProcessLifecycleOwner.get().lifecycleScope.launch {
-            onlinePreferences.observeAccountId()
-                .filterNotNull()
-                .map {
-                    FirebaseCrashlytics.getInstance().setUserId(it)
-                }.flowOn(backgroundDispatcher)
-                .launchIn(ProcessLifecycleOwner.get().lifecycleScope)
-        }
+        lifecycleOwner.lifecycle.addObserver(this)
+        onlinePreferences.observeAccountId()
+            .filterNotNull()
+            .distinctUntilChanged()
+            .map {
+                FirebaseCrashlytics.getInstance().setUserId(it)
+            }.flowOn(backgroundDispatcher)
+            .launchIn(lifecycleOwner.lifecycleScope)
+        observeDataLayer()
     }
 
-    override fun onStart(owner: LifecycleOwner) {
-        super.onStart(owner)
-        ProcessLifecycleOwner.get().lifecycleScope.launch {
-            onlinePreferences.observeAccountId()
-                .combine(
-                    userStoresManager.observeStoreStatus().asFlow()
-                        .map { if (it is StorePresent) it.store else null }
-                        .filterNotNull().distinctUntilChanged()
-                ) { accountId, store ->
-                    dataLayer = null
-                    isDataLayerFetchingOngoing = true
-                    val account = onlinePreferences.getAccount()
-                    checkUserProvider(account)
-                    fetchDataLayerUseCase.execute(
-                        store,
-                        accountId,
-                        account
-                    )
-                }.flowOn(backgroundDispatcher)
-                .collectLatest {
-                    isDataLayerFetchingOngoing = false
-                    dataLayer = it
-                    updateProperties(it)
-                    updateBatchUserProperties(it)
-                    _fetchDataLayerFinished.emit(true)
-                }
+    private fun observeDataLayer() {
+        lifecycleOwner.lifecycleScope.launch {
+            lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                onlinePreferences.observeAccountId()
+                    .combine(
+                        userStoresManager.observeStoreStatus().asFlow()
+                            .map { if (it is StorePresent) it.store else null }
+                            .filterNotNull().distinctUntilChanged()
+                    ) { accountId, store ->
+                        dataLayer = null
+                        isDataLayerFetchingOngoing = true
+                        val account = onlinePreferences.getAccount()
+                        checkUserProvider(account)
+                        fetchDataLayerUseCase.execute(
+                            store,
+                            accountId,
+                            account
+                        )
+                    }.flowOn(backgroundDispatcher)
+                    .collectLatest {
+                        isDataLayerFetchingOngoing = false
+                        dataLayer = it
+                        updateProperties(it)
+                        updateBatchUserProperties(it)
+                        _fetchDataLayerFinished.emit(true)
+                    }
+            }
         }
     }
 
@@ -264,7 +268,8 @@ class TagContext(
         screensVariables[PRODUCT_CATEGORY_KEY] = product.universeId.toString().toSlugify()
         screensVariables[PRODUCT_sub_CATEGORY_KEY] = product.shelveId.toString().toSlugify()
         screensVariables[PRODUCT_sub_sub_CATEGORY_KEY] = product.familyId.toString().toSlugify()
-        screensVariables[PRODUCT_SELLER_NAME_KEY] = product.marketPlace?.seller?.name?.toSlugify()
+        screensVariables[PRODUCT_SELLER_NAME_KEY] =
+            product.marketPlace?.seller?.name?.toSlugify()
         screensVariables[PRODUCT_SELLER_RANKING_KEY] = product.marketPlace?.seller?.ratings
         screensVariables[PRODUCT_OFFER_NUMBER_KEY] = product.marketPlace?.offers?.size
         screensVariables[PRODUCT_LIST_POSITION_KEY] = position
@@ -325,7 +330,8 @@ class TagContext(
 
     fun updateNextSlot(nextTimeSlot: NextTimeSlot?) {
         screensVariables[STORE_NEXT_SLOTS_KEY] =
-            nextTimeSlot?.let { "${it.accessMode.value}:${it.timeSlot.formatSlotDateTAG()}" } ?: ""
+            nextTimeSlot?.let { "${it.accessMode.value}:${it.timeSlot.formatSlotDateTAG()}" }
+                ?: ""
     }
 
     fun updatePageCategory(category: ProductCategory) {
@@ -488,7 +494,8 @@ class TagContext(
     }
 
     fun updateBoutiquePageId(id: String?) {
-        if (id != null) screensVariables[PAGE_BOUTIQUE_ID_KEY] = id else screensVariables.remove(
+        if (id != null) screensVariables[PAGE_BOUTIQUE_ID_KEY] =
+            id else screensVariables.remove(
             PAGE_BOUTIQUE_ID_KEY
         )
     }
@@ -515,7 +522,8 @@ class TagContext(
         screensVariables[STORE_MINIMUM_ORDER_VALUES_KEY] = dataLayer.storeMinimumOrderValues
         screensVariables[STORE_POSTALCODE_KEY] = pdvZipCode
         screensVariables[STORE_ID_NTF_KEY] = dataLayer.storeIdNTF
-        screensVariables[STORE_ONLINE_PAYMENT_SERVICES_KEY] = dataLayer.storeOnlinePaymentServices
+        screensVariables[STORE_ONLINE_PAYMENT_SERVICES_KEY] =
+            dataLayer.storeOnlinePaymentServices
         userProperties[USER_LOGIN_KEY] = dataLayer.userLogin
         userProperties[USER_ID_KEY] = dataLayer.userId
         userProperties[USER_ID_WEB_KEY] = dataLayer.userIdWeb
@@ -783,7 +791,8 @@ fun Product.toBundle(
             val avoidablesCount = (scoreInnit.avoidables ?: emptyList()).distinct().count()
             if (qualificationsCount > 0) {
                 bundle.putString(
-                    PRODUCT_QUALIFICATION_INNIT, "$qualificationsCount$GA_SEPARTOR$avoidablesCount"
+                    PRODUCT_QUALIFICATION_INNIT,
+                    "$qualificationsCount$GA_SEPARTOR$avoidablesCount"
                 )
             }
         }

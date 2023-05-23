@@ -1,6 +1,8 @@
 package com.intermarche.moninter.analytics
 
 import android.os.Build
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.testing.TestLifecycleOwner
 import com.google.common.truth.Truth
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -99,6 +101,7 @@ class TagContextTest {
 
     val storeStatus: BehaviorSubject<StoreStatus> = BehaviorSubject.create()
     val accountId = MutableStateFlow<String?>(null)
+    val testLifecycle: TestLifecycleOwner = TestLifecycleOwner(Lifecycle.State.CREATED)
 
     @Before
     fun setup() {
@@ -118,7 +121,8 @@ class TagContextTest {
                 mock(),
                 userStoresManager,
                 fetchDataLayerUseCase,
-                testDispatcher
+                testDispatcher,
+                testLifecycle
             )
     }
 
@@ -141,7 +145,7 @@ class TagContextTest {
     @Test
     fun should_fetch_datalyer_when_changing_store() {
         runTest {
-            tagContext.onStart(mock())
+            testLifecycle.currentState = Lifecycle.State.RESUMED
             storeStatus.onNext(StorePresent(store))
             verify(fetchDataLayerUseCase, once()).execute(eq(store), eq(null), eq(null))
         }
@@ -151,8 +155,8 @@ class TagContextTest {
     @Test
     fun should_fetch_datalyer_when_changing_account() {
         runTest {
+            testLifecycle.currentState = Lifecycle.State.RESUMED
             given(onlinePreferences.getAccount()).willReturn(partAccount)
-            tagContext.onStart(mock())
             accountId.update {
                 "test"
             }

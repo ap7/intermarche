@@ -161,7 +161,10 @@ class OrderRecapActivity :
                     cashbackWasUsed = recapViewModel.itmReductionsUseCase.cashbackAmount != 0.0,
                     benefitCodeWasUsed = recapViewModel.itmReductionsUseCase.discountAmount != 0.0,
                     couponWasUsed = recapViewModel.itmReductionsUseCase.vouchersAmount != 0.0,
-                    paymentMethod = recapViewModel.paymentMethodUseCase.getSelectedPaymentOption()
+                    paymentMethod = recapViewModel.paymentMethodUseCase.getSelectedPaymentOption(),
+                    productIds = recapViewModel.orderRecapUseCase.getItmSellerItems().map { item ->
+                        item.product.ean13.orEmpty()
+                    }
                 )
             }
         }
@@ -225,7 +228,11 @@ class OrderRecapActivity :
                     orderRefundValue = 0.0,
                     orderPaymentOption = if (recapViewModel.paymentMethodUseCase.getSelectedPaymentOption()?.type == ONLINE) "CB" else "borne",
                     orderSlotTime = order.mkpShippingType?.totalDeliveryTime?.let {
-                        formatDeliveryDatePackages(it, true, days = resources.getString(R.string.days))
+                        formatDeliveryDatePackages(
+                            it,
+                            true,
+                            days = resources.getString(R.string.days)
+                        )
                     },
                     orderServiceType = order.mkpShippingType?.name,
                     orderProductQuantity = order.itemsCount,

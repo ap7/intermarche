@@ -287,7 +287,8 @@ class TagManager(
         cashbackWasUsed: Boolean,
         benefitCodeWasUsed: Boolean,
         couponWasUsed: Boolean,
-        paymentMethod: PaymentOption?
+        paymentMethod: PaymentOption?,
+        productIds: List<String>
     ) {
         withBatch {
             orderRecap(
@@ -297,7 +298,7 @@ class TagManager(
         }
 
         withAdjust {
-            orderRecap(totalPrice, orderId)
+            orderRecap(totalPrice, orderId, productIds)
         }
     }
 
@@ -456,12 +457,13 @@ class TagManager(
     private fun sendAdjustAddToCartEvent(
         oldQuantity: Int = 0,
         newQuantity: Int = 1,
-        isMarketPlace: Boolean
+        isMarketPlace: Boolean,
+        productId: String
     ) {
         if (newQuantity >= oldQuantity) {
             repeat(newQuantity - oldQuantity) {
                 withAdjust {
-                    if (isMarketPlace) addToMKPCart() else addToCart()
+                    if (isMarketPlace) addToMKPCart() else addToCart(productId)
                 }
             }
         }
@@ -1166,7 +1168,8 @@ class TagManager(
         sendAdjustAddToCartEvent(
             oldQuantity = oldQuantity,
             newQuantity = newQuantity,
-            isMarketPlace = product.isMarketPlace
+            isMarketPlace = product.isMarketPlace,
+            productId = product.ean13.orEmpty()
         )
         if (auctionId != null && newQuantity > 0) {
             pixieTagManager.sendAddToCart(product, auctionId, newQuantity)

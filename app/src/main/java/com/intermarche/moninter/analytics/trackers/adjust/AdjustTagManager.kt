@@ -32,6 +32,11 @@ class AdjustTagManager(
     companion object {
         const val USER_ID_KEY = "user_id"
 
+        private const val ADJUST_PARTNER_PARAM_PRODUCT_ID = "ProductID"
+        private const val ADJUST_PARTNER_PARAM_TRANSACTION_ID = "TransactionID"
+        private const val ADJUST_PARTNER_PARAM_CONVERSION_VALUE = "ConversionValue"
+        private const val ADJUST_PARTNER_PARAM_PRODUCTS_IDS = "ProductsIds"
+
         private const val ADJUST_PROSPECTUS_EVENT_DEBUG = "hpt7ke"
         private const val ADJUST_FID_CREATION_EVENT_DEBUG = "966ylg"
         private const val ADJUST_FID_LINKING_EVENT_DEBUG = "8ysnua"
@@ -111,10 +116,15 @@ class AdjustTagManager(
         override fun Pair<String, List<String>>.format(): Pair<String, List<String>> = this
     }
 
-    fun orderRecap(amount: Double, orderId: String) {
+    fun orderRecap(amount: Double, orderId: String, productIds: List<String>) {
         trackEvent(
             "Order",
-            if (isDebugMode) ADJUST_ORDER_RECAP_EVENT_DEBUG else ADJUST_ORDER_RECAP_EVENT_RELEASE
+            if (isDebugMode) ADJUST_ORDER_RECAP_EVENT_DEBUG else ADJUST_ORDER_RECAP_EVENT_RELEASE,
+            mapOf(
+                ADJUST_PARTNER_PARAM_TRANSACTION_ID to orderId,
+                ADJUST_PARTNER_PARAM_CONVERSION_VALUE to amount.toString(),
+                ADJUST_PARTNER_PARAM_PRODUCTS_IDS to productIds.joinToString(",")
+            )
         )
 
         val eventToken =
@@ -146,10 +156,11 @@ class AdjustTagManager(
         )
     }
 
-    fun addToCart() {
+    fun addToCart(productId: String) {
         trackEvent(
             "Add to cart",
-            if (isDebugMode) ADJUST_ADD_TO_CART_EVENT_DEBUG else ADJUST_ADD_TO_CART_EVENT_RELEASE
+            if (isDebugMode) ADJUST_ADD_TO_CART_EVENT_DEBUG else ADJUST_ADD_TO_CART_EVENT_RELEASE,
+            mapOf(ADJUST_PARTNER_PARAM_PRODUCT_ID to productId)
         )
     }
 
@@ -214,10 +225,31 @@ class AdjustTagManager(
         }
     }
 
-    private fun trackEvent(eventName: String, eventToken: String) {
+    private fun trackEvent(
+        eventName: String,
+        eventToken: String,
+        partnerParameters: Map<String, String>? = null
+    ) {
         ProcessLifecycleOwner.get().lifecycleScope.launch(backgroundDispatcher) {
-            tagDebug.addTag(eventName to listOf("Event Token: $eventToken"))
-            trackEvent(AdjustEvent(eventToken))
+            tagDebug.addTag(
+                eventName to listOf(
+                    "Event Token: $eventToken",
+                    "Partner Parameters : ${partnerParameters?.toString()}"
+                )
+            )
+            trackEvent(
+                AdjustEvent(eventToken).apply {
+                    partnerParameters?.let {
+                        addPartnerParameters(it)
+                    }
+                }
+            )
+        }
+    }
+
+    private fun AdjustEvent.addPartnerParameters(partnerParameters: Map<String, String>) {
+        partnerParameters.forEach { (parameterKey, parameterValue) ->
+            if (parameterValue.isNotEmpty()) addPartnerParameter(parameterKey, parameterValue)
         }
     }
 

@@ -6,7 +6,8 @@ import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 class OrderRecapUseCase(val checkoutInfosRepository: CheckoutInfosRepository) {
     val orderRecap get() = checkoutInfosRepository.checkoutData.orderRecap
 
-    fun getItmOrderId(): String? = orderRecap?.orders?.firstOrNull { it.seller.id == ITM_SELLER_ID }?.id
+    fun getItmOrderId(): String? =
+        orderRecap?.orders?.firstOrNull { it.seller.id == ITM_SELLER_ID }?.id
 
     val hasEarnedStickers: Boolean get() = orderRecap?.valuations?.collectors?.isNotEmpty() == true
 

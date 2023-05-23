@@ -345,8 +345,8 @@ class NetworkAccountServiceTest {
         mockServer.setDispatcher {
             MockResponse().setResponseCode(400).setBody(
                 "{\n" + "\t\"errors\": [{\n" +
-                    "\t\t\"code\": \"PAYLINE_NOT_CONFIGURED\",\n" +
-                    "\t\t\"message\": \"\"\n" +
+                    "\t\t\"code\": \"REFUSED\",\n" +
+                    "\t\t\"message\": \"Requested function not available\"\n" +
                     "\t}]\n" + "}"
             )
         }

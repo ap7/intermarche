@@ -42,7 +42,7 @@ class NetworkAccountService(
 ) : AccountService {
 
     companion object {
-        private const val PEL_NOT_CONFIGURED_ERROR_CODE = "PAYLINE_NOT_CONFIGURED"
+        private const val PEL_NOT_CONFIGURED_ERROR_CODE = "REFUSED"
         private const val ACCOUNT_PROFILE_NOT_FOUND_ERROR_CODE = "PROFILE_NOT_FOUND"
         private const val ACCOUNT_PROFILE_NOT_FOUND_ERROR_CODE_LEGACY = "erreur.identifiant.inconnu"
         private const val LOYALTY_RESPONSE_CODE = 207

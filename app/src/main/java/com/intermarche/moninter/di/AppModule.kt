@@ -168,6 +168,8 @@ import com.intermarche.moninter.tools.auth.AuthStateManager.Companion.AUTHSTATE_
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.consent.DidomiConsentManager
+import com.intermarche.moninter.tools.environmentswitch.KeyEnvConfig
+import com.intermarche.moninter.tools.environmentswitch.LocalEnvironmentSwitch
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.tools.log.ExceptionReporter
@@ -320,6 +322,10 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideLocale(): Locale = countryLocale
+
+    @Provides
+    fun provideKeyEnvConfig(): KeyEnvConfig =
+        LocalEnvironmentSwitch.selectedEnvironment().keyEnvConfig
 
     @Provides
     @Singleton

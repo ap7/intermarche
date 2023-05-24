@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.account.management
 
+import androidx.annotation.Keep
 import androidx.annotation.VisibleForTesting
 import com.google.gson.Gson
 import com.intermarche.moninter.data.network.ErrorJson
@@ -9,6 +10,7 @@ import com.intermarche.moninter.data.network.executeSafeApiCall
 import com.intermarche.moninter.data.network.loyalty.toException
 import com.intermarche.moninter.data.network.utils.GlobalNetworkErrorMapper
 import com.intermarche.moninter.domain.BadRequestException
+import com.intermarche.moninter.domain.CaptchaErrorException
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.PaylineNotConfiguredException
 import com.intermarche.moninter.domain.ServiceNotFoundException
@@ -46,6 +48,7 @@ class NetworkAccountService(
         private const val ACCOUNT_PROFILE_NOT_FOUND_ERROR_CODE = "PROFILE_NOT_FOUND"
         private const val ACCOUNT_PROFILE_NOT_FOUND_ERROR_CODE_LEGACY = "erreur.identifiant.inconnu"
         private const val LOYALTY_RESPONSE_CODE = 207
+        private const val RECAPTCHA_VERSION = "V3E"
     }
 
     override fun fetchAccount(accountId: String): Single<Account> {
@@ -81,9 +84,20 @@ class NetworkAccountService(
             }
     }
 
-    override suspend fun createAccount(account: AccountRequest): Result<Unit> {
+    override suspend fun createAccount(
+        account: AccountRequest,
+        captchaToken: String?
+    ): Result<Unit> {
         return runSuspendCatching {
-            accountApi.createAccount(account.toAccountCreationRequestJson())
+            accountApi.createAccount(
+                account.toAccountCreationRequestJson(),
+                captchaToken = captchaToken,
+                captchaVersion = if (FeatureFlippingConfig.isRecaptchaEnterpriseEnabled()) {
+                    RECAPTCHA_VERSION
+                } else {
+                    null
+                }
+            )
         }.mapCatching {
             if (it.isSuccessful) {
                 if (it.code() == LOYALTY_RESPONSE_CODE) {
@@ -169,7 +183,15 @@ class NetworkAccountService(
                     }
                     accountApi.validateFields(account.toJson(), captchaToken = recaptchaToken)
                 } else {
-                    accountApi.validateEmail(email = email, captchaToken = recaptchaToken)
+                    accountApi.validateEmail(
+                        email = email,
+                        captchaToken = recaptchaToken,
+                        captchaVersion = if (FeatureFlippingConfig.isRecaptchaEnterpriseEnabled()) {
+                            RECAPTCHA_VERSION
+                        } else {
+                            null
+                        }
+                    )
                 }
             }.recoverCatching {
                 throw handleAccountCreationError(it)
@@ -188,10 +210,15 @@ class NetworkAccountService(
             is BadRequestException -> {
                 try {
                     val errorJson = gson.fromJson(throwable.errorBody, ErrorJson::class.java)
-                    val exception = errorJson?.errors?.firstOrNull()?.code?.let {
-                        FieldValidationException(it)
+                    val errorCode = errorJson?.errors?.firstOrNull()?.code
+                    val exception = when {
+                        CaptchaErrorException.CaptchaErrorCodes.values()
+                            .any { it.name == errorCode } -> CaptchaErrorException()
+
+                        errorCode != null -> FieldValidationException(errorCode)
+                        else -> UnexpectedException(throwable)
                     }
-                    exception ?: UnexpectedException(throwable)
+                    exception
                 } catch (e: Exception) {
                     UnexpectedException(e)
                 }
@@ -201,6 +228,7 @@ class NetworkAccountService(
         }
     }
 
+    @Keep
     data class FieldValidationException(val code: String) : Exception()
 
     override suspend fun getPELWalletUrl(

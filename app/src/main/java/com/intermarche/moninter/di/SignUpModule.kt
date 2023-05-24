@@ -19,6 +19,7 @@ import com.intermarche.moninter.domain.loyalty.CreateLoyaltyCardUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.VerifyLoyaltyCardUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.tools.environmentswitch.KeyEnvConfig
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel
 import com.intermarche.moninter.ui.account.management.AccountCompletionViewModel
@@ -48,7 +49,8 @@ class SignUpModule {
         loyaltyCardUseCase: CreateLoyaltyCardUseCase,
         countries: List<Country>,
         genders: List<Gender>,
-        tagManager: TagManager
+        tagManager: TagManager,
+        keyEnvConfig: KeyEnvConfig
     ): SignUpViewModel {
         val form =
             FullFormModel(
@@ -63,7 +65,8 @@ class SignUpModule {
             onlinePreferences,
             createLoyaltyCardUseCase = loyaltyCardUseCase,
             cartsSyncerUseCase = cartsSyncerUseCase,
-            tagManager = tagManager
+            tagManager = tagManager,
+            captchaKey = keyEnvConfig.recaptchaEnterpriseKey
         )
     }
 

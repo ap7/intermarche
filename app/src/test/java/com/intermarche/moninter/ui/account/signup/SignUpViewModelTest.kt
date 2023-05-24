@@ -82,7 +82,8 @@ class SignUpViewModelTest {
             cartsSyncerUseCase = mock(),
             backgroundDispatcher = testDispatcher,
             createLoyaltyCardUseCase = createLoyaltyCardUseCase,
-            tagManager = mock()
+            tagManager = mock(),
+            captchaKey = ""
         )
         viewModel.form.email = email
         BDDMockito.given(
@@ -93,7 +94,7 @@ class SignUpViewModelTest {
         ).willReturn(true)
     }
 
-    val tokenRecapatcha = "test captacha"
+    private val tokenRecapatcha = "test captacha"
 
     @Test
     fun should_complete_when_no_errors() = runTest(testDispatcher) {
@@ -141,7 +142,8 @@ class SignUpViewModelTest {
         given(
             mockedAccountService.validateCredentials(
                 eq(email),
-                ArgumentMatchers.isNull(), eq(tokenRecapatcha)
+                ArgumentMatchers.isNull(),
+                eq(tokenRecapatcha)
             )
         ).willReturn(
             Result.failure(FieldValidationException(code = "erreur.compte.inactif"))
@@ -227,10 +229,10 @@ class SignUpViewModelTest {
                 isChecked = true
             )
         )
-        given(mockedAccountService.createAccount(any())).willReturn(Result.success(Unit))
+        given(mockedAccountService.createAccount(any(), any())).willReturn(Result.success(Unit))
 
         // When
-        viewModel.sendRequest()
+        viewModel.submitAccountCreation(tokenRecapatcha)
 
         // Then
         viewModel.singleEvent.test {
@@ -240,6 +242,9 @@ class SignUpViewModelTest {
             verify(mockedAccountService, once()).createAccount(
                 argThat {
                     it.isCreatingLoyaltyCard == true && it.loyaltyCardNumber == null
+                },
+                argThat {
+                    it == tokenRecapatcha
                 }
             )
         }
@@ -257,10 +262,10 @@ class SignUpViewModelTest {
                 isChecked = true
             )
         )
-        given(mockedAccountService.createAccount(any())).willReturn(Result.success(Unit))
+        given(mockedAccountService.createAccount(any(), any())).willReturn(Result.success(Unit))
 
         // When
-        viewModel.sendRequest()
+        viewModel.submitAccountCreation(tokenRecapatcha)
 
         // Then
         viewModel.singleEvent.test {
@@ -270,6 +275,9 @@ class SignUpViewModelTest {
             verify(mockedAccountService, once()).createAccount(
                 argThat {
                     it.isCreatingLoyaltyCard == null && it.loyaltyCardNumber == "cardNumber"
+                },
+                argThat {
+                    it == tokenRecapatcha
                 }
             )
         }
@@ -280,10 +288,11 @@ class SignUpViewModelTest {
         // Given
         viewModel.form.isPro = false
         viewModel.isSocialAccountCompletion = false
-        given(mockedAccountService.createAccount(any())).willReturn(Result.failure(Throwable()))
+        given(mockedAccountService.createAccount(any(), any()))
+            .willReturn(Result.failure(Throwable()))
 
         // When
-        viewModel.sendRequest()
+        viewModel.submitAccountCreation(tokenRecapatcha)
 
         // Then
         viewModel.singleEvent.test {
@@ -301,7 +310,7 @@ class SignUpViewModelTest {
         given(updateSocialAccountUseCase.execute(any())).willReturn(Result.success(Unit))
 
         // When
-        viewModel.sendRequest()
+        viewModel.onValidateFormCLick()
 
         // Then
         viewModel.singleEvent.test {
@@ -319,7 +328,7 @@ class SignUpViewModelTest {
         given(updateSocialAccountUseCase.execute(any())).willReturn(Result.failure(Throwable()))
 
         // When
-        viewModel.sendRequest()
+        viewModel.onValidateFormCLick()
 
         // Then
         viewModel.singleEvent.test {
@@ -345,7 +354,7 @@ class SignUpViewModelTest {
         given(createLoyaltyCardUseCase.createLoyaltyCard(any())).willReturn(Result.success(Unit))
 
         // When
-        viewModel.sendRequest()
+        viewModel.onValidateFormCLick()
 
         // Then
         viewModel.singleEvent.test {
@@ -377,7 +386,7 @@ class SignUpViewModelTest {
             )
 
             // When
-            viewModel.sendRequest()
+            viewModel.onValidateFormCLick()
 
             // Then
             viewModel.singleEvent.test {
@@ -407,7 +416,7 @@ class SignUpViewModelTest {
             .willReturn(Result.success(Unit))
 
         // When
-        viewModel.sendRequest()
+        viewModel.onValidateFormCLick()
 
         // Then
         viewModel.singleEvent.test {
@@ -415,7 +424,8 @@ class SignUpViewModelTest {
             val item = awaitItem()
             Assert.assertTrue(item is SignUpViewModel.SingleEvent.SocialLoginFinalisationSuccess)
             verify(createLoyaltyCardUseCase, once()).attachLoyaltyCard(
-                eq("cardNumber"), any()
+                eq("cardNumber"),
+                any()
             )
         }
     }
@@ -437,7 +447,7 @@ class SignUpViewModelTest {
             .willReturn(Result.failure(Throwable()))
 
         // When
-        viewModel.sendRequest()
+        viewModel.onValidateFormCLick()
 
         // Then
         viewModel.singleEvent.test {
@@ -445,7 +455,8 @@ class SignUpViewModelTest {
             val item = awaitItem()
             Assert.assertTrue(item is SignUpViewModel.SingleEvent.SocialLoginCardLinkingFailure)
             verify(createLoyaltyCardUseCase, once()).attachLoyaltyCard(
-                eq("cardNumber"), any()
+                eq("cardNumber"),
+                any()
             )
         }
     }

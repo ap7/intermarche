@@ -157,12 +157,6 @@
       "isEnabled": false
     },
     {
-      "id": "reCaptcha",
-      "name": "captcha création de compte",
-      "description": "",
-      "isEnabled": true
-    },
-    {
       "id": "repasser_commande",
       "name": "Repasser commande",
       "description": "gestion de l'affichage du repasser commande sur la home",
@@ -421,6 +415,12 @@
       "id": "tech_delete_activation_mail_step",
       "name": "suppression de l'étape d'activation d'email",
       "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "tech_recaptcha_enterprise",
+      "name": "reCAPTCHA enterprise",
+      "description": "si Off bascule en recaptcha V2",
       "isEnabled": false
     }
   ]

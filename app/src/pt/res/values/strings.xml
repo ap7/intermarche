@@ -3213,5 +3213,8 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="order_mkp_contact_seller_mail_length">%1d/%2d</string>
     <string name="orders_list_filter_title">T_Période</string>
     <string name="account_incomplete_title">T_Créer mon compte</string>
+
+    <!-- reCaptcha -->
+    <string name="captcha_error_message">T_reCAPTCHA a détecté une activité suspecte sur notre application.</string>
 </resources>
 

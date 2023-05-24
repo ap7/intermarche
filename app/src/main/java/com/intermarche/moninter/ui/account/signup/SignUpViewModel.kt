@@ -41,7 +41,8 @@ class SignUpViewModel(
     private val cartsSyncerUseCase: CartsSyncerUseCase,
     private val createLoyaltyCardUseCase: CreateLoyaltyCardUseCase,
     private val tagManager: TagManager,
-    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    val captchaKey: String,
+    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : FullFormViewModel(form, backgroundDispatcher),
     LoyaltyCardChoicesDelegate by LoyaltyCardChoicesDelegateImpl() {
 
@@ -119,12 +120,14 @@ class SignUpViewModel(
         }
     }
 
-    override fun sendRequest() {
+    override fun onValidateFormCLick() {
         tagSelectedLoyaltyChoice()
         if (isSocialAccountCompletion) {
             submitSocialAccountCreation()
         } else {
-            submitAccountCreation()
+            viewModelScope.launch {
+                _singleEvent.emit(SingleEvent.CheckCaptchaForAccountCreation)
+            }
         }
     }
 
@@ -156,11 +159,11 @@ class SignUpViewModel(
         }
     }
 
-    private fun submitAccountCreation() {
+    fun submitAccountCreation(captchaToken: String?) {
         isLoading.set(true)
         viewModelScope.launch(backgroundDispatcher) {
             val request = prepareRequestWithLoyalty()
-            accountService.createAccount(request)
+            accountService.createAccount(request, captchaToken)
                 .onSuccess {
                     withContext(Dispatchers.Main) {
                         isLoading.set(false)
@@ -186,9 +189,11 @@ class SignUpViewModel(
             is UiLoyaltyChoiceState.AttachCardOption -> {
                 request.copy(loyaltyCardNumber = choice.cardNumber)
             }
+
             is UiLoyaltyChoiceState.CardCreationOption -> {
                 request.copy(isCreatingLoyaltyCard = true)
             }
+
             is UiLoyaltyChoiceState.NoCardOption -> request
             else -> request
         }
@@ -200,9 +205,11 @@ class SignUpViewModel(
                 is UiLoyaltyChoiceState.AttachCardOption -> {
                     linkCardToSocialAccount(choice)
                 }
+
                 is UiLoyaltyChoiceState.CardCreationOption -> {
                     createCardForSocialAccount()
                 }
+
                 else -> {
                     isLoading.set(false)
                     _singleEvent.emit(
@@ -258,7 +265,9 @@ class SignUpViewModel(
     override fun isLoyaltySectionValid(): Boolean {
         return if (!isLoyaltySectionEnabled()) {
             true
-        } else isLoyaltyChoicesValid()
+        } else {
+            isLoyaltyChoicesValid()
+        }
     }
 
     private fun isLoyaltySectionEnabled(): Boolean =
@@ -295,5 +304,8 @@ class SignUpViewModel(
 
         @Keep
         class SocialLoginFinalisationFailure(val throwable: Throwable) : SingleEvent()
+
+        @Keep
+        object CheckCaptchaForAccountCreation : SingleEvent()
     }
 }

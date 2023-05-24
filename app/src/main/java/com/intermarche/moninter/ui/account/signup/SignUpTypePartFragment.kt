@@ -12,6 +12,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.CaptchaErrorException
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -21,11 +22,14 @@ import com.intermarche.moninter.ui.account.activation.LoyaltyErrorCase
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.account.loyalty.SimpleBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.management.socialAccount.SocialAccountCompletionActivity
+import com.intermarche.moninter.ui.account.recaptcha.RecaptchaManager
+import com.intermarche.moninter.ui.account.recaptcha.RecaptchaMangerImpl
 import com.intermarche.moninter.ui.account.signup.loyalty.LoyaltyCardChoicesCompose
 import com.intermarche.moninter.ui.account.signup.loyalty.LoyaltySingleEvent
 import com.intermarche.moninter.ui.account.signup.loyalty.UiLoyaltyChoiceState
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.shared.entities.parcelable
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.findView
@@ -37,7 +41,9 @@ import javax.inject.Inject
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
-class SignUpTypePartFragment : FullFormFragment() {
+class SignUpTypePartFragment :
+    FullFormFragment(),
+    RecaptchaManager by RecaptchaMangerImpl() {
 
     companion object {
         fun newInstance() = SignUpTypePartFragment()
@@ -81,6 +87,7 @@ class SignUpTypePartFragment : FullFormFragment() {
         collectEvents()
     }
 
+    @Suppress("LongMethod")
     private fun collectEvents() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
@@ -137,6 +144,24 @@ class SignUpTypePartFragment : FullFormFragment() {
                             } else {
                                 onAccountCreated(LoyaltyException.Type.UNKNOWN_ERROR, true)
                             }
+                        }
+
+                        SignUpViewModel.SingleEvent.CheckCaptchaForAccountCreation -> {
+                            checkCaptcha(
+                                requireActivity(),
+                                viewModel.captchaKey,
+                                RecaptchaManager.CaptchaLog.SIGNUP,
+                                { viewModel.submitAccountCreation(it) },
+                                {
+                                    requireActivity().showAlertDialog {
+                                        setTitle(R.string.error_title)
+                                        setMessage(R.string.error_tech_message)
+                                        setPositiveButton(R.string.understood) { dialog, _ ->
+                                            dialog.dismiss()
+                                        }
+                                    }
+                                }
+                            )
                         }
 
                         else -> Unit
@@ -232,11 +257,21 @@ class SignUpTypePartFragment : FullFormFragment() {
         if (isAdded) {
             tagManager.tagAccountCreationStatus(false)
         }
-        requireActivity().displaySnackbar(
-            messageString = throwable.toCommonErrorString(
-                resources,
-                true
+        when (throwable) {
+            is CaptchaErrorException -> {
+                requireActivity().showAlertDialog {
+                    setTitle(R.string.error_title)
+                    setMessage(R.string.captcha_error_message)
+                    setPositiveButton(R.string.understood) { dialog, _ -> dialog.dismiss() }
+                }
+            }
+
+            else -> requireActivity().displaySnackbar(
+                messageString = throwable.toCommonErrorString(
+                    resources,
+                    true
+                )
             )
-        )
+        }
     }
 }

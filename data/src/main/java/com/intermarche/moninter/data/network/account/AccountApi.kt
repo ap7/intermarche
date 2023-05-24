@@ -32,7 +32,8 @@ interface AccountApi {
     suspend fun validateEmail(
         @Query("email", encoded = true) email: String,
         @Query("scope") scope: String = VERIFY_EMAIL_SCOPE,
-        @Header(CAPTCHA_HEADER_KEY) captchaToken: String?
+        @Header(CAPTCHA_HEADER_KEY) captchaToken: String?,
+        @Header(CAPTCHA_HEADER_VERSION_KEY) captchaVersion: String?
     ): Response<Unit>
 
     @POST("gestiondecompte/v2/moncompte/validation")
@@ -42,7 +43,11 @@ interface AccountApi {
     ): Response<Unit>
 
     @POST("registration/v2/users")
-    suspend fun createAccount(@Body request: AccountCreationRequestJson): Response<ErrorJson>
+    suspend fun createAccount(
+        @Body request: AccountCreationRequestJson,
+        @Header(CAPTCHA_HEADER_KEY) captchaToken: String?,
+        @Header(CAPTCHA_HEADER_VERSION_KEY) captchaVersion: String?
+    ): Response<ErrorJson>
 
     @GET("profile/v1/profiles/{accountId}")
     fun getAccount(@Path("accountId") accountId: String): Single<NewAccountJson>
@@ -133,4 +138,5 @@ interface AccountApi {
 }
 
 const val CAPTCHA_HEADER_KEY = "X-ITM-CAPTCHA"
+const val CAPTCHA_HEADER_VERSION_KEY = "X-Recaptcha-Version"
 const val VERIFY_EMAIL_SCOPE = "IDENTITY_CREATION"

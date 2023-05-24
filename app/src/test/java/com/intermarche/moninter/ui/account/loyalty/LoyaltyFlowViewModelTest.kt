@@ -288,7 +288,7 @@ class LoyaltyFlowViewModelTest {
     @Test
     fun should_create_card_with_account() = runTest(testDispatcher) {
         // Given
-        given(mockedAccountService.createAccount(any()))
+        given(mockedAccountService.createAccount(any(), any()))
             .willReturn(Result.success(Unit))
         viewModel.flowType = LoyaltyFlowViewModel.FlowType.CREATION(true)
 
@@ -301,7 +301,8 @@ class LoyaltyFlowViewModelTest {
             verify(mockedAccountService).createAccount(
                 argThat {
                     it.isCreatingLoyaltyCard == true
-                }
+                },
+                any()
             )
             val res = awaitItem()
             Truth.assertThat(res).isInstanceOf(SingleEvent.CreateAccountWithCardSuccess::class.java)

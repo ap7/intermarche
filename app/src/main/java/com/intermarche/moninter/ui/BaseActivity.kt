@@ -41,7 +41,6 @@ import androidx.lifecycle.Lifecycle.State.STARTED
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.localbroadcastmanager.content.LocalBroadcastManager
-import com.google.android.gms.safetynet.SafetyNet
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
@@ -122,7 +121,7 @@ import timber.log.Timber
 @Suppress("LargeClass", "TooManyFunctions")
 abstract class BaseActivity(
     private val layoutId: Int = 0,
-    private val needReWording: Boolean = true,
+    private val needReWording: Boolean = true
 ) : BuildTypeActivity() {
     @Inject
     lateinit var appVersionManager: AppVersionManager
@@ -322,6 +321,7 @@ abstract class BaseActivity(
                                 )
                             )
                         }
+
                         GlobalIncidentSeverity.WARNING -> {
                             dismissGlobalIncidentDialogs()
                             dialogIncident = showAlertDialog {
@@ -338,6 +338,7 @@ abstract class BaseActivity(
                                 }
                             }
                         }
+
                         null -> {
                             dismissGlobalIncidentDialogs()
                         }
@@ -360,7 +361,6 @@ abstract class BaseActivity(
         if (FeatureFlippingConfig.isDidomiEnabled()) {
             lifecycleScope.launch {
                 repeatOnLifecycle(RESUMED) {
-
                     consentManager.needToShowConstDialog().collect {
                         Timber.e("should show didomi $it")
                         val didomi = Didomi.getInstance()
@@ -392,6 +392,7 @@ abstract class BaseActivity(
             is ActionOnAddToCart.PushUserToConnect -> displaySnackbar(
                 string.alert_to_connect_add_to_cart
             )
+
             is ActionOnAddToCart.PushUserToCompleteAccount -> {
                 tagManager.tagScreenAccountCompletionFlowLauncherPopup()
                 dialog = showAlertDialog {
@@ -440,8 +441,10 @@ abstract class BaseActivity(
         tagManager.sendAlertTag(TagManager.ALERT_CARD_CANCELED)
         Handler(Looper.getMainLooper()).post {
             if (!isFinishing) {
-                if (dialogLoyaltyCanceled == null) dialogLoyaltyCanceled =
-                    createDialogLoyaltyCanceled()
+                if (dialogLoyaltyCanceled == null) {
+                    dialogLoyaltyCanceled =
+                        createDialogLoyaltyCanceled()
+                }
                 dialogLoyaltyCanceled?.show()
             }
         }
@@ -886,7 +889,6 @@ abstract class BaseActivity(
     }
 
     fun showTitle(isEnabled: Boolean) {
-
         supportActionBar?.setDisplayShowTitleEnabled(isEnabled)
     }
 
@@ -908,10 +910,12 @@ abstract class BaseActivity(
                         dialog.dismiss()
                         finishAffinity()
                     }
+
                     CANCEL -> setNeutralButton(button.label) { dialog, _ ->
                         dialog.dismiss()
                         nextStepAction?.invoke()
                     }
+
                     LINK -> setPositiveButton(button.label) { _, _ ->
                         startActivity(
                             Intent(Intent.ACTION_VIEW).apply {
@@ -987,12 +991,14 @@ abstract class BaseActivity(
             RESULT_OK -> {
                 tagManager.sendSignInSuccess()
             }
+
             RESULT_CANCELED -> {
                 displaySnackbar(
                     messageRes = R.string.signin_email_error_dialog_unknown_msg,
                     duration = Snackbar.LENGTH_LONG
                 )
             }
+
             else -> Unit
         }
     }
@@ -1002,7 +1008,9 @@ abstract class BaseActivity(
             signOutLauncher.launch(
                 OfflineScreenActivity.createIntent(this, intent)
             )
-        } else goTo(AuthenticationActivity.createIntent(this, intent))
+        } else {
+            goTo(AuthenticationActivity.createIntent(this, intent))
+        }
     }
 
     fun displayUnsynchronizedCartDialog(onDismiss: (() -> Unit)) {
@@ -1049,22 +1057,6 @@ abstract class BaseActivity(
             view = View(this)
         }
         imm?.hideSoftInputFromWindow(view.windowToken, 0)
-    }
-
-    fun checkRecpatcha(actionAfterRecpatcha: (token: String?) -> Unit) {
-        if (FeatureFlippingConfig.isRecaptchaEnabled()) {
-            SafetyNet.getClient(this).verifyWithRecaptcha(BuildConfig.SAFETYNET_KEY)
-                .addOnSuccessListener(this) { response ->
-                    // Indicates communication with reCAPTCHA service was
-                    // successful.
-                    val userResponseToken = response.tokenResult
-                    actionAfterRecpatcha(userResponseToken)
-                }
-                .addOnFailureListener(this) { e ->
-                    Timber.e(e.toString())
-                    actionAfterRecpatcha(null)
-                }
-        } else actionAfterRecpatcha(null)
     }
 }
 

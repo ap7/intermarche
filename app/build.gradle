@@ -385,8 +385,10 @@ dependencies {
     implementation "com.google.accompanist:accompanist-pager:$accompanist_version"
     implementation "com.google.accompanist:accompanist-pager-indicators:$accompanist_version"
     implementation "com.google.accompanist:accompanist-swiperefresh:$accompanist_version"
-
+    //recaptcha v2
     implementation "com.google.android.gms:play-services-safetynet:$safetynet_version"
+    //recaptcha enterprise
+    implementation "com.google.android.recaptcha:recaptcha:$recaptcha_version"
 
     implementation 'com.xandr.pixie:pixie-sdk:[1,2)'
     implementation "com.google.android.gms:play-services-ads-identifier:$play_services_ads_identifier_version"

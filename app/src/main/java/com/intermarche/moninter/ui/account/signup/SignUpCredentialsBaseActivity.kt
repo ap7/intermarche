@@ -21,6 +21,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.TextInputLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SignupEmailActivityBinding
+import com.intermarche.moninter.domain.CaptchaErrorException
 import com.intermarche.moninter.domain.account.EmailAlreadyUsedWithSocialAccountException
 import com.intermarche.moninter.domain.account.EmailDomainNotAcceptedException
 import com.intermarche.moninter.domain.account.InvalidEmailException
@@ -31,6 +32,8 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.PagerViewBaseActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationManager
+import com.intermarche.moninter.ui.account.recaptcha.RecaptchaManager
+import com.intermarche.moninter.ui.account.recaptcha.RecaptchaMangerImpl
 import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsScreenCompose
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.shared.views.form.Field.EmailField
@@ -60,7 +63,8 @@ import kotlinx.coroutines.launch
 abstract class SignUpCredentialsBaseActivity :
     PagerViewBaseActivity(R.layout.signup_email_activity),
     SignInDialog.Callbacks,
-    RequestNewActivationMailServiceDelegate by RequestNewActivationMailServiceDelegateImpl() {
+    RequestNewActivationMailServiceDelegate by RequestNewActivationMailServiceDelegateImpl(),
+    RecaptchaManager by RecaptchaMangerImpl() {
     override var id: Int? = null
     override var screenNamesList: List<String>? =
         listOf(SignUpCredentialsBaseActivity::class.java.simpleName)
@@ -265,10 +269,24 @@ abstract class SignUpCredentialsBaseActivity :
             handleError(StoreNotSelectedException())
         } else if (formValidator.validateForm()) {
             bindings.signupEmailLayout.clearFocus()
-            checkRecpatcha {
-                progressButton.startAnimation()
-                viewModel.validateCredentials(it)
-            }
+            checkCaptcha(
+                this,
+                viewModel.captchaKey,
+                RecaptchaManager.CaptchaLog.VERIFY_EMAIL,
+                {
+                    progressButton.startAnimation()
+                    viewModel.validateCredentials(it)
+                },
+                {
+                    showAlertDialog {
+                        setTitle(R.string.error_title)
+                        setMessage(R.string.error_tech_message)
+                        setPositiveButton(R.string.understood) { dialog, _ ->
+                            dialog.dismiss()
+                        }
+                    }
+                }
+            )
         }
     }
 
@@ -297,6 +315,7 @@ abstract class SignUpCredentialsBaseActivity :
                 }
                 if (isFirstStartup) tagManager.sendExistingSignUpCredentialsViewTag()
             }
+
             is InvalidEmailException -> {
                 alertDialog = showAlertDialog {
                     setTitle(R.string.signup_error_invalid_email_title)
@@ -304,9 +323,11 @@ abstract class SignUpCredentialsBaseActivity :
                     setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
                 }
             }
+
             is EmailDomainNotAcceptedException -> {
                 emailInputLayout.error = getString(R.string.signup_email_domain_not_accepted)
             }
+
             is EmailAlreadyUsedWithSocialAccountException -> {
                 alertDialog = showAlertDialog {
                     setTitle(
@@ -323,6 +344,7 @@ abstract class SignUpCredentialsBaseActivity :
                     }
                 }
             }
+
             is InactiveAccountException -> {
                 alertDialog = showAlertDialog {
                     setTitle(R.string.signup_email_error_dialog_inactive_account_title)
@@ -336,6 +358,7 @@ abstract class SignUpCredentialsBaseActivity :
                     setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
                 }
             }
+
             is StoreNotSelectedException -> {
                 alertDialog = showAlertDialog {
                     setTitle(R.string.signup_store_selected_not_found)
@@ -343,6 +366,15 @@ abstract class SignUpCredentialsBaseActivity :
                     setPositiveButton(R.string.ok) { dialog, _ -> dialog.dismiss() }
                 }
             }
+
+            is CaptchaErrorException -> {
+                alertDialog = showAlertDialog {
+                    setTitle(R.string.error_title)
+                    setMessage(R.string.captcha_error_message)
+                    setPositiveButton(R.string.understood) { dialog, _ -> dialog.dismiss() }
+                }
+            }
+
             else -> {
                 alertDialog = showAlertDialog {
                     setTitle(R.string.signup_email_error_dialog_unkown_title)
@@ -360,6 +392,7 @@ abstract class SignUpCredentialsBaseActivity :
                     progressButton.revertAnimation()
                     handleError(it.throwable)
                 }
+
                 SignUpViewModel.SingleEvent.EmailValidationSuccess -> {
                     progressButton.revertAnimation()
                     tagManager.apply {
@@ -371,12 +404,14 @@ abstract class SignUpCredentialsBaseActivity :
                     }
                     onValidationCallback()
                 }
+
                 is SignUpViewModel.SingleEvent.ShowResendActivationMailError,
                 SignUpViewModel.SingleEvent.ShowResendActivationMailSuccess -> {
                     handleNewActivationMailResponseEvent(this, it) {
                         viewModel.requestNewActivationLink()
                     }
                 }
+
                 else -> Unit
             }
         }

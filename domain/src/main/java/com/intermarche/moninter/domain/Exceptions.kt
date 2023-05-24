@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain
 
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 
 open class NetworkBaseException : Exception {
@@ -107,3 +108,12 @@ class DataFormatException : Exception {
 }
 
 class TechnicalException : Exception()
+
+@Keep
+class CaptchaErrorException : Exception() {
+
+    @Keep
+    enum class CaptchaErrorCodes {
+        TIMEOUT_OR_DUPLICATE_CAPTCHA, INVALID_CAPTCHA, CAPTCHA_VALIDATION_ERROR, MISSING_CAPTCHA
+    }
+}

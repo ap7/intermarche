@@ -4,6 +4,7 @@ import androidx.annotation.UiThread
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import com.google.android.recaptcha.RecaptchaException
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService
@@ -58,7 +59,9 @@ abstract class FullFormViewModel(
     ) {
         listener?.onMissingMandatoryInfoError()
         false
-    } else true
+    } else {
+        true
+    }
 
     abstract fun isLoyaltySectionValid(): Boolean
 
@@ -66,7 +69,7 @@ abstract class FullFormViewModel(
         if (!isFormValid()) {
             return
         }
-        sendRequest()
+        onValidateFormCLick()
     }
 
     val liveLinkClick = MutableLiveData<String>()
@@ -75,7 +78,7 @@ abstract class FullFormViewModel(
         liveLinkClick.value = getStringI18N(R.string.optin_account_creation_form_partners_link)
     }
 
-    abstract fun sendRequest()
+    abstract fun onValidateFormCLick()
 
     protected fun prepareAccountRequest() = AccountRequestBuilder.createAccountRequest {
         loyaltyCardNumber = form.loyaltyCardNumber
@@ -133,22 +136,28 @@ abstract class FullFormViewModel(
                     EMAIL_ALREADY_USED_ERROR_CODE -> {
                         EmailAlreadyExistException()
                     }
+
                     InvalidEmailException.ERROR_CODE -> {
                         InvalidEmailException()
                     }
+
                     EmailAlreadyUsedWithSocialAccountException.ERROR_CODE -> {
                         EmailAlreadyUsedWithSocialAccountException()
                     }
+
                     NOT_ACTIVE_ACCOUNT_ERROR_CODE, USER_NOT_ACTIVATED_ERROR_CODE -> {
                         InactiveAccountException()
                     }
+
                     EmailDomainNotAcceptedException.ERROR_CODE -> {
                         EmailDomainNotAcceptedException()
                     }
+
                     else -> UnexpectedAccountException()
                 }
             }
-            is LoyaltyException -> throwable
+
+            is LoyaltyException, is RecaptchaException -> throwable
             else -> UnexpectedAccountException()
         }
     }

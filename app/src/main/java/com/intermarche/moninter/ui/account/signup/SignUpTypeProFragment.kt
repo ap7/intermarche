@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.account.signup
 
 import android.app.Activity
 import android.content.Context
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -16,12 +15,15 @@ import com.google.android.gms.common.api.GoogleApiClient.OnConnectionFailedListe
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SignupIdentityFormProFragmentBinding
+import com.intermarche.moninter.domain.CaptchaErrorException
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.ui.BasePlacesFragment
 import com.intermarche.moninter.ui.OnAddressResolved
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.management.socialAccount.SocialAccountCompletionActivity
+import com.intermarche.moninter.ui.account.recaptcha.RecaptchaManager
+import com.intermarche.moninter.ui.account.recaptcha.RecaptchaMangerImpl
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.goTo
@@ -37,11 +39,11 @@ class SignUpTypeProFragment :
     FullFormViewModel.Listener,
     OnConnectionFailedListener,
     OnAddressResolved,
-    RequestNewActivationMailServiceDelegate by RequestNewActivationMailServiceDelegateImpl() {
+    RequestNewActivationMailServiceDelegate by RequestNewActivationMailServiceDelegateImpl(),
+    RecaptchaManager by RecaptchaMangerImpl() {
 
     companion object {
         fun newInstance() = SignUpTypeProFragment()
-        const val SHOW_PRO_ACTIVITY_EXTRA = 1249
         const val SHOW_EMAIL_ACTIVATION_PRO = 1350
     }
 
@@ -103,6 +105,7 @@ class SignUpTypeProFragment :
         }
     }
 
+    @Suppress("LongMethod")
     private fun collectEvents() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
@@ -127,12 +130,15 @@ class SignUpTypeProFragment :
                         is SignUpViewModel.SingleEvent.AccountCreationFailure -> {
                             onAccountCreationError(it.throwable)
                         }
+
                         SignUpViewModel.SingleEvent.AccountCreationSuccess -> {
                             onAccountCreated()
                         }
+
                         is SignUpViewModel.SingleEvent.SocialLoginFinalisationFailure -> {
                             onAccountCreationError(it.throwable)
                         }
+
                         SignUpViewModel.SingleEvent.SocialLoginFinalisationSuccess -> {
                             if (isAdded) {
                                 tagManager.tagAccountCreationStatus(true)
@@ -146,6 +152,25 @@ class SignUpTypeProFragment :
                             requireActivity().injector.releaseSignUpComponent()
                             requireActivity().finish()
                         }
+
+                        SignUpViewModel.SingleEvent.CheckCaptchaForAccountCreation -> {
+                            checkCaptcha(
+                                requireActivity(),
+                                viewModel.captchaKey,
+                                RecaptchaManager.CaptchaLog.SIGNUP,
+                                { viewModel.submitAccountCreation(it) },
+                                {
+                                    requireActivity().showAlertDialog {
+                                        setTitle(R.string.error_title)
+                                        setMessage(R.string.error_tech_message)
+                                        setPositiveButton(R.string.understood) { dialog, _ ->
+                                            dialog.dismiss()
+                                        }
+                                    }
+                                }
+                            )
+                        }
+
                         else -> Unit
                     }
                 }
@@ -183,6 +208,15 @@ class SignUpTypeProFragment :
                     setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
                 }
             }
+
+            is CaptchaErrorException -> {
+                requireActivity().showAlertDialog {
+                    setTitle(R.string.error_title)
+                    setMessage(R.string.captcha_error_message)
+                    setPositiveButton(R.string.understood) { dialog, _ -> dialog.dismiss() }
+                }
+            }
+
             is InactiveAccountException -> {
                 alertDialog = activity?.showAlertDialog {
                     setTitle(R.string.signup_email_error_dialog_inactive_account_title)
@@ -196,6 +230,7 @@ class SignUpTypeProFragment :
                     setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
                 }
             }
+
             else -> {
                 alertDialog = activity?.showAlertDialog {
                     setTitle(R.string.signup_email_error_dialog_unkown_title)
@@ -220,12 +255,6 @@ class SignUpTypeProFragment :
         super.updateFromViewModelWithPrimaryAddress(secondAddress)
         viewModel.form.address = secondAddress
         viewModel.form.addressValidator.validate(secondAddress, true)
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == SHOW_PRO_ACTIVITY_EXTRA)
-            requireActivity().finish()
     }
 
     override fun onResume() {

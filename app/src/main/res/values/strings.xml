@@ -3251,5 +3251,8 @@ en cours</string>
     <string name="poc_loyalty_channel">posto</string>
     <string name="deffred_loyalty_balance">Disponível %s de %s a %s</string>
     <string name="pending_loyalty_balance">Disponível %s desde %s</string>
+
+    <!-- reCaptcha -->
+    <string name="captcha_error_message">reCAPTCHA a détecté une activité suspecte sur notre application.</string>
 </resources>
 

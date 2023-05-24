@@ -57,7 +57,7 @@ class AccountCompletionViewModel(
         return true
     }
 
-    override fun sendRequest() {
+    override fun onValidateFormCLick() {
         isLoading.set(true)
         viewModelScope.launch(backgroundDispatcher) {
             val request = prepareAccountRequest()

@@ -4,10 +4,10 @@ import androidx.annotation.UiThread
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import com.google.android.recaptcha.RecaptchaException
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.data.network.account.management.NetworkAccountService
+import com.intermarche.moninter.domain.CaptchaErrorException
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountRequestBuilder
 import com.intermarche.moninter.domain.account.EmailAlreadyUsedWithSocialAccountException
@@ -157,7 +157,7 @@ abstract class FullFormViewModel(
                 }
             }
 
-            is LoyaltyException, is RecaptchaException -> throwable
+            is LoyaltyException, is CaptchaErrorException -> throwable
             else -> UnexpectedAccountException()
         }
     }

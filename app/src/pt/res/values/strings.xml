@@ -2162,8 +2162,9 @@
     <string name="confirmation_screen_creation_success_with_activation_title">T_Plus qu’une étape :\nactivez votre compte.</string>
     <string name="confirmation_screen_creation_success_with_activation_body">T_Vous allez recevoir un e-mail à l’adresse %s avec un lien d’activation.\nCe lien, valable 7 jours, vous permettra de valider la création de votre compte Intermarché.</string>
     <string name="confirmation_screen_without_activation_title_with_error">T_Votre compte a bien été créé.</string>
-    <string name="confirmation_screen_without_activation_title">T_Félicitations, votre compte a bien été créé !</string>    <string name="confirmation_screen_creation_success_without_activation_body">T_Connectez-vous à votre compte pour faire vos courses, découvrir les promotions et bien plus encore.</string>
+    <string name="confirmation_screen_without_activation_title">T_Félicitations, votre compte a bien été créé !</string>
     <string name="confirmation_screen_cookies_text">T_Pourquoi confirmer la création de votre compte ? Pour des raisons de sécurité, votre compte ne peut être activé sans action de votre part. Cela nous permet de nous assurer que vous êtes bien le ou la propriétaire de l’adresse e-mail mentionnée.</string>
+    <string name="confirmation_screen_creation_success_with_FAQ">T_Voici l’e-mail associé à votre compte :\n%s\nEn cas d’erreur de saisie, consultez la FAQ.</string>
     <string name="email_error_rety">Tentar novamente</string>
     <string name="choose_email_client">T_Continuer avec</string>
     <string name="dissmis">Mais tarde</string>

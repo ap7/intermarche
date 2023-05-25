@@ -269,15 +269,16 @@ abstract class SignUpCredentialsBaseActivity :
             handleError(StoreNotSelectedException())
         } else if (formValidator.validateForm()) {
             bindings.signupEmailLayout.clearFocus()
+            progressButton.startAnimation()
             checkCaptcha(
                 this,
                 viewModel.captchaKey,
                 RecaptchaManager.CaptchaLog.VERIFY_EMAIL,
                 {
-                    progressButton.startAnimation()
                     viewModel.validateCredentials(it)
                 },
                 {
+                    progressButton.revertAnimation()
                     showAlertDialog {
                         setTitle(R.string.error_title)
                         setMessage(R.string.error_tech_message)

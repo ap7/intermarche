@@ -78,15 +78,31 @@ fun ConfirmationTemplateCompose(
                 textAlign = TextAlign.Center
             )
             Spacer(modifier = Modifier.height(24.dp))
-            template.description?.let {
+            template.descriptionSection?.message?.let {
                 TextContentMR(
-                    labelString = it
+                    labelString = it,
+                    modifier = Modifier.clickable(
+                        enabled = template.descriptionSection.interaction != null,
+                        onClick = {
+                            template.descriptionSection.interaction?.let {
+                                event(it)
+                            }
+                        }
+                    )
                 )
                 Spacer(modifier = Modifier.height(24.dp))
             }
-            template.annotatedDescription?.let {
+            template.descriptionSection?.annotatedMessage?.let {
                 TextContentMR(
-                    labelAnnotatedString = it
+                    labelAnnotatedString = it,
+                    modifier = Modifier.clickable(
+                        enabled = template.descriptionSection.interaction != null,
+                        onClick = {
+                            template.descriptionSection.interaction?.let {
+                                event(it)
+                            }
+                        }
+                    )
                 )
                 Spacer(modifier = Modifier.height(24.dp))
             }

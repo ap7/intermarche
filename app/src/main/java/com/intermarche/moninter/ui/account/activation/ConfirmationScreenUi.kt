@@ -12,8 +12,7 @@ data class ConfirmationScreenUi(
 @Keep
 data class UiTemplate(
     val title: String,
-    val description: String? = null,
-    val annotatedDescription: AnnotatedString? = null,
+    val descriptionSection: DescriptionSection? = null,
     val errorSection: ErrorSection? = null,
     val primaryButton: UiButton,
     val secondaryButton: UiButton? = null,
@@ -29,6 +28,13 @@ data class UiButton(
 @Keep
 data class ErrorSection(
     val title: String,
+    val message: String? = null,
+    val annotatedMessage: AnnotatedString? = null,
+    val interaction: UiConfirmationScreenInteraction? = null
+)
+
+@Keep
+data class DescriptionSection(
     val message: String? = null,
     val annotatedMessage: AnnotatedString? = null,
     val interaction: UiConfirmationScreenInteraction? = null
@@ -56,4 +62,7 @@ sealed class UiConfirmationScreenInteraction {
 
     @Keep
     object GoShop : UiConfirmationScreenInteraction()
+
+    @Keep
+    object GoFAQ : UiConfirmationScreenInteraction()
 }

@@ -29,6 +29,7 @@ import com.intermarche.moninter.ui.account.activation.Step.AccountAlreadyActivat
 import com.intermarche.moninter.ui.account.activation.Step.FirstStep
 import com.intermarche.moninter.ui.account.activation.Step.OtherErrorCase
 import com.intermarche.moninter.ui.account.activation.Step.SecondStep
+import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
@@ -37,6 +38,7 @@ import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.ui.splash.view.SignInDialog
+import com.intermarche.moninter.utils.android.generateTextWithLink
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -94,7 +96,9 @@ class EmailActivationActivity :
             is AccountAlreadyActivatedErrorCase -> {
                 val uiTemplate = UiTemplate(
                     title = getString(string.email_activation_header_account_already_activated),
-                    description = getString(string.email_activation_body_already_activated),
+                    descriptionSection = DescriptionSection(
+                        message = getString(string.email_activation_body_already_activated)
+                    ),
                     primaryButton = UiButton(
                         title = getString(string.confirmation_screen_signup),
                         interaction = UiConfirmationScreenInteraction.Login
@@ -111,7 +115,9 @@ class EmailActivationActivity :
             is OtherErrorCase -> {
                 val uiTemplate = UiTemplate(
                     title = getString(string.email_activation_error_header),
-                    description = getString(string.email_activation_error_body),
+                    descriptionSection = DescriptionSection(
+                        message = getString(string.email_activation_error_body)
+                    ),
                     primaryButton = UiButton(
                         title = getString(string.retry),
                         interaction = UiConfirmationScreenInteraction.RetryActivation
@@ -174,6 +180,10 @@ class EmailActivationActivity :
                         UiConfirmationScreenInteraction.GoShop -> {
                             goTo(ProductUniversesActivity.createIntent(this))
                             finish()
+                        }
+
+                        UiConfirmationScreenInteraction.GoFAQ -> {
+                            goTo(AccountFAQActivity.createIntent(this))
                         }
                     }
                 }
@@ -249,9 +259,7 @@ class EmailActivationActivity :
         val errorTitle = getString(
             if (errorCase is LoyaltyErrorCase.CardLinking) {
                 string.confirmation_screen_card_linking_error_title
-            } else {
-                string.confirmation_screen_card_creation_error_title
-            }
+            } else string.confirmation_screen_card_creation_error_title
         )
         var errorInteraction: UiConfirmationScreenInteraction? = null
         var errorDescription: String? = null
@@ -259,24 +267,27 @@ class EmailActivationActivity :
         when (errorCase.errorCode) {
             LoyaltyException.Type.CARD_RESILATED -> {
                 errorInteraction = UiConfirmationScreenInteraction.GoToSav
-                errorAnnotatedDescription = generateTextWithErrorLink(
-                    getString(string.confirmation_screen_card_resiliated_description),
+                errorAnnotatedDescription = getString(
+                    string.confirmation_screen_card_resiliated_description
+                ).generateTextWithLink(
                     getString(string.confirmation_screen_sav_link)
                 )
             }
 
             LoyaltyException.Type.BAD_MATCHING -> {
                 errorInteraction = UiConfirmationScreenInteraction.GoToSav
-                errorAnnotatedDescription = generateTextWithErrorLink(
-                    getString(string.confirmation_screen_invalid_user_info_description),
+                errorAnnotatedDescription = getString(
+                    string.confirmation_screen_invalid_user_info_description
+                ).generateTextWithLink(
                     getString(string.confirmation_screen_sav_link)
                 )
             }
 
             LoyaltyException.Type.CARD_INVALID -> {
                 errorInteraction = UiConfirmationScreenInteraction.GoToSav
-                errorAnnotatedDescription = generateTextWithErrorLink(
-                    getString(string.confirmation_screen_invalid_card_number_description),
+                errorAnnotatedDescription = getString(
+                    string.confirmation_screen_invalid_card_number_description
+                ).generateTextWithLink(
                     getString(string.confirmation_screen_sav_link)
                 )
             }
@@ -310,23 +321,12 @@ class EmailActivationActivity :
         )
     }
 
-    private fun generateTextWithErrorLink(text: String, link: String) = buildAnnotatedString {
-        append(text)
-        addStyle(
-            SpanStyle(
-                color = ItmColors.primary,
-                fontFamily = opensansFont,
-                fontWeight = FontWeight.Bold
-            ),
-            start = text.indexOf(link),
-            end = text.indexOf(link) + link.length
-        )
-    }
-
     private fun setSuccessScreen() {
         val uiTemplate = UiTemplate(
             title = getString(string.email_activation_header_sucess),
-            description = getString(string.email_activation_body_sucess),
+            descriptionSection = DescriptionSection(
+                message = getString(string.email_activation_body_sucess)
+            ),
             primaryButton = UiButton(
                 title = getString(string.confirmation_screen_signup),
                 interaction = UiConfirmationScreenInteraction.Login
@@ -368,13 +368,16 @@ class EmailActivationActivity :
                             string.confirmation_screen_without_activation_title
                         }
                     ),
-                    description = if (errorSection != null) {
-                        null
-                    } else {
-                        getString(
-                            string.confirmation_screen_creation_success_without_activation_body
-                        )
-                    },
+                    descriptionSection = DescriptionSection(
+                        annotatedMessage = getString(
+                            string.confirmation_screen_creation_success_with_FAQ,
+                            viewModel.email
+                        ).generateTextWithLink(
+                            link = viewModel.email ?: "",
+                            color = ItmColors.shadeBlack90
+                        ),
+                        interaction = UiConfirmationScreenInteraction.GoFAQ
+                    ),
                     primaryButton = UiButton(
                         title = getString(string.confirmation_screen_signup),
                         interaction = UiConfirmationScreenInteraction.Login
@@ -391,22 +394,24 @@ class EmailActivationActivity :
                 UiTemplate(
                     title =
                     getString(string.confirmation_screen_creation_success_with_activation_title),
-                    annotatedDescription = buildAnnotatedString {
-                        val email = viewModel.email ?: ""
-                        val text = getString(
-                            string.confirmation_screen_creation_success_with_activation_body,
-                            email
-                        )
-                        append(text)
-                        addStyle(
-                            SpanStyle(
-                                fontFamily = opensansFont,
-                                fontWeight = FontWeight.Bold
-                            ),
-                            start = text.indexOf(email),
-                            end = text.indexOf(email) + email.length
-                        )
-                    },
+                    descriptionSection = DescriptionSection(
+                        annotatedMessage = buildAnnotatedString {
+                            val email = viewModel.email ?: ""
+                            val text = getString(
+                                string.confirmation_screen_creation_success_with_activation_body,
+                                email
+                            )
+                            append(text)
+                            addStyle(
+                                SpanStyle(
+                                    fontFamily = opensansFont,
+                                    fontWeight = FontWeight.Bold
+                                ),
+                                start = text.indexOf(email),
+                                end = text.indexOf(email) + email.length
+                            )
+                        }
+                    ),
                     primaryButton = UiButton(
                         title = getString(string.common_continue),
                         interaction = UiConfirmationScreenInteraction.OpenEmailInbox

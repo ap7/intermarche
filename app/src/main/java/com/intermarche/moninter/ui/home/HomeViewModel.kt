@@ -256,7 +256,13 @@ class HomeViewModel(
 
     val isFrFlavor = isFRFlavor()
 
-    val gasPricesViewModel = HomeGasPricesViewModel(gasStationUseCase, getDynamicUiUseCase)
+    val gasPricesViewModel by lazy {
+        if (FeatureFlippingConfig.isGasStationHomeEnabled()) {
+            HomeGasPricesViewModel(gasStationUseCase, getDynamicUiUseCase)
+        } else {
+            null
+        }
+    }
 
     fun showAllConsumerProducts() {
         viewModelScope.launch {
@@ -319,8 +325,8 @@ class HomeViewModel(
                 homePromoShopsViewModel,
                 homeGalleries
             )
-            if (FeatureFlippingConfig.isGasStationEnabled()) {
-                localViewItems.add(gasPricesViewModel)
+            gasPricesViewModel?.let {
+                localViewItems.add(it)
             }
             localViewItems.sortedBy { it.key.position }
 
@@ -338,7 +344,7 @@ class HomeViewModel(
     @Suppress("LongMethod")
     override fun onResume(owner: LifecycleOwner) {
         super.onResume(owner)
-        gasPricesViewModel.onResume()
+        gasPricesViewModel?.refresh()
         uiLifeCycleDisposable += observeStore().switchMap { storeStatus ->
             Observable.just(storeStatus).concatWith(nextSlotRetry.map { storeStatus })
         }
@@ -508,11 +514,15 @@ class HomeViewModel(
                 orderInfo = lastOrder.value,
                 loyaltyState = Triple(
                     loyaltyState,
-                    if (isFRFlavor()) formatVisitsInfos(
-                        loyaltyState?.infos,
-                        numberVisitToBonus,
-                        LocalDate.now().monthValue - 1
-                    ) else null,
+                    if (isFRFlavor()) {
+                        formatVisitsInfos(
+                            loyaltyState?.infos,
+                            numberVisitToBonus,
+                            LocalDate.now().monthValue - 1
+                        )
+                    } else {
+                        null
+                    },
                     if (isFRFlavor()) null else loyaltyPortugalUiState
                 )
             )
@@ -606,6 +616,7 @@ class HomeViewModel(
                                 NO_LOYALTY
                             )
                         )
+
                         else -> account.get().toLoyaltyIdentifiers().let {
                             loyaltyRepository.getLoyaltyInfos(
                                 loyaltyIdentifiers = it!!,
@@ -659,6 +670,7 @@ class HomeViewModel(
                         } else {
                             Observable.just(emptyList())
                         }
+
                     else -> Observable.just(emptyList())
                 }
             }
@@ -670,6 +682,7 @@ class HomeViewModel(
             !isUserLoggedIn -> {
                 R.string.welcome_home_screen
             }
+
             else -> {
                 val currentHourIn24Format = calendar.get(Calendar.HOUR_OF_DAY)
                 if (currentHourIn24Format in 3..18) {
@@ -731,11 +744,13 @@ class HomeViewModel(
                             goToUrl.value = Pair(uri, it.eventName)
                         })
                     }
+
                     TEMPLATE_HOME_ROW.BANNER.value -> {
                         HomeRemoteBannerViewModel(it, onCtaClicked = { uri ->
                             goToUrl.value = Pair(uri, null)
                         })
                     }
+
                     else -> null
                 }
             }
@@ -807,7 +822,7 @@ class HomeViewModel(
                 if (animations.isEmpty()) {
                     viewModelItems.removeAll { it is HomeShopAnimationsViewModel }
                 } else {
-                    val index = if (FeatureFlippingConfig.isGasStationEnabled()) {
+                    val index = if (FeatureFlippingConfig.isGasStationHomeEnabled()) {
                         viewModelItems.size - 1
                     } else {
                         viewModelItems.size
@@ -905,6 +920,7 @@ class HomeViewModel(
                                 viewModelItems.add(it)
                             }
                         }
+
                         FROM_GRAVITY_REMOTE.FROM_TOP.key -> {
                             if (index < currentSize) {
                                 viewModelItems.add(index = index, it)

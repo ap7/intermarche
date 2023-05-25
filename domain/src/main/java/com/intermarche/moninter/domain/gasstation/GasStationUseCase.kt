@@ -6,7 +6,6 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.containsGasStationServices
 import com.intermarche.moninter.domain.store.hasGasStation24
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 
 class GasStationUseCase(
     private val gasStationRepository: GasStationRepository,
@@ -15,8 +14,7 @@ class GasStationUseCase(
 ) {
 
     fun isPresent(store: Store): Boolean {
-        return FeatureFlippingConfig.isGasStationEnabled() &&
-            store.containsGasStationServices()
+        return store.containsGasStationServices()
     }
 
     /**
@@ -50,8 +48,10 @@ class GasStationUseCase(
 
     fun getPersonalizedOrder(): List<GasPrice.Type> {
         val order = localPreferences.getGasPricesOrder()
-        return if (order.isNotEmpty()) order else GasPrice.Type.values().toList()
-            .filter { it != GasPrice.Type.UNKNOWN }
+        return order.ifEmpty {
+            GasPrice.Type.values().toList()
+                .filter { it != GasPrice.Type.UNKNOWN }
+        }
     }
 
     fun savePersonalizedOrder(order: List<GasPrice.Type>) {

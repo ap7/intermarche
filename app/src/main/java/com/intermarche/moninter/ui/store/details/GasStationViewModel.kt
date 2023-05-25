@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
@@ -84,7 +85,9 @@ class GasStationViewModel(
     // Lifecycle
 
     init {
-        if (gasStationUseCase.isPresent(store)) {
+        if (
+            gasStationUseCase.isPresent(store) && FeatureFlippingConfig.isGasStationStoreEnabled()
+        ) {
             isShown.set(true)
             isOpen247.set(gasStationUseCase.getHours(store))
             refreshGasPrices()

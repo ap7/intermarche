@@ -163,7 +163,7 @@ class HomeGasPricesViewModelTest {
             gasStationUseCase, getDynamicUiUseCase,
             backgroundDispatcher = backgroundDisptacher
         )
-        viewModel.onResume()
+        viewModel.refresh()
 
         // Then
         assertTrue(viewModel.isShown.get())
@@ -192,7 +192,7 @@ class HomeGasPricesViewModelTest {
             backgroundDispatcher = backgroundDisptacher
         )
 
-        viewModel.onResume()
+        viewModel.refresh()
 
         // Then
         assertFalse(viewModel.isShown.get())
@@ -216,7 +216,7 @@ class HomeGasPricesViewModelTest {
             backgroundDispatcher = backgroundDisptacher
         )
 
-        viewModel.onResume()
+        viewModel.refresh()
 
         // Then
         assertTrue(viewModel.isOpen247.get())

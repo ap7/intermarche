@@ -16,9 +16,7 @@ import com.intermarche.moninter.domain.store.Store.Service
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
-import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import java.util.Date
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -57,36 +55,7 @@ class GasStationUseCaseTest {
     fun setup() {
         ItmSchedulers.initForTests()
         FeatureFlippingLocal.init(sharedPreferences)
-        given(
-            sharedPreferences.getBoolean(
-                eq(FeatureFlippingConfig.getGasStationId()),
-                any()
-            )
-        ).willReturn(true)
-
         useCase = GasStationUseCase(gasStationRepository, storeLocalRepository, localPreferences)
-    }
-
-    @Test
-    fun should_have_absent_flag_when_ff_off() {
-        // Given
-        given(
-            sharedPreferences.getBoolean(
-                eq(FeatureFlippingConfig.getGasStationId()),
-                any()
-            )
-        ).willReturn(false)
-        val store = Data.store.copy(
-            services = listOf(
-                Service("ess", ""),
-                Service("ess24", "")
-            )
-        )
-        // When
-        val res = useCase.isPresent(store)
-
-        // Then
-        assertFalse(res)
     }
 
     @Test
@@ -193,7 +162,8 @@ class GasStationUseCaseTest {
         assertEquals(
             res,
             GasPricesForStation(
-                date, listOf(GasPrice(SP95, "SP95", 1.2, date))
+                date,
+                listOf(GasPrice(SP95, "SP95", 1.2, date))
             )
         )
         verify(gasStationRepository).getPrices(eq(storeId))

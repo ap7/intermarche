@@ -57,7 +57,7 @@ class GasStationViewModelTest {
 
         given(
             sharedPreferences.getBoolean(
-                eq(FeatureFlippingConfig.getGasStationId()),
+                eq(FeatureFlippingConfig.getGasStationStoreId()),
                 any()
             )
         ).willReturn(true)
@@ -167,7 +167,6 @@ class GasStationViewModelTest {
 
     @Test
     fun should_display_last_update_date() = runTest(backgroundDisptacher) {
-
         // Given
         given(gasStationUseCase.isPresent(any())).willReturn(true)
         given(gasStationUseCase.getHours(any())).willReturn(false)

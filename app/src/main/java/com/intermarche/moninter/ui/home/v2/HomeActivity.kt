@@ -636,7 +636,7 @@ class HomeActivity :
 
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
         // if the viewId is not null, "click" event outside of this view will call onTouchOutside
-        viewModel.gasPricesViewModel.touchOutsideViewId?.let { viewId ->
+        viewModel.gasPricesViewModel?.touchOutsideViewId?.let { viewId ->
 
             // Prevent global actions, that could be triggered through the view.
             bindings.swipeRefreshHome.isEnabled = false
@@ -646,7 +646,7 @@ class HomeActivity :
             if (!viewRect.contains(ev.rawX.toInt(), ev.rawY.toInt())) {
                 if (ev.action == MotionEvent.ACTION_UP) {
                     // User finalise a touch action, outside of the view -->
-                    viewModel.gasPricesViewModel.onTouchOutside(ev)
+                    viewModel.gasPricesViewModel?.onTouchOutside(ev)
                 }
                 return true
             }

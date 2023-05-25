@@ -78,20 +78,23 @@ class HomeGasPricesViewModel(
         return LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false)
     }
 
-    val dragNDropHelper = ItemTouchHelper(object : ItemTouchHelper.SimpleCallback(
-        ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT, 0
-    ) {
+    val dragNDropHelper = ItemTouchHelper(
+        object : ItemTouchHelper.SimpleCallback(
+            ItemTouchHelper.LEFT or ItemTouchHelper.RIGHT,
+            0
+        ) {
             override fun onMove(
                 recyclerView: RecyclerView,
                 viewHolder: ViewHolder,
                 target: ViewHolder
             ): Boolean {
-                onSwipeItem(viewHolder.adapterPosition, target.adapterPosition)
+                onSwipeItem(viewHolder.absoluteAdapterPosition, target.absoluteAdapterPosition)
                 return true
             }
 
             override fun onSwiped(viewHolder: ViewHolder, direction: Int) {}
-        })
+        }
+    )
 
     fun onClickEditOrder(view: View) {
         val context = view.context
@@ -167,7 +170,11 @@ class HomeGasPricesViewModel(
     }
 
     private fun quitEditMode() {
-        gasStationUseCase.savePersonalizedOrder(gasPrices.mapNotNull { (it as? GasItemViewModel)?.type })
+        gasStationUseCase.savePersonalizedOrder(
+            gasPrices.mapNotNull {
+                (it as? GasItemViewModel)?.type
+            }
+        )
         refreshGasPrices()
     }
 
@@ -192,7 +199,7 @@ class HomeGasPricesViewModel(
             }, {})
     }
 
-    fun onResume() {
+    fun refresh() {
         refreshGasPrices()
     }
 

@@ -73,12 +73,6 @@
       "isEnabled": false
     },
     {
-      "id": "gas_station",
-      "name": "Gas station",
-      "description": "",
-      "isEnabled": false
-    },
-    {
       "id": "filter_ui_v2",
       "name": "filtres v2",
       "description": "",
@@ -427,6 +421,18 @@
       "id": "consumer_promotion_product",
       "name": "Nouveau bloc Promo & Promo Produits habituels",
       "description": "affiché le nouveau design contenant le bloc promo et bloc FID",
+      "isEnabled": false
+    },
+    {
+      "id": "gas_station_home",
+      "name": "Carburants home Page",
+      "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "gas_station_store",
+      "name": "Carburants fiche magasin",
+      "description": "",
       "isEnabled": false
     }
   ]

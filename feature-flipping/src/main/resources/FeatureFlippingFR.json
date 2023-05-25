@@ -73,12 +73,6 @@
       "isEnabled": false
     },
     {
-      "id": "gas_station",
-      "name": "Gas station",
-      "description": "",
-      "isEnabled": false
-    },
-    {
       "id": "filter_ui_v2",
       "name": "filtres v2",
       "description": "",
@@ -421,6 +415,18 @@
       "id": "tech_recaptcha_enterprise",
       "name": "reCAPTCHA enterprise",
       "description": "si Off bascule en recaptcha V2",
+      "isEnabled": false
+    },
+    {
+      "id": "gas_station_home",
+      "name": "Carburants home Page",
+      "description": "",
+      "isEnabled": false
+    },
+    {
+      "id": "gas_station_store",
+      "name": "Carburants fiche magasin",
+      "description": "",
       "isEnabled": false
     }
   ,

@@ -6,10 +6,11 @@ import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TICKETS_LIST
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.account.tickets.StoreTicket
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
+import com.intermarche.moninter.tools.isFrFlavor
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
@@ -67,29 +68,42 @@ class OrdersHistoryActivity :
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        findViewById<ComposeView>(R.id.generic_compose_view).setContent {
-            MonInterTheme {
-                OrdersHistoryComposeScreen(
-                    viewModelItm,
-                    viewModelMkp,
-                    viewModelTickets,
-                    ordersAction
-                )
+        if (isFrFlavor()) {
+            findViewById<ComposeView>(R.id.generic_compose_view).setContent {
+                MonInterTheme {
+                    OrdersHistoryComposeScreen(
+                        viewModelItm,
+                        viewModelMkp,
+                        viewModelTickets,
+                        ordersAction
+                    )
+                }
             }
+            viewModelItm.getItmOrders()
+            viewModelMkp.getMkpOrders()
+            viewModelTickets.getTickets()
+            viewModelItm.updateStartingPage(
+                valueOf(intent.getStringExtra(REDIRECTION_PAGE), OrdersRedirectionType.NONE)
+            )
+        } else {
+            findViewById<ComposeView>(R.id.generic_compose_view).setContent {
+                MonInterTheme {
+                    ItmOrdersHistoryOnlyScreen(
+                        viewModelItm,
+                        ordersAction
+                    )
+                }
+            }
+            viewModelItm.getItmOrders()
         }
-        viewModelItm.getItmOrders()
-        viewModelMkp.getMkpOrders()
-        viewModelTickets.getTickets()
+
         viewModelTickets.trackingScreen.observe(this) {
             if (it != -1) {
                 tagContext.updateTicketsStatus(it.toString())
-                tagManager.tagScreenView(SCREEN_TICKETS_LIST)
+                tagManager.tagScreenView(TagManager.SCREEN_TICKETS_LIST)
             }
         }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        viewModelItm.updateStartingPage(
-            valueOf(intent.getStringExtra(REDIRECTION_PAGE), OrdersRedirectionType.NONE)
-        )
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

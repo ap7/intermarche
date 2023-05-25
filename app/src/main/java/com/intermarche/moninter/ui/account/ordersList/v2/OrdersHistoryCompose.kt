@@ -58,7 +58,9 @@ fun OrdersHistoryComposeScreen(
             },
             // Mandatory +1 zIndex to draw the TabRow above the PullRefreshIndicator
             // otherwise the indicator is always visible
-            modifier = Modifier.fillMaxWidth().zIndex(1f)
+            modifier = Modifier
+                .fillMaxWidth()
+                .zIndex(1f)
         ) {
             pages.forEachIndexed { index, title ->
                 ItmTab(
@@ -80,6 +82,7 @@ fun OrdersHistoryComposeScreen(
                 0 -> {
                     OrdersHistoryItm(itmUiState, listener)
                 }
+
                 1 -> {
                     if (itmUiState.ticketEnabled) {
                         TicketsHistory(ticketsUiState, listener)
@@ -87,6 +90,7 @@ fun OrdersHistoryComposeScreen(
                         OrdersMkpHistory(mkpUiState, listener)
                     }
                 }
+
                 2 -> {
                     OrdersMkpHistory(mkpUiState, listener)
                 }
@@ -100,4 +104,13 @@ fun OrdersHistoryComposeScreen(
             }
         }
     }
+}
+
+@Composable
+fun ItmOrdersHistoryOnlyScreen(
+    itmViewModel: OrdersHistoryViewModel,
+    listener: (action: OrdersHistoryActions) -> Unit
+) {
+    val itmUiState = itmViewModel.ordersHistory.collectAsState().value
+    OrdersHistoryItm(itmUiState, listener)
 }

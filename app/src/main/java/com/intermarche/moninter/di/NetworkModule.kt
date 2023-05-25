@@ -54,6 +54,7 @@ import com.intermarche.moninter.data.network.versioning.AppVersioningApi
 import com.intermarche.moninter.data.network.versionstatus.VersionStatusApi
 import com.intermarche.moninter.data.payment.PaymentApi
 import com.intermarche.moninter.data.product.endcap.EndCapApi
+import com.intermarche.moninter.data.product.promotionbloc.ConsumerPromotionProductApi
 import com.intermarche.moninter.data.remotedatabase.RemoteDataBaseContract
 import com.intermarche.moninter.data.retailmedia.XanderApi
 import com.intermarche.moninter.data.retailmedia.XanderCookieJar
@@ -758,5 +759,12 @@ class NetworkModule {
         @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): EndCapApi {
         return retrofit.create(EndCapApi::class.java)
+    }
+
+    @Provides
+    fun provideConsumerPromotionProductApi(
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+    ): ConsumerPromotionProductApi {
+        return retrofit.create(ConsumerPromotionProductApi::class.java)
     }
 }

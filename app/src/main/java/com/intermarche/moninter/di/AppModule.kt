@@ -95,6 +95,7 @@ import com.intermarche.moninter.domain.favourite.memo.UserMemoCrudUseCase
 import com.intermarche.moninter.domain.games.GamesUseCase
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.domain.home.TGTGRepository
+import com.intermarche.moninter.domain.home.promotionbloc.ConsumerPromotionProductUseCase
 import com.intermarche.moninter.domain.incidents.IncidentsUseCase
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
 import com.intermarche.moninter.domain.loyalty.CreateLoyaltyCardUseCase
@@ -1687,6 +1688,7 @@ class AppModule(private val application: Application) {
         tagManager: TagManager,
         retailMediaUseCase: RetailMediaUseCase,
         quantityUpdateUseCase: QuantityUpdateUseCase,
+        consumerPromotionProductUseCase: ConsumerPromotionProductUseCase,
         abTest: ABTest,
         consentManager: ConsentManager
     ): HomeViewModel {
@@ -1719,6 +1721,7 @@ class AppModule(private val application: Application) {
             tagManager = tagManager,
             retailMediaUseCase = retailMediaUseCase,
             quantityUpdateUseCase = quantityUpdateUseCase,
+            consumerPromotionProductUseCase = consumerPromotionProductUseCase,
             abTest = abTest,
             consentManager = consentManager
         )

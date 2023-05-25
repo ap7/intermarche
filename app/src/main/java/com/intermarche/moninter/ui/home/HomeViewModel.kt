@@ -29,6 +29,7 @@ import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.domain.home.TGTGLink
 import com.intermarche.moninter.domain.home.TGTGRepository
+import com.intermarche.moninter.domain.home.promotionbloc.ConsumerPromotionProductUseCase
 import com.intermarche.moninter.domain.incidents.Incident
 import com.intermarche.moninter.domain.incidents.IncidentsType.PEL
 import com.intermarche.moninter.domain.incidents.IncidentsUseCase
@@ -120,6 +121,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -170,6 +172,7 @@ class HomeViewModel(
     val tagManager: TagManager,
     val retailMediaUseCase: RetailMediaUseCase,
     quantityUpdateUseCase: QuantityUpdateUseCase,
+    private val consumerPromotionProductUseCase: ConsumerPromotionProductUseCase,
     private val abTest: ABTest,
     private val consentManager: ConsentManager,
     val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
@@ -186,6 +189,21 @@ class HomeViewModel(
     val disposables = CompositeDisposable()
     private val homeShopsDisposables = CompositeDisposable()
     private val remoteEditoDisposables = CompositeDisposable()
+
+    private val _consumerPromotionProductBottomSheetState = MutableSharedFlow<Boolean>(
+        replay = 1,
+        extraBufferCapacity = 1,
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
+    ).apply {
+        tryEmit(false)
+    }
+    val consumerPromotionProductBottomSheetState: SharedFlow<Boolean> = _consumerPromotionProductBottomSheetState
+
+    private val _currentPromotionProducts: MutableStateFlow<List<Product>> =
+        MutableStateFlow(emptyList())
+    val currentPromotionProducts: StateFlow<List<Product>> = _currentPromotionProducts
+
+    private var consumerPromotionProductJob: Job? = null
 
     private val uiLifeCycleDisposable = CompositeDisposable()
     private val homeShopAnimationDisposable = CompositeDisposable()
@@ -239,6 +257,12 @@ class HomeViewModel(
     val isFrFlavor = isFRFlavor()
 
     val gasPricesViewModel = HomeGasPricesViewModel(gasStationUseCase, getDynamicUiUseCase)
+
+    fun showAllConsumerProducts() {
+        viewModelScope.launch {
+            _consumerPromotionProductBottomSheetState.emit(true)
+        }
+    }
 
     override fun onCreate(owner: LifecycleOwner) {
         super.onCreate(owner)
@@ -340,6 +364,7 @@ class HomeViewModel(
                         numberVisitToBonus = numberVisitToBonus,
                         loyaltyPortugalUiState = null
                     )
+                    checkLastOrder(lastOrder)
                 }, {
                     Timber.e(it.toString())
                     CrashlyticsExceptionReporter.reportNotFatalException(
@@ -494,8 +519,62 @@ class HomeViewModel(
         }
     }
 
+    private fun fetchConsumerPromotionProducts() {
+        consumerPromotionProductJob?.cancel()
+        consumerPromotionProductJob = viewModelScope.launch(backgroundDispatcher) {
+            consumerPromotionProductUseCase.getConsumerPromotionProducts()
+                .onSuccess { result ->
+                    val productNumber = result.product.size
+                    _currentPromotionProducts.update { result.product }
+                    val uiState = if (productNumber > 0) {
+                        ConsumerPromotionProductUiDataState(
+                            hasPromotions = true,
+                            highLightText = androidResources.getString(
+                                R.string.home_high_light_message_connected_user,
+                                productNumber
+                            ),
+                            secondaryText = androidResources.getString(
+                                R.string.home_secondary_message_connected_user
+                            )
+                        )
+                    } else { generateDefaultConsumerPromotionProductUiDataState() }
+                    _state.update {
+                        it.copy(consumerPromotionProductUiDataState = uiState)
+                    }
+                }.onFailure {
+                    _state.update {
+                        it.copy(
+                            consumerPromotionProductUiDataState =
+                            generateDefaultConsumerPromotionProductUiDataState()
+                        )
+                    }
+                }
+        }
+    }
+
+    private fun checkLastOrder(lastOrder: Optional<UiLastOrder>) {
+        viewModelScope.launch(backgroundDispatcher) {
+            if (lastOrder.isPresent) {
+                fetchConsumerPromotionProducts()
+            } else {
+                _state.update {
+                    it.copy(
+                        consumerPromotionProductUiDataState =
+                        generateDefaultConsumerPromotionProductUiDataState()
+                    )
+                }
+            }
+        }
+    }
+
+    private fun generateDefaultConsumerPromotionProductUiDataState() =
+        ConsumerPromotionProductUiDataState(
+            highLightText = androidResources.getString(R.string.home_high_light_message_disconnected_user),
+            secondaryText = androidResources.getString(R.string.home_secondary_message_disconnected_user)
+        )
+
     private fun refreshStoreData(storeStatus: StoreStatus) {
-        viewModelScope.launch(Dispatchers.IO) {
+        viewModelScope.launch(backgroundDispatcher) {
             val store = storeStatus.toStore()
             val nextTimeSlots = storeNextTimeSlotInteractor.getNextTimeSlots(store?.id)
             _state.update { oldState ->
@@ -932,6 +1011,28 @@ class HomeViewModel(
     fun retryFetchHomeShopProductList() {
         _homePromotionSliderState.value.selectedHomeShopId?.let {
             fetchHomeShopProductList(it)
+        }
+    }
+
+    fun tagEcommerceConsumerPromotionProductSelection(product: Product) {
+        viewModelScope.launch(backgroundDispatcher) {
+            val index = currentPromotionProducts.value.indexOfFirst {
+                val key = it.itemId ?: it.idProduit
+                key == (product.itemId ?: product.idProduit)
+            }.takeUnless { it == -1 } ?: 0
+            tagManager.tagEcommerceConsumerPromotionProductSelection(product, index)
+        }
+    }
+
+    fun tagEcommerceConsumerPromotionProductImpression(
+        products: List<CellProductModel>,
+        shoppingCart: ShoppingCart
+    ) {
+        viewModelScope.launch(backgroundDispatcher) {
+            tagManager.tagEcommerceConsumerPromotionProductImpression(
+                products = products.map { it.product },
+                shoppingCart = shoppingCart
+            )
         }
     }
 

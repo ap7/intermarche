@@ -601,6 +601,8 @@
     <string name="home_social_account_creation_success">Votre compte a bien été créé</string>
     <string name="home_no_loyalty_desc_bold">Profitez tout de suite des avantages fidélité en créant</string>
     <string name="home_no_loyalty_desc_regular">ou renseignant une carte.</string>
+    <string name="home_no_loyalty_desc_bold_new_bloc">Profitez des avantages fidélité</string>
+    <string name="home_no_loyalty_desc_regular_new_bloc">en activant la carte gratuite</string>
     <string name="home_deeplink_title">Accueil</string>
     <string name="home_gas_prices_title">Prix des carburants</string>
     <string name="home_gas_prices_open_247">24h/24 - 7j/7</string>
@@ -2458,6 +2460,13 @@ en cours</string>
     <!--home order status popup-->
     <string name="home_check_order_popup_title">Erreur technique</string>
     <string name="home_check_order_popup_message">Une erreur s\'est produite, nous vous prions de nous excuser. Nous vous invitons à vérifier que votre commande a bien été enregistrée.</string>
+
+    <!--home promotion products bloc -->
+    <string name="home_high_light_message_connected_user">%s Promotions</string>
+    <string name="home_secondary_message_connected_user">sur vos produits déja achetés</string>
+    <string name="home_high_light_message_disconnected_user">Découvrir nos\npromotions</string>
+    <string name="home_secondary_message_disconnected_user">sur une larges sélection de produits</string>
+    <string name="home_bottom_sheet_title_button">Tous mes produits habituels</string>
 
     <!--Choose between shopping lists-->
     <string name="add_product_to_shopping_list_text">Ajouter ce produit à une liste</string>

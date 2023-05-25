@@ -97,6 +97,8 @@ import com.intermarche.moninter.domain.games.GamesRepository
 import com.intermarche.moninter.domain.games.GamesUseCase
 import com.intermarche.moninter.domain.gasstation.GasStationRepository
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
+import com.intermarche.moninter.domain.home.promotionbloc.ConsumerPromotionProductRepository
+import com.intermarche.moninter.domain.home.promotionbloc.ConsumerPromotionProductUseCase
 import com.intermarche.moninter.domain.incidents.IncidentsRepository
 import com.intermarche.moninter.domain.incidents.IncidentsUseCase
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
@@ -1172,5 +1174,14 @@ class DomainModule {
         repo: EndCapRepository
     ): EndCapUseCase {
         return EndCapUseCase(repo)
+    }
+
+    @Provides
+    fun provideConsumerPromotionProductUseCase(
+        repo: ConsumerPromotionProductRepository,
+        userProfile: UserProfile,
+        userSession: UserSession
+    ): ConsumerPromotionProductUseCase {
+        return ConsumerPromotionProductUseCase(repo, userProfile, userSession)
     }
 }

@@ -147,6 +147,8 @@ import com.intermarche.moninter.data.payment.PaymentApi
 import com.intermarche.moninter.data.payment.PaymentRepositoryImpl
 import com.intermarche.moninter.data.product.endcap.EndCapApi
 import com.intermarche.moninter.data.product.endcap.EndCapRepositoryImpl
+import com.intermarche.moninter.data.product.promotionbloc.ConsumerPromotionProductApi
+import com.intermarche.moninter.data.product.promotionbloc.ConsumerPromotionProductRepositoryImpl
 import com.intermarche.moninter.data.remoteActions.RemoteActionsRepositoryImp
 import com.intermarche.moninter.data.remotedatabase.RemoteDataBaseContract
 import com.intermarche.moninter.data.retailmedia.RetailMediaRepositoryImp
@@ -199,6 +201,7 @@ import com.intermarche.moninter.domain.games.GamesRepository
 import com.intermarche.moninter.domain.gasstation.GasPricesForStation
 import com.intermarche.moninter.domain.gasstation.GasStationRepository
 import com.intermarche.moninter.domain.home.TGTGRepository
+import com.intermarche.moninter.domain.home.promotionbloc.ConsumerPromotionProductRepository
 import com.intermarche.moninter.domain.incidents.IncidentsRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
@@ -1474,5 +1477,17 @@ class DataModule {
         scoreLevelsRepository: ScoreLevelsRepository
     ): EndCapRepository {
         return EndCapRepositoryImpl(api = api, scoreLevelsRepository)
+    }
+
+    @Provides
+    @Singleton
+    fun provideConsumerPromotionProductRepository(
+        api: ConsumerPromotionProductApi,
+        scoreLevelsRepository: ScoreLevelsRepository
+    ): ConsumerPromotionProductRepository {
+        return ConsumerPromotionProductRepositoryImpl(
+            api = api,
+            scoreLevelsRepository = scoreLevelsRepository
+        )
     }
 }

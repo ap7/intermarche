@@ -109,7 +109,6 @@
                             bind:model="@{model.homeTgTgViewModel}"
                             tools:visibility="visible" />
 
-
                         <include
                             layout="@layout/alcohol_law_layout"
                             android:layout_width="match_parent"
@@ -124,8 +123,6 @@
 
             </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
         </androidx.coordinatorlayout.widget.CoordinatorLayout>
-
-
     </RelativeLayout>
 
 

@@ -7,24 +7,32 @@ import android.net.Uri
 import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
+import androidx.activity.viewModels
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.res.stringResource
 import androidx.core.app.ActivityCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.Observer
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.batch.android.Batch
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CONSUMER_PROMOTION_PRODUCT
+import com.intermarche.moninter.analytics.TagManager.ConsumerPromotionType
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
 import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACT_CHANGE_STORE_EVENT
 import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACT_SHOW_TIME_SLOT_EVENT
 import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.data.tag.BatchTagSender.Companion.BATCH_ECOM_ATTRIBUTE_NAME
 import com.intermarche.moninter.databinding.HomeActivityBinding
+import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
@@ -47,16 +55,21 @@ import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegateI
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
+import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.home.HomeViewModel
+import com.intermarche.moninter.ui.home.v3.homepromotion.ConsumerPromotionProductBottomSheetContent
 import com.intermarche.moninter.ui.home.v3.homepromotion.HomePromotionSliderComposable
 import com.intermarche.moninter.ui.home.view.StoreAndLastOrderCompose
 import com.intermarche.moninter.ui.order.itm.OrderDetailActivity
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FLAGSHIP
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
+import com.intermarche.moninter.ui.product.families.endcaps.RoundModalBottomSheetCompose
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.prospectus.prosprectusList.ProspectusListActivity
+import com.intermarche.moninter.ui.recommendation.RecommendationActivity
+import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
@@ -66,6 +79,9 @@ import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.details.StoreDetailsActivityResultContract
 import com.intermarche.moninter.ui.store.details.StoreDetailsLauncherParams
 import com.intermarche.moninter.ui.store.handleStoreStatus
+import com.intermarche.moninter.ui.store.shop.defaultList.ProductDefaultListViewModel
+import com.intermarche.moninter.ui.store.shop.defaultList.ProductListData
+import com.intermarche.moninter.ui.store.shop.view.PromoShopActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
@@ -75,6 +91,7 @@ import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.inflate
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.launchSignInFragment
@@ -93,9 +110,9 @@ import timber.log.Timber
 @Suppress("TooManyFunctions")
 class HomeActivity :
     NavigableShoppingCartToolbarActivity(
-        R.layout.home_activity,
-        Type.HOME,
-        true
+        layoutId = R.layout.home_activity,
+        type = Type.HOME,
+        isRootActivity = true
     ),
     QuantityPickerDialog.OnDialogInteractionListener,
     ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback,
@@ -155,6 +172,9 @@ class HomeActivity :
     lateinit var viewModel: HomeViewModel
 
     @Inject
+    lateinit var userSession: UserSession
+
+    @Inject
     lateinit var syncAccountInteractor: SyncAccountInteractor
     val bindings by bind<HomeActivityBinding>(R.id.cl_root_content)
     private val storeLocatorActivityResultLauncher =
@@ -162,6 +182,62 @@ class HomeActivity :
             result?.let {
                 tagManager.sendUserChoseAStore()
                 viewModel.onStoreChanged()
+            }
+        }
+
+    private val consumerPromotionProductListViewModel by viewModels<ProductDefaultListViewModel> {
+        object : ViewModelProvider.Factory {
+            override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                return ProductDefaultListViewModel(
+                    productList = viewModel.currentPromotionProducts,
+                    application = application,
+                    userSession = userSession,
+                    shoppingCart = viewModel.shoppingCart,
+                ) as T
+            }
+        }
+    }
+
+    private val consumerProductListListener: (CellProductActions, CellProductModel) -> Unit =
+        { action, productCell ->
+            when (action) {
+                CellProductActions.PRODUCT -> {
+                    viewModel.tagEcommerceConsumerPromotionProductSelection(
+                        product = productCell.product
+                    )
+                    showDetailsProduct(productCell.product)
+                }
+                CellProductActions.SHOPPING_LIST -> {
+                    addToShoppingCartList(productCell.product)
+                }
+                CellProductActions.ADD_CART -> {
+                    addToShoppingCart(
+                        productCell.product,
+                        tagManager = tagManager,
+                        from = CONSUMER_PROMOTION_PRODUCT,
+                        action = { quantity ->
+                            viewModel.updateItemQuantity(productCell.product, quantity)
+                        }
+                    )
+                }
+                CellProductActions.ADD_CART_QUANTITY -> {
+                    addToShoppingCart(productCell.product, true, null)
+                }
+                CellProductActions.ALTERNATIVES -> {
+                    goTo(
+                        RecommendationActivity.createIntent(
+                            this,
+                            productCell.product,
+                            screenName = RecommendationScreenTag.SHOP
+                        )
+                    )
+                }
+                CellProductActions.DELETE -> {
+                    // Nothing to do
+                }
+                CellProductActions.COMMENT -> {
+                    // Nothing to do
+                }
             }
         }
 
@@ -210,12 +286,9 @@ class HomeActivity :
             val isInCart = it.second
             addToShoppingCart(model.product, isInCart, it.third)
         }
-        viewModel.onShowProductDetails.observe(
-            this,
-            Observer {
-                showDetailsProduct(it)
-            }
-        )
+        viewModel.onShowProductDetails.observe(this) {
+            showDetailsProduct(it)
+        }
 
         viewModel.goToShop.observe(this) {
             redirectToShop(it)
@@ -283,8 +356,23 @@ class HomeActivity :
                 onClickLoyatyOk = {
                     goTo(AccountAdvantagesActivity.createIntent(this@HomeActivity))
                 },
-                onProspectusRedirection = ::redirectToProspectus
+                onProspectusRedirection = ::redirectToProspectus,
+
+                onClickPromotionProductBloc = { hasPromotionProducts ->
+                    if (hasPromotionProducts) {
+                        viewModel.showAllConsumerProducts()
+                        tagManager.tagInteractionConsumerPromotionBloc(
+                            type = ConsumerPromotionType.WITH_PROMOTION_PRODUCT
+                        )
+                    } else {
+                        goTo(PromoShopActivity.createIntent(this@HomeActivity))
+                        tagManager.tagInteractionConsumerPromotionBloc(
+                            type = ConsumerPromotionType.WITHOUT_PROMOTION_PRODUCT
+                        )
+                    }
+                },
             )
+            tagManager.tagScreenView(TagManager.BLOC_PROMO)
         }
 
         bindings.luckyCartBanner.setContent {
@@ -356,6 +444,47 @@ class HomeActivity :
                         handleSocialAccountSignOutPopup(this@HomeActivity, false)
                     }
                 }
+            }
+        }
+        consumerProductBottomSheetContent()
+    }
+
+    private fun consumerProductBottomSheetContent() {
+        inflate(
+            R.layout.consumer_promotion_product_bottom_sheet,
+            findViewById(R.id.navigable_constraint_layout),
+            true
+        )
+        val composeView: ComposeView = findViewById(R.id.home_cosumer_promotion_bottom_sheet)
+
+        composeView.setContent {
+            val listProductCell =
+                consumerPromotionProductListViewModel.productListData.collectAsState(
+                    initial = ProductListData(emptyList(), false)
+                )
+            RoundModalBottomSheetCompose(
+                sheetOpeningState = viewModel.consumerPromotionProductBottomSheetState,
+                onContentVisible = {
+                    viewModel.tagEcommerceConsumerPromotionProductImpression(
+                        listProductCell.value.list,
+                        viewModel.shoppingCart
+                    )
+                    tagManager.tagScreenView(TagManager.HOME_PROMOTION_LIST_SCREEN)
+                }
+            ) {
+                val subtitle = stringResource(
+                    R.string.home_high_light_message_connected_user,
+                    listProductCell.value.list.size
+                )
+                ConsumerPromotionProductBottomSheetContent(
+                    subTitle = subtitle,
+                    data = listProductCell.value,
+                    listener = consumerProductListListener,
+                    onClickUsualProduct = {
+                        goTo(FavouriteProductsActivity.createIntent(applicationContext))
+                        tagManager.tagInteractionUsualProductBottomSheet()
+                    }
+                )
             }
         }
     }

@@ -89,9 +89,9 @@ fun RoundModalBottomSheetCompose(
     LaunchedEffect(key1 = Unit) {
         coroutineScope.launch {
             sheetOpeningState.collectLatest {
-                if (it && !modalSheetState.isVisible)
+                if (it && !modalSheetState.isVisible) {
                     modalSheetState.show()
-                else {
+                } else {
                     modalSheetState.hide()
                 }
             }

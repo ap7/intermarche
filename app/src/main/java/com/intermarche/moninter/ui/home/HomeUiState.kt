@@ -13,7 +13,8 @@ data class HomeUiState(
     val ladTimeSlot: NextTimeSlot? = null,
     val orderInfo: UiLastOrder? = null,
     val loyaltyState: Triple<LoyaltyState?, VisitDiscountUIData?, LoyaltyPortugalUiState?>? = null,
-    val headerState: HomeHeaderState = HomeHeaderState()
+    val headerState: HomeHeaderState = HomeHeaderState(),
+    val consumerPromotionProductUiDataState: ConsumerPromotionProductUiDataState? = null
 )
 
 data class HomeHeaderState(
@@ -27,4 +28,10 @@ data class LoyaltyBalanceUiState(val description: String, val balance: String)
 data class LoyaltyPortugalUiState(
     val mainBalanceUiState: LoyaltyBalanceUiState,
     val loyaltyBalancesUiState: List<LoyaltyBalanceUiState>
+)
+
+data class ConsumerPromotionProductUiDataState(
+    val hasPromotions: Boolean = false,
+    val highLightText: String,
+    val secondaryText: String
 )

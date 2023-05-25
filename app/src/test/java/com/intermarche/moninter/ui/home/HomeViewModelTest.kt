@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.home.TGTGRepository
+import com.intermarche.moninter.domain.home.promotionbloc.ConsumerPromotionProductUseCase
 import com.intermarche.moninter.domain.incidents.IncidentsUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
@@ -147,6 +148,9 @@ class HomeViewModelTest {
     @Mock
     private lateinit var quantityUpdateUseCase: QuantityUpdateUseCase
 
+    @Mock
+    private lateinit var consumerPromotionProductUseCase: ConsumerPromotionProductUseCase
+
     @Before
     fun before() {
         ItmSchedulers.initForTests()
@@ -195,6 +199,7 @@ class HomeViewModelTest {
             productSearchRepository = mock(),
             retailMediaUseCase = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,
+            consumerPromotionProductUseCase = consumerPromotionProductUseCase,
             abTest = mock(),
             consentManager = mock(),
             calendar = currentTime

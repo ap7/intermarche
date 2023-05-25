@@ -17,6 +17,7 @@ import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_CATEGORY_
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.ADS_MARRONNIERS
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.AUTO_COMPLETE
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CLASSIC
+import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CONSUMER_PROMOTION_PRODUCT
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.END_CAP
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.HISTORIC
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.POP_DISCOUNT
@@ -1201,6 +1202,7 @@ class TagManager(
                     ADS_MARRONNIERS -> "ecom_add_to_cart_from_marronniers"
                     END_CAP -> "ecom_add_to_cart_from_endcap"
                     ADD_TO_CART_FROM.LUCKY_CART -> "interaction_add_to_cart_from_luckycart"
+                    CONSUMER_PROMOTION_PRODUCT -> "ecom_add_to_cart_from_bottomsheet"
                 },
                 extraBundle = bundleArray,
                 singleElement = true
@@ -1731,6 +1733,26 @@ class TagManager(
         )
     }
 
+    fun tagEcommerceConsumerPromotionProductImpression(
+        products: List<Product>,
+        firstIndex: Int = 1,
+        shoppingCart: ShoppingCart
+    ) {
+        tagEcommerceProductListImpression(
+            products = products,
+            firstIndex = firstIndex,
+            shoppingCart = shoppingCart,
+            eventAction = EcommerceEventAction.ECOMMERCE_PRODUCT_IMPRESSION_CONSUMER_PRODUCT
+        )
+    }
+
+    fun tagEcommerceConsumerPromotionProductSelection(
+        product: Product,
+        position: Int
+    ) {
+        tagEcommerceProductSelection(product, position, "ecom_select_item_from_bottomsheet")
+    }
+
     fun tagEcommerceEndCapProductSelection(
         product: Product,
         position: Int
@@ -2151,6 +2173,17 @@ class TagManager(
         tagEvent(INTERACTION_CREATE_ACCOUNT_LOYALTY_STATUS, status)
     }
 
+    fun tagInteractionConsumerPromotionBloc(type: ConsumerPromotionType) {
+        tagEvent(
+            INTERACTION_PROMOTION_PRODUCT_BLOC,
+            type.value,
+        )
+    }
+
+    fun tagInteractionUsualProductBottomSheet() {
+        tagEvent(INTERACTION_PROMOTION_PRODUCT_BOTTOM_SHEET)
+    }
+
     companion object PDMData {
         const val PDM_FILE_NAME = "tag.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
@@ -2371,6 +2404,16 @@ class TagManager(
         // loyalty in account creation
         private const val INTERACTION_CREATE_ACCOUNT_LOYALTY_STATUS =
             "interaction_create_account_loyalty_status"
+
+        // Consumer promotion product bloc & bottom sheet
+        private const val INTERACTION_PROMOTION_PRODUCT_BLOC = "interaction_consumer_promotion_products_bloc"
+        private const val INTERACTION_PROMOTION_PRODUCT_BOTTOM_SHEET =
+            "interaction_consumer_promotion_products_bottom_sheet"
+
+        const val BLOC_PROMO =
+            "bloc_home_promo_produits_habituels"
+
+        const val HOME_PROMOTION_LIST_SCREEN = "bottom_sheet_produits_habituels"
     }
 
     private enum class StoreLocDisplayModes(val value: String) {
@@ -2394,6 +2437,11 @@ class TagManager(
         SHOP("boutique")
     }
 
+    enum class ConsumerPromotionType(val value: String) {
+        WITH_PROMOTION_PRODUCT("promo_en_cours"),
+        WITHOUT_PROMOTION_PRODUCT("sans_promo")
+    }
+
     @Suppress("ClassNaming")
     enum class ADD_TO_CART_FROM {
         CLASSIC,
@@ -2407,7 +2455,8 @@ class TagManager(
         HOME_SLIDER_ADD_TO_CART,
         ADS_MARRONNIERS,
         END_CAP,
-        LUCKY_CART
+        LUCKY_CART,
+        CONSUMER_PROMOTION_PRODUCT
     }
 
     enum class BasketType(val value: String) {

@@ -6,12 +6,12 @@ import com.intermarche.moninter.domain.remoteconfig.RemoteConfigContract
 import com.intermarche.moninter.featureflipping.REMOTE_PARAMS
 import com.intermarche.moninter.utils.runSuspendCatching
 import io.reactivex.Single
-import java.lang.Exception
 import kotlinx.coroutines.rx2.await
 import org.json.JSONObject
 
 class RemoteParamsRepositoryImp(val remoteConfigContract: RemoteConfigContract) :
     RemoteParamsRepository {
+
     override fun getRemoteParams(): Single<JSONObject> {
         return remoteConfigContract.getRemoteConfigString(REMOTE_PARAMS)
             .firstOrError()
@@ -37,6 +37,11 @@ class RemoteParamsRepositoryImp(val remoteConfigContract: RemoteConfigContract) 
             jsonObject.getInt(RemoteParamsUseCase.ADD_TO_CART_COUNT_KEY)
         }.getOrDefault(Int.MAX_VALUE)
     }
+
+    override fun getRemoteHomeOrderDisplayDaysNumber(): Int = runCatching {
+        val jsonObject = getRemoteParams().blockingGet()
+        jsonObject.getInt(HOME_PAGE_SHOW_ORDER_DELAY_KEY)
+    }.getOrDefault(DEFAULT_HOME_ORDER_DELAY)
 
     override suspend fun getBudgetAttachmentUrl(): String? {
         return kotlin.runCatching {
@@ -65,5 +70,7 @@ class RemoteParamsRepositoryImp(val remoteConfigContract: RemoteConfigContract) 
         const val COMMUNITIES_BUDGET_ATTACHMENT_URL = "communities_budget_attachment_url"
         const val COMMUNITIES_FAMILY_ATTACHMENT_URL = "communities_family_attachment_url"
         const val WINNING_CHALLENGES_URL = "winning_challenges_url"
+        private const val DEFAULT_HOME_ORDER_DELAY = 1
+        private const val HOME_PAGE_SHOW_ORDER_DELAY_KEY = "home_page_show_order_delay"
     }
 }

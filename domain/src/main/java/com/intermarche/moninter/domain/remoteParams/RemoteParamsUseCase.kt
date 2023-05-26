@@ -10,18 +10,8 @@ class RemoteParamsUseCase(private val remoteParamsRepository: RemoteParamsReposi
         const val CART_SUBSTITUTION_COUNT_KEY = "cart_substitution_count"
     }
 
-    fun getRemoteAddToCartCountToAlert(): Single<Int> {
-        return remoteParamsRepository.getRemoteParams()
-            .map {
-                it.getInt(ADD_TO_CART_COUNT_KEY)
-            }
-    }
-
-    fun getRemoteRedoOrderDaysNumber(): Single<Long> {
-        return remoteParamsRepository.getRemoteParams()
-            .map {
-                it.getLong(REDO_ORDER_DAYS_NUMBER)
-            }
+    fun getRemoteHomeOrderDisplayDaysNumber(): Int {
+        return remoteParamsRepository.getRemoteHomeOrderDisplayDaysNumber()
     }
 
     fun getRemoteNumberVisitToBonus(): Single<Int> {

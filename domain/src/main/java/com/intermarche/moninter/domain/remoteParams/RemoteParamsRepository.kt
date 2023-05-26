@@ -5,6 +5,7 @@ import org.json.JSONObject
 
 interface RemoteParamsRepository {
     fun getRemoteParams(): Single<JSONObject>
+    fun getRemoteHomeOrderDisplayDaysNumber(): Int
 
     suspend fun getCartFreeDeliveryThresholdDiff(): Double?
 

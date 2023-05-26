@@ -32,6 +32,8 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.outline
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.positiveColor
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.primary
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.warningColor
+import org.threeten.bp.LocalDate
+import org.threeten.bp.ZonedDateTime
 
 fun OrderPlaced.toStatusLabel(remoteOrderStatusConfig: RemoteOrderStatusConfig?) = when (status) {
     Status.PENDING_VALIDATION -> remoteOrderStatusConfig?.getRemoteItmOrderLabel(
@@ -179,4 +181,40 @@ fun OrderPlaced.toStatusColorRes() = when (status) {
     Status.READY, Status.DELIVERED -> positiveColor
     Status.DENIED, Status.CANCELED -> outline
     Status.CONTACT_STORE -> primary
+}
+
+fun OrderPlaced.showOnHomePage(
+    showDelayOnDays: Int,
+    currentDate: LocalDate = LocalDate.now()
+): Boolean = when (status) {
+    Status.PENDING_VALIDATION,
+    Status.CONFIRMED,
+    Status.IN_PREPARATION,
+    Status.READY,
+    Status.IN_DELIVERY -> true
+    Status.DELIVERED -> deliveryDateTime?.let {
+        isCurrentDateInRange(
+            numberOfDays = showDelayOnDays, dateOfReference = it, currentDate = currentDate
+        )
+    } ?: true
+    Status.DENIED -> cancellationDateTime?.let {
+        isCurrentDateInRange(
+            numberOfDays = showDelayOnDays, dateOfReference = it, currentDate = currentDate
+        )
+    } ?: true
+    Status.CANCELED, Status.CONTACT_STORE -> isCurrentDateInRange(
+        numberOfDays = showDelayOnDays,
+        dateOfReference = cancellationDateTime ?: creationDateTime,
+        currentDate = currentDate
+    )
+}
+
+private fun isCurrentDateInRange(
+    numberOfDays: Int,
+    dateOfReference: ZonedDateTime,
+    currentDate: LocalDate
+): Boolean {
+    val referenceDate = dateOfReference.toLocalDate()
+    val showingDeadline = referenceDate.plusDays(numberOfDays.toLong())
+    return !currentDate.isAfter(showingDeadline)
 }

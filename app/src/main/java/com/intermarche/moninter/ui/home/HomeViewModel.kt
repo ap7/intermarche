@@ -11,6 +11,7 @@ import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.core.showOnHomePage
 import com.intermarche.moninter.data.util.isFRFlavor
 import com.intermarche.moninter.data.util.isPTFlavor
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -468,21 +469,22 @@ class HomeViewModel(
                     resultCount = 1,
                     storeId = userLocalStoreRepository.getLocalStore()?.id
                         ?: ""
-                )
-                    .subscribeOn(ItmSchedulers.io())
-                    .map { orderList ->
-                        orderList.firstOrNull()?.let { order ->
-                            Optional(
-                                order.toUiLastOrder(
-                                    androidResources,
-                                    userProfile.getAccount()?.firstName,
-                                    remoteOrderStatusConfig =
-                                    remoteOrderStatusConfigUseCase
-                                        .remoteOrderStatusConfig
-                                )
+                ).map { orderList ->
+                    orderList.firstOrNull {
+                        val orderDelay = remoteParamsUseCase.getRemoteHomeOrderDisplayDaysNumber()
+                        it.showOnHomePage(orderDelay)
+                    }?.let { order ->
+                        Optional(
+                            order.toUiLastOrder(
+                                androidResources,
+                                userProfile.getAccount()?.firstName,
+                                remoteOrderStatusConfig =
+                                remoteOrderStatusConfigUseCase
+                                    .remoteOrderStatusConfig
                             )
-                        } ?: Optional()
-                    }
+                        )
+                    } ?: Optional()
+                }.subscribeOn(ItmSchedulers.io())
             } else {
                 Single.just(Optional())
             }

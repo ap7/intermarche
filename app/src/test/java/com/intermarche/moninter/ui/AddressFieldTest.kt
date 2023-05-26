@@ -22,6 +22,11 @@ class AddressFieldTest {
     }
 
     @Test
+    fun should_accept_dot_in_address() {
+        Truth.assertThat(AddressField.validate("12 AV. France", true))
+            .isEqualTo(Either(true, 0))
+    }
+    @Test
     fun should_long_address_be_invalid() {
         Truth.assertThat(AddressField.validate("1".repeat(39), true))
             .isEqualTo(Either(false, R.string.signup_error_address))

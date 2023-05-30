@@ -134,7 +134,7 @@ publish_fr_release:
     - echo -n ${ANDROID_KEYSTORE} | base64 -d > app/itm.keystore
     - |
       version=$(./gradlew -q getAppVersionName)
-      ./gradlew publishFrApk --release-name "${version}#$BUILD_NUMBER" --info --stacktrace > publish.log
+      ./gradlew publishFrReleaseApk --release-name "${version}#$BUILD_NUMBER" --info --stacktrace > publish.log
     - ./gradlew updateAppVersionRelease
   dependencies:
     - get_build_number

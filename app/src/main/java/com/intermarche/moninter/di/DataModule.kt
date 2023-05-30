@@ -10,7 +10,6 @@ import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.PixieTagManager
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagLooper
 import com.intermarche.moninter.analytics.TagManager
@@ -20,6 +19,7 @@ import com.intermarche.moninter.analytics.trackers.contentsquare.ContentSquareTa
 import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceActionSender
 import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceTagManager
 import com.intermarche.moninter.analytics.trackers.google.FireBaseTagManager
+import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
 import com.intermarche.moninter.data.AppLifecycleRouter
 import com.intermarche.moninter.data.DataProductCategoryRepository

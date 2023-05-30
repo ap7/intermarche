@@ -4,6 +4,9 @@ import androidx.viewpager2.widget.ViewPager2
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager.Direction
+import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager.Direction.LEFT
+import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager.Direction.RIGHT
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.retailmedia.DiptyqueV2
@@ -33,6 +36,7 @@ class DiptyqueV2ViewModel(
     ) {
 
     val pageChangeListener = object : ViewPager2.OnPageChangeCallback() {
+        private var currentPagePosition = 0
         override fun onPageScrolled(
             position: Int,
             positionOffset: Float,
@@ -42,11 +46,38 @@ class DiptyqueV2ViewModel(
         }
 
         override fun onPageSelected(position: Int) {
-            tagManager.sendRetailMediaClick(diptyqueV2.retailMediaAd, fromCalled)
+            tagManager.sendRetailMediaClick(
+                retailMediaAd = diptyqueV2.retailMediaAd,
+                from = fromCalled,
+                enableRetailMediaTags = false
+            )
+
+            diptyqueV2.retailMediaAd.auctionId.takeUnless { it.isNullOrBlank() }?.let { auctionId ->
+                val scrollDirection: Direction? = when {
+                    currentPagePosition == position -> null
+                    currentPagePosition < position -> RIGHT
+                    else -> LEFT
+                }
+                scrollDirection?.let {
+                    tagManager.sendRetailMediaInteraction(
+                        auctionId = auctionId,
+                        direction = scrollDirection
+                    )
+                }
+            }
+            currentPagePosition = position
         }
 
         override fun onPageScrollStateChanged(state: Int) {
             // Nothing to DO
         }
+    }
+
+    override fun equals(other: Any?): Boolean {
+        return this === other || (other is DiptyqueV2ViewModel && diptyqueV2 == other.diptyqueV2)
+    }
+
+    override fun hashCode(): Int {
+        return diptyqueV2.hashCode()
     }
 }

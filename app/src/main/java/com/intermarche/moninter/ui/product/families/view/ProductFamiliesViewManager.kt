@@ -109,7 +109,7 @@ class ProductFamiliesViewManager(
     private class PagerAdapter(
         val context: Context,
         fragmentManager: FragmentManager,
-        val families: List<UiCategory> = listOf(),
+        val families: List<UiCategory> = emptyList(),
         private val shelf: ProductCategory,
         private val universe: ProductCategory
     ) : BaseFragmentPagerAdapter(fragmentManager) {

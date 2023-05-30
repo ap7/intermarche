@@ -235,6 +235,39 @@ data class ProductItemViewModel(
 
     fun transitionName(baseName: String) = "${baseName}_${cellModel.product.idProduit}"
 
+    override fun isSameItem(other: AutobindedViewModel?): Boolean {
+        return (this === other) || (
+            other is ProductItemViewModel &&
+                cellModel.product == other.cellModel.product
+            )
+    }
+
+    override fun equals(other: Any?): Boolean {
+        return (this === other) || (
+            other is ProductItemViewModel &&
+                cellModel == other.cellModel &&
+                isUserConnected == other.isUserConnected &&
+                readOnly == other.readOnly &&
+                mentionProspectusVisibility == other.mentionProspectusVisibility &&
+                addToCartVisibility == other.addToCartVisibility &&
+                showSimilarProducts == other.showSimilarProducts &&
+                isProductReplace == other.isProductReplace &&
+                isInSlider == other.isInSlider
+            )
+    }
+
+    override fun hashCode(): Int {
+        var result = cellModel.hashCode()
+        result = 31 * result + readOnly.hashCode()
+        result = 31 * result + isUserConnected.hashCode()
+        result = 31 * result + mentionProspectusVisibility.hashCode()
+        result = 31 * result + addToCartVisibility.hashCode()
+        result = 31 * result + showSimilarProducts.hashCode()
+        result = 31 * result + isProductReplace.hashCode()
+        result = 31 * result + isInSlider.hashCode()
+        return result
+    }
+
     enum class ScreenStatus {
         USER_CONNECTED_WITHOUT_ECOMMERCE,
         USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY,

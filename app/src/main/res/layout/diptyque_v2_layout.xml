@@ -12,7 +12,8 @@
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:nestedScrollingEnabled="true">
 
 
         <ImageView
@@ -58,6 +59,7 @@
             app:tabIndicatorHeight="@dimen/value_0dp"
             app:layout_constraintStart_toStartOf="parent"
             android:layout_marginTop="@dimen/value_8dp"
+            android:background="@color/shade_black_04"
             app:layout_constraintTop_toBottomOf="@id/products" />
 
         <Space

@@ -1,4 +1,4 @@
-package com.intermarche.moninter.analytics
+package com.intermarche.moninter.analytics.trackers.pixie
 
 import android.annotation.SuppressLint
 import android.content.Context
@@ -6,9 +6,6 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
-import com.intermarche.moninter.analytics.trackers.pixie.AddToCartPixie
-import com.intermarche.moninter.analytics.trackers.pixie.OrderPixieTag
-import com.intermarche.moninter.analytics.trackers.pixie.toProductOrderPixie
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -29,6 +26,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
+import proguard.annotation.Keep
 import timber.log.Timber
 
 /***
@@ -55,6 +53,15 @@ class PixieTagManager(
         const val ORDER_EVENT = "order_completed"
         const val ADD_CART_EVENT = "add_cart"
         const val CART_KEY = "cart"
+        private const val USER_ACTION_KEY = "user_action"
+        private const val AUCTION_ID_KEY = "auction_id"
+        private const val USER_ACTION_TYPE_KEY = "user_action_type"
+    }
+
+    @Keep
+    enum class Direction(val label: String) {
+        LEFT("LEFT"),
+        RIGHT("RIGHT")
     }
 
     private var isPixieInitialized = false
@@ -144,6 +151,16 @@ class PixieTagManager(
                 val eventSent = Pixie.fireEvent(ADD_CART_EVENT, pixieParams, context)
                 Timber.i("event $ADD_CART_EVENT $eventSent")
             }
+        }
+    }
+
+    @DelicateCoroutinesApi
+    fun sendUserAdsInteraction(auctionId: String, direction: Direction) {
+        ProcessLifecycleOwner.get().lifecycleScope.launch(backgroundDispatcher) {
+            val pixieParams = PixieParams()
+            pixieParams.put(AUCTION_ID_KEY, auctionId)
+            pixieParams.put(USER_ACTION_TYPE_KEY, direction.label)
+            Pixie.fireEvent(USER_ACTION_KEY, pixieParams, context)
         }
     }
 }

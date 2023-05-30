@@ -32,6 +32,8 @@ import com.intermarche.moninter.analytics.trackers.contentsquare.ContentSquareTa
 import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceErrorName
 import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceTagManager
 import com.intermarche.moninter.analytics.trackers.google.FireBaseTagManager
+import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager
+import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager.Direction
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.EventTag
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.FieldJson
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.ScreenTAG
@@ -358,23 +360,30 @@ class TagManager(
     ) {
         sendRetailMediaUrlTags(retailMediaAd.impressionTrackers)
         sendRetailMediaPrintEcom(
-            retailMediaPlacement = retailMediaAd,
-            from = from
+            retailMediaPlacement = retailMediaAd, from = from
         )
+    }
+
+    fun sendRetailMediaInteraction(
+        auctionId: String,
+        direction: Direction
+    ) {
+        pixieTagManager.sendUserAdsInteraction(auctionId, direction)
     }
 
     fun sendRetailMediaClick(
         retailMediaAd: RetailMediaAd,
-        from: RetailMediaFromCalled
+        from: RetailMediaFromCalled,
+        enableRetailMediaTags: Boolean = true
     ) {
-        sendRetailMediaUrlTags(retailMediaAd.clickTrackers)
+        if (enableRetailMediaTags) {
+            sendRetailMediaUrlTags(retailMediaAd.clickTrackers)
+        }
         sendRetailMediaClickEcom(
-            retailMediaPlacement = retailMediaAd,
-            from = from
+            retailMediaPlacement = retailMediaAd, from = from
         )
         sendRetailMediaClickInteraction(
-            retailMediaPlacement = retailMediaAd,
-            from = from
+            retailMediaPlacement = retailMediaAd, from = from
         )
     }
 

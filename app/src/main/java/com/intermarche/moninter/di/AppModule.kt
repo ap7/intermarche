@@ -11,12 +11,12 @@ import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.gson.Gson
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.PixieTagManager
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManager
 import com.intermarche.moninter.analytics.trackers.contentsquare.ContentSquareTagManager
 import com.intermarche.moninter.analytics.trackers.google.FireBaseTagManager
+import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager
 import com.intermarche.moninter.app.AndroidNetworkInfoSource
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy

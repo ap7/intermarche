@@ -111,7 +111,7 @@ fun bindProducts(
         viewPager.adapter = AutobindedViewModelAdapter(viewPager.context)
     }
     val adapter = viewPager.adapter as? AutobindedViewModelAdapter
-    adapter?.replaceData(productItemViewModels, false)
+    adapter?.replaceData(productItemViewModels, true)
 }
 
 @BindingAdapter("bindSlider", requireAll = false)

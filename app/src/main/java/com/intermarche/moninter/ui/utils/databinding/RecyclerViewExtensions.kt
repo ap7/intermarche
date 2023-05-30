@@ -427,6 +427,7 @@ class GenericAutobindedViewHolder(private val binding: ViewDataBinding) : ViewHo
 interface AutobindedViewModel {
     val layout: Int
     val variable: Int
+    fun isSameItem(other: AutobindedViewModel?): Boolean = this == other
     fun onCleared() {}
 }
 
@@ -442,11 +443,7 @@ class DiffUtilAutoBindedItemsCallback(
     override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
         val oldItem = oldItems[oldItemPosition]
         val newItem = newItems[newItemPosition]
-
-        return when {
-            oldItem == newItem -> true
-            else -> false
-        }
+        return oldItem.isSameItem(newItem)
     }
 
     override fun areContentsTheSame(oldItemPosition: Int, newItemPosition: Int) =

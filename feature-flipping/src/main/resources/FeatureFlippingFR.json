@@ -431,7 +431,7 @@
     }
   ,
     {
-      "id": "consumer_promotion_product",
+      "id": "tech_consumer_promotion_product",
       "name": "Nouveau bloc Promo & Promo Produits habituels",
       "description": "affiché le nouveau design contenant le bloc promo et bloc FID",
       "isEnabled": false

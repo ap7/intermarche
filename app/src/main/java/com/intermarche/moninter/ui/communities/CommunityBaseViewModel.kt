@@ -39,8 +39,10 @@ open class CommunityBaseViewModel(
     fun addAttachment(uri: Uri, cursor: Cursor?, unsafeInputStream: InputStream?) {
         unsafeInputStream?.let { inputStream ->
             val fileInfos = getFileInfos(cursor)
+            val filesTotalSize = protectedAttachmentFiles.value.attachmentsInfos.sumOf { it.second }
             when {
-                fileInfos.second > FILE_MAX_SIZE -> {
+                fileInfos.second > FILE_MAX_SIZE ||
+                    (filesTotalSize + fileInfos.second) > FILE_MAX_SIZE -> {
                     protectedAttachmentFiles.update {
                         it.copy(errorWording = R.string.community_family_attachment_upload_error_size)
                     }

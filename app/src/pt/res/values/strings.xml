@@ -81,7 +81,6 @@
     <string name="account_menu_signout">Terminar sessão</string>
     <string name="account_menu_terms_of_service">Termos e condições gerais de utilização</string>
     <string name="account_menu_product_recall">Recolha de Produtos</string>
-    <string name="account_menu_contact_sav">T_Contacter le SAV</string>
     <string name="account_signout">Terminar sessão</string>
     <string name="account_signout_msg">Pretende terminar sessão na aplicação Intermarché\u00a0?</string>
     <string name="account_signout_title">Confirmar o encerramento da sessão</string>
@@ -312,20 +311,13 @@
     <!-- New delivery -->
     <string name="delivery_mode_screen_title">Recolha e horários</string>
     <string name="delivery_mode_title">Escolha uma modalidade de recolha\npara as suas compras</string>
-    <string name="delivery_mode_shipping_fixed_message">T_La livraison est maintenant disponible.</string>
-    <string name="delivery_mode_drive24_fixed_message">T_Drive 24/24 est maintenant disponible.</string>
 
     <string name="delivery_card_title_drive">Recolha Drive</string>
     <string name="delivery_card_title_pickup">Ponto de Recolha</string>
     <string name="delivery_card_title_drive24">Cacifo</string>
     <string name="delivery_card_title_shipping">Entrega</string>
-    <string name="delivery_card_shipping_first_offered_threshold">T_1re livraison offerte dès %s d’achats</string>
     <string name="delivery_card_shipping_offered_threshold">Grátis a partir de %s em compras</string>
-    <string name="delivery_card_shipping_first_offered">T_1re livraison offerte</string>
-    <string name="delivery_card_shipping_first_offered_more_info_title">T_1re livraison offerte</string>
-    <string name="delivery_card_shipping_offered_more_info_title">T_Livraison offerte</string>
 
-    <string name="delivery_card_shipping_offered_more_info_message">T_Hors produits partenaires.</string>
     <string name="delivery_card_shipping_offered">Grátis</string>
     <string name="delivery_card_change_address_cta">Alterar</string>
     <plurals name="delivery_card_timeslots_availables">
@@ -367,13 +359,6 @@
 
     <string name="delivery_card_shipping_pricing_threshold_segment">de %1$s a %2$s</string>
     <string name="delivery_card_shipping_pricing_threshold_above">a partir de %s</string>
-    <string name="delivery_card_shipping_pricing_threshold_below">T_jusqu\'à %s</string>
-
-    <string name="delivery_card_shipping_pricing_first_offered">T_1re livraison offerte ⁽¹⁾</string>
-    <string name="delivery_card_shipping_pricing_conditions">T_*Frais susceptibles de varier suivant le créneau choisi lors de la commande. Hors produits partenaires.</string>
-
-    <string name="delivery_card_shipping_offered_pdv_only">T_(1) Hors produits partenaires.</string>
-
 
     <string name="delivery_card_shipping_error_minimum_amount_message">Mais do que %s em compras de produtos Intermarché para usufruir da entrega.</string>
 
@@ -385,48 +370,30 @@
     <string name="delivery_card_drive24_pricing_subtitle">Taxa do Drive 24</string>
     <string name="delivery_card_drive24_pricing">Taxa do Drive 24</string>
 
-    <string name="delivery_card_drive24_error_max_volume_message">T_Votre panier contient plus de %s L. Réduisez les quantités pour bénéficier du Drive 24.</string>
     <plurals name="delivery_card_drive24_error_cumbersome_title">
         <item quantity="one">T_1 produit non stockable en Drive 24/24</item>
         <item quantity="other">T_%s produits non stockables en Drive 24/24</item>
     </plurals>
 
-  <string name="delivery_card_drive24_error_cumbersome_message">T_Certains produits dans votre panier (encombrants, surgelés, traditionnels) ne peuvent pas êtres stockés en Drive 24/24.</string>
-  <string name="delivery_card_drive24_error_cumbersome_cta">T_Voir le produit concerné</string>
-  <string name="delivery_card_drive24_error_cumbersomes_cta">T_Voir les produits concernés</string>
-  <plurals name="delivery_card_drive24_error_cumbersome_dialog_title">
-    <item quantity="one">T_1 produit non stockable en Drive 24/24</item><item quantity="other">T_%s produits non stockables en Drive 24/24</item>
-  </plurals>
-  <plurals name="delivery_card_drive24_error_cumbersome_dialog_message">
-    <item quantity="one">T_Pour commander ce produit, choisissez un autre mode de retrait ou de livraison.   Si vous souhaitez tout de même bénéficier du retrait en Drive 24/24, supprimez ce produit de votre panier.</item>
-    <item quantity="other">T_Pour commander ces produits, choisissez un autre mode de retrait ou de livraison.   Si vous souhaitez tout de même bénéficier du retrait en Drive 24/24, supprimez ces produits de votre panier.</item>
-  </plurals>
-  <plurals name="delivery_card_drive24_error_cumbersome_dialog_cta">
-    <item quantity="one">T_Supprimer ce produit</item>
-    <item quantity="other">T_Supprimer ces produits</item>
-  </plurals>
+    <string name="delivery_card_drive24_error_cumbersomes_cta">T_Voir les produits concernés</string>
+    <plurals name="delivery_card_drive24_error_cumbersome_dialog_title">
+        <item quantity="one">T_1 produit non stockable en Drive 24/24</item>
+        <item quantity="other">T_%s produits non stockables en Drive 24/24</item>
+    </plurals>
+    <plurals name="delivery_card_drive24_error_cumbersome_dialog_message">
+        <item quantity="one">T_Pour commander ce produit, choisissez un autre mode de retrait ou de livraison.   Si vous souhaitez tout de même bénéficier du retrait en Drive 24/24, supprimez ce produit de votre panier.</item>
+        <item quantity="other">T_Pour commander ces produits, choisissez un autre mode de retrait ou de livraison.   Si vous souhaitez tout de même bénéficier du retrait en Drive 24/24, supprimez ces produits de votre panier.</item>
+    </plurals>
+    <plurals name="delivery_card_drive24_error_cumbersome_dialog_cta">
+        <item quantity="one">T_Supprimer ce produit</item>
+        <item quantity="other">T_Supprimer ces produits</item>
+    </plurals>
 
     <string name="timeslots_drive_label">%1s - %2s</string>
-    <string name="timeslots_drive_screen_title">T_Retrait Drive</string>
-    <string name="timeslots_drive_title">T_Sélectionnez un créneau  pour votre retrait Drive</string>
 
-    <string name="timeslots_offered">T_Offert</string>
-
-    <string name="timeslots_shipping_screen_title">T_Livraison</string>
-    <string name="timeslots_shipping_header_address_subtile">T_Mon adresse de livraison</string>
-    <string name="timeslots_shipping_title">T_Sélectionnez un créneau  pour votre livraison</string>
-    <string name="timeslots_pickup_screen_title">T_Drive piéton</string>
-    <string name="timeslots_pickup_title">T_Sélectionnez un créneau  pour votre retrait Drive piéton</string>
-    <string name="timeslots_drive24_screen_title">T_Drive 24/24</string>
-    <string name="timeslots_drive24_title">T_Sélectionnez un créneau  pour votre retrait Drive 24/24</string>
-
-    <string name="timeslots_drive24_same_day">T_entre %1s et %2s</string>
-    <string name="timeslots_drive24_different_days">T_Du %1s \nau %2s</string>
 
     <string name="timeslots_drive24_datetime_formatter">EEEE d MMMM HH\'h\'mm</string>
 
-
-    <string name="timeslots_full">T_Complet</string>
 
     <plurals name="timeslots_remainings">
         <item quantity="one">T_1 créneau</item>
@@ -525,7 +492,6 @@
     <string name="home_next_lad_timeslot">Entrega ao domicílio</string>
     <string name="home_next_timeslot_error_title">Recolha de compras online</string>
     <string name="home_next_timeslot_error_message">Temporariamente indisponível</string>
-    <string name="home_see_next_slots_message">T_Voir les prochains créneaux</string>
 
     <string name="home_loyalty_desc_bravo_optim_fid_compose"><![CDATA[
       Parabéns! Até ao fim do mês, pode usufruir de 10% na fruta e legumes, tanto na loja como online.
@@ -587,14 +553,12 @@
     <string name="loyalty_validate_error_already_associated_title">O cartão já está associado a outra conta. Por favor, contacte o serviço de apoio ao cliente.</string>
     <string name="loyalty_linking_button">@string/validate</string>
     <string name="loyalty_linking_card_number">Número do cartão de fidelidade</string>
-    <string name="loyalty_linking_content_msg">T_Entrez le numéro de votre carte de fidélité pour l’associer à votre compte Intermarché et profiter de vos avantages, même en ligne.</string>
     <string name="loyalty_linking_title">Associar o meu cartão</string>
     <string name="loyalty_setup_linking_cta">Ativar o meu cartão</string>
     <string name="loyalty_signup_desc">Antes de criar ou associar o seu cartão de fidelidade, tem de se registar. As vantagens Intermarché são suas.</string>
     <string name="loyalty_success_button">Ver o cartão</string>
     <string name="loyalty_ls_attach_success_button">Continuar</string>
     <string name="loyalty_ls_activation_success_button">Ver a minha fidelidade</string>
-    <string name="loyalty_success_account_creation_card_attach_message">T_Votre carte de fidélité a bien été associée ! Terminez vite votre inscription pour profiter de tous vos avantages en ligne ! Rendez-vous dans votre boîte mail %s pour confirmer la création de compte. L’association de votre carte de fidélité à votre compte digital peut prendre quelques minutes. Rendez-vous dans votre espace fidélité pour plus d’informations.</string>
     <string name="loyalty_success_creation_msg">Irá receber um e-mail de confirmação no endereço %1$s assim que seja criado. Contém o número do seu cartão. Guarde-o num lugar seguro\u00a0!</string>
     <string name="loyalty_success_creation_title">O seu cartão foi criado com sucesso</string>
     <string name="loyalty_success_linking_msg">Consulte agora o seu saldo e vantagens na rubrica Fidelidade.</string>
@@ -649,15 +613,6 @@
     <string name="advantages_explanation_cta">Ver as minhas vantagens em cartão</string>
     <string name="advantages_current_store">Na loja selecionada</string>
 
-    <string name="winning_challenges_no_card_title">T_Des euros à cumuler grâce à vos marques préférées</string>
-    <string name="winning_challenges_no_card_desc1">T_Commencez par</string>
-    <string name="winning_challenges_no_card_desc2">T_créer ou associer votre carte de fidélité</string>
-    <string name="winning_challenges_no_card_desc3">T_à votre compte Intermarché, pour participer !</string>
-    <string name="winning_challenges_no_card_expl">T_Comment ça marche ?</string>
-    <string name="winning_challenges_no_card_expl_1">T_Participez aux défis</string>
-    <string name="winning_challenges_no_card_expl_2">T_Achetez des produits de vos marques préférées</string>
-    <string name="winning_challenges_no_card_expl_3">T_Présentez votre carte de fidélité</string>
-    <string name="winning_challenges_no_card_expl_4">T_Cumulez des euros supplémentaires</string>
 
     <plurals name="advantages_v2_explanation_remaining_visits">
         <item quantity="one">Mais do que</item>
@@ -791,7 +746,6 @@
     <string name="community_family_attachment_upload_cta">Escolher um ficheiro</string>
     <string name="community_family_attachment_upload_allowed">Formatos aceites: PDF, PNG, JPG.\nDimensão do ficheiro: 2 MB, no máximo.</string>
     <string name="community_family_attachment_upload_error_size">O seu ficheiro ultrapassa o limite autorizado de 2 MB.</string>
-    <string name="community_family_attachment_upload_error_size_empty">T_Votre fichier ne doit pas être vide.</string>
     <string name="community_family_attachment_upload_error_already_added">Já existe um ficheiro com o mesmo nome</string>
     <string name="community_family_attachment_upload_error_generic">Ocorreu um erro, tente novamente</string>
     <string name="community_family_attachment_valid_cta">Validar</string>
@@ -1158,7 +1112,6 @@
     <string name="search_sort_price_desc">Preço descendente</string>
     <string name="search_sort_title">Ordenar por</string>
     <string name="search_zero_results"><![CDATA[Não foram encontrados produtos que correspondam à sua pesquisa "<font color="#EF1033">%s</font>"]]></string>
-    <string name="product_not_found_desc">T_Le produit recherché n\'est pas disponible dans votre magasin %1$s\n\nVoici d\'autres produits qui pourraient vous intéresser :</string>
     <string name="search_zero_results_sheves_redirection">Procurar por secções</string>
     <!-- Shipping addresses -->
     <string name="shipping_addresses_title">Morada de entrega</string>
@@ -1198,8 +1151,6 @@
     <string name="signup_resend_activation_mail_success_message">Aceda à sua caixa de entrada e clique na ligação “Ativar a minha conta” (válida durante 7 dias).</string>
     <string name="signup_email_error_dialog_inactive_account_message">Introduza outro endereço ou ative a conta clicando na ligação recebida no e-mail de confirmação.</string>
     <string name="signup_email_error_dialog_inactive_account_title">Este endereço de e-mail já se encontra associado a uma conta.</string>
-    <string name="signup_email_error_dialog_already_linked_with_social_account_message">T_Cette adresse e-mail est associée à un compte Google ou Apple.</string>
-    <string name="signup_email_error_dialog_already_linked_with_social_account_description">T_Utilisez-le pour vous connecter.</string>
     <string name="signup_email_error_dialog_unkown_title">@string/error_ws</string>
     <string name="signup_email_title">Criar a minha conta</string>
     <string name="signup_error_address">38 carateres no máximo (letras e algarismos)</string>
@@ -1275,18 +1226,6 @@
     <string name="signup_success_title">Parabéns\u00a0!</string>
     <string name="selected_store_information">Está agora na loja %s.</string>
     <string name="signup_type_title">A minha identidade</string>
-    <string name="signup_loyalty_card_section_title">T_Mon programme de fidélité</string>
-    <string name="signup_loyalty_user_has_card">T_J’ai déjà ma carte.</string>
-    <string name="signup_loyalty_user_card_creation">T_Je crée ma carte de fidélité.</string>
-    <string name="signup_loyalty_user_card_creation_title">T_Cumulez des euros et accédez immédiatement à tous les avantages de la fidélité Intermarché !</string>
-    <string name="signup_loyalty_user_card_creation_description">T_J’adhère au programme de fidélité Intermarché et j’accepte les conditions générales d’utilisation</string>
-    <string name="signup_loyalty_user_not_interested">T_Je ne suis pas interessé(e) OU je ne l’ai pas sous la main.</string>
-    <string name="signup_loyalty_user_not_interested_description">T_Pas de stress : vous pourrez toujours créer ou rattacher votre carte  ultérieurement et bénéficier de tous les avantages de la fidélité.</string>
-    <string name="signup_loyalty_global_warning">T_Veuillez indiquer si vous disposez d’une carte de fidélité Intermarché.</string>
-    <string name="signup_loyalty_user_card_creation_warning">T_Veuillez valider les conditions générales d’utilisation</string>
-    <string name="signup_loyalty_empty_card_number_warning">T_Veuillez renseigner les champs obligatoires</string>
-    <string name="signup_loyalty_invalid_card_number_warning">T_Le numéro de carte est invalide</string>
-
     <!-- Splash -->
     <string name="splash_dialog_update_ok">Abrir</string>
     <string name="splash_dialog_update_later">Mais tarde</string>
@@ -1334,9 +1273,13 @@
     <string name="store_locator_cell_choose_label">Escolher</string>
     <string name="store_locator_cell_chosen_label">A minha loja</string>
     <string name="store_locator_cell_closed_will_open_same_day_msg">Fechado • Abre às %s</string>
-    <string name="store_locator_cell_closed_will_open_same_day_msg_with_font"><font color="#f48a3a"><b>Fechado</b></font> • Abre às %s</string>
+    <string name="store_locator_cell_closed_will_open_same_day_msg_with_font"><![CDATA[
+    font color="#f48a3a"><b>Fechado</b></font> • Abre às %s
+    ]]></string>
     <string name="store_locator_cell_closed_will_open_next_days_msg">Fechado • Abre %s às %s</string>
-    <string name="store_locator_cell_closed_will_open_next_days_msg_with_font"><font color="#f48a3a"><b>Fechado</b></font> • Abre <b>%s</b> às %s</string>
+    <string name="store_locator_cell_closed_will_open_next_days_msg_with_font"><![CDATA[
+    font color="#f48a3a"><b>Fechado</b></font> • Abre <b>%s</b> às %s
+    ]]></string>
     <string name="store_locator_cell_detail">%1$s • %2$s</string>
     <string name="store_locator_cell_open_till_msg">Aberto até às %s</string>
     <string name="store_locator_cell_open_till_msg_with_font"><![CDATA[<font color="#56A559"><b>Aberto</font> até às %s</b>]]></string>
@@ -1636,7 +1579,6 @@
     <string name="account_info_item_consents">Mes consentimentos</string>
     <string name="account_info_item_preferences">Minhas preferências</string>
     <string name="account_info_screen_title">Minhas informações</string>
-    <string name="account_legal_notice_screen_title">T_Mentions légales</string>
 
     <string name="account_info_addresses_title">As minhas moradas</string>
     <string name="account_creadential_infos_email_title">E-MAIL</string>
@@ -1686,44 +1628,10 @@
     <string name="account_dashboard_entry_conso_title">CONSOMIEUX</string>
     <string name="account_dashboard_entry_conso_default_desc">Acompanhamento personalizado</string>
     <string name="account_dashboard_entry_conso_desc">€ poupados a %s</string>
-    <string name="account_dashboard_entry_games_title">T_MES JEUX</string>
-    <string name="account_dashboard_entry_games_default_desc">T_Tous les jeux en cours</string>
     <string name="account_dashboard_entry_time">a %s</string>
     <string name="account_dashboard_entry_infos_title">As minhas informações</string>
     <string name="account_dashboard_entry_sav_title">Ajuda e contacto</string>
     <string name="account_dashboard_entry_legal_notice">Aviso legal</string>
-
-    <string name="account_games_hub">T_Mes jeux</string>
-    <string name="games_instant_title">T_Le jeu du moment</string>
-    <string name="games_instant_desc">T_Des chances de gagner à chaque passage en caisse</string>
-    <string name="games_challenges_title">T_Les défis gagnants</string>
-    <string name="games_challenges_desc">T_Des défis à relever sur vos marques préférées pour cumuler des euros supplémentaires</string>
-    <string name="games_big_games_title">T_Les grands jeux fidélité</string>
-    <string name="games_big_games_desc">T_De nombreux lots à gagner tout au long de l’année</string>
-    <string name="games_play">T_Participer</string>
-
-    <string name="games_instant_barcode">T_Numéro du code-barres</string>
-    <string name="games_instant_no_card_title">T_Jouez avec votre ticket de caisse !</string>
-    <string name="games_instant_no_card_desc">T_Scannez-le ou renseignez le numéro du code-barres pour tenter votre chance.</string>
-    <string name="games_instant_no_card_scan">T_Scanner mon ticket</string>
-    <string name="games_instant_no_card_input">T_Saisir le numéro du code-barres</string>
-    <string name="games_instant_how_to_play">T_Comment jouer ?</string>
-
-    <string name="games_instant_no_card_input_title">T_Saisissez le n° du code-barres</string>
-    <string name="games_instant_no_card_input_cta">T_Valider</string>
-
-    <string name="games_instant_reward_win_title">T_C\'est gagné !</string>
-    <string name="games_instant_reward_win_desc">T_Votre bon d’achat vous sera envoyé par e-mail.</string>
-    <string name="games_instant_reward_lose_title">T_C\'est perdu !</string>
-    <string name="games_instant_reward_lose_desc">T_Vous aurez plus de chance la prochaine fois.</string>
-    <string name="games_instant_reward_no_card">T_Une autre chance de gagner à chaque passage en caisse ?</string>
-    <string name="games_instant_reward_no_card_cta">T_Créer ou associer ma carte</string>
-    <string name="games_instant_reward_no_card_play_again">T_Jouer avec un autre ticket</string>
-
-    <string name="games_instant_card_created_title">T_ET HOP !</string>
-    <string name="games_instant_card_created_subtitle">T_Une chance supplémentaire\nde gagner à chaque passage\nen caisse.</string>
-    <string name="c">T_Retourner à mon compte</string>
-
     <string name="account_tickets_return">Talão de devolução</string>
     <string name="account_tickets_return_detail">A minha nota de crédito no valor de %s</string>
     <string name="account_tickets_return_paid_detail">O seu reembolso de %s</string>
@@ -1993,8 +1901,6 @@
     <string name="product_cell_alternatifs_products">Produtos alternativos</string>
     <string name="product_cell_mkp_seller_prefix">Vendido por</string>
     <string name="product_cell_sponsored_label">Patrocinado</string>
-    <string name="product_list_shelves_endcap_bloc_title">T_Nos recommandations</string>
-
     <string name="product_details_delivery_free_text">Grátis a partir de %s de compra com este parceiro</string>
     <string name="product_details_section_infos">Informações</string>
     <string name="product_details_section_nutrition">Nutrição</string>
@@ -2015,7 +1921,6 @@
     <string name="product_details_alcool_degree">Grau de álcool</string>
     <string name="product_details_alcohol">Teor de álcool</string>
     <string name="product_details_origin_country">País de origem: %1$s</string>
-    <string name="product_details_origin_not_available">T_Origine non communiquée</string>
     <string name="product_details_fishing_zone">Zona de pesca: %s</string>
     <string name="product_details_sub_fishing_zone">Subzona de pesca: %s</string>
     <string name="product_details_treatement">Tratamento químico: %s</string>
@@ -2156,17 +2061,11 @@
     <string name="email_activation_header_account_already_activated">A sua conta já está ativada</string>
     <string name="email_activation_body_already_activated">Usufrua da sua nova aplicação Intermarché, iniciando sessão com as informações de acesso que acabou de criar.</string>
     <string name="email_activation_body_sucess">A sua conta foi ativada com sucesso.\n\nUsufrua da sua aplicação Intermarché, iniciando sessão com as informações de acesso que acabou de criar.</string>
-    <string name="confirmation_screen_signup">T_Me connecter</string>
     <string name="confirmation_screen_begin_shopping">T_Faire mes courses</string>
-    <string name="confirmation_screen_go_home">T_Revenir à l’accueil</string>
-    <string name="confirmation_screen_creation_success_with_activation_title">T_Plus qu’une étape :\nactivez votre compte.</string>
-    <string name="confirmation_screen_creation_success_with_activation_body">T_Vous allez recevoir un e-mail à l’adresse %s avec un lien d’activation.\nCe lien, valable 7 jours, vous permettra de valider la création de votre compte Intermarché.</string>
     <string name="confirmation_screen_without_activation_title_with_error">T_Votre compte a bien été créé.</string>
     <string name="confirmation_screen_without_activation_title">T_Félicitations, votre compte a bien été créé !</string>
-    <string name="confirmation_screen_cookies_text">T_Pourquoi confirmer la création de votre compte ? Pour des raisons de sécurité, votre compte ne peut être activé sans action de votre part. Cela nous permet de nous assurer que vous êtes bien le ou la propriétaire de l’adresse e-mail mentionnée.</string>
     <string name="confirmation_screen_creation_success_with_FAQ">T_Voici l’e-mail associé à votre compte :\n%s\nEn cas d’erreur de saisie, consultez la FAQ.</string>
     <string name="email_error_rety">Tentar novamente</string>
-    <string name="choose_email_client">T_Continuer avec</string>
     <string name="dissmis">Mais tarde</string>
     <string name="rayons_items_delet">Os produtos indisponíveis foram eliminados</string>
     <string name="confirmation_screen_card_linking_error_title">@string/loyalty_error_dialog_card_linking_title</string>
@@ -2232,7 +2131,6 @@
 
     <string name="txt_label_commandes_home">Todas as suas compras começam aqui!</string>
 
-    <string name="welcome_home_screen">Bem-vindo\u00A0!</string>
     <string name="bonjour_home_screen">Bom dia</string>
     <string name="bonsoir_home_screen">Boa tarde</string>
     <string name="label_search_product">Procurar um produto…</string>
@@ -2251,8 +2149,6 @@
     <string name="title_activity_account_orderds_list_with_market_place">AccountOrderdsListWithMarketPlaceActivity
     </string>
     <string name="orders_list_intermarcher">As minhas encomendas online</string>
-    <string name="orders_list_tickets">T_Achats en magasin</string>
-    <string name="orders_list_marketPlace">T_Achats partenaires</string>
 
     <string name="subtitle_order_list_marketplace">Consulte o resumo das suas encomendas junto dos parceiros na nossa plataforma dedicada.</string>
     <string name="title_orders_list_marketplace">As suas encomendas junto dos parceiros</string>
@@ -3028,14 +2924,6 @@
     <string name="standard_delivery_date">A partir de %1s</string>
     <string name="delivery_mode">Modalidades de entrega </string>
 
-    <!-- offline screen -->
-    <string name="offline_screen_connect_with_social_account_title">T_Connectez-vous à votre compte</string>
-    <string name="offline_screen_connect_with_email">T_avec votre e-mail</string>
-    <string name="offline_screen_connect_with_google">T_avec Google</string>
-    <string name="offline_screen_signup_title">T_Vous n\'avez pas encore de compte ?</string>
-    <string name="offline_screen_signup_description">T_Inscrivez-vous pour profiter de tous les avantages Intermarché, en ligne et en magasin.</string>
-    <string name="offline_screen_signup_button">T_Créer mon compte</string>
-
 
     <!-- fid screen portugal -->
     <string name="available_balance_loyalty">Saldo disponivel</string>
@@ -3044,185 +2932,295 @@
     <string name="poc_loyalty_channel">posto</string>
     <string name="deffred_loyalty_balance">Disponível %s de %s a %s</string>
     <string name="pending_loyalty_balance">Disponível %s desde %s</string>
-    <string name="dialog_error_support_code">T_Code erreur : %s</string>
-    <string name="time_standalone_formatter">HH\':\'mm</string>
-    <string name="delivery_error_empty_title">T_Ce mode de retrait est temporairement indisponible. Veuillez en sélectionner un autre.</string>
-    <string name="delivery_shipping_offered_message">T_La livraison est offerte !</string>
-    <string name="checkout_change_address_cta">T_Changer</string>
-    <string name="delivery_card_more_info_cta_narrow">T_Infos</string>
-    <string name="delivery_card_infos_pricing_dialog_title">T_À quoi correspondent les frais de préparation ?</string>
-    <string name="delivery_card_infos_pricing_dialog_message">T_Ce sont les frais qui couvrent le travail effectué par notre équipe Intermarché pour assurer la préparation de votre commande : récupérer les produits en rayons, les mettre dans des sacs, les entreposer, etc.</string>
-    <string name="delivery_card_infos_pricing_dialog_cta">T_J\'ai compris</string>
-    <string name="delivery_card_error_unavailable_title">T_Temporairement indisponible</string>
-    <string name="delivery_card_error_unavailable_message">T_Veuillez utiliser un autre mode de livraison.</string>
-    <string name="delivery_card_error_full_title">T_Ce mode de livraison est complet</string>
-    <string name="delivery_card_error_full_message">T_Nous vous invitons à choisir un autre mode de retrait.</string>
     <string name="delivery_card_error_invalid_title">@string/delivery_card_error_unavailable_title</string>
-    <string name="delivery_card_error_invalid_message">T_Le mode de livraison choisi ne permet pas de vous livrer l’intégralité de votre panier. Les produits de nos partenaires bénéficient d’un paiement en ligne uniquement. Nous vous invitons à choisir un autre mode de retrait.</string>
-    <string name="delivery_card_error_minimum_amount_title">T_Minimum de commande : %s</string>
-    <string name="delivery_card_error_max_volume_title">T_%s L maximum</string>
-    <string name="delivery_card_error_cta_continue_shopping">T_Continuer mes courses</string>
-    <string name="delivery_card_error_max_volume_cta">T_Modifiez les quantités</string>
-    <string name="delivery_card_shipping_error_not_served_message">T_Votre adresse principale n’est pas desservie par votre magasin Intermarché.</string>
-    <string name="delivery_card_shipping_error_not_served_cta">T_Changer d’adresse</string>
-    <string name="delivery_card_shipping_error_no_address_title">T_Adresse de livraison non renseignée</string>
-    <string name="delivery_card_shipping_error_no_address_message">T_Vous n’avez pas d’adresse de livraison.</string>
-    <string name="delivery_card_shipping_error_no_address_cta">T_Ajouter une adresse</string>
-    <string name="delivery_card_shipping_error_rectification_message">T_Merci de vérifier que votre adresse est correcte.</string>
-    <string name="delivery_card_shipping_error_rectification_cta">T_Vérifier mon adresse</string>
-    <string name="delivery_card_drive24_error_minimum_amount_message">T_Plus que <b>%s</b> d’achats de produits Intermarché pour profiter du Drive 24/24.</string>
-    <string name="home_store_free_delivery_first_order">T_<font color="#26845F"><b>Livraison offerte</b></font> sur votre 1re commande, hors produits partenaires</string>
-    <string name="home_store_free_delivery_first_order_cart_threshold">T_<font color="#26845F"><b>Livraison offerte</b></font> sur votre 1re commande dès %s d’achats, hors produits partenaires</string>
-    <string name="home_store_free_delivery_cart_threshold">T_<font color="#26845F"><b>Livraison offerte</b></font> dès %s d’achats, hors produits partenaires</string>
-    <string name="home_store_free_delivery_extra_costs_cart_threshold">T_<font color="#26845F"><b>Livraison offerte</b></font> dès %s d’achats, hors produits partenaires, hors surcoûts éventuels</string>
-    <string name="home_store_free_delivery_depend_timeslot_cart_threshold">T_<font color="#26845F"><b>Livraison offerte</b></font> dès %s d’achats, hors produits partenaires et selon les créneaux disponibles</string>
-    <string name="home_store_free_delivery_extra_costs_depend_timeslot_cart_threshold">T_<font color="#26845F"><b>Livraison offerte</b></font> dès %s d’achats, hors produits partenaires, hors surcoûts éventuels et selon les créneaux disponibles</string>
-    <string name="home_store_free_delivery">T_<font color="#26845F"><b>Livraison offerte</b></font> hors produits partenaires</string>
-    <string name="home_store_free_delivery_extra_costs">T_<font color="#26845F"><b>Livraison offerte</b></font> hors produits partenaires, hors surcoûts éventuels</string>
-    <string name="home_store_free_delivery_depend_timeslot">T_<font color="#26845F"><b>Livraison offerte</b></font> hors produits partenaires, selon les créneaux disponibles</string>
-    <string name="home_store_free_delivery_extra_costs_depend_timeslot">T_<font color="#26845F"><b>Livraison offerte</b></font> hors produits partenaires, hors surcoûts éventuels et selon les créneaux disponibles</string>
-    <string name="home_next_timeslot_date_format">T_EEEE dd\/MM \'à\' HH:mm</string>
-    <string name="loyalty_validate_error_already_linked_title">T_Informations</string>
-    <string name="loyalty_setup_linking_cta_primary">T_Associer ma carte de fidélité</string>
-    <string name="loyalty_setup_activating">T_Votre carte est en cours de création</string>
-    <string name="advantages_custom_offer_startup_message">T_Offre valable sur présentation de la carte de fidélité</string>
-    <string name="custom_offers_pagination_error">T_Erreur lors du chargement des offres de la semaine</string>
-    <string name="advantages_custom_offer_subtext">T_Offre de la semaine</string>
-    <string name="advantages_tile_communities">T_Les communautés</string>
-    <string name="advantages_discount_visit_bonus">T_%d \%% sur tous les fruits et légumes</string>
-    <string name="advantages_discount_visit_zero">T_Dès %1$s ou %2$s, vous bénéficiez de %3$s</string>
-    <string name="advantages_discount_visit_regular">T_Encore %1$s ou %2$s, pour bénéficier de %3$s</string>
-    <string name="advantages_discount_visit_full">T_Félicitations, vous bénéficiez de %1$s jusqu’à la fin du mois.</string>
-    <string name="custom_offers_store_warning">T_Uniquement en magasin avec la carte de fidélité</string>
-    <string name="custom_offers_store_warning_uses">T_Uniquement en magasin avec la carte de fidélité, dans la limite des bons disponibles</string>
-    <string name="custom_offers_title">T_Mes offres de la semaine</string>
-    <string name="custom_offers_offers_cgu">T_Voir les conditions d\'utilisation</string>
-    <string name="custom_offers_fav_empty_title">T_Vous n\’avez pas encore trouvé votre bonheur ?</string>
-    <string name="custom_offers_fav_empty_message">T_Ajoutez une offre à vos coups de coeur pour la retrouver en un clin d\'oeil.</string>
-    <string name="custom_offers_detail_discount_detail_bundle">T_Soit %1$s de remise immédiate pour l’achat de %2$s produits</string>
-    <string name="custom_offers_detail_discount_detail">T_Soit %1$s de remise immédiate pour l’achat de ce produit</string>
-    <string name="custom_offers_detail_discount_conditions">T_Offre non cumulable avec toutes autres offres promotionnelles en cours.</string>
-    <string name="custom_offers_detail_discount_usage_title">T_Comment profiter de cette promotion ?</string>
-    <string name="custom_offers_detail_discount_usage_store_title">T_En magasin :</string>
-    <string name="custom_offers_detail_discount_usage_store_text">T_sur présentation de la carte de fidélité.</string>
-    <string name="payment_error_cta_return_cart">T_Revenir au panier</string>
-    <string name="payment_error_cta_return_home">T_Revenir à l’accueil</string>
-    <string name="payment_error_cta_check">T_Vérifier</string>
-    <string name="payment_error_cta_choose_timeslot">T_Choisir un autre créneau</string>
     <string name="payment_error_default_title">@string/error_title</string>
-    <string name="payment_error_default_message">T_Veuillez réessayer. Si le problème persiste, nous vous invitons à revenir plus tard pour finaliser votre commande.</string>
     <string name="payment_error_default_cart_title">@string/error_title</string>
     <string name="payment_error_default_cart_message">@string/payment_error_default_message</string>
-    <string name="payment_error_cart_amount_title">T_Le montant de votre panier est inférieur au minimum autorisé.</string>
-    <string name="payment_error_cart_amount_message">T_Le minimum pour un panier Intermarché est de 1 € après application des avantages.</string>
-    <string name="payment_error_cart_big_title">T_Votre panier dépasse le nombre de produits autorisé %s.</string>
-    <string name="payment_error_cart_big_message">T_Veuillez retirer des produits pour passer votre commande.</string>
-    <string name="payment_error_cart_changed_title">T_Votre panier est susceptible d’avoir changé.</string>
-    <string name="payment_error_cart_changed_message">T_Vérifiez les articles de votre panier avant de passer votre commande.</string>
-    <string name="payment_error_empty_cart_title">T_Votre panier est vide.</string>
-    <string name="payment_error_empty_cart_message">T_Vérifiez si votre commande a déjà été enregistrée. Si c’est le cas, vous devez recevoir un e-mail de confirmation. Dans le cas contraire, merci de nous contacter.</string>
-    <string name="payment_error_loyalty_balance_title">T_Le montant saisi est supérieur à votre solde fidélité.</string>
-    <string name="payment_error_loyalty_balance_message">T_Veuillez saisir un autre montant.</string>
-    <string name="payment_error_max_amount_title">T_Votre panier dépasse le maximum autorisé %s.</string>
-    <string name="payment_error_max_amount_message">T_Veuillez retirer des produits de votre panier pour passer commande.</string>
-    <string name="payment_error_min_amount_title">T_Le montant minimum pour une commande est de %s.</string>
-    <string name="payment_error_min_amount_message">T_Veuillez ajouter des produits à votre panier pour passer commande.</string>
     <string name="payment_error_unknown_status_title">@string/error_title</string>
-    <string name="payment_error_unknown_status_message">T_Vérifiez si votre commande a bien été enregistrée. Si c’est le cas, vous devez recevoir un e-mail de confirmation. Dans le cas contraire, nous vous invitons à revenir plus tard pour finaliser votre commande.</string>
-    <string name="payment_error_restriction_title">T_Votre panier dépasse le volume maximum autorisé de %s.</string>
-    <string name="payment_error_restriction_message">T_Veuillez retirer des produits de votre panier pour passer commande.</string>
     <string name="payment_error_session_expired_title">@string/payment_error_payment_refused_title</string>
-    <string name="payment_error_session_expired_message">T_Vous avez mis un peu trop de temps pour régler. Veuillez réessayer.</string>
-    <string name="payment_error_timeslot_full_title">T_Ce créneau est complet et désormais indisponible.</string>
-    <string name="payment_error_timeslot_full_message">T_Veuillez en sélectionner un autre.</string>
-    <string name="payment_error_payment_refused_title">T_Le paiement a échoué.</string>
-    <string name="payment_error_payment_refused_message">T_Veuillez réessayer. Si le problème persiste, nous vous invitons à revenir plus tard pour finaliser votre commande.</string>
     <string name="payment_error_payment_refused_check_card_title">@string/payment_error_payment_refused_title</string>
-    <string name="payment_error_payment_refused_check_card_message">T_Vérifiez les informations de votre carte. Si le problème persiste, nous vous invitons à utiliser une autre carte.</string>
     <string name="payment_error_refused_payment_title">@string/payment_error_payment_refused_check_card_title</string>
     <string name="payment_error_refused_payment_message">@string/payment_error_payment_refused_check_card_message</string>
     <string name="payment_error_refused_payment_card_title">@string/payment_error_payment_refused_check_card_title</string>
     <string name="payment_error_refused_payment_card_message">@string/payment_error_payment_refused_check_card_message</string>
     <string name="payment_error_invalid_payment_card_title">@string/payment_error_payment_refused_check_card_title</string>
     <string name="payment_error_invalid_payment_card_message">@string/payment_error_payment_refused_check_card_message</string>
-    <string name="quantity_picker_benefit_bundle_discount_new">T_<font color="#1D1D1D">%s</font><br />DE REMISE</string>
-    <string name="productsfilters_local_producer">T_Afficher seulement les produits Producteurs d’Ici</string>
-    <string name="productsfilters_local_producer_cta">T_Qu’est-ce que c’est ?</string>
-    <string name="productsfilters_local_producer_title_info">T_Label “Producteurs d’ici”</string>
-    <string name="productsfilters_local_producer_desription_info">T_Ce sont des artisans, des PME et des agriculteurs qui cultivent, élèvent ou fabriquent leurs produits à côté de chez vous, dans un rayon de 70 km autour de votre Intermarché. Grâce à l’engagement d’Intermarché et de ces producteur en faveur d’une alimentation locale, vous pouvez manger un peu mieux tous les jours tout en contribuant à la valorisation de votre territoire.</string>
-    <string name="productsfilters_itm_only">T_Afficher uniquement les produits vendus par Intermarché</string>
-    <string name="productsfilters_footer_ok_zero">T_Pas de produits</string>
-    <string name="signup_account_incomplete_back_popup_title">T_Voulez-vous vraiment quitter la création de compte ?</string>
-    <string name="signup_account_incomplete_back_popup_message">T_Vous allez perdre les informations saisies.</string>
-    <string name="signup_account_incomplete_completion_popup_title">T_Votre compte est en cours de création.</string>
-    <string name="signup_account_incomplete_completion_popup_message">T_Souhaitez-vous poursuivre votre création de compte ?</string>
-    <string name="signup_email_error_dialog_already_linked_with_social_account_title">T_Cette adresse e-mail est associée à un compte Google ou Apple.</string>
-    <string name="signup_email_domain_not_accepted">T_Adresse e-mail non autorisée. Merci d’utiliser une adresse de type Gmail, Hotmail, Yahoo, etc.</string>
-    <string name="signup_loyalty_user_card_creation_link">T_conditions générales d’utilisation</string>
-    <string name="store_cell_open_till_part1">T_Ouvert</string>
+
     <string name="store_locator_result_error_description">@string/error_tech_message</string>
-    <string name="shopping_cart_freeshipping_message">T_Plus que %s d’achats pour profiter de la livraison offerte, hors produits partenaires.</string>
-    <string name="shopping_cart_header_mkp_free_shipping_threshold">T_Plus que <b>%1$s</b> d’achats chez notre partenaire <b>%2$s</b> pour profiter de la livraison offerte</string>
-    <string name="shopping_cart_mkp_free_shopping_dialog_title">T_Livraison offerte vendeur partenaire</string>
-    <string name="shopping_cart_mkp_free_shopping_dialog_message">T_La livraison offerte s’appliquera exclusivement
-aux frais d’expédition de ce vendeur partenaire.</string>
-    <string name="account_dashboard_entry_order_desc_none">T_Commandes en ligne et tickets de caisse</string>
-    <string name="account_dashboard_default_value_euros">- €</string>
-    <string name="games_instant_card_created_account">T_Retourner à mon compte</string>
-    <string name="account_ticket_download_title_return">T_Mon ticket retour du</string>
-    <string name="universes_unmissables_items_header">T_Immanquables</string>
-    <string name="universes_items_header">T_Rayons</string>
-    <string name="product_details_origin_not_disclosed">T_Origine non communiquée</string>
-    <string name="product_details_private_copy_tax_information">T_dont %s de copie privée</string>
-    <string name="product_details_private_copy_tax_title">T_La redevance pour copie privée, c’est quoi ?</string>
-    <string name="private_copy_tax_redirection">T_Voir la notice</string>
-    <string name="product_details_private_copy_tax_message">T_Lorsque vous achetez un support de stockage (clé USB, carte mémoire, disque dur, téléphone, ordinateur, etc.), une partie de son prix correspond à la redevance pour copie privée. Elle vous permet de copier des contenus que vous avez légalement acquis pour votre usage privé, comme par exemple enregistrer votre musique sur votre téléphone.\n\nCette redevance est reversée aux auteurs, artistes-interprètes et producteurs des œuvres copiées.\n\nPour plus d’informations, consultez la notice explicative.</string>
-    <string name="product_details_origin_killed_age">T_Age d\'abattage: %s</string>
-    <string name="product_details_origin_volaille_cat">T_Catégorie de volaille: %s</string>
-    <string name="product_details_origin_destination_culinaire">T_Destination culinaire: %s</string>
-    <string name="product_details_origin_decongele">T_Produit Décongelé: %s</string>
-    <string name="product_details_fisihing_methode">T_Méthode de capture: %s</string>
-    <string name="product_details_fisihing_machine">T_Engin de pêche: %s</string>
-    <string name="product_details_allergens_info">T_Allergène(s): %s</string>
-    <string name="product_details_origin_origin_info">T_Origine: %s</string>
-    <string name="choose_email_client_title">T_Continuer avec</string>
-    <string name="market_place_state_product">T_État:</string>
-    <string name="market_place_state_new_product_state">T_Neuf</string>
-    <string name="marketplace_state_reconditioned_correct_condition">T_Reconditionné - Etat correct</string>
-    <string name="marketplace_state_used_as_new_condition">T_Occasion - Comme neuf</string>
-    <string name="marketplace_state_used_very_good_condition">T_Occasion - Très bon état</string>
-    <string name="marketplace_state_used_as_new_explanation">T_Désigne un produit qui fonctionne parfaitement compte tenu d\'une utilisation très limitée.</string>
-    <string name="marketplace_state_used_very_good_explanation">T_Désigne un produit qui fonctionne très bien mais qui peut présenter de légers signes d\'usure.</string>
-    <string name="marketplace_state_used_good_explanation">T_Désigne un produit qui fonctionne correctement malgré des signes d\'usure.</string>
-    <string name="consomieux_recap_title">T_Faire vos courses n\'a jamais été aussi simple</string>
-    <string name="consomieux_recap_questions_bold">T_Répondez à ces 5 questions</string>
-    <string name="consomieux_recap_questions_regular">T_\nsur vos habitudes alimentaires</string>
-    <string name="consomieux_recap_shelves_bold">T_Parcourez les rayons</string>
-    <string name="consomieux_recap_shelves_regular">T_\nou scannez directement les produits.</string>
-    <string name="consomieux_recap_score_bold">T_Bénéficiez de scores personnalisés</string>
-    <string name="consomieux_recap_score_regular">T_\net de recommandations pour mieux choisir vos produits.</string>
-    <string name="consomieux_recap_faq">T_Consultez notre FAQ</string>
-    <string name="consomieux_recap_cgu">T_Conditions générales d’utilisation</string>
-    <string name="consomieux_recap_cookies">T_Politique données personnelles et cookies</string>
-    <string name="consomieux_recap_optin">T_J’accepte que mes données de préférences alimentaires soient utilisées par Intermarché à des fins de personnalisation de mon expérience client.</string>
-    <string name="questionnaire_end_title">T_Toutes vos préférences alimentaires sont prises en compte !</string>
-    <string name="questionnaire_fill_incentive">T_Complétez votre profil Mon alimentation !</string>
-    <string name="account_legal_notice_cgv_title">T_Conditions Générales de Vente</string>
-    <string name="account_legal_notice_market_place_title">T_Conditions Générales MarketPlace</string>
-    <string name="account_legal_notice_cgu_fid_title">T_Conditions Générales d’utilisation Fidélité</string>
     <string name="description_label">T_Label certifiant qu\'un produit est issu de l\'agriculture biologique telle que pratiquée sur le territoire européen. Ce nouveau label a été sélectionné par les européens à l\'issue d\'un vote public. Il s\'applique à tous les produits biologiques de l\'Union Européenne depuis juillet 2010.</string>
     <string name="order_mkp_contact_seller_mail_length">%1d/%2d</string>
-    <string name="orders_list_filter_title">T_Période</string>
-    <string name="account_incomplete_title">T_Créer mon compte</string>
+
 
     <!-- reCaptcha -->
     <string name="captcha_error_message">T_reCAPTCHA a détecté une activité suspecte sur notre application.</string>
 
-  <!--home promotion products bloc -->
-  <string name="home_high_light_message_connected_user">T_%s Promotions</string>
-  <string name="home_secondary_message_connected_user">T_sur vos produits déja achetés</string>
-  <string name="home_high_light_message_disconnected_user">T_Découvrir nos\npromotions</string>
-  <string name="home_secondary_message_disconnected_user">T_sur une larges sélection de produits</string>
-  <string name="home_bottom_sheet_title_button">T_Tous mes produits habituels</string>
+    <!--home promotion products bloc -->
+    <string name="home_high_light_message_connected_user">T_%s Promotions</string>
+    <string name="home_secondary_message_connected_user">T_sur vos produits déja achetés</string>
+    <string name="home_high_light_message_disconnected_user">T_Découvrir nos\npromotions</string>
+    <string name="home_secondary_message_disconnected_user">T_sur une larges sélection de produits</string>
+    <string name="home_bottom_sheet_title_button">T_Tous mes produits habituels</string>
+
+    <string name="account_menu_contact_sav">Contactar o serviço pós-venda</string>
+    <string name="delivery_mode_shipping_fixed_message">A entrega já está disponível.</string>
+    <string name="delivery_mode_drive24_fixed_message">O Drive 24/24 já está disponível.</string>
+    <string name="delivery_card_shipping_first_offered_threshold">1.ª entrega gratuita a partir de %s em compras</string>
+    <string name="delivery_card_shipping_first_offered">1.ª entrega gratuita</string>
+    <string name="delivery_card_shipping_first_offered_more_info_title">1.ª entrega gratuita</string>
+    <string name="delivery_card_shipping_offered_more_info_title">Entrega gratuita</string>
+    <string name="delivery_card_shipping_offered_more_info_message">Exceto produtos parceiros.</string>
+    <string name="delivery_card_shipping_pricing_threshold_below">até %s</string>
+    <string name="delivery_card_shipping_pricing_first_offered">1.ª entrega gratuita⁽¹⁾</string>
+    <string name="delivery_card_shipping_pricing_conditions">*As taxas podem variar em função do horário escolhido no momento da encomenda. Exceto produtos parceiros.</string>
+    <string name="delivery_card_shipping_offered_pdv_only">(1) Exceto produtos parceiros.</string>
+    <string name="delivery_card_drive24_error_max_volume_message">O seu carrinho contém mais de %s L. Reduza as quantidades para usufruir do Drive 24.</string>
+    <string name="delivery_card_drive24_error_cumbersome_message">Alguns produtos do seu carrinho (volumosos, congelados, tradicionais) não podem ser guardados no Drive 24/24.</string>
+    <string name="delivery_card_drive24_error_cumbersome_cta">Ver os produtos em questão</string>
+    <string name="delivery_card_drive24_error_cumbersome_dialog_message">Para encomendar estes produtos, escolha outra modalidade de recolha ou entrega.   Ainda assim, se pretende usufruir da recolha no Drive 24/24, elimine estes produtos do seu carrinho.</string>
+    <string name="delivery_card_drive24_error_cumbersome_dialog_cta">Eliminar estes produtos</string>
+    <string name="timeslots_drive_screen_title">Recolha no Drive</string>
+    <string name="timeslots_drive_title">Selecione um horário  para a recolha no Drive</string>
+    <string name="timeslots_offered">Oferta</string>
+    <string name="timeslots_shipping_screen_title">Entrega</string>
+    <string name="timeslots_shipping_header_address_subtile">A minha morada de Entrega</string>
+    <string name="timeslots_shipping_title">Selecione um horário  para a entrega</string>
+    <string name="timeslots_pickup_screen_title">Ponto de Recolha</string>
+    <string name="timeslots_pickup_title">Selecione um horário  para a recolha no Ponto de Recolha</string>
+    <string name="timeslots_drive24_screen_title">Drive 24/24</string>
+    <string name="timeslots_drive24_title">Selecione um horário  para a recolha no Drive 24/24</string>
+    <string name="timeslots_drive24_same_day">entre as %1s e as %2s</string>
+    <string name="timeslots_drive24_different_days">De %1s \na %2s</string>
+    <string name="timeslots_full">Cheio</string>
+    <string name="home_see_next_slots_message">Ver os horários seguintes</string>
+    <string name="loyalty_linking_content_msg">Introduza o número do seu cartão de fidelidade para o associar à sua conta Intermarché e beneficiar das vantagens, mesmo online.</string>
+    <string name="loyalty_success_account_creation_card_attach_message">O seu cartão de fidelidade foi associado com sucesso! Termine rapidamente o seu registo para usufruir de todas as vantagens online! Aceda à caixa de entrada %s para confirmar a criação da conta. A associação do cartão de fidelidade à sua conta digital pode demorar alguns minutos. Aceda à sua área pessoal para mais informações.</string>
+    <string name="winning_challenges_no_card_title">Euros a acumular nas suas marcas favoritas</string>
+    <string name="winning_challenges_no_card_desc1">Comece por</string>
+    <string name="winning_challenges_no_card_desc2">criar ou associar o seu cartão de fidelidade</string>
+    <string name="winning_challenges_no_card_desc3">na sua conta Intermarché, para participar!</string>
+    <string name="winning_challenges_no_card_expl">Como funciona?</string>
+    <string name="winning_challenges_no_card_expl_1">Participe nos desafios</string>
+    <string name="winning_challenges_no_card_expl_2">Compre produtos das suas marcas favoritas</string>
+    <string name="winning_challenges_no_card_expl_3">Apresente o seu cartão de fidelidade</string>
+    <string name="winning_challenges_no_card_expl_4">Acumule euros adicionais</string>
+    <string name="community_family_attachment_upload_error_size_empty">Tem de anexar ficheiros.</string>
+    <string name="product_not_found_desc">O produto que pesquisou não está disponível na sua loja %1$s\n\nVeja outros produtos que lhe podem interessar:</string>
+    <string name="signup_email_error_dialog_already_linked_with_social_account_message">Este endereço de e-mail encontra-se associado a uma conta Google ou Apple.</string>
+    <string name="signup_email_error_dialog_already_linked_with_social_account_description">Utilize-a para iniciar sessão.</string>
+    <string name="signup_loyalty_card_section_title">O meu programa de fidelidade</string>
+    <string name="signup_loyalty_user_has_card">Já tenho o meu cartão.</string>
+    <string name="signup_loyalty_user_card_creation">Quero criar o meu cartão de fidelidade.</string>
+    <string name="signup_loyalty_user_card_creation_title">Acumule euros e aceda imediatamente a todas as vantagens da fidelidade Intermarché!</string>
+    <string name="signup_loyalty_user_card_creation_description">Quero aderir ao programa de fidelidade Intermarché e aceito as Condições Gerais de Utilização</string>
+    <string name="signup_loyalty_user_not_interested">Não estou interessado(a) OU não o tenho à mão.</string>
+    <string name="signup_loyalty_user_not_interested_description">Não há problema: pode sempre criar ou associar o seu cartão mais tarde e usufruir de todas as vantagens da fidelidade.</string>
+    <string name="signup_loyalty_global_warning">Indique se possui um cartão de fidelidade Intermarché.</string>
+    <string name="signup_loyalty_user_card_creation_warning">Valide as Condições Gerais de Utilização</string>
+    <string name="signup_loyalty_empty_card_number_warning">Preencha os campos obrigatórios</string>
+    <string name="signup_loyalty_invalid_card_number_warning">O número do cartão é inválido</string>
+    <string name="account_legal_notice_screen_title">Aviso legal</string>
+    <string name="account_dashboard_entry_games_title">OS MEUS JOGOS</string>
+    <string name="account_dashboard_entry_games_default_desc">Todos os jogos em curso</string>
+    <string name="account_games_hub">Os meus jogos</string>
+    <string name="games_instant_title">O jogo do momento</string>
+    <string name="games_instant_desc">Sempre que passa na caixa há hipóteses de ganhar</string>
+    <string name="games_challenges_title">Os desafios vencedores</string>
+    <string name="games_challenges_desc">Desafios nas suas marcas favoritas para acumular euros adicionais</string>
+    <string name="games_big_games_title">Os Grandes Jogos de Fidelidade</string>
+    <string name="games_big_games_desc">Há vários packs para ganhar ao longo do ano</string>
+    <string name="games_play">Participar</string>
+    <string name="games_instant_barcode">Número do código de barras</string>
+    <string name="games_instant_no_card_title">Jogue com o talão de compra!</string>
+    <string name="games_instant_no_card_desc">Digitalize-o ou insira o número do código de barras para tentar a sua sorte.</string>
+    <string name="games_instant_no_card_scan">Digitalizar o meu talão</string>
+    <string name="games_instant_no_card_input">Introduzir o número do código de barras</string>
+    <string name="games_instant_how_to_play">Como jogar?</string>
+    <string name="games_instant_no_card_input_title">Introduza o n.º do código de barras</string>
+    <string name="games_instant_no_card_input_cta">Validar</string>
+    <string name="games_instant_reward_win_title">Ganhou!</string>
+    <string name="games_instant_reward_win_desc">O vale de compras será enviado para o seu e-mail.</string>
+    <string name="games_instant_reward_lose_title">Não ganhou!</string>
+    <string name="games_instant_reward_lose_desc">Da próxima vez terá mais sorte.</string>
+    <string name="games_instant_reward_no_card">Quer outra hipótese de ganhar ao passar na caixa?</string>
+    <string name="games_instant_reward_no_card_cta">Criar ou associar o meu cartão</string>
+    <string name="games_instant_reward_no_card_play_again">Jogar com outro talão</string>
+    <string name="games_instant_card_created_title">E PRONTO!</string>
+    <string name="games_instant_card_created_subtitle">Mais uma hipótese\nde ganhar sempre que passa\nna caixa.</string>
+    <string name="games_instant_card_created_account">Voltar à minha conta</string>
+    <string name="product_list_shelves_endcap_bloc_title">As nossas recomendações</string>
+    <string name="product_details_origin_not_available">Origem não comunicada</string>
+    <string name="confirmation_screen_signup">Iniciar sessão</string>
+    <string name="confirmation_screen_go_home">Voltar à página inicial</string>
+    <string name="confirmation_screen_creation_success_with_activation_title">Só falta um passo:\native a sua conta.</string>
+    <string name="confirmation_screen_creation_success_with_activation_body">Irá receber um e-mail no endereço %s com uma ligação de ativação.\nEsta ligação, válida durante 7 dias, permitirá validar a criação da sua conta Intermarché.</string>
+    <string name="confirmation_screen_creation_success_without_activation_title">A sua conta foi criada com sucesso.</string>
+    <string name="confirmation_screen_creation_success_without_activation_body">Aceda à sua conta para fazer compras, descobrir as promoções e muito mais.</string>
+    <string name="confirmation_screen_cookies_text">Porque é necessário confirmar a criação da conta? Por questões de segurança, a sua conta não pode ser ativada sem que haja uma ação da sua parte. Tal permite-nos garantir que é o/a proprietário/a do endereço de e-mail mencionado.</string>
+    <string name="choose_email_client">Continuar com</string>
+    <string name="welcome_home_screen">Bem-vindo\u00A0!</string>
+    <string name="orders_list_tickets">Compras em loja</string>
+    <string name="orders_list_marketPlace">Compras em parceiros</string>
+    <string name="offline_screen_connect_with_social_account_title">Aceda à sua conta</string>
+    <string name="offline_screen_connect_with_email">com o seu e-mail</string>
+    <string name="offline_screen_connect_with_google">com Google</string>
+    <string name="offline_screen_signup_title">Ainda não tem uma conta?</string>
+    <string name="offline_screen_signup_description">Inscreva-se para usufruir de todas as vantagens Intermarché, online e em loja.</string>
+    <string name="offline_screen_signup_button">Criar a minha conta</string>
+    <string name="dialog_error_support_code">Código de erro: %s</string>
+    <string name="time_standalone_formatter">HH\':\'mm</string>
+    <string name="delivery_error_empty_title">Esta modalidade de recolha está temporariamente indisponível. Selecione outro horário.</string>
+    <string name="delivery_shipping_offered_message">A entrega é gratuita!</string>
+    <string name="checkout_change_address_cta">Alterar</string>
+    <string name="delivery_card_more_info_cta_narrow">Info</string>
+    <string name="delivery_card_infos_pricing_dialog_title">O que é a taxa de preparação?</string>
+    <string name="delivery_card_infos_pricing_dialog_message">É a taxa que cobre o trabalho realizado pela nossa equipa Intermarché para garantir a preparação da sua encomenda: recolher os produtos nas secções, colocá-los nos sacos, armazená-los, etc.</string>
+    <string name="delivery_card_infos_pricing_dialog_cta">Percebi</string>
+    <string name="delivery_card_error_unavailable_title">Temporariamente indisponível</string>
+    <string name="delivery_card_error_unavailable_message">Utilize outra modalidade de entrega.</string>
+    <string name="delivery_card_error_full_title">Esta modalidade de entrega está cheia</string>
+    <string name="delivery_card_error_full_message">Por favor, escolha outra modalidade de recolha.</string>
+    <string name="delivery_card_error_invalid_message">A modalidade de entrega escolhida não permite que o seu carrinho seja entregue na totalidade. Os produtos dos nossos parceiros têm apenas disponível o pagamento online. Por favor, escolha outra modalidade de recolha.</string>
+    <string name="delivery_card_error_minimum_amount_title">Encomenda mínima: %s</string>
+    <string name="delivery_card_error_max_volume_title">%s L, no máximo</string>
+    <string name="delivery_card_error_cta_continue_shopping">Continuar as minhas compras</string>
+    <string name="delivery_card_error_max_volume_cta">Altere as quantidades</string>
+    <string name="delivery_card_shipping_error_not_served_message">A sua morada principal não está abrangida pela sua loja Intermarché.</string>
+    <string name="delivery_card_shipping_error_not_served_cta">Alterar a morada</string>
+    <string name="delivery_card_shipping_error_no_address_title">Morada de entrega não preenchida</string>
+    <string name="delivery_card_shipping_error_no_address_message">Não tem morada de entrega.</string>
+    <string name="delivery_card_shipping_error_no_address_cta">Adicionar uma morada</string>
+    <string name="delivery_card_shipping_error_rectification_message">Verifique se a sua morada está correta.</string>
+    <string name="delivery_card_shipping_error_rectification_cta">Verificar a minha morada</string>
+    <string name="delivery_card_drive24_error_minimum_amount_message">Faltam </string>
+    <string name="home_store_free_delivery_first_order">T_<![CDATA[<font color="#26845F"><b>Livraison offerte</b></font> sur votre 1re commande, hors produits partenaires]]></string>
+    <string name="home_store_free_delivery_first_order_cart_threshold">T_<![CDATA[<font color="#26845F"><b>Livraison offerte</b></font> sur votre 1re commande dès %s d’achats, hors produits partenaires]]></string>
+    <string name="home_store_free_delivery_cart_threshold">T_<![CDATA[<font color="#26845F"><b>Livraison offerte</b></font> dès %s d’achats, hors produits partenaires]]></string>
+    <string name="home_store_free_delivery_extra_costs_cart_threshold">T_<![CDATA[<font color="#26845F"><b>Livraison offerte</b></font> dès %s d’achats, hors produits partenaires, hors surcoûts éventuels]]></string>
+    <string name="home_store_free_delivery_depend_timeslot_cart_threshold">T_<![CDATA[<font color="#26845F"><b>Livraison offerte</b></font> dès %s d’achats, hors produits partenaires et selon les créneaux disponibles]]></string>
+    <string name="home_store_free_delivery_extra_costs_depend_timeslot_cart_threshold">T_<![CDATA[<font color="#26845F"><b>Livraison offerte</b></font> dès %s d’achats, hors produits partenaires, hors surcoûts éventuels et selon les créneaux disponibles]]></string>
+    <string name="home_store_free_delivery">T_<![CDATA[<font color="#26845F"><b>Livraison offerte</b></font> hors produits partenaires]]></string>
+    <string name="home_store_free_delivery_extra_costs">T_<![CDATA[<font color="#26845F"><b>Livraison offerte</b></font> hors produits partenaires, hors surcoûts éventuels]]></string>
+    <string name="home_store_free_delivery_depend_timeslot">T_<![CDATA[<font color="#26845F"><b>Livraison offerte</b></font> hors produits partenaires, selon les créneaux disponibles]]></string>
+    <string name="home_store_free_delivery_extra_costs_depend_timeslot">T_<![CDATA[<font color="#26845F"><b>Livraison offerte</b></font> hors produits partenaires, hors surcoûts éventuels et selon les créneaux disponibles]]></string>
+
+    <string name="home_next_timeslot_date_format">EEEE, dd\/MM \'às\' HH:mm</string>
+    <string name="loyalty_validate_error_already_linked_title">Informações</string>
+    <string name="loyalty_setup_linking_cta_primary">Associar o meu cartão de fidelidade</string>
+    <string name="loyalty_setup_activating">O seu cartão está a ser criado</string>
+    <string name="advantages_custom_offer_startup_message">Oferta válida mediante apresentação do cartão de fidelidade</string>
+    <string name="custom_offers_pagination_error">Erro ao carregar as ofertas da semana</string>
+    <string name="advantages_custom_offer_subtext">Oferta da semana</string>
+    <string name="advantages_tile_communities">As comunidades</string>
+    <string name="advantages_discount_visit_bonus">%d \%% em toda a fruta e legumes</string>
+    <string name="advantages_discount_visit_zero">A partir da %1$s ou da %2$s, usufrui de %3$s</string>
+    <string name="advantages_discount_visit_regular">Faltam %1$s ou %2$s para usufruir de %3$s</string>
+    <string name="advantages_discount_visit_full">Parabéns, está a usufruir de %1$s até ao fim do mês.</string>
+    <string name="custom_offers_store_warning">Apenas em loja com o cartão de fidelidade</string>
+    <string name="custom_offers_store_warning_uses">Apenas em loja com o cartão de fidelidade, até ao limite dos vales disponíveis</string>
+    <string name="custom_offers_title">As minhas ofertas da semana</string>
+    <string name="custom_offers_offers_cgu">Ver as condições de utilização</string>
+    <string name="custom_offers_fav_empty_title">Ainda não encontrou a oferta dos seus sonhos?</string>
+    <string name="custom_offers_fav_empty_message">Adicione uma oferta aos seus favoritos para a encontrar num instante.</string>
+    <string name="custom_offers_detail_discount_detail_bundle">Que corresponde a %1$s de desconto imediato na compra de %2$s produtos</string>
+    <string name="custom_offers_detail_discount_detail">Que corresponde a %1$s de desconto imediato na compra deste produto</string>
+    <string name="custom_offers_detail_discount_conditions">Oferta não acumulável com outras ofertas promocionais em curso.</string>
+    <string name="custom_offers_detail_discount_usage_title">Como usufruir desta promoção?</string>
+    <string name="custom_offers_detail_discount_usage_store_title">Em loja:</string>
+    <string name="custom_offers_detail_discount_usage_store_text">mediante apresentação do cartão de fidelidade.</string>
+    <string name="payment_error_cta_return_cart">Voltar ao carrinho</string>
+    <string name="payment_error_cta_return_home">Voltar à página inicial</string>
+    <string name="payment_error_cta_check">Verificar</string>
+    <string name="payment_error_cta_choose_timeslot">Escolher outro horário</string>
+    <string name="payment_error_default_message">Tente novamente. Se o problema persistir, por favor, volte mais tarde para finalizar a sua encomenda.</string>
+    <string name="payment_error_cart_amount_title">O montante do seu carrinho é inferior ao mínimo autorizado.</string>
+    <string name="payment_error_cart_amount_message">O montante mínimo para um carrinho Intermarché é de 1 € após aplicação das vantagens.</string>
+    <string name="payment_error_cart_big_title">O seu carrinho ultrapassa o número de produtos autorizados %s.</string>
+    <string name="payment_error_cart_big_message">Remova produtos para realizar a sua encomenda.</string>
+    <string name="payment_error_cart_changed_title">O seu carrinho pode ter mudado.</string>
+    <string name="payment_error_cart_changed_message">Verifique os artigos do seu carrinho antes de realizar a sua encomenda.</string>
+    <string name="payment_error_empty_cart_title">O seu carrinho está vazio.</string>
+    <string name="payment_error_empty_cart_message">Verifique se a sua encomenda já foi registada. Se for esse o caso, deverá receber um e-mail de confirmação. Caso contrário, por favor, contacte-nos.</string>
+    <string name="payment_error_loyalty_balance_title">O montante introduzido é superior ao saldo do seu cartão de fidelidade.</string>
+    <string name="payment_error_loyalty_balance_message">Introduza outro montante.</string>
+    <string name="payment_error_max_amount_title">O seu carrinho ultrapassa o máximo autorizado %s.</string>
+    <string name="payment_error_max_amount_message">Remova produtos do carrinho para realizar a sua encomenda.</string>
+    <string name="payment_error_min_amount_title">O montante mínimo de uma encomenda é de %s.</string>
+    <string name="payment_error_min_amount_message">Adicione produtos ao carrinho para realizar a sua encomenda.</string>
+    <string name="payment_error_unknown_status_message">Verifique se a sua encomenda foi registada corretamente. Se for esse o caso, deverá receber um e-mail de confirmação. Caso contrário, por favor, volte mais tarde para finalizar a sua encomenda.</string>
+    <string name="payment_error_restriction_title">O seu carrinho ultrapassa o volume máximo autorizado de %s.</string>
+    <string name="payment_error_restriction_message">Remova produtos do carrinho para realizar a sua encomenda.</string>
+    <string name="payment_error_session_expired_message">Demorou demasiado tempo a efetuar o pagamento. Tente novamente.</string>
+    <string name="payment_error_timeslot_full_title">Este horário está cheio e passou a indisponível.</string>
+    <string name="payment_error_timeslot_full_message">Selecione outro horário.</string>
+    <string name="payment_error_payment_refused_title">O pagamento falhou.</string>
+    <string name="payment_error_payment_refused_message">Tente novamente. Se o problema persistir, por favor, volte mais tarde para finalizar a sua encomenda.</string>
+    <string name="payment_error_payment_refused_check_card_message">Verifique as informações do seu cartão. Se o problema persistir, por favor, utilize outro cartão.</string>
+    <string name="quantity_picker_benefit_bundle_discount_new"><![CDATA[
+    <font color="#1D1D1D">%s</font><br />DE DESCONTO
+    ]]></string>
+    <string name="productsfilters_local_producer">Mostrar apenas os produtos “Producteurs d’ici”</string>
+    <string name="productsfilters_local_producer_cta">O que é isto?</string>
+    <string name="productsfilters_local_producer_title_info">Selo “Producteurs d’ici”</string>
+    <string name="productsfilters_local_producer_desription_info">São artesãos, PME e agricultores que cultivam, criam ou fabricam os seus produtos perto de si, num raio de 70 km do seu Intermarché. Graças ao compromisso do Intermarché e destes produtores na promoção de uma alimentação local, pode comer um pouco melhor todos os dias e, ao mesmo tempo, contribuir para a valorização do seu território.</string>
+    <string name="productsfilters_itm_only">Mostrar apenas os produtos vendidos pelo Intermarché</string>
+    <string name="productsfilters_footer_ok_zero">Sem produtos</string>
+    <string name="signup_account_incomplete_back_popup_title">Pretende sair da criação de conta?</string>
+    <string name="signup_account_incomplete_back_popup_message">Irá perder as informações introduzidas.</string>
+    <string name="signup_account_incomplete_completion_popup_title">A sua conta está a ser criada.</string>
+    <string name="signup_account_incomplete_completion_popup_message">Pretende continuar a criar a conta?</string>
+    <string name="signup_email_error_dialog_already_linked_with_social_account_title">Este endereço de e-mail encontra-se associado a uma conta Google ou Apple.</string>
+    <string name="signup_email_domain_not_accepted">Endereço de e-mail não autorizado. Por favor, utilize um endereço do tipo Gmail, Hotmail, Yahoo, etc.</string>
+    <string name="signup_loyalty_user_card_creation_link">Condições Gerais de Utilização</string>
+    <string name="store_cell_open_till_part1">Aberta</string>
+    <string name="shopping_cart_freeshipping_message">Faltam %s em compras para usufruir da entrega gratuita, sem considerar produtos parceiros.</string>
+    <string name="shopping_cart_header_mkp_free_shipping_threshold">Faltam </string>
+    <string name="shopping_cart_mkp_free_shopping_dialog_title">Entrega gratuita do vendedor parceiro</string>
+    <string name="shopping_cart_mkp_free_shopping_dialog_message">A entrega gratuita aplicar-se-á exclusivamente
+        à taxa de envio deste vendedor parceiro.</string>
+    <string name="account_dashboard_entry_order_desc_none">Encomendas online e talões de compra</string>
+    <string name="account_dashboard_default_value_euros">- €</string>
+    <string name="account_ticket_download_title_return">O meu talão de devolução de</string>
+    <string name="universes_unmissables_items_header">Imperdíveis</string>
+    <string name="universes_items_header">Secções</string>
+    <string name="product_details_origin_not_disclosed">Origem não comunicada</string>
+    <string name="product_details_private_copy_tax_information">incluindo %s de cópia privada</string>
+    <string name="product_details_private_copy_tax_title">O que é a taxa da cópia privada?</string>
+    <string name="private_copy_tax_redirection">Ver o folheto</string>
+    <string name="product_details_private_copy_tax_message">Quando compra um suporte de armazenamento (pen USB, cartão de memória, disco rígido, telemóvel, computador, etc.), uma parte do seu preço corresponde à taxa da cópia privada. Esta permite copiar conteúdos que adquiriu legalmente para o seu uso privado, como, por exemplo, guardar a sua música no telemóvel.\n\nEsta taxa é paga aos autores, artistas, intérpretes e produtores das obras copiadas.\n\nPara mais informações, consulte o folheto informativo.</string>
+    <string name="product_details_origin_killed_age">Idade de abate: %s</string>
+    <string name="product_details_origin_volaille_cat">Categoria de aves: %s</string>
+    <string name="product_details_origin_destination_culinaire">Objetivo culinário: %s</string>
+    <string name="product_details_origin_decongele">Produto descongelado: %s</string>
+    <string name="product_details_fisihing_methode">Modalidade de captura: %s</string>
+    <string name="product_details_fisihing_machine">Arte de pesca: %s</string>
+    <string name="product_details_allergens_info">Alérgeno(s): %s</string>
+    <string name="product_details_origin_origin_info">Origem: %s</string>
+    <string name="choose_email_client_title">Continuar com</string>
+    <string name="market_place_state_product">Estado:</string>
+    <string name="market_place_state_new_product_state">Novo</string>
+    <string name="marketplace_state_reconditioned_correct_condition">Recondicionado - Estado funcional</string>
+    <string name="marketplace_state_used_as_new_condition">Usado - Como novo</string>
+    <string name="marketplace_state_used_very_good_condition">Usado - Muito bom estado</string>
+    <string name="marketplace_state_used_as_new_explanation">Designa um produto que funciona na perfeição, considerando uma utilização muito limitada.</string>
+    <string name="marketplace_state_used_very_good_explanation">Designa um produto que funciona muito bem, mas que pode apresentar ligeiros sinais de desgaste.</string>
+    <string name="marketplace_state_used_good_explanation">Designa um produto que funciona corretamente, apesar dos sinais de desgaste.</string>
+    <string name="consomieux_recap_title">Fazer as compras nunca foi tão fácil</string>
+    <string name="consomieux_recap_questions_bold">Responda a estas 5 perguntas</string>
+    <string name="consomieux_recap_questions_regular">\nsobre os seus hábitos alimentares</string>
+    <string name="consomieux_recap_shelves_bold">Visite as secções</string>
+    <string name="consomieux_recap_shelves_regular">\nou digitalize diretamente os produtos.</string>
+    <string name="consomieux_recap_score_bold">Usufrua de pontuações personalizadas</string>
+    <string name="consomieux_recap_score_regular">\ne de recomendações para escolher melhor os seus produtos.</string>
+    <string name="consomieux_recap_faq">Consulte as nossas FAQ</string>
+    <string name="consomieux_recap_cgu">Condições Gerais de Utilização</string>
+    <string name="consomieux_recap_cookies">Política de Dados Pessoais e Cookies</string>
+    <string name="consomieux_recap_optin">Aceito que os meus dados relativos a preferências alimentares sejam utilizados pelo Intermarché para efeitos de personalização da minha experiência de cliente.</string>
+    <string name="questionnaire_end_title">Todas as suas preferências alimentares serão tidas em conta!</string>
+    <string name="questionnaire_fill_incentive">Complete o seu perfil A Minha Alimentação!</string>
+    <string name="account_legal_notice_cgv_title">Condições Gerais de Venda</string>
+    <string name="account_legal_notice_market_place_title">Condições Gerais Marketplace</string>
+    <string name="account_legal_notice_cgu_fid_title">Condições Gerais de Utilização do cartão de fidelidade</string>
+    <string name="orders_list_filter_title">Período</string>
+    <string name="account_incomplete_title">Criar a minha conta</string>
 </resources>
 

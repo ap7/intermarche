@@ -67,7 +67,9 @@ data class Product(
     val tracking: Tracking? = null,
     val isSponsored: Boolean = false,
     val sponsoredTrackingMetadata: String? = null,
-    val endCapProductLabel: String? = null
+    val endCapProductLabel: String? = null,
+    // PEPS/ CARS analytics.
+    val partnerSponsorShipTag: String? = null
 ) : Parcelable, BaseScoreInnitObject(
     customProductScoreInnit = customProductScoreInnit,
     standardProductScoreInnit = standardProductScoreInnit

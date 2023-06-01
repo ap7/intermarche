@@ -20,19 +20,22 @@ class GetProductDetailsInteractor(
             productId = product.idProduit,
             isMarketPlace = product.marketPlace != null,
             tracking = product.tracking,
-            itemId = product.itemId
+            itemId = product.itemId,
+            partnerSponsorShipTag = product.partnerSponsorShipTag
         )
             .map {
                 it.get()
             }
     }
 
+    @Suppress("LongParameterList")
     fun getProductById(
         productId: String,
         isMarketPlace: Boolean = false,
         fromScan: Boolean = false,
         tracking: Tracking? = null,
-        itemId: String? = null
+        itemId: String? = null,
+        partnerSponsorShipTag: String? = null
     ): Single<Optional<ProductDetails>> {
         return scoreLevelsRepository.getScoreLevels()
             .onErrorReturn {
@@ -48,7 +51,8 @@ class GetProductDetailsInteractor(
                             scoreLevels = scoreLevels,
                             considerStock = fromScan,
                             tracking = tracking,
-                            itemId = itemId
+                            itemId = itemId,
+                            sponsorShipTag = partnerSponsorShipTag
                         )
                     }
             }

@@ -67,6 +67,8 @@ data class ProductJson(
     @SerializedName("metadataTracking") val metadataTracking: String? = null,
     @SerializedName("sponsored") val sponsored: Boolean? = null,
     @SerializedName("everydayProductAtBestPrice") val isEverydayProductAtBestPrice: Boolean? = null,
+    // PEPS/CARS sw tracking.
+    @SerializedName("sponsorShipTag") val sponsorShipTag: String? = null
 ) {
 
     @Keep

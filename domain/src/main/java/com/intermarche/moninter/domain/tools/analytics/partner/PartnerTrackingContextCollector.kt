@@ -9,10 +9,13 @@ interface PartnerTrackingContextCollector {
     }
 
     @WorkerThread
-    fun generateTrackingData(originType: OriginType? = null)
+    fun generateTrackingData(originType: OriginType? = null, sponsorShipTag: String? = null)
 
     @WorkerThread
     fun retrieveTrackingValues(): Map<String, String>
+
+    @WorkerThread
+    fun recycle()
 }
 
 sealed class OriginType(val key: String) {

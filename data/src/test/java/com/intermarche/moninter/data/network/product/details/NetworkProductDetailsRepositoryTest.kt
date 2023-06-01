@@ -2,7 +2,6 @@ package com.intermarche.moninter.data.network.product.details
 
 import android.content.SharedPreferences
 import com.google.common.truth.Truth
-import com.intermarche.moninter.data.network.ItmInterceptor
 import com.intermarche.moninter.data.network.product.ProductMarketPlaceJson
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.CATEGORISATION
 import com.intermarche.moninter.data.network.product.details.NetworkProductDetailsRepository.ProductDetailsApiExtensions.FEATURES
@@ -29,6 +28,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentMatchers
 import org.mockito.Mock
+import org.mockito.Mockito.never
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoMoreInteractions
 import org.mockito.junit.MockitoJUnitRunner
@@ -45,8 +45,6 @@ class NetworkProductDetailsRepositoryTest {
     @Mock
     private lateinit var trackingProvider: PartnerTrackingContextCollector
 
-    @Mock
-    private lateinit var itmInterceptor: ItmInterceptor
     private lateinit var repository: NetworkProductDetailsRepository
 
     @Before
@@ -129,10 +127,11 @@ class NetworkProductDetailsRepositoryTest {
                     detailsJson.extension!!.informations!!.sections
             }
         verify(trackingProvider).generateTrackingData(originType = OriginType.Product)
+        verify(trackingProvider).recycle()
     }
 
     @Test
-    fun should_drop_value_in_orgin_when_it_is_null() {
+    fun should_drop_value_in_origin_when_it_is_null() {
         val productCategoriesJsonCopy = Data.productCategoriesJson.copy(
             origin = mutableMapOf(
                 "fishingSubZone" to null,
@@ -174,6 +173,7 @@ class NetworkProductDetailsRepositoryTest {
                 )
             }
         verify(trackingProvider).generateTrackingData(originType = OriginType.Product)
+        verify(trackingProvider).recycle()
     }
 
     @Test
@@ -221,6 +221,7 @@ class NetworkProductDetailsRepositoryTest {
                 it.get().privateCopyTax == 1.0
             }
         verify(trackingProvider).generateTrackingData(originType = OriginType.Product)
+        verify(trackingProvider).recycle()
     }
 
     @Test
@@ -278,6 +279,7 @@ class NetworkProductDetailsRepositoryTest {
                 it.get().privateCopyTax == 3.0
             }
         verify(trackingProvider).generateTrackingData(originType = OriginType.Product)
+        verify(trackingProvider).recycle()
     }
 
     @Test
@@ -295,6 +297,7 @@ class NetworkProductDetailsRepositoryTest {
         // Then
         test.assertError(RuntimeException::class.java)
         verify(trackingProvider).generateTrackingData(originType = OriginType.Product)
+        verify(trackingProvider, never()).recycle()
     }
 
     @Test

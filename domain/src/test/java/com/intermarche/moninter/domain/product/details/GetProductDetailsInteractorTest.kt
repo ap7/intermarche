@@ -108,6 +108,7 @@ class GetProductDetailsInteractorTest {
                 eq(emptyList()),
                 any(),
                 any(),
+                any(),
                 any()
             )
         )

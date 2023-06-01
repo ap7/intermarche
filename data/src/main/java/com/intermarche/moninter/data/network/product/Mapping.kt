@@ -133,7 +133,8 @@ internal fun ProductJson.toProduct(
         },
         isSponsored = sponsored ?: false,
         sponsoredTrackingMetadata = metadataTracking,
-        endCapProductLabel = endCapTitle
+        endCapProductLabel = endCapTitle,
+        partnerSponsorShipTag = sponsorShipTag
     )
 }
 

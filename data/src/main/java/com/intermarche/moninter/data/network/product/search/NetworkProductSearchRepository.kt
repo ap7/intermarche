@@ -78,7 +78,8 @@ class NetworkProductSearchRepository(
                         it.toProductList(scoreLevels)
                     }
                 } else {
-                    if (query.pageIndex == 1) {
+                    val isFirstPage = query.pageIndex == 1
+                    if (isFirstPage) {
                         val originType = if (query.text.isNullOrBlank()) {
                             OriginType.ListProduct
                         } else {

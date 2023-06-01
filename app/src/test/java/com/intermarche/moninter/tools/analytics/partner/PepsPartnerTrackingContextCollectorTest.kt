@@ -5,6 +5,7 @@ import com.intermarche.moninter.domain.tools.analytics.partner.OriginType
 import com.intermarche.moninter.tools.analytics.partner.PepsPartnerTrackingContextCollector.Companion.LAST_PAGE_KEY
 import com.intermarche.moninter.tools.analytics.partner.PepsPartnerTrackingContextCollector.Companion.ORIGIN_TYPE_KEY
 import com.intermarche.moninter.tools.analytics.partner.PepsPartnerTrackingContextCollector.Companion.PAGE_KEY
+import com.intermarche.moninter.tools.analytics.partner.PepsPartnerTrackingContextCollector.Companion.PRODUCT_SW_KEY
 import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.consent.Purposes
 import com.intermarche.moninter.utils.CoroutinesTestRule
@@ -125,6 +126,75 @@ class PepsPartnerTrackingContextCollectorTest {
         val result = trackingContextCollector.retrieveTrackingValues()
         assertThat(result.isEmpty())
         verifyNoInteractions(uuidProvider)
+    }
+
+    @Test
+    fun shouldGenerateTrackingDataWithSwTagWhenPassed() {
+        // Given
+        val expectedTag = "swTag"
+        userConsentStateFlow.update { true }
+        testScope.testScheduler.advanceUntilIdle()
+        // WHEN
+        trackingContextCollector.generateTrackingData(
+            originType = OriginType.ListProduct,
+            sponsorShipTag = expectedTag
+        )
+        // THEN
+        val result = trackingContextCollector.retrieveTrackingValues()
+        verify(uuidProvider).invoke()
+        assertThat(result.isNotEmpty())
+        assertThat(result.containsKey(PAGE_KEY))
+        assertThat(result[PAGE_KEY]).isEqualTo(pageIdFixture)
+        assertThat(result.containsKey(ORIGIN_TYPE_KEY))
+        assertThat(result[ORIGIN_TYPE_KEY]).isEqualTo(OriginType.ListProduct.key)
+        assertThat(result.containsKey(LAST_PAGE_KEY)).isFalse()
+        assertThat(result.containsKey(PRODUCT_SW_KEY)).isTrue()
+        assertThat(result[PRODUCT_SW_KEY]).isEqualTo(expectedTag)
+    }
+
+    @Test
+    fun shouldDeleteOldTagWhenRecycle() {
+        // Given
+        val expectedTag = "swTag"
+        userConsentStateFlow.update { true }
+        testScope.testScheduler.advanceUntilIdle()
+        // WHEN
+        trackingContextCollector.generateTrackingData(
+            originType = OriginType.ListProduct,
+            sponsorShipTag = expectedTag
+        )
+        trackingContextCollector.recycle()
+
+        // THEN
+        val result = trackingContextCollector.retrieveTrackingValues()
+        verify(uuidProvider).invoke()
+        assertThat(result.isEmpty())
+    }
+
+    @Test
+    fun shouldSaveLastPageWhenRecycle() {
+        // Given
+        userConsentStateFlow.update { true }
+        testScope.testScheduler.advanceUntilIdle()
+        // WHEN
+        trackingContextCollector.generateTrackingData(
+            originType = OriginType.ListProduct,
+            sponsorShipTag = "tag"
+        )
+        trackingContextCollector.recycle()
+        trackingContextCollector.generateTrackingData(originType = OriginType.Search)
+
+        // THEN
+        val result = trackingContextCollector.retrieveTrackingValues()
+        verify(uuidProvider, times(2)).invoke()
+        assertThat(result.isNotEmpty())
+        assertThat(result.containsKey(PAGE_KEY))
+        assertThat(result[PAGE_KEY]).isEqualTo(pageIdFixture2)
+        assertThat(result.containsKey(ORIGIN_TYPE_KEY))
+        assertThat(result[ORIGIN_TYPE_KEY]).isEqualTo(OriginType.Search.key)
+        assertThat(result.containsKey(LAST_PAGE_KEY)).isTrue()
+        assertThat(result[LAST_PAGE_KEY]).isEqualTo(pageIdFixture)
+        assertThat(result.containsKey(PRODUCT_SW_KEY)).isFalse()
     }
 
     @Test

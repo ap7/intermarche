@@ -34,7 +34,8 @@ class NetworkProductDetailsRepository(
         scoreLevels: List<ScoreLevel>,
         considerStock: Boolean,
         tracking: Tracking?,
-        itemId: String?
+        itemId: String?,
+        sponsorShipTag: String?
     ): Single<Optional<ProductDetails>> {
         return if (considerStock) {
             productSearchApi.scan(
@@ -51,7 +52,10 @@ class NetworkProductDetailsRepository(
             )
         } else {
             itmInterceptor.trackingHeader = tracking
-            trackingContextCollector.generateTrackingData(originType = OriginType.Product)
+            trackingContextCollector.generateTrackingData(
+                originType = OriginType.Product,
+                sponsorShipTag = sponsorShipTag
+            )
 
             productSearchApi.productDetails(
                 storeId,
@@ -69,7 +73,10 @@ class NetworkProductDetailsRepository(
                 itemId
             )
         }
-            .map { Optional(it.toDomain(scoreLevels)) }
+            .map {
+                trackingContextCollector.recycle()
+                Optional(it.toDomain(scoreLevels))
+            }
     }
 
     override fun getAdditiveDetails(ids: String): Single<List<AdditiveDetail>> {

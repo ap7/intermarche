@@ -8,6 +8,7 @@ import io.reactivex.Single
 
 interface ProductDetailsRepository {
 
+    @Suppress("LongParameterList")
     fun getProductDetails(
         storeId: String,
         productId: String,
@@ -15,7 +16,8 @@ interface ProductDetailsRepository {
         scoreLevels: List<ScoreLevel> = emptyList(),
         considerStock: Boolean = false,
         tracking: Tracking? = null,
-        itemId: String? = null
+        itemId: String? = null,
+        sponsorShipTag: String? = null
     ): Single<Optional<ProductDetails>>
 
     fun getAdditiveDetails(ids: String): Single<List<AdditiveDetail>>

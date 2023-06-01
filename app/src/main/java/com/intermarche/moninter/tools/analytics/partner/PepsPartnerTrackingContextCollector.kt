@@ -7,6 +7,7 @@ import com.intermarche.moninter.domain.tools.analytics.partner.PartnerTrackingCo
 import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.consent.Purposes
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -31,9 +32,12 @@ class PepsPartnerTrackingContextCollector(
 
         @VisibleForTesting
         internal const val ORIGIN_TYPE_KEY = "x-itm-tracking-origin-type"
+
+        @VisibleForTesting
+        internal const val PRODUCT_SW_KEY = "x-itm-tracking-product-sw"
     }
 
-    private val trackingContext = mutableMapOf<String, String>()
+    private val trackingContext = ConcurrentHashMap<String, String>()
     private var hasUserConsent = false
 
     init {
@@ -45,18 +49,28 @@ class PepsPartnerTrackingContextCollector(
         }
     }
 
-    override fun generateTrackingData(originType: OriginType?) {
+    override fun generateTrackingData(originType: OriginType?, sponsorShipTag: String?) {
         if (hasUserConsent) {
             trackingContext[PAGE_KEY].safeUpdateContextValue(LAST_PAGE_KEY)
             originType?.key.safeUpdateContextValue(ORIGIN_TYPE_KEY)
+            sponsorShipTag?.safeUpdateContextValue(PRODUCT_SW_KEY)
             trackingContext[PAGE_KEY] = uuidProvider().toString()
         }
     }
 
-    override fun retrieveTrackingValues(): Map<String, String> = if (hasUserConsent) {
-        trackingContext
-    } else {
-        emptyMap()
+    override fun retrieveTrackingValues(): Map<String, String> =
+        if (hasUserConsent && trackingContext.containsKey(PAGE_KEY)) {
+            trackingContext
+        } else {
+            emptyMap()
+        }
+
+    override fun recycle() {
+        val lastPage = trackingContext[PAGE_KEY]
+        trackingContext.clear()
+        if (hasUserConsent) {
+            lastPage.safeUpdateContextValue(LAST_PAGE_KEY)
+        }
     }
 
     private fun String?.safeUpdateContextValue(key: String) {

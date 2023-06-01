@@ -1,54 +1,57 @@
 package com.intermarche.moninter.ui.prospectus.prosprectusList
 
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.home.UiHomeProspectus
 import com.intermarche.moninter.ui.home.toUiHomeProspectus
-import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.toState
-import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.rxkotlin.plusAssign
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.rx2.await
 
 class ProspectusListViewModel(
     private val useCase: ProspectusProviderUseCase,
-    val storeManager: UserStoresManager
-) : ViewModel() {
+    private val storeManager: UserStoresManager,
+    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) : ViewModel(), DefaultLifecycleObserver {
 
-    private val _state = MutableStateFlow<State<List<UiHomeProspectus>>>(loading())
-    val state: StateFlow<State<List<UiHomeProspectus>>> = _state
+    private var reload = MutableSharedFlow<Boolean>()
+    val state: StateFlow<State<ProspectusGridUiState>> = reload.map { forceLoad ->
+        val store = storeManager.getStoreOrError().await()
+        ProspectusGridUiState(
+            useCase.getHomeProspectuses(store.id, forceLoad).getOrThrow()
+                .map { it.toUiHomeProspectus() }
+        ).toState()
+    }.catch {
+        emit(it.toState())
+    }.flowOn(backgroundDispatcher)
+        .stateIn(viewModelScope, SharingStarted.Eagerly, State.Loading(null))
 
-    private val disposables = CompositeDisposable()
-
-    init {
-        getProspectus()
-    }
-
-    fun getProspectus() {
-        _state.value = loading()
-
-        disposables += storeManager.getStoreOrError().flatMap {
-            val storeId = it.id
-            useCase.getHomeProspectuses(storeId, false)
-                .map { prospectusList -> prospectusList.map { item -> item.toUiHomeProspectus() } }
+    fun reloadProspectus() {
+        viewModelScope.launch {
+            reload.emit(true)
         }
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe({ listOfUiHomeProspectus ->
-                _state.value = listOfUiHomeProspectus.toState()
-            }, {
-                _state.value = State.Error(it)
-            })
     }
 
-    override fun onCleared() {
-        disposables.clear()
-        super.onCleared()
+    override fun onResume(owner: LifecycleOwner) {
+        super.onResume(owner)
+        viewModelScope.launch {
+            reload.emit(false)
+        }
     }
 }
 
@@ -60,3 +63,7 @@ class ProspectusListViewModelFactory(
         return ProspectusListViewModel(getProspectusUseCase, storeManager) as T
     }
 }
+
+data class ProspectusGridUiState(
+    val uiHomeProspectusList: List<UiHomeProspectus>
+)

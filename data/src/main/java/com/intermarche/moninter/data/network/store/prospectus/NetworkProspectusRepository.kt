@@ -1,37 +1,62 @@
 package com.intermarche.moninter.data.network.store.prospectus
 
 import com.intermarche.moninter.data.cache.Cache
+import com.intermarche.moninter.data.network.executeSafeApiCall
 import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.nullIfEmpty
+import com.intermarche.moninter.utils.runSuspendCatching
 import io.reactivex.Single
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class NetworkProspectusRepository(
     private val prospectusWsApi: ProspectusITMApi,
     private val cacheHomeProspectus: Cache<Array<HomeProspectus>>,
     private val cacheProspectus: Cache<Prospectus>,
-    private val cacheProductList: Cache<ProspectusProductListResponseJson>
+    private val cacheProductList: Cache<ProspectusProductListResponseJson>,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ProspectusRepository {
 
-    override fun getHomeProspectuses(
+    override suspend fun getHomeProspectuses(
         storeId: String,
         forceLoad: Boolean
-    ): Single<List<HomeProspectus>> {
-        if (!forceLoad) {
-            cacheHomeProspectus.get(storeId)?.let {
-                return Single.just(it.toList())
+    ): Result<List<HomeProspectus>> {
+        return withContext(backgroundDispatcher) {
+            if (!forceLoad) {
+                return@withContext runSuspendCatching {
+                    cacheHomeProspectus.get(storeId)?.asList()
+                        ?: getProspectusListFromApi(storeId).getOrDefault(emptyList())
+                }
+            }
+            return@withContext getProspectusListFromApi(storeId)
+        }
+    }
+
+    private suspend fun getProspectusListFromApi(storeId: String): Result<List<HomeProspectus>> {
+        return withContext(backgroundDispatcher) {
+            if (FeatureFlippingConfig.isProspectusIpaperEnabled()) {
+                executeSafeApiCall {
+                    prospectusWsApi.getProspectusesIpaper(storeId).toProspectusList()
+                }
+            } else {
+                executeSafeApiCall {
+                    prospectusWsApi.getProspectuses(storeId).map {
+                        it.toHomeProspectus()
+                    }
+                }
+            }.onSuccess {
+                runSuspendCatching {
+                    cacheHomeProspectus.put(storeId, it.toTypedArray())
+                }
+            }.recover {
+                cacheHomeProspectus.get(storeId)?.asList() ?: throw it
             }
         }
-
-        return prospectusWsApi.getProspectuses(storeId)
-            .map { list -> list.map { it.toHomeProspectus() } }
-            .doOnSuccess { cacheHomeProspectus.put(storeId, it.toTypedArray()) }
-            .onErrorResumeNext {
-                val cachedValue = cacheHomeProspectus.get(storeId)?.toList()
-                if (cachedValue != null) Single.just(cachedValue) else Single.error(it)
-            }
     }
 
     override fun getProspectus(

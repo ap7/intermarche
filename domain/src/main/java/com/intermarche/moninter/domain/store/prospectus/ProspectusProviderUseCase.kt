@@ -2,12 +2,14 @@ package com.intermarche.moninter.domain.store.prospectus
 
 import io.reactivex.Single
 
-class ProspectusProviderUseCase(private val prospectusRepository: ProspectusRepository) {
+class ProspectusProviderUseCase(
+    private val prospectusRepository: ProspectusRepository
+) {
 
-    fun getHomeProspectuses(
+    suspend fun getHomeProspectuses(
         storeId: String,
         forceLoad: Boolean = false
-    ): Single<List<HomeProspectus>> {
+    ): Result<List<HomeProspectus>> {
         return prospectusRepository.getHomeProspectuses(storeId, forceLoad)
     }
 

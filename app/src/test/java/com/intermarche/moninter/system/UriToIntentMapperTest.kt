@@ -553,7 +553,11 @@ class UriToIntentMapperTest {
     @Test
     fun should_dispatch_link_to_filtered_search() {
         runTest {
-            val expectedOptions = SearchActivity.DeepLinkOptions("pomme", listOf(2465, 5935), isProductNotFound = false)
+            val expectedOptions = SearchActivity.DeepLinkOptions(
+                "pomme",
+                listOf(2465, 5935),
+                isProductNotFound = false
+            )
             val result = intentMapper.dispatchData(Uri.parse(filteredSearchLink)).getOrNull()!!
             Truth.assertThat(result.component!!.className)
                 .isEqualTo(SearchActivity::class.java.canonicalName)
@@ -665,7 +669,7 @@ class UriToIntentMapperTest {
                 Single.just(store)
             )
             given(prospectusProviderUseCase.getHomeProspectuses(storeStatusPresent.store.id)).willReturn(
-                Single.just(listOf(prospectus))
+                Result.success(listOf(prospectus))
             )
             // when
             val result = intentMapper.dispatchData(Uri.parse(prospectusLink)).getOrThrow()
@@ -691,7 +695,7 @@ class UriToIntentMapperTest {
             )
 
             given(prospectusProviderUseCase.getHomeProspectuses(storeStatusPresent.store.id)).willReturn(
-                Single.just(listOf(prospectus))
+                Result.success(listOf(prospectus))
             )
             given(userStoreManager.getStoreOrError()).willReturn(
                 Single.just(

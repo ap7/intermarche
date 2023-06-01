@@ -434,6 +434,12 @@
       "name": "Carburants fiche magasin",
       "description": "",
       "isEnabled": false
+    },
+    {
+      "id": "tech_prospectus_Ipaper",
+      "name": "Prospectus Ipaper (Portugal on fr off)",
+      "description": "",
+      "isEnabled": true
     }
   ]
 }

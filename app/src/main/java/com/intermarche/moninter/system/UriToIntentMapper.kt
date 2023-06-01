@@ -678,9 +678,12 @@ class UriToIntentMapper(
                     if (isHubRedirection) {
                         createProspectusHubIntent()
                     } else {
-                        prospectusProviderUseCase.getHomeProspectuses(store.id).await().let {
-                            handleProspectusLink(uri, it)
-                        }
+                        handleProspectusLink(
+                            uri,
+                            prospectusProviderUseCase.getHomeProspectuses(store.id).getOrDefault(
+                                emptyList()
+                            )
+                        )
                     }
                 }
             }.onFailure {

@@ -35,6 +35,17 @@ class Data {
             )
         }
 
+        val prospectusIpaperItemJson by lazy {
+            ProspectusIpaperItemJson(
+                title = "name",
+                cover = "https://intermarche.webalogues.fr/uploads/catalog/3255/images/3/0.jpg",
+                endDate = "2018-01-21T23:55:06+01:00",
+                startDate = "2018-01-16T00:00:06+01:00",
+                id = "3255",
+                url = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01"
+            )
+        }
+
         val prospectus2 by lazy {
             HomeProspectusResponseJson.HomeProspectusJson(
                 name = "En gros, c'est moins cher.",
@@ -242,6 +253,17 @@ class Data {
         val prospectus1 by lazy {
             HomeProspectus(
                 name = "Les 4 semaines les moins chères de France",
+                thumbnailUrl = "https://intermarche.webalogues.fr/uploads/catalog/3255/images/3/0.jpg",
+                validityStartDate = ZonedDateTime.of(2018, 1, 16, 0, 0, 6, 0, ZoneId.of("+01:00")),
+                validityEndDate = ZonedDateTime.of(2018, 1, 21, 23, 55, 6, 0, ZoneId.of("+01:00")),
+                catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
+                catalogId = 3255
+            )
+        }
+
+        val prospectusIpaper by lazy {
+            HomeProspectus(
+                name = "name",
                 thumbnailUrl = "https://intermarche.webalogues.fr/uploads/catalog/3255/images/3/0.jpg",
                 validityStartDate = ZonedDateTime.of(2018, 1, 16, 0, 0, 6, 0, ZoneId.of("+01:00")),
                 validityEndDate = ZonedDateTime.of(2018, 1, 21, 23, 55, 6, 0, ZoneId.of("+01:00")),

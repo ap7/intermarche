@@ -1,10 +1,10 @@
 package com.intermarche.moninter.data.network.store.prospectus
 
 import android.content.SharedPreferences
+import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.store.prospectus.Data.Json
-import com.intermarche.moninter.data.network.store.prospectus.HomeProspectusResponseJson.HomeProspectusJson
 import com.intermarche.moninter.domain.product.CurrentlyBenefit
 import com.intermarche.moninter.domain.product.search.FilterType
 import com.intermarche.moninter.domain.product.search.Query
@@ -12,7 +12,10 @@ import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
+import com.intermarche.moninter.utils.BuildConfig
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.check
@@ -23,7 +26,11 @@ import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.times
 import io.reactivex.Single
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.ArgumentCaptor
@@ -52,6 +59,13 @@ class NetworkProspectusRepositoryTest {
     lateinit var mockPrefs: SharedPreferences
     private val data = Data()
 
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val testDispatcher = UnconfinedTestDispatcher()
+
+    @ExperimentalCoroutinesApi
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule(testDispatcher)
+
     private lateinit var repository: NetworkProspectusRepository
 
     @Before
@@ -64,77 +78,135 @@ class NetworkProspectusRepositoryTest {
             prospectusListCache
         )
         FeatureFlippingLocal.init(mockPrefs)
+
+        given(
+            mockPrefs.getBoolean(
+                FeatureFlippingConfig.getProspectusIpaperId(),
+                if (BuildConfig.FLAVOR == "fr") false else true
+            )
+        ).willReturn(false)
+    }
+
+    @Test
+    fun should_choose_regular_api_FF_ipaper_OFF() {
+        runTest {
+            given(
+                mockPrefs.getBoolean(
+                    eq(FeatureFlippingConfig.getProspectusIpaperId()),
+                    any()
+                )
+            ).willReturn(false)
+            given(apiItm.getProspectusesIpaper("2")).willReturn(ProspectusIpaperListJson())
+            given(apiItm.getProspectuses("2")).willReturn(listOf())
+            repository.getHomeProspectuses("2")
+            verify(apiItm, once()).getProspectuses(eq("2"))
+            verify(apiItm, never()).getProspectusesIpaper(eq("2"))
+        }
+    }
+
+    @Test
+    fun should_choose_ipaper_api_FF_ON() {
+        runTest {
+            given(
+                mockPrefs.getBoolean(
+                    eq(FeatureFlippingConfig.getProspectusIpaperId()),
+                    any()
+                )
+            ).willReturn(true)
+            given(apiItm.getProspectusesIpaper("2")).willReturn(ProspectusIpaperListJson())
+            given(apiItm.getProspectuses("2")).willReturn(listOf())
+            repository.getHomeProspectuses("2")
+            verify(apiItm, never()).getProspectuses(eq("2"))
+            verify(apiItm, once()).getProspectusesIpaper(eq("2"))
+        }
     }
 
     @Test
     fun should_get_homeProspectuses() {
-        // Given
-        given(apiItm.getProspectuses(any())).willReturn(
-            Single.create<List<HomeProspectusJson>> { emitter ->
-                emitter.onSuccess(
-                    listOf(
-                        data.json.prospectus1,
-                        data.json.prospectus2,
-                        data.json.prospectus3
-                    )
+        runTest {
+            given(
+                mockPrefs.getBoolean(
+                    eq(FeatureFlippingConfig.getProspectusIpaperId()),
+                    any()
                 )
-            }
-        )
-        // Then
-        repository.getHomeProspectuses("2")
-            .test()
-            .assertNoErrors()
-            .assertComplete()
-            .assertValue(
+            ).willReturn(false)
+            // Given
+            given(apiItm.getProspectuses("2")).willReturn(
                 listOf(
-                    data.domain.prospectus1,
-                    data.domain.prospectus2,
-                    data.domain.prospectus3
+                    data.json.prospectus1,
+                    data.json.prospectus2,
+                    data.json.prospectus3
                 )
             )
-        verify(homeProspectusCache).put(
-            eq("2"),
-            eq(arrayOf(data.domain.prospectus1, data.domain.prospectus2, data.domain.prospectus3)),
-            any()
-        )
+            // Then
+            Truth.assertThat(repository.getHomeProspectuses("2"))
+                .isEqualTo(
+                    Result.success(
+                        listOf(
+                            data.domain.prospectus1,
+                            data.domain.prospectus2,
+                            data.domain.prospectus3
+                        )
+                    )
+                )
+            verify(homeProspectusCache).put(
+                eq("2"),
+                eq(
+                    arrayOf(
+                        data.domain.prospectus1,
+                        data.domain.prospectus2,
+                        data.domain.prospectus3
+                    )
+                ),
+                any()
+            )
+        }
     }
 
     @Test
     fun should_get_empty_homeProspectus() {
-        given(apiItm.getProspectuses(any())).willReturn(
-            Single.create { emitter ->
-                emitter.onSuccess(
-                    listOf()
+        runTest {
+            given(
+                mockPrefs.getBoolean(
+                    FeatureFlippingConfig.getProspectusIpaperId(),
+                    FeatureFlippingConfig.isProspectusIpaperEnabled()
                 )
-            }
-        )
+            ).willReturn(false)
+            given(apiItm.getProspectuses(any())).willReturn(
+                listOf()
+            )
 
-        // Then
-        repository.getHomeProspectuses("2")
-            .test()
-            .assertValue(emptyList())
-        verify(homeProspectusCache, once()).get(any())
+            // Then
+            Truth.assertThat(repository.getHomeProspectuses("2"))
+                .isEqualTo(Result.success(listOf<HomeProspectus>()))
+            verify(homeProspectusCache, once()).get(any())
+        }
     }
 
     @Test
     fun should_get_data_from_cache_when_cache_has_prospectus() {
-        // Given
-        FeatureFlippingLocal.isTesting = true
-        given(homeProspectusCache.get(eq("12345"))).willReturn(
-            arrayOf(
-                data.domain.prospectus1,
-                data.domain.prospectus2,
-                data.domain.prospectus3
+        runTest {
+            // Given
+            FeatureFlippingLocal.isTesting = true
+            given(
+                mockPrefs.getBoolean(
+                    FeatureFlippingConfig.getProspectusIpaperId(),
+                    FeatureFlippingConfig.isProspectusIpaperEnabled()
+                )
+            ).willReturn(false)
+            given(homeProspectusCache.get(eq("12345"))).willReturn(
+                arrayOf(
+                    data.domain.prospectus1,
+                    data.domain.prospectus2,
+                    data.domain.prospectus3
+                )
             )
-        )
 
-        // When
-        val test = repository.getHomeProspectuses("12345").test()
+            // When
+            val test = repository.getHomeProspectuses("12345").getOrNull()
 
-        // Then
-        test.assertNoErrors()
-            .assertComplete()
-            .assertValue(
+            // Then
+            Truth.assertThat(test).isEqualTo(
                 listOf(
                     data.domain.prospectus1,
                     data.domain.prospectus2,
@@ -142,32 +214,32 @@ class NetworkProspectusRepositoryTest {
                 )
             )
 
-        verifyNoInteractions(apiItm)
+            verifyNoInteractions(apiItm)
+        }
     }
 
     @Test
     fun should_not_get_data_from_cache_when_forceLoad_is_specified() {
-        // Given
-        FeatureFlippingLocal.isTesting = true
-        given(apiItm.getProspectuses(any())).willReturn(
-            Single.create<List<HomeProspectusJson>> { emitter ->
-                emitter.onSuccess(
-                    listOf(
-                        data.json.prospectus1,
-                        data.json.prospectus2,
-                        data.json.prospectus3
-                    )
+        runTest {
+            given(
+                mockPrefs.getBoolean(
+                    FeatureFlippingConfig.getProspectusIpaperId(),
+                    FeatureFlippingConfig.isProspectusIpaperEnabled()
                 )
-            }
-        )
+            ).willReturn(false)
+            // Given
+            FeatureFlippingLocal.isTesting = true
+            given(apiItm.getProspectuses(any())).willReturn(
+                listOf(
+                    data.json.prospectus1,
+                    data.json.prospectus2,
+                    data.json.prospectus3
+                )
+            )
 
-        // When
-        val test = repository.getHomeProspectuses("12345", forceLoad = true).test()
-
-        // Then
-        test.assertNoErrors()
-            .assertComplete()
-            .assertValue(
+            // When
+            val test = repository.getHomeProspectuses("12345", forceLoad = true).getOrNull()
+            Truth.assertThat(test).isEqualTo(
                 listOf(
                     data.domain.prospectus1,
                     data.domain.prospectus2,
@@ -175,33 +247,43 @@ class NetworkProspectusRepositoryTest {
                 )
             )
 
-        verify(homeProspectusCache, never()).get(any())
-        verify(homeProspectusCache, once()).put(
-            eq("12345"),
-            eq(arrayOf(data.domain.prospectus1, data.domain.prospectus2, data.domain.prospectus3)),
-            any()
-        )
+            verify(homeProspectusCache, never()).get(any())
+            verify(homeProspectusCache, once()).put(
+                eq("12345"),
+                eq(
+                    arrayOf(
+                        data.domain.prospectus1,
+                        data.domain.prospectus2,
+                        data.domain.prospectus3
+                    )
+                ),
+                any()
+            )
+        }
     }
 
     @Test
     fun should_get_data_from_cache_when_forceLoad_failed() {
-        // Given
-        given(apiItm.getProspectuses(any())).willReturn(Single.error((Throwable())))
-        given(homeProspectusCache.get(eq("12345"))).willReturn(
-            arrayOf(
-                data.domain.prospectus1,
-                data.domain.prospectus2,
-                data.domain.prospectus3
+        runTest {
+            given(
+                mockPrefs.getBoolean(
+                    eq(FeatureFlippingConfig.getProspectusIpaperId()),
+                    any()
+                )
+            ).willReturn(false)
+            // Given
+            given(apiItm.getProspectuses(any())).willThrow(RuntimeException())
+            given(homeProspectusCache.get(eq("12345"))).willReturn(
+                arrayOf(
+                    data.domain.prospectus1,
+                    data.domain.prospectus2,
+                    data.domain.prospectus3
+                )
             )
-        )
 
-        // When
-        val test = repository.getHomeProspectuses("12345", forceLoad = true).test()
-
-        // Then
-        test.assertNoErrors()
-            .assertComplete()
-            .assertValue(
+            // When
+            val test = repository.getHomeProspectuses("12345", forceLoad = true).getOrNull()
+            Truth.assertThat(test).isEqualTo(
                 listOf(
                     data.domain.prospectus1,
                     data.domain.prospectus2,
@@ -209,8 +291,43 @@ class NetworkProspectusRepositoryTest {
                 )
             )
 
-        verify(homeProspectusCache, once()).get(any())
-        verify(apiItm, once()).getProspectuses(any())
+            verify(homeProspectusCache, once()).get(any())
+            verify(apiItm, once()).getProspectuses(any())
+        }
+    }
+
+    @Test
+    fun should_get_data_from_cache_when_forceLoad_failed_ipper() {
+        runTest {
+            given(
+                mockPrefs.getBoolean(
+                    eq(FeatureFlippingConfig.getProspectusIpaperId()),
+                    any()
+                )
+            ).willReturn(true)
+            // Given
+            given(apiItm.getProspectusesIpaper(any())).willThrow(RuntimeException())
+            given(homeProspectusCache.get(eq("12345"))).willReturn(
+                arrayOf(
+                    data.domain.prospectus1,
+                    data.domain.prospectus2,
+                    data.domain.prospectus3
+                )
+            )
+
+            // When
+            val test = repository.getHomeProspectuses("12345", forceLoad = true).getOrNull()
+            Truth.assertThat(test).isEqualTo(
+                listOf(
+                    data.domain.prospectus1,
+                    data.domain.prospectus2,
+                    data.domain.prospectus3
+                )
+            )
+
+            verify(homeProspectusCache, once()).get(any())
+            verify(apiItm, once()).getProspectusesIpaper(eq("12345"))
+        }
     }
 
     @Test

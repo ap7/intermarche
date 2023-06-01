@@ -428,12 +428,17 @@
       "name": "Carburants fiche magasin",
       "description": "",
       "isEnabled": false
-    }
-  ,
+    },
     {
       "id": "tech_consumer_promotion_product",
       "name": "Nouveau bloc Promo & Promo Produits habituels",
       "description": "affiché le nouveau design contenant le bloc promo et bloc FID",
+      "isEnabled": false
+    },
+    {
+      "id": "tech_prospectus_Ipaper",
+      "name": "Prospectus Ipaper (Portugal on fr off)",
+      "description": "",
       "isEnabled": false
     }
   ]

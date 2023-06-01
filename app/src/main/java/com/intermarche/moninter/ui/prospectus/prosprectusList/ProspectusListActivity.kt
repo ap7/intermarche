@@ -7,13 +7,16 @@ import androidx.activity.viewModels
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
+import androidx.core.net.toUri
 import com.intermarche.moninter.R
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.home.UiHomeProspectus
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -34,26 +37,36 @@ class ProspectusListActivity : BaseActivity(R.layout.generic_activity_nocart_com
         viewModelFactory
     }
 
+    val isIpaperEnabled by lazy {
+        FeatureFlippingConfig.isProspectusIpaperEnabled()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         supportActionBar?.title = getString(R.string.prospectus_item_title)
+        lifecycle.addObserver(viewModel)
 
         findViewById<ComposeView>(R.id.generic_compose_view).setContent {
             MonInterTheme {
-                ProspectusScreen(
-                    viewModel = viewModel,
-                    onRetry = { viewModel.getProspectus() },
+                val prospectusGridUiState = viewModel.state.collectAsState()
+                ProspectusGridScreen(
+                    prospectusGridUiState = prospectusGridUiState.value,
+                    onRetry = { viewModel.reloadProspectus() },
                     onProspectusClick = {
-                        goTo(
-                            FlutterProspectusActivity.createIntent(
-                                this,
-                                it.name,
-                                it.catalogId
+                        if (isIpaperEnabled) {
+                            openCustomTab(uri = it.catalogUrl.toUri())
+                        } else {
+                            goTo(
+                                FlutterProspectusActivity.createIntent(
+                                    this@ProspectusListActivity,
+                                    it.name,
+                                    it.catalogId
+                                )
                             )
-                        )
+                        }
                     }
                 )
             }
@@ -67,25 +80,27 @@ class ProspectusListActivity : BaseActivity(R.layout.generic_activity_nocart_com
 }
 
 @Composable
-fun ProspectusScreen(
-    viewModel: ProspectusListViewModel,
+fun ProspectusGridScreen(
+    prospectusGridUiState: State<ProspectusGridUiState>,
     onRetry: () -> Unit,
     onProspectusClick: (prospectus: UiHomeProspectus) -> Unit
 ) {
-    val prospectusState: androidx.compose.runtime.State<State<List<UiHomeProspectus>>> =
-        viewModel.state.collectAsState()
-    when (val uiState = prospectusState.value) {
+    when (prospectusGridUiState) {
         is State.Loading -> ItmLoaderLarge()
         is State.Success -> {
-            if (uiState.data.isEmpty()) {
+            if (prospectusGridUiState.data.uiHomeProspectusList.isEmpty()) {
                 EmptyState(
                     imageRef = R.drawable.img_prospectus_empty,
                     titleRes = R.string.home_prospectus_empty
                 )
             } else {
-                ProspectusGridLayout(uiState.data, onProspectusClick = onProspectusClick)
+                ProspectusGridLayout(
+                    prospectusGridUiState.data.uiHomeProspectusList,
+                    onProspectusClick = onProspectusClick
+                )
             }
         }
+
         is State.Error -> {
             EmptyState(
                 titleRes = R.string.home_prospectus_error,

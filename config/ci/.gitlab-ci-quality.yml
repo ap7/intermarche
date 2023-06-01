@@ -85,6 +85,9 @@ debug_tests_pt:
       - app/build/coverage-report
     reports:
       junit:
+        - app/build/test-results/testFrDebugUnitTest/TEST-*.xml
+        - domain/build/test-results/testFrDebugUnitTest/TEST-*.xml
+        - data/build/test-results/testFrDebugUnitTest/TEST-*.xml
         - app/build/test-results/testPtDebugUnitTest/TEST-*.xml
         - domain/build/test-results/testPtDebugUnitTest/TEST-*.xml
         - data/build/test-results/testPtDebugUnitTest/TEST-*.xml

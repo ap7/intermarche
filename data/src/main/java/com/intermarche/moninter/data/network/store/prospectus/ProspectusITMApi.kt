@@ -9,7 +9,10 @@ import retrofit2.http.Query
 
 interface ProspectusITMApi {
     @GET("prospectus/v1/stores/{storeId}/prospectus")
-    fun getProspectuses(@Path("storeId") storeId: String): Single<List<HomeProspectusJson>>
+    suspend fun getProspectuses(@Path("storeId") storeId: String): List<HomeProspectusJson>
+
+    @GET("prospectus/v1/stores/{storeId}/prospectus")
+    suspend fun getProspectusesIpaper(@Path("storeId") storeId: String): ProspectusIpaperListJson
 
     @GET("prospectus/v1/stores/{storeId}/prospectus/{prospectusCode}")
     fun getProspectus(

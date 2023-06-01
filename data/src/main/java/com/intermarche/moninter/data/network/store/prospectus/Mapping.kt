@@ -29,6 +29,27 @@ internal fun HomeProspectusResponseJson.HomeProspectusJson.toHomeProspectus() =
         catalogId = catalogId
     )
 
+@Suppress("ComplexCondition")
+internal fun ProspectusIpaperItemJson.toHomeProspectus(): HomeProspectus? {
+    if (title.isNullOrBlank() ||
+        endDate.isNullOrBlank() ||
+        startDate.isNullOrBlank() ||
+        url.isNullOrBlank() ||
+        id.isNullOrBlank()
+    ) return null
+    return HomeProspectus(
+        name = title,
+        thumbnailUrl = cover ?: "",
+        validityEndDate = endDate.toZonedDateTime(),
+        validityStartDate = startDate.toZonedDateTime(),
+        catalogId = id.toLong(),
+        catalogUrl = url
+    )
+}
+
+internal fun ProspectusIpaperListJson.toProspectusList(): List<HomeProspectus> =
+    this.items?.mapNotNull { it.toHomeProspectus() } ?: emptyList()
+
 internal fun ProspectusJson.toProspectus() = Prospectus(
     pages.flatMap { it.doublepage }
         .distinctBy { it.prospectusPageUrl }

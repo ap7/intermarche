@@ -4,7 +4,8 @@ import com.intermarche.moninter.domain.BusinessException
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.checkout.UserNotConnectedException
 
-const val GAME_REQUEST_RECEIPT_TYPE = "RECEIPT"
+internal const val GAME_REQUEST_RECEIPT_TYPE = "RECEIPT"
+internal const val GAME_REQUEST_CARD_TYPE = "LOYALTY_CARD"
 
 class GamesUseCase(
     private val repo: GamesRepository,
@@ -19,6 +20,15 @@ class GamesUseCase(
             repo.getSessions(accountId, GAME_REQUEST_RECEIPT_TYPE, receiptNumber).mapCatching {
                 it.sessions.firstOrNull() ?: throw NoSessionFoundForReceipt()
             }
+        }
+    }
+
+    suspend fun getSessionFromCard(): Result<List<GameSession>> {
+        val accountId = userProfile.getAuthProfile()?.accountId
+        return if (accountId.isNullOrBlank()) {
+            Result.failure(UserNotConnectedException())
+        } else {
+            repo.getSessions(accountId, GAME_REQUEST_CARD_TYPE, null).map { it.sessions }
         }
     }
 

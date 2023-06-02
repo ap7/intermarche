@@ -1,7 +1,5 @@
 package com.intermarche.moninter.ui.account.games.instant.views
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -10,13 +8,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -31,65 +29,46 @@ import com.airbnb.lottie.compose.LottieConstants
 import com.airbnb.lottie.compose.rememberLottieComposition
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.account.games.instant.InstantGameAction
+import com.intermarche.moninter.ui.account.games.instant.InstantGameCardState
 import com.intermarche.moninter.ui.account.games.instant.InstantGameThemeUiState
+import com.intermarche.moninter.ui.account.games.instant.InstantGameUiState
+import com.intermarche.moninter.ui.account.signup.loyalty.LoyaltySingleEvent
+import com.intermarche.moninter.ui.account.signup.loyalty.UiLoyaltyState
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
-import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLR
-import com.intermarche.moninter.ui.designsystem.foundations.TextSubtitle
-import com.intermarche.moninter.ui.designsystem.foundations.TextTitle1
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 
 @Composable
 fun InstantGameRewardResultContainer(
     campaignState: InstantGameThemeUiState,
+    uiState: InstantGameUiState,
+    instantGameCardState: InstantGameCardState,
+    cardUiState: UiLoyaltyState,
     listener: (InstantGameAction) -> Unit,
+    event: (LoyaltySingleEvent) -> Unit,
     content: @Composable () -> Unit
 ) {
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
-            verticalArrangement = Arrangement.spacedBy(24.dp),
-            modifier = Modifier.fillMaxSize()
+            verticalArrangement = Arrangement.SpaceEvenly,
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
         ) {
-            content()
-            ItmCard(modifier = Modifier.padding(horizontal = 24.dp), withElevation = true) {
-                Column(
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
-                    modifier = Modifier.padding(16.dp)
-                ) {
-                    TextTitle1(
-                        labelRes = R.string.games_instant_reward_no_card,
-                        textAlign = TextAlign.Center
-                    )
-                    Image(
-                        painter = painterResource(id = R.drawable.img_fid_card),
-                        contentDescription = "",
-                        modifier = Modifier.width(96.dp)
-                    )
-                    InstantGameRegularButton(
-                        R.string.games_instant_reward_no_card_cta,
-                        campaignState,
-                        Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp)
-                    ) {
-                        listener.invoke(InstantGameAction.SeeCardOptions)
+            if (!uiState.hideRewardCard) content()
+            if (uiState.hasCard) {
+                Column(modifier = Modifier.padding(horizontal = 24.dp)) {
+                    if (instantGameCardState.gameSessions.isEmpty()) {
+                        InstantGameCardEmpty(campaignState, listener)
+                    } else {
+                        InstantGameCard(campaignState, instantGameCardState, listener)
                     }
                 }
+            } else {
+                InstantGameCardCreation(campaignState, uiState, cardUiState, event, listener)
             }
         }
-        TextSubtitle(
-            labelRes = R.string.games_instant_reward_no_card_play_again,
-            textAlign = TextAlign.Center,
-            color = ItmColors.white,
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = 16.dp)
-                .clickable {
-                    listener.invoke(InstantGameAction.ResetStep)
-                }
-        )
     }
 }
 
@@ -187,6 +166,10 @@ private fun InstantGameRewardContainerPreview() {
     MonInterTheme {
         InstantGameRewardResultContainer(
             InstantGameThemeUiState(),
+            InstantGameUiState(),
+            InstantGameCardState(),
+            UiLoyaltyState(),
+            {},
             {},
             {
                 InstantGameRewardWin()

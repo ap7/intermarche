@@ -5,7 +5,7 @@ interface GamesRepository {
     suspend fun getSessions(
         userId: String,
         type: String,
-        value: String,
+        value: String?,
     ): Result<GameSessions>
 
     suspend fun playSession(

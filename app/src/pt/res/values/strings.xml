@@ -1632,6 +1632,16 @@
     <string name="account_dashboard_entry_infos_title">As minhas informações</string>
     <string name="account_dashboard_entry_sav_title">Ajuda e contacto</string>
     <string name="account_dashboard_entry_legal_notice">Aviso legal</string>
+
+  <plurals name="games_instant_card_title">
+    <item quantity="one">T_chance de gagner</item>
+    <item quantity="other">T_chances de gagner</item>
+  </plurals>
+  <string name="games_instant_card_desc">T_jusqu\'au %s</string>
+  <string name="games_instant_card_empty_desc">T_Pour d’autres chances de gagner, faites vos courses en ligne ou en magasin.</string>
+  <string name="games_instant_card_empty_cta">T_Faire mes courses</string>
+    <string name="games_instant_reward_no_card_cta_wording">T_Valider</string>
+
     <string name="account_tickets_return">Talão de devolução</string>
     <string name="account_tickets_return_detail">A minha nota de crédito no valor de %s</string>
     <string name="account_tickets_return_paid_detail">O seu reembolso de %s</string>

@@ -1847,6 +1847,14 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="games_instant_no_card_input">Saisir le numéro du code-barres</string>
     <string name="games_instant_how_to_play">Comment jouer ?</string>
 
+    <plurals name="games_instant_card_title">
+        <item quantity="one">chance de gagner</item>
+        <item quantity="other">chances de gagner</item>
+    </plurals>
+    <string name="games_instant_card_desc">jusqu\'au %s</string>
+    <string name="games_instant_card_empty_desc">Pour d’autres chances de gagner, faites vos courses en ligne ou en magasin.</string>
+    <string name="games_instant_card_empty_cta">Faire mes courses</string>
+
     <string name="games_instant_no_card_input_title">Numéro du code-barres</string>
     <string name="games_instant_no_card_input_cta">Valider</string>
 
@@ -1856,6 +1864,7 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="games_instant_reward_lose_desc">Vous aurez plus de chance la prochaine fois.</string>
     <string name="games_instant_reward_no_card">Une autre chance de gagner à chaque passage en caisse ?</string>
     <string name="games_instant_reward_no_card_cta">Créer ou associer ma carte</string>
+    <string name="games_instant_reward_no_card_cta_wording">Valider</string>
     <string name="games_instant_reward_no_card_play_again">Jouer avec un autre ticket</string>
 
     <string name="games_instant_card_created_title">ET HOP !</string>

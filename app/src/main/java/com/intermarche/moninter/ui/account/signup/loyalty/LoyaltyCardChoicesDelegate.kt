@@ -12,6 +12,7 @@ interface LoyaltyCardChoicesDelegate {
     fun updateLoyaltyStateWithCGUResult(value: Boolean)
     fun checkAndUpdateCardNumber(number: String)
     fun getSelectedChoice(): UiLoyaltyChoiceState?
+    fun resetSelectedChoice()
 }
 
 class LoyaltyCardChoicesDelegateImpl : LoyaltyCardChoicesDelegate {
@@ -92,6 +93,10 @@ class LoyaltyCardChoicesDelegateImpl : LoyaltyCardChoicesDelegate {
         return if (state.createCardOption.isChecked) state.createCardOption
         else if (state.attachCardOption.isChecked) state.attachCardOption
         else if (state.noCardOption.isChecked) state.noCardOption else null
+    }
+
+    override fun resetSelectedChoice() {
+        _loyaltyCreationState.value = UiLoyaltyState()
     }
 
     private fun checkOptionValid(option: UiLoyaltyChoiceState): Boolean {

@@ -4,7 +4,7 @@ import androidx.annotation.Keep
 
 @Keep
 data class GameCampaign(
-    val campaignName: String,
+    val campaignName: String?,
     val logo: String?,
     val backgroundImage: String?,
     val colorCodeHex: String?,
@@ -13,4 +13,5 @@ data class GameCampaign(
     val suffix: String?,
     val brandedCampaign: Boolean,
     val offerValidityDates: String,
+    val offerEndDate: String,
 )

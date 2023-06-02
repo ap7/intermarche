@@ -1,11 +1,13 @@
 package com.intermarche.moninter.ui.account.games.instant
 
+import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.di.BackgroundDispatcher
-import com.intermarche.moninter.domain.games.GameSession
+import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
+import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.domain.games.GameSessionPlay
 import com.intermarche.moninter.domain.games.GamesUseCase
 import com.intermarche.moninter.domain.loyalty.CreateLoyaltyCardUseCase
@@ -21,17 +23,27 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.rx2.await
 
 const val RECEIPT_LENGTH = 24
 
 class InstantGameViewModel(
-    useCase: GamesUseCase,
-    val loyaltyUseCase: CreateLoyaltyCardUseCase,
+    private val useCase: GamesUseCase,
+    private val loyaltyUseCase: CreateLoyaltyCardUseCase,
+    private val advantagesUseCase: AccountAdvantagesUseCase,
+    loyaltyChoicesDelegate: LoyaltyCardChoicesDelegate = LoyaltyCardChoicesDelegateImpl(),
+    instantGameDelegate: InstantGameCardDelegate = InstantGameCardDelegateImpl(),
     @BackgroundDispatcher
-    backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
-) : BaseInstantGameViewModel(useCase, backgroundDispatcher),
-    LoyaltyCardChoicesDelegate by LoyaltyCardChoicesDelegateImpl() {
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) : ViewModel(),
+    LoyaltyCardChoicesDelegate by loyaltyChoicesDelegate,
+    InstantGameCardDelegate by instantGameDelegate {
+
+    private val _instantGameCampaign = MutableStateFlow(InstantGameThemeUiState())
+    val instantGameCampaign: StateFlow<InstantGameThemeUiState> = _instantGameCampaign
+
+    private val _singleMsgEvent = MutableSharedFlow<Int>()
+    val msgEvent: SharedFlow<Int> = _singleMsgEvent
 
     private val _instantGameUiState = MutableStateFlow(InstantGameUiState())
     val instantGameUiState: StateFlow<InstantGameUiState> = _instantGameUiState
@@ -44,11 +56,45 @@ class InstantGameViewModel(
 
     init {
         viewModelScope.launch(backgroundDispatcher) {
+            getCampaignTheme()
+            val hasCard = advantagesUseCase.getLoyaltyStatus().await() is LoyaltyStatus.Card
+            _instantGameUiState.update {
+                it.copy(
+                    hasCard = hasCard,
+                    type = if (hasCard) InstantGameType.CARD else InstantGameType.INPUT
+                )
+            }
+            if (hasCard) fetchSessionsFromCard()
             observeState().collect {
                 _instantGameUiState.update {
-                    it.copy(cardCreationValid = isLoyaltyChoicesValid())
+                    it.copy(
+                        cardCreationValid = isLoyaltyChoicesValid(),
+                        hideRewardCard = getSelectedChoice() != null
+                    )
                 }
             }
+        }
+    }
+
+    private suspend fun getCampaignTheme() {
+        val campaign = useCase.getCampaign()
+        if (campaign.isSuccess) {
+            campaign.getOrNull()?.let { gameCampaign ->
+                _instantGameCampaign.update {
+                    InstantGameThemeUiState(
+                        backgroundUrl = gameCampaign.backgroundImage,
+                        logoUrl = gameCampaign.logo,
+                        colorCode = Color(android.graphics.Color.parseColor(gameCampaign.colorCodeHex)),
+                        prefix = gameCampaign.prefix,
+                        description = gameCampaign.description,
+                        suffix = gameCampaign.suffix,
+                        dateFormatted = gameCampaign.offerValidityDates,
+                        endDate = gameCampaign.offerEndDate
+                    )
+                }
+            }
+        } else {
+            _singleMsgEvent.emit(R.string.error_operation_failed)
         }
     }
 
@@ -65,16 +111,31 @@ class InstantGameViewModel(
             val receipt = _instantGameUiState.value.receiptInfos
             val sessionRes = useCase.getSessionFromReceipt(receipt.first)
             if (sessionRes.isSuccess) {
-                sessionRes.getOrNull()?.let { playSession(it) }
+                sessionRes.getOrNull()?.let { playSession(it.sessionId.toString()) }
             } else {
-                singleMsgEvent.emit(R.string.error_operation_failed)
+                _singleMsgEvent.emit(R.string.error_operation_failed)
             }
         }
     }
 
-    private suspend fun playSession(session: GameSession) {
+    private fun fetchSessionsFromCard() {
         viewModelScope.launch(backgroundDispatcher) {
-            val sessionId = session.sessionId.toString()
+            if (instantGameUiState.value.hasCard) {
+                val sessionRes = useCase.getSessionFromCard()
+                if (sessionRes.isSuccess) {
+                    sessionRes.getOrNull()?.let { gameSessions ->
+                        updateEndDate(instantGameCampaign.value.endDate)
+                        updateSessions(gameSessions)
+                    }
+                } else {
+                    _singleMsgEvent.emit(R.string.error_operation_failed)
+                }
+            }
+        }
+    }
+
+    fun playSession(sessionId: String) {
+        viewModelScope.launch(backgroundDispatcher) {
             val playRes = useCase.playFromReceipt(sessionId)
             if (playRes.isSuccess) {
                 playRes.getOrNull()?.let {
@@ -87,18 +148,19 @@ class InstantGameViewModel(
                     _urlRedirection.emit(it.gameUrl)
                 }
             } else {
-                singleMsgEvent.emit(R.string.error_operation_failed)
+                _singleMsgEvent.emit(R.string.error_operation_failed)
             }
         }
     }
 
     fun displayReward() {
         viewModelScope.launch(backgroundDispatcher) {
+            burnCurrentSession()
             currentSession?.let { result ->
                 _instantGameUiState.update {
                     it.copy(
-                        type = if (result.winner) InstantGameType.REWARD_WIN
-                        else InstantGameType.REWARD_LOSE,
+                        winnerStatus = result.winner,
+                        type = InstantGameType.REWARD,
                         backHandlerEnabled = true
                     )
                 }
@@ -108,24 +170,13 @@ class InstantGameViewModel(
 
     fun resetStep() {
         viewModelScope.launch(backgroundDispatcher) {
-            _instantGameUiState.update { InstantGameUiState() }
-            currentSession = null
-        }
-    }
-
-    fun updateStep(step: InstantGameType) {
-        viewModelScope.launch(backgroundDispatcher) {
-            _instantGameUiState.update { it.copy(type = step) }
-        }
-    }
-
-    fun goBack() {
-        viewModelScope.launch(backgroundDispatcher) {
-            if (_instantGameUiState.value.type == InstantGameType.CARD_CREATION) {
-                displayReward()
-            } else {
-                resetStep()
+            _instantGameUiState.update {
+                InstantGameUiState(
+                    it.hasCard,
+                    type = if (it.hasCard) InstantGameType.CARD else InstantGameType.INPUT
+                )
             }
+            currentSession = null
         }
     }
 
@@ -133,51 +184,50 @@ class InstantGameViewModel(
         viewModelScope.launch(backgroundDispatcher) {
             when (val choice = getSelectedChoice()) {
                 is UiLoyaltyChoiceState.AttachCardOption -> {
-                    linkCardRequest(choice.cardNumber ?: "")
+                    loyaltyUseCase.attachLoyaltyCard(
+                        cardNumber = choice.cardNumber ?: "",
+                        loyaltyTosData = tos?.let { listOf(it) } ?: emptyList()
+                    ).onSuccess { cardCreated() }.onFailure {
+                        _singleMsgEvent.emit(R.string.error_operation_failed)
+                    }
                 }
 
                 is UiLoyaltyChoiceState.CardCreationOption -> {
-                    createCardRequest()
+                    loyaltyUseCase.createLoyaltyCard(tos?.let { listOf(it) } ?: emptyList())
+                        .onSuccess { cardCreated() }.onFailure {
+                            _singleMsgEvent.emit(R.string.error_operation_failed)
+                        }
                 }
 
                 else -> {
-                    singleMsgEvent.emit(R.string.error_operation_failed)
+                    _singleMsgEvent.emit(R.string.error_operation_failed)
                 }
             }
         }
     }
 
-    private suspend fun createCardRequest() {
-        withContext(backgroundDispatcher) {
-            loyaltyUseCase.createLoyaltyCard(tos?.let { listOf(it) } ?: emptyList()).onSuccess {
-                updateStep(InstantGameType.CARD_CREATED)
-            }.onFailure {
-                singleMsgEvent.emit(R.string.error_operation_failed)
+    private fun cardCreated() {
+        viewModelScope.launch(backgroundDispatcher) {
+            resetSelectedChoice()
+            fetchSessionsFromCard()
+            _instantGameUiState.update {
+                it.copy(
+                    type = InstantGameType.CARD_CREATED,
+                    hasCard = true,
+                    hideRewardCard = false
+                )
             }
-        }
-    }
-
-    private suspend fun linkCardRequest(cardValue: String) {
-        withContext(backgroundDispatcher) {
-            loyaltyUseCase.attachLoyaltyCard(
-                cardNumber = cardValue,
-                loyaltyTosData = tos?.let { listOf(it) } ?: emptyList()
-            )
-                .onSuccess {
-                    updateStep(InstantGameType.CARD_CREATED)
-                }.onFailure {
-                    singleMsgEvent.emit(R.string.error_operation_failed)
-                }
         }
     }
 }
 
 class InstantGameViewModelFactory(
     val useCase: GamesUseCase,
-    val loyaltyUseCase: CreateLoyaltyCardUseCase,
+    private val advantagesUseCase: AccountAdvantagesUseCase,
+    private val loyaltyUseCase: CreateLoyaltyCardUseCase,
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return InstantGameViewModel(useCase, loyaltyUseCase) as T
+        return InstantGameViewModel(useCase, loyaltyUseCase, advantagesUseCase) as T
     }
 }

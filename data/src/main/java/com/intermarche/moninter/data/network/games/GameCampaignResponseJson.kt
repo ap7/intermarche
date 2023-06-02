@@ -22,7 +22,10 @@ data class GameCampaignResponseJson(
 )
 
 fun GameCampaignResponseJson.toDomain(): GameCampaign? {
-    return if (campaignName != null && brandedCampaign != null && offerValidityDates != null)
+    return if (brandedCampaign != null &&
+        !offerValidityDates.isNullOrBlank() &&
+        !campaignEndDate.isNullOrBlank()
+    )
         GameCampaign(
             campaignName,
             logoApp,
@@ -32,6 +35,7 @@ fun GameCampaignResponseJson.toDomain(): GameCampaign? {
             title2,
             title3,
             brandedCampaign,
-            offerValidityDates
+            offerValidityDates,
+            campaignEndDate
         ) else null
 }

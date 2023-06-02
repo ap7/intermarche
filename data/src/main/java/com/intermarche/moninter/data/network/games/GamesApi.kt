@@ -12,7 +12,7 @@ interface GamesApi {
     suspend fun getSessions(
         @Path("customerId") userId: String,
         @Query("type") type: String,
-        @Query("code") code: String,
+        @Query("code") code: String?
     ): Response<GameSessionsJson>
 
     @POST("animations-commerciales/v1/customers/{customerId}/sessions/{sessionId}/play")

@@ -22,6 +22,7 @@ import com.intermarche.moninter.ui.account.loyalty.SimpleBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.signup.loyalty.LoyaltySingleEvent
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.shared.entities.parcelable
 import com.intermarche.moninter.ui.shared.views.WebViewOverriderType.InstantGames.INSTANT_GAME_OVERRIDER
 import com.intermarche.moninter.ui.shared.views.WebViewOverriderType.InstantGames.INSTANT_GAME_RESULT_CODE
@@ -97,16 +98,23 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
             }
 
             InstantGameAction.ResetStep -> viewModel.resetStep()
-            InstantGameAction.SeeCardOptions -> {
-                viewModel.updateStep(InstantGameType.CARD_CREATION)
-            }
 
             InstantGameAction.AddCardToAccount -> {
                 viewModel.createCard()
             }
 
-            InstantGameAction.GoBack -> viewModel.goBack()
             InstantGameAction.GoAccount -> goTo(AccountActivity.createIntent(this))
+            InstantGameAction.GoShopping -> {
+                goTo(ProductUniversesActivity.createIntent(this))
+            }
+
+            is InstantGameAction.PlaySession -> {
+                viewModel.playSession(it.value)
+            }
+
+            InstantGameAction.HowToPlay -> {
+                // Future US
+            }
         }
     }
 
@@ -153,6 +161,7 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
                     viewModel.instantGameCampaign.collectAsState().value,
                     viewModel.instantGameUiState.collectAsState().value,
                     viewModel.observeState().collectAsState().value,
+                    viewModel.getGameCardState().collectAsState().value,
                     gamesAction,
                     eventCard
                 )
@@ -175,7 +184,6 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
             }
         }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        viewModel.getCampaignTheme()
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -188,28 +196,30 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
 
 @Keep
 sealed class InstantGameAction {
-    object GoBack : InstantGameAction()
     object GoAccount : InstantGameAction()
+    object GoShopping : InstantGameAction()
     object ScanReceipt : InstantGameAction()
     object ValidateReceipt : InstantGameAction()
     object ResetStep : InstantGameAction()
-    object SeeCardOptions : InstantGameAction()
+    object HowToPlay : InstantGameAction()
     object AddCardToAccount : InstantGameAction()
     class ReceiptNumberUpdate(val value: String) : InstantGameAction()
+    class PlaySession(val value: String) : InstantGameAction()
 }
 
 data class InstantGameUiState(
-    val type: InstantGameType = InstantGameType.NO_CARD,
+    val hasCard: Boolean = false,
+    val type: InstantGameType = InstantGameType.INPUT,
     val receiptInfos: Pair<String, Boolean> = Pair("", false),
     val backHandlerEnabled: Boolean = false,
-    val cardCreationValid: Boolean = false
+    val cardCreationValid: Boolean = false,
+    val winnerStatus: Boolean = false,
+    val hideRewardCard: Boolean = false
 )
 
 enum class InstantGameType {
     CARD,
-    NO_CARD,
-    REWARD_WIN,
-    REWARD_LOSE,
-    CARD_CREATION,
+    INPUT,
+    REWARD,
     CARD_CREATED,
 }

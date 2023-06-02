@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -27,6 +25,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.account.games.instant.InstantGameAction
+import com.intermarche.moninter.ui.account.games.instant.InstantGameCardState
 import com.intermarche.moninter.ui.account.games.instant.InstantGameThemeUiState
 import com.intermarche.moninter.ui.account.games.instant.InstantGameType
 import com.intermarche.moninter.ui.account.games.instant.InstantGameUiState
@@ -51,43 +50,47 @@ fun InstantGameCompose(
     campaignState: InstantGameThemeUiState,
     uiState: InstantGameUiState,
     cardUiState: UiLoyaltyState,
+    instantGameCardState: InstantGameCardState,
     listener: (InstantGameAction) -> Unit,
     event: (LoyaltySingleEvent) -> Unit
 ) {
-    InstantGameContainer(campaignState) {
+    InstantGameContainer(campaignState, uiState, listener) {
         when (uiState.type) {
             InstantGameType.CARD -> {
-                // Next US
+                InstantGameRewardContainer(campaignState) {
+                    if (instantGameCardState.gameSessions.isEmpty()) {
+                        InstantGameCardEmpty(campaignState, listener)
+                    } else {
+                        InstantGameCard(campaignState, instantGameCardState, listener)
+                    }
+                }
             }
 
-            InstantGameType.NO_CARD -> {
+            InstantGameType.INPUT -> {
                 InstantGameRewardContainer(campaignState) {
                     InstantGameNoCard(campaignState, uiState, listener)
                 }
             }
 
-            InstantGameType.REWARD_LOSE,
-            InstantGameType.REWARD_WIN -> {
-                InstantGameRewardResultContainer(campaignState, listener) {
-                    if (uiState.type == InstantGameType.REWARD_WIN) InstantGameRewardWin()
-                    else InstantGameRewardLose()
-                }
-            }
-
-            InstantGameType.CARD_CREATION -> {
-                InstantGameContainer(campaignState) {
-                    InstantGameCardCreation(campaignState, uiState, cardUiState, event, listener)
+            InstantGameType.REWARD -> {
+                InstantGameRewardResultContainer(
+                    campaignState,
+                    uiState,
+                    instantGameCardState,
+                    cardUiState,
+                    listener,
+                    event
+                ) {
+                    if (uiState.winnerStatus) InstantGameRewardWin() else InstantGameRewardLose()
                 }
             }
 
             InstantGameType.CARD_CREATED -> {
-                InstantGameContainer(campaignState) {
-                    InstantGameCardCreated(listener)
-                }
+                InstantGameCardCreated(listener)
             }
         }
         BackHandler(enabled = uiState.backHandlerEnabled) {
-            listener.invoke(InstantGameAction.GoBack)
+            listener.invoke(InstantGameAction.ResetStep)
         }
     }
 }
@@ -101,13 +104,12 @@ fun InstantGameCardCreation(
     listener: (InstantGameAction) -> Unit
 ) {
     Column(
+        verticalArrangement = Arrangement.spacedBy(16.dp),
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
     ) {
-        Spacer(modifier = Modifier.height(128.dp))
         ItmCard(
-            modifier = Modifier.padding(vertical = 16.dp, horizontal = 8.dp),
+            modifier = Modifier.padding(vertical = 4.dp, horizontal = 24.dp),
             withElevation = true
         ) {
             Column(
@@ -148,7 +150,7 @@ fun InstantGameCardCreation(
                     )
                 }
                 InstantGameRegularButton(
-                    R.string.games_instant_reward_no_card_cta,
+                    R.string.games_instant_reward_no_card_cta_wording,
                     campaignState,
                     Modifier
                         .fillMaxWidth()
@@ -166,7 +168,7 @@ fun InstantGameCardCreation(
 fun InstantGameCardCreated(
     listener: (InstantGameAction) -> Unit
 ) {
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(modifier = Modifier.fillMaxSize().padding(bottom = 24.dp)) {
         Column(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -196,16 +198,6 @@ fun InstantGameCardCreated(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 24.dp)
-            )
-            TextSubtitle(
-                labelRes = R.string.games_instant_reward_no_card_play_again,
-                textAlign = TextAlign.Center,
-                color = ItmColors.white,
-                modifier = Modifier
-                    .padding(bottom = 16.dp)
-                    .clickable {
-                        listener.invoke(InstantGameAction.ResetStep)
-                    }
             )
         }
     }
@@ -273,8 +265,8 @@ private fun InstantGameNoCardComposePreview() {
     MonInterTheme {
         InstantGameCompose(
             InstantGameThemeUiState(),
-            InstantGameUiState(InstantGameType.NO_CARD),
-            UiLoyaltyState(), {}, {}
+            InstantGameUiState(type = InstantGameType.INPUT),
+            UiLoyaltyState(), InstantGameCardState(), {}, {}
         )
     }
 }
@@ -285,8 +277,8 @@ private fun InstantGameRewardLoseComposePreview() {
     MonInterTheme {
         InstantGameCompose(
             InstantGameThemeUiState(),
-            InstantGameUiState(InstantGameType.REWARD_LOSE),
-            UiLoyaltyState(), {}, {}
+            InstantGameUiState(type = InstantGameType.REWARD),
+            UiLoyaltyState(), InstantGameCardState(), {}, {}
         )
     }
 }
@@ -297,20 +289,8 @@ private fun InstantGameRewardWinComposePreview() {
     MonInterTheme {
         InstantGameCompose(
             InstantGameThemeUiState(),
-            InstantGameUiState(InstantGameType.REWARD_WIN),
-            UiLoyaltyState(), {}, {}
-        )
-    }
-}
-
-@Preview
-@Composable
-private fun InstantGameCardCreationComposePreview() {
-    MonInterTheme {
-        InstantGameCompose(
-            InstantGameThemeUiState(),
-            InstantGameUiState(InstantGameType.CARD_CREATION),
-            UiLoyaltyState(), {}, {}
+            InstantGameUiState(type = InstantGameType.REWARD, winnerStatus = true),
+            UiLoyaltyState(), InstantGameCardState(), {}, {}
         )
     }
 }
@@ -321,8 +301,8 @@ private fun InstantGameCardCreatedComposePreview() {
     MonInterTheme {
         InstantGameCompose(
             InstantGameThemeUiState(),
-            InstantGameUiState(InstantGameType.CARD_CREATED),
-            UiLoyaltyState(), {}, {}
+            InstantGameUiState(type = InstantGameType.CARD_CREATED),
+            UiLoyaltyState(), InstantGameCardState(), {}, {}
         )
     }
 }

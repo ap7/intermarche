@@ -21,7 +21,7 @@ class GamesRepositoryImpl(
     override suspend fun getSessions(
         userId: String,
         type: String,
-        value: String,
+        value: String?,
     ): Result<GameSessions> {
         return executeSafeApiResponse {
             api.getSessions(userId, type, value)

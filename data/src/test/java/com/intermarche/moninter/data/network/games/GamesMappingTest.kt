@@ -7,7 +7,7 @@ class GamesMappingTest {
 
     @Test
     fun should_get_null_campaign_when_mandatory_attribute_is_missing() {
-        Truth.assertThat(campaignResponse.copy(campaignName = null).toDomain()).isNull()
+        Truth.assertThat(campaignResponse.copy(offerValidityDates = null).toDomain()).isNull()
         Truth.assertThat(campaignResponse.copy(brandedCampaign = null).toDomain()).isNull()
         Truth.assertThat(campaignResponse.copy(offerValidityDates = null).toDomain()).isNull()
     }

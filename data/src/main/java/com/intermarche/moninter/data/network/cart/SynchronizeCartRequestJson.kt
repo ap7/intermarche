@@ -25,7 +25,8 @@ sealed class EventJson(@SerializedName("type") val type: String) {
         @SerializedName("dateTime") val modificationDate: ZonedDateTime,
         @SerializedName("quantity") val quantityDiff: Int,
         @SerializedName("lastQuantity") val lastQuantity: Int?,
-        @SerializedName("trackingCode") val trackingCode: String?
+        @SerializedName("trackingCode") val trackingCode: String?,
+        @SerializedName("sponsorshipTag") val sponsorshipTag: String?
     ) : EventJson("QUANTITY")
 
     @Keep

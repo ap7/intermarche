@@ -452,7 +452,8 @@ class LocalShoppingCartRepository(
                 catalog = product.toCatalogType(),
                 sellerId = ITM_SELLER_ID,
                 lastQuantity = currentCartItemQuantity,
-                trackingCode = product.tracking?.getPrediggoCode()
+                trackingCode = product.tracking?.getPrediggoCode(),
+                sponsorshipTag = product.partnerSponsorShipTag
             )
             toComplete += mergeQuantityEvent(event)
         }
@@ -509,7 +510,8 @@ class LocalShoppingCartRepository(
                 itemParentId = chosenOffer?.itemParentId,
                 catalog = product.toCatalogType(),
                 sellerId = chosenOffer?.seller?.id,
-                lastQuantity = currentCartItemQuantity
+                lastQuantity = currentCartItemQuantity,
+                sponsorshipTag = product.partnerSponsorShipTag
             )
             toComplete += mergeQuantityEvent(cartEvent)
         }
@@ -955,7 +957,8 @@ private fun DaoCartEvent.toCartEvent() = CartEvent(
     itemParentId = itemParentId,
     catalog = catalog,
     sellerId = sellerId,
-    lastQuantity = lastQuantity
+    lastQuantity = lastQuantity,
+    sponsorshipTag = sponsorshipTag
 )
 
 private fun DaoCartEventType.toDao(): CartEventType = when (this) {

@@ -18,6 +18,8 @@ import com.intermarche.moninter.domain.cart.SocialAccountIncompleteException
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.SyncingCartRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.domain.tools.analytics.partner.OriginType
+import com.intermarche.moninter.domain.tools.analytics.partner.PartnerTrackingContextCollector
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig.isPopupStockPartielEnabled
@@ -32,13 +34,15 @@ import kotlinx.coroutines.rx2.rxCompletable
 import timber.log.Timber
 
 @Deprecated("Delete with FF isAnonymousCartEnabled")
+@Suppress("LongParameterList")
 class NetworkShoppingCartSyncer(
     private val cartRepository: SyncingCartRepository,
     private val storeManager: UserStoresManager,
     private val cartApi: CartApi,
     private val networkInfoStream: NetworkInfoStream,
     private val onlinePreferences: OnlinePreferences,
-    private val gson: Gson
+    private val gson: Gson,
+    private val trackingContextCollector: PartnerTrackingContextCollector
 ) : ShoppingCartSyncer() {
     private var syncInProgressDisposable: Disposable? = null
     private val waitingResults: MutableList<SingleSubject<SynchronizedItems>> = mutableListOf()
@@ -119,13 +123,21 @@ class NetworkShoppingCartSyncer(
                     (cartRepository.isAnonymousCartEnabled && cartRepository.anonymousCartId != null)
                 )
         ).flatMap { (cartSnapshot, events) ->
+            if (events.isNotEmpty()) {
+                trackingContextCollector.generateTrackingData(originType = OriginType.AddToBasket)
+            }
             synchronizeAndWriteRepository(
                 cartSnapshot,
                 events,
                 valorisationNeeded,
                 isUserConnected
             )
-                .map { it.toSynchronizedItems() }
+                .map {
+                    if (events.isNotEmpty()) {
+                        trackingContextCollector.recycle()
+                    }
+                    it.toSynchronizedItems()
+                }
                 .map {
                     if (isPopupStockPartielEnabled()) {
                         it.conflict?.stockChanged?.let { ids ->

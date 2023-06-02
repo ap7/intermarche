@@ -21,7 +21,8 @@ data class CartEvent(
     val itemParentId: String? = null,
     val catalog: CatalogType? = null,
     val sellerId: String? = null,
-    val lastQuantity: Int? = null
+    val lastQuantity: Int? = null,
+    val sponsorshipTag: String? = null
 )
 
 @Keep

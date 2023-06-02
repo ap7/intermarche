@@ -9,6 +9,8 @@ import com.intermarche.moninter.domain.checkout.CustomerInfo
 import com.intermarche.moninter.domain.checkout.ErrorMapper
 import com.intermarche.moninter.domain.checkout.OrderRepository
 import com.intermarche.moninter.domain.checkout.OrderResponse
+import com.intermarche.moninter.domain.tools.analytics.partner.OriginType
+import com.intermarche.moninter.domain.tools.analytics.partner.PartnerTrackingContextCollector
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -19,7 +21,8 @@ class OrderRepositoryImpl(
     private val countries: List<Country>,
     private val orderErrorMapper: ErrorMapper,
     private val validationErrorMapper: ErrorMapper,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    private val trackingContextCollector: PartnerTrackingContextCollector
 ) : OrderRepository {
 
     override suspend fun offlineOrder(
@@ -28,6 +31,7 @@ class OrderRepositoryImpl(
         storeId: String,
         isExceptionalFallback: Boolean?
     ): Result<OrderResponse> = withContext(backgroundDispatcher) {
+        trackingContextCollector.generateTrackingData(originType = OriginType.Purchase)
         executeSafeApiCall {
             checkoutTunnelApi.offlineOrder(
                 customerId = customerInfo.id,
@@ -35,8 +39,12 @@ class OrderRepositoryImpl(
                 isFallback = isExceptionalFallback == false,
                 isExceptionalFallback = isExceptionalFallback == true
             )
-        }.mapCatching { orderJson -> orderJson.toOrderResponse(countries) }
-            .recoverCatching { throw orderErrorMapper.getErrorFromException(it) }
+        }.mapCatching { orderJson ->
+            trackingContextCollector.recycle()
+            orderJson.toOrderResponse(countries)
+        }.recoverCatching {
+            throw orderErrorMapper.getErrorFromException(it)
+        }
     }
 
     override suspend fun onlineOrder(
@@ -45,6 +53,7 @@ class OrderRepositoryImpl(
         storeId: String,
         isRetry: Boolean
     ): Result<String> = withContext(backgroundDispatcher) {
+        trackingContextCollector.generateTrackingData(originType = OriginType.Purchase)
         executeSafeApiCall {
             checkoutTunnelApi.onlineOrder(
                 customerInfo.id,
@@ -52,8 +61,11 @@ class OrderRepositoryImpl(
                 isRetry
             )
         }.mapCatching { orderJson ->
+            trackingContextCollector.recycle()
             orderJson.url ?: throw DataFormatException("Missing payment url.")
-        }.recoverCatching { throw orderErrorMapper.getErrorFromException(it) }
+        }.recoverCatching {
+            throw orderErrorMapper.getErrorFromException(it)
+        }
     }
 
     override suspend fun validateOrder(

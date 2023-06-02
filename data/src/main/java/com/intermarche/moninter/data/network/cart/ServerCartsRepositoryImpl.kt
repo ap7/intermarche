@@ -11,6 +11,8 @@ import com.intermarche.moninter.domain.cart.CartSnapshot
 import com.intermarche.moninter.domain.cart.ServerCartsRepository
 import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.cart.UnknownCartIdException
+import com.intermarche.moninter.domain.tools.analytics.partner.OriginType
+import com.intermarche.moninter.domain.tools.analytics.partner.PartnerTrackingContextCollector
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -20,7 +22,8 @@ private const val ERROR_CODE_UNKNOWN_CART_ID = "UNKNOWN_CART_ID"
 class ServerCartsRepositoryImpl(
     private val cartApi: CartApi,
     private val gson: Gson,
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
+    private val trackingContextCollector: PartnerTrackingContextCollector
 ) : ServerCartsRepository {
 
     override suspend fun getCarts(
@@ -47,6 +50,7 @@ class ServerCartsRepositoryImpl(
                 throwable is ServiceNotFoundException &&
                     throwable.errorCode == ERROR_CODE_UNKNOWN_CART_ID ->
                     UnknownCartIdException(throwable)
+
                 else -> throwable
             }
         }
@@ -60,6 +64,9 @@ class ServerCartsRepositoryImpl(
         events: List<CartEvent>,
         cartSnapshot: CartSnapshot?
     ): Result<SynchronizedItems.FilledSynchronizedItems> = withContext(backgroundDispatcher) {
+        if (events.isNotEmpty()) {
+            trackingContextCollector.generateTrackingData(originType = OriginType.AddToBasket)
+        }
         executeSafeApiCall {
             val minimumEventDate = cartSnapshot?.lastSyncDate?.plusSeconds(1)
             cartApi.synchronizeCarts(
@@ -74,6 +81,9 @@ class ServerCartsRepositoryImpl(
                 isActiveAnonymousPersistence = if (rcId == null) true else null
             )
         }.mapCatching {
+            if (events.isNotEmpty()) {
+                trackingContextCollector.recycle()
+            }
             it.toSynchronizedItems()
         }.recoverCatching { throwable ->
             throw when {
@@ -82,6 +92,7 @@ class ServerCartsRepositoryImpl(
                         throwable.errorCode == "NOT_FOUND" // clean this when service updates.
                     ) ->
                     UnknownCartIdException(throwable)
+
                 else -> throwable
             }
         }

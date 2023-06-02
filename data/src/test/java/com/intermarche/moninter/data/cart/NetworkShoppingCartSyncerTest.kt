@@ -23,6 +23,8 @@ import com.intermarche.moninter.domain.cart.SnapshotItem
 import com.intermarche.moninter.domain.cart.SynchronizedItems.FilledSynchronizedItems
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.domain.tools.analytics.partner.OriginType
+import com.intermarche.moninter.domain.tools.analytics.partner.PartnerTrackingContextCollector
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -38,9 +40,11 @@ import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.times
+import com.intermarche.moninter.utils.twice
 import io.reactivex.Single
 import io.reactivex.subjects.PublishSubject
 import java.util.concurrent.TimeUnit.MILLISECONDS
+import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -50,6 +54,7 @@ import org.mockito.Mock
 import org.mockito.Mockito.atMost
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoInteractions
+import org.mockito.Mockito.verifyNoMoreInteractions
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
@@ -72,6 +77,9 @@ class NetworkShoppingCartSyncerTest {
     @Mock
     private lateinit var sharedPreferences: SharedPreferences
 
+    @Mock
+    private lateinit var trackingProvider: PartnerTrackingContextCollector
+
     private val productData = Data().domain
     private val shoppingCartData = com.intermarche.moninter.data.network.cart.newcart.Data().json
     private val store = StoreData.Domain().store
@@ -83,7 +91,8 @@ class NetworkShoppingCartSyncerTest {
             cartApi,
             networkInfoStream,
             onlinePreferences,
-            gson = mock()
+            gson = mock(),
+            trackingContextCollector = trackingProvider
         )
     }
 
@@ -96,6 +105,11 @@ class NetworkShoppingCartSyncerTest {
         given(networkInfoStream.observeNetworkInfo()).willReturn(networkState.map { NetworkInfo(it) })
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
         syncer.initialize()
+    }
+
+    @After
+    fun tearDown() {
+        verifyNoMoreInteractions(trackingProvider)
     }
 
     @Test
@@ -159,6 +173,8 @@ class NetworkShoppingCartSyncerTest {
             eq(true),
             ArgumentMatchers.isNull()
         )
+        verify(trackingProvider).generateTrackingData(originType = OriginType.AddToBasket)
+        verify(trackingProvider).recycle()
     }
 
     @Test
@@ -212,6 +228,8 @@ class NetworkShoppingCartSyncerTest {
             any(),
             any()
         )
+        verify(trackingProvider).generateTrackingData(originType = OriginType.AddToBasket)
+        verify(trackingProvider).recycle()
     }
 
     @Test
@@ -281,6 +299,8 @@ class NetworkShoppingCartSyncerTest {
         )
 
         verify(shoppingCartRepository, times(5)).getElementsForSync(true)
+        verify(trackingProvider).generateTrackingData(originType = OriginType.AddToBasket)
+        verify(trackingProvider).recycle()
     }
 
     @Test
@@ -365,6 +385,8 @@ class NetworkShoppingCartSyncerTest {
                 any()
             )
         }
+        verify(trackingProvider, twice()).generateTrackingData(originType = OriginType.AddToBasket)
+        verify(trackingProvider).recycle()
     }
 
     @Test
@@ -450,6 +472,8 @@ class NetworkShoppingCartSyncerTest {
                 any()
             )
         }
+        verify(trackingProvider, twice()).generateTrackingData(originType = OriginType.AddToBasket)
+        verify(trackingProvider).recycle()
     }
 
     @Test
@@ -558,6 +582,8 @@ class NetworkShoppingCartSyncerTest {
             any()
         )
         verify(shoppingCartRepository, atMost(1)).getElementsForSync(true)
+        verify(trackingProvider).generateTrackingData(originType = OriginType.AddToBasket)
+        verify(trackingProvider).recycle()
     }
 
     @Test
@@ -608,6 +634,8 @@ class NetworkShoppingCartSyncerTest {
             any(),
             ArgumentMatchers.isNull()
         )
+        verify(trackingProvider).generateTrackingData(originType = OriginType.AddToBasket)
+        verify(trackingProvider).recycle()
     }
 
     @Test
@@ -654,6 +682,8 @@ class NetworkShoppingCartSyncerTest {
             any(),
             ArgumentMatchers.isNull()
         )
+        verify(trackingProvider).generateTrackingData(originType = OriginType.AddToBasket)
+        verify(trackingProvider).recycle()
     }
 
     @Test
@@ -713,6 +743,8 @@ class NetworkShoppingCartSyncerTest {
             assertThat((it.events[0])).isInstanceOf(ProductSubstitutionEventJson::class.java)
             assertThat((it.events[0] as ProductSubstitutionEventJson).acceptsSubstitution).isFalse()
         }
+        verify(trackingProvider).generateTrackingData(originType = OriginType.AddToBasket)
+        verify(trackingProvider).recycle()
     }
 }
 

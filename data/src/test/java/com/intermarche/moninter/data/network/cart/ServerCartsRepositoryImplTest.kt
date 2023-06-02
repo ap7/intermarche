@@ -9,6 +9,8 @@ import com.intermarche.moninter.domain.cart.CartEventType
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.cart.ServerCartsRepository
 import com.intermarche.moninter.domain.cart.UnknownCartIdException
+import com.intermarche.moninter.domain.tools.analytics.partner.OriginType
+import com.intermarche.moninter.domain.tools.analytics.partner.PartnerTrackingContextCollector
 import com.intermarche.moninter.domain.utils.buildGson
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
@@ -17,6 +19,7 @@ import com.intermarche.moninter.utils.kapture
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import okhttp3.ResponseBody.Companion.toResponseBody
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -27,6 +30,7 @@ import org.junit.runner.RunWith
 import org.mockito.ArgumentCaptor
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
+import org.mockito.Mockito
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 import org.threeten.bp.ZonedDateTime
@@ -44,6 +48,9 @@ class ServerCartsRepositoryImplTest {
     lateinit var api: CartApi
     val gson = buildGson()
 
+    @Mock
+    private lateinit var trackingProvider: PartnerTrackingContextCollector
+
     lateinit var repository: ServerCartsRepository
 
     private var customerId = "rcId"
@@ -51,7 +58,12 @@ class ServerCartsRepositoryImplTest {
 
     @Before
     fun setup() {
-        repository = ServerCartsRepositoryImpl(api, gson, testDispatcher)
+        repository = ServerCartsRepositoryImpl(api, gson, testDispatcher, trackingProvider)
+    }
+
+    @After
+    fun tearDown() {
+        Mockito.verifyNoMoreInteractions(trackingProvider)
     }
 
     @Test
@@ -167,7 +179,8 @@ class ServerCartsRepositoryImplTest {
             modificationDate = date,
             quantityDiff = 1,
             lastQuantity = 0,
-            trackingCode = null
+            trackingCode = null,
+            sponsorshipTag = null
         )
 
         val captor = ArgumentCaptor.forClass(SynchronizeCartRequestJson::class.java)
@@ -195,6 +208,8 @@ class ServerCartsRepositoryImplTest {
         )
 
         assertEquals(eventJson, captor.value.events.first())
+        verify(trackingProvider).generateTrackingData(originType = OriginType.AddToBasket)
+        verify(trackingProvider).recycle()
     }
 
     @Test

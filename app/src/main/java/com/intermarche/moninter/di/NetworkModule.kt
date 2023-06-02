@@ -281,11 +281,6 @@ class NetworkModule {
                 } else READ_TIMEOUT,
                 SECONDS
             )
-            .addInterceptor(
-                HttpLoggingInterceptor().apply {
-                    level = if (BuildConfig.DEBUG) BODY else NONE
-                }
-            )
             .addInterceptor(itmInterceptor)
             .addNetworkInterceptor { chain ->
                 val request = chain.request()
@@ -295,6 +290,11 @@ class NetworkModule {
                         .build()
                 )
             }
+            .addInterceptor(
+                HttpLoggingInterceptor().apply {
+                    level = if (BuildConfig.DEBUG) BODY else NONE
+                }
+            )
             .cache(cache)
         if (FeatureFlippingConfig.isDatadomeEnabled()) {
             builder.addInterceptor(dataDomeInterceptor)

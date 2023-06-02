@@ -22,4 +22,6 @@ sealed class OriginType(val key: String) {
     object Search : OriginType(key = "SEARCH")
     object ListProduct : OriginType(key = "LIST_PRODUCT")
     object Product : OriginType(key = "PRODUCT")
+    object AddToBasket : OriginType(key = "ADD_TO_BASKET")
+    object Purchase : OriginType(key = "PURCHASE")
 }

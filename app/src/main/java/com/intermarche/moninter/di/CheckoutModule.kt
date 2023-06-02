@@ -41,6 +41,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.domain.tools.analytics.partner.PartnerTrackingContextCollector
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.ui.checkout.CheckoutFlowViewModelFactory
@@ -194,7 +195,8 @@ class CheckoutModule {
         @ValidationErrorQualifier validationErrorMapper: ErrorMapper
     ): OrderRepository {
         return OrderRepositoryImpl(
-            checkoutTunnelApi, gson, countries, orderErrorMapper, validationErrorMapper
+            checkoutTunnelApi, gson, countries, orderErrorMapper, validationErrorMapper,
+            trackingContextCollector = PartnerTrackingContextCollector.defaultTrackingProvider
         )
     }
 

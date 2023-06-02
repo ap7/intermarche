@@ -500,7 +500,8 @@ class DataModule {
             cartApi,
             networkInfoStream,
             onlinePreferences,
-            gson = gson
+            gson = gson,
+            trackingContextCollector = PartnerTrackingContextCollector.defaultTrackingProvider
         )
     }
 
@@ -1443,7 +1444,8 @@ class DataModule {
         gson: Gson
     ): ServerCartsRepository = ServerCartsRepositoryImpl(
         cartApi = cartApi,
-        gson = gson
+        gson = gson,
+        trackingContextCollector = PartnerTrackingContextCollector.defaultTrackingProvider
     )
 
     @Provides

@@ -20,7 +20,8 @@ fun CartEvent.toJson(minimumEventDate: ZonedDateTime?): EventJson {
             modificationDate = eventDate,
             quantityDiff = quantityDiff,
             lastQuantity = lastQuantity,
-            trackingCode = comment.takeIf { it.isNotBlank() }
+            trackingCode = comment.takeIf { it.isNotBlank() },
+            sponsorshipTag = sponsorshipTag
         )
 
         CartEventType.SUBSTITUTION -> EventJson.ProductSubstitutionEventJson(

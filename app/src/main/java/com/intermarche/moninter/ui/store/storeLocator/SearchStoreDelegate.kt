@@ -103,11 +103,13 @@ class SearchStoreDelegateImpl(
                     city = search.city,
                     zipCode = search.zipCode
                 )
+
                 is StoreLocatorSearch.SearchByZone -> searchStoresByZone(
                     zone = search.zone,
                     zipCode = search.zipCode,
                     city = search.city
                 )
+
                 is StoreLocatorSearch.AroundMeSearch -> searchStores(
                     position = search.position,
                     city = search.city.orEmpty(),
@@ -263,6 +265,7 @@ class SearchStoreDelegateImpl(
                     city = it.city.orEmpty()
                 )
             }
+
         is StoreLocatorQuery.TextAddress -> enhanceAddressForQuery(query)?.takeIf {
             it.latLon != null
         }?.let {
@@ -273,6 +276,7 @@ class SearchStoreDelegateImpl(
                 city = it.city.orEmpty()
             )
         }
+
         is StoreLocatorQuery.ZonedSearch -> StoreAutoCompleteAddress(latLon = query.centerPosition).let {
             StoreLocatorSearch.SearchByZone(
                 zone = query,
@@ -399,7 +403,7 @@ class StoreSearchDelegateFactory @AssistedInject constructor(
     private val changeStoreManager: ChangeStoreManager,
     @Assisted private val flowType: StoreLocFlowType
 ) : AbstractSavedStateViewModelFactory() {
-    override fun <T : ViewModel?> create(
+    override fun <T : ViewModel> create(
         key: String,
         modelClass: Class<T>,
         handle: SavedStateHandle

@@ -4,8 +4,8 @@ import androidx.lifecycle.Observer
 
 class EmptyEventObserver(private val onEvent: () -> Unit) : Observer<EmptyEvent> {
 
-    override fun onChanged(t: EmptyEvent?) {
-        if (t?.isEventConsumed == false) {
+    override fun onChanged(value: EmptyEvent) {
+        if (!value.isEventConsumed) {
             onEvent.invoke()
         }
     }

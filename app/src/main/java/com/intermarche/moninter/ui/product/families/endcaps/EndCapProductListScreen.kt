@@ -55,7 +55,7 @@ fun RoundModalBottomSheetCompose(
     val coroutineScope = rememberCoroutineScope()
     val modalSheetState = rememberModalBottomSheetState(
         initialValue = Hidden,
-        confirmStateChange = { it != ModalBottomSheetValue.HalfExpanded },
+        confirmValueChange = { it != ModalBottomSheetValue.HalfExpanded },
         skipHalfExpanded = true
     )
     BackHandler(enabled = modalSheetState.isVisible) {
@@ -68,7 +68,7 @@ fun RoundModalBottomSheetCompose(
         Scrim(
             color = ModalBottomSheetDefaults.scrimColor,
             onDismiss = {
-                if (modalSheetState.isVisible && !modalSheetState.isAnimationRunning) {
+                if (modalSheetState.isVisible) {
                     coroutineScope.launch { modalSheetState.hide() }
                 }
             },

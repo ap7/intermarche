@@ -5,9 +5,9 @@ import androidx.core.text.isDigitsOnly
 import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
+import androidx.lifecycle.map
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.stickers.StickersOperation
@@ -46,7 +46,7 @@ class ShareStickersViewModel(
 
     var recipientCardNumber = MutableLiveData<String>()
 
-    var recipientCardError = Transformations.map(recipientCardNumber) {
+    var recipientCardError = recipientCardNumber.map {
         if (it.length != 19 || !it.isDigitsOnly()) {
             R.string.stickers_share_error_card_format
         } else {
@@ -55,7 +55,7 @@ class ShareStickersViewModel(
     }
 
     var stickersQuantity = MutableLiveData<String>()
-    var stickersQuantityError = Transformations.map(stickersQuantity) {
+    var stickersQuantityError = stickersQuantity.map {
         try {
             if (it.toInt() <= 0) {
                 R.string.stickers_share_error_quantity_zero
@@ -116,15 +116,19 @@ class ShareStickersViewModel(
                             is RecipientCardUnknownException -> error.pushEvent(
                                 R.string.stickers_share_error_card_unknown to recipientCardNumber
                             )
+
                             is RecipientCardInvalidException -> error.pushEvent(
                                 R.string.stickers_share_error_card_invalid to recipientCardNumber
                             )
+
                             is RecipientCardIsSenderException -> error.pushEvent(
                                 R.string.stickers_share_error_card_recipient_is_sender to null
                             )
+
                             is StickerQuantityExceededException -> error.pushEvent(
                                 R.string.stickers_share_error_quantity_exceeded to null
                             )
+
                             else -> actionFinishError.pushEvent(R.string.stickers_share_error_send)
                         }
                     })

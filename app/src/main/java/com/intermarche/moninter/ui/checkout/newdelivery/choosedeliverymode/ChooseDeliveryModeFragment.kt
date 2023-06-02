@@ -39,7 +39,7 @@ class ChooseDeliveryModeFragment : BaseFragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        requireActivity().getOnBackPressedDispatcher().addCallback(this) {
+        requireActivity().onBackPressedDispatcher.addCallback(this) {
             lifecycleScope.launch {
                 handleSingleEvents(ChooseDeliveryModeViewModel.SingleEvent.BackToCart())
             }

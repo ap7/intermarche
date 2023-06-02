@@ -278,7 +278,6 @@ dependencies {
     implementation project(':i-annotation')
     implementation(project(':tools:debugger'))
     implementation(project(':design-system'))
-    implementation "dev.chrisbanes.snapper:snapper:$compose_snap_version"
     implementation platform("com.google.firebase:firebase-bom:$firebase_bom")
     implementation 'com.google.firebase:firebase-database'
     // Partners
@@ -364,21 +363,23 @@ dependencies {
 
     implementation "androidx.startup:startup-runtime:1.1.1"
 
+    //compose
+    implementation platform("androidx.compose:compose-bom:$compose_bom")
 
     // Integration with activities
     implementation "androidx.activity:activity-compose:$compose_activity_version"
     // Compose Material Design
-    implementation 'androidx.compose.material3:material3:1.0.0'
+    implementation "androidx.compose.material3:material3"
     // Animations
-    implementation "androidx.compose.animation:animation:$compose_animation_version"
+    implementation "androidx.compose.animation:animation"
     // Viewbindings
-    implementation "androidx.compose.ui:ui-viewbinding:$compose_version"
+    implementation "androidx.compose.ui:ui-viewbinding"
     // Tooling support (Previews, etc.)
-    implementation "androidx.compose.ui:ui-tooling:$compose_ui_tooling_version"
+    implementation "androidx.compose.ui:ui-tooling"
     // Integration with ViewModels
     implementation "androidx.lifecycle:lifecycle-viewmodel-compose:$lifecycle_viewmodel_compose_version"
     implementation "androidx.constraintlayout:constraintlayout-compose:$constraintlayout_compose_version"
-    implementation "androidx.compose.runtime:runtime-livedata:$compose_livedata_version"
+    implementation "androidx.compose.runtime:runtime-livedata"
     implementation "androidx.navigation:navigation-fragment-ktx:$androidx_nav_version"
     implementation "androidx.navigation:navigation-ui-ktx:$androidx_nav_version"
     implementation "com.google.accompanist:accompanist-pager:$accompanist_version"
@@ -417,9 +418,6 @@ dependencies {
     testImplementation "org.jetbrains.kotlinx:kotlinx-coroutines-test:$coroutine_version"
     testImplementation "app.cash.turbine:turbine:$turbine_version"
     testImplementation "org.mockito.kotlin:mockito-kotlin:$mockito_kotlin_version"
-
-    androidTestImplementation 'androidx.compose.ui:ui-test-junit4:1.1.1'
-
 }
 
 play {

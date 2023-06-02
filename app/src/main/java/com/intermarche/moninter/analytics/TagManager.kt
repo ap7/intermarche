@@ -2448,7 +2448,8 @@ class TagManager(
 
     enum class ConsumerPromotionType(val value: String) {
         WITH_PROMOTION_PRODUCT("promo_en_cours"),
-        WITHOUT_PROMOTION_PRODUCT("sans_promo")
+        WITHOUT_PROMOTION_PRODUCT("sans_promo"),
+        NEUTRAL_PROMOTION_PRODUCT("promo_en_cours_neutre")
     }
 
     @Suppress("ClassNaming")

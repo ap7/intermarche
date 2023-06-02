@@ -59,6 +59,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.home.HomeViewModel
+import com.intermarche.moninter.ui.home.PromotionType
 import com.intermarche.moninter.ui.home.v3.homepromotion.ConsumerPromotionProductBottomSheetContent
 import com.intermarche.moninter.ui.home.v3.homepromotion.HomePromotionSliderComposable
 import com.intermarche.moninter.ui.home.view.StoreAndLastOrderCompose
@@ -358,19 +359,28 @@ class HomeActivity :
                 },
                 onProspectusRedirection = ::redirectToProspectus,
 
-                onClickPromotionProductBloc = { hasPromotionProducts ->
-                    if (hasPromotionProducts) {
-                        viewModel.showAllConsumerProducts()
-                        tagManager.tagInteractionConsumerPromotionBloc(
-                            type = ConsumerPromotionType.WITH_PROMOTION_PRODUCT
-                        )
-                    } else {
-                        goTo(PromoShopActivity.createIntent(this@HomeActivity))
-                        tagManager.tagInteractionConsumerPromotionBloc(
-                            type = ConsumerPromotionType.WITHOUT_PROMOTION_PRODUCT
-                        )
+                onClickPromotionProductBloc = { blocPromotionType ->
+                    when (blocPromotionType) {
+                        PromotionType.PROMOTION_PRODUCT -> {
+                            viewModel.showAllConsumerProducts()
+                            tagManager.tagInteractionConsumerPromotionBloc(
+                                type = ConsumerPromotionType.WITH_PROMOTION_PRODUCT
+                            )
+                        }
+                        PromotionType.NEUTRAL_PROMOTION_PRODUCT -> {
+                            viewModel.showAllConsumerProducts()
+                            tagManager.tagInteractionConsumerPromotionBloc(
+                                type = ConsumerPromotionType.NEUTRAL_PROMOTION_PRODUCT
+                            )
+                        }
+                        PromotionType.WITHOUT_PROMOTION -> {
+                            goTo(PromoShopActivity.createIntent(this@HomeActivity))
+                            tagManager.tagInteractionConsumerPromotionBloc(
+                                type = ConsumerPromotionType.WITHOUT_PROMOTION_PRODUCT
+                            )
+                        }
                     }
-                },
+                }
             )
             tagManager.tagScreenView(TagManager.BLOC_PROMO)
         }

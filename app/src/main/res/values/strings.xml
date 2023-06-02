@@ -2472,6 +2472,7 @@ en cours</string>
 
     <!--home promotion products bloc -->
     <string name="home_high_light_message_connected_user">%s Promotions</string>
+    <string name="home_high_light_message_connected_user_whithout_product_number">Vos\nPromotions</string>
     <string name="home_secondary_message_connected_user">sur vos produits déja achetés</string>
     <string name="home_high_light_message_disconnected_user">Découvrir nos\npromotions</string>
     <string name="home_secondary_message_disconnected_user">sur une larges sélection de produits</string>

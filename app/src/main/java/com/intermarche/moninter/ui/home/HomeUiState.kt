@@ -31,7 +31,12 @@ data class LoyaltyPortugalUiState(
 )
 
 data class ConsumerPromotionProductUiDataState(
-    val hasPromotions: Boolean = false,
     val highLightText: String,
-    val secondaryText: String
+    val secondaryText: String,
+    val blocType: PromotionType = PromotionType.WITHOUT_PROMOTION
 )
+enum class PromotionType {
+    PROMOTION_PRODUCT,
+    NEUTRAL_PROMOTION_PRODUCT,
+    WITHOUT_PROMOTION,
+}

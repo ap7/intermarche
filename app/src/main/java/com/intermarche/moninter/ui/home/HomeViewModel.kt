@@ -7,6 +7,7 @@ import androidx.databinding.ObservableArrayList
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
@@ -121,6 +122,7 @@ import java.util.Calendar
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -128,12 +130,14 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -178,7 +182,8 @@ class HomeViewModel(
     private val consentManager: ConsentManager,
     val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
     val calendar: Calendar = Calendar.getInstance(),
-    val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
+    val uiDispatcher: CoroutineDispatcher = Dispatchers.Main,
+    val lifecycleOwner: LifecycleOwner = ProcessLifecycleOwner.get()
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
     DefaultLifecycleObserver,
     ProductRegularListener {
@@ -204,8 +209,6 @@ class HomeViewModel(
         MutableStateFlow(emptyList())
     val currentPromotionProducts: StateFlow<List<Product>> = _currentPromotionProducts
 
-    private var consumerPromotionProductJob: Job? = null
-
     private val uiLifeCycleDisposable = CompositeDisposable()
     private val homeShopAnimationDisposable = CompositeDisposable()
     val onAddToShoppingCart: MutableLiveData<Triple<CellProductModel, Boolean, String?>> =
@@ -230,6 +233,7 @@ class HomeViewModel(
     private val _showAccountIncompleteFlow = MutableSharedFlow<Boolean>()
     val showAccountIncompleteFlow: SharedFlow<Boolean> = _showAccountIncompleteFlow
 
+    private val _fetchConsumerPromotionProductsTrigger = MutableSharedFlow<Boolean>()
     private var fetchHomeShopProductListJob: Job? = null
 
     private val homePromoShopsViewModel by lazy {
@@ -318,6 +322,7 @@ class HomeViewModel(
             }, {
             })
         addBaseHomeBlocs()
+        fetchConsumerPromotionProducts()
     }
 
     private fun addBaseHomeBlocs() {
@@ -531,43 +536,59 @@ class HomeViewModel(
         }
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     private fun fetchConsumerPromotionProducts() {
-        consumerPromotionProductJob?.cancel()
-        consumerPromotionProductJob = viewModelScope.launch(backgroundDispatcher) {
-            consumerPromotionProductUseCase.getConsumerPromotionProducts()
-                .onSuccess { result ->
-                    val productNumber = result.product.size
-                    _currentPromotionProducts.update { result.product }
-                    val uiState = if (productNumber > 0) {
-                        ConsumerPromotionProductUiDataState(
-                            hasPromotions = true,
-                            highLightText = androidResources.getString(
+        combine(
+            _fetchConsumerPromotionProductsTrigger.mapLatest {
+                consumerPromotionProductUseCase.getConsumerPromotionProducts()
+            },
+            abTest.isAbTestShowHomeBlocProductNumberEnabled,
+        ) { data, abTestValue ->
+            data.onSuccess { result ->
+                val productNumber = result.product.size
+                _currentPromotionProducts.update { result.product }
+                val uiState = if (productNumber > 0) {
+                    ConsumerPromotionProductUiDataState(
+                        blocType = if (abTestValue) {
+                            PromotionType.PROMOTION_PRODUCT
+                        } else {
+                            PromotionType.NEUTRAL_PROMOTION_PRODUCT
+                        },
+                        highLightText = if (abTestValue) {
+                            androidResources.getString(
                                 R.string.home_high_light_message_connected_user,
-                                productNumber
-                            ),
-                            secondaryText = androidResources.getString(
-                                R.string.home_secondary_message_connected_user
+                                productNumber,
                             )
-                        )
-                    } else { generateDefaultConsumerPromotionProductUiDataState() }
-                    _state.update {
-                        it.copy(consumerPromotionProductUiDataState = uiState)
-                    }
-                }.onFailure {
+                        } else {
+                            androidResources.getString(
+                                R.string.home_high_light_message_connected_user_whithout_product_number,
+                            )
+                        },
+                        secondaryText = androidResources
+                            .getString(R.string.home_secondary_message_connected_user),
+                    )
+                } else {
+                    generateDefaultConsumerPromotionProductUiDataState()
+                }
+                _state.update {
+                    it.copy(consumerPromotionProductUiDataState = uiState)
+                }
+            }
+                .onFailure {
                     _state.update {
                         it.copy(
                             consumerPromotionProductUiDataState =
-                            generateDefaultConsumerPromotionProductUiDataState()
+                            generateDefaultConsumerPromotionProductUiDataState(),
                         )
                     }
                 }
-        }
+        }.flowOn(backgroundDispatcher).launchIn(viewModelScope)
     }
 
     private fun checkLastOrder(lastOrder: Optional<UiLastOrder>) {
         viewModelScope.launch(backgroundDispatcher) {
             if (lastOrder.isPresent) {
-                fetchConsumerPromotionProducts()
+                _fetchConsumerPromotionProductsTrigger.emit(true)
             } else {
                 _state.update {
                     it.copy(

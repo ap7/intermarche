@@ -43,6 +43,7 @@ import com.intermarche.moninter.ui.home.ConsumerPromotionProductUiDataState
 import com.intermarche.moninter.ui.home.HomeUiState
 import com.intermarche.moninter.ui.home.LoyaltyBalanceUiState
 import com.intermarche.moninter.ui.home.LoyaltyPortugalUiState
+import com.intermarche.moninter.ui.home.PromotionType
 import com.intermarche.moninter.ui.home.v3.homepromotion.HomeTileProspectusComposable
 import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 import com.intermarche.moninter.ui.utils.highLightPromotionBackground
@@ -61,7 +62,7 @@ fun StoreAndLastOrderCompose(
     onClickNoLoyalty: () -> Unit,
     onClickLoyatyOk: () -> Unit,
     onProspectusRedirection: () -> Unit,
-    onClickPromotionProductBloc: (Boolean) -> Unit
+    onClickPromotionProductBloc: (PromotionType) -> Unit
 ) {
     val currentState = state.collectAsState()
 
@@ -221,7 +222,7 @@ fun HomeLoyaltyPortugal(loyaltyPortugalUiState: LoyaltyPortugalUiState, onClick:
 @Composable
 fun ConsumerPromotionProductBloc(
     dataState: ConsumerPromotionProductUiDataState,
-    onClickPromotionProductBloc: (Boolean) -> Unit
+    onClickPromotionProductBloc: (PromotionType) -> Unit
 ) {
     Row(
         modifier = Modifier
@@ -233,35 +234,14 @@ fun ConsumerPromotionProductBloc(
                 .weight(1f)
                 .fillMaxHeight(),
             withElevation = true,
-            onClick = { onClickPromotionProductBloc.invoke(dataState.hasPromotions) }
+            onClick = { onClickPromotionProductBloc.invoke(dataState.blocType) }
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(all = 16.dp)
             ) {
-                if (dataState.hasPromotions) {
-                    Text(
-                        text = dataState.highLightText,
-                        style = ItmTextStyles.subtitleB,
-                        modifier = Modifier
-                            .highLightPromotionBackground(ItmColors.benefitColor)
-                    )
-                } else {
-                    Column {
-                        val highLightText = stringResource(id = R.string.home_high_light_message_disconnected_user)
-                        val lines = highLightText.split("\n")
-
-                        lines.forEach { line ->
-                            Text(
-                                text = line,
-                                modifier = Modifier
-                                    .highLightPromotionBackground(color = ItmColors.benefitColor),
-                                style = ItmTextStyles.subtitleB
-                            )
-                        }
-                    }
-                }
+                HighLightText(highLightText = dataState.highLightText)
                 TextContentSR(
                     labelString = dataState.secondaryText
                 )
@@ -301,6 +281,19 @@ fun ConsumerPromotionProductBloc(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun HighLightText(modifier: Modifier = Modifier, highLightText: String) {
+    val lines = highLightText.split("\n")
+    lines.forEach { line ->
+        Text(
+            text = line,
+            modifier = modifier
+                .highLightPromotionBackground(color = ItmColors.benefitColor),
+            style = ItmTextStyles.subtitleB,
+        )
     }
 }
 

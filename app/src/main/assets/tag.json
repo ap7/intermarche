@@ -15239,7 +15239,7 @@
           },
           {
             "key": "page_name",
-            "value": "bloc_home_promo_produits_habituels"
+            "value": "bloc_home_promo_%bloc_promo_type%"
           },
           {
             "key": "page_type",
@@ -25013,7 +25013,7 @@
             "values": [
               {
                 "key": "event_action",
-                "value": "product clic::bottomsheet"
+                "value": "product clic::produits_habituels"
               },
               {
                 "key": "event_category",
@@ -25167,7 +25167,7 @@
             "values": [
               {
                 "key": "event_action",
-                "value": "product impression::bottomsheet"
+                "value": "product impression::produits_habituels"
               },
               {
                 "key": "event_category",
@@ -25321,7 +25321,7 @@
             "values": [
               {
                 "key": "event_action",
-                "value": "add to cart::bottomsheet"
+                "value": "add to cart::produits_habituels"
               },
               {
                 "key": "event_category",

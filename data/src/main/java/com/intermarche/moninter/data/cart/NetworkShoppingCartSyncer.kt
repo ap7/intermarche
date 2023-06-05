@@ -189,9 +189,7 @@ class NetworkShoppingCartSyncer(
                     actions = getActions(valorisationNeeded),
                     synchronizeCartRequestJson = SynchronizeCartRequestJson(
                         events = events.map { it.toJson(minimumEventDate) },
-                        lastSynchronizedCart = if (!isUserConnected && anonymousCartId == null)
-                            null
-                        else cartSnapshot?.toJson(
+                        lastSynchronizedCart = cartSnapshot?.toJson(
                             it.id,
                             gson
                         )

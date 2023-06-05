@@ -297,7 +297,7 @@ class CartsSyncerUseCaseTest {
         synchronizeCartsResponses.add(1, CompletableDeferred())
 
         synchronizeCatsCheckArgs = true
-        expectedCartSnapshot = null
+        expectedCartSnapshot = Data.cartSnapshot
 
         // When
         val res1 = launch { useCase.runSync(valuationNeeded = false) }

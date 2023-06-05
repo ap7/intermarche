@@ -86,7 +86,7 @@ class CartsSyncerUseCase(
     private var lastCartId: String? = null
 
     private suspend fun getCartsSnapshot(rcId: String?): CartSnapshot? {
-        return if (rcId != null && rcId == lastCartId) {
+        return if (rcId == lastCartId) {
             cartRepository.getCartsSnapshot()
         } else {
             lastCartId = rcId

@@ -806,9 +806,9 @@
     <string name="community_status_refusal_explanation_text">Para mais informações, consulte o e-mail que recebeu sobre este assunto ou contacte o serviço de apoio ao cliente</string>
     <string name="community_status_closed">Fechado</string>
     <string name="community_status_unsubscribe_text">Cancelar a minha inscrição</string>
-    <string name="community_status_unsubscribe_title_family">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté familles nombreuses ?</string>
-    <string name="community_status_unsubscribe_title_baby">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté bébés ?</string>
-    <string name="community_status_unsubscribe_title_budget">Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté petits budgets ?</string>
+    <string name="community_status_unsubscribe_title_family">T_Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté familles nombreuses ?</string>
+    <string name="community_status_unsubscribe_title_baby">T_Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté bébés ?</string>
+    <string name="community_status_unsubscribe_title_budget">T_Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté petits budgets ?</string>
     <string name="community_status_unsubscribe_message">Caso cancele a sua inscrição, as informações guardadas serão eliminadas e as vantagens serão desativadas, mas o cartão de fidelidade não será anulado.</string>
     <string name="community_status_unsubscribe_family">Já não está inscrito/a na comunidade Famílias Numerosas</string>
     <string name="community_status_unsubscribe_baby">Já não está inscrito/a na comunidade Bebés</string>
@@ -1261,30 +1261,30 @@
     <string name="store_detail_service_not_available_time_slot">Temporariamente indisponível</string>
     <string name="store_detail_service_available_time_slot">%1$s • %2$s - %3$s</string>
     <string name="store_detail_exceptional_date_text">*Horários suscetíveis de alteração</string>
-    <string name="store_detail_exceptional_opening"><![CDATA[<font color="#56A559">Aberto <b>%s</b> %s</font>]]></string>
-    <string name="store_detail_exceptional_closing"><![CDATA[<font color="#f48a3a">Fechado <b>%s</b> %s</font>]]></string>
-    <string name="store_detail_exceptional_opening_title">Aberto excecionalmente</string>
-    <string name="store_detail_exceptional_closing_title">Fechado excecionalmente</string>
+    <string name="store_detail_exceptional_opening"><![CDATA[<font color="#56A559">Aberta <b>%s</b> %s</font>]]></string>
+    <string name="store_detail_exceptional_closing"><![CDATA[<font color="#f48a3a">Fechada <b>%s</b> %s</font>]]></string>
+    <string name="store_detail_exceptional_opening_title">Aberta excecionalmente</string>
+    <string name="store_detail_exceptional_closing_title">Fechada excecionalmente</string>
     <string name="store_detail_gas_station">Posto de combustível</string>
     <string name="store_detail_gas_title">Combustíveis</string>
     <string name="store_detail_gas">*Preços indicativos, não contratuais. Apenas são válidos os preços afixados na bomba. Fonte: http://prix-carburants.gouv.fr, a %s</string>
     <string name="store_detail_gas_prices_error_desc">Não estamos a conseguir ligar-nos ao serviço do governo para mostrar o preço do combustível.</string>
-    <string name="store_detail_gas_open_24_7"><![CDATA[<font color="#56A559"><b>Aberto</font> 24h por dia e 7 dias por semana</b>]]></string>
+    <string name="store_detail_gas_open_24_7"><![CDATA[<font color="#56A559"><b>Aberta</font> 24h por dia e 7 dias por semana</b>]]></string>
     <string name="store_detail_feedback">Quero dar a minha opinião</string>
 
     <string name="store_locator_cell_choose_label">Escolher</string>
     <string name="store_locator_cell_chosen_label">A minha loja</string>
-    <string name="store_locator_cell_closed_will_open_same_day_msg">Fechado • Abre às %s</string>
+    <string name="store_locator_cell_closed_will_open_same_day_msg">Fechada • Abre às %s</string>
     <string name="store_locator_cell_closed_will_open_same_day_msg_with_font"><![CDATA[
-    font color="#f48a3a"><b>Fechado</b></font> • Abre às %s
+    font color="#f48a3a"><b>Fechada</b></font> • Abre às %s
     ]]></string>
-    <string name="store_locator_cell_closed_will_open_next_days_msg">Fechado • Abre %s às %s</string>
+    <string name="store_locator_cell_closed_will_open_next_days_msg">Fechada • Abre %s às %s</string>
     <string name="store_locator_cell_closed_will_open_next_days_msg_with_font"><![CDATA[
-    font color="#f48a3a"><b>Fechado</b></font> • Abre <b>%s</b> às %s
+    font color="#f48a3a"><b>Fechada</b></font> • Abre <b>%s</b> às %s
     ]]></string>
     <string name="store_locator_cell_detail">%1$s • %2$s</string>
-    <string name="store_locator_cell_open_till_msg">Aberto até às %s</string>
-    <string name="store_locator_cell_open_till_msg_with_font"><![CDATA[<font color="#56A559"><b>Aberto</font> até às %s</b>]]></string>
+    <string name="store_locator_cell_open_till_msg">Aberta até às %s</string>
+    <string name="store_locator_cell_open_till_msg_with_font"><![CDATA[<font color="#56A559"><b>Aberta</font> até às %s</b>]]></string>
     <string name="store_locator_deeplink_title">Lojas</string>
     <string name="store_locator_drive">@string/store_access_mode_drive</string>
     <string name="store_locator_drive_24">@string/store_access_mode_drive24</string>
@@ -2885,8 +2885,8 @@
     <!-- New Store locator -->
     <string name="store_locator_list_item_distance_unit">km</string>
     <string name="store_locator_list_item_distance">%s km</string>
-    <string name="store_locator_list_item_store_opened">Aberto</string>
-    <string name="store_locator_list_item_store_closed">Fechado</string>
+    <string name="store_locator_list_item_store_opened">Aberta</string>
+    <string name="store_locator_list_item_store_closed">Fechada</string>
     <string name="store_locator_list_item_store_state_till">até %s</string>
     <string name="store_locator_list_item_store_state_will_open">Abre às %s</string>
     <string name="store_locator_list_item_store_state_will_open_next_date">Abre %s a %s</string>

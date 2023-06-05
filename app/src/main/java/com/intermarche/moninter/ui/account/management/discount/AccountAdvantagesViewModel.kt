@@ -181,9 +181,11 @@ class AccountAdvantagesViewModel(
     private fun getVouchers() {
         viewModelScope.launch(backgroundDispatcher) {
             useCase.getStoreVoucher().onSuccess { voucher ->
-                voucherInfosData.value = VoucherInfosUIData(
-                    voucher.coupons.sumOf { it.amount }.formatPrice(),
-                    "${voucher.vocation} ${voucher.cityName}"
+                voucherInfosData.postValue(
+                    VoucherInfosUIData(
+                        voucher.coupons.sumOf { it.amount }.formatPrice(),
+                        "${voucher.vocation} ${voucher.cityName}"
+                    )
                 )
             }.onFailure { Timber.e("Error while fetching vouchers infos") }
         }

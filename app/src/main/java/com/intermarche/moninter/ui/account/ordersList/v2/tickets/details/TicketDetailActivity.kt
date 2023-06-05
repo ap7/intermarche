@@ -4,8 +4,8 @@ import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.tickets.StoreTicket
 import com.intermarche.moninter.domain.account.tickets.detail.TicketDetail
@@ -37,7 +37,7 @@ class TicketDetailActivity : BaseActivity(R.layout.generic_activity_nocart_compo
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         findViewById<ComposeView>(R.id.generic_compose_view).setContent {
-            val uiState = viewModel.ticketDetail.collectAsState()
+            val uiState = viewModel.ticketDetail.collectAsStateWithLifecycle()
             MonInterTheme {
                 TicketDetailScreen(
                     uiState.value,

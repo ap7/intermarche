@@ -11,13 +11,13 @@ import android.view.Menu
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.foundation.layout.padding
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
 import androidx.databinding.ViewDataBinding
 import androidx.databinding.library.baseAdapters.BR
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -118,7 +118,7 @@ class PaymentActivity :
         bindings.lifecycleOwner = this
 
         findViewById<ComposeView>(R.id.payment_method_warning_online)?.setContent {
-            val state = paymentViewModel.state.collectAsState()
+            val state = paymentViewModel.state.collectAsStateWithLifecycle()
             state.value.apply {
                 MonInterTheme {
                     if (isOnlineErrorWarningVisible) {
@@ -140,7 +140,7 @@ class PaymentActivity :
 
         val bottomSheetBehaviour = BottomSheetBehavior.from(findViewById(R.id.footer))
         findViewById<ComposeView>(R.id.cart_footer).setContent {
-            val state = paymentViewModel.state.collectAsState()
+            val state = paymentViewModel.state.collectAsStateWithLifecycle()
             MonInterTheme {
                 PaymentScreen(
                     state = state.value,

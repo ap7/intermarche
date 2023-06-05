@@ -4,10 +4,10 @@ import android.app.Activity
 import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
@@ -47,8 +47,8 @@ abstract class BaseShoppingCartToolbarActivity(layoutId: Int) : BaseActivity(lay
 
 @Composable
 fun UpdateToolbarContent(shoppingCartToolbarViewModel: ShoppingCartToolbarViewModel) {
-    val searchState = shoppingCartToolbarViewModel.searchUiStateFlow.collectAsState()
-    val cartUiState = shoppingCartToolbarViewModel.cartSummaryUiState.collectAsState()
+    val searchState = shoppingCartToolbarViewModel.searchUiStateFlow.collectAsStateWithLifecycle()
+    val cartUiState = shoppingCartToolbarViewModel.cartSummaryUiState.collectAsStateWithLifecycle()
     val localContext = LocalContext.current
     ShoppingCartTopAppBarContent(
         modifier = Modifier,

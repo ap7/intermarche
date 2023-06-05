@@ -1,10 +1,10 @@
 package com.intermarche.moninter.ui.shared.retailmedia
 
 import android.view.View
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ComposeView
 import androidx.databinding.BindingAdapter
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
@@ -83,7 +83,7 @@ fun bindMarroniers(
 
         view.setContent {
             MonInterTheme {
-                val productUiState = viewModel.stateFlow.collectAsState()
+                val productUiState = viewModel.stateFlow.collectAsStateWithLifecycle()
                 QuadriptiqueV2Compose(
                     redirectionUiModel = viewModel.quadriptiqueRedirectionUiModel,
                     productUiList = productUiState.value,

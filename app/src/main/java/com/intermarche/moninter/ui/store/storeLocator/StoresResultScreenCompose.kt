@@ -10,12 +10,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
@@ -41,7 +41,7 @@ fun StoresResultScreenCompose(
     floatingActionButton: @Composable () -> Unit,
     content: @Composable () -> Unit
 ) {
-    val hasLocalStore = userHasLocalStore.collectAsState().value
+    val hasLocalStore = userHasLocalStore.collectAsStateWithLifecycle().value
     Scaffold(
         topBar = {
             TopAppBarBack(
@@ -103,7 +103,7 @@ fun SearchBarCompose(
     currentSearchState: StateFlow<StoreLocatorSearch>,
     onSearchPressed: () -> Unit
 ) {
-    val searchState = currentSearchState.collectAsState()
+    val searchState = currentSearchState.collectAsStateWithLifecycle()
     RoundSearchView(onClick = {
         onSearchPressed()
     }, content = {

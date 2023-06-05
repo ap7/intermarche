@@ -6,13 +6,13 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.Parcelable
 import androidx.activity.viewModels
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.snackbar.Snackbar
@@ -140,7 +140,7 @@ class EmailActivationActivity :
         findViewById<ComposeView>(R.id.compose_view).setContent {
             MonInterTheme {
                 EmailActivationScreenCompose(
-                    confirmationScreenUi = viewModel.uiState.collectAsState()
+                    confirmationScreenUi = viewModel.uiState.collectAsStateWithLifecycle()
                 ) {
                     when (it) {
                         UiConfirmationScreenInteraction.GoBack -> {

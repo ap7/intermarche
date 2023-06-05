@@ -3,10 +3,10 @@ package com.intermarche.moninter.ui.product.families.view
 import android.app.Activity
 import android.os.Bundle
 import androidx.activity.viewModels
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagError
@@ -194,8 +194,8 @@ class ProductFamiliesActivity :
         findViewById<ComposeView>(R.id.end_caps_bottom_sheet)?.let { composeView ->
             composeView.setContent {
                 MonInterTheme {
-                    val listProductCell = endCapsListViewModel.productListData.collectAsState(
-                        initial = ProductListData(emptyList(), false)
+                    val listProductCell = endCapsListViewModel.productListData.collectAsStateWithLifecycle(
+                        initialValue = ProductListData(emptyList(), false)
                     )
                     RoundModalBottomSheetCompose(
                         sheetOpeningState = viewModel.endcapsBottomSheetState,

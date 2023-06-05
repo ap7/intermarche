@@ -12,13 +12,13 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.core.view.get
 import androidx.databinding.DataBindingUtil
 import androidx.databinding.ViewDataBinding
 import androidx.lifecycle.Observer
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_COLLAPSED
 import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_DRAGGING
@@ -256,8 +256,8 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
     @Composable
     private fun drawToolbarContentCompose() {
         MonInterTheme {
-            val searchState = shoppingCartToolbarViewModel.searchUiStateFlow.collectAsState()
-            val cartUiState = shoppingCartToolbarViewModel.cartSummaryUiState.collectAsState()
+            val searchState = shoppingCartToolbarViewModel.searchUiStateFlow.collectAsStateWithLifecycle()
+            val cartUiState = shoppingCartToolbarViewModel.cartSummaryUiState.collectAsStateWithLifecycle()
             ProductQuickViewTopAppbarContent(
                 modifier = Modifier.fillMaxSize(),
                 title = viewModel.brand.orEmpty(),

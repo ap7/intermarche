@@ -1,11 +1,11 @@
 package com.intermarche.moninter.ui.product.details
 
 import android.view.View
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.ComposeView
 import androidx.databinding.BindingAdapter
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.domain.product.CurrentlyBenefit
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.product.details.TaxType.DEEE
@@ -38,12 +38,12 @@ fun bindProductDetailFooter(view: View, productDetailsViewModel: ProductDetailsV
         composeView.setContent {
             MonInterTheme {
                 val benefitState =
-                    productDetailsViewModel.benefitsFlow.asStateFlow().collectAsState()
+                    productDetailsViewModel.benefitsFlow.asStateFlow().collectAsStateWithLifecycle()
                 val productUiState =
-                    productDetailsViewModel.productCellFlow.asStateFlow().collectAsState()
-                val isPriceVisible = productDetailsViewModel.priceVisibility.collectAsState()
-                val ecoTax = productDetailsViewModel.ecoTaxPrice.collectAsState()
-                val privateCopyTax = productDetailsViewModel.privateCopyTax.collectAsState()
+                    productDetailsViewModel.productCellFlow.asStateFlow().collectAsStateWithLifecycle()
+                val isPriceVisible = productDetailsViewModel.priceVisibility.collectAsStateWithLifecycle()
+                val ecoTax = productDetailsViewModel.ecoTaxPrice.collectAsStateWithLifecycle()
+                val privateCopyTax = productDetailsViewModel.privateCopyTax.collectAsStateWithLifecycle()
 
                 val currentlyBenefit = remember {
                     derivedStateOf {
@@ -66,7 +66,7 @@ fun bindProductDetailFooter(view: View, productDetailsViewModel: ProductDetailsV
                         }
                     }
                 }
-                val showCustomOffer = productDetailsViewModel.hasCustomOffer.collectAsState()
+                val showCustomOffer = productDetailsViewModel.hasCustomOffer.collectAsStateWithLifecycle()
                 val showProspectus = productDetailsViewModel.mentionProspectusVisibility
 
                 ProductDetailFooterCompose(

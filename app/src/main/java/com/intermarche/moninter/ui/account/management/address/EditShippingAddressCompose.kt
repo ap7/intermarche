@@ -18,7 +18,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,6 +26,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.address.AddressAutoComplete
 import com.intermarche.moninter.domain.account.address.Floor
@@ -243,7 +243,7 @@ fun SearchScreen(
     onClickBack: () -> Unit,
     addressFreeEntryViewModel: AddressFreeEntryViewModel
 ) {
-    val addressFreeEntryState = addressFreeEntryViewModel.state.collectAsState().value
+    val addressFreeEntryState = addressFreeEntryViewModel.state.collectAsStateWithLifecycle().value
 
     addressNotFoundError?.let { ItmDialog(error = it) }
 

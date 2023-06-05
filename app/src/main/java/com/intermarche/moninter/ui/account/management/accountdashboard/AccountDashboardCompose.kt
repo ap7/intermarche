@@ -27,7 +27,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Divider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.remember
@@ -45,6 +44,7 @@ import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
 import androidx.lifecycle.LiveData
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.ui.State
@@ -86,8 +86,8 @@ fun AccountDashboardCompose(
     dashBoardEntryTextItemsState: StateFlow<List<AccountConnectedViewModel.DashBoardEntryTextItem>>
 ) {
     MonInterTheme {
-        val headerStateObserver = accountHeaderState.collectAsState()
-        val dashBoardEntryTextItemsObserver = dashBoardEntryTextItemsState.collectAsState()
+        val headerStateObserver = accountHeaderState.collectAsStateWithLifecycle()
+        val dashBoardEntryTextItemsObserver = dashBoardEntryTextItemsState.collectAsStateWithLifecycle()
 
         val ordersStateObserver =
             ordersState.observeAsState(

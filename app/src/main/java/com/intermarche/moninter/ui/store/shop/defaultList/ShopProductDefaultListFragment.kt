@@ -7,13 +7,13 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -144,7 +144,7 @@ class ShopProductDefaultListFragment : BaseFragment() {
         view.findViewById<ComposeView>(R.id.compose_view).setContent {
             MonInterTheme {
                 val listProductCell =
-                    shopDefaultListViewModel.productListData.collectAsState(initial = null)
+                    shopDefaultListViewModel.productListData.collectAsStateWithLifecycle(initialValue = null)
                 val lazyListState = rememberLazyListState()
                 listProductCell.value?.list?.let { list ->
                     DefaultProductListScreen(

@@ -5,9 +5,9 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
@@ -108,7 +108,7 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
         injector.appComponent().inject(this)
         findViewById<ComposeView>(R.id.compose_view).setContent {
             MonInterTheme {
-                val state = viewModel.state.collectAsState()
+                val state = viewModel.state.collectAsStateWithLifecycle()
                 ItmConnectScreen(
                     state = state.value,
                     onSelectOption = viewModel::onSelectOption,

@@ -4,7 +4,6 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -13,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.shared.views.product.filter.FabMiddleScreenButton
 import com.intermarche.moninter.ui.store.storeLocator.StoresResultScreenCompose
@@ -44,7 +44,7 @@ fun StoresMapScreenCompose(
     onStorePinSelected: (StoreMapPin?) -> Unit,
     onZoneSearchRequest: (StoreLocatorQuery.ZonedSearch) -> Unit
 ) {
-    val storeListState = storeListSearchResultState.collectAsState()
+    val storeListState = storeListSearchResultState.collectAsStateWithLifecycle()
     val showFab by remember {
         derivedStateOf { storeListState.value.showFab() }
     }

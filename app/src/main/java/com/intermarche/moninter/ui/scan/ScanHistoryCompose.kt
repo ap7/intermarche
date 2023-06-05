@@ -9,7 +9,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -18,6 +17,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
@@ -39,7 +39,7 @@ fun ScanHistoryActivityList(
     listenerDelete: () -> Unit,
     listener: (CellProductActions, CellProductModel) -> Unit
 ) {
-    val listProductsState = viewmodel.listCellProductsScanned.asStateFlow().collectAsState()
+    val listProductsState = viewmodel.listCellProductsScanned.asStateFlow().collectAsStateWithLifecycle()
     val loadingState = viewmodel.loading.observeAsState()
 
     ScanHistoryList(

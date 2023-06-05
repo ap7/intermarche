@@ -4,9 +4,9 @@ import android.content.Context
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.snackbar.Snackbar
@@ -44,7 +44,7 @@ class SellerRatingFormActivity : BaseActivity(layoutId = R.layout.generic_activi
         findViewById<ComposeView>(R.id.generic_compose_view).setContent {
             MonInterTheme {
                 SellerRatingFormScreen(
-                    uiState = viewModel.formUiState.collectAsState(),
+                    uiState = viewModel.formUiState.collectAsStateWithLifecycle(),
                     actions = {
                         when (it) {
                             is SellerRatingFormActions.FormSubjectValueChange -> {

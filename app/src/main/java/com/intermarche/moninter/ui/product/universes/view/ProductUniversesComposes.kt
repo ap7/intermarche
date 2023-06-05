@@ -17,12 +17,12 @@ import androidx.compose.material.pullrefresh.PullRefreshIndicator
 import androidx.compose.material.pullrefresh.pullRefresh
 import androidx.compose.material.pullrefresh.rememberPullRefreshState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.ui.ImageLoadingPlaceholders
@@ -47,7 +47,7 @@ fun UniversesScreen(
     onReload: () -> Unit,
     onChangeStore: () -> Unit
 ) {
-    val state = productUniversesViewModel.state.collectAsState()
+    val state = productUniversesViewModel.state.collectAsStateWithLifecycle()
     val pullRefreshState = rememberPullRefreshState(state.value.isLoading, { onReload() })
     when (val stateValue = state.value) {
         is UniversesListViewState.SplitListState -> {

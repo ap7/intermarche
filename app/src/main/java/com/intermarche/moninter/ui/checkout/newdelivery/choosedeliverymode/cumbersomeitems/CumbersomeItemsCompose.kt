@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.checkout.newdelivery.choosedeliverymode.cumbersomeitems
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.organisms.DialogProductList
 
@@ -9,7 +9,7 @@ import com.intermarche.moninter.ui.designsystem.organisms.DialogProductList
 fun CumbersomeItems(
     viewModel: CumbersomeProductsDialogViewModel
 ) {
-    val state = viewModel.state.collectAsState()
+    val state = viewModel.state.collectAsStateWithLifecycle()
 
     with(state.value) {
         if (showDialog) {

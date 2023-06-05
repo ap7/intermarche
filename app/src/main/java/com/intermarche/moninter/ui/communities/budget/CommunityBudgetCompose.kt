@@ -20,13 +20,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.communities.CommunitiesAction
@@ -47,8 +47,8 @@ fun CommunityBudgetHubScreen(
     viewModel: CommunitiesViewModel,
     listenerCommunitiesStatus: (action: CommunitiesAction) -> Unit
 ) {
-    val communityStatus = viewModel.communityBudget.collectAsState()
-    val status = viewModel.callStatus.collectAsState()
+    val communityStatus = viewModel.communityBudget.collectAsStateWithLifecycle()
+    val status = viewModel.callStatus.collectAsStateWithLifecycle()
     when (status.value) {
         is State.Error -> {
             ErrorState(
@@ -79,8 +79,8 @@ fun CommunityBudgetActivity(
     viewModel: CommunityBudgetViewModel,
     listenerCommunitiesAction: (action: CommunityBudgetAction) -> Unit
 ) {
-    val formData = viewModel.budgetForm.collectAsState()
-    val attachmentData = viewModel.attachmentFiles.collectAsState()
+    val formData = viewModel.budgetForm.collectAsStateWithLifecycle()
+    val attachmentData = viewModel.attachmentFiles.collectAsStateWithLifecycle()
 
     when (formData.value.screenState) {
         CommunityBudgetScreenState.CONDITIONS -> {

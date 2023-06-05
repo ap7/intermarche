@@ -18,7 +18,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.LinearProgressIndicator
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -26,6 +25,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.account.management.smartconso.form.recap.ConsoMieuxRecapStep
 import com.intermarche.moninter.ui.account.management.smartconso.form.recap.ConsoMieuxRecapUiState
@@ -46,7 +46,7 @@ fun AccountConsoMieuxComposeActivity(
     viewModel: AccountConsoMieuxViewModel,
     listenerConsoMieux: (ConsoMieuxActions) -> Unit
 ) {
-    val hubUiState = viewModel.hubUiState.collectAsState().value
+    val hubUiState = viewModel.hubUiState.collectAsStateWithLifecycle().value
     AccountConsoMieuxCompose(hubUiState, listenerConsoMieux)
 }
 

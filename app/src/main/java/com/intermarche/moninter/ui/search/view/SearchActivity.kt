@@ -6,10 +6,10 @@ import android.os.Bundle
 import android.os.Parcelable
 import android.view.View
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.DefaultItemAnimator
@@ -339,8 +339,8 @@ class SearchActivity :
     private fun initToolbarContent() {
         bindings.toolbarComposeContent.setContent {
             MonInterTheme {
-                val searchState = searchViewManager.searchUiState.collectAsState()
-                val cartState = viewModel.cartSummaryUiState.collectAsState()
+                val searchState = searchViewManager.searchUiState.collectAsStateWithLifecycle()
+                val cartState = viewModel.cartSummaryUiState.collectAsStateWithLifecycle()
                 SearchInteractiveTopAppBar(
                     modifier = Modifier.fillMaxWidth(),
                     searchState = searchState.value,

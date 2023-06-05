@@ -21,13 +21,13 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.Divider
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.communities.CommunitiesConditionsText
 import com.intermarche.moninter.ui.communities.CommunityAttachmentState
@@ -48,7 +48,7 @@ fun CommunityFamilyAttachmentActivity(
     uiState: CommunityFamilyAttachmentViewModel,
     listenerAction: (action: CommunityFamilyAttachmentAction) -> Unit
 ) {
-    val attachmentData = uiState.attachmentFiles.collectAsState().value
+    val attachmentData = uiState.attachmentFiles.collectAsStateWithLifecycle().value
 
     CommunityFamilyAttachementScreen(attachmentData, listenerAction)
 }

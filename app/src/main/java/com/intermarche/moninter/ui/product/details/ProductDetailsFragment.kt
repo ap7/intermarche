@@ -13,7 +13,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
 import androidx.core.widget.NestedScrollView
@@ -21,6 +20,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -609,7 +609,7 @@ open class ProductDetailsFragment : BaseFragment() {
         binding.root.findViewById<ComposeView>(R.id.mdd_shop_redirection)
             .setContent {
                 MonInterTheme {
-                    val state = viewModel.shopSpotLightState.collectAsState()
+                    val state = viewModel.shopSpotLightState.collectAsStateWithLifecycle()
                     state.value.let { shops ->
                         if (shops.isNotEmpty()) {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -628,7 +628,7 @@ open class ProductDetailsFragment : BaseFragment() {
         binding.root.findViewById<ComposeView>(R.id.state_product)
             .setContent {
                 MonInterTheme {
-                    val state = viewModel.stateProduct.collectAsState()
+                    val state = viewModel.stateProduct.collectAsStateWithLifecycle()
                     state.value?.let { stateProduct ->
                         StateProductCompose(
                             stateProduct = stateProduct.state,

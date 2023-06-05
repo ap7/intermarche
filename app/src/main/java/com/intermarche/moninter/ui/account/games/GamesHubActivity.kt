@@ -6,9 +6,9 @@ import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.annotation.Keep
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.BuildConfig
@@ -54,7 +54,7 @@ class GamesHubActivity : BaseActivity(R.layout.generic_activity_nocart_compose) 
         injector.appComponent().inject(this)
         findViewById<ComposeView>(R.id.generic_compose_view).setContent {
             MonInterTheme {
-                GamesHubScreen(viewModel.hubUiState.collectAsState().value, listener)
+                GamesHubScreen(viewModel.hubUiState.collectAsStateWithLifecycle().value, listener)
             }
         }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)

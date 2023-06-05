@@ -5,9 +5,9 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.core.net.toUri
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.BaseActivity
@@ -51,7 +51,7 @@ class ProspectusListActivity : BaseActivity(R.layout.generic_activity_nocart_com
 
         findViewById<ComposeView>(R.id.generic_compose_view).setContent {
             MonInterTheme {
-                val prospectusGridUiState = viewModel.state.collectAsState()
+                val prospectusGridUiState = viewModel.state.collectAsStateWithLifecycle()
                 ProspectusGridScreen(
                     prospectusGridUiState = prospectusGridUiState.value,
                     onRetry = { viewModel.reloadProspectus() },

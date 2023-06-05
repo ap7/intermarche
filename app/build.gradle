@@ -365,7 +365,7 @@ dependencies {
 
     //compose
     implementation platform("androidx.compose:compose-bom:$compose_bom")
-
+    implementation "androidx.lifecycle:lifecycle-runtime-compose"
     // Integration with activities
     implementation "androidx.activity:activity-compose:$compose_activity_version"
     // Compose Material Design

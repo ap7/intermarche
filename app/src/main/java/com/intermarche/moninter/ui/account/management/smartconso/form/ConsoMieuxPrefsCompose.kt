@@ -29,7 +29,6 @@ import androidx.compose.material.Text
 import androidx.compose.material.rememberBottomSheetScaffoldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -38,6 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.score.ConsoMieuxFormStep
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestion
@@ -65,7 +65,7 @@ fun SmartConsoQuestionnaireActivity(
     viewModel: ConsoMieuxPrefsViewModel,
     listener: (action: QuestionnaireActions) -> Unit
 ) {
-    val uiState = viewModel.formUiState.collectAsState()
+    val uiState = viewModel.formUiState.collectAsStateWithLifecycle()
 
     uiState.value.questionnaire?.let { form ->
         if (uiState.value.showEnd) {

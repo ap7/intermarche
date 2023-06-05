@@ -4,10 +4,10 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.core.view.isVisible
 import androidx.fragment.app.commit
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.SellerOfferActivityBinding
@@ -68,7 +68,7 @@ class MkpSellerOfferActivity :
             setTitleInToolbar(seller.name.orEmpty())
             findViewById<ComposeView>(R.id.seller_header_info).setContent {
                 MonInterTheme {
-                    val sellerScreenState = viewModel.state.collectAsState()
+                    val sellerScreenState = viewModel.state.collectAsStateWithLifecycle()
                     sellerScreenState.value.let { it as? Success }?.let {
                         MkpSellerOfferHeader(
                             sellerInfo = it.data.mkpSellerInfo,

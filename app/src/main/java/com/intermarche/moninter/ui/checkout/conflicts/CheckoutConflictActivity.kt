@@ -5,8 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContract
-import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.Observer
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -183,7 +183,7 @@ class CheckoutConflictActivity :
             val bottomSheetBehaviour = BottomSheetBehavior.from(bindings.shoppingCartV2Footer)
 
             bindings.shoppingCartV2Footer.setContent {
-                val state = viewModel.state.collectAsState()
+                val state = viewModel.state.collectAsStateWithLifecycle()
                 MonInterTheme {
                     CheckoutFooter(
                         state = state.value.copy(onClick = ::onNextButtonClick),

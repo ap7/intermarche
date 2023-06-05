@@ -4,10 +4,10 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
-import androidx.compose.runtime.collectAsState
 import androidx.fragment.app.commit
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -79,7 +79,7 @@ class PackagesSellerActivity : CheckoutFlowActivity(R.layout.activity_packages) 
         val bottomSheetBehaviour = BottomSheetBehavior.from(binding.cartFooter)
         binding.cartFooter.setContent {
             MonInterTheme {
-                val state = mainViewModel.state.collectAsState()
+                val state = mainViewModel.state.collectAsStateWithLifecycle()
 
                 CheckoutFooter(
                     state = state.value,

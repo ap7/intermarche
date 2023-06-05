@@ -8,11 +8,11 @@ import android.view.ViewGroup
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
@@ -99,7 +99,7 @@ class StoreLocatorSearchAddressFragment :
                         ) {
                             AccountCreationInformationCompose()
                         }
-                        val uiState = viewModel.addressSearchState.collectAsState()
+                        val uiState = viewModel.addressSearchState.collectAsStateWithLifecycle()
                         StoreLocatorSearchAddressScreenCompose(
                             uiState = uiState.value,
                             onSearchTextChanged = { viewModel.updateSearchAddress(it) },

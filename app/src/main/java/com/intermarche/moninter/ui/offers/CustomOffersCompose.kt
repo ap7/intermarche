@@ -28,7 +28,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TabRowDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -44,6 +43,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.google.accompanist.pager.ExperimentalPagerApi
 import com.google.accompanist.pager.HorizontalPager
 import com.google.accompanist.pager.PagerState
@@ -84,8 +84,8 @@ fun CustomOffersScreen(
     listenerCustomOffers: (action: CustomOffersAction) -> Unit,
     listenerTracking: (action: CustomOffersTracking) -> Unit
 ) {
-    val customOffersState = viewModel.customOffers.collectAsState()
-    val favCustomOffersState = viewModel.customFavOffers.collectAsState()
+    val customOffersState = viewModel.customOffers.collectAsStateWithLifecycle()
+    val favCustomOffersState = viewModel.customFavOffers.collectAsStateWithLifecycle()
 
     Scaffold(
         modifier = Modifier,

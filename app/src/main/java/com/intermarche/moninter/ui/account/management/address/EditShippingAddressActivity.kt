@@ -5,8 +5,8 @@ import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.address.UserAddress
@@ -83,7 +83,7 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
         findViewById<ComposeView>(R.id.compose_view).setContent {
             MonInterTheme {
                 viewModel.apply {
-                    val state = state.collectAsState()
+                    val state = state.collectAsStateWithLifecycle()
                     EditShippingAddressCompose(
                         state = state.value,
                         snackbarData = snackbarMessages,

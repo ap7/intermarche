@@ -4,8 +4,8 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.product.Seller
 import com.intermarche.moninter.ui.BaseActivity
@@ -46,7 +46,7 @@ class MkpSellerInfoActivity : BaseActivity(R.layout.generic_activity_nocart_comp
                 supportActionBar?.title = name
                 findViewById<ComposeView>(R.id.generic_compose_view).setContent {
                     MonInterTheme {
-                        val mkpSellerInfoState = viewModel.state.collectAsState()
+                        val mkpSellerInfoState = viewModel.state.collectAsStateWithLifecycle()
                         MkpSellerInfoScreen(
                             sellerInfoContentState = mkpSellerInfoState.value,
                             onRetry = {

@@ -4,11 +4,11 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
-import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -77,7 +77,7 @@ class CheckoutAlcoholWarningActivity : BaseActivity(R.layout.checkout_warning_ac
 
         val bottomSheetBehaviour = BottomSheetBehavior.from(bindings.footer)
         bindings.footer.setContent {
-            val state = viewModel.state.collectAsState()
+            val state = viewModel.state.collectAsStateWithLifecycle()
             MonInterTheme {
                 CheckoutFooter(
                     state = state.value,

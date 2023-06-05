@@ -7,7 +7,6 @@ import android.os.Looper
 import android.text.Spannable
 import android.text.Spanned
 import android.view.View
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.databinding.BindingAdapter
 import androidx.databinding.ObservableArrayList
@@ -16,6 +15,7 @@ import androidx.databinding.ObservableField
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.BuildConfig
@@ -1462,7 +1462,7 @@ fun bindCellPromoAtTheMoment(view: View, viewModel: ProductDetailsViewModel) {
                         textColor = banner.textColor.toComposeColor(ItmColors.white)
                     )
                 } else {
-                    val highlightBenefit = viewModel.highlightBenefit.collectAsState()
+                    val highlightBenefit = viewModel.highlightBenefit.collectAsStateWithLifecycle()
                     val benefit = viewModel.product.benefit
                     FlashSaleBloc(highlightBenefit = highlightBenefit.value, benefit = benefit)
                 }

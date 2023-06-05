@@ -19,7 +19,6 @@ import androidx.compose.material.Text
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -29,6 +28,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.State as UiState
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
@@ -45,7 +45,7 @@ fun LegalNoticeCompose(
     uiStateFlow: StateFlow<UiState<List<LegalNoticeItem>>>,
     actionListener: (LegalNoticeAction) -> Unit = {}
 ) {
-    val uiData: State<UiState<List<LegalNoticeItem>>> = uiStateFlow.collectAsState()
+    val uiData: State<UiState<List<LegalNoticeItem>>> = uiStateFlow.collectAsStateWithLifecycle()
     MonInterTheme {
         when (val uiState = uiData.value) {
             is UiState.Success -> LegalNoticeContent(uiState.data, actionListener)

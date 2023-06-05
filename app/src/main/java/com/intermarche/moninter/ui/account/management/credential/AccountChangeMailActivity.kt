@@ -8,10 +8,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.management.credential.ui.AccountChangeMailForm
@@ -47,7 +47,7 @@ class AccountChangeMailActivity :
                     snackbarHost = { ItmSnackbarHost(snackbarHostState) }
                 ) {
                     val uiDataState: State<AccountChangeMailForm> =
-                        viewModel.uiState.collectAsState()
+                        viewModel.uiState.collectAsStateWithLifecycle()
                     uiDataState.value.let { uiData ->
                         AccountChangeMailForm(form = uiData, onEmailInputChange = {
                             viewModel.updateUserInput(it)

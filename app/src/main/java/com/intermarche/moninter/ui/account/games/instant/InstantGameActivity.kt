@@ -7,9 +7,9 @@ import androidx.activity.result.ActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.annotation.Keep
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
@@ -158,10 +158,10 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
         findViewById<ComposeView>(R.id.generic_compose_view).setContent {
             MonInterTheme {
                 InstantGameCompose(
-                    viewModel.instantGameCampaign.collectAsState().value,
-                    viewModel.instantGameUiState.collectAsState().value,
-                    viewModel.observeState().collectAsState().value,
-                    viewModel.getGameCardState().collectAsState().value,
+                    viewModel.instantGameCampaign.collectAsStateWithLifecycle().value,
+                    viewModel.instantGameUiState.collectAsStateWithLifecycle().value,
+                    viewModel.observeState().collectAsStateWithLifecycle().value,
+                    viewModel.getGameCardState().collectAsStateWithLifecycle().value,
                     gamesAction,
                     eventCard
                 )

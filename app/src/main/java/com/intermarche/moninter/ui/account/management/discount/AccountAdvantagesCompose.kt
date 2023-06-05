@@ -28,7 +28,6 @@ import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.rememberBottomSheetScaffoldState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -38,6 +37,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.data.util.isFRFlavor
 import com.intermarche.moninter.domain.account.LoyaltyStatus
@@ -66,11 +66,11 @@ fun AccountAdvantagesActivityCompose(
     listenerFidelity: (FidelityActions) -> Unit,
     viewModel: AccountAdvantagesViewModel
 ) {
-    val loyaltyState = viewModel.loyaltyStatus.collectAsState()
-    val loyaltyInfos = viewModel.loyaltyState.collectAsState()
+    val loyaltyState = viewModel.loyaltyStatus.collectAsStateWithLifecycle()
+    val loyaltyInfos = viewModel.loyaltyState.collectAsStateWithLifecycle()
     val visitInfos = viewModel.visitsInfosData.observeAsState()
     val vouchers = viewModel.voucherInfosData.observeAsState()
-    val listTiles = viewModel.listAdvantagesTiles.collectAsState()
+    val listTiles = viewModel.listAdvantagesTiles.collectAsStateWithLifecycle()
 
     when (val uiState = loyaltyInfos.value) {
         is State.Success -> {

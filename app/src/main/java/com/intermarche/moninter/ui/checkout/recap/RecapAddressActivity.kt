@@ -4,8 +4,8 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -83,7 +83,7 @@ class RecapAddressActivity : CheckoutFlowActivity(R.layout.activity_recap_addres
         val bottomSheetBehaviour = BottomSheetBehavior.from(bindings.recapAddressFooter)
         bindings.recapAddressFooter.setContent {
             MonInterTheme {
-                val state = recapAddressViewModel.state.collectAsState()
+                val state = recapAddressViewModel.state.collectAsStateWithLifecycle()
 
                 CheckoutFooter(
                     state = state.value,

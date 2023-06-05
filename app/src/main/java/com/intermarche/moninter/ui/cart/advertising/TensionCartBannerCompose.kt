@@ -13,10 +13,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
@@ -31,7 +31,7 @@ fun TensionCartBanner(
     modifier: Modifier = Modifier
 ) {
 
-    viewModel.state.collectAsState().value?.let {
+    viewModel.state.collectAsStateWithLifecycle().value?.let {
         val backgroundColor = Color(it.backgroundColor)
         Column(
             modifier = modifier.background(color = backgroundColor),

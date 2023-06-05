@@ -28,7 +28,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -44,6 +43,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.fullStoreName
@@ -81,7 +81,7 @@ fun StoresListScreenCompose(
     onFilterSelected: (UiStoreQuickFilter) -> Unit,
     onFabClicked: () -> Unit
 ) {
-    val storeListState = storeListSearchResultState.collectAsState()
+    val storeListState = storeListSearchResultState.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
     val showFab by remember {
         derivedStateOf { storeListState.value.showFab() }
@@ -119,8 +119,8 @@ fun StoresListScreenCompose(
             } else {
                 StoreLocatorResultListContentCompose(it.content, listState, storesListActions)
                 LaunchedEffect(
-                    key1 = storeListSearchResultState.collectAsState().value,
-                    key2 = currentFiltersState.collectAsState().value
+                    key1 = storeListSearchResultState.collectAsStateWithLifecycle().value,
+                    key2 = currentFiltersState.collectAsStateWithLifecycle().value
                 ) {
                     listState.scrollToItem(0)
                 }
@@ -152,9 +152,11 @@ fun <T> StoresResultBaseContentCompose(
                     .background(ItmColors.blueGrey)
             )
         }
+
         resultUiState.isLoading -> {
             ItmLoaderLarge()
         }
+
         else -> {
             content(resultUiState)
         }
@@ -447,7 +449,7 @@ fun QuickFiltersCompose(
     currentFiltersState: StateFlow<List<UiStoreQuickFilter>>,
     onFilterSelected: (UiStoreQuickFilter) -> Unit
 ) {
-    val filtersState = currentFiltersState.collectAsState()
+    val filtersState = currentFiltersState.collectAsStateWithLifecycle()
     val quickFilterList = filtersState.value
     if (quickFilterList.isNotEmpty()) {
         Row(

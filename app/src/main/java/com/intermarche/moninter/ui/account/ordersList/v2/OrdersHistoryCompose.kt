@@ -6,12 +6,12 @@ import androidx.compose.material.ScrollableTabRow
 import androidx.compose.material3.TabRowDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.google.accompanist.pager.ExperimentalPagerApi
 import com.google.accompanist.pager.HorizontalPager
 import com.google.accompanist.pager.pagerTabIndicatorOffset
@@ -35,9 +35,9 @@ fun OrdersHistoryComposeScreen(
     ticketsViewModel: TicketsHistoryViewModel,
     listener: (action: OrdersHistoryActions) -> Unit
 ) {
-    val itmUiState = itmViewModel.ordersHistory.collectAsState().value
-    val mkpUiState = mkpViewModel.ordersHistory.collectAsState().value
-    val ticketsUiState = ticketsViewModel.ticketsHistory.collectAsState().value
+    val itmUiState = itmViewModel.ordersHistory.collectAsStateWithLifecycle().value
+    val mkpUiState = mkpViewModel.ordersHistory.collectAsStateWithLifecycle().value
+    val ticketsUiState = ticketsViewModel.ticketsHistory.collectAsStateWithLifecycle().value
 
     val pages = arrayListOf(stringResource(id = R.string.orders_list_intermarcher))
     if (itmUiState.ticketEnabled) pages.add(stringResource(id = R.string.orders_list_tickets))
@@ -111,6 +111,6 @@ fun ItmOrdersHistoryOnlyScreen(
     itmViewModel: OrdersHistoryViewModel,
     listener: (action: OrdersHistoryActions) -> Unit
 ) {
-    val itmUiState = itmViewModel.ordersHistory.collectAsState().value
+    val itmUiState = itmViewModel.ordersHistory.collectAsStateWithLifecycle().value
     OrdersHistoryItm(itmUiState, listener)
 }

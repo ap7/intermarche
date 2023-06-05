@@ -3,8 +3,8 @@ package com.intermarche.moninter.ui.checkout.recap
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
-import androidx.compose.runtime.collectAsState
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -63,7 +63,7 @@ class RecapDeliveryDetailsActivity :
         val bottomSheetBehaviour = BottomSheetBehavior.from(bindings.recapDeliveryFooter)
         bindings.recapDeliveryFooter.setContent {
             MonInterTheme {
-                val state = recapDeliveryViewModel.state.collectAsState()
+                val state = recapDeliveryViewModel.state.collectAsStateWithLifecycle()
 
                 CheckoutFooter(
                     state = state.value,

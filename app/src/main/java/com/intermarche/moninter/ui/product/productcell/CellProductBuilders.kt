@@ -3,10 +3,10 @@ package com.intermarche.moninter.ui.product.productcell
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.core.currency
@@ -221,8 +221,8 @@ fun ProductItemViewCompose(
     productItemViewModel: ProductItemViewModel,
     cellProductCartRendering: CellProductCartRendering? = null
 ) {
-    val quantityLabelState = productItemViewModel.quantityLabelState.collectAsState()
-    val quantityInCartState = productItemViewModel.quantityInCartState.collectAsState()
+    val quantityLabelState = productItemViewModel.quantityLabelState.collectAsStateWithLifecycle()
+    val quantityInCartState = productItemViewModel.quantityInCartState.collectAsStateWithLifecycle()
 
     val cellRendering = cellProductCartRendering
         ?: if (!productItemViewModel.showSimilarProducts) {

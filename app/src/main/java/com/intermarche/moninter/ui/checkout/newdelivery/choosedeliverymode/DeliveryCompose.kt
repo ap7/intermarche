@@ -22,7 +22,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -37,6 +36,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.design_system.R as DSR
 import com.intermarche.moninter.domain.store.Store
@@ -100,7 +100,7 @@ fun ChooseDeliveryModeContent(
     viewModel: ChooseDeliveryModeViewModel,
     modifier: Modifier
 ) {
-    val uiState = viewModel.state.collectAsState().value
+    val uiState = viewModel.state.collectAsStateWithLifecycle().value
     when {
         uiState.isLoading ->
             ItmLoaderLarge(modifier = modifier, withContaner = true)
@@ -135,7 +135,7 @@ fun ChooseDeliveryModeContent(
 
 @Composable
 fun DeliveryModeCard(viewModel: DeliveryModeViewModel, modifier: Modifier = Modifier) {
-    val state = viewModel.state.collectAsState()
+    val state = viewModel.state.collectAsStateWithLifecycle()
 
     val shippingModeViewModel = viewModel as? ShippingModeViewModel
 

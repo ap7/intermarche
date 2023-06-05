@@ -20,7 +20,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -31,6 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.design_system.R as DSR
 import com.intermarche.moninter.ui.State
@@ -56,7 +56,7 @@ fun CustomOffersProductsScreen(
     listenerCell: (CellProductActions, CellProductModel) -> Unit
 ) {
     val customOffer = viewModel.customOffer.observeAsState()
-    val products = viewModel.customOfferProducts.collectAsState()
+    val products = viewModel.customOfferProducts.collectAsStateWithLifecycle()
 
     Scaffold(
         modifier = Modifier,

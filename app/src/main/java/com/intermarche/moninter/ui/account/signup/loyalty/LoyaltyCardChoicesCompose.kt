@@ -13,7 +13,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.Icon
 import androidx.compose.material.IconButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -24,6 +23,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCheckBoxWithClickableText
 import com.intermarche.moninter.ui.designsystem.atoms.ItmRadioButton
@@ -41,7 +41,7 @@ fun LoyaltyCardChoicesCompose(
     state: StateFlow<UiLoyaltyState>,
     event: (LoyaltySingleEvent) -> Unit
 ) {
-    val uiLoyaltyState = state.collectAsState().value
+    val uiLoyaltyState = state.collectAsStateWithLifecycle().value
     Column(Modifier.fillMaxWidth()) {
         SubtitleB(
             labelRes = R.string.signup_loyalty_card_section_title

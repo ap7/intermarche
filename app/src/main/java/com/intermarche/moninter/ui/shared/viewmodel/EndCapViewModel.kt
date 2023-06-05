@@ -1,9 +1,9 @@
 package com.intermarche.moninter.ui.shared.viewmodel
 
 import android.view.View
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.databinding.BindingAdapter
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
@@ -155,7 +155,7 @@ fun bindEndCap(
     if (view is ComposeView && viewModel != null) {
         view.setContent {
             MonInterTheme {
-                val productUiState = viewModel.stateFlow.collectAsState()
+                val productUiState = viewModel.stateFlow.collectAsStateWithLifecycle()
                 productUiState.value?.let { productModel ->
                     ProductEndCapComposeBloc(
                         productModel = productModel, onClick = viewModel::onOpenDetailClicked

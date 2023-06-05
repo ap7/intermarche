@@ -8,7 +8,6 @@ import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
 import androidx.activity.viewModels
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.res.stringResource
@@ -17,6 +16,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
@@ -400,7 +400,7 @@ class HomeActivity :
         bindings.homePromotionSlider.apply {
             setContent {
                 val homePromotionSliderState =
-                    viewModel.homePromotionSliderState.collectAsState()
+                    viewModel.homePromotionSliderState.collectAsStateWithLifecycle()
                 MonInterTheme {
                     HomePromotionSliderComposable(
                         shopsState = homePromotionSliderState.value,
@@ -469,8 +469,8 @@ class HomeActivity :
 
         composeView.setContent {
             val listProductCell =
-                consumerPromotionProductListViewModel.productListData.collectAsState(
-                    initial = ProductListData(emptyList(), false)
+                consumerPromotionProductListViewModel.productListData.collectAsStateWithLifecycle(
+                    initialValue = ProductListData(emptyList(), false)
                 )
             RoundModalBottomSheetCompose(
                 sheetOpeningState = viewModel.consumerPromotionProductBottomSheetState,

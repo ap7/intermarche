@@ -18,13 +18,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Divider
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.community.CommunityStatus
 import com.intermarche.moninter.ui.State
@@ -46,9 +46,9 @@ fun CommunitiesScreen(
     viewModel: CommunitiesViewModel,
     listenerCommunitiesAction: (action: CommunitiesAction) -> Unit
 ) {
-    val baby = viewModel.communityBaby.collectAsState()
-    val family = viewModel.communityFamily.collectAsState()
-    val status = viewModel.callStatus.collectAsState()
+    val baby = viewModel.communityBaby.collectAsStateWithLifecycle()
+    val family = viewModel.communityFamily.collectAsStateWithLifecycle()
+    val status = viewModel.callStatus.collectAsStateWithLifecycle()
     when (status.value) {
         is State.Error -> {
             ErrorState(

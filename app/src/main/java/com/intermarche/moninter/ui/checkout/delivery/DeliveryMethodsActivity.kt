@@ -4,12 +4,12 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.viewModels
-import androidx.compose.runtime.collectAsState
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.viewpager2.adapter.FragmentStateAdapter
@@ -139,7 +139,7 @@ class DeliveryMethodsActivity :
 
         binding.cartFooter.setContent {
             MonInterTheme {
-                val state = mainViewModel.state.collectAsState()
+                val state = mainViewModel.state.collectAsStateWithLifecycle()
 
                 CheckoutFooter(
                     state = state.value.footerUiState,

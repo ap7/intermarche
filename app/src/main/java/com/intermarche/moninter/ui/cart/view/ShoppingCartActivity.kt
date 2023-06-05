@@ -8,8 +8,8 @@ import android.view.View
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.ComposeView
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
@@ -596,7 +596,7 @@ class ShoppingCartActivity :
     private fun initComposeView() {
         findViewById<ComposeView>(R.id.compose_view).setContent {
             MonInterTheme {
-                val state = viewModel.state.collectAsState()
+                val state = viewModel.state.collectAsStateWithLifecycle()
                 ShoppingCartScreen(
                     viewModel = viewModel,
                     snackbarData = snackbarMessages,

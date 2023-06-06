@@ -1835,6 +1835,7 @@
     <string name="home_shop_promotions">Todas as nossas promoções</string>
     <string name="home_promo_shops_title">Promoções e folhetos</string>
     <string name="prospectus_item_title">Ver os folhetos</string>
+
     <string name="shop_no_product">Não existem produtos que correspondam a esta operação comercial nesta loja</string>
 
     <string name="usual_products_tutorial_title">Os hábitos são uma coisa boa</string>
@@ -3233,5 +3234,7 @@
     <string name="account_legal_notice_cgu_fid_title">Condições Gerais de Utilização do cartão de fidelidade</string>
     <string name="orders_list_filter_title">Período</string>
     <string name="account_incomplete_title">Criar a minha conta</string>
+
+    <string name="home_receipt_bloc_item_title">T_Voir mes tickets de caisse</string>
 </resources>
 

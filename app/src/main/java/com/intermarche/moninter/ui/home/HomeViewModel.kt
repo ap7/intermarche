@@ -21,6 +21,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.account.isAccountIncomplete
+import com.intermarche.moninter.domain.account.tickets.TicketsUseCase
 import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_HOME
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
@@ -31,6 +32,7 @@ import com.intermarche.moninter.domain.dynamicui.GetDynamicUiUseCase
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.domain.home.TGTGLink
 import com.intermarche.moninter.domain.home.TGTGRepository
+import com.intermarche.moninter.domain.home.promotionbloc.ConsumerPromotionProduct
 import com.intermarche.moninter.domain.home.promotionbloc.ConsumerPromotionProductUseCase
 import com.intermarche.moninter.domain.incidents.Incident
 import com.intermarche.moninter.domain.incidents.IncidentsType.PEL
@@ -42,6 +44,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.INELIGIBLE
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NO_LOYALTY
 import com.intermarche.moninter.domain.loyalty.toLoyaltyIdentifiers
+import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
@@ -125,6 +128,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.channels.BufferOverflow.DROP_OLDEST
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -141,6 +145,7 @@ import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.plus
 import kotlinx.coroutines.rx2.asFlow
 import kotlinx.coroutines.withContext
 import org.threeten.bp.LocalDate
@@ -178,6 +183,7 @@ class HomeViewModel(
     val retailMediaUseCase: RetailMediaUseCase,
     quantityUpdateUseCase: QuantityUpdateUseCase,
     private val consumerPromotionProductUseCase: ConsumerPromotionProductUseCase,
+    private val ticketsUseCase: TicketsUseCase,
     private val abTest: ABTest,
     private val consentManager: ConsentManager,
     val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
@@ -233,7 +239,8 @@ class HomeViewModel(
     private val _showAccountIncompleteFlow = MutableSharedFlow<Boolean>()
     val showAccountIncompleteFlow: SharedFlow<Boolean> = _showAccountIncompleteFlow
 
-    private val _fetchConsumerPromotionProductsTrigger = MutableSharedFlow<Boolean>()
+    private val _lastOrderFlow =
+        MutableSharedFlow<OrderPlaced?>(extraBufferCapacity = 1, onBufferOverflow = DROP_OLDEST)
     private var fetchHomeShopProductListJob: Job? = null
 
     private val homePromoShopsViewModel by lazy {
@@ -323,6 +330,7 @@ class HomeViewModel(
             })
         addBaseHomeBlocs()
         fetchConsumerPromotionProducts()
+        handleReceiptBloc()
     }
 
     private fun addBaseHomeBlocs() {
@@ -376,7 +384,6 @@ class HomeViewModel(
                         numberVisitToBonus = numberVisitToBonus,
                         loyaltyPortugalUiState = null
                     )
-                    checkLastOrder(lastOrder)
                 }, {
                     Timber.e(it.toString())
                     CrashlyticsExceptionReporter.reportNotFatalException(
@@ -475,6 +482,7 @@ class HomeViewModel(
                     storeId = userLocalStoreRepository.getLocalStore()?.id
                         ?: ""
                 ).map { orderList ->
+                    _lastOrderFlow.tryEmit(orderList.firstOrNull())
                     orderList.firstOrNull {
                         val orderDelay = remoteParamsUseCase.getRemoteHomeOrderDisplayDaysNumber()
                         it.showOnHomePage(orderDelay)
@@ -491,6 +499,7 @@ class HomeViewModel(
                     } ?: Optional()
                 }.subscribeOn(ItmSchedulers.io())
             } else {
+                _lastOrderFlow.tryEmit(null)
                 Single.just(Optional())
             }
         }
@@ -501,7 +510,8 @@ class HomeViewModel(
             SingleEvent()
     }
 
-    private val _singleEvent = MutableSharedFlow<SingleEvent>()
+    private val _singleEvent =
+        MutableSharedFlow<SingleEvent>(extraBufferCapacity = 1, onBufferOverflow = DROP_OLDEST)
     val singleEvent: SharedFlow<SingleEvent> = _singleEvent
 
     private val _state = MutableStateFlow(HomeUiState())
@@ -539,72 +549,63 @@ class HomeViewModel(
     @OptIn(ExperimentalCoroutinesApi::class)
     private fun fetchConsumerPromotionProducts() {
         combine(
-            _fetchConsumerPromotionProductsTrigger.mapLatest {
-                consumerPromotionProductUseCase.getConsumerPromotionProducts()
-            },
-            abTest.isAbTestShowHomeBlocProductNumberEnabled,
-        ) { data, abTestValue ->
-            data.onSuccess { result ->
-                val productNumber = result.product.size
-                _currentPromotionProducts.update { result.product }
-                val uiState = if (productNumber > 0) {
-                    ConsumerPromotionProductUiDataState(
-                        blocType = if (abTestValue) {
-                            PromotionType.PROMOTION_PRODUCT
-                        } else {
-                            PromotionType.NEUTRAL_PROMOTION_PRODUCT
-                        },
-                        highLightText = if (abTestValue) {
-                            androidResources.getString(
-                                R.string.home_high_light_message_connected_user,
-                                productNumber,
-                            )
-                        } else {
-                            androidResources.getString(
-                                R.string.home_high_light_message_connected_user_whithout_product_number,
-                            )
-                        },
-                        secondaryText = androidResources
-                            .getString(R.string.home_secondary_message_connected_user),
-                    )
+            flow = _lastOrderFlow.conflate().mapLatest { lastOrder ->
+                if (lastOrder == null) {
+                    Result.success(ConsumerPromotionProduct(products = emptyList()))
                 } else {
-                    generateDefaultConsumerPromotionProductUiDataState()
+                    consumerPromotionProductUseCase.getConsumerPromotionProducts()
                 }
-                _state.update {
-                    it.copy(consumerPromotionProductUiDataState = uiState)
-                }
-            }
-                .onFailure {
-                    _state.update {
-                        it.copy(
-                            consumerPromotionProductUiDataState =
-                            generateDefaultConsumerPromotionProductUiDataState(),
+            },
+            flow2 = abTest.isAbTestShowHomeBlocProductNumberEnabled
+        ) { data, isShowProductNumberEnabled ->
+            val nextPromotionUiState = data.getOrNull()?.takeUnless { it.products.isEmpty() }
+                ?.let { consumerPromotionProduct ->
+                    val (type, label) = if (isShowProductNumberEnabled) {
+                        PromotionType.PROMOTION_PRODUCT to androidResources.getString(
+                            R.string.home_high_light_message_connected_user,
+                            consumerPromotionProduct.products.size,
+                        )
+                    } else {
+                        PromotionType.NEUTRAL_PROMOTION_PRODUCT to androidResources.getString(
+                            R.string.home_high_light_message_connected_user_whithout_product_number,
                         )
                     }
-                }
-        }.flowOn(backgroundDispatcher).launchIn(viewModelScope)
+                    ConsumerPromotionProductUiDataState(
+                        blocType = type,
+                        highLightText = label,
+                        secondaryText = androidResources
+                            .getString(R.string.home_secondary_message_connected_user)
+                    )
+                } ?: ConsumerPromotionProductUiDataState(
+                highLightText = androidResources.getString(
+                    R.string.home_high_light_message_disconnected_user
+                ),
+                secondaryText = androidResources.getString(
+                    R.string.home_secondary_message_disconnected_user
+                )
+            )
+            _state.update {
+                it.copy(
+                    consumerPromotionProductUiDataState = nextPromotionUiState
+                )
+            }
+        }.launchIn(viewModelScope + backgroundDispatcher)
     }
 
-    private fun checkLastOrder(lastOrder: Optional<UiLastOrder>) {
+    private fun handleReceiptBloc() {
         viewModelScope.launch(backgroundDispatcher) {
-            if (lastOrder.isPresent) {
-                _fetchConsumerPromotionProductsTrigger.emit(true)
-            } else {
-                _state.update {
-                    it.copy(
-                        consumerPromotionProductUiDataState =
-                        generateDefaultConsumerPromotionProductUiDataState()
-                    )
-                }
+            if (FeatureFlippingConfig.isHomeBlocShowReceiptEnabled()) {
+                _lastOrderFlow.conflate().mapLatest { order ->
+                    order == null && ticketsUseCase.hasUserReceipt()
+                }.onEach { showReceiptBloc ->
+                    _state.update { it.copy(showReceipt = showReceiptBloc) }
+                    if (showReceiptBloc) {
+                        tagManager.tagScreenView(appellant = TagManager.SCREEN_IMPRESSION_BLOC_HOME_RECEIPT)
+                    }
+                }.flowOn(backgroundDispatcher).launchIn(viewModelScope + backgroundDispatcher)
             }
         }
     }
-
-    private fun generateDefaultConsumerPromotionProductUiDataState() =
-        ConsumerPromotionProductUiDataState(
-            highLightText = androidResources.getString(R.string.home_high_light_message_disconnected_user),
-            secondaryText = androidResources.getString(R.string.home_secondary_message_disconnected_user)
-        )
 
     private fun refreshStoreData(storeStatus: StoreStatus) {
         viewModelScope.launch(backgroundDispatcher) {

@@ -5,11 +5,14 @@ import com.intermarche.moninter.domain.account.tickets.detail.TicketDetail
 import com.intermarche.moninter.domain.checkout.UserNotConnectedException
 import java.io.InputStream
 
-class
-TicketsUseCase(
+class TicketsUseCase(
     private val repo: TicketsRepository,
     private val userProfile: UserProfile,
 ) {
+
+    suspend fun hasUserReceipt(): Boolean =
+        getTicketsOrdered(page = 0, size = 1).map { it.isNotEmpty() }
+            .getOrDefault(defaultValue = false)
 
     suspend fun getTicketsOrdered(page: Int, size: Int): Result<List<StoreTicket>> {
         val accountId = userProfile.getAuthProfile()?.accountId

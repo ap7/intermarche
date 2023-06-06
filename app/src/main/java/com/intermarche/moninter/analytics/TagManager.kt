@@ -2333,6 +2333,8 @@ class TagManager(
         const val INTERACTION_CONSENTEMENT_CIBLAGE_PUB = "interaction_consentement_ciblage_pub"
 
         const val INTERACTION_OPEN_SHOP_MDD = "interaction_open_shop_mdd"
+        const val SCREEN_IMPRESSION_BLOC_HOME_RECEIPT = "impression_bloc_home_tickets_de_caisse"
+        const val INTERACTION_BLOC_HOME_RECEIPT = "interaction_bloc_tickets_de_caisse_home"
 
         // Store locator V2
         private const val SCREEN_SEARCH_STORE_SCREEN_WITHOUT_LOCAL_PDV =

@@ -46,7 +46,7 @@ class ConsumerPromotionProductUseCaseTest {
         val result = useCase.getConsumerPromotionProducts()
 
         assertTrue(result.isSuccess)
-        assertEquals(expectedProducts, result.getOrNull()?.product)
+        assertEquals(expectedProducts, result.getOrNull()?.products)
     }
 
     @Test
@@ -67,7 +67,7 @@ class ConsumerPromotionProductUseCaseTest {
         given(userSession.isSignedIn()).willReturn(false)
         val result = useCase.getConsumerPromotionProducts()
         assertTrue(result.isSuccess)
-        assertTrue(result.getOrNull()?.product.isNullOrEmpty())
+        assertTrue(result.getOrNull()?.products.isNullOrEmpty())
         verify(repository, never()).getConsumerPromotionProduct(any())
     }
 
@@ -77,6 +77,6 @@ class ConsumerPromotionProductUseCaseTest {
         given(userProfile.getAuthProfile()).willReturn(null)
         val result = useCase.getConsumerPromotionProducts()
         assertTrue(result.isSuccess)
-        assertTrue(result.getOrNull()?.product.isNullOrEmpty())
+        assertTrue(result.getOrNull()?.products.isNullOrEmpty())
     }
 }

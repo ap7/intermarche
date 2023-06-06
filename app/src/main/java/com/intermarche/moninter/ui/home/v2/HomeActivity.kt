@@ -27,6 +27,7 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CONSUMER_PROMOTION_PRODUCT
 import com.intermarche.moninter.analytics.TagManager.ConsumerPromotionType
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
+import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACTION_BLOC_HOME_RECEIPT
 import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACT_CHANGE_STORE_EVENT
 import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACT_SHOW_TIME_SLOT_EVENT
 import com.intermarche.moninter.data.tag.BatchTagSender
@@ -49,7 +50,9 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.LuckyCartBannerCompose
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
+import com.intermarche.moninter.ui.account.management.OrdersRedirectionType.RECEIPTS
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
+import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
 import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegate
 import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegateImpl
 import com.intermarche.moninter.ui.addToShoppingCartList
@@ -380,6 +383,10 @@ class HomeActivity :
                             )
                         }
                     }
+                },
+                onReceiptClick = {
+                    goTo(OrdersHistoryActivity.createIntent(this, redirection = RECEIPTS))
+                    tagManager.tagEvent(INTERACTION_BLOC_HOME_RECEIPT)
                 }
             )
             tagManager.tagScreenView(TagManager.BLOC_PROMO)

@@ -440,6 +440,12 @@
       "name": "Prospectus Ipaper (Portugal on fr off)",
       "description": "",
       "isEnabled": false
+    },
+    {
+      "id": "home_bloc_show_receipt",
+      "name": "Nouveau bloc carreleur ticket de caisse(securite FF)",
+      "description": "FF du bloc carreleur, il est là en cas où le partenaire ne suit pas la monte en charge. PS: ne pas ajouter au FF firebase.",
+      "isEnabled": true
     }
   ]
 }

@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -29,8 +28,9 @@ import com.intermarche.moninter.domain.order.OrderPlaced.StoreInfo
 import com.intermarche.moninter.domain.order.OrderPlaced.TimeSlot
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
-import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
+import com.intermarche.moninter.ui.designsystem.foundations.TextSubtitle
 import com.intermarche.moninter.ui.home.UiLastOrder
 import com.intermarche.moninter.utils.now
 import java.util.Currency
@@ -78,18 +78,16 @@ fun LastOrderSection(
                     }
                 ) {
                     Row {
-                        Text(
-                            text = stringResource(id = string.my_order_home_title),
-                            style = ItmTextStyles.contentMB
+                        TextSubtitle(
+                            labelString = stringResource(id = string.my_order_home_title),
                         )
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = orderInfo.status,
+                        TextSubtitle(
+                            labelString = orderInfo.status,
                             color = Color(orderInfo.statusColorRes),
-                            style = ItmTextStyles.contentMB
                         )
                     }
-                    Text(text = orderInfo.pickUpDateTime)
+                    TextContentSR(labelString = orderInfo.pickUpDateTime)
                 }
             }
         }

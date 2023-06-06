@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.ui.account.management.discount.VisitDiscountUIData
 
 data class HomeUiState(
+    val showReceipt: Boolean = false,
     val store: Store? = null,
     val driveTimeSlot: NextTimeSlot? = null,
     val ladTimeSlot: NextTimeSlot? = null,

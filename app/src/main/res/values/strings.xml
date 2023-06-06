@@ -2075,6 +2075,7 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="home_promo_shops_title">Promotions et prospectus</string>
     <string name="home_promo_shops_slider_title">Promotions</string>
     <string name="prospectus_item_title">Feuilleter les prospectus</string>
+    <string name="home_receipt_bloc_item_title">Voir mes tickets de caisse</string>
 
     <string name="shop_no_product">Il n\'y a pas de produits correspondants à cette opération commerciale dans ce magasin</string>
 

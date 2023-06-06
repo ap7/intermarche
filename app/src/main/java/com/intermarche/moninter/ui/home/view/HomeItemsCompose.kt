@@ -62,7 +62,8 @@ fun StoreAndLastOrderCompose(
     onClickNoLoyalty: () -> Unit,
     onClickLoyatyOk: () -> Unit,
     onProspectusRedirection: () -> Unit,
-    onClickPromotionProductBloc: (PromotionType) -> Unit
+    onClickPromotionProductBloc: (PromotionType) -> Unit,
+    onReceiptClick: () -> Unit = {}
 ) {
     val currentState = state.collectAsStateWithLifecycle()
 
@@ -75,6 +76,9 @@ fun StoreAndLastOrderCompose(
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
+                if (showReceipt) {
+                    ReceiptHomePageBlocCompose(onClick = onReceiptClick)
+                }
                 orderInfo?.let {
                     LastOrderSection(
                         orderInfo = it,

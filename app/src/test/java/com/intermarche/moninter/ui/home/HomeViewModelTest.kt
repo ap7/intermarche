@@ -8,6 +8,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
+import com.intermarche.moninter.domain.account.tickets.TicketsUseCase
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
@@ -149,6 +150,9 @@ class HomeViewModelTest {
     private lateinit var quantityUpdateUseCase: QuantityUpdateUseCase
 
     @Mock
+    private lateinit var ticketsUseCase: TicketsUseCase
+
+    @Mock
     private lateinit var consumerPromotionProductUseCase: ConsumerPromotionProductUseCase
 
     @Before
@@ -202,7 +206,8 @@ class HomeViewModelTest {
             consumerPromotionProductUseCase = consumerPromotionProductUseCase,
             abTest = mock(),
             consentManager = mock(),
-            calendar = currentTime
+            calendar = currentTime,
+            ticketsUseCase = ticketsUseCase
         )
     }
 

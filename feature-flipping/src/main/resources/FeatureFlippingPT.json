@@ -412,7 +412,7 @@
       "isEnabled": false
     },
     {
-      "id": "tech_recaptcha_enterprise",
+      "id": "recaptcha_enterprise",
       "name": "reCAPTCHA enterprise",
       "description": "si Off bascule en recaptcha V2",
       "isEnabled": false

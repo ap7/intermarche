@@ -48,7 +48,6 @@ class NetworkAccountService(
         private const val ACCOUNT_PROFILE_NOT_FOUND_ERROR_CODE = "PROFILE_NOT_FOUND"
         private const val ACCOUNT_PROFILE_NOT_FOUND_ERROR_CODE_LEGACY = "erreur.identifiant.inconnu"
         private const val LOYALTY_RESPONSE_CODE = 207
-        private const val RECAPTCHA_VERSION = "V3E"
     }
 
     override fun fetchAccount(accountId: String): Single<Account> {
@@ -93,9 +92,9 @@ class NetworkAccountService(
                 account.toAccountCreationRequestJson(),
                 captchaToken = captchaToken,
                 captchaVersion = if (FeatureFlippingConfig.isRecaptchaEnterpriseEnabled()) {
-                    RECAPTCHA_VERSION
+                    CaptchaVersion.V3E.name
                 } else {
-                    null
+                    CaptchaVersion.V2.name
                 }
             )
         }.mapCatching {
@@ -187,9 +186,9 @@ class NetworkAccountService(
                         email = email,
                         captchaToken = recaptchaToken,
                         captchaVersion = if (FeatureFlippingConfig.isRecaptchaEnterpriseEnabled()) {
-                            RECAPTCHA_VERSION
+                            CaptchaVersion.V3E.name
                         } else {
-                            null
+                            CaptchaVersion.V2.name
                         }
                     )
                 }
@@ -266,6 +265,11 @@ class NetworkAccountService(
         }.map {
             it.redirectURL
         }
+    }
+
+    @Keep
+    private enum class CaptchaVersion {
+        V2, V3E
     }
 }
 

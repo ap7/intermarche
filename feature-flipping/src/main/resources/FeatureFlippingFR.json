@@ -304,7 +304,7 @@
       "id": "social_login_with_google",
       "name": "Social Login avec google",
       "description": "active la connexion avec google",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "winning_challenges",
@@ -391,7 +391,7 @@
       "id": "realm_customers",
       "name": "basculer sur le realm customers",
       "description": "permet de changer vers le realm customers",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "advantages_cart",
@@ -412,10 +412,10 @@
       "isEnabled": false
     },
     {
-      "id": "tech_recaptcha_enterprise",
+      "id": "recaptcha_enterprise",
       "name": "reCAPTCHA enterprise",
       "description": "si Off bascule en recaptcha V2",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "gas_station_home",
@@ -427,7 +427,7 @@
       "id": "gas_station_store",
       "name": "Carburants fiche magasin",
       "description": "",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "tech_consumer_promotion_product",

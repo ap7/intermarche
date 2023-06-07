@@ -441,29 +441,35 @@ fun CartProductImage(
     volumeLabel: String? = null,
     size: Dp = OLD_IMAGE_SIZE
 ) {
-    Box(contentAlignment = Alignment.Center, modifier = modifier) {
-        LoadImage(
-            imageUrl = imageUrl,
-            imagePlaceholders = ImageLoadingPlaceholders(
-                previewPlaceHolder = R.drawable.ic_product_no_visual,
-                error = R.drawable.ic_product_no_visual
-            ),
-            modifier = Modifier.size(size)
-        )
-        volumeLabel?.let {
-            Text(
-                text = it,
-                textAlign = TextAlign.Center,
-                fontFamily = intermarcheFont,
-                fontWeight = FontWeight.Normal,
-                fontSize = 10.sp,
-                modifier = Modifier
-                    .width(40.dp)
-                    .align(Alignment.BottomStart)
-                    .border(1.dp, color = defaultTextColor, RoundedCornerShape(4.dp))
-                    .background(color = Color.White)
-                    .padding(vertical = 2.dp)
+    with(LocalDensity.current) {
+        Box(contentAlignment = Alignment.Center, modifier = modifier) {
+            val imageSizeInPx = size.roundToPx()
+            LoadImage(
+                imageUrl = imageUrl,
+                imagePlaceholders = ImageLoadingPlaceholders(
+                    previewPlaceHolder = R.drawable.ic_product_no_visual,
+                    error = R.drawable.ic_product_no_visual
+                ),
+                imageOptions = ImageLoadingOptions(
+                    resizeData = Pair(imageSizeInPx, imageSizeInPx)
+                ),
+                modifier = Modifier.size(size)
             )
+            volumeLabel?.let {
+                Text(
+                    text = it,
+                    textAlign = TextAlign.Center,
+                    fontFamily = intermarcheFont,
+                    fontWeight = FontWeight.Normal,
+                    fontSize = 10.sp,
+                    modifier = Modifier
+                        .width(40.dp)
+                        .align(Alignment.BottomStart)
+                        .border(1.dp, color = defaultTextColor, RoundedCornerShape(4.dp))
+                        .background(color = Color.White)
+                        .padding(vertical = 2.dp)
+                )
+            }
         }
     }
 }

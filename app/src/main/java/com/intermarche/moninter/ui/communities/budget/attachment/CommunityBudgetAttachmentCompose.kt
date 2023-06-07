@@ -211,6 +211,8 @@ fun CommunityBudgetAttachmentScreen(
                 Spacer(modifier = Modifier.height(24.dp))
                 ItmFilledButton(
                     labelString = stringResource(id = R.string.community_family_attachment_valid_cta),
+                    enabled = uiAttachmentState.validateEnabled,
+                    isLoading = uiAttachmentState.loading,
                     onClick = { listenerAction.invoke(CommunityBudgetAction.SubscribeBudget) },
                     modifier = Modifier.fillMaxWidth()
                 )

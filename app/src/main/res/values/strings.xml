@@ -933,8 +933,9 @@
     <string name="community_family_attachment_text2">•\t\t\tAttestation d’hébergement\n(si le nom des enfants est différent du titulaire de la carte de fidélité)</string>
     <string name="community_family_attachment_model">Télécharger un modèle d’attestation</string>
     <string name="community_family_attachment_upload_cta">Choisir un fichier</string>
-    <string name="community_family_attachment_upload_allowed">Formats acceptés : PDF, PNG, JPG, GIF.\nTaille de fichiers : 10 Mo maximum.</string>
+    <string name="community_family_attachment_upload_allowed">Formats acceptés : PDF, PNG, JPG, GIF.\nTaille totale des fichiers : moins de 10 Mo.</string>
     <string name="community_family_attachment_upload_error_size">Votre fichier dépasse la limite autorisée de 10 Mo.</string>
+    <string name="community_family_attachment_upload_error_total_size">La taille totale doit être inférieure à 10 Mo, veuillez supprimer un ou plusieurs fichiers.</string>
     <string name="community_family_attachment_upload_error_size_empty">Votre fichier ne doit pas être vide.</string>
     <string name="community_family_attachment_upload_error_already_added">Un fichier avec le même nom existe déjà</string>
     <string name="community_family_attachment_upload_error_generic">Une erreur est survenue, veuillez réessayer</string>

@@ -41,10 +41,14 @@ open class CommunityBaseViewModel(
             val fileInfos = getFileInfos(cursor)
             val filesTotalSize = protectedAttachmentFiles.value.attachmentsInfos.sumOf { it.second }
             when {
-                fileInfos.second > FILE_MAX_SIZE ||
-                    (filesTotalSize + fileInfos.second) > FILE_MAX_SIZE -> {
+                fileInfos.second > FILE_MAX_SIZE -> {
                     protectedAttachmentFiles.update {
                         it.copy(errorWording = R.string.community_family_attachment_upload_error_size)
+                    }
+                }
+                (filesTotalSize + fileInfos.second) > FILE_MAX_SIZE -> {
+                    protectedAttachmentFiles.update {
+                        it.copy(errorWording = R.string.community_family_attachment_upload_error_total_size)
                     }
                 }
                 fileInfos.second == 0 -> {
@@ -143,5 +147,6 @@ data class CommunityAttachmentState(
     val attachmentsInfos: List<Pair<String, Int>> = emptyList(),
     val errorWording: Int? = null,
     val validateEnabled: Boolean = false,
-    val conditionsExtended: Boolean = false
+    val conditionsExtended: Boolean = false,
+    val loading: Boolean = false
 )

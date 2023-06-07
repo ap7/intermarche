@@ -226,7 +226,8 @@ fun CommunityFamilyAttachementScreen(
                     labelRes = R.string.community_family_attachment_valid_cta,
                     onClick = { listenerAction.invoke(CommunityFamilyAttachmentAction.ValidateAttachments) },
                     modifier = Modifier.fillMaxWidth(),
-                    enabled = uiState.validateEnabled
+                    enabled = uiState.validateEnabled,
+                    isLoading = uiState.loading
                 )
             }
         }

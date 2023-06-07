@@ -744,8 +744,9 @@
     <string name="community_family_attachment_text2">•\t\t\tAtestado de alojamento\n(se o apelido dos/as filhos/as for diferente do apelido do titular do cartão de fidelidade)</string>
     <string name="community_family_attachment_model">Descarregar um modelo de atestado</string>
     <string name="community_family_attachment_upload_cta">Escolher um ficheiro</string>
-    <string name="community_family_attachment_upload_allowed">Formatos aceites: PDF, PNG, JPG.\nDimensão do ficheiro: 2 MB, no máximo.</string>
+    <string name="community_family_attachment_upload_allowed">T_Formats acceptés : PDF, PNG, JPG, GIF.\nTaille totale des fichiers : moins de 10 Mo.</string>
     <string name="community_family_attachment_upload_error_size">O seu ficheiro ultrapassa o limite autorizado de 2 MB.</string>
+    <string name="community_family_attachment_upload_error_total_size">T_La taille totale doit être inférieure à 10 Mo, veuillez supprimer un ou plusieurs fichiers.</string>
     <string name="community_family_attachment_upload_error_already_added">Já existe um ficheiro com o mesmo nome</string>
     <string name="community_family_attachment_upload_error_generic">Ocorreu um erro, tente novamente</string>
     <string name="community_family_attachment_valid_cta">Validar</string>

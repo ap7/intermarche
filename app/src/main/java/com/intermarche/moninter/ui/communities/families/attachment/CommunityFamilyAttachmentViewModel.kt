@@ -13,6 +13,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
@@ -36,6 +37,9 @@ class CommunityFamilyAttachmentViewModel(
 
     fun validateSubscription(type: CommunityStatusType) {
         viewModelScope.launch(backgroundDispatcher) {
+            protectedAttachmentFiles.update {
+                it.copy(loading = true)
+            }
             val response = useCase.adhereToFamily(
                 listChildrenData,
                 listFiles.map {
@@ -47,6 +51,9 @@ class CommunityFamilyAttachmentViewModel(
                 if (response.isSuccess) {
                     SubscriptionEvent.SubscriptionSuccess
                 } else {
+                    protectedAttachmentFiles.update {
+                        it.copy(loading = false)
+                    }
                     SubscriptionEvent.SubscriptionFailure(
                         R.string.community_family_attachment_upload_error_generic
                     )

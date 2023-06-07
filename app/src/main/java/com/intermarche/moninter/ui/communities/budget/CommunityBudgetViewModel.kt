@@ -81,6 +81,9 @@ class CommunityBudgetViewModel(
                         }
                     }
                     CommunityBudgetScreenState.ATTACHMENT -> {
+                        protectedAttachmentFiles.update {
+                            it.copy(loading = true)
+                        }
                         val response = useCase.adhereToBudget(
                             listFiles.map {
                                 Pair(it.first, it.third)
@@ -91,6 +94,9 @@ class CommunityBudgetViewModel(
                             if (response.isSuccess) {
                                 SubscriptionEvent.SubscriptionSuccess
                             } else {
+                                protectedAttachmentFiles.update {
+                                    it.copy(loading = false)
+                                }
                                 SubscriptionEvent.SubscriptionFailure(
                                     R.string.community_family_attachment_upload_error_generic
                                 )

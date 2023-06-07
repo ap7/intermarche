@@ -21,7 +21,10 @@ import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -51,6 +54,7 @@ import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.browser.BrowserSelector
 import timber.log.Timber
@@ -193,6 +197,13 @@ class AccountConnectedFragment : BaseFragment() {
         }
         viewModel.hasLoyaltyCard.observe(viewLifecycleOwner) {
             activity?.invalidateOptionsMenu()
+        }
+        lifecycleScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.loyaltyResiliated.collect {
+                    (activity as? BaseActivity)?.showLoyaltyCardCanceled()
+                }
+            }
         }
         bindUsabillaFabCta()
     }

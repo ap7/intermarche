@@ -79,7 +79,6 @@ import com.intermarche.moninter.ui.account.management.AccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.CustomTabsLogoutHelper
 import com.intermarche.moninter.ui.account.management.SignOutViewModel
 import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
-import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
 import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActivity
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity
 import com.intermarche.moninter.ui.account.sav.AccountSavThemesActivity.Companion.REQUEST_SHOW_SAV
@@ -561,11 +560,8 @@ abstract class BaseActivity(
             setTitle(getString(R.string.card_loyalty_canceled_title_dialog))
             setMessage(getString(R.string.card_loyalty_canceled_message_dialog))
             setPositiveButton(
-                getString(R.string.card_loyalty_canceled_button_positive_dialog)
-            ) { _, _ ->
-                startActivity(AccountAdvantagesActivity.createIntent(this@BaseActivity))
-            }
-            setNegativeButton(getString(R.string.card_loyalty_canceled_button_cancel)) { d, _ ->
+                getString(R.string.ok)
+            ) { d, _ ->
                 d.dismiss()
             }
             setOnDismissListener(

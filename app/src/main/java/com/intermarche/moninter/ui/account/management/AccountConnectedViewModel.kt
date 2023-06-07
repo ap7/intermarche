@@ -17,9 +17,11 @@ import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.domain.account.SignOutUseCase
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
+import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.order.ItmOrdersUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.home.toLabel
@@ -35,7 +37,9 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -77,6 +81,9 @@ class AccountConnectedViewModel(
     val dashBoardEntryTextItems: StateFlow<List<DashBoardEntryTextItem>> = _dashBoardEntryTextItems
 
     val hasLoyaltyCard = MutableLiveData(false)
+
+    private val _loyaltyResiliated = MutableSharedFlow<Boolean>()
+    val loyaltyResiliated: SharedFlow<Boolean> = _loyaltyResiliated
 
     init {
         observerLastOrders()
@@ -136,10 +143,10 @@ class AccountConnectedViewModel(
 
     override fun onResume(owner: LifecycleOwner) {
         super.onResume(owner)
-        observeAdvantages()
+        updateNameAndLoyaltyStatus()
     }
 
-    fun observeAdvantages() {
+    private fun updateNameAndLoyaltyStatus() {
         compositeDisposable += Single.zip(
             advantagesUseCase.getUserDisplayName(),
             advantagesUseCase.getLoyaltyStatus()
@@ -159,6 +166,7 @@ class AccountConnectedViewModel(
                         hasLoyaltyCard.postValue(true)
                         observeLoyaltyAmount(card.account)
                     }
+
                     LoyaltyStatus.Pro -> {
                         hasLoyaltyCard.postValue(false)
                         _loyaltyState.postValue(
@@ -167,6 +175,7 @@ class AccountConnectedViewModel(
                             )
                         )
                     }
+
                     else -> {
                         hasLoyaltyCard.postValue(false)
                         _loyaltyState.postValue(
@@ -202,6 +211,20 @@ class AccountConnectedViewModel(
                     )
                 )
             }, {
+                if (it is LoyaltyException && it.type == LoyaltyException.Type.CARD_RESILATED) {
+                    viewModelScope.launch(backgroundDispatcher) {
+                        _loyaltyResiliated.emit(true)
+                        val resultDelete = advantagesUseCase.forceDeleteCard()
+                        if (resultDelete.isSuccess) updateNameAndLoyaltyStatus() else {
+                            resultDelete.exceptionOrNull()?.let {
+                                CrashlyticsExceptionReporter.reportNotFatalException(
+                                    ResiliatedCardRemovalException(it),
+                                    "${this::class.simpleName} remove invalid card"
+                                )
+                            }
+                        }
+                    }
+                }
                 _loyaltyState.postValue(
                     DashBoardEntryState.ERROR(
                         accountDashboardEntry = AccountDashboardEntry.LOYALTY
@@ -383,3 +406,6 @@ class AccountConnectedViewModelFactory(
         ) as T
     }
 }
+
+@Keep
+class ResiliatedCardRemovalException(val throwable: Throwable) : Exception(throwable)

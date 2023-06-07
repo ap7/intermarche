@@ -116,6 +116,22 @@ class AccountAdvantagesUseCase(
             }
         }
     }
+
+    suspend fun forceDeleteCard(): Result<Unit> {
+        runSuspendCatching {
+            val userAccount = userProfile.getAccount()
+            return userProfile.getAuthProfile()?.accountId?.let { accountId ->
+                loyaltyRepository.deleteLoyaltyCard(
+                    accountId,
+                    firstName = userAccount?.firstName,
+                    lastName = userAccount?.lastName,
+                    oldCartNumber = userAccount?.loyaltyCard?.cardNumber
+                )
+            } ?: run {
+                Result.failure(UserNotConnectedException())
+            }
+        }
+    }
 }
 
 sealed class LoyaltyStatus {

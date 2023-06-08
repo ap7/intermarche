@@ -14,20 +14,20 @@ data class GameSessionsJson(
 @Keep
 data class GameSessionJson(
     @SerializedName("orderDate") val date: String?,
-    @SerializedName("sessionId") val sessionId: Int?,
-    @SerializedName("chances") val listChances: List<GameSessionChanceJson>?,
+    @SerializedName("id") val sessionId: Int?,
+    @SerializedName("attempts") val listChances: List<GameSessionChanceJson>?,
 )
 
 @Keep
 data class GameSessionChanceJson(
-    @SerializedName("chanceId") val chanceId: Int?,
-    @SerializedName("nbr_try") val nbTries: Int?
+    @SerializedName("id") val chanceId: Int?,
+    @SerializedName("numberTry") val nbTries: Int?
 )
 
-fun GameSessionsJson.toDomain(): GameSessions? {
+fun GameSessionsJson.toDomain(): GameSessions {
     return sessions?.mapNotNull { it.toDomain() }?.let {
         GameSessions(it)
-    }
+    } ?: GameSessions(emptyList())
 }
 
 fun GameSessionJson.toDomain(): GameSession? {
@@ -42,7 +42,7 @@ fun GameSessionJson.toDomain(): GameSession? {
 }
 
 fun GameSessionChanceJson.toDomain(): GameSessionChance? {
-    return if (chanceId != null && nbTries != null) {
-        GameSessionChance(chanceId, nbTries)
+    return if (chanceId != null) {
+        GameSessionChance(chanceId)
     } else null
 }

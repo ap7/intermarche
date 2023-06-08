@@ -16,8 +16,7 @@ data class GameSession(
 
 @Keep
 data class GameSessionChance(
-    val chanceId: Int,
-    val nbTries: Int
+    val chanceId: Int
 )
 
 @Keep

@@ -22,10 +22,9 @@ import com.intermarche.moninter.ui.account.loyalty.SimpleBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.signup.loyalty.LoyaltySingleEvent
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
-import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
+import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.shared.entities.parcelable
 import com.intermarche.moninter.ui.shared.views.WebViewOverriderType.InstantGames.INSTANT_GAME_OVERRIDER
-import com.intermarche.moninter.ui.shared.views.WebViewOverriderType.InstantGames.INSTANT_GAME_RESULT_CODE
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -72,10 +71,8 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
 
     private val webviewLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
-    ) { result: ActivityResult ->
-        if (result.resultCode == INSTANT_GAME_RESULT_CODE) {
-            viewModel.displayReward()
-        }
+    ) { _: ActivityResult ->
+        viewModel.displayReward()
     }
 
     private val gamesAction: (InstantGameAction) -> Unit = {
@@ -105,7 +102,7 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
 
             InstantGameAction.GoAccount -> goTo(AccountActivity.createIntent(this))
             InstantGameAction.GoShopping -> {
-                goTo(ProductUniversesActivity.createIntent(this))
+                goTo(HomeActivity.createIntent(this))
             }
 
             is InstantGameAction.PlaySession -> {
@@ -113,7 +110,11 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
             }
 
             InstantGameAction.HowToPlay -> {
-                // Future US
+                viewModel.getGamesHowToPlay()
+            }
+
+            InstantGameAction.Rules -> {
+                viewModel.getGamesRules()
             }
         }
     }
@@ -202,6 +203,7 @@ sealed class InstantGameAction {
     object ValidateReceipt : InstantGameAction()
     object ResetStep : InstantGameAction()
     object HowToPlay : InstantGameAction()
+    object Rules : InstantGameAction()
     object AddCardToAccount : InstantGameAction()
     class ReceiptNumberUpdate(val value: String) : InstantGameAction()
     class PlaySession(val value: String) : InstantGameAction()

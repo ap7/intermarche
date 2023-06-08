@@ -20,5 +20,6 @@ data class InstantGameThemeUiState(
     val description: String? = null,
     val suffix: String? = null,
     val dateFormatted: String = "",
-    val endDate: String = ""
+    val endDate: String = "",
+    val branded: Boolean = false
 )

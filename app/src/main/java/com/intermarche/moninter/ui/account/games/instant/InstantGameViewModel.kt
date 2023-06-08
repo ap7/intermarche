@@ -27,6 +27,7 @@ import kotlinx.coroutines.rx2.await
 
 const val RECEIPT_LENGTH = 24
 
+@Suppress("TooManyFunctions")
 class InstantGameViewModel(
     private val useCase: GamesUseCase,
     private val loyaltyUseCase: CreateLoyaltyCardUseCase,
@@ -89,7 +90,8 @@ class InstantGameViewModel(
                         description = gameCampaign.description,
                         suffix = gameCampaign.suffix,
                         dateFormatted = gameCampaign.offerValidityDates,
-                        endDate = gameCampaign.offerEndDate
+                        endDate = gameCampaign.offerEndDate,
+                        branded = gameCampaign.brandedCampaign
                     )
                 }
             }
@@ -218,6 +220,14 @@ class InstantGameViewModel(
                 )
             }
         }
+    }
+
+    fun getGamesRules() = viewModelScope.launch(backgroundDispatcher) {
+        advantagesUseCase.getGamesRulesUrl().getOrNull()?.let { _urlRedirection.emit(it) }
+    }
+
+    fun getGamesHowToPlay() = viewModelScope.launch(backgroundDispatcher) {
+        advantagesUseCase.getGamesHowToPlayUrl().getOrNull()?.let { _urlRedirection.emit(it) }
     }
 }
 

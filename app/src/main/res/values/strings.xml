@@ -1847,6 +1847,7 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="games_instant_no_card_scan">Scanner mon ticket</string>
     <string name="games_instant_no_card_input">Saisir le numéro du code-barres</string>
     <string name="games_instant_how_to_play">Comment jouer ?</string>
+    <string name="games_instant_how_to_play_rules">Règlement du jeu</string>
 
     <plurals name="games_instant_card_title">
         <item quantity="one">chance de gagner</item>

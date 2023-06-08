@@ -19,7 +19,7 @@ import io.reactivex.Single
 import kotlinx.coroutines.rx2.await
 import org.threeten.bp.ZonedDateTime
 
-@Suppress("LongParameterList")
+@Suppress("LongParameterList", "TooManyFunctions")
 class AccountAdvantagesUseCase(
     private val loyaltyRepository: LoyaltyRepository,
     private val advantagesRepository: AdvantagesRepository,
@@ -102,6 +102,23 @@ class AccountAdvantagesUseCase(
                                 }
                         }
                 } ?: kotlin.run {
+                Result.failure(Throwable("Error while fetching URL components"))
+            }
+        }
+    }
+
+    suspend fun getGamesRulesUrl(): Result<String> {
+        runSuspendCatching {
+            return remoteParamsRepository.getInstantGameRulesUrl()?.takeUnless { it.isBlank() }
+                ?.let { url -> Result.success(url) } ?: kotlin.run {
+                Result.failure(Throwable("Error while fetching URL components"))
+            }
+        }
+    }
+    suspend fun getGamesHowToPlayUrl(): Result<String> {
+        runSuspendCatching {
+            return remoteParamsRepository.getInstantGameHowToPlayUrl()?.takeUnless { it.isBlank() }
+                ?.let { url -> Result.success(url) } ?: kotlin.run {
                 Result.failure(Throwable("Error while fetching URL components"))
             }
         }

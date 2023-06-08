@@ -3235,6 +3235,7 @@
     <string name="account_legal_notice_cgu_fid_title">Condições Gerais de Utilização do cartão de fidelidade</string>
     <string name="orders_list_filter_title">Período</string>
     <string name="account_incomplete_title">Criar a minha conta</string>
+    <string name="games_instant_how_to_play_rules">T_Règlement du jeu</string>
 
     <string name="home_receipt_bloc_item_title">T_Voir mes tickets de caisse</string>
 </resources>

@@ -42,6 +42,7 @@ import com.intermarche.moninter.ui.designsystem.atoms.buttonShape
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextSubtitle
 import com.intermarche.moninter.ui.gamesDesignSystem.GameTextSubtitle
 import com.intermarche.moninter.ui.gamesDesignSystem.GameTextTitle
@@ -85,15 +86,13 @@ fun InstantGameContainer(
             bottomBar = {
                 when (gameUiState.type) {
                     InstantGameType.CARD,
-                    InstantGameType.INPUT -> InstantGameHowToPlay(listener)
+                    InstantGameType.INPUT -> InstantGameRules(listener)
 
                     InstantGameType.REWARD ->
                         if (gameUiState.hasCard) InstantGameHowToPlay(listener)
                         else InstantGamePlayAgain(listener)
 
-                    InstantGameType.CARD_CREATED -> {
-                        InstantGamePlayAgain(listener)
-                    }
+                    InstantGameType.CARD_CREATED -> {}
                 }
             },
             modifier = Modifier.fillMaxSize()
@@ -112,6 +111,7 @@ fun InstantGameContainer(
 @Composable
 fun InstantGameRewardContainer(
     uiState: InstantGameThemeUiState,
+    listener: (InstantGameAction) -> Unit = {},
     content: @Composable () -> Unit
 ) {
     Column(
@@ -143,6 +143,7 @@ fun InstantGameRewardContainer(
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(modifier = Modifier.height(4.dp))
+        InstantGameHowToPlay(listener)
         content()
     }
 }
@@ -167,6 +168,24 @@ fun InstantGameHowToPlay(listener: (InstantGameAction) -> Unit) {
         )
         TextSubtitle(
             labelRes = R.string.games_instant_how_to_play,
+            textAlign = TextAlign.Center,
+            color = ItmColors.white,
+        )
+    }
+}
+
+@Composable
+fun InstantGameRules(listener: (InstantGameAction) -> Unit, modifier: Modifier = Modifier) {
+    Row(
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp)
+            .clickable { listener.invoke(InstantGameAction.Rules) }
+    ) {
+        TextContentSR(
+            labelRes = R.string.games_instant_how_to_play_rules,
             textAlign = TextAlign.Center,
             color = ItmColors.white,
         )

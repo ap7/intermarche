@@ -131,7 +131,7 @@ fun InstantGameCardEmpty(
             R.string.games_instant_card_empty_cta,
             campaignState,
             Modifier.fillMaxWidth(),
-            border = true
+            border = campaignState.branded
         ) {
             listener.invoke(InstantGameAction.GoShopping)
         }

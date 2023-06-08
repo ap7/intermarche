@@ -6,36 +6,39 @@ import com.intermarche.moninter.domain.games.GameCampaign
 
 @Keep
 data class GameCampaignResponseJson(
-    @SerializedName("campaignName") val campaignName: String?,
-    @SerializedName("campaignStartDate") val campaignStartDate: String?,
-    @SerializedName("campaignEndDate") val campaignEndDate: String?,
+    @SerializedName("name") val campaignName: String?,
+    @SerializedName("startDate") val campaignStartDate: String?,
+    @SerializedName("endDate") val campaignEndDate: String?,
+    @SerializedName("branded") val brandedCampaign: Boolean?,
+    @SerializedName("offerValidityDates") val offerValidityDates: String?,
+    @SerializedName("details") val details: GameCampaignDetailsResponseJson?,
+)
+
+@Keep
+data class GameCampaignDetailsResponseJson(
     @SerializedName("logoApp") val logoApp: String?,
-    @SerializedName("logoWeb") val logoWeb: String?,
-    @SerializedName("backgroundImageWeb") val backgroundImageWeb: String?,
     @SerializedName("backgroundImageApp") val backgroundImageApp: String?,
     @SerializedName("colorCodeHex") val colorCodeHex: String?,
     @SerializedName("title1") val title1: String?,
     @SerializedName("title2") val title2: String?,
     @SerializedName("title3") val title3: String?,
-    @SerializedName("brandedCampaign") val brandedCampaign: Boolean?,
-    @SerializedName("offerValidityDates") val offerValidityDates: String?,
 )
 
 fun GameCampaignResponseJson.toDomain(): GameCampaign? {
     return if (brandedCampaign != null &&
-        !offerValidityDates.isNullOrBlank() &&
-        !campaignEndDate.isNullOrBlank()
+        !campaignEndDate.isNullOrBlank() &&
+        details != null
     )
         GameCampaign(
             campaignName,
-            logoApp,
-            backgroundImageApp,
-            colorCodeHex,
-            title1,
-            title2,
-            title3,
+            details.logoApp,
+            details.backgroundImageApp,
+            details.colorCodeHex,
+            details.title1,
+            details.title2,
+            details.title3,
             brandedCampaign,
-            offerValidityDates,
+            offerValidityDates ?: "",
             campaignEndDate
         ) else null
 }

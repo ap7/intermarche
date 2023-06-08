@@ -25,15 +25,7 @@ class GamesRepositoryImpl(
     ): Result<GameSessions> {
         return executeSafeApiResponse {
             api.getSessions(userId, type, value)
-        }.mapCatching { sessionJson ->
-            sessionJson.toDomain() ?: kotlin.run {
-                val exception = GameMalFormedDataException(
-                    "Game data consistency error: $sessionJson"
-                )
-                exceptionReporter.reportException(exception)
-                throw exception
-            }
-        }
+        }.mapCatching { sessionJson -> sessionJson.toDomain() }
     }
 
     override suspend fun playSession(

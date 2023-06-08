@@ -57,7 +57,7 @@ fun InstantGameCompose(
     InstantGameContainer(campaignState, uiState, listener) {
         when (uiState.type) {
             InstantGameType.CARD -> {
-                InstantGameRewardContainer(campaignState) {
+                InstantGameRewardContainer(campaignState, listener) {
                     if (instantGameCardState.gameSessions.isEmpty()) {
                         InstantGameCardEmpty(campaignState, listener)
                     } else {
@@ -67,7 +67,7 @@ fun InstantGameCompose(
             }
 
             InstantGameType.INPUT -> {
-                InstantGameRewardContainer(campaignState) {
+                InstantGameRewardContainer(campaignState, listener) {
                     InstantGameNoCard(campaignState, uiState, listener)
                 }
             }

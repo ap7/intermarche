@@ -70,11 +70,9 @@ sealed class WebViewOverriderType(val overrideUrl: String = "") {
     object InstantGames : WebViewOverriderType(
         "${BuildConfig.APP_SCHEME}://${BuildConfig.APP_HOST}$INSTANT_GAMES"
     ) {
-        const val INSTANT_GAME_RESULT_CODE = 1337
         const val INSTANT_GAME_OVERRIDER = "INSTANT_GAME_OVERRIDER"
 
         override fun actionAfterOverride(activity: Activity, urlContent: String) {
-            activity.setResult(INSTANT_GAME_RESULT_CODE)
             activity.finish()
         }
     }

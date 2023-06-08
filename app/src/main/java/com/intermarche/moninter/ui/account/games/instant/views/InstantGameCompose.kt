@@ -253,7 +253,7 @@ fun InstantGameNoCard(
                 uiState.receiptInfos.second,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                if (uiState.receiptInfos.second) listener.invoke(InstantGameAction.ValidateReceipt)
+                if (uiState.receiptInfos.second) listener.invoke(InstantGameAction.ValidateReceipt())
             }
         }
     }

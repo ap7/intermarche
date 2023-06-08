@@ -15330,6 +15330,545 @@
       }
     },
     {
+      "name": "Affichage du screen \"Mes Jeux\"",
+      "technicalName": "GamesHubActivity",
+      "value": {
+        "type": "screen",
+        "params": [
+          {
+            "key": "basket_id",
+            "value": "%basket_id%"
+          },
+          {
+            "key": "store_id_ntf",
+            "value": "%store_id_ntf%"
+          },
+          {
+            "key": "store_name",
+            "value": "%store_name%"
+          },
+          {
+            "key": "store_vocation",
+            "value": "%store_vocation%"
+          },
+          {
+            "key": "store_itm_region",
+            "value": "%store_itm_region%"
+          },
+          {
+            "key": "store_postalcode",
+            "value": "%store_postalcode%"
+          },
+          {
+            "key": "store_city",
+            "value": "%store_city%"
+          },
+          {
+            "key": "store_ecommerce_status",
+            "value": "%store_ecommerce_status%"
+          },
+          {
+            "key": "store_order_services",
+            "value": "%store_order_services%"
+          },
+          {
+            "key": "store_next_slots",
+            "value": "%store_next_slots%"
+          },
+          {
+            "key": "store_minimum_order_values",
+            "value": "%store_minimum_order_values%"
+          },
+          {
+            "key": "store_online_payment_services",
+            "value": "%store_online_payment_services%"
+          },
+          {
+            "key": "store_critizr_global_score",
+            "value": "%store_critizr_global_score%"
+          },
+          {
+            "key": "store_critizr_ecommerce_score",
+            "value": "%store_critizr_ecommerce_score%"
+          },
+          {
+            "key": "page_name",
+            "value": "mon_compte_mes_jeux"
+          },
+          {
+            "key": "page_type",
+            "value": "mon compte"
+          },
+          {
+            "key": "store_petrol_station",
+            "value": "%store_petrol_station%"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Affichage du \"Jeu du moment\" non encarte (0)",
+      "technicalName": "games_instant_play_no_card",
+      "value": {
+        "type": "screen",
+        "params": [
+          {
+            "key": "basket_id",
+            "value": "%basket_id%"
+          },
+          {
+            "key": "store_id_ntf",
+            "value": "%store_id_ntf%"
+          },
+          {
+            "key": "store_name",
+            "value": "%store_name%"
+          },
+          {
+            "key": "store_vocation",
+            "value": "%store_vocation%"
+          },
+          {
+            "key": "store_itm_region",
+            "value": "%store_itm_region%"
+          },
+          {
+            "key": "store_postalcode",
+            "value": "%store_postalcode%"
+          },
+          {
+            "key": "store_city",
+            "value": "%store_city%"
+          },
+          {
+            "key": "store_ecommerce_status",
+            "value": "%store_ecommerce_status%"
+          },
+          {
+            "key": "store_order_services",
+            "value": "%store_order_services%"
+          },
+          {
+            "key": "store_next_slots",
+            "value": "%store_next_slots%"
+          },
+          {
+            "key": "store_minimum_order_values",
+            "value": "%store_minimum_order_values%"
+          },
+          {
+            "key": "store_online_payment_services",
+            "value": "%store_online_payment_services%"
+          },
+          {
+            "key": "store_critizr_global_score",
+            "value": "%store_critizr_global_score%"
+          },
+          {
+            "key": "store_critizr_ecommerce_score",
+            "value": "%store_critizr_ecommerce_score%"
+          },
+          {
+            "key": "page_name",
+            "value": "jeu_du_moment_home_0"
+          },
+          {
+            "key": "page_type",
+            "value": "mes_jeux"
+          },
+          {
+            "key": "store_petrol_station",
+            "value": "%store_petrol_station%"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Affichage du screen WIN / LOSE non encarte",
+      "technicalName": "games_instant_no_card_result",
+      "value": {
+        "type": "screen",
+        "params": [
+          {
+            "key": "basket_id",
+            "value": "%basket_id%"
+          },
+          {
+            "key": "store_id_ntf",
+            "value": "%store_id_ntf%"
+          },
+          {
+            "key": "store_name",
+            "value": "%store_name%"
+          },
+          {
+            "key": "store_vocation",
+            "value": "%store_vocation%"
+          },
+          {
+            "key": "store_itm_region",
+            "value": "%store_itm_region%"
+          },
+          {
+            "key": "store_postalcode",
+            "value": "%store_postalcode%"
+          },
+          {
+            "key": "store_city",
+            "value": "%store_city%"
+          },
+          {
+            "key": "store_ecommerce_status",
+            "value": "%store_ecommerce_status%"
+          },
+          {
+            "key": "store_order_services",
+            "value": "%store_order_services%"
+          },
+          {
+            "key": "store_next_slots",
+            "value": "%store_next_slots%"
+          },
+          {
+            "key": "store_minimum_order_values",
+            "value": "%store_minimum_order_values%"
+          },
+          {
+            "key": "store_online_payment_services",
+            "value": "%store_online_payment_services%"
+          },
+          {
+            "key": "store_critizr_global_score",
+            "value": "%store_critizr_global_score%"
+          },
+          {
+            "key": "store_critizr_ecommerce_score",
+            "value": "%store_critizr_ecommerce_score%"
+          },
+          {
+            "key": "page_name",
+            "value": "jeu_du_moment_%result_status%_0"
+          },
+          {
+            "key": "page_type",
+            "value": "mes_jeux"
+          },
+          {
+            "key": "store_petrol_station",
+            "value": "%store_petrol_station%"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Affichage du screen \"Confirmation association carte fid\"",
+      "technicalName": "games_instant_card_created",
+      "value": {
+        "type": "screen",
+        "params": [
+          {
+            "key": "basket_id",
+            "value": "%basket_id%"
+          },
+          {
+            "key": "store_id_ntf",
+            "value": "%store_id_ntf%"
+          },
+          {
+            "key": "store_name",
+            "value": "%store_name%"
+          },
+          {
+            "key": "store_vocation",
+            "value": "%store_vocation%"
+          },
+          {
+            "key": "store_itm_region",
+            "value": "%store_itm_region%"
+          },
+          {
+            "key": "store_postalcode",
+            "value": "%store_postalcode%"
+          },
+          {
+            "key": "store_city",
+            "value": "%store_city%"
+          },
+          {
+            "key": "store_ecommerce_status",
+            "value": "%store_ecommerce_status%"
+          },
+          {
+            "key": "store_order_services",
+            "value": "%store_order_services%"
+          },
+          {
+            "key": "store_next_slots",
+            "value": "%store_next_slots%"
+          },
+          {
+            "key": "store_minimum_order_values",
+            "value": "%store_minimum_order_values%"
+          },
+          {
+            "key": "store_online_payment_services",
+            "value": "%store_online_payment_services%"
+          },
+          {
+            "key": "store_critizr_global_score",
+            "value": "%store_critizr_global_score%"
+          },
+          {
+            "key": "store_critizr_ecommerce_score",
+            "value": "%store_critizr_ecommerce_score%"
+          },
+          {
+            "key": "page_name",
+            "value": "jeu_du_moment_ajout_fid_confirmation"
+          },
+          {
+            "key": "page_type",
+            "value": "mes_jeux"
+          },
+          {
+            "key": "store_petrol_station",
+            "value": "%store_petrol_station%"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Affichage du \"Jeu du moment\" encarte (1)",
+      "technicalName": "games_instant_play_card",
+      "value": {
+        "type": "screen",
+        "params": [
+          {
+            "key": "basket_id",
+            "value": "%basket_id%"
+          },
+          {
+            "key": "store_id_ntf",
+            "value": "%store_id_ntf%"
+          },
+          {
+            "key": "store_name",
+            "value": "%store_name%"
+          },
+          {
+            "key": "store_vocation",
+            "value": "%store_vocation%"
+          },
+          {
+            "key": "store_itm_region",
+            "value": "%store_itm_region%"
+          },
+          {
+            "key": "store_postalcode",
+            "value": "%store_postalcode%"
+          },
+          {
+            "key": "store_city",
+            "value": "%store_city%"
+          },
+          {
+            "key": "store_ecommerce_status",
+            "value": "%store_ecommerce_status%"
+          },
+          {
+            "key": "store_order_services",
+            "value": "%store_order_services%"
+          },
+          {
+            "key": "store_next_slots",
+            "value": "%store_next_slots%"
+          },
+          {
+            "key": "store_minimum_order_values",
+            "value": "%store_minimum_order_values%"
+          },
+          {
+            "key": "store_online_payment_services",
+            "value": "%store_online_payment_services%"
+          },
+          {
+            "key": "store_critizr_global_score",
+            "value": "%store_critizr_global_score%"
+          },
+          {
+            "key": "store_critizr_ecommerce_score",
+            "value": "%store_critizr_ecommerce_score%"
+          },
+          {
+            "key": "page_name",
+            "value": "jeu_du_moment_home_1"
+          },
+          {
+            "key": "page_type",
+            "value": "mes_jeux"
+          },
+          {
+            "key": "store_petrol_station",
+            "value": "%store_petrol_station%"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Affichage du screen WIN / LOSE encarte",
+      "technicalName": "games_instant_card_result",
+      "value": {
+        "type": "screen",
+        "params": [
+          {
+            "key": "basket_id",
+            "value": "%basket_id%"
+          },
+          {
+            "key": "store_id_ntf",
+            "value": "%store_id_ntf%"
+          },
+          {
+            "key": "store_name",
+            "value": "%store_name%"
+          },
+          {
+            "key": "store_vocation",
+            "value": "%store_vocation%"
+          },
+          {
+            "key": "store_itm_region",
+            "value": "%store_itm_region%"
+          },
+          {
+            "key": "store_postalcode",
+            "value": "%store_postalcode%"
+          },
+          {
+            "key": "store_city",
+            "value": "%store_city%"
+          },
+          {
+            "key": "store_ecommerce_status",
+            "value": "%store_ecommerce_status%"
+          },
+          {
+            "key": "store_order_services",
+            "value": "%store_order_services%"
+          },
+          {
+            "key": "store_next_slots",
+            "value": "%store_next_slots%"
+          },
+          {
+            "key": "store_minimum_order_values",
+            "value": "%store_minimum_order_values%"
+          },
+          {
+            "key": "store_online_payment_services",
+            "value": "%store_online_payment_services%"
+          },
+          {
+            "key": "store_critizr_global_score",
+            "value": "%store_critizr_global_score%"
+          },
+          {
+            "key": "store_critizr_ecommerce_score",
+            "value": "%store_critizr_ecommerce_score%"
+          },
+          {
+            "key": "page_name",
+            "value": "jeu_du_moment_%result_status%_1"
+          },
+          {
+            "key": "page_type",
+            "value": "mes_jeux"
+          },
+          {
+            "key": "store_petrol_station",
+            "value": "%store_petrol_station%"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Affichage du screen WIN / LOSE encarte sans nouvelle session disponible",
+      "technicalName": "games_instant_card_result_no_more",
+      "value": {
+        "type": "screen",
+        "params": [
+          {
+            "key": "basket_id",
+            "value": "%basket_id%"
+          },
+          {
+            "key": "store_id_ntf",
+            "value": "%store_id_ntf%"
+          },
+          {
+            "key": "store_name",
+            "value": "%store_name%"
+          },
+          {
+            "key": "store_vocation",
+            "value": "%store_vocation%"
+          },
+          {
+            "key": "store_itm_region",
+            "value": "%store_itm_region%"
+          },
+          {
+            "key": "store_postalcode",
+            "value": "%store_postalcode%"
+          },
+          {
+            "key": "store_city",
+            "value": "%store_city%"
+          },
+          {
+            "key": "store_ecommerce_status",
+            "value": "%store_ecommerce_status%"
+          },
+          {
+            "key": "store_order_services",
+            "value": "%store_order_services%"
+          },
+          {
+            "key": "store_next_slots",
+            "value": "%store_next_slots%"
+          },
+          {
+            "key": "store_minimum_order_values",
+            "value": "%store_minimum_order_values%"
+          },
+          {
+            "key": "store_online_payment_services",
+            "value": "%store_online_payment_services%"
+          },
+          {
+            "key": "store_critizr_global_score",
+            "value": "%store_critizr_global_score%"
+          },
+          {
+            "key": "store_critizr_ecommerce_score",
+            "value": "%store_critizr_ecommerce_score%"
+          },
+          {
+            "key": "page_name",
+            "value": "jeu_du_moment_%result_status%_fin_session"
+          },
+          {
+            "key": "page_type",
+            "value": "mes_jeux"
+          },
+          {
+            "key": "store_petrol_station",
+            "value": "%store_petrol_station%"
+          }
+        ]
+      }
+    },
+    {
       "name": "Affichage du bloc \"Voir mes tickets de caisse\" sur la Home",
       "technicalName": "impression_bloc_home_tickets_de_caisse",
       "value": {
@@ -19797,6 +20336,222 @@
       }
     },
     {
+      "technicalName": "interaction_game_choice",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "compte"
+          },
+          {
+            "key": "event_action",
+            "value": "mes_jeux"
+          },
+          {
+            "key": "event_label",
+            "value": "%game_choice%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_game_instant_no_card",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "mes_jeux"
+          },
+          {
+            "key": "event_action",
+            "value": "jouer_non_encarte"
+          },
+          {
+            "key": "event_label",
+            "value": "%add_ticket_choice%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_game_instant_card_creation",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "mes_jeux"
+          },
+          {
+            "key": "event_action",
+            "value": "ajout_carte_fid"
+          },
+          {
+            "key": "event_label",
+            "value": "%page_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_game_instant_card_created",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "mes_jeux"
+          },
+          {
+            "key": "event_action",
+            "value": "statut fid"
+          },
+          {
+            "key": "event_label",
+            "value": "%loyalty_status%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_game_instant_card_created_account",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "mes_jeux"
+          },
+          {
+            "key": "event_action",
+            "value": "retour_mon_compte"
+          },
+          {
+            "key": "event_label",
+            "value": "%page_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_game_instant_play_again",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "mes_jeux"
+          },
+          {
+            "key": "event_action",
+            "value": "jouer_autre_ticket"
+          },
+          {
+            "key": "event_label",
+            "value": "%page_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_game_instant_card",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "mes_jeux"
+          },
+          {
+            "key": "event_action",
+            "value": "jouer_encarte"
+          },
+          {
+            "key": "event_label",
+            "value": "%page_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_game_instant_how_to_play",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "mes_jeux"
+          },
+          {
+            "key": "event_action",
+            "value": "infos"
+          },
+          {
+            "key": "event_label",
+            "value": "comment_jouer"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_game_instant_shopping",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "mes_jeux"
+          },
+          {
+            "key": "event_action",
+            "value": "faire_mes_courses"
+          },
+          {
+            "key": "event_label",
+            "value": "%page_name%"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
       "technicalName": "interaction_bloc_tickets_de_caisse_home",
       "value": {
         "type": "generic",
@@ -19812,6 +20567,30 @@
           {
             "key": "event_label",
             "value": "voir_tickets"
+          },
+          {
+            "key": "event_screen",
+            "value": "%page_name%"
+          }
+        ]
+      }
+    },
+    {
+      "technicalName": "interaction_game_instant_rules",
+      "value": {
+        "type": "generic",
+        "params": [
+          {
+            "key": "event_category",
+            "value": "mes_jeux"
+          },
+          {
+            "key": "event_action",
+            "value": "infos"
+          },
+          {
+            "key": "event_label",
+            "value": "reglement"
           },
           {
             "key": "event_screen",

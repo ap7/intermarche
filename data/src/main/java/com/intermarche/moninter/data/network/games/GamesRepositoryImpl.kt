@@ -63,9 +63,6 @@ class GamesRepositoryImpl(
 }
 
 @Keep
-class GameMalFormedDataException(session: String) : IllegalStateException(session)
-
-@Keep
 class PlaySessionMalFormedDataException(session: String) : IllegalStateException(session)
 
 @Keep

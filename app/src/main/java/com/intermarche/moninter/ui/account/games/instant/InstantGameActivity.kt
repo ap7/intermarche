@@ -13,6 +13,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACTION_INSTANT_GAME_CARD
+import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACTION_INSTANT_GAME_CARD_CREATED
+import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACTION_INSTANT_GAME_CARD_CREATED_ACCOUNT
+import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACTION_INSTANT_GAME_CARD_SHOPPING
+import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACTION_INSTANT_GAME_HOW_TO_PLAY
+import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACTION_INSTANT_GAME_NO_CARD
+import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACTION_INSTANT_GAME_NO_CARD_PLAY_AGAIN
+import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACTION_INSTANT_GAME_RULES
 import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseBarCodeScannerActivity.Companion.EXTRA_BARCODE
@@ -21,6 +29,7 @@ import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
 import com.intermarche.moninter.ui.account.loyalty.SimpleBarCodeScannerActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.signup.loyalty.LoyaltySingleEvent
+import com.intermarche.moninter.ui.account.signup.loyalty.UiLoyaltyChoiceState
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.shared.entities.parcelable
@@ -49,7 +58,7 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
         if (result.resultCode == RESULT_OK && result.data?.hasExtra(EXTRA_BARCODE) == true) {
             result.data?.let {
                 viewModel.updateReceiptNumber(it.getStringExtra(EXTRA_BARCODE) ?: "")
-                gamesAction.invoke(InstantGameAction.ValidateReceipt)
+                gamesAction.invoke(InstantGameAction.ValidateReceipt(true))
             }
         }
     }
@@ -86,7 +95,11 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
                 )
             }
 
-            InstantGameAction.ValidateReceipt -> {
+            is InstantGameAction.ValidateReceipt -> {
+                tagManager.tagEvent(
+                    INTERACTION_INSTANT_GAME_NO_CARD,
+                    if (it.fromScan) "scan" else "manuel"
+                )
                 viewModel.sendReceiptNumber()
             }
 
@@ -94,27 +107,42 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
                 viewModel.updateReceiptNumber(it.value)
             }
 
-            InstantGameAction.ResetStep -> viewModel.resetStep()
+            InstantGameAction.ResetStep -> {
+                viewModel.resetStep()
+                tagManager.tagEvent(INTERACTION_INSTANT_GAME_NO_CARD_PLAY_AGAIN)
+            }
 
             InstantGameAction.AddCardToAccount -> {
+                tagManager.tagEvent(
+                    INTERACTION_INSTANT_GAME_CARD_CREATED,
+                    if (viewModel.getSelectedChoice() is UiLoyaltyChoiceState.AttachCardOption)
+                        "1" else "2"
+                )
                 viewModel.createCard()
             }
 
-            InstantGameAction.GoAccount -> goTo(AccountActivity.createIntent(this))
+            InstantGameAction.GoAccount -> {
+                goTo(AccountActivity.createIntent(this))
+                tagManager.tagEvent(INTERACTION_INSTANT_GAME_CARD_CREATED_ACCOUNT)
+            }
             InstantGameAction.GoShopping -> {
                 goTo(HomeActivity.createIntent(this))
+                tagManager.tagEvent(INTERACTION_INSTANT_GAME_CARD_SHOPPING)
             }
 
             is InstantGameAction.PlaySession -> {
                 viewModel.playSession(it.value)
+                tagManager.tagEvent(INTERACTION_INSTANT_GAME_CARD)
             }
 
             InstantGameAction.HowToPlay -> {
                 viewModel.getGamesHowToPlay()
+                tagManager.tagEvent(INTERACTION_INSTANT_GAME_HOW_TO_PLAY)
             }
 
             InstantGameAction.Rules -> {
                 viewModel.getGamesRules()
+                tagManager.tagEvent(INTERACTION_INSTANT_GAME_RULES)
             }
         }
     }
@@ -200,7 +228,7 @@ sealed class InstantGameAction {
     object GoAccount : InstantGameAction()
     object GoShopping : InstantGameAction()
     object ScanReceipt : InstantGameAction()
-    object ValidateReceipt : InstantGameAction()
+    class ValidateReceipt(val fromScan: Boolean = false) : InstantGameAction()
     object ResetStep : InstantGameAction()
     object HowToPlay : InstantGameAction()
     object Rules : InstantGameAction()

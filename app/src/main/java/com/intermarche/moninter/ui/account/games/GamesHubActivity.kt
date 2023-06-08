@@ -13,6 +13,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACTION_GAME_CHOICE
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.BaseActivity
@@ -89,6 +90,7 @@ class GamesHubActivity : BaseActivity(R.layout.generic_activity_nocart_compose) 
         when (it) {
             GameHubEntry.INSTANT -> {
                 goTo(InstantGameActivity.createIntent(this))
+                tagManager.tagEvent(INTERACTION_GAME_CHOICE, "jeu_du_moment")
             }
             GameHubEntry.CHALLENGES -> {
                 if (viewModel.loyaltyStatus == LoyaltyStatus.None) {
@@ -96,9 +98,11 @@ class GamesHubActivity : BaseActivity(R.layout.generic_activity_nocart_compose) 
                 } else {
                     viewModel.getWinningChallenges(getInstallTime().toString())
                 }
+                tagManager.tagEvent(INTERACTION_GAME_CHOICE, "defis_gagnants")
             }
             GameHubEntry.BIG_GAMES -> {
                 openWebView(BuildConfig.GAMES_URL, R.string.games_big_games_title)
+                tagManager.tagEvent(INTERACTION_GAME_CHOICE, "grands_jeux_fid")
             }
         }
     }

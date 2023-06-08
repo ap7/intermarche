@@ -1555,9 +1555,10 @@ class AppModule(private val application: Application) {
     fun provideInstantGameViewModelFactory(
         useCase: GamesUseCase,
         advantagesUseCase: AccountAdvantagesUseCase,
-        loyaltyUseCase: CreateLoyaltyCardUseCase
+        loyaltyUseCase: CreateLoyaltyCardUseCase,
+        tagManager: TagManager
     ): InstantGameViewModelFactory {
-        return InstantGameViewModelFactory(useCase, advantagesUseCase, loyaltyUseCase)
+        return InstantGameViewModelFactory(useCase, advantagesUseCase, loyaltyUseCase, tagManager)
     }
 
     @Provides

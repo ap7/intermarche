@@ -5,6 +5,15 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_INSTANT_GAME_CARD_CREATED
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_INSTANT_GAME_LOSE
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_INSTANT_GAME_NO_CARD_RESULT
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_INSTANT_GAME_PLAY_CARD
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_INSTANT_GAME_PLAY_CARD_RESULT
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_INSTANT_GAME_PLAY_CARD_RESULT_NO_MORE
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_INSTANT_GAME_PLAY_NO_CARD
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_INSTANT_GAME_WIN
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
 import com.intermarche.moninter.domain.account.LoyaltyStatus
@@ -32,6 +41,7 @@ class InstantGameViewModel(
     private val useCase: GamesUseCase,
     private val loyaltyUseCase: CreateLoyaltyCardUseCase,
     private val advantagesUseCase: AccountAdvantagesUseCase,
+    private val tagManager: TagManager,
     loyaltyChoicesDelegate: LoyaltyCardChoicesDelegate = LoyaltyCardChoicesDelegateImpl(),
     instantGameDelegate: InstantGameCardDelegate = InstantGameCardDelegateImpl(),
     @BackgroundDispatcher
@@ -65,7 +75,12 @@ class InstantGameViewModel(
                     type = if (hasCard) InstantGameType.CARD else InstantGameType.INPUT
                 )
             }
-            if (hasCard) fetchSessionsFromCard()
+            if (hasCard) {
+                fetchSessionsFromCard()
+                tagManager.tagScreenView(SCREEN_INSTANT_GAME_PLAY_CARD)
+            } else {
+                tagManager.tagScreenView(SCREEN_INSTANT_GAME_PLAY_NO_CARD)
+            }
             observeState().collect {
                 _instantGameUiState.update {
                     it.copy(
@@ -160,6 +175,19 @@ class InstantGameViewModel(
             burnCurrentSession()
             currentSession?.let { result ->
                 _instantGameUiState.update {
+                    tagManager.tagContext.updateGameResultStatus(
+                        if (result.winner)
+                            SCREEN_INSTANT_GAME_WIN else SCREEN_INSTANT_GAME_LOSE
+                    )
+                    if (it.hasCard) {
+                        if (getGameCardState().value.gameSessions.isNotEmpty()) {
+                            tagManager.tagScreenView(SCREEN_INSTANT_GAME_PLAY_CARD_RESULT)
+                        } else {
+                            tagManager.tagScreenView(SCREEN_INSTANT_GAME_PLAY_CARD_RESULT_NO_MORE)
+                        }
+                    } else {
+                        tagManager.tagScreenView(SCREEN_INSTANT_GAME_NO_CARD_RESULT)
+                    }
                     it.copy(
                         winnerStatus = result.winner,
                         type = InstantGameType.REWARD,
@@ -212,6 +240,7 @@ class InstantGameViewModel(
         viewModelScope.launch(backgroundDispatcher) {
             resetSelectedChoice()
             fetchSessionsFromCard()
+            tagManager.tagScreenView(SCREEN_INSTANT_GAME_CARD_CREATED)
             _instantGameUiState.update {
                 it.copy(
                     type = InstantGameType.CARD_CREATED,
@@ -235,9 +264,10 @@ class InstantGameViewModelFactory(
     val useCase: GamesUseCase,
     private val advantagesUseCase: AccountAdvantagesUseCase,
     private val loyaltyUseCase: CreateLoyaltyCardUseCase,
+    private val tagManager: TagManager
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return InstantGameViewModel(useCase, loyaltyUseCase, advantagesUseCase) as T
+        return InstantGameViewModel(useCase, loyaltyUseCase, advantagesUseCase, tagManager) as T
     }
 }

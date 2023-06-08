@@ -406,7 +406,7 @@
       "isEnabled": true
     },
     {
-      "id": "tech_delete_activation_mail_step",
+      "id": "delete_activation_mail_step",
       "name": "suppression de l'étape d'activation d'email",
       "description": "",
       "isEnabled": false

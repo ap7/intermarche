@@ -19,22 +19,31 @@
             android:orientation="vertical">
 
             <TextView
-                style="@style/AppTheme.TextAppearance"
+                style="@style/contentMR"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:lineSpacingMultiplier="1.31"
-                android:paddingEnd="@dimen/form_horizontal_margin"
-                android:paddingStart="@dimen/form_horizontal_margin"
+                android:paddingHorizontal="@dimen/form_horizontal_margin_small"
                 android:text="@string/loyalty_linking_content_msg" />
+
+            <TextView
+                style="@style/contentMB"
+                android:id="@+id/loyalty_link_to_faq"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:layout_marginTop="33dp"
+                android:minHeight="40dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:paddingHorizontal="@dimen/form_horizontal_margin_small"
+                android:text="@string/loyalty_link_faq_messsage"/>
 
             <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                 android:id="@+id/loyalty_association_form_textinput_card_number"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="33dp"
-                android:paddingEnd="@dimen/form_horizontal_margin"
-                android:paddingStart="@dimen/form_horizontal_margin"
+                android:paddingHorizontal="@dimen/form_horizontal_margin_small"
                 android:layout_marginBottom="@dimen/value_2dp"
                 app:isRequired="true">
 
@@ -56,8 +65,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="33dp"
-                android:paddingEnd="@dimen/form_horizontal_margin"
-                android:paddingStart="@dimen/form_horizontal_margin"
+                android:paddingHorizontal="@dimen/form_horizontal_margin_small"
                 app:isRequired="true">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -76,8 +84,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="33dp"
-                android:paddingEnd="@dimen/form_horizontal_margin"
-                android:paddingStart="@dimen/form_horizontal_margin"
+                android:paddingHorizontal="@dimen/form_horizontal_margin_small"
 
                 app:isRequired="true">
 
@@ -98,8 +105,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="33dp"
-                android:paddingEnd="@dimen/form_horizontal_margin"
-                android:paddingStart="@dimen/form_horizontal_margin"
+                android:paddingHorizontal="@dimen/form_horizontal_margin_small"
                 app:isRequired="true">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -121,8 +127,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="19dp"
-                android:layout_marginEnd="@dimen/form_horizontal_margin"
-                android:layout_marginStart="@dimen/form_horizontal_margin"
+                android:layout_marginHorizontal="@dimen/form_horizontal_margin_small"
                 android:layout_marginTop="47dp"
                 android:text="@string/loyalty_linking_button" />
         </LinearLayout>

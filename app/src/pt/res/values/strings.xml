@@ -578,6 +578,7 @@
     <string name="loyalty_voucher_title">Os meus vales de compras</string>
     <string name="loyalty_create_card">Criar meu Cartão</string>
     <string name="loyalty_create_card_secondary">Criar meu Cartão</string>
+    <string name="loyalty_link_faq_messsage">T_Besoin d’aide ? Rendez-vous dans la FAQ.</string>
     <string name="advantages_tile_sticker_none">As minhas operações de selos</string>
     <plurals name="advantages_tile_sticker_operation">
         <item quantity="one">%d operação de selos</item>

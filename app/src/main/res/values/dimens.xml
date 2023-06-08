@@ -25,6 +25,7 @@
     <dimen name="activity_vertical_margin">16dp</dimen>
     <dimen name="form_field_vertical_margin">16dp</dimen>
     <dimen name="form_horizontal_margin">@dimen/value_40dp</dimen>
+    <dimen name="form_horizontal_margin_small">@dimen/value_24dp</dimen>
     <dimen name="form_vertical_margin">@dimen/value_40dp</dimen>
     <dimen name="nav_bar_view_height">56dp</dimen>
     <dimen name="spinner_arrow_size">6dp</dimen>

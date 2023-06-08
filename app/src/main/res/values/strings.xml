@@ -684,6 +684,7 @@
     <string name="loyalty_voucher_title">Mes bons d\'achat</string>
     <string name="loyalty_create_card">Créer une carte de fidélité</string>
     <string name="loyalty_create_card_secondary">Créer une carte</string>
+    <string name="loyalty_link_faq_messsage">Besoin d’aide ? Rendez-vous dans la FAQ.</string>
     <string name="advantages_tile_sticker_none">Les opérations vignettes</string>
     <plurals name="advantages_tile_sticker_operation">
         <item quantity="one">%d opération vignettes</item>

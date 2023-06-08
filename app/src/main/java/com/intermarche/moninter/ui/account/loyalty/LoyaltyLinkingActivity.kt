@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.view.MenuItem
 import android.widget.EditText
 import android.widget.ScrollView
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
@@ -21,6 +22,7 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LINKING
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType.LS_CARD_FLOW
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
+import com.intermarche.moninter.ui.account.sav.AccountContactFormThemesActivity
 import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsActivity
 import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.LastNameField
@@ -99,6 +101,9 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
         R.id.loyalty_association_form_textinput_birthdate
     )
     private val button by bindView<LoadingButton>(R.id.loyalty_associate_card_button)
+
+    private val linkToFaq by bindView<TextView>(R.id.loyalty_link_to_faq)
+
     private val fidNumberInput by bindView<FormTextInputLayout>(
         R.id.loyalty_association_form_textinput_card_number
     )
@@ -134,6 +139,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
         initTitle()
         initFormFields()
         button.setOnClickListener { attemptIdentification() }
+        linkToFaq.setOnClickListener { goTo(AccountContactFormThemesActivity.createIntent(this)) }
     }
 
     private fun initTitle() {

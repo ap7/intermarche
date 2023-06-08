@@ -400,10 +400,10 @@
       "isEnabled": true
     },
     {
-      "id": "tech_loyalty_in_account_creation",
+      "id": "loyalty_in_account_creation",
       "name": "affichage de la creation de carte dans la creation de compte",
       "description": "",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "tech_delete_activation_mail_step",

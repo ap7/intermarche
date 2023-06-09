@@ -37,7 +37,7 @@ val storeFixtureMin by lazy {
         eCommerceServices = emptyList(),
         openingDays = emptyList(),
         exceptionalDates = null,
-        distance = null,
+        distance = null
     )
 }
 

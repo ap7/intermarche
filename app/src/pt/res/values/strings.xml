@@ -3239,5 +3239,10 @@
     <string name="games_instant_how_to_play_rules">T_Règlement du jeu</string>
 
     <string name="home_receipt_bloc_item_title">T_Voir mes tickets de caisse</string>
+    <string name="store_detail_cta_itinerary_label">T_Itinéraire</string>
+    <string name="store_detail_timeslot_title">T_Horaires</string>
+    <string name="store_detail_gas_station_timeslot_title">T_Station-service</string>
+    <string name="store_detail_gas_station_24_7">24/7</string>
+    <string name="store_detail_cta_go_to_shop_label">T_Faire mes courses</string>
 </resources>
 

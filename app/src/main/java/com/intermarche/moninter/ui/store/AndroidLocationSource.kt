@@ -50,7 +50,9 @@ class AndroidLocationSource(
                     locationProvider.getLastLocation()?.let {
                         LatLon(it.latitude, it.longitude)
                     }
-                } else null
+                } else {
+                    null
+                }
             }
         }
 
@@ -65,7 +67,9 @@ class AndroidLocationSource(
                 locationProvider.getCurrentLocation()?.let {
                     LatLon(it.latitude, it.longitude)
                 }
-            } else null
+            } else {
+                null
+            }
         }
 
     override fun observeCurrentLocation(): Maybe<LatLon> {

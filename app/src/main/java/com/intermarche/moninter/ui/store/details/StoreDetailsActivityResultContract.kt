@@ -7,15 +7,22 @@ import android.os.Parcelable
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.annotation.Keep
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant
 import com.intermarche.moninter.ui.store.data.StoreType
+import com.intermarche.moninter.ui.store.details.legacy.StoreDetailActivityLegacy
 import com.intermarche.moninter.utils.intentFor
 import kotlinx.android.parcel.Parcelize
 
 class StoreDetailsActivityResultContract :
     ActivityResultContract<StoreDetailsLauncherParams, Intent?>() {
     override fun createIntent(context: Context, input: StoreDetailsLauncherParams): Intent {
-        return context.intentFor<StoreDetailActivity>().apply {
+        val intent = if (FeatureFlippingConfig.isNewStoreDetailUiEnabled()) {
+            context.intentFor<StoreDetailActivity>()
+        } else {
+            context.intentFor<StoreDetailActivityLegacy>()
+        }
+        return intent.apply {
             putExtra(StoreLocatorNavConstant.EXTRA_STORE_TYPE, input.storeType.value)
             putExtra(StoreLocatorNavConstant.EXTRA_STORE, input.store)
         }

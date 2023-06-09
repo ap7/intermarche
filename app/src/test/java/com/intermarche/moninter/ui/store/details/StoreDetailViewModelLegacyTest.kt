@@ -26,9 +26,9 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.account.Data
 import com.intermarche.moninter.ui.store.SaveStoreITMCartNotEmptyException
 import com.intermarche.moninter.ui.store.data.StoreType
-import com.intermarche.moninter.ui.store.details.StoreDetailViewModel.Listener
-import com.intermarche.moninter.ui.store.details.UIStoreType.BOTH
-import com.intermarche.moninter.ui.store.details.UIStoreType.PHYSICAL
+import com.intermarche.moninter.ui.store.details.legacy.StoreDetailViewModelLegacy
+import com.intermarche.moninter.ui.store.details.legacy.UIStoreType.BOTH
+import com.intermarche.moninter.ui.store.details.legacy.UIStoreType.PHYSICAL
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
@@ -46,10 +46,10 @@ import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
-class StoreDetailViewModelTest {
+class StoreDetailViewModelLegacyTest {
 
     @Mock
-    lateinit var listener: Listener
+    lateinit var listener: StoreDetailViewModelLegacy.Listener
 
     @Mock
     lateinit var locationSource: LocationSource
@@ -376,21 +376,20 @@ class StoreDetailViewModelTest {
         gasStationUseCase: GasStationUseCase = this.gasStationUseCase,
         store: Store = this.store,
         storeType: StoreType = StoreType.DRIVE
-    ) =
-        StoreDetailViewModel(
-            locationSource,
-            storesManager,
-            userProfile,
-            saveUserDriveStoreInteractor,
-            saveUserLoyaltyStoreInteractor,
-            syncAccountInteractor,
-            storeNextTimeSlotInteractor,
-            gasStationUseCase,
-            store,
-            storeType,
-            mock(),
-            shoppingCart,
-            mock(),
-            tagManager = mock()
-        )
+    ) = StoreDetailViewModelLegacy(
+        locationSource,
+        storesManager,
+        userProfile,
+        saveUserDriveStoreInteractor,
+        saveUserLoyaltyStoreInteractor,
+        syncAccountInteractor,
+        storeNextTimeSlotInteractor,
+        gasStationUseCase,
+        store,
+        storeType,
+        mock(),
+        shoppingCart,
+        mock(),
+        tagManager = mock()
+    )
 }

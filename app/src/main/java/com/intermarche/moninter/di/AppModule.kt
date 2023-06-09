@@ -285,7 +285,10 @@ import com.intermarche.moninter.ui.store.ChangeStoreManagerImp
 import com.intermarche.moninter.ui.store.GooglePlaceSearch
 import com.intermarche.moninter.ui.store.LocationProvider
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsViewModel
+import com.intermarche.moninter.ui.store.details.StoreDetailUiMapper
+import com.intermarche.moninter.ui.store.details.StoreDetailUiMapperImpl
 import com.intermarche.moninter.ui.store.details.StoreDetailViewModelFactory
+import com.intermarche.moninter.ui.store.details.legacy.StoreDetailViewModelFactoryLegacy
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordViewModelFactory
 import com.intermarche.moninter.ui.store.shop.ProductListViewModelShopFactory
 import com.intermarche.moninter.ui.store.shop.ShopViewModelFactory
@@ -906,8 +909,8 @@ class AppModule(private val application: Application) {
         shoppingCart: ShoppingCart,
         usualProductsRepository: ProductSearchRepository,
         tagManager: TagManager
-    ): StoreDetailViewModelFactory {
-        return StoreDetailViewModelFactory(
+    ): StoreDetailViewModelFactoryLegacy {
+        return StoreDetailViewModelFactoryLegacy(
             locationSource,
             storesManager,
             userProfile,
@@ -2246,4 +2249,30 @@ class AppModule(private val application: Application) {
     fun provideEmailActivationViewModelFactory(
         emailActivationService: EmailActivationService
     ): EmailActivationViewModelFactory = EmailActivationViewModelFactory(emailActivationService)
+
+    @Provides
+    fun provideStoreDetailUiMapper(
+        context: Context
+    ): StoreDetailUiMapper = StoreDetailUiMapperImpl(context = context)
+
+    @Provides
+    fun provideStoreDetailViewModelFactory(
+        mapper: StoreDetailUiMapper,
+        localStoreRepository: UserLocalStoreRepository,
+        locationSource: LocationSource,
+        storesManager: UserStoresManager,
+        userProfile: UserProfile,
+        saveDriveStore: SaveUserDriveStoreInteractor,
+        saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
+        shoppingCart: ShoppingCart,
+        usualProductsRepository: ProductSearchRepository
+    ): StoreDetailViewModelFactory = StoreDetailViewModelFactory(
+        mapper, localStoreRepository, locationSource,
+        storesManager,
+        userProfile,
+        saveDriveStore,
+        saveLoyaltyStore,
+        shoppingCart,
+        usualProductsRepository
+    )
 }

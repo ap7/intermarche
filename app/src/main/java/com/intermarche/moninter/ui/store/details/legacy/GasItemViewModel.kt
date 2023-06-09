@@ -1,4 +1,4 @@
-package com.intermarche.moninter.ui.store.details
+package com.intermarche.moninter.ui.store.details.legacy
 
 import android.content.Context
 import androidx.databinding.library.baseAdapters.BR

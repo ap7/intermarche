@@ -14,6 +14,8 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.store.Data
+import com.intermarche.moninter.ui.store.details.legacy.GasPriceViewModel
+import com.intermarche.moninter.ui.store.details.legacy.GasStationViewModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import java.util.Date

@@ -1,0 +1,282 @@
+package com.intermarche.moninter.ui.store.details
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Alignment.Companion.CenterHorizontally
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.intermarche.moninter.R
+import com.intermarche.moninter.core.StoreOpenTillMessageUi
+import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.fullStoreName
+import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
+import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
+import com.intermarche.moninter.ui.designsystem.atoms.SegmentedButtonConfig
+import com.intermarche.moninter.ui.designsystem.atoms.SegmentedButtons
+import com.intermarche.moninter.ui.designsystem.atoms.TagLightenError
+import com.intermarche.moninter.ui.designsystem.atoms.TagLightenPositive
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
+import com.intermarche.moninter.ui.designsystem.foundations.TextTitle1
+import com.intermarche.moninter.ui.designsystem.molecules.store.StoreNameCompose
+import com.intermarche.moninter.ui.designsystem.molecules.store.StoreServiceItemCompose
+import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun StoreDetailScreenCompose(
+    storeDetailUiState: StoreDetailUiState,
+    onAction: (StoreDetailActions) -> Unit
+) {
+    if (storeDetailUiState.isLoading) {
+        ItmLoaderLarge()
+    } else {
+        Scaffold(
+            topBar = {
+                TopAppBarBack(
+                    titleRes = if (storeDetailUiState.canChangeStore == true) {
+                        R.string.store_detail_choose_title
+                    } else {
+                        R.string.store_detail_store_title
+                    },
+                    onBack = { onAction(StoreDetailActions.OnBackPressed) }
+                )
+            },
+            modifier = Modifier.fillMaxSize()
+        ) {
+            StoreInfoCompose(
+                storeDetailUiState = storeDetailUiState,
+                onAction = { action ->
+                    onAction(action)
+                },
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .background(ItmColors.blueGrey)
+                    .padding(it)
+                    .padding(16.dp)
+            )
+        }
+    }
+}
+
+@Composable
+fun StoreInfoCompose(
+    storeDetailUiState: StoreDetailUiState,
+    onAction: (StoreDetailActions) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val store = storeDetailUiState.store
+    Column(
+        modifier = modifier
+    ) {
+        StoreNameCompose(
+            storeName = store.fullStoreName,
+            storeVocation = store.modelLabel
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        StoreAddressInfoCompose(store)
+        Spacer(modifier = Modifier.height(8.dp))
+        StoreDeliveryTypes(store = store)
+        Spacer(modifier = Modifier.height(16.dp))
+        SegmentedButtons(
+            firstButton = SegmentedButtonConfig(
+                label = stringResource(id = R.string.store_detail_cta_itinerary_label),
+                image = R.drawable.ic_itinerary_image,
+                action = StoreDetailActions.GoToItinerary
+            ),
+            secondButton = SegmentedButtonConfig(
+                label = stringResource(id = R.string.store_detail_cta_call_label),
+                image = R.drawable.ic_phone_image,
+                action = StoreDetailActions.CallStore
+            ),
+            onButtonClick = { onAction(it) },
+            modifier = Modifier
+                .fillMaxWidth()
+                .align(CenterHorizontally)
+        )
+        Spacer(modifier = Modifier.height(32.dp))
+        storeDetailUiState.storeOpenTillMessageUi?.let {
+            StoreOpeningStateCompose(state = it, Modifier.align(CenterHorizontally))
+            if (storeDetailUiState.hasGasStation == true) {
+                Spacer(modifier = Modifier.height(24.dp))
+                GasStationOpeningStateCompose(
+                    state = it,
+                    isStation24 = storeDetailUiState.isGasStation24 ?: false,
+                    modifier = Modifier.align(CenterHorizontally)
+                )
+            }
+            Spacer(modifier = Modifier.height(32.dp))
+        }
+        if (storeDetailUiState.canChangeStore == true) {
+            ItmFilledButton(
+                labelRes = R.string.store_detail_cta_choose_label,
+                onClick = {
+                    onAction(StoreDetailActions.ChangeStore)
+                },
+                modifier = Modifier.align(CenterHorizontally)
+                    .fillMaxWidth()
+            )
+        } else {
+            ItmFilledButton(
+                labelRes = R.string.store_detail_cta_go_to_shop_label,
+                onClick = {
+                    onAction(StoreDetailActions.GoToShop)
+                },
+                modifier = Modifier.align(CenterHorizontally)
+                    .fillMaxWidth()
+            )
+        }
+    }
+}
+
+@Composable
+fun StoreAddressInfoCompose(store: Store) {
+    TextContentMR(labelString = store.address.toMultilineFormat())
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun StoreDeliveryTypes(store: Store) {
+    FlowRow(Modifier.fillMaxWidth()) {
+        store.eCommerceServices.map { it.accessMode.toStoreDeliveryTypeUi() }.forEach {
+            StoreServiceItemCompose(
+                it.text,
+                it.imageRes,
+                imageBackgroundColor = ItmColors.blueGrey
+            )
+        }
+    }
+}
+
+@Composable
+fun StoreOpeningStateCompose(state: StoreOpenTillMessageUi, modifier: Modifier = Modifier) {
+    ItmCard(
+        modifier = modifier
+            .fillMaxWidth(),
+        withElevation = true,
+        onClick = {
+        }
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            TextTitle1(labelRes = R.string.store_detail_timeslot_title)
+            Spacer(modifier = Modifier.height(8.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                when (state.state) {
+                    StoreOpenTillMessageUi.StoreState.ClOSED -> TagLightenError(
+                        text = stringResource(id = R.string.store_locator_list_item_store_closed)
+                    )
+
+                    StoreOpenTillMessageUi.StoreState.OPEN -> TagLightenPositive(
+                        text = stringResource(id = R.string.store_locator_list_item_store_opened)
+                    )
+                }
+                Spacer(modifier = Modifier.width(8.dp))
+                TextContentMR(labelString = state.hourMessage)
+            }
+        }
+    }
+}
+
+@Composable
+fun GasStationOpeningStateCompose(
+    state: StoreOpenTillMessageUi,
+    isStation24: Boolean = false,
+    modifier: Modifier = Modifier
+) {
+    ItmCard(
+        modifier = modifier.fillMaxWidth(),
+        withElevation = true,
+        onClick = {
+        }
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            TextTitle1(labelRes = R.string.store_detail_gas_station_timeslot_title)
+            Spacer(modifier = Modifier.height(8.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                when (state.state) {
+                    StoreOpenTillMessageUi.StoreState.ClOSED -> TagLightenError(
+                        text = stringResource(id = R.string.store_locator_list_item_store_closed)
+                    )
+
+                    StoreOpenTillMessageUi.StoreState.OPEN -> TagLightenPositive(
+                        text = stringResource(id = R.string.store_locator_list_item_store_opened)
+                    )
+                }
+                Spacer(modifier = Modifier.width(8.dp))
+                TextContentMR(
+                    labelString = if (isStation24) {
+                        stringResource(id = R.string.store_detail_gas_station_24_7)
+                    } else {
+                        state.hourMessage
+                    }
+                )
+            }
+        }
+    }
+}
+
+@Preview
+@Composable
+private fun StoreHeaderInfoPreview() {
+    MonInterTheme {
+        StoreInfoCompose(
+            StoreDetailUiState(
+                eCommerceStore,
+                StoreOpenTillMessageUi(
+                    StoreOpenTillMessageUi.StoreState.OPEN,
+                    "jusqu’à 20H00"
+                )
+            ),
+            {}
+        )
+    }
+}
+
+private val eCommerceStore by lazy {
+    Store(
+        id = "storeId",
+        storeCode = "storeCode",
+        tradeNameLabel = "tradeNameLabel",
+        modelLabel = "modelLabel",
+        contact = Store.Contact("tel", "mail", "fax", "mobile"),
+        address = Store.Address(
+            "additional address",
+            "address",
+            LatLon(0.0, 0.0),
+            "postCode",
+            "townLabel",
+            "region"
+        ),
+        services = listOf(Store.Service("serviceCode", "serviceName")),
+        eCommerceServices = listOf(
+            Store.ECommerceService(Store.AccessMode.DRIVE),
+            Store.ECommerceService(Store.AccessMode.DRIVE24),
+            Store.ECommerceService(Store.AccessMode.PICKUP),
+            Store.ECommerceService(Store.AccessMode.SHIPPING)
+        ),
+        openingDays = emptyList(),
+        distance = 1,
+        exceptionalDates = emptyList()
+    )
+}

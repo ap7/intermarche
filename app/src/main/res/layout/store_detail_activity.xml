@@ -8,7 +8,7 @@
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.store.details.StoreDetailViewModel" />
+            type="com.intermarche.moninter.ui.store.details.legacy.StoreDetailViewModelLegacy" />
     </data>
 
     <LinearLayout
@@ -17,7 +17,7 @@
         android:layout_height="match_parent"
         android:background="@android:color/white"
         android:orientation="vertical"
-        tools:context=".ui.store.details.StoreDetailActivity">
+        tools:context=".ui.store.details.legacy.StoreDetailActivityLegacy">
 
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"

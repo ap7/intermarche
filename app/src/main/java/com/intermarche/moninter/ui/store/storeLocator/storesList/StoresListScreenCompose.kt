@@ -21,7 +21,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -45,7 +44,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
@@ -56,8 +54,9 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
-import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.ui.designsystem.molecules.store.StoreNameCompose
+import com.intermarche.moninter.ui.designsystem.molecules.store.StoreServiceItemCompose
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.designsystem.utils.ChipsState
 import com.intermarche.moninter.ui.designsystem.utils.isScrollingUp
@@ -215,7 +214,8 @@ fun StoreListItemCompose(
                     verticalAlignment = CenterVertically
                 ) {
                     StoreNameCompose(
-                        store = uiStore.store,
+                        storeName = uiStore.store.fullStoreName,
+                        storeVocation = uiStore.store.modelLabel,
                         modifier = Modifier.weight(1F)
                     )
                     Spacer(modifier = Modifier.width(32.dp))
@@ -322,26 +322,6 @@ fun StoreGasStationCompose(is24: Boolean = false) {
 }
 
 @Composable
-fun StoreNameCompose(store: Store, modifier: Modifier = Modifier) {
-    TextTitle2(
-        labelAnnotatedString = buildAnnotatedString {
-            val vocation = store.modelLabel
-            val storeName = store.fullStoreName
-            append(storeName)
-            addStyle(
-                SpanStyle(color = ItmColors.primary),
-                start = storeName.indexOf(vocation),
-                end = storeName.indexOf(vocation) + vocation.length
-            )
-        },
-        modifier = modifier,
-        maxLines = 2,
-        overflow = TextOverflow.Ellipsis,
-        color = ItmColors.defaultTextColor
-    )
-}
-
-@Composable
 fun StoreSpecialTypeLabelCompose(@StringRes textRes: Int) {
     Card(
         shape = RoundedCornerShape(8.dp),
@@ -401,33 +381,6 @@ fun DistanceInformationCompose(distance: String) {
 }
 
 @Composable
-fun StoreServiceItemCompose(storeServiceUi: StoreServiceUi) {
-    Row(
-        modifier = Modifier
-            .height(56.dp),
-        verticalAlignment = CenterVertically
-    ) {
-        Box(
-            modifier = Modifier
-                .size(32.dp)
-                .background(color = ItmColors.grey50, shape = CircleShape)
-        ) {
-            Image(
-                painter = painterResource(id = storeServiceUi.blackImageRes),
-                contentDescription = "",
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .fillMaxSize()
-            )
-        }
-        TextContentSR(
-            labelRes = storeServiceUi.text,
-            modifier = Modifier.padding(8.dp)
-        )
-    }
-}
-
-@Composable
 fun StoreServiceListCompose(storeServicesUi: List<StoreServiceUi>) {
     if (storeServicesUi.isNotEmpty()) {
         Row(
@@ -435,10 +388,12 @@ fun StoreServiceListCompose(storeServicesUi: List<StoreServiceUi>) {
                 .fillMaxWidth(),
             horizontalArrangement = if (storeServicesUi.size > 2) {
                 Arrangement.SpaceBetween
-            } else Arrangement.Start
+            } else {
+                Arrangement.Start
+            }
         ) {
             storeServicesUi.forEach {
-                StoreServiceItemCompose(storeServiceUi = it)
+                StoreServiceItemCompose(name = it.text, imageRes = it.blackImageRes)
             }
         }
     }

@@ -6,7 +6,7 @@
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.store.details.GasItemViewModel" />
+            type="com.intermarche.moninter.ui.store.details.legacy.GasItemViewModel" />
     </data>
 
     <LinearLayout

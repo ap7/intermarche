@@ -100,7 +100,7 @@
 
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.store.details.StoreDetailViewModel" />
+            type="com.intermarche.moninter.ui.store.details.legacy.StoreDetailViewModelLegacy" />
     </data>
 
 </layout>

@@ -4,7 +4,7 @@
     <data>
         <variable
             name="model"
-            type="com.intermarche.moninter.ui.store.details.GasStationViewModel" />
+            type="com.intermarche.moninter.ui.store.details.legacy.GasStationViewModel" />
     </data>
 
     <LinearLayout

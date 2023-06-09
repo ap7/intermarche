@@ -1430,6 +1430,7 @@
     <string name="store_detail_ecommerce_only">Courses en ligne uniquement</string>
     <string name="store_detail_cta_call_label">Appeler</string>
     <string name="store_detail_cta_choose_label">Choisir ce magasin</string>
+    <string name="store_detail_cta_go_to_shop_label">Faire mes courses</string>
     <string name="store_detail_cta_goto_label">Aller</string>
     <string name="store_detail_cta_goto_msg">Choisissez votre application</string>
     <string name="store_detail_label">%1$s %2$s %3$s</string>
@@ -1456,6 +1457,10 @@
     <string name="store_detail_gas_prices_error_desc">Nous n’arrivons pas à nous connecter au service du gouvernement pour afficher le prix du carburant.</string>
     <string name="store_detail_gas_open_24_7"><![CDATA[<font color="#26845F"><b>Ouvert</font> 24/24h 7/7j</b>]]></string>
     <string name="store_detail_feedback">Je donne mon avis</string>
+    <string name="store_detail_cta_itinerary_label">Itinéraire</string>
+    <string name="store_detail_timeslot_title">Horaires</string>
+    <string name="store_detail_gas_station_timeslot_title">Station-service</string>
+    <string name="store_detail_gas_station_24_7">24/7</string>
 
     <string name="store_locator_cell_choose_label">Choisir</string>
     <string name="store_locator_cell_chosen_label">Mon magasin</string>

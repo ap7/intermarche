@@ -22,9 +22,9 @@ import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.ui.store.Data
-import com.intermarche.moninter.ui.store.details.GasItemViewModel
-import com.intermarche.moninter.ui.store.details.GasPriceViewModel
-import com.intermarche.moninter.ui.store.details.GasTypeViewModel
+import com.intermarche.moninter.ui.store.details.legacy.GasItemViewModel
+import com.intermarche.moninter.ui.store.details.legacy.GasPriceViewModel
+import com.intermarche.moninter.ui.store.details.legacy.GasTypeViewModel
 import com.intermarche.moninter.utils.Optional
 import com.intermarche.moninter.utils.eq
 import io.reactivex.Single

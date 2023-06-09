@@ -1,0 +1,236 @@
+package com.intermarche.moninter.ui.store.details.legacy
+
+import android.app.Activity
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import com.CritizrSDK.CritizrSDK
+import com.google.android.material.snackbar.Snackbar
+import com.intermarche.moninter.BuildConfig
+import com.intermarche.moninter.R
+import com.intermarche.moninter.R.string
+import com.intermarche.moninter.databinding.StoreDetailActivityBinding
+import com.intermarche.moninter.domain.store.LatLon
+import com.intermarche.moninter.domain.store.PrivateStoreException
+import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.Store.Address
+import com.intermarche.moninter.domain.store.fullStoreName
+import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.system.createDialerIntent
+import com.intermarche.moninter.tools.databinding.bind
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.shared.entities.parcelable
+import com.intermarche.moninter.ui.showAlertDialog
+import com.intermarche.moninter.ui.store.MapManager
+import com.intermarche.moninter.ui.store.SaveStoreITMCartNotEmptyException
+import com.intermarche.moninter.ui.store.TouchableMapFragment
+import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_STORE
+import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_STORE_TYPE
+import com.intermarche.moninter.ui.store.data.StoreType
+import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
+import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordDialogFragment
+import com.intermarche.moninter.utils.displaySnackbar
+import com.intermarche.moninter.utils.getViewModel
+import com.intermarche.moninter.utils.goTo
+import com.intermarche.moninter.utils.injector
+import io.reactivex.disposables.CompositeDisposable
+import io.reactivex.rxkotlin.plusAssign
+import java.util.Locale
+import javax.inject.Inject
+import timber.log.Timber
+
+class StoreDetailActivityLegacy :
+    BaseActivity(R.layout.store_detail_activity),
+    PrivateStorePasswordDialogFragment.Callbacks,
+    StoreDetailViewModelLegacy.Listener {
+
+    companion object {
+        private const val SCREEN_NAME_CHOOSE_STORE = "StoreDetailActivity_choose"
+    }
+
+    private lateinit var storeType: StoreType
+    private val compositeDisposable = CompositeDisposable()
+
+    @Inject
+    lateinit var storeDetailViewModelFactory: StoreDetailViewModelFactoryLegacy
+    private lateinit var storeDetailViewModel: StoreDetailViewModelLegacy
+
+    private val bindings by bind<StoreDetailActivityBinding>(R.id.store_details)
+
+    private lateinit var storeMapManager: MapManager
+
+    private lateinit var store: Store
+
+    /* *********************************************
+    * Lifecycle
+    * *********************************************/
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        supportActionBar!!.setDisplayHomeAsUpEnabled(true)
+        injector.appComponent().inject(this)
+
+        store = intent.parcelable(EXTRA_STORE) ?: return finish()
+        storeType = StoreType.fromInt(
+            intent.getIntExtra(
+                EXTRA_STORE_TYPE,
+                StoreType.DRIVE.value
+            )
+        )!!
+
+        storeDetailViewModel = getViewModel {
+            storeDetailViewModelFactory.supply(store, storeType)
+        }
+        storeDetailViewModel.listener = this
+
+        bindings.model = storeDetailViewModel
+        manageMap()
+        if (storeDetailViewModel.canChoose.get()) screenName = SCREEN_NAME_CHOOSE_STORE
+    }
+
+    override fun onResume() {
+        super.onResume()
+        tagManager.sendStoreDetailViewTag(
+            id = store.id,
+            name = store.fullStoreName,
+            zipCode = store.address.postCode,
+            pickupModes = store.eCommerceServices.map { it.accessMode }.distinct()
+        )
+        compositeDisposable += storeMapManager.map.toMaybe()
+            .subscribe({
+                store.let { store ->
+                    storeMapManager.showMap(store.address.latLon)
+                    storeMapManager.addMarker(store.address.latLon, store.isEcommerceOnly)
+                }
+            }, {
+                Timber.e(it)
+                CrashlyticsExceptionReporter.reportNotFatalException(
+                    it,
+                    "${this::class.java.simpleName}.storeMapManager.map()"
+                )
+            })
+    }
+
+    override fun onPause() {
+        super.onPause()
+        compositeDisposable.clear()
+        storeMapManager.clearMap()
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        finish()
+        return true
+    }
+
+    /* *********************************************
+     * UI hooks
+     * *********************************************/
+
+    override fun onPhoneCall(phoneNumber: String) {
+        startActivity(createDialerIntent(phoneNumber))
+    }
+
+    override fun onGoToStore(address: Address, lastKnownLocation: LatLon?) {
+        tagManager.sendItineraryToStore(store.id)
+
+        val uri = if (lastKnownLocation != null) {
+            String.format(
+                Locale.ENGLISH,
+                "http://maps.google.com/maps?saddr=%f,%f&daddr=%f,%f (%s)",
+                lastKnownLocation.latitude,
+                lastKnownLocation.longitude,
+                address.latLon.latitude,
+                address.latLon.longitude,
+                address.address
+            )
+        } else {
+            String.format(
+                Locale.ENGLISH,
+                "http://maps.google.com/maps?daddr=%f,%f (%s)",
+                address.latLon.latitude,
+                address.latLon.longitude,
+                address.address
+            )
+        }
+        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uri)))
+    }
+
+    override fun onStoreChosen(store: Store) {
+        setResult(Activity.RESULT_OK, Intent().apply { putExtra(EXTRA_STORE, store) })
+        finish()
+    }
+
+    override fun onSaveUserStoreError(error: Throwable) {
+        when (error) {
+            is SaveStoreITMCartNotEmptyException -> {
+                showAlertDialog {
+                    setTitle(getString(string.change_store_dialog_title))
+                    setMessage(getString(string.change_store_dialog_mesage))
+                    setNegativeButton(getString(string.change_store_dialog_stay)) { _, i ->
+                    }
+                    setPositiveButton(getString(string.change_store_dialog_change)) { _, _ ->
+                        compositeDisposable += storeDetailViewModel.saveStore(
+                            store,
+                            storeType,
+                            true
+                        )
+                            .subscribeOn(ItmSchedulers.io())
+                            .observeOn(ItmSchedulers.mainThread())
+                            .doOnSubscribe { storeDetailViewModel.setLoading(true) }
+                            .doFinally { storeDetailViewModel.setLoading(false) }
+                            .subscribe({
+                                onStoreChosen(store)
+                            }, {
+                                onSaveUserStoreError(error)
+                            })
+                    }
+                }
+            }
+
+            is PrivateStoreException -> PrivateStorePasswordDialogFragment.newInstance(store)
+                .show(supportFragmentManager, "TAG_PRIVATE_STORE")
+
+            else -> displaySnackbar(
+                messageRes = R.string.error_operation_failed,
+                duration = Snackbar.LENGTH_LONG
+            )
+        }
+    }
+
+    override fun onTimeSlotsRequested(storeId: String, accessMode: Store.AccessMode) {
+        goTo(TimeSlotsActivity.createIntent(this, TimeSlotsActivity.Params(storeId, accessMode)))
+    }
+
+    override fun onStoreSaved(store: Store) = onStoreChosen(store)
+
+    override fun onFeedbackClick() {
+        val critizrSDK = CritizrSDK.getInstance(BuildConfig.CRITIZR_KEY)
+        critizrSDK.openFeedbackActivity(
+            this,
+            null,
+            storeDetailViewModel.critizrPdvId,
+            storeDetailViewModel.critizrJsonParams
+        )
+    }
+
+    /* *********************************************
+     * Map
+     * *********************************************/
+
+    private fun manageMap() {
+        val mapFragment =
+            supportFragmentManager.findFragmentById(R.id.store_map) as TouchableMapFragment
+        storeMapManager = MapManager(mapFragment).apply {
+            onMapReady = { map ->
+                map.apply {
+                    uiSettings.apply {
+                        isZoomControlsEnabled = false
+                        isMyLocationButtonEnabled = false
+                        setAllGesturesEnabled(false)
+                    }
+                }
+            }
+        }
+    }
+}

@@ -393,9 +393,12 @@
             android:name=".ui.store.shop.view.ShopActivity"
             android:label=""
             android:parentActivityName=".ui.home.v2.HomeActivity"
-            android:screenOrientation="sensorPortrait"/>
+            android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.store.details.StoreDetailActivity"
+            android:screenOrientation="sensorPortrait" />
+        <activity
+            android:name=".ui.store.details.legacy.StoreDetailActivityLegacy"
             android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.substitution.SubstitutionActivity"
@@ -660,7 +663,7 @@
             android:name=".ui.tos.TosActivity"
             android:label="@string/loyalty_tos_title"
             android:screenOrientation="sensorPortrait" />
-     <activity
+        <activity
             android:name=".ui.shared.views.ItmWebViewActivity"
             android:screenOrientation="sensorPortrait" />
         <activity

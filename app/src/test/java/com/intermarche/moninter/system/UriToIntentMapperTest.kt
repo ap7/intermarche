@@ -44,7 +44,7 @@ import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.store.Data
 import com.intermarche.moninter.ui.store.data.StoreType
-import com.intermarche.moninter.ui.store.details.StoreDetailActivity
+import com.intermarche.moninter.ui.store.details.legacy.StoreDetailActivityLegacy
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivity
 import com.intermarche.moninter.utils.CoroutinesTestRule
@@ -591,7 +591,7 @@ class UriToIntentMapperTest {
 
             Truth.assertThat(
                 result.component!!.className
-            ).isEqualTo(StoreDetailActivity::class.java.canonicalName)
+            ).isEqualTo(StoreDetailActivityLegacy::class.java.canonicalName)
             Truth.assertThat(result.getParcelableExtra<Store>("EXTRA_STORE"))
                 .isEqualTo(store)
             Truth.assertThat(result.getSerializableExtra("storeType"))

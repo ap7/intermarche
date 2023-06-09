@@ -155,6 +155,7 @@ import com.intermarche.moninter.ui.stickers.StickersActivity
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsActivity
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsFragment
 import com.intermarche.moninter.ui.store.details.StoreDetailActivity
+import com.intermarche.moninter.ui.store.details.legacy.StoreDetailActivityLegacy
 import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordDialogFragment
 import com.intermarche.moninter.ui.store.shop.defaultList.ShopProductDefaultListFragment
 import com.intermarche.moninter.ui.store.shop.view.PromoShopActivity
@@ -197,6 +198,7 @@ interface AppComponent {
     fun inject(activity: BuildTypeActivity)
     fun inject(activity: BaseAppLauncherActivity)
     fun inject(activity: ItmWebViewActivity)
+    fun inject(activity: StoreDetailActivityLegacy)
     fun inject(activity: StoreDetailActivity)
     fun inject(activity: StoreLocatorActivity)
     fun inject(fragment: StoreLocatorSearchAddressFragment)

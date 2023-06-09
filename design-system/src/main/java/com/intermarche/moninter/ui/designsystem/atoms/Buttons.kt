@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.designsystem.atoms
 
 import androidx.annotation.DrawableRes
+import androidx.annotation.Keep
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
@@ -8,6 +9,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -24,8 +26,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -74,13 +78,15 @@ fun ItmFilledButton(
         elevation = null
     ) {
         if (!isLoading) {
-            if (drawableRes != null) Image(
-                painterResource(drawableRes),
-                null,
-                modifier = Modifier
-                    .size(18.dp)
-                    .padding(end = 8.dp)
-            )
+            if (drawableRes != null) {
+                Image(
+                    painterResource(drawableRes),
+                    null,
+                    modifier = Modifier
+                        .size(18.dp)
+                        .padding(end = 8.dp)
+                )
+            }
             if (withAutoSize) {
                 AutoSizeText(
                     text = toAnnotatedString(
@@ -181,15 +187,16 @@ fun ItmTextButtonBlack(
             if (!isLoading) onClick.invoke()
         },
         shape = buttonShape,
-        contentPadding = if (noMargins)
+        contentPadding = if (noMargins) {
             PaddingValues(
                 start = 2.dp,
                 top = ButtonDefaults.ContentPadding.calculateTopPadding(),
                 end = 2.dp,
                 bottom = ButtonDefaults.ContentPadding.calculateBottomPadding()
             )
-        else
-            ButtonDefaults.TextButtonContentPadding,
+        } else {
+            ButtonDefaults.TextButtonContentPadding
+        },
         enabled = enabled
     ) {
         AnimatedVisibility(isLoading) {
@@ -206,11 +213,15 @@ fun ItmTextButtonBlack(
                 modifier = Modifier.semantics { contentDescription = contentDesc },
                 style = getButtonTextStyle(isLarge)
             )
-            if (drawableEndRes != null) Image(
-                painterResource(drawableEndRes),
-                null,
-                modifier = Modifier.size(18.dp).padding(start = 8.dp)
-            )
+            if (drawableEndRes != null) {
+                Image(
+                    painterResource(drawableEndRes),
+                    null,
+                    modifier = Modifier
+                        .size(18.dp)
+                        .padding(start = 8.dp)
+                )
+            }
         }
     }
 }
@@ -282,13 +293,14 @@ fun SecondaryOutlinedButtonBlack(
     @DrawableRes iconRes: Int? = null,
     ignoreDrawableTint: Boolean = false,
     isTransparentContainer: Boolean = true,
+    shape: Shape = buttonShape,
     modifier: Modifier = Modifier
 ) {
     OutlinedButton(
         onClick = {
             if (!isLoading) onClick.invoke()
         },
-        shape = buttonShape,
+        shape = shape,
         border = BorderStroke(1.dp, if (enabled) ItmColors.defaultTextColor else ItmColors.grey500),
         colors = ButtonDefaults.outlinedButtonColors(
             containerColor = if (isTransparentContainer) Color.Transparent else ItmColors.white,
@@ -366,11 +378,62 @@ fun SecondaryOutlinedButtonWhite(
     }
 }
 
+@Composable
+fun <T> SegmentedButtons(
+    firstButton: SegmentedButtonConfig<T>,
+    secondButton: SegmentedButtonConfig<T>,
+    onButtonClick: (T) -> Unit,
+    isTransparentContainer: Boolean = true,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center,
+        modifier = modifier
+    ) {
+        SecondaryOutlinedButtonBlack(
+            label = firstButton.label,
+            iconRes = firstButton.image,
+            shape = semiLeftButtonShape,
+            isTransparentContainer = isTransparentContainer,
+            onClick = { onButtonClick(firstButton.action) },
+            modifier = Modifier.weight(1f)
+        )
+        SecondaryOutlinedButtonBlack(
+            label = secondButton.label,
+            iconRes = secondButton.image,
+            shape = semiRightButtonShape,
+            isTransparentContainer = isTransparentContainer,
+            onClick = { onButtonClick(secondButton.action) },
+            modifier = Modifier.weight(1f)
+        )
+    }
+}
+
+@Keep
+data class SegmentedButtonConfig<T>(
+    val label: String,
+    val image: Int?,
+    val action: T
+)
+
 fun getButtonTextStyle(isLarge: Boolean): TextStyle {
     return if (isLarge) ItmTextStyles.buttonL else ItmTextStyles.buttonM
 }
 
 val buttonShape = RoundedCornerShape(8.dp)
+val semiLeftButtonShape = RoundedCornerShape(
+    topStart = 8.dp,
+    bottomStart = 8.dp,
+    topEnd = 0.dp,
+    bottomEnd = 0.dp
+)
+val semiRightButtonShape = RoundedCornerShape(
+    topStart = 0.dp,
+    bottomStart = 0.dp,
+    topEnd = 8.dp,
+    bottomEnd = 8.dp
+)
 
 @Preview
 @Composable
@@ -438,6 +501,20 @@ fun PreviewButton() {
                 isLarge = true,
                 isLoading = false,
                 enabled = false
+            )
+
+            SegmentedButtons(
+                firstButton = SegmentedButtonConfig(
+                    "first button",
+                    R.drawable.ic_information_system,
+                    String
+                ),
+                secondButton = SegmentedButtonConfig(
+                    "second button",
+                    null,
+                    String
+                ),
+                onButtonClick = {}
             )
 
             ItmTextButton(labelString = "Secondary Button", onClick = {})

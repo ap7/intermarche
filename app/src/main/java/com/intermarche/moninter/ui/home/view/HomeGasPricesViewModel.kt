@@ -27,9 +27,9 @@ import com.intermarche.moninter.tools.databinding.ObservableString
 import com.intermarche.moninter.ui.home.HomeItemViewModel
 import com.intermarche.moninter.ui.home.HomeItemViewModel.HomeItems
 import com.intermarche.moninter.ui.shared.viewmodel.LoaderAutobindedViewModel
-import com.intermarche.moninter.ui.store.details.GasItemViewModel
-import com.intermarche.moninter.ui.store.details.GasPriceViewModel
-import com.intermarche.moninter.ui.store.details.GasTypeViewModel
+import com.intermarche.moninter.ui.store.details.legacy.GasItemViewModel
+import com.intermarche.moninter.ui.store.details.legacy.GasPriceViewModel
+import com.intermarche.moninter.ui.store.details.legacy.GasTypeViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.utils.countryLocale
 import io.reactivex.disposables.CompositeDisposable

@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.store
 
 import android.os.Parcelable
 import androidx.annotation.Keep
+import com.intermarche.moninter.utils.nullIfEmpty
 import kotlinx.parcelize.Parcelize
 import org.threeten.bp.DayOfWeek
 import org.threeten.bp.LocalDate
@@ -35,7 +36,7 @@ data class Store(
         DRIVE("DRIVE"),
         DRIVE24("CONSIGNE"),
         PICKUP("DRIVE_PIETON"),
-        SHIPPING("A_DOMICILE");
+        SHIPPING("A_DOMICILE")
     }
 
     @Parcelize
@@ -49,13 +50,15 @@ data class Store(
         val region: String? = null
     ) : Parcelable {
 
-        override fun toString() = "$address ${additionalAddress ?: ""}\n${
-        postCode
-            ?: ""
-        }  ${townLabel ?: ""}"
+        override fun toString() = "$address ${additionalAddress ?: ""}\n" +
+            "${postCode ?: ""}  ${townLabel ?: ""}"
+
+        fun toMultilineFormat() = "$address" +
+            additionalAddress?.trim().nullIfEmpty()?.let { "\n$it" } +
+            "\n${postCode ?: ""}  ${townLabel ?: ""}"
 
         fun asOneLine() =
-            "$address ${additionalAddress ?: ""} ${postCode ?: "" } ${townLabel ?: ""}"
+            "$address ${additionalAddress ?: ""} ${postCode ?: ""} ${townLabel ?: ""}"
     }
 
     @Parcelize

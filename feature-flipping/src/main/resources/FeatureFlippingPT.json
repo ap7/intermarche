@@ -446,6 +446,11 @@
       "name": "Nouveau bloc carreleur ticket de caisse(securite FF)",
       "description": "FF du bloc carreleur, il est là en cas où le partenaire ne suit pas la monte en charge. PS: ne pas ajouter au FF firebase.",
       "isEnabled": false
+    },
+    {
+      "id": "tech_new_store_detail_ui",
+      "name": "Nouvelle fiche magasin",
+      "isEnabled": false
     }
   ]
 }

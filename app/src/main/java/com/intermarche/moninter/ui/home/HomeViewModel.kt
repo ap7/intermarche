@@ -558,7 +558,8 @@ class HomeViewModel(
             },
             flow2 = abTest.isAbTestShowHomeBlocProductNumberEnabled
         ) { data, isShowProductNumberEnabled ->
-            val nextPromotionUiState = data.getOrNull()?.takeUnless { it.products.isEmpty() }
+            val promotionProducts = data.getOrNull()
+            val nextPromotionUiState = promotionProducts?.takeUnless { it.products.isEmpty() }
                 ?.let { consumerPromotionProduct ->
                     val (type, label) = if (isShowProductNumberEnabled) {
                         PromotionType.PROMOTION_PRODUCT to androidResources.getString(
@@ -588,6 +589,9 @@ class HomeViewModel(
                 it.copy(
                     consumerPromotionProductUiDataState = nextPromotionUiState
                 )
+            }
+            _currentPromotionProducts.update {
+                promotionProducts?.products ?: emptyList()
             }
         }.launchIn(viewModelScope + backgroundDispatcher)
     }

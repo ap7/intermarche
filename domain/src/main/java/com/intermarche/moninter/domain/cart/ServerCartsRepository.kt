@@ -6,7 +6,8 @@ interface ServerCartsRepository {
     suspend fun getCarts(
         storeId: String,
         rcId: String?,
-        anonymousCartId: String?
+        anonymousCartId: String?,
+        cartSnapshot: CartSnapshot?
     ): Result<SynchronizedItems.FilledSynchronizedItems>
 
     suspend fun synchronizeCarts(

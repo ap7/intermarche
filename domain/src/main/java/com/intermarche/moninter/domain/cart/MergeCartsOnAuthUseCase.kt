@@ -47,7 +47,7 @@ class MergeCartsOnAuthUseCase(
 
     suspend fun shouldAskForMergeChoice(): MergeCartsInfos? {
         val anonymousCartsAmount = shoppingCartRepository.snapshot?.price ?: 0.0
-        val connectedCarts = getConnectedCarts()
+        val connectedCarts = getConnectedCarts(shoppingCartRepository.snapshot)
 
         return when {
             shoppingCartRepository.anonymousCartId == null || anonymousCartsAmount == 0.0 -> {
@@ -67,7 +67,7 @@ class MergeCartsOnAuthUseCase(
         }
     }
 
-    private suspend fun getConnectedCarts(): SynchronizedItems.FilledSynchronizedItems? {
+    private suspend fun getConnectedCarts(cartSnapshot: CartSnapshot?): SynchronizedItems.FilledSynchronizedItems? {
         return runSuspendCatching {
             val rcId = onlinePreferences.getAuthProfile()?.accountId
                 ?: return null
@@ -76,7 +76,8 @@ class MergeCartsOnAuthUseCase(
             serverCartsRepository.getCarts(
                 storeId = store.id,
                 rcId = rcId,
-                anonymousCartId = null
+                anonymousCartId = shoppingCartRepository.anonymousCartId,
+                cartSnapshot = cartSnapshot
             ).getOrNull()
         }.getOrNull()
     }
@@ -98,7 +99,7 @@ class MergeCartsOnAuthUseCase(
         shoppingCartRepository.anonymousCartId?.let {
             serverCartsRepository.deleteAnonymousCarts(anonymousCartId = it)
         }
-        getConnectedCarts()?.let { applyConnectedCart(it) }
+        getConnectedCarts(shoppingCartRepository.snapshot)?.let { applyConnectedCart(it) }
     }
 
     suspend fun keepAllCarts() {

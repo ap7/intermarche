@@ -84,7 +84,8 @@ class ServerCartsRepositoryImplTest {
         val res = repository.getCarts(
             storeId = storeId,
             rcId = customerId,
-            anonymousCartId = null
+            anonymousCartId = null,
+            cartSnapshot = null
         )
 
         // Then
@@ -378,6 +379,7 @@ class ServerCartsRepositoryImplTest {
             storeId = storeId,
             rcId = customerId,
             anonymousCartId = null,
+            cartSnapshot = null
         )
 
         // Then

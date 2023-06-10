@@ -29,7 +29,8 @@ class ServerCartsRepositoryImpl(
     override suspend fun getCarts(
         storeId: String,
         rcId: String?,
-        anonymousCartId: String?
+        anonymousCartId: String?,
+        cartSnapshot: CartSnapshot?
     ): Result<SynchronizedItems.FilledSynchronizedItems> = withContext(backgroundDispatcher) {
         executeSafeApiCall {
             cartApi.synchronizeCarts(
@@ -37,7 +38,7 @@ class ServerCartsRepositoryImpl(
                 actions = emptyList(),
                 synchronizeCartRequestJson = SynchronizeCartRequestJson(
                     events = emptyList(),
-                    lastSynchronizedCart = null
+                    lastSynchronizedCart = cartSnapshot?.toJson(storeId, gson)
                 ),
                 rcId = rcId,
                 anonymousCartId = anonymousCartId,

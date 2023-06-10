@@ -1,7 +1,6 @@
 package com.intermarche.moninter.domain.cart
 
 import com.intermarche.moninter.domain.OnlinePreferences
-import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -88,7 +87,7 @@ class MergeCartsOnAuthUseCaseTest {
         // Given
         given(shoppingCartRepository.anonymousCartId).willReturn(null)
         givenGetConnectedCartsRequirements()
-        given(serverCartsRepository.getCarts(store.id, authProfile.accountId, null))
+        given(serverCartsRepository.getCarts(store.id, authProfile.accountId, null, null))
             .willReturn(Result.success(Data.filledSynchronizedItems))
 
         // When
@@ -96,7 +95,7 @@ class MergeCartsOnAuthUseCaseTest {
 
         // Then
         verify(serverCartsRepository, never()).deleteAnonymousCarts(any(), any())
-        verify(serverCartsRepository).getCarts(any(), any(), any())
+        verify(serverCartsRepository).getCarts(any(), any(), any(), any())
         verify(shoppingCartRepository).updateCartsSnapshot(
             eq(emptyList()),
             eq(Data.filledSynchronizedItems),
@@ -114,8 +113,6 @@ class MergeCartsOnAuthUseCaseTest {
         given(shoppingCartRepository.snapshot).willReturn(snapshot)
 
         givenGetConnectedCartsRequirements()
-        given(serverCartsRepository.getCarts(store.id, authProfile.accountId, null))
-            .willReturn(Result.success(Data.filledSynchronizedItems))
 
         // When
         val res = useCase.shouldAskForMergeChoice()
@@ -134,7 +131,7 @@ class MergeCartsOnAuthUseCaseTest {
         given(shoppingCartRepository.snapshot).willReturn(snapshot)
 
         givenGetConnectedCartsRequirements()
-        given(serverCartsRepository.getCarts(store.id, authProfile.accountId, null))
+        given(serverCartsRepository.getCarts(store.id, authProfile.accountId, "anonymousCartId", snapshot))
             .willReturn(Result.success(Data.filledSynchronizedItems))
 
         // When
@@ -160,9 +157,6 @@ class MergeCartsOnAuthUseCaseTest {
         given(shoppingCartRepository.snapshot).willReturn(snapshot)
 
         givenGetConnectedCartsRequirements()
-
-        given(serverCartsRepository.getCarts(store.id, authProfile.accountId, null))
-            .willReturn(Result.success(connectedCarts))
 
         given(
             serverCartsRepository.merge(
@@ -194,7 +188,7 @@ class MergeCartsOnAuthUseCaseTest {
 
         givenGetConnectedCartsRequirements()
 
-        given(serverCartsRepository.getCarts(store.id, authProfile.accountId, null))
+        given(serverCartsRepository.getCarts(store.id, authProfile.accountId, "anonymousCartId", snapshot))
             .willReturn(Result.success(connectedCarts))
 
         // When
@@ -220,9 +214,6 @@ class MergeCartsOnAuthUseCaseTest {
         given(shoppingCartRepository.snapshot).willReturn(snapshot)
 
         givenGetConnectedCartsRequirements()
-
-        given(serverCartsRepository.getCarts(store.id, authProfile.accountId, null))
-            .willReturn(Result.failure(UnauthorizedException(null, Exception(), "")))
 
         // When
         val res = useCase.shouldAskForMergeChoice()
@@ -320,7 +311,8 @@ class MergeCartsOnAuthUseCaseTest {
             serverCartsRepository.getCarts(
                 storeId = eq(store.id),
                 rcId = eq(authProfile.accountId),
-                anonymousCartId = any()
+                anonymousCartId = any(),
+                cartSnapshot = any()
             )
         ).willReturn(Result.success(Data.filledSynchronizedItems))
 

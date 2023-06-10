@@ -61,7 +61,8 @@ class CartsSyncerUseCaseTest {
         override suspend fun getCarts(
             storeId: String,
             rcId: String?,
-            anonymousCartId: String?
+            anonymousCartId: String?,
+            cartSnapshot: CartSnapshot?
         ): Result<SynchronizedItems.FilledSynchronizedItems> = Result.failure(NotImplementedError())
 
         override suspend fun synchronizeCarts(

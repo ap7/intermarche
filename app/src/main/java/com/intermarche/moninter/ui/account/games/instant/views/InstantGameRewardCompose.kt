@@ -42,9 +42,9 @@ import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 @Composable
 fun InstantGameRewardResultContainer(
     campaignState: InstantGameThemeUiState,
-    uiState: InstantGameUiState,
-    instantGameCardState: InstantGameCardState,
-    cardUiState: UiLoyaltyState,
+    gameState: InstantGameUiState,
+    cardSessionsState: InstantGameCardState,
+    loyaltyCardState: UiLoyaltyState,
     listener: (InstantGameAction) -> Unit,
     event: (LoyaltySingleEvent) -> Unit,
     content: @Composable () -> Unit
@@ -56,17 +56,17 @@ fun InstantGameRewardResultContainer(
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
         ) {
-            if (!uiState.hideRewardCard) content()
-            if (uiState.hasCard) {
-                Column(modifier = Modifier.padding(horizontal = 24.dp)) {
-                    if (instantGameCardState.gameSessions.isEmpty()) {
-                        InstantGameCardEmpty(campaignState, listener)
-                    } else {
-                        InstantGameCard(campaignState, instantGameCardState, listener)
-                    }
-                }
+            if (!gameState.hideRewardCard) content()
+            if (gameState.hasCard) {
+                InstantGameCardSessions(
+                    campaignState,
+                    gameState,
+                    cardSessionsState,
+                    listener,
+                    Modifier.padding(horizontal = 24.dp)
+                )
             } else {
-                InstantGameCardCreation(campaignState, uiState, cardUiState, event, listener)
+                InstantGameCardCreation(campaignState, gameState, loyaltyCardState, event, listener)
             }
         }
     }

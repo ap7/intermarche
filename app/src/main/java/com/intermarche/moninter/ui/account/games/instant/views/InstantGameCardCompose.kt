@@ -27,6 +27,7 @@ import com.intermarche.moninter.ui.account.games.instant.InstantGameType
 import com.intermarche.moninter.ui.account.games.instant.InstantGameUiState
 import com.intermarche.moninter.ui.account.signup.loyalty.UiLoyaltyState
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.SubtitleB
@@ -40,6 +41,7 @@ import com.intermarche.moninter.ui.gamesDesignSystem.alfaSlabFont
 fun InstantGameCard(
     campaignState: InstantGameThemeUiState,
     uiState: InstantGameCardState,
+    gameUiState: InstantGameUiState,
     listener: (InstantGameAction) -> Unit
 ) {
     Box(
@@ -99,6 +101,7 @@ fun InstantGameCard(
                 )
                 InstantGameButtonPlay(
                     campaignState,
+                    loading = gameUiState.playLoading,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     listener.invoke(InstantGameAction.PlaySession(uiState.firstSession?.sessionId.toString()))
@@ -131,11 +134,45 @@ fun InstantGameCardEmpty(
             R.string.games_instant_card_empty_cta,
             campaignState,
             Modifier.fillMaxWidth(),
-            border = campaignState.branded
+            border = !campaignState.branded
         ) {
             listener.invoke(InstantGameAction.GoShopping)
         }
         Spacer(modifier = Modifier.height(40.dp))
+    }
+}
+
+@Composable
+fun InstantGameCardSessions(
+    campaignState: InstantGameThemeUiState,
+    gameState: InstantGameUiState,
+    cardSessionsState: InstantGameCardState,
+    listener: (InstantGameAction) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    when {
+        cardSessionsState.error -> {
+            InstantGameErrorCard()
+        }
+
+        cardSessionsState.loading -> {
+            ItmLoaderLarge(Modifier.defaultMinSize(minHeight = 256.dp))
+        }
+
+        else -> {
+            Column(modifier = modifier) {
+                if (cardSessionsState.gameSessions.isEmpty()) {
+                    InstantGameCardEmpty(campaignState, listener)
+                } else {
+                    InstantGameCard(
+                        campaignState,
+                        cardSessionsState,
+                        gameState,
+                        listener
+                    )
+                }
+            }
+        }
     }
 }
 

@@ -21,6 +21,7 @@ val alfaSlabFont = FontFamily(
 )
 
 val gamesBackgroundShade = Color(0x1D, 0x1D, 0x1D, 0x8C)
+val gamesError = Color(0xB5, 0x00, 0x15)
 val gameTextStyle = TextStyle(
     color = Color.White,
     fontSize = 32.sp,

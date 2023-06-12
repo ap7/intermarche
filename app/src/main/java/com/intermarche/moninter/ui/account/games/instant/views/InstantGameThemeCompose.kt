@@ -38,15 +38,20 @@ import com.intermarche.moninter.ui.account.games.instant.InstantGameAction
 import com.intermarche.moninter.ui.account.games.instant.InstantGameThemeUiState
 import com.intermarche.moninter.ui.account.games.instant.InstantGameType
 import com.intermarche.moninter.ui.account.games.instant.InstantGameUiState
+import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.atoms.buttonShape
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextSubtitle
 import com.intermarche.moninter.ui.gamesDesignSystem.GameTextSubtitle
 import com.intermarche.moninter.ui.gamesDesignSystem.GameTextTitle
 import com.intermarche.moninter.ui.gamesDesignSystem.gamesBackgroundShade
+import com.intermarche.moninter.ui.gamesDesignSystem.gamesError
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -56,9 +61,10 @@ fun InstantGameContainer(
     listener: (InstantGameAction) -> Unit,
     content: @Composable () -> Unit
 ) {
+    val color = if (uiState.error) gamesError else uiState.colorCode
     Box(
         modifier = Modifier
-            .background(uiState.colorCode)
+            .background(color)
             .fillMaxSize()
     ) {
         uiState.backgroundUrl?.let {
@@ -80,29 +86,45 @@ fun InstantGameContainer(
                 modifier = Modifier.fillMaxSize()
             )
         }
-        Scaffold(
-            containerColor = Color.Transparent,
-            contentColor = Color.Transparent,
-            bottomBar = {
-                when (gameUiState.type) {
-                    InstantGameType.CARD,
-                    InstantGameType.INPUT -> InstantGameRules(listener)
+        when {
+            uiState.loading -> {
+                ItmLoaderLarge()
+            }
 
-                    InstantGameType.REWARD ->
-                        if (gameUiState.hasCard) InstantGameHowToPlay(listener)
-                        else InstantGamePlayAgain(listener)
+            uiState.error -> {
+                InstantGameErrorCard(
+                    Modifier
+                        .align(Alignment.Center)
+                        .padding(16.dp)
+                )
+            }
 
-                    InstantGameType.CARD_CREATED -> {}
+            else -> {
+                Scaffold(
+                    containerColor = Color.Transparent,
+                    contentColor = Color.Transparent,
+                    bottomBar = {
+                        when (gameUiState.type) {
+                            InstantGameType.CARD,
+                            InstantGameType.INPUT -> InstantGameRules(listener)
+
+                            InstantGameType.REWARD ->
+                                if (gameUiState.hasCard) InstantGameHowToPlay(listener)
+                                else InstantGamePlayAgain(listener)
+
+                            InstantGameType.CARD_CREATED -> {}
+                        }
+                    },
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(it)
+                    ) {
+                        content()
+                    }
                 }
-            },
-            modifier = Modifier.fillMaxSize()
-        ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(it)
-            ) {
-                content()
             }
         }
     }
@@ -222,33 +244,69 @@ fun InstantGameRewardText(uiState: InstantGameThemeUiState) {
 }
 
 @Composable
+fun InstantGameErrorCard(modifier: Modifier = Modifier) {
+    ItmCard(
+        modifier = modifier.padding(8.dp),
+        withElevation = true
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(24.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 40.dp)
+        ) {
+            Icon(
+                painterResource(id = R.drawable.ic_warning_games),
+                contentDescription = null,
+                tint = ItmColors.grey700,
+                modifier = Modifier.size(48.dp)
+            )
+            TextContentMB(
+                labelRes = R.string.games_instant_error_title,
+                textAlign = TextAlign.Center
+            )
+            TextContentMR(
+                labelRes = R.string.games_instant_error_desc,
+                textAlign = TextAlign.Center
+            )
+        }
+    }
+}
+
+@Composable
 fun InstantGameButtonPlay(
     uiState: InstantGameThemeUiState,
     enabled: Boolean = true,
+    loading: Boolean = false,
     modifier: Modifier = Modifier,
     listener: () -> Unit,
 ) {
-    Box(
-        modifier = Modifier.clickable {
-            listener.invoke()
+    if (loading) {
+        ItmLoaderLarge(Modifier.size(40.dp), false)
+    } else {
+        Box(
+            modifier = Modifier.clickable {
+                if (enabled) listener.invoke()
+            }
+        ) {
+            Image(
+                painterResource(id = R.drawable.img_games_button_play_bg),
+                contentScale = ContentScale.FillWidth,
+                contentDescription = null,
+                colorFilter = ColorFilter.tint(if (enabled) uiState.colorCode else ItmColors.grey300),
+                modifier = modifier
+            )
+            Image(
+                painterResource(
+                    id = if (enabled) R.drawable.img_games_button_play
+                    else R.drawable.img_games_button_play_disabled
+                ),
+                contentScale = ContentScale.FillWidth,
+                contentDescription = null,
+                modifier = modifier
+            )
         }
-    ) {
-        Image(
-            painterResource(id = R.drawable.img_games_button_play_bg),
-            contentScale = ContentScale.FillWidth,
-            contentDescription = null,
-            colorFilter = ColorFilter.tint(if (enabled) uiState.colorCode else ItmColors.grey300),
-            modifier = modifier
-        )
-        Image(
-            painterResource(
-                id = if (enabled) R.drawable.img_games_button_play
-                else R.drawable.img_games_button_play_disabled
-            ),
-            contentScale = ContentScale.FillWidth,
-            contentDescription = null,
-            modifier = modifier
-        )
     }
 }
 

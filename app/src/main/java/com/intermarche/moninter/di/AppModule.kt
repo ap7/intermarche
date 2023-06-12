@@ -1549,9 +1549,10 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideGamesHubViewModelFactory(
         useCase: AccountAdvantagesUseCase,
+        gamesUseCase: GamesUseCase,
         tagManager: TagManager
     ): GamesHubViewModelFactory {
-        return GamesHubViewModelFactory(useCase, tagManager)
+        return GamesHubViewModelFactory(useCase, gamesUseCase, tagManager)
     }
 
     @Provides

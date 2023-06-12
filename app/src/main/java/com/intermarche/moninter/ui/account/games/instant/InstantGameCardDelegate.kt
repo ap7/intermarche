@@ -10,10 +10,10 @@ import org.threeten.bp.format.DateTimeFormatter
 
 interface InstantGameCardDelegate {
 
-    suspend fun burnCurrentSession()
-
     suspend fun updateSessions(sessions: List<GameSession>)
     suspend fun updateEndDate(endDate: String)
+    suspend fun updateStateWithError()
+    suspend fun updateStateWithLoading()
 
     fun getGameCardState(): StateFlow<InstantGameCardState>
 }
@@ -30,14 +30,6 @@ class InstantGameCardDelegateImpl : InstantGameCardDelegate {
 
     override fun getGameCardState(): StateFlow<InstantGameCardState> = _cardState
 
-    override suspend fun burnCurrentSession() {
-        val mutableList = _cardState.value.gameSessions.toMutableList()
-        if (mutableList.isNotEmpty()) {
-            mutableList.removeFirst()
-            updateSessions(mutableList)
-        }
-    }
-
     @Suppress("MagicNumber")
     override suspend fun updateSessions(sessions: List<GameSession>) {
         sessions.firstOrNull()?.let { session ->
@@ -47,7 +39,9 @@ class InstantGameCardDelegateImpl : InstantGameCardDelegate {
                     firstSession = session,
                     secondCardDisplayed = sessions.size >= 2,
                     thirdCardDisplayed = sessions.size >= 3,
-                    chancesNumber = session.listChances.size
+                    chancesNumber = session.listChances.size,
+                    error = false,
+                    loading = false
                 )
             }
         } ?: kotlin.run {
@@ -65,5 +59,13 @@ class InstantGameCardDelegateImpl : InstantGameCardDelegate {
                 it.copy(dateLimit = newDate)
             }
         }
+    }
+
+    override suspend fun updateStateWithError() {
+        _cardState.update { it.copy(error = true, loading = false) }
+    }
+
+    override suspend fun updateStateWithLoading() {
+        _cardState.update { it.copy(loading = true) }
     }
 }

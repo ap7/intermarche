@@ -32,6 +32,7 @@ import com.intermarche.moninter.ui.account.signup.loyalty.LoyaltySingleEvent
 import com.intermarche.moninter.ui.account.signup.loyalty.UiLoyaltyChoiceState
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.home.v2.HomeActivity
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.shared.entities.parcelable
 import com.intermarche.moninter.ui.shared.views.WebViewOverriderType.InstantGames.INSTANT_GAME_OVERRIDER
 import com.intermarche.moninter.utils.displaySnackbar
@@ -212,6 +213,11 @@ class InstantGameActivity : BaseActivity(R.layout.generic_activity_nocart_compos
                 }
             }
         }
+        lifecycleScope.launch {
+            lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.customTabs.collect { openCustomTab(it) }
+            }
+        }
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
     }
 
@@ -240,16 +246,32 @@ sealed class InstantGameAction {
 data class InstantGameUiState(
     val hasCard: Boolean = false,
     val type: InstantGameType = InstantGameType.INPUT,
-    val receiptInfos: Pair<String, Boolean> = Pair("", false),
+    val receiptInfos: InstantGameInputInfos = InstantGameInputInfos(),
     val backHandlerEnabled: Boolean = false,
     val cardCreationValid: Boolean = false,
+    val playLoading: Boolean = false,
     val winnerStatus: Boolean = false,
     val hideRewardCard: Boolean = false
 )
+
+data class InstantGameInputInfos(
+    val receiptValue: String = "",
+    val inputError: InstantGameInputError = InstantGameInputError.SIZE
+) {
+    fun hasInputErrorMessage() = inputError == InstantGameInputError.API
+
+    fun hasError() = inputError != InstantGameInputError.NONE
+}
 
 enum class InstantGameType {
     CARD,
     INPUT,
     REWARD,
     CARD_CREATED,
+}
+
+enum class InstantGameInputError {
+    NONE,
+    SIZE,
+    API
 }

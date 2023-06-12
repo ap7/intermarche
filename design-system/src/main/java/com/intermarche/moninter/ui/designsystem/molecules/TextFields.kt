@@ -167,7 +167,7 @@ fun ItmOutlinedTextField(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
+                    .padding(horizontal = 8.dp)
                     .padding(top = 2.dp)
             ) {
                 bottomLabel?.let {
@@ -175,9 +175,8 @@ fun ItmOutlinedTextField(
                         labelAnnotatedString = it,
                         color = if (isError) ItmColors.errorColor else ItmColors.grey600
                     )
-                }
-                Spacer(modifier = Modifier.weight(1f))
-                counterLabel?.let {
+                } ?: counterLabel?.let {
+                    Spacer(modifier = Modifier.weight(1f))
                     TextContentSR(
                         labelString = it,
                         color = if (maxCountError) ItmColors.errorColor else ItmColors.grey600

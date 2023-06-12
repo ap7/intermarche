@@ -3244,5 +3244,8 @@
     <string name="store_detail_gas_station_timeslot_title">T_Station-service</string>
     <string name="store_detail_gas_station_24_7">24/7</string>
     <string name="store_detail_cta_go_to_shop_label">T_Faire mes courses</string>
+  <string name="games_instant_error_title">T_Trop de monde sur le terrain de jeu !</string>
+  <string name="games_instant_error_desc">T_En raison d\'une affluence exceptionnelle, le jeu est temporairement indisponible. Tout devrait rapidement rentrer dans l\'ordre.</string>
+  <string name="games_instant_error_input">Ce code barre a déjà été utilisé ou n\'est pas valide</string>
 </resources>
 

@@ -197,6 +197,10 @@ class UriToIntentMapper(
                         manageSignedInFeature(
                             GamesHubActivity.createIntent(activity, GameHubEntry.BIG_GAMES)
                         )
+                    it.startsWith(INSTANT_GAME_PATH, true) ->
+                        manageSignedInFeature(
+                            GamesHubActivity.createIntent(activity, GameHubEntry.INSTANT)
+                        )
                     it.startsWith(BILAN_CONSO_RECAP_PATH) -> manageBilanConso()
                     it.matches(ACCOUNT_STICKERS_PATH.toRegex()) -> Result.success(
                         StickersActivity.createIntent(activity)

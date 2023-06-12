@@ -62,6 +62,9 @@ class InstantGameViewModel(
     private val _urlRedirection = MutableSharedFlow<String>()
     val urlRedirection: SharedFlow<String> = _urlRedirection
 
+    private val _customTabs = MutableSharedFlow<String>()
+    val customTabs: SharedFlow<String> = _customTabs
+
     private var currentSession: GameSessionPlay? = null
     var tos: LoyaltyTosData? = null
 
@@ -93,6 +96,7 @@ class InstantGameViewModel(
     }
 
     private suspend fun getCampaignTheme() {
+        _instantGameCampaign.update { it.copy(loading = true) }
         val campaign = useCase.getCampaign()
         if (campaign.isSuccess) {
             campaign.getOrNull()?.let { gameCampaign ->
@@ -106,31 +110,44 @@ class InstantGameViewModel(
                         suffix = gameCampaign.suffix,
                         dateFormatted = gameCampaign.offerValidityDates,
                         endDate = gameCampaign.offerEndDate,
-                        branded = gameCampaign.brandedCampaign
+                        branded = gameCampaign.brandedCampaign,
+                        loading = false,
+                        error = false
                     )
                 }
             }
         } else {
-            _singleMsgEvent.emit(R.string.error_operation_failed)
+            _instantGameCampaign.update { it.copy(loading = false, error = true) }
         }
     }
 
     fun updateReceiptNumber(value: String) {
         viewModelScope.launch(backgroundDispatcher) {
             _instantGameUiState.update {
-                it.copy(receiptInfos = Pair(value, value.length == RECEIPT_LENGTH))
+                it.copy(
+                    receiptInfos = InstantGameInputInfos(
+                        value,
+                        if (value.length == RECEIPT_LENGTH) InstantGameInputError.NONE else InstantGameInputError.SIZE
+                    )
+                )
             }
         }
     }
 
     fun sendReceiptNumber() {
         viewModelScope.launch(backgroundDispatcher) {
+            _instantGameUiState.update { it.copy(playLoading = true) }
             val receipt = _instantGameUiState.value.receiptInfos
-            val sessionRes = useCase.getSessionFromReceipt(receipt.first)
+            val sessionRes = useCase.getSessionFromReceipt(receipt.receiptValue)
             if (sessionRes.isSuccess) {
                 sessionRes.getOrNull()?.let { playSession(it.sessionId.toString()) }
             } else {
-                _singleMsgEvent.emit(R.string.error_operation_failed)
+                _instantGameUiState.update {
+                    it.copy(
+                        receiptInfos = it.receiptInfos.copy(inputError = InstantGameInputError.API),
+                        playLoading = false
+                    )
+                }
             }
         }
     }
@@ -138,6 +155,7 @@ class InstantGameViewModel(
     private fun fetchSessionsFromCard() {
         viewModelScope.launch(backgroundDispatcher) {
             if (instantGameUiState.value.hasCard) {
+                updateStateWithLoading()
                 val sessionRes = useCase.getSessionFromCard()
                 if (sessionRes.isSuccess) {
                     sessionRes.getOrNull()?.let { gameSessions ->
@@ -145,7 +163,7 @@ class InstantGameViewModel(
                         updateSessions(gameSessions)
                     }
                 } else {
-                    _singleMsgEvent.emit(R.string.error_operation_failed)
+                    updateStateWithError()
                 }
             }
         }
@@ -153,12 +171,14 @@ class InstantGameViewModel(
 
     fun playSession(sessionId: String) {
         viewModelScope.launch(backgroundDispatcher) {
+            _instantGameUiState.update { it.copy(playLoading = true) }
             val playRes = useCase.playFromReceipt(sessionId)
             if (playRes.isSuccess) {
                 playRes.getOrNull()?.let {
                     _instantGameUiState.update {
                         it.copy(
-                            receiptInfos = Pair("", false)
+                            receiptInfos = InstantGameInputInfos(),
+                            playLoading = false
                         )
                     }
                     currentSession = it
@@ -172,7 +192,6 @@ class InstantGameViewModel(
 
     fun displayReward() {
         viewModelScope.launch(backgroundDispatcher) {
-            burnCurrentSession()
             currentSession?.let { result ->
                 _instantGameUiState.update {
                     tagManager.tagContext.updateGameResultStatus(
@@ -194,6 +213,7 @@ class InstantGameViewModel(
                         backHandlerEnabled = true
                     )
                 }
+                fetchSessionsFromCard()
             }
         }
     }
@@ -214,17 +234,21 @@ class InstantGameViewModel(
         viewModelScope.launch(backgroundDispatcher) {
             when (val choice = getSelectedChoice()) {
                 is UiLoyaltyChoiceState.AttachCardOption -> {
+                    _instantGameUiState.update { it.copy(cardCreationValid = false) }
                     loyaltyUseCase.attachLoyaltyCard(
                         cardNumber = choice.cardNumber ?: "",
                         loyaltyTosData = tos?.let { listOf(it) } ?: emptyList()
                     ).onSuccess { cardCreated() }.onFailure {
+                        _instantGameUiState.update { it.copy(cardCreationValid = true) }
                         _singleMsgEvent.emit(R.string.error_operation_failed)
                     }
                 }
 
                 is UiLoyaltyChoiceState.CardCreationOption -> {
+                    _instantGameUiState.update { it.copy(cardCreationValid = false) }
                     loyaltyUseCase.createLoyaltyCard(tos?.let { listOf(it) } ?: emptyList())
                         .onSuccess { cardCreated() }.onFailure {
+                            _instantGameUiState.update { it.copy(cardCreationValid = true) }
                             _singleMsgEvent.emit(R.string.error_operation_failed)
                         }
                 }
@@ -252,11 +276,11 @@ class InstantGameViewModel(
     }
 
     fun getGamesRules() = viewModelScope.launch(backgroundDispatcher) {
-        advantagesUseCase.getGamesRulesUrl().getOrNull()?.let { _urlRedirection.emit(it) }
+        advantagesUseCase.getGamesRulesUrl().getOrNull()?.let { _customTabs.emit(it) }
     }
 
     fun getGamesHowToPlay() = viewModelScope.launch(backgroundDispatcher) {
-        advantagesUseCase.getGamesHowToPlayUrl().getOrNull()?.let { _urlRedirection.emit(it) }
+        advantagesUseCase.getGamesHowToPlayUrl().getOrNull()?.let { _customTabs.emit(it) }
     }
 }
 

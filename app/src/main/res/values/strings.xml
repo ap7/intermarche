@@ -1855,6 +1855,10 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="games_instant_how_to_play">Comment jouer ?</string>
     <string name="games_instant_how_to_play_rules">Règlement du jeu</string>
 
+    <string name="games_instant_error_title">Trop de monde sur le terrain de jeu !</string>
+    <string name="games_instant_error_desc">En raison d\'une affluence exceptionnelle, le jeu est temporairement indisponible. Tout devrait rapidement rentrer dans l\'ordre.</string>
+    <string name="games_instant_error_input">Ce code barre a déjà été utilisé ou n\'est pas valide</string>
+
     <plurals name="games_instant_card_title">
         <item quantity="one">chance de gagner</item>
         <item quantity="other">chances de gagner</item>

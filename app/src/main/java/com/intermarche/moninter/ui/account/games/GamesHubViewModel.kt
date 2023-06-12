@@ -8,6 +8,7 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_WINNING_CHAL
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
 import com.intermarche.moninter.domain.account.LoyaltyStatus
+import com.intermarche.moninter.domain.games.GamesUseCase
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -21,6 +22,7 @@ import kotlinx.coroutines.rx2.await
 
 class GamesHubViewModel(
     val useCase: AccountAdvantagesUseCase,
+    val gamesUseCase: GamesUseCase,
     val tagManager: TagManager,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
@@ -61,7 +63,7 @@ class GamesHubViewModel(
                 GameHubEntryUiState(GameHubEntry.CHALLENGES, challengesLoading),
                 GameHubEntryUiState(GameHubEntry.BIG_GAMES)
             )
-            if (FeatureFlippingConfig.isGameInstantEnabled()) {
+            if (FeatureFlippingConfig.isGameInstantEnabled() && gamesUseCase.getCampaign().isSuccess) {
                 listGames.add(0, GameHubEntryUiState(GameHubEntry.INSTANT))
             }
             _hubUiState.update {
@@ -84,9 +86,13 @@ class GamesHubViewModel(
     }
 }
 
-class GamesHubViewModelFactory(val useCase: AccountAdvantagesUseCase, val tagManager: TagManager) :
+class GamesHubViewModelFactory(
+    val useCase: AccountAdvantagesUseCase,
+    val gamesUseCase: GamesUseCase,
+    val tagManager: TagManager
+) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return GamesHubViewModel(useCase, tagManager) as T
+        return GamesHubViewModel(useCase, gamesUseCase, tagManager) as T
     }
 }

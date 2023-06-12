@@ -48,40 +48,36 @@ import com.intermarche.moninter.ui.gamesDesignSystem.GameTextTitle2
 @Composable
 fun InstantGameCompose(
     campaignState: InstantGameThemeUiState,
-    uiState: InstantGameUiState,
-    cardUiState: UiLoyaltyState,
-    instantGameCardState: InstantGameCardState,
+    gameState: InstantGameUiState,
+    loyaltyCardState: UiLoyaltyState,
+    cardSessionsState: InstantGameCardState,
     listener: (InstantGameAction) -> Unit,
     event: (LoyaltySingleEvent) -> Unit
 ) {
-    InstantGameContainer(campaignState, uiState, listener) {
-        when (uiState.type) {
+    InstantGameContainer(campaignState, gameState, listener) {
+        when (gameState.type) {
             InstantGameType.CARD -> {
                 InstantGameRewardContainer(campaignState, listener) {
-                    if (instantGameCardState.gameSessions.isEmpty()) {
-                        InstantGameCardEmpty(campaignState, listener)
-                    } else {
-                        InstantGameCard(campaignState, instantGameCardState, listener)
-                    }
+                    InstantGameCardSessions(campaignState, gameState, cardSessionsState, listener)
                 }
             }
 
             InstantGameType.INPUT -> {
                 InstantGameRewardContainer(campaignState, listener) {
-                    InstantGameNoCard(campaignState, uiState, listener)
+                    InstantGameNoCard(campaignState, gameState, listener)
                 }
             }
 
             InstantGameType.REWARD -> {
                 InstantGameRewardResultContainer(
                     campaignState,
-                    uiState,
-                    instantGameCardState,
-                    cardUiState,
+                    gameState,
+                    cardSessionsState,
+                    loyaltyCardState,
                     listener,
                     event
                 ) {
-                    if (uiState.winnerStatus) InstantGameRewardWin() else InstantGameRewardLose()
+                    if (gameState.winnerStatus) InstantGameRewardWin() else InstantGameRewardLose()
                 }
             }
 
@@ -89,7 +85,7 @@ fun InstantGameCompose(
                 InstantGameCardCreated(listener)
             }
         }
-        BackHandler(enabled = uiState.backHandlerEnabled) {
+        BackHandler(enabled = gameState.backHandlerEnabled) {
             listener.invoke(InstantGameAction.ResetStep)
         }
     }
@@ -168,7 +164,11 @@ fun InstantGameCardCreation(
 fun InstantGameCardCreated(
     listener: (InstantGameAction) -> Unit
 ) {
-    Box(modifier = Modifier.fillMaxSize().padding(bottom = 24.dp)) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(bottom = 24.dp)
+    ) {
         Column(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -227,7 +227,7 @@ fun InstantGameNoCard(
             )
             Box(modifier = Modifier.fillMaxWidth()) {
                 ItmOutlinedTextField(
-                    value = uiState.receiptInfos.first,
+                    value = uiState.receiptInfos.receiptValue,
                     onValueChange = {
                         listener.invoke(InstantGameAction.ReceiptNumberUpdate(it))
                     },
@@ -236,6 +236,8 @@ fun InstantGameNoCard(
                     keyboardType = KeyboardType.Number,
                     imeAction = ImeAction.Done,
                     maxChars = RECEIPT_LENGTH,
+                    isError = uiState.receiptInfos.hasInputErrorMessage(),
+                    errorMessageRes = R.string.games_instant_error_input,
                     trailingIcon = {
                         Icon(
                             painterResource(R.drawable.ic_search_barcode_scan),
@@ -250,10 +252,11 @@ fun InstantGameNoCard(
             }
             InstantGameButtonPlay(
                 campaignState,
-                uiState.receiptInfos.second,
+                !uiState.receiptInfos.hasError(),
+                uiState.playLoading,
                 modifier = Modifier.fillMaxWidth(),
             ) {
-                if (uiState.receiptInfos.second) listener.invoke(InstantGameAction.ValidateReceipt())
+                listener.invoke(InstantGameAction.ValidateReceipt())
             }
         }
     }
@@ -301,6 +304,30 @@ private fun InstantGameCardCreatedComposePreview() {
     MonInterTheme {
         InstantGameCompose(
             InstantGameThemeUiState(),
+            InstantGameUiState(type = InstantGameType.CARD_CREATED),
+            UiLoyaltyState(), InstantGameCardState(), {}, {}
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun InstantGameErrorCampaignPreview() {
+    MonInterTheme {
+        InstantGameCompose(
+            InstantGameThemeUiState(error = true),
+            InstantGameUiState(type = InstantGameType.CARD_CREATED),
+            UiLoyaltyState(), InstantGameCardState(), {}, {}
+        )
+    }
+}
+
+@Preview
+@Composable
+private fun InstantGameLoadingCampaignPreview() {
+    MonInterTheme {
+        InstantGameCompose(
+            InstantGameThemeUiState(loading = true),
             InstantGameUiState(type = InstantGameType.CARD_CREATED),
             UiLoyaltyState(), InstantGameCardState(), {}, {}
         )

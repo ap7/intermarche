@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.store.details
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -30,12 +31,15 @@ import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
+import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButton
 import com.intermarche.moninter.ui.designsystem.atoms.SegmentedButtonConfig
 import com.intermarche.moninter.ui.designsystem.atoms.SegmentedButtons
 import com.intermarche.moninter.ui.designsystem.atoms.TagLightenError
 import com.intermarche.moninter.ui.designsystem.atoms.TagLightenPositive
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.SubtitleB
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle1
 import com.intermarche.moninter.ui.designsystem.molecules.store.StoreNameCompose
@@ -117,12 +121,17 @@ fun StoreInfoCompose(
         )
         Spacer(modifier = Modifier.height(32.dp))
         storeDetailUiState.storeOpenTillMessageUi?.let {
-            StoreOpeningStateCompose(state = it, Modifier.align(CenterHorizontally))
+            StoreOpeningStateCompose(
+                state = it,
+                action = { onAction(it) },
+                Modifier.align(CenterHorizontally)
+            )
             if (storeDetailUiState.hasGasStation == true) {
                 Spacer(modifier = Modifier.height(24.dp))
                 GasStationOpeningStateCompose(
                     state = it,
                     isStation24 = storeDetailUiState.isGasStation24 ?: false,
+                    onAction = { onAction(it) },
                     modifier = Modifier.align(CenterHorizontally)
                 )
             }
@@ -134,7 +143,8 @@ fun StoreInfoCompose(
                 onClick = {
                     onAction(StoreDetailActions.ChangeStore)
                 },
-                modifier = Modifier.align(CenterHorizontally)
+                modifier = Modifier
+                    .align(CenterHorizontally)
                     .fillMaxWidth()
             )
         } else {
@@ -143,7 +153,8 @@ fun StoreInfoCompose(
                 onClick = {
                     onAction(StoreDetailActions.GoToShop)
                 },
-                modifier = Modifier.align(CenterHorizontally)
+                modifier = Modifier
+                    .align(CenterHorizontally)
                     .fillMaxWidth()
             )
         }
@@ -170,13 +181,16 @@ fun StoreDeliveryTypes(store: Store) {
 }
 
 @Composable
-fun StoreOpeningStateCompose(state: StoreOpenTillMessageUi, modifier: Modifier = Modifier) {
+fun StoreOpeningStateCompose(
+    state: StoreOpenTillMessageUi,
+    action: (StoreDetailActions) -> Unit,
+    modifier: Modifier = Modifier
+) {
     ItmCard(
         modifier = modifier
             .fillMaxWidth(),
         withElevation = true,
-        onClick = {
-        }
+        onClick = { action(StoreDetailActions.ChangeOpeningDatesSheetState(true)) }
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             TextTitle1(labelRes = R.string.store_detail_timeslot_title)
@@ -202,26 +216,36 @@ fun StoreOpeningStateCompose(state: StoreOpenTillMessageUi, modifier: Modifier =
 fun GasStationOpeningStateCompose(
     state: StoreOpenTillMessageUi,
     isStation24: Boolean = false,
+    onAction: (StoreDetailActions) -> Unit,
     modifier: Modifier = Modifier
 ) {
     ItmCard(
         modifier = modifier.fillMaxWidth(),
         withElevation = true,
-        onClick = {
-        }
+        onClick = { onAction(StoreDetailActions.ChangeGasStationSheetState(true)) }
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
             TextTitle1(labelRes = R.string.store_detail_gas_station_timeslot_title)
             Spacer(modifier = Modifier.height(8.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                when (state.state) {
-                    StoreOpenTillMessageUi.StoreState.ClOSED -> TagLightenError(
-                        text = stringResource(id = R.string.store_locator_list_item_store_closed)
-                    )
-
-                    StoreOpenTillMessageUi.StoreState.OPEN -> TagLightenPositive(
+                if (isStation24) {
+                    TagLightenPositive(
                         text = stringResource(id = R.string.store_locator_list_item_store_opened)
                     )
+                } else {
+                    when (state.state) {
+                        StoreOpenTillMessageUi.StoreState.ClOSED -> TagLightenError(
+                            text = stringResource(
+                                id = R.string.store_locator_list_item_store_closed
+                            )
+                        )
+
+                        StoreOpenTillMessageUi.StoreState.OPEN -> TagLightenPositive(
+                            text = stringResource(
+                                id = R.string.store_locator_list_item_store_opened
+                            )
+                        )
+                    }
                 }
                 Spacer(modifier = Modifier.width(8.dp))
                 TextContentMR(
@@ -231,6 +255,67 @@ fun GasStationOpeningStateCompose(
                         state.hourMessage
                     }
                 )
+            }
+        }
+    }
+}
+
+@Composable
+fun StoreOpeningDaysCompose(
+    storeDetailUiState: StoreDetailUiState,
+    onAction: (StoreDetailActions) -> Unit
+) {
+    Column(
+        Modifier
+            .background(ItmColors.white)
+            .fillMaxSize()
+            .padding(vertical = 16.dp, horizontal = 24.dp)
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            TextTitle1(
+                labelRes = R.string.opening_days_sheet_title
+            )
+            ItmTextButton(
+                labelRes = R.string.close_dialog,
+                onClick = {
+                    onAction(StoreDetailActions.ChangeOpeningDatesSheetState(false))
+                }
+            )
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+        storeDetailUiState.storeOpeningDatesSheetUi?.openingDaysUi?.forEach {
+            Row(Modifier.fillMaxWidth()) {
+                if (it.isBold) {
+                    TextContentMB(labelString = it.day, modifier = Modifier.width(72.dp))
+                    Spacer(modifier = Modifier.width(24.dp))
+                    TextContentMB(labelString = it.time)
+                } else {
+                    TextContentMR(labelString = it.day, modifier = Modifier.width(72.dp))
+                    Spacer(modifier = Modifier.width(24.dp))
+                    TextContentMR(labelString = it.time)
+                }
+            }
+        }
+        storeDetailUiState.storeOpeningDatesSheetUi?.exceptionalOpenings?.let {
+            if (it.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(24.dp))
+                SubtitleB(labelRes = R.string.exceptional_opening_days_sheet_title)
+                it.forEach { text ->
+                    TextContentMR(labelString = text)
+                }
+            }
+        }
+        storeDetailUiState.storeOpeningDatesSheetUi?.exceptionalClosures?.let {
+            if (it.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(24.dp))
+                SubtitleB(labelRes = R.string.exceptional_closure_days_sheet_title)
+                it.forEach { text ->
+                    TextContentMR(labelString = text)
+                }
             }
         }
     }

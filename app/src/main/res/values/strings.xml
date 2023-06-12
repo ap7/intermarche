@@ -1461,6 +1461,9 @@
     <string name="store_detail_timeslot_title">Horaires</string>
     <string name="store_detail_gas_station_timeslot_title">Station-service</string>
     <string name="store_detail_gas_station_24_7">24/7</string>
+    <string name="opening_days_sheet_title">Horaires du magasin</string>
+    <string name="exceptional_opening_days_sheet_title">Ouvertures exceptionnelles :</string>
+    <string name="exceptional_closure_days_sheet_title">Fermetures exceptionnelles :</string>
 
     <string name="store_locator_cell_choose_label">Choisir</string>
     <string name="store_locator_cell_chosen_label">Mon magasin</string>

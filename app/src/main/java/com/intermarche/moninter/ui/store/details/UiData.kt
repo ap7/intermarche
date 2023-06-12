@@ -16,7 +16,8 @@ data class StoreDetailUiState(
     val isGasStation24: Boolean? = false,
     val isLoading: Boolean = false,
     val canChangeStore: Boolean? = null,
-    val hasGasStation: Boolean? = false
+    val hasGasStation: Boolean? = false,
+    val storeOpeningDatesSheetUi: StoreOpeningDatesSheetUi? = null
 )
 
 @Keep
@@ -25,6 +26,20 @@ sealed class StoreDetailUiEvent {
     object ChangeStoreSuccess : StoreDetailUiEvent()
     data class ChangeStoreFailure(val throwable: Throwable) : StoreDetailUiEvent()
 }
+
+@Keep
+data class StoreOpeningDatesSheetUi(
+    val openingDaysUi: List<OpeningDayUi>,
+    val exceptionalOpenings: List<String>,
+    val exceptionalClosures: List<String>
+)
+
+@Keep
+data class OpeningDayUi(
+    val day: String,
+    val time: String,
+    val isBold: Boolean = false
+)
 
 @Immutable
 @Keep
@@ -64,4 +79,6 @@ sealed class StoreDetailActions {
     object GoToItinerary : StoreDetailActions()
     object CallStore : StoreDetailActions()
     object OnBackPressed : StoreDetailActions()
+    data class ChangeOpeningDatesSheetState(val isExpanded: Boolean) : StoreDetailActions()
+    data class ChangeGasStationSheetState(val isExpanded: Boolean) : StoreDetailActions()
 }

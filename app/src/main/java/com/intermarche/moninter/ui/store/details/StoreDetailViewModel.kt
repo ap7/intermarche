@@ -23,6 +23,7 @@ import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.utils.runSuspendCatching
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -59,6 +60,15 @@ class StoreDetailViewModel(
 
     private val _event = MutableSharedFlow<StoreDetailUiEvent>()
     val event: SharedFlow<StoreDetailUiEvent> = _event
+
+    private val _bottomSheetState = MutableSharedFlow<Boolean>(
+        replay = 1,
+        extraBufferCapacity = 1,
+        onBufferOverflow = BufferOverflow.DROP_OLDEST
+    ).apply {
+        tryEmit(false)
+    }
+    val bottomSheetState: SharedFlow<Boolean> = _bottomSheetState
 
     init {
         viewModelScope.launch(backgroundDispatcher) {
@@ -97,6 +107,12 @@ class StoreDetailViewModel(
                 _state.update { it.copy(isLoading = false) }
                 _event.emit(StoreDetailUiEvent.ChangeStoreFailure(it))
             }
+        }
+    }
+
+    fun changeOpeningDaysBottomSheetState(isExpanded: Boolean) {
+        viewModelScope.launch {
+            _bottomSheetState.emit(isExpanded)
         }
     }
 }

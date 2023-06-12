@@ -19,6 +19,7 @@ import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.system.createDialerIntent
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.product.families.endcaps.RoundModalBottomSheetCompose
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.SaveStoreITMCartNotEmptyException
@@ -47,41 +48,80 @@ class StoreDetailActivity :
                 val state = viewModel.state.collectAsStateWithLifecycle().value
                 MonInterTheme {
                     StoreDetailScreenCompose(storeDetailUiState = state, onAction = {
-                        when (it) {
-                            StoreDetailActions.CallStore -> {
-                                viewModel.store.contact?.tel?.let { phoneNumber ->
-                                    startActivity(createDialerIntent(phoneNumber))
-                                }
-                            }
-
-                            StoreDetailActions.ChangeStore -> {
-                                tagManager.tagEvent(
-                                    getString(R.string.interaction_store_locator_detail_choose),
-                                    "${viewModel.store.id}::${viewModel.store.fullStoreName}"
-                                )
-                                viewModel.changeStore(false)
-                            }
-
-                            StoreDetailActions.GoToItinerary -> {
-                                viewModel.getLastKnownLocation()
-                            }
-
-                            StoreDetailActions.GoToShop -> {
-                                goTo(
-                                    ProductUniversesActivity.createIntent(this@StoreDetailActivity)
-                                )
-                            }
-
-                            StoreDetailActions.OnBackPressed -> {
-                                setResult(RESULT_CANCELED)
-                                finish()
-                            }
-                        }
+                        manageAction(it)
                     })
                 }
             }
         }
         collectEvents()
+        initBottomSheet()
+    }
+
+    private fun manageAction(action: StoreDetailActions) {
+        when (action) {
+            StoreDetailActions.CallStore -> {
+                viewModel.store.contact?.tel?.let { phoneNumber ->
+                    startActivity(createDialerIntent(phoneNumber))
+                }
+            }
+
+            StoreDetailActions.ChangeStore -> {
+                tagManager.tagEvent(
+                    getString(R.string.interaction_store_locator_detail_choose),
+                    "${viewModel.store.id}::${viewModel.store.fullStoreName}"
+                )
+                viewModel.changeStore(false)
+            }
+
+            StoreDetailActions.GoToItinerary -> {
+                viewModel.getLastKnownLocation()
+            }
+
+            StoreDetailActions.GoToShop -> {
+                goTo(
+                    ProductUniversesActivity.createIntent(this@StoreDetailActivity)
+                )
+            }
+
+            StoreDetailActions.OnBackPressed -> {
+                setResult(RESULT_CANCELED)
+                finish()
+            }
+
+            is StoreDetailActions.ChangeOpeningDatesSheetState -> {
+                viewModel.changeOpeningDaysBottomSheetState(
+                    isExpanded = action.isExpanded
+                )
+            }
+
+            is StoreDetailActions.ChangeGasStationSheetState -> {
+            }
+        }
+    }
+
+    private fun initBottomSheet() {
+        layoutInflater.inflate(
+            R.layout.compose_view_container,
+            findViewById(R.id.generic_compose_view_container),
+            true
+        )
+        findViewById<ComposeView>(R.id.compose_view_container).setContent {
+            MonInterTheme {
+                val state = viewModel.state.collectAsStateWithLifecycle()
+                RoundModalBottomSheetCompose(
+                    sheetOpeningState = viewModel.bottomSheetState
+                ) {
+                    state.value.storeOpenTillMessageUi?.let {
+                        StoreOpeningDaysCompose(
+                            state.value,
+                            onAction = { action ->
+                                manageAction(action)
+                            }
+                        )
+                    }
+                }
+            }
+        }
     }
 
     private fun collectEvents() {

@@ -54,7 +54,7 @@ data class Store(
             "${postCode ?: ""}  ${townLabel ?: ""}"
 
         fun toMultilineFormat() = "$address" +
-            additionalAddress?.trim().nullIfEmpty()?.let { "\n$it" } +
+            (additionalAddress?.trim().nullIfEmpty()?.let { "\n$it" } ?: "") +
             "\n${postCode ?: ""}  ${townLabel ?: ""}"
 
         fun asOneLine() =

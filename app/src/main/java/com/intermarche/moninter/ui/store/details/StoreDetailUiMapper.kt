@@ -2,10 +2,17 @@ package com.intermarche.moninter.ui.store.details
 
 import android.content.Context
 import com.intermarche.moninter.core.computeOpenTillMessage
+import com.intermarche.moninter.core.getExceptionalClosings
+import com.intermarche.moninter.core.getExceptionalOpenings
+import com.intermarche.moninter.core.getLabel
+import com.intermarche.moninter.core.getLabelFrom
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.containsGasStationServices
 import com.intermarche.moninter.domain.store.hasGasStation24
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.utils.getLabel
+import com.intermarche.moninter.utils.now
+import com.intermarche.moninter.utils.uiFormat
 
 interface StoreDetailUiMapper {
     fun map(store: Store): StoreDetailUiState
@@ -17,6 +24,38 @@ class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMappe
         isGasStation24 = store.hasGasStation24(),
         storeOpenTillMessageUi = store.computeOpenTillMessage(context),
         hasGasStation = FeatureFlippingConfig.isGasStationStoreEnabled() &&
-            store.containsGasStationServices()
+            store.containsGasStationServices(),
+        storeOpeningDatesSheetUi = StoreOpeningDatesSheetUi(
+            openingDaysUi = store.openingDays.map {
+                OpeningDayUi(
+                    it.dayOfWeek.getLabel(),
+                    it.slots
+                        .sortedBy { it.from }
+                        .joinToString(
+                            separator = ", ",
+                            transform = { "${it.from.uiFormat()} - ${it.to.uiFormat()}" }
+                        ),
+                    it.dayOfWeek == now().dayOfWeek
+                )
+            },
+            store.getExceptionalOpenings()?.mapNotNull {
+                it.date?.let {
+                    if (it.from == it.to) {
+                        it.getLabelFrom(true, true)
+                    } else {
+                        it.getLabel()
+                    }
+                }
+            } ?: emptyList(),
+            store.getExceptionalClosings()?.mapNotNull {
+                it.date?.let {
+                    if (it.from == it.to) {
+                        it.getLabelFrom(true, true)
+                    } else {
+                        it.getLabel()
+                    }
+                }
+            } ?: emptyList()
+        )
     )
 }

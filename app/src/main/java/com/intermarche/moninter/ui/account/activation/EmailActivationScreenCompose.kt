@@ -72,7 +72,7 @@ fun ConfirmationTemplateCompose(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = CenterHorizontally
         ) {
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(88.dp))
             TextDisplay(
                 labelString = template.title,
                 textAlign = TextAlign.Center

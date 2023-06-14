@@ -155,6 +155,7 @@
                     android:id="@+id/full_form_textinput_locality"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    fieldValidator="@{model.form.subLocalityValidator}"
                     android:layout_marginTop="@dimen/value_32dp">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -174,6 +175,7 @@
                     android:id="@+id/full_form_textinput_building"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    fieldValidator="@{model.form.buildingValidator}"
                     android:layout_marginTop="@dimen/value_32dp">
 
                     <com.google.android.material.textfield.TextInputEditText

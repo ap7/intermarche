@@ -110,9 +110,11 @@ class FullFormModel(
 
     @get:Bindable
     var sublocality: String? by bindable(null, BR.sublocality)
+    val subLocalityValidator = Field.SublocalityField
 
     @get:Bindable
     var building: String? by bindable(null, BR.building)
+    val buildingValidator = Field.BuildingField
 
     @get:Bindable
     var postCode: String? by bindable(null, BR.postCode)

@@ -13,7 +13,6 @@ import com.intermarche.moninter.data.util.AppVariantConfig
 import com.intermarche.moninter.data.util.isPTFlavor
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
-import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.CHECK
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.StickersBalance
 import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
 import com.intermarche.moninter.utils.DateFormatter
@@ -59,40 +58,23 @@ internal fun LocalDate.toJson(legacy: Boolean): String =
 private val BIRTH_DATE_FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 private val BIRTH_DATE_FORMATTER_LEGACY = DateTimeFormatter.ofPattern("yyyy-MM-dd")
 
-internal fun LoyaltyResponse.toLoyaltyState(isPTFlavor: Boolean = isPTFlavor()): LoyaltyState =
-    when (this) {
-        is LoyaltyResponseExtendedJson -> LoyaltyState(
-            infos = LoyaltyState.Infos(
-                loyaltyNumber = loyaltyNumber,
-                visitsInProgress = visitsInProgress,
-                minVisitsForBonus = 4, // Don't trust the service !
-                balance = if (isPTFlavor) totalBalancePT ?: balance else balance,
-                storeId = storeId,
-                dateTime = ZonedDateTime.parse(dateTime, DateTimeFormatter.ISO_OFFSET_DATE_TIME),
-                bonusSentence = bonusSentence,
-                balanceReset = getBalanceReset(),
-                operational = cardStatus == STATUS_CARD_OPERATIONAL,
-                stickersBalances = operationsBalances?.map { it.toDomain() } ?: emptyList(),
-                balanceList = if (isPTFlavor) this.getListBalance() else emptyList()
-            ),
-            status = LoyaltyState.Status.OK
-        )
-        is LoyaltyResponseMinimumJson -> LoyaltyState(
-            infos = LoyaltyState.Infos(
-                loyaltyNumber = loyaltyNumber,
-                storeId = storeId,
-                operational = cardStatus == STATUS_CARD_OPERATIONAL,
-                balance = 0,
-                dateTime = ZonedDateTime.now(),
-                balanceReset = null,
-                minVisitsForBonus = 4,
-                visitsInProgress = 0,
-                bonusSentence = null,
-                stickersBalances = emptyList()
-            ),
-            status = CHECK
-        )
-    }
+internal fun LoyaltyResponseExtendedJson.toLoyaltyState(isPTFlavor: Boolean = isPTFlavor()): LoyaltyState =
+    LoyaltyState(
+        infos = LoyaltyState.Infos(
+            loyaltyNumber = loyaltyNumber,
+            visitsInProgress = visitsInProgress,
+            minVisitsForBonus = 4, // Don't trust the service !
+            balance = if (isPTFlavor) totalBalancePT ?: balance else balance,
+            storeId = storeId,
+            dateTime = ZonedDateTime.parse(dateTime, DateTimeFormatter.ISO_OFFSET_DATE_TIME),
+            bonusSentence = bonusSentence,
+            balanceReset = getBalanceReset(),
+            operational = cardStatus == STATUS_CARD_OPERATIONAL,
+            stickersBalances = operationsBalances?.map { it.toDomain() } ?: emptyList(),
+            balanceList = if (isPTFlavor) this.getListBalance() else emptyList()
+        ),
+        status = LoyaltyState.Status.OK
+    )
 
 internal fun LoyaltyResponseExtendedJson.getListBalance(): List<LoyaltyState.LoyaltyBalance> {
     val mutableList: MutableList<LoyaltyState.LoyaltyBalance> = mutableListOf()

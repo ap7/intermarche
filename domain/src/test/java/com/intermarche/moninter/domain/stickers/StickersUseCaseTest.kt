@@ -214,7 +214,7 @@ class StickersUseCaseTest {
         // Given
         val operations = listOf(Data.stickersOperation.copy(code = "OP1"))
         given(stickersOperationsRepository.getOperations()).willReturn(Single.just(operations))
-        given(loyaltyRepository.getLoyaltyInfos(any(), any(), eq(false), any(), any()))
+        given(loyaltyRepository.getLoyaltyInfos(any(), any(), eq(false), any()))
             .willReturn(
                 Single.just(
                     Data.loyaltyState.copy(
@@ -248,7 +248,7 @@ class StickersUseCaseTest {
         // Given
         val operations = listOf(Data.stickersOperation.copy(code = "OP1"))
         given(stickersOperationsRepository.getOperations()).willReturn(Single.just(operations))
-        given(loyaltyRepository.getLoyaltyInfos(any(), any(), eq(true), any(), any()))
+        given(loyaltyRepository.getLoyaltyInfos(any(), any(), eq(true), any()))
             .willReturn(
                 Single.just(
                     Data.loyaltyState.copy(

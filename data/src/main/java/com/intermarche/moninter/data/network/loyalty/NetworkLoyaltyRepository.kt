@@ -38,7 +38,6 @@ class NetworkLoyaltyRepository(
         loyaltyIdentifiers: LoyaltyIdentifiers,
         dateTime: ZonedDateTime,
         forceLoad: Boolean,
-        verifyCardStatus: Boolean,
         withCacheFallBack: Boolean
     ): Single<LoyaltyState> {
         val cacheKey = buildCacheKey(
@@ -46,7 +45,7 @@ class NetworkLoyaltyRepository(
             loyaltyIdentifiers.lastName,
             cardNumber = loyaltyIdentifiers.cardNumber
         )
-        if (!forceLoad && !verifyCardStatus) {
+        if (!forceLoad) {
             cache.get(cacheKey)?.let {
                 return Single.just(it)
             }
@@ -57,15 +56,12 @@ class NetworkLoyaltyRepository(
                 loyaltyIdentifiers.cardNumber,
                 loyaltyIdentifiers.firstName,
                 loyaltyIdentifiers.lastName,
-                loyaltyIdentifiers.birthDate, dateTime
+                loyaltyIdentifiers.birthDate,
+                dateTime
             )
         }
             .flatMap { request ->
-                if (verifyCardStatus) {
-                    loyaltyApi.checkCardStatus(LOYALTY_INFO_ENDPOINT_MAINSTREAM, request)
-                } else {
-                    loyaltyApi.getLoyaltyInfos(LOYALTY_INFO_ENDPOINT_MAINSTREAM, request)
-                }
+                loyaltyApi.getLoyaltyInfos(LOYALTY_INFO_ENDPOINT_MAINSTREAM, request)
             }
             .map { response ->
                 handleLoyaltyStateResponse(response)
@@ -94,7 +90,8 @@ class NetworkLoyaltyRepository(
         }
     }
 
-    private fun handleLoyaltyStateResponse(response: Response<out LoyaltyResponse>): LoyaltyState {
+    @Suppress("ThrowsCount")
+    private fun handleLoyaltyStateResponse(response: Response<LoyaltyResponseExtendedJson>): LoyaltyState {
         return when {
             response.isSuccessful -> {
                 response.body()?.toLoyaltyState()

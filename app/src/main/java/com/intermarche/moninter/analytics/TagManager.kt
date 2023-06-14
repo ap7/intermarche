@@ -2193,6 +2193,12 @@ class TagManager(
         tagEvent(INTERACTION_PROMOTION_PRODUCT_BOTTOM_SHEET)
     }
 
+    fun tagInteractionLoyaltyBloc(type: ConsumerLoyaltyCardType) {
+        tagEvent(
+            INTERACTION_LOYALTY_BLOC,
+            type.value,
+        )
+    }
     companion object PDMData {
         const val PDM_FILE_NAME = "tag.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
@@ -2441,6 +2447,9 @@ class TagManager(
         const val BLOC_PROMO =
             "bloc_home_promo_produits_habituels"
 
+        private const val INTERACTION_LOYALTY_BLOC = "interaction_loyalty_card_bloc_home"
+        const val BLOC_LOYALTY = "loyalty_card_bloc_home"
+
         const val HOME_PROMOTION_LIST_SCREEN = "bottom_sheet_produits_habituels"
     }
 
@@ -2469,6 +2478,11 @@ class TagManager(
         WITH_PROMOTION_PRODUCT("promo_en_cours"),
         WITHOUT_PROMOTION_PRODUCT("sans_promo"),
         NEUTRAL_PROMOTION_PRODUCT("promo_en_cours_neutre")
+    }
+
+    enum class ConsumerLoyaltyCardType(val value: String) {
+        WITH_LOYALTY_CARD("encarte"),
+        WITHOUT_LOYALTY_CARD("non_encarte")
     }
 
     @Suppress("ClassNaming")

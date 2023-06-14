@@ -4,9 +4,6 @@ import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 
 @Keep
-sealed class LoyaltyResponse
-
-@Keep
 data class LoyaltyResponseExtendedJson(
     @SerializedName(value = "num", alternate = ["numFid"]) val loyaltyNumber: String,
     @SerializedName("nbVisitesEnCours") val visitsInProgress: Int,
@@ -40,7 +37,7 @@ data class LoyaltyResponseExtendedJson(
     @SerializedName("listeSoldeImm") val balanceAvailable: List<BalanceAvailable>? = null,
     @SerializedName("listeSoldeAtt") val pendingBalances: List<PendingBalances>? = null,
     @SerializedName("listeSoldeDiff") val deferredBalances: List<DeferredBalances>? = null
-) : LoyaltyResponse() {
+) {
 
     @Keep
     data class OperationBalance(
@@ -77,10 +74,3 @@ data class LoyaltyResponseExtendedJson(
         val STATUS_CARD_OPERATIONAL = "OPE"
     }
 }
-
-@Keep
-data class LoyaltyResponseMinimumJson(
-    @SerializedName(value = "num", alternate = ["numFid"]) val loyaltyNumber: String,
-    @SerializedName("statut") val cardStatus: String?,
-    @SerializedName("numPdv") val storeId: String
-) : LoyaltyResponse()

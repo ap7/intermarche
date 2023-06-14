@@ -15,6 +15,7 @@ data class HomeUiState(
     val orderInfo: UiLastOrder? = null,
     val loyaltyState: Triple<LoyaltyState?, VisitDiscountUIData?, LoyaltyPortugalUiState?>? = null,
     val headerState: HomeHeaderState = HomeHeaderState(),
+    val consumerPromotionBlocLoyaltyState: ConsumerPromotionBlocLoyaltyState = ConsumerPromotionBlocLoyaltyState(),
     val consumerPromotionProductUiDataState: ConsumerPromotionProductUiDataState? = null
 )
 
@@ -36,8 +37,20 @@ data class ConsumerPromotionProductUiDataState(
     val secondaryText: String,
     val blocType: PromotionType = PromotionType.WITHOUT_PROMOTION
 )
+
+data class ConsumerPromotionBlocLoyaltyState(
+    val blocLoyaltyHighLightText: String = "",
+    val blocLoyaltySecondaryText: String = "",
+    val loyaltyType: LoyaltyType = LoyaltyType.WITHOUT_LOYALTY_CARD
+)
+
+enum class LoyaltyType {
+    WITH_LOYALTY_CARD,
+    WITHOUT_LOYALTY_CARD
+}
+
 enum class PromotionType {
     PROMOTION_PRODUCT,
     NEUTRAL_PROMOTION_PRODUCT,
-    WITHOUT_PROMOTION,
+    WITHOUT_PROMOTION
 }

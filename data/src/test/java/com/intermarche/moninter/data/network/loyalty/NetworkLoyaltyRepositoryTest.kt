@@ -501,7 +501,7 @@ class NetworkLoyaltyRepositoryTest {
                 "Lastname",
                 LocalDate.of(2020, 1, 1)
             ),
-            forceLoad = true, verifyCardStatus = false
+            forceLoad = true
         ).test()
 
         // Then

@@ -15,8 +15,7 @@ class VerifyLoyaltyCardUseCase(
         return repository.getLoyaltyInfos(
             loyaltyIdentifiers,
             dateTime = now.zonedDateTime(),
-            forceLoad = true,
-            verifyCardStatus = true
+            forceLoad = true
         )
     }
 }

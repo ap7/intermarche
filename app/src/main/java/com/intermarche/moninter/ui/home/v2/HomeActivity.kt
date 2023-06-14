@@ -62,6 +62,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.home.HomeViewModel
+import com.intermarche.moninter.ui.home.LoyaltyType
 import com.intermarche.moninter.ui.home.PromotionType
 import com.intermarche.moninter.ui.home.v3.homepromotion.ConsumerPromotionProductBottomSheetContent
 import com.intermarche.moninter.ui.home.v3.homepromotion.HomePromotionSliderComposable
@@ -384,12 +385,29 @@ class HomeActivity :
                         }
                     }
                 },
+                onClickLoyaltyBenefitsBloc = { blocLoyaltyType ->
+                    when (blocLoyaltyType) {
+                        LoyaltyType.WITH_LOYALTY_CARD -> {
+                            goTo(AccountAdvantagesActivity.createIntent(this))
+                            tagManager.tagInteractionLoyaltyBloc(
+                                type = TagManager.ConsumerLoyaltyCardType.WITH_LOYALTY_CARD
+                            )
+                        }
+                        LoyaltyType.WITHOUT_LOYALTY_CARD -> {
+                            goTo(AccountActivity.createIntent(this))
+                            tagManager.tagInteractionLoyaltyBloc(
+                                type = TagManager.ConsumerLoyaltyCardType.WITHOUT_LOYALTY_CARD
+                            )
+                        }
+                    }
+                },
                 onReceiptClick = {
                     goTo(OrdersHistoryActivity.createIntent(this, redirection = RECEIPTS))
                     tagManager.tagEvent(INTERACTION_BLOC_HOME_RECEIPT)
                 }
             )
             tagManager.tagScreenView(TagManager.BLOC_PROMO)
+            viewModel.trackLoyaltyBloc()
         }
 
         bindings.luckyCartBanner.setContent {

@@ -8,7 +8,6 @@ interface LoyaltyRepository {
         loyaltyIdentifiers: LoyaltyIdentifiers,
         dateTime: ZonedDateTime = ZonedDateTime.now(),
         forceLoad: Boolean = false,
-        verifyCardStatus: Boolean = false,
         withCacheFallBack: Boolean = true
     ): Single<LoyaltyState>
 

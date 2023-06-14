@@ -2972,8 +2972,10 @@
     <string name="home_high_light_message_connected_user_whithout_product_number">T_Vos Promotions</string>
     <string name="home_secondary_message_connected_user">T_sur vos produits déja achetés</string>
     <string name="home_high_light_message_disconnected_user">T_Découvrir nos\npromotions</string>
-    <string name="home_secondary_message_disconnected_user">T_sur une larges sélection de produits</string>
+    <string name="home_secondary_message_disconnected_user">T_sur une large sélection de produits</string>
     <string name="home_bottom_sheet_title_button">T_Tous mes produits habituels</string>
+    <string name="home_high_light_message_connected_user_fid">T_Solde de fidélité</string>
+    <string name="home_secondary_message_connected_user_fid">T_Mis à jour le %s</string>
 
     <string name="account_menu_contact_sav">Contactar o serviço pós-venda</string>
     <string name="delivery_mode_shipping_fixed_message">A entrega já está disponível.</string>

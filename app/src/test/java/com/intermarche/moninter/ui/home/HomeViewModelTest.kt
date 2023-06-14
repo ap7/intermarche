@@ -389,7 +389,7 @@ class HomeViewModelTest {
             )
         )
 
-        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), any())).willReturn(
+        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any())).willReturn(
             Single.just(LoyaltyState(null, OK))
         )
 
@@ -449,7 +449,7 @@ class HomeViewModelTest {
     fun should_retry_loyalty_status() {
         // Given
         given(userProfile.observeAccount()).willReturn(Observable.just(Optional(Data.baseAccount)))
-        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any(), any())).willReturn(
+        given(loyaltyRepository.getLoyaltyInfos(any(), any(), any(), any())).willReturn(
             Single.just(LoyaltyState(null, OK))
         )
 

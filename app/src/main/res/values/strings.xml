@@ -2491,8 +2491,10 @@ en cours</string>
     <string name="home_high_light_message_connected_user_whithout_product_number">Vos\nPromotions</string>
     <string name="home_secondary_message_connected_user">sur vos produits déja achetés</string>
     <string name="home_high_light_message_disconnected_user">Découvrir nos\npromotions</string>
-    <string name="home_secondary_message_disconnected_user">sur une larges sélection de produits</string>
+    <string name="home_secondary_message_disconnected_user">sur une large sélection de produits</string>
     <string name="home_bottom_sheet_title_button">Tous mes produits habituels</string>
+    <string name="home_high_light_message_connected_user_fid">Solde de fidélité</string>
+    <string name="home_secondary_message_connected_user_fid">Mis à jour le %s</string>
 
     <!--Choose between shopping lists-->
     <string name="add_product_to_shopping_list_text">Ajouter ce produit à une liste</string>

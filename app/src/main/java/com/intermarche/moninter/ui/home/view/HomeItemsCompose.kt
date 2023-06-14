@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -39,10 +40,12 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmLoyaltyTheme
 import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
+import com.intermarche.moninter.ui.home.ConsumerPromotionBlocLoyaltyState
 import com.intermarche.moninter.ui.home.ConsumerPromotionProductUiDataState
 import com.intermarche.moninter.ui.home.HomeUiState
 import com.intermarche.moninter.ui.home.LoyaltyBalanceUiState
 import com.intermarche.moninter.ui.home.LoyaltyPortugalUiState
+import com.intermarche.moninter.ui.home.LoyaltyType
 import com.intermarche.moninter.ui.home.PromotionType
 import com.intermarche.moninter.ui.home.v3.homepromotion.HomeTileProspectusComposable
 import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
@@ -63,6 +66,7 @@ fun StoreAndLastOrderCompose(
     onClickLoyatyOk: () -> Unit,
     onProspectusRedirection: () -> Unit,
     onClickPromotionProductBloc: (PromotionType) -> Unit,
+    onClickLoyaltyBenefitsBloc: (LoyaltyType) -> Unit,
     onReceiptClick: () -> Unit = {}
 ) {
     val currentState = state.collectAsStateWithLifecycle()
@@ -110,8 +114,10 @@ fun StoreAndLastOrderCompose(
                 if (CellProductRenderChooser.isPromotionProductBlocEnabled) {
                     consumerPromotionProductUiDataState?.let {
                         ConsumerPromotionProductBloc(
-                            dataState = it,
-                            onClickPromotionProductBloc = onClickPromotionProductBloc
+                            dataState = consumerPromotionProductUiDataState,
+                            consumerPromotionBlocLoyaltyState = consumerPromotionBlocLoyaltyState,
+                            onClickPromotionProductBloc = onClickPromotionProductBloc,
+                            onClickLoyaltyBenefitsBloc = onClickLoyaltyBenefitsBloc
                         )
                     }
                 } else {
@@ -226,7 +232,9 @@ fun HomeLoyaltyPortugal(loyaltyPortugalUiState: LoyaltyPortugalUiState, onClick:
 @Composable
 fun ConsumerPromotionProductBloc(
     dataState: ConsumerPromotionProductUiDataState,
-    onClickPromotionProductBloc: (PromotionType) -> Unit
+    consumerPromotionBlocLoyaltyState: ConsumerPromotionBlocLoyaltyState,
+    onClickPromotionProductBloc: (PromotionType) -> Unit,
+    onClickLoyaltyBenefitsBloc: (LoyaltyType) -> Unit
 ) {
     Row(
         modifier = Modifier
@@ -252,37 +260,61 @@ fun ConsumerPromotionProductBloc(
             }
         }
 
-        // This part should be process with an another tickets SHOP-4204
+        // Fid Card
         ItmCard(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxHeight(),
-            containerColor = ItmColors.loyaltyColor,
-            withElevation = true
+            containerColor = if (consumerPromotionBlocLoyaltyState.loyaltyType == LoyaltyType.WITH_LOYALTY_CARD) {
+                null
+            } else {
+                ItmColors.loyaltyColor
+            },
+            withElevation = true,
+            onClick = { onClickLoyaltyBenefitsBloc.invoke(consumerPromotionBlocLoyaltyState.loyaltyType) }
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(top = 16.dp, start = 16.dp, end = 16.dp)
             ) {
-                Text(
-                    text = stringResource(id = R.string.home_no_loyalty_desc_bold_new_bloc),
-                    color = ItmColors.white,
-                    style = ItmTextStyles.subtitleB
-                )
-                TextContentSR(
-                    labelString = stringResource(id = R.string.home_no_loyalty_desc_regular_new_bloc),
-                    color = ItmColors.white
-                )
-                Spacer(modifier = Modifier.weight(1f))
-                Image(
-                    painter = painterResource(R.drawable.img_fid_card_home_v2),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .height(32.dp)
-                        .align(Alignment.CenterHorizontally)
-                        .scale(IMAGE_SCALE)
-                )
+                if (consumerPromotionBlocLoyaltyState.loyaltyType == LoyaltyType.WITH_LOYALTY_CARD) {
+                    Text(
+                        text = stringResource(id = R.string.home_high_light_message_connected_user_fid),
+                        style = ItmTextStyles.subtitleB
+                    )
+                    TextContentSR(
+                        labelString = LocalContext.current.getString(
+                            R.string.home_secondary_message_connected_user_fid,
+                            consumerPromotionBlocLoyaltyState.blocLoyaltySecondaryText
+                        )
+                    )
+                    Text(
+                        modifier = Modifier.padding(top = 8.dp, bottom = 8.dp),
+                        text = consumerPromotionBlocLoyaltyState.blocLoyaltyHighLightText,
+                        style = ItmTextStyles.title2,
+                        color = ItmColors.positiveColor
+                    )
+                } else {
+                    Text(
+                        text = consumerPromotionBlocLoyaltyState.blocLoyaltyHighLightText,
+                        color = ItmColors.white,
+                        style = ItmTextStyles.subtitleB
+                    )
+                    TextContentSR(
+                        labelString = consumerPromotionBlocLoyaltyState.blocLoyaltySecondaryText,
+                        color = ItmColors.white
+                    )
+                    Spacer(modifier = Modifier.weight(1f))
+                    Image(
+                        painter = painterResource(R.drawable.img_fid_card_home_v2),
+                        contentDescription = null,
+                        modifier = Modifier
+                            .height(32.dp)
+                            .align(Alignment.CenterHorizontally)
+                            .scale(IMAGE_SCALE)
+                    )
+                }
             }
         }
     }
@@ -308,10 +340,21 @@ fun PreviewConsumerPromotionProductBloc() {
         ConsumerPromotionProductUiDataState(
             highLightText = "Découvrir nos promotions",
             secondaryText = "sur une large sélection de produits",
+            blocType = PromotionType.WITHOUT_PROMOTION
         )
+    val consumerLoyaltyUiFakeData =
+        ConsumerPromotionBlocLoyaltyState(
+            blocLoyaltyHighLightText = "Profitez des avantages fidélité",
+            blocLoyaltySecondaryText = "en activant la carte gratuite",
+            loyaltyType = LoyaltyType.WITHOUT_LOYALTY_CARD
+        )
+
     ConsumerPromotionProductBloc(
-        consumerPromotionProductUiFakeData
-    ) {}
+        consumerPromotionProductUiFakeData,
+        consumerLoyaltyUiFakeData,
+        {},
+        {}
+    )
 }
 
 @Preview

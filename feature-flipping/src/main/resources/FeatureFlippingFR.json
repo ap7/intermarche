@@ -451,6 +451,12 @@
       "id": "tech_new_store_detail_ui",
       "name": "Nouvelle fiche magasin",
       "isEnabled": false
+    },
+    {
+      "id": "home_bloc_fid_retry",
+      "name": "Raffraichissement du solde de FID présent dans le nouveau Bloc FID",
+      "description": "",
+      "isEnabled": true
     }
   ]
 }

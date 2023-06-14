@@ -29,12 +29,6 @@ interface LoyaltyApi {
         @Body query: LoyaltyRequestJson
     ): Single<HttpResponse<LoyaltyResponseExtendedJson>>
 
-    @POST("cartefidelite/v1/{infoEndpoint}")
-    fun checkCardStatus(
-        @Path("infoEndpoint", encoded = true) info_endpoint: String,
-        @Body query: LoyaltyRequestJson
-    ): Single<HttpResponse<LoyaltyResponseMinimumJson>>
-
     @GET("cartefidelite/v1/customers/{customerId}/loyalty_card/issue_pass")
     suspend fun getWalletActivationUrl(
         @Path("customerId") customerId: String

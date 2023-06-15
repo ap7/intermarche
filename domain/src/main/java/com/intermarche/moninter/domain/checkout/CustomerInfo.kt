@@ -9,5 +9,5 @@ data class CustomerInfo(
     val lastName: String,
     val email: String,
     val civility: String,
-    val rcuId: String
+    val rcuId: String?
 )

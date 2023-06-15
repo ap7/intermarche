@@ -89,7 +89,7 @@ class PaymentUseCase(
                     lastName = it.lastName!!,
                     email = it.email!!,
                     civility = it.gender!!.value.toString(),
-                    rcuId = it.rcuId!!
+                    rcuId = it.rcuId
                 )
             } catch (e: Exception) {
                 null

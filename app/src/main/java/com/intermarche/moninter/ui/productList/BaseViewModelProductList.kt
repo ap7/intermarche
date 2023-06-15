@@ -282,6 +282,10 @@ open class BaseViewModelProductList(
         categoryId: String
     ) {
         isShop = true
+        val filterMode = modeFilter
+        if (filterMode is Category) {
+            modeFilter = filterMode.copy(showItmOnlyProductFilter = false)
+        }
         var currentQueryParams = queryParams.value
         if (currentQueryParams is InValidQueryParams) {
             currentQueryParams = QueryParamsShop(

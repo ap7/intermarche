@@ -11,8 +11,7 @@ data class InstantGameCardState(
     val thirdCardDisplayed: Boolean = false,
     val chancesNumber: Int = 0,
     val dateLimit: String = "",
-    val loading: Boolean = false,
-    val error: Boolean = false
+    val loading: Boolean = false
 )
 
 data class InstantGameThemeUiState(

@@ -46,6 +46,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentLB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentMSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextSubtitle
 import com.intermarche.moninter.ui.gamesDesignSystem.GameTextSubtitle
@@ -271,6 +272,34 @@ fun InstantGameErrorCard(modifier: Modifier = Modifier) {
                 textAlign = TextAlign.Center
             )
         }
+    }
+}
+
+@Composable
+fun InstantGameErrorNoCard(modifier: Modifier = Modifier) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(24.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 24.dp, vertical = 48.dp)
+    ) {
+        Icon(
+            painterResource(id = R.drawable.ic_warning_games),
+            contentDescription = null,
+            tint = ItmColors.white,
+            modifier = Modifier.size(48.dp)
+        )
+        TextContentLB(
+            labelRes = R.string.games_instant_error_title,
+            textAlign = TextAlign.Center,
+            color = ItmColors.white
+        )
+        TextContentMSB(
+            labelRes = R.string.games_instant_error_desc,
+            textAlign = TextAlign.Center,
+            color = ItmColors.white
+        )
     }
 }
 

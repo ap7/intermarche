@@ -151,8 +151,8 @@ fun InstantGameCardSessions(
     modifier: Modifier = Modifier
 ) {
     when {
-        cardSessionsState.error -> {
-            InstantGameErrorCard()
+        gameState.playError -> {
+            InstantGameErrorNoCard()
         }
 
         cardSessionsState.loading -> {

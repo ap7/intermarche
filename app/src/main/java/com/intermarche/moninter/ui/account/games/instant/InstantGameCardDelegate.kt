@@ -12,7 +12,6 @@ interface InstantGameCardDelegate {
 
     suspend fun updateSessions(sessions: List<GameSession>)
     suspend fun updateEndDate(endDate: String)
-    suspend fun updateStateWithError()
     suspend fun updateStateWithLoading()
 
     fun getGameCardState(): StateFlow<InstantGameCardState>
@@ -40,7 +39,6 @@ class InstantGameCardDelegateImpl : InstantGameCardDelegate {
                     secondCardDisplayed = sessions.size >= 2,
                     thirdCardDisplayed = sessions.size >= 3,
                     chancesNumber = session.listChances.size,
-                    error = false,
                     loading = false
                 )
             }
@@ -59,10 +57,6 @@ class InstantGameCardDelegateImpl : InstantGameCardDelegate {
                 it.copy(dateLimit = newDate)
             }
         }
-    }
-
-    override suspend fun updateStateWithError() {
-        _cardState.update { it.copy(error = true, loading = false) }
     }
 
     override suspend fun updateStateWithLoading() {

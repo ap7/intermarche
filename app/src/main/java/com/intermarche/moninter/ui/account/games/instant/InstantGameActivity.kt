@@ -250,6 +250,7 @@ data class InstantGameUiState(
     val backHandlerEnabled: Boolean = false,
     val cardCreationValid: Boolean = false,
     val playLoading: Boolean = false,
+    val playError: Boolean = false,
     val winnerStatus: Boolean = false,
     val hideRewardCard: Boolean = false
 )

@@ -2401,6 +2401,7 @@ class TagManager(
         const val SCREEN_INSTANT_GAME_PLAY_CARD = "games_instant_play_card"
         const val SCREEN_INSTANT_GAME_PLAY_CARD_RESULT = "games_instant_card_result"
         const val SCREEN_INSTANT_GAME_PLAY_CARD_RESULT_NO_MORE = "games_instant_card_result_no_more"
+        const val SCREEN_INSTANT_GAME_PLAY_CARD_NO_SESSIONS = "games_instant_card_no_sessions"
         const val SCREEN_INSTANT_GAME_WIN = "win"
         const val SCREEN_INSTANT_GAME_LOSE = "lose"
         const val INTERACTION_GAME_CHOICE = "interaction_game_choice"

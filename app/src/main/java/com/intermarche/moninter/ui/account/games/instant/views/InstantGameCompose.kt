@@ -64,7 +64,11 @@ fun InstantGameCompose(
 
             InstantGameType.INPUT -> {
                 InstantGameRewardContainer(campaignState, listener) {
-                    InstantGameNoCard(campaignState, gameState, listener)
+                    if (gameState.playError) {
+                        InstantGameErrorNoCard()
+                    } else {
+                        InstantGameNoCard(campaignState, gameState, listener)
+                    }
                 }
             }
 

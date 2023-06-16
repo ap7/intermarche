@@ -10,6 +10,7 @@ import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_INSTANT_GAME
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_INSTANT_GAME_LOSE
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_INSTANT_GAME_NO_CARD_RESULT
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_INSTANT_GAME_PLAY_CARD
+import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_INSTANT_GAME_PLAY_CARD_NO_SESSIONS
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_INSTANT_GAME_PLAY_CARD_RESULT
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_INSTANT_GAME_PLAY_CARD_RESULT_NO_MORE
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_INSTANT_GAME_PLAY_NO_CARD
@@ -152,7 +153,7 @@ class InstantGameViewModel(
         }
     }
 
-    private fun fetchSessionsFromCard() {
+    private fun fetchSessionsFromCard(firstFetch: Boolean = true) {
         viewModelScope.launch(backgroundDispatcher) {
             if (instantGameUiState.value.hasCard) {
                 updateStateWithLoading()
@@ -161,9 +162,19 @@ class InstantGameViewModel(
                     sessionRes.getOrNull()?.let { gameSessions ->
                         updateEndDate(instantGameCampaign.value.endDate)
                         updateSessions(gameSessions)
+                        if (gameSessions.isEmpty() && firstFetch) {
+                            tagManager.tagScreenView(
+                                SCREEN_INSTANT_GAME_PLAY_CARD_NO_SESSIONS
+                            )
+                        }
                     }
                 } else {
-                    updateStateWithError()
+                    _instantGameUiState.update {
+                        it.copy(
+                            playError = true,
+                            playLoading = false
+                        )
+                    }
                 }
             }
         }
@@ -185,7 +196,12 @@ class InstantGameViewModel(
                     _urlRedirection.emit(it.gameUrl)
                 }
             } else {
-                _singleMsgEvent.emit(R.string.error_operation_failed)
+                _instantGameUiState.update {
+                    it.copy(
+                        playError = true,
+                        playLoading = false
+                    )
+                }
             }
         }
     }
@@ -213,7 +229,7 @@ class InstantGameViewModel(
                         backHandlerEnabled = true
                     )
                 }
-                fetchSessionsFromCard()
+                fetchSessionsFromCard(false)
             }
         }
     }

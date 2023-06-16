@@ -16,6 +16,7 @@ import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.account.management.ItmConnectViewModel.SingleEvent.LaunchChromeCustomTabFromIntent
+import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
@@ -111,7 +112,7 @@ class ItmConnectViewModelTest {
             exceptionReporter,
             mergeCartsOnAuthUseCase,
             mock(),
-            false,
+            LoginProvider.ITM(),
             mock(),
             tagManager,
             testDispatcher

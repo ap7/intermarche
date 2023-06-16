@@ -1309,6 +1309,7 @@
     <string name="signup_account_incomplete_completion_popup_title">Votre compte est en cours de création.</string>
     <string name="signup_account_incomplete_completion_popup_message">Souhaitez-vous poursuivre votre création de compte ?</string>
     <string name="signup_account_creation_with_google">avec Google</string>
+    <string name="signup_account_creation_with_apple">avec Apple</string>
     <string name="signup_account_creation_header">Créez votre compte en moins de 2 minutes\u00a0! Choisissez d’abord vos informations de connexion.</string>
     <string name="signup_action_later">Plus tard</string>
     <string name="signup_rgpd_see_more">Voir plus de détails</string>

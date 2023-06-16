@@ -15,9 +15,11 @@ import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.CommonsLoaderBinding
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity
-import com.intermarche.moninter.ui.account.management.ItmConnectActivity.Companion.CONNECT_WITH_GOOGLE_KEY
+import com.intermarche.moninter.ui.account.management.ItmConnectActivity.Companion.LOGIN_PROVIDER_KEY
 import com.intermarche.moninter.ui.account.management.socialAccount.SocialAccountCompletionActivity
+import com.intermarche.moninter.ui.shared.entities.parcelable
 import com.intermarche.moninter.ui.shared.viewmodel.LoaderAutobindedViewModel
 import com.intermarche.moninter.ui.utils.requiredArguments
 import com.intermarche.moninter.utils.injector
@@ -30,12 +32,12 @@ class SignInDialog : DialogFragment() {
     @Inject
     lateinit var tagManager: TagManager
 
-    private var connectWithGoogle: Boolean = false
+    private var loginProvider: LoginProvider = LoginProvider.ITM()
 
     companion object {
-        fun newInstance(withGoogle: Boolean = false) = SignInDialog().apply {
+        fun newInstance(provider: LoginProvider = LoginProvider.ITM()) = SignInDialog().apply {
             arguments = Bundle().apply {
-                putBoolean(CONNECT_WITH_GOOGLE_KEY, withGoogle)
+                putParcelable(LOGIN_PROVIDER_KEY, provider)
             }
         }
     }
@@ -49,15 +51,24 @@ class SignInDialog : DialogFragment() {
                 val isSocialLoginSuccess = it?.data?.hasExtra(
                     SocialAccountCompletionActivity.FINISH_SOCIAL_ACCOUNT_COMPLETION_SUCCESS
                 ) == true
-                val provider = if (connectWithGoogle) {
-                    LoginProvider.Google(isSocialLoginSuccess)
-                } else LoginProvider.ITM()
+                val provider = when (val value = loginProvider) {
+                    is LoginProvider.Apple -> value.copy(
+                        isAccountIncompleteCompletion = isSocialLoginSuccess
+                    )
+
+                    is LoginProvider.Google -> value.copy(
+                        isAccountIncompleteCompletion = isSocialLoginSuccess
+                    )
+
+                    is LoginProvider.ITM -> value
+                }
                 lifecycleScope.launch {
                     tagManager.tagContext.updateUserProvider(provider.trackingLabel)
                 }
                 callbacks?.onSignInSuccess(provider)
                 dismiss()
             }
+
             else -> dismiss()
         }
     }
@@ -73,9 +84,9 @@ class SignInDialog : DialogFragment() {
         super.onAttach(context)
         injector.appComponent().inject(this)
         requiredArguments {
-            connectWithGoogle = getBoolean(CONNECT_WITH_GOOGLE_KEY, false)
+            loginProvider = parcelable(LOGIN_PROVIDER_KEY) ?: LoginProvider.ITM()
             itmConnectLauncherContract.launch(
-                ItmConnectActivity.createIntent(requireActivity(), connectWithGoogle)
+                ItmConnectActivity.createIntent(requireActivity(), loginProvider)
             )
         }
     }
@@ -113,15 +124,26 @@ class SignInDialog : DialogFragment() {
 }
 
 @Keep
-sealed class LoginProvider(open val trackingLabel: String) : Parcelable {
+sealed class LoginProvider(open val trackingLabel: String, open val isActivated: Boolean) :
+    Parcelable {
     @Keep
     @Parcelize
-    data class ITM(override val trackingLabel: String = "itm") : LoginProvider(trackingLabel)
+    data class ITM(override val trackingLabel: String = "itm") :
+        LoginProvider(trackingLabel, isActivated = true)
 
     @Keep
     @Parcelize
     data class Google(
         val isAccountIncompleteCompletion: Boolean = false,
-        override val trackingLabel: String = "google"
-    ) : LoginProvider(trackingLabel)
+        override val trackingLabel: String = "google",
+        override val isActivated: Boolean = FeatureFlippingConfig.isSocialLoginWithGoogleEnabled()
+    ) : LoginProvider(trackingLabel, isActivated)
+
+    @Keep
+    @Parcelize
+    data class Apple(
+        val isAccountIncompleteCompletion: Boolean = false,
+        override val trackingLabel: String = "apple",
+        override val isActivated: Boolean = FeatureFlippingConfig.isSocialLoginWithAppleEnabled()
+    ) : LoginProvider(trackingLabel, isActivated)
 }

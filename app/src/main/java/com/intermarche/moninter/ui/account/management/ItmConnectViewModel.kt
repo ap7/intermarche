@@ -28,10 +28,11 @@ import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.AUTH_CLIENT_ID
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.AUTH_CLIENT_ID_FOR_REALM_CUSTOMERS
 import com.intermarche.moninter.tools.log.ExceptionReporter
-import com.intermarche.moninter.ui.account.management.ItmConnectActivity.Companion.CONNECT_WITH_GOOGLE_KEY
+import com.intermarche.moninter.ui.account.management.ItmConnectActivity.Companion.LOGIN_PROVIDER_KEY
 import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringRes
+import com.intermarche.moninter.ui.shared.entities.parcelable
 import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.PriceFormatter
@@ -61,7 +62,7 @@ class ItmConnectViewModel(
     private val crashlyticsExceptionReporter: ExceptionReporter,
     private val mergeCartsOnAuthUseCase: MergeCartsOnAuthUseCase,
     private val manageAuthSuccessUseCase: ManageAuthSuccessUseCase,
-    private val isConnectWithGoogleFlow: Boolean,
+    private val loginProvider: LoginProvider,
     private val onlinePreferences: OnlinePreferences,
     private val tagManager: TagManager,
     @BackgroundDispatcher private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
@@ -100,7 +101,8 @@ class ItmConnectViewModel(
                     checkLocalCart = true,
                     options = listOf(
                         ItmConnectUiState.MergeCartOption(
-                            type = FUSION, label = R.string.delete_local_cart_before_auth_cta_fusion
+                            type = FUSION,
+                            label = R.string.delete_local_cart_before_auth_cta_fusion
                         ),
                         ItmConnectUiState.MergeCartOption(
                             type = KEEP_LOCAL,
@@ -126,7 +128,8 @@ class ItmConnectViewModel(
         if (FeatureFlippingConfig.isAnonymousCartEnabled()) {
             _state.update {
                 it.copy(
-                    checkLocalCart = false, isLoading = true
+                    checkLocalCart = false,
+                    isLoading = true
                 )
             }
             when (_state.value.selectedLocalCartOption) {
@@ -155,7 +158,8 @@ class ItmConnectViewModel(
             val intent = getItmConnectIntent(authConfig)
             _state.update { state ->
                 state.copy(
-                    isLoading = false, error = null
+                    isLoading = false,
+                    error = null
                 )
             }
             _singleEvent.emit(SingleEvent.LaunchChromeCustomTabFromIntent(intent))
@@ -206,19 +210,22 @@ class ItmConnectViewModel(
     private fun fetchFirstTokenAfterLogin(authorizationResponse: AuthorizationResponse) {
         _state.update {
             it.copy(
-                isLoading = true, error = null
+                isLoading = true,
+                error = null
             )
         }
         authorizationService.performTokenRequest(
             authorizationResponse.createTokenExchangeRequest()
         ) { tokenResponse, tokenAuthorizationException ->
             authStateManager.updateAfterTokenResponse(
-                tokenResponse, tokenAuthorizationException
+                tokenResponse,
+                tokenAuthorizationException
             )
             if (tokenResponse != null) {
                 _state.update {
                     it.copy(
-                        isLoading = false, error = null
+                        isLoading = false,
+                        error = null
                     )
                 }
                 fetchAccount()
@@ -252,7 +259,8 @@ class ItmConnectViewModel(
         viewModelScope.launch(backgroundDispatcher) {
             _state.update {
                 it.copy(
-                    isLoading = true, error = null
+                    isLoading = true,
+                    error = null
                 )
             }
 
@@ -269,7 +277,8 @@ class ItmConnectViewModel(
             }.onSuccess {
                 _state.update {
                     it.copy(
-                        isLoading = false, error = null
+                        isLoading = false,
+                        error = null
                     )
                 }
             }.onFailure { throwable ->
@@ -278,7 +287,9 @@ class ItmConnectViewModel(
                 if (throwable is AccountNotFoundException) {
                     _state.update { state ->
                         state.copy(
-                            isLoading = false, error = null, showAccountBlockedDialog = true
+                            isLoading = false,
+                            error = null,
+                            showAccountBlockedDialog = true
                         )
                     }
                 } else {
@@ -306,8 +317,10 @@ class ItmConnectViewModel(
                 when (manageAuthSuccessUseCase.execute(it)) {
                     ManageAuthSuccessUseCase.Action.FinishWithSuccess ->
                         _singleEvent.emit(SingleEvent.FinishWithSuccess)
+
                     is ManageAuthSuccessUseCase.Action.ShouldChooseStore ->
                         _singleEvent.emit(SingleEvent.GoToStoreLoc)
+
                     is ManageAuthSuccessUseCase.Action.ShouldShowAccountIncompleteFlow ->
                         _singleEvent.emit(SingleEvent.GoToAccountIncompleteFlow)
                 }
@@ -316,15 +329,10 @@ class ItmConnectViewModel(
     }
 
     private suspend fun tagAuthProvider() {
-        val provider = if (isConnectWithGoogleFlow) {
-            LoginProvider.Google().trackingLabel
-        } else {
-            LoginProvider.ITM().trackingLabel
-        }
         tagManager.tagContext.updateUserProvider(
-            provider
+            loginProvider.trackingLabel
         )
-        onlinePreferences.saveAuthProvider(provider)
+        onlinePreferences.saveAuthProvider(loginProvider.trackingLabel)
     }
 
     private suspend fun handleCarts() {
@@ -357,7 +365,7 @@ class ItmConnectViewModel(
                         ),
                         ItmConnectUiState.MergeCartOption(
                             type = FUSION,
-                            label = R.string.merge_carts_on_auth_cta_fusion,
+                            label = R.string.merge_carts_on_auth_cta_fusion
                         )
                     )
                 )
@@ -390,11 +398,16 @@ class ItmConnectViewModel(
                 Uri.parse(ManageAuthUseCase.AUTH_REDIRECT_URI)
             ).apply {
                 setScope("offline_access")
-                if (isConnectWithGoogleFlow) {
+                val providerParam = when (loginProvider) {
+                    is LoginProvider.Apple -> ManageAuthUseCase.CONNECT_WITH_APPLE_PARAM
+                    is LoginProvider.Google -> ManageAuthUseCase.CONNECT_WITH_GOOGLE_PARAM
+                    is LoginProvider.ITM -> null
+                }
+                providerParam?.let {
                     setAdditionalParameters(
                         mapOf(
-                            ManageAuthUseCase.CONNECT_WITH_GOOGLE_PARAM_KEY
-                                to ManageAuthUseCase.CONNECT_WITH_GOOGLE_PARAM
+                            ManageAuthUseCase.CONNECT_WITH_PROVIDER_PARAM_KEY
+                                to it
                         )
                     )
                 }
@@ -403,14 +416,18 @@ class ItmConnectViewModel(
             builder.setShowTitle(true)
 
             authorizationService.getAuthorizationRequestIntent(
-                authRequestBuilder.build(), builder.build()
+                authRequestBuilder.build(),
+                builder.build()
             )
         }
     }
 
     private fun getClientId(): String {
-        return if (BuildConfig.FLAVOR == "pt" || FeatureFlippingConfig.isRealmCustomersEnabled())
-            AUTH_CLIENT_ID_FOR_REALM_CUSTOMERS else AUTH_CLIENT_ID
+        return if (BuildConfig.FLAVOR == "pt" || FeatureFlippingConfig.isRealmCustomersEnabled()) {
+            AUTH_CLIENT_ID_FOR_REALM_CUSTOMERS
+        } else {
+            AUTH_CLIENT_ID
+        }
     }
 
     private fun finishWithFailure() = viewModelScope.launch {
@@ -443,6 +460,7 @@ fun AuthorizationException.toItmError(): Exception = when (this) {
     AuthorizationException.GeneralErrors.NETWORK_ERROR -> NetworkUnavailableException(
         this.message ?: ""
     )
+
     else -> TechnicalException()
 }
 
@@ -483,8 +501,8 @@ class ItmConnectViewModelFactory(
             mergeCartsOnAuthUseCase,
             manageAuthSuccessUseCase,
             onlinePreferences = onlinePreferences,
-            isConnectWithGoogleFlow = extras[DEFAULT_ARGS_KEY]
-                ?.getBoolean(CONNECT_WITH_GOOGLE_KEY, false) ?: false,
+            loginProvider = extras[DEFAULT_ARGS_KEY]
+                ?.parcelable(LOGIN_PROVIDER_KEY) ?: LoginProvider.ITM(),
             tagManager = tagManager
         ) as T
     }

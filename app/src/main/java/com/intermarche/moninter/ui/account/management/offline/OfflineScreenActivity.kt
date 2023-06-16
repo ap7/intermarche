@@ -68,27 +68,40 @@ class OfflineScreenActivity :
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         findViewById<ComposeView>(R.id.generic_compose_view).apply {
             setContent {
-                OfflineScreenCompose(onUserAction = { action ->
-                    if (action is OfflineScreenActions.CreateAccount) {
-                        lifecycleScope.launch {
-                            val isFreshVisitor = viewModel.isFreshVisitor()
-                            if (isFreshVisitor) {
-                                storeLocLauncher.launch(
-                                    StoreLocatorLauncherParams(
-                                        StoreType.DRIVE,
-                                        flowType = StoreLocFlowType.ACCOUNT_CREATION
+                OfflineScreenCompose(
+                    providers = listOf(
+                        LoginProvider.Google(),
+                        LoginProvider.Apple(),
+                        LoginProvider.ITM()
+                    ).filter { it.isActivated },
+                    onUserAction = { action ->
+                        if (action is OfflineScreenActions.CreateAccount) {
+                            lifecycleScope.launch {
+                                val isFreshVisitor = viewModel.isFreshVisitor()
+                                if (isFreshVisitor) {
+                                    storeLocLauncher.launch(
+                                        StoreLocatorLauncherParams(
+                                            StoreType.DRIVE,
+                                            flowType = StoreLocFlowType.ACCOUNT_CREATION
+                                        )
                                     )
-                                )
-                            } else handleActions(
-                                this@OfflineScreenActivity, action,
+                                } else {
+                                    handleActions(
+                                        this@OfflineScreenActivity,
+                                        action,
+                                        tagManager = tagManager
+                                    )
+                                }
+                            }
+                        } else {
+                            handleActions(
+                                this@OfflineScreenActivity,
+                                action,
                                 tagManager = tagManager
                             )
                         }
-                    } else handleActions(
-                        this@OfflineScreenActivity, action,
-                        tagManager = tagManager
-                    )
-                })
+                    }
+                )
             }
         }
     }
@@ -114,7 +127,8 @@ class OfflineScreenActivity :
         setResult(
             RESULT_CANCELED,
             Intent().putExtra(
-                LOGIN_FAILURE_KEY, LOGIN_FAILURE_KEY
+                LOGIN_FAILURE_KEY,
+                LOGIN_FAILURE_KEY
             )
         )
         finish()
@@ -147,7 +161,7 @@ class OfflineScreenActionDelegateImpl : OfflineScreenActionDelegate {
 
             OfflineScreenActions.ConnectWithGoogle -> {
                 tagManager.tagInteractionSignInWithProvider(LoginProvider.Google().trackingLabel)
-                activity.launchSignInFragment(withGoogle = true)
+                activity.launchSignInFragment(provider = LoginProvider.Google())
             }
 
             OfflineScreenActions.CreateAccount -> {
@@ -155,12 +169,19 @@ class OfflineScreenActionDelegateImpl : OfflineScreenActionDelegate {
                     activity.goTo(
                         CheckoutSignUpCredentialsActivity.createIntent(activity)
                     )
-                } else activity.goTo(
-                    SignUpCredentialsActivity.createIntent(
-                        activity,
-                        isFirstStartup = isFreshVisitor
+                } else {
+                    activity.goTo(
+                        SignUpCredentialsActivity.createIntent(
+                            activity,
+                            isFirstStartup = isFreshVisitor
+                        )
                     )
-                )
+                }
+            }
+
+            OfflineScreenActions.ConnectWithApple -> {
+                tagManager.tagInteractionSignInWithProvider(LoginProvider.Apple().trackingLabel)
+                activity.launchSignInFragment(provider = LoginProvider.Apple())
             }
         }
     }

@@ -22,6 +22,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteCallback.OnSignInClick
 import com.intermarche.moninter.ui.favourite.FavouriteCallback.OnSignUpClick
 import com.intermarche.moninter.ui.favourite.memo.GroceryMemoActivity
 import com.intermarche.moninter.ui.scan.ScanHistoryActivity
+import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
@@ -66,20 +67,24 @@ class FavouriteActivity :
                             this
                         )
                     )
+
                     LaunchFavouriteProductsActivity -> goTo(
                         FavouriteProductsActivity.createIntent(
                             this
                         )
                     )
+
                     OnChangePdv -> goTo(
                         StoreLocatorActivityResultContract().createIntent(
                             this,
                             StoreLocatorLauncherParams(StoreType.DRIVE)
                         )
                     )
+
                     OnSignInClick -> {
                         launchSignInFragment()
                     }
+
                     OnSignUpClick -> goTo(SignUpCredentialsActivity.createIntent(this))
                     LaunchMemoActivity -> goTo(GroceryMemoActivity.createIntent(this))
                     FavouriteCallback.LaunchScanHistoryActivity -> goTo(
@@ -95,15 +100,25 @@ class FavouriteActivity :
     override fun onResume() {
         super.onResume()
         if (!favouriteViewModel.isConnected) {
-            if (FeatureFlippingConfig.isSocialLoginWithGoogleEnabled()) {
+            if (FeatureFlippingConfig.isSocialLoginWithGoogleEnabled() ||
+                FeatureFlippingConfig.isSocialLoginWithAppleEnabled()
+            ) {
                 bindings.offlineScreenCompose.apply {
                     setContent {
-                        OfflineScreenCompose(onUserAction = {
-                            handleActions(
-                                this@FavouriteActivity, it,
-                                tagManager = tagManager
-                            )
-                        })
+                        OfflineScreenCompose(
+                            providers = listOf(
+                                LoginProvider.Google(),
+                                LoginProvider.Apple(),
+                                LoginProvider.ITM()
+                            ).filter { it.isActivated },
+                            onUserAction = {
+                                handleActions(
+                                    this@FavouriteActivity,
+                                    it,
+                                    tagManager = tagManager
+                                )
+                            }
+                        )
                     }
                     show()
                 }

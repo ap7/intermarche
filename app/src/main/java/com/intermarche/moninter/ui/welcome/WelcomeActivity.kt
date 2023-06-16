@@ -52,11 +52,13 @@ class WelcomeActivity :
                         onSignInSuccess(provider)
                     } ?: onSignInSuccess(LoginProvider.ITM())
                 }
+
                 RESULT_CANCELED -> {
                     if (it.data?.hasExtra(LOGIN_FAILURE_KEY) == true) {
                         onSignInFailure()
                     }
                 }
+
                 else -> Unit
             }
         }
@@ -81,11 +83,15 @@ class WelcomeActivity :
                 },
                 onLoginClick = {
                     tagManager.tagInteractionLoginOrPdvSelection(true)
-                    if (FeatureFlippingConfig.isSocialLoginWithGoogleEnabled()) {
+                    if (FeatureFlippingConfig.isSocialLoginWithGoogleEnabled() ||
+                        FeatureFlippingConfig.isSocialLoginWithAppleEnabled()
+                    ) {
                         offlineScreenActivityResultLauncher.launch(
                             OfflineScreenActivity.createIntent(this)
                         )
-                    } else launchSignInFragment()
+                    } else {
+                        launchSignInFragment()
+                    }
                 }
             )
         }
@@ -113,6 +119,11 @@ class WelcomeActivity :
             is LoginProvider.Google -> goHomeAndFinish(
                 showAccountCreationSnackbar = loginProvider.isAccountIncompleteCompletion
             )
+
+            is LoginProvider.Apple -> goHomeAndFinish(
+                showAccountCreationSnackbar = loginProvider.isAccountIncompleteCompletion
+            )
+
             is LoginProvider.ITM -> goHomeAndFinish()
         }
     }

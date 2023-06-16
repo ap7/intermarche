@@ -58,7 +58,9 @@ class SignUpViewModel(
 
     override val isCreation: Boolean = true
 
-    val isConnexionWithGoogleEnabled = FeatureFlippingConfig.isSocialLoginWithGoogleEnabled()
+    val isConnexionWithSocialProviderEnabled =
+        FeatureFlippingConfig.isSocialLoginWithGoogleEnabled() ||
+            FeatureFlippingConfig.isSocialLoginWithAppleEnabled()
 
     fun observePreferredStore(): Maybe<Store> =
         storesManager.getStoreOrError().toMaybe().onErrorComplete()

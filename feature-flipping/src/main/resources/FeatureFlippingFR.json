@@ -457,6 +457,12 @@
       "name": "Raffraichissement du solde de FID présent dans le nouveau Bloc FID",
       "description": "",
       "isEnabled": true
+    },
+    {
+      "id": "tech_social_login_with_apple",
+      "name": "Social Login avec apple",
+      "description": "active la connexion avec apple",
+      "isEnabled": false
     }
   ]
 }

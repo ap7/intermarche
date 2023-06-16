@@ -1140,6 +1140,7 @@
     <string name="signup_terms_of_service">Ao criar a minha conta, confirmo ter mais de 18 anos e aceito <a href="https://www.intermarche.com/informations-legales/mentions-legales">as condições gerais de utilização</a> do serviço.</string>
 
     <string name="signup_account_creation_with_google">com o Google</string>
+    <string name="signup_account_creation_with_apple">com o Apple</string>
     <string name="signup_account_creation_header">Crie a sua conta em menos de 2 minutos\u00a0! Em primeiro lugar, escolha as suas informações de acesso.</string>
     <string name="signup_action_later">Mais tarde</string>
     <string name="signup_rgpd_see_more">Ver mais detalhes</string>

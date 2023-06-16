@@ -16,6 +16,7 @@ import com.intermarche.moninter.ui.account.management.ItmConnectViewModel.Single
 import com.intermarche.moninter.ui.account.management.socialAccount.SocialAccountCompletionActivity
 import com.intermarche.moninter.ui.account.management.socialAccount.SocialAccountCompletionActivity.Companion.FINISH_SOCIAL_ACCOUNT_COMPLETION_SUCCESS
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.ui.store.data.StoreType
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
@@ -33,15 +34,15 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
 
     companion object {
         private const val AUTO_CLOSE_MODE = "AutoClose"
-        const val CONNECT_WITH_GOOGLE_KEY = "CONNECT_WITH_GOOGLE_KEY"
+        const val LOGIN_PROVIDER_KEY = "LOGIN_PROVIDER_KEY"
         private fun createAutoCloseIntent(source: Activity) =
             source.intentFor<ItmConnectActivity>().apply {
                 putExtra(AUTO_CLOSE_MODE, AUTO_CLOSE_MODE)
             }
 
-        fun createIntent(source: Activity, withGoogle: Boolean = false) =
+        fun createIntent(source: Activity, provider: LoginProvider = LoginProvider.ITM()) =
             source.intentFor<ItmConnectActivity>().apply {
-                putExtra(CONNECT_WITH_GOOGLE_KEY, withGoogle)
+                putExtra(LOGIN_PROVIDER_KEY, provider)
             }
     }
 
@@ -72,6 +73,7 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
                     )
                     finish()
                 }
+
                 else -> {
                     setResult(RESULT_CANCELED)
                     finish()
@@ -153,6 +155,7 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
                 setResult(RESULT_OK)
                 finish()
             }
+
             is ItmConnectViewModel.SingleEvent.FinishWithFailure -> {
                 tagManager.tagEvent(
                     appellant = getString(R.string.interaction_signin_sign_in),
@@ -160,15 +163,18 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
                 )
                 finish()
             }
+
             is ItmConnectViewModel.SingleEvent.FinishWithCanceled -> {
                 setResult(RESULT_CANCELED)
                 finish()
             }
+
             is ItmConnectViewModel.SingleEvent.GoToAccountIncompleteFlow -> {
                 accountIncompleteFlowResultLauncher.launch(
                     SocialAccountCompletionActivity.createIntent(this)
                 )
             }
+
             is ItmConnectViewModel.SingleEvent.GoToStoreLoc -> {
                 storeLocatorActivityResultLauncher.launch(
                     StoreLocatorLauncherParams(StoreType.DRIVE)

@@ -158,26 +158,31 @@ class ShoppingCartActivity :
                     )
                 )
             }
+
             is ShoppingCartViewModel.SingleEvent.ToastCommonError ->
                 snackbarMessages.emit(
                     SnackBarComposeDataHolder(
                         message = singleEvent.throwable.toCommonErrorString(resources),
-                        duration = SnackbarDuration.Short,
+                        duration = SnackbarDuration.Short
                     )
                 )
+
             is ShoppingCartViewModel.SingleEvent.ShowProductsCountExceededDialog ->
                 showAddProductLimitationDialog(
                     context = this@ShoppingCartActivity,
                     numberOfProductsToDelete = singleEvent.exceeded
                 )
+
             is ShoppingCartViewModel.SingleEvent.ShowBusinessErrorDialog ->
                 showBusinessExceptionDialog(
                     getString(singleEvent.titleRes),
                     singleEvent.message.toCharSequence(this@ShoppingCartActivity).toString(),
                     iconId = R.drawable.img_warning
                 )
+
             is ShoppingCartViewModel.SingleEvent.ShowUnsynchronizedCartDialog ->
                 displayUnsynchronizedCartDialog(singleEvent.onDismiss)
+
             ShoppingCartViewModel.SingleEvent.GoToStoreLocator -> goTo(
                 StoreLocatorActivityResultContract()
                     .createIntent(
@@ -185,12 +190,17 @@ class ShoppingCartActivity :
                         StoreLocatorLauncherParams(StoreType.DRIVE)
                     )
             )
+
             ShoppingCartViewModel.SingleEvent.GoToProductUniverses ->
                 goTo(ProductUniversesActivity.createIntent(this@ShoppingCartActivity))
+
             ShoppingCartViewModel.SingleEvent.GoToFavourite ->
                 goTo(FavouriteActivity.createIntent(this@ShoppingCartActivity))
+
             ShoppingCartViewModel.SingleEvent.GoToAuthentication ->
-                if (FeatureFlippingConfig.isSocialLoginWithGoogleEnabled()) {
+                if (FeatureFlippingConfig.isSocialLoginWithGoogleEnabled() ||
+                    FeatureFlippingConfig.isSocialLoginWithAppleEnabled()
+                ) {
                     offlineScreenActivityResultLauncher.launch(
                         OfflineScreenActivity.createIntent(this)
                     )
@@ -199,14 +209,18 @@ class ShoppingCartActivity :
                         AuthenticationActivity.createIntent(this@ShoppingCartActivity)
                     )
                 }
+
             ShoppingCartViewModel.SingleEvent.GoToCompleteAccount ->
                 showAccountCompletionDialog()
+
             is ShoppingCartViewModel.SingleEvent.GoToCheckoutConflict -> {
                 tagManager.tagCartUnavailableProducts()
                 checkoutConflictLauncher.launch(singleEvent.deliveries)
             }
+
             is ShoppingCartViewModel.SingleEvent.GoToRecommendations ->
                 showRecommendations(singleEvent.recommendedProducts)
+
             is ShoppingCartViewModel.SingleEvent.GoToCheckout ->
                 goToCheckout(
                     singleEvent.deliveries,
@@ -214,8 +228,10 @@ class ShoppingCartActivity :
                     singleEvent.noItm,
                     singleEvent.showAlcoholWarning
                 )
+
             is ShoppingCartViewModel.SingleEvent.GoToSubstitution ->
                 goTo(SubstitutionActivity.createIntent(this))
+
             is ShoppingCartViewModel.SingleEvent.SignInSuccess ->
                 onSignInSuccess(singleEvent.hasStoreChanged, singleEvent.hasCartChanged)
         }
@@ -238,6 +254,7 @@ class ShoppingCartActivity :
                         message = getString(R.string.alert_to_connect_add_to_cart)
                     )
                 )
+
             else -> super.handleOnAddToCartAdditionalEvents(event)
         }
     }
@@ -263,6 +280,7 @@ class ShoppingCartActivity :
                 RESULT_OK -> {
                     viewModel.checkCartAndStoreAfterSignIn()
                 }
+
                 RESULT_CANCELED -> {
                     if (it.data?.hasExtra(OfflineScreenActivity.LOGIN_FAILURE_KEY) == true) {
                         displaySnackbar(
@@ -271,6 +289,7 @@ class ShoppingCartActivity :
                         )
                     }
                 }
+
                 else -> Unit
             }
         }
@@ -300,6 +319,7 @@ class ShoppingCartActivity :
             !hasStoreChanged && !hasCartChanged -> {
                 viewModel.validate(forceSync = true)
             }
+
             else -> {}
         }
     }
@@ -327,6 +347,7 @@ class ShoppingCartActivity :
         when (it.resultCode) {
             RESULT_OK ->
                 viewModel.validate()
+
             else ->
                 lifecycleScope.launch {
                     snackbarMessages.emit(
@@ -404,9 +425,9 @@ class ShoppingCartActivity :
         goTo(ProductShelvesActivity.createIntent(this, productCategory))
     }
 
-/* ******************* */
-/*   Quantity Picker   */
-/* ******************* */
+    /* ******************* */
+    /*   Quantity Picker   */
+    /* ******************* */
 
     internal fun showQuantityPicker(item: ShoppingCart.Item, from: TagManager.ADD_TO_CART_FROM) =
         QuantityPickerDialog.show(
@@ -425,7 +446,9 @@ class ShoppingCartActivity :
         auctionId: String?
     ) {
         tagManager.tagAddToCart(
-            product, newQuantity, oldQuantity,
+            product,
+            newQuantity,
+            oldQuantity,
             from = valueOf(auctionId, TagManager.ADD_TO_CART_FROM.CLASSIC)
         )
         if (newQuantity == 0) {
@@ -435,9 +458,9 @@ class ShoppingCartActivity :
         }
     }
 
-/* *********************************************
- * Callbacks on delete
- * *********************************************/
+    /* *********************************************
+     * Callbacks on delete
+     * *********************************************/
 
     internal fun onDeleteProduct(shoppingCartItem: ShoppingCart.Item) {
         viewModel.removeFromCart(
@@ -450,9 +473,9 @@ class ShoppingCartActivity :
         replaceProductLauncher.launch(shoppingCartItem.product)
     }
 
-/* ******************* */
-/*       Validate      */
-/* ******************* */
+    /* ******************* */
+    /*       Validate      */
+    /* ******************* */
 
     private fun showAccountCompletionDialog() {
         tagManager.tagScreenAccountCompletionFlowLauncherPopup()
@@ -472,7 +495,7 @@ class ShoppingCartActivity :
             .replace(
                 R.id.recommendation_fragment_container,
                 CartRecommendationFragment.newInstance(
-                    recommendedProducts,
+                    recommendedProducts
                 ),
                 RECOMMENDATION_FRAGMENT_TAG
             )
@@ -639,6 +662,7 @@ class ShoppingCartActivity :
                         )
                     )
                 }
+
                 CellProductActions.ADD_CART ->
                     onQuantityItemPicked(
                         item.product,
@@ -646,10 +670,12 @@ class ShoppingCartActivity :
                         0,
                         auctionId = TagManager.ADD_TO_CART_FROM.CLASSIC.name
                     )
+
                 CellProductActions.ADD_CART_QUANTITY -> showQuantityPicker(
                     item,
                     from = TagManager.ADD_TO_CART_FROM.CLASSIC
                 )
+
                 CellProductActions.DELETE -> onDeleteProduct(item)
                 CellProductActions.COMMENT -> onCommentClicked(item)
                 CellProductActions.ALTERNATIVES -> replaceProduct(item)
@@ -675,15 +701,20 @@ class ShoppingCartActivity :
                         tagManager.tagClickProductDetailsFromLuckyCart(item)
                     }
                 }
+
                 CellProductActions.ADD_CART ->
                     onQuantityItemPicked(
-                        item.product, 1, 0,
+                        item.product,
+                        1,
+                        0,
                         auctionId = TagManager.ADD_TO_CART_FROM.LUCKY_CART.name
                     )
+
                 CellProductActions.ADD_CART_QUANTITY -> showQuantityPicker(
                     item,
                     from = TagManager.ADD_TO_CART_FROM.LUCKY_CART
                 )
+
                 else -> listenerCellActions(action, item)
             }
         }

@@ -127,7 +127,7 @@ abstract class SignUpCredentialsBaseActivity :
 
         isFirstStartup = intent.getBooleanExtra(ARG_IS_FIRST_STARTUP, isFirstStartup)
         isFromLoyalty = intent.getBooleanExtra(ARG_FROM_LOYALTY, false)
-        initConnectWithGoogleSection()
+        initConnectWithSocialProviderSection()
         initForm()
         onBackPressedDispatcher.addCallback(this, backPressedCallback)
         lifecycleScope.launch {
@@ -137,15 +137,29 @@ abstract class SignUpCredentialsBaseActivity :
         }
     }
 
-    private fun initConnectWithGoogleSection() {
+    private fun initConnectWithSocialProviderSection() {
         findViewById<ComposeView>(R.id.signup_create_account_with_google_compose_section).apply {
-            if (FeatureFlippingConfig.isSocialLoginWithGoogleEnabled()) {
+            if (FeatureFlippingConfig.isSocialLoginWithGoogleEnabled() ||
+                FeatureFlippingConfig.isSocialLoginWithAppleEnabled()
+            ) {
                 setContent {
-                    SignUpCredentialsScreenCompose {
-                        tagManager.tagInteractionSignUpWithProvider(
-                            LoginProvider.Google().trackingLabel
-                        )
-                        launchSignInFragment(withGoogle = true)
+                    SignUpCredentialsScreenCompose(
+                        providers = listOf(
+                            LoginProvider.Google(),
+                            LoginProvider.Apple()
+                        ).filter { it.isActivated }
+                    ) {
+                        when (it) {
+                            is LoginProvider.Apple,
+                            is LoginProvider.Google -> {
+                                tagManager.tagInteractionSignUpWithProvider(
+                                    it.trackingLabel
+                                )
+                                launchSignInFragment(it)
+                            }
+
+                            else -> Unit
+                        }
                     }
                 }
             }

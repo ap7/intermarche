@@ -17,6 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.account.signup.credentials.LoginWithAppleButton
 import com.intermarche.moninter.ui.account.signup.credentials.LoginWithGoogleButton
 import com.intermarche.moninter.ui.designsystem.atoms.SecondaryOutlinedButtonBlack
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
@@ -24,13 +25,19 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.SubtitleB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle2
+import com.intermarche.moninter.ui.splash.view.LoginProvider
 
 @Composable
-fun OfflineScreenCompose(onUserAction: (OfflineScreenActions) -> Unit) {
+fun OfflineScreenCompose(
+    providers: List<LoginProvider>,
+    onUserAction: (OfflineScreenActions) -> Unit
+) {
     MonInterTheme {
         Column(Modifier.fillMaxSize()) {
             WaysOfLoginSectionCompose(
+                providers,
                 modifier = Modifier.weight(1f)
+                    .padding(horizontal = 24.dp, vertical = 0.dp)
             ) {
                 onUserAction(it)
             }
@@ -43,6 +50,7 @@ fun OfflineScreenCompose(onUserAction: (OfflineScreenActions) -> Unit) {
 
 @Composable
 fun WaysOfLoginSectionCompose(
+    providers: List<LoginProvider>,
     modifier: Modifier = Modifier,
     onClick: (OfflineScreenActions) -> Unit
 ) {
@@ -50,15 +58,35 @@ fun WaysOfLoginSectionCompose(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = modifier.fillMaxWidth()
-            .padding(horizontal = 24.dp, vertical = 0.dp)
     ) {
         TextTitle2(
             labelRes = R.string.offline_screen_connect_with_social_account_title
         )
         Spacer(modifier = Modifier.height(48.dp))
-        LoginWithGoogleButton(onClick = { onClick(OfflineScreenActions.ConnectWithGoogle) })
+        providers.forEach {
+            when (it) {
+                is LoginProvider.Google -> {
+                    LoginWithGoogleButton(
+                        onClick = { onClick(OfflineScreenActions.ConnectWithGoogle) }
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
+
+                is LoginProvider.Apple -> {
+                    LoginWithAppleButton(
+                        onClick = { onClick(OfflineScreenActions.ConnectWithApple) }
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
+
+                is LoginProvider.ITM -> {
+                    LoginWithEmailButton(onClick = {
+                        onClick(OfflineScreenActions.ConnectWithEmail)
+                    })
+                }
+            }
+        }
         Spacer(modifier = Modifier.height(32.dp))
-        LoginWithEmailButton(onClick = { onClick(OfflineScreenActions.ConnectWithEmail) })
     }
 }
 
@@ -114,6 +142,7 @@ fun CreateAccountSectionCompose(
 }
 
 sealed class OfflineScreenActions {
+    object ConnectWithApple : OfflineScreenActions()
     object ConnectWithGoogle : OfflineScreenActions()
     object ConnectWithEmail : OfflineScreenActions()
     object CreateAccount : OfflineScreenActions()
@@ -121,6 +150,13 @@ sealed class OfflineScreenActions {
 
 @Composable
 @Preview
-fun OfflineScreenComposePreview() {
-    OfflineScreenCompose({})
+private fun OfflineScreenComposePreview() {
+    OfflineScreenCompose(
+        providers = listOf(
+            LoginProvider.Google(isActivated = true),
+            LoginProvider.Apple(isActivated = true),
+            LoginProvider.ITM()
+        ),
+        {}
+    )
 }

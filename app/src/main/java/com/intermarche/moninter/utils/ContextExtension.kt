@@ -42,6 +42,7 @@ import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.signup.hintSubscriptionBirthDate
 import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
 import com.intermarche.moninter.ui.shared.views.ItmWebViewActivity
+import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.ui.splash.view.SignInDialog
 import com.intermarche.moninter.utils.android.buildCharSequence
 import com.intermarche.moninter.utils.android.toSpannable
@@ -287,16 +288,16 @@ fun Context.showDatePicker(
     }
 }
 
-fun Fragment.launchSignInFragment(withGoogle: Boolean = false) {
-    return SignInDialog.newInstance(withGoogle).show(childFragmentManager, "SignInDialog")
+fun Fragment.launchSignInFragment(provider: LoginProvider = LoginProvider.ITM()) {
+    return SignInDialog.newInstance(provider).show(childFragmentManager, "SignInDialog")
 }
 
-fun FragmentActivity.launchSignInFragment(withGoogle: Boolean = false) {
-    return SignInDialog.newInstance(withGoogle).show(supportFragmentManager, "SignInDialog")
+fun FragmentActivity.launchSignInFragment(provider: LoginProvider = LoginProvider.ITM()) {
+    return SignInDialog.newInstance(provider).show(supportFragmentManager, "SignInDialog")
 }
 
-fun AppCompatActivity.launchSignInFragment(withGoogle: Boolean = false) {
-    return SignInDialog.newInstance(withGoogle)
+fun AppCompatActivity.launchSignInFragment(provider: LoginProvider = LoginProvider.ITM()) {
+    return SignInDialog.newInstance(provider)
         .show(this@launchSignInFragment.supportFragmentManager, "SignInDialog")
 }
 
@@ -371,7 +372,9 @@ fun Context.goToAppSettings() {
 fun Context.getStringResourceId(c: CharSequence?, id: Int): String {
     return if (c != null && !c.contains("$RESID_PREFIX")) {
         getResourceIdName(id)
-    } else c?.toString() ?: getResourceIdName(id)
+    } else {
+        c?.toString() ?: getResourceIdName(id)
+    }
 }
 
 fun Context.getResourceIdName(id: Int): String {

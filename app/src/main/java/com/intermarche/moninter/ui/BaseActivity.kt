@@ -1000,7 +1000,9 @@ abstract class BaseActivity(
     }
 
     fun requestAuthentication(intent: Intent? = null) {
-        if (FeatureFlippingConfig.isSocialLoginWithGoogleEnabled()) {
+        if (FeatureFlippingConfig.isSocialLoginWithGoogleEnabled() ||
+            FeatureFlippingConfig.isSocialLoginWithAppleEnabled()
+        ) {
             signOutLauncher.launch(
                 OfflineScreenActivity.createIntent(this, intent)
             )

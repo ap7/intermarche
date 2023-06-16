@@ -41,7 +41,9 @@ class AccountCredentialInfosViewModel(
     private fun generateContent() {
         viewModelScope.launch(backgroundDispatcher) {
             val email = userProfile.getAccount()?.email ?: ""
-            if (FeatureFlippingConfig.isSocialLoginWithGoogleEnabled()) {
+            if (FeatureFlippingConfig.isSocialLoginWithGoogleEnabled() ||
+                FeatureFlippingConfig.isSocialLoginWithAppleEnabled()
+            ) {
                 accountIdentityUseCases.verifyPasswordUpdatable()
                     .onSuccess {
                         updateState(email, true)
@@ -63,7 +65,7 @@ class AccountCredentialInfosViewModel(
                 actionLabel = R.string.account_creadential_infos_email_cta_label,
                 actionType = AccountCredentialInfosAction.NavigateToChangeMail
             ),
-            if (showPassword)
+            if (showPassword) {
                 AccountCredentialItem(
                     title = R.string.account_creadential_infos_password_title,
                     description = PASSWORD_MASK_CHAR.repeat(
@@ -71,7 +73,10 @@ class AccountCredentialInfosViewModel(
                     ),
                     actionLabel = R.string.account_creadential_infos_password_cta_label,
                     actionType = AccountCredentialInfosAction.NavigateToChangePassword
-                ) else null
+                )
+            } else {
+                null
+            }
         ).toState()
         _uiState.value = state
     }

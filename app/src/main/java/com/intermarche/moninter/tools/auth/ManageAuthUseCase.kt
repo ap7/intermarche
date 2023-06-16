@@ -28,12 +28,16 @@ class ManageAuthUseCase(
         const val END_SESSION_ENDPOINT = "/protocol/openid-connect/logout"
         const val REGISTRATION_ENDPOINT = "/clients-registrations/openid-connect"
         const val CONNECT_WITH_GOOGLE_PARAM = "google"
-        const val CONNECT_WITH_GOOGLE_PARAM_KEY = "kc_idp_hint"
+        const val CONNECT_WITH_APPLE_PARAM = "apple"
+        const val CONNECT_WITH_PROVIDER_PARAM_KEY = "kc_idp_hint"
     }
 
     fun updateServiceConfiguration(): AuthorizationServiceConfiguration {
-        val baseUrl = if (FeatureFlippingConfig.isRealmCustomersEnabled())
-            urlEnvConfig.itmConnectWithSocialLoginBaseUrl else urlEnvConfig.itmConnectBaseUrl
+        val baseUrl = if (FeatureFlippingConfig.isRealmCustomersEnabled()) {
+            urlEnvConfig.itmConnectWithSocialLoginBaseUrl
+        } else {
+            urlEnvConfig.itmConnectBaseUrl
+        }
         return createWithItmConfig(baseUrl).also {
             authStateManager.replace(AuthState(it))
         }
@@ -48,7 +52,7 @@ private fun createWithItmConfig(baseUrl: String) = AuthorizationServiceConfigura
     baseUrl.toOpenidUri(AUTHORIZATION_ENDPOINT),
     baseUrl.toOpenidUri(TOKEN_ENDPOINT),
     baseUrl.toOpenidUri(REGISTRATION_ENDPOINT),
-    baseUrl.toOpenidUri(END_SESSION_ENDPOINT),
+    baseUrl.toOpenidUri(END_SESSION_ENDPOINT)
 )
 
 private fun String.toOpenidUri(path: String): Uri = Uri.parse("$this$path")

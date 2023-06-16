@@ -22,6 +22,7 @@ import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActio
 import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActionDelegateImpl
 import com.intermarche.moninter.ui.account.management.offline.OfflineScreenCompose
 import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsActivity
+import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.ui.usabilla.UsabillaViewWrapper
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.go
@@ -99,7 +100,10 @@ class AccountNotConnectedFragment :
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
         inflater.inflate(R.menu.account_not_connected_menu, menu)
         menu.findItem(AccountActivity.MoreMenuItems.SAV.itemId)?.isVisible =
-            FeatureFlippingConfig.isSocialLoginWithGoogleEnabled() &&
+            (
+            FeatureFlippingConfig.isSocialLoginWithGoogleEnabled() ||
+                FeatureFlippingConfig.isSocialLoginWithAppleEnabled()
+            ) &&
             FeatureFlippingConfig.isGlobalHelpCenterEnabled()
         return super.onCreateOptionsMenu(menu, inflater)
     }
@@ -126,13 +130,22 @@ class AccountNotConnectedFragment :
     // ================================================
 
     private fun initViews() {
-        if (FeatureFlippingConfig.isSocialLoginWithGoogleEnabled()) {
+        if (FeatureFlippingConfig.isSocialLoginWithGoogleEnabled() ||
+            FeatureFlippingConfig.isSocialLoginWithAppleEnabled()
+        ) {
             composeContainer.show()
             legacyContainer.go()
             composeContainer.setContent {
-                OfflineScreenCompose(onUserAction = {
-                    handleActions(requireActivity(), it, tagManager = tagManager)
-                })
+                OfflineScreenCompose(
+                    providers = listOf(
+                        LoginProvider.Google(),
+                        LoginProvider.Apple(),
+                        LoginProvider.ITM()
+                    ).filter { it.isActivated },
+                    onUserAction = {
+                        handleActions(requireActivity(), it, tagManager = tagManager)
+                    }
+                )
             }
         } else {
             savContainer.apply {

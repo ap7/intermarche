@@ -41,7 +41,7 @@
                     style="?attr/textAppearanceHeadlineMedium"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    visible="@{!model.isConnexionWithGoogleEnabled}"
+                    visible="@{!model.connexionWithSocialProviderEnabled}"
                     android:layout_marginStart="@dimen/value_16dp"
                     android:layout_marginTop="@dimen/value_16dp"
                     android:layout_marginEnd="@dimen/value_16dp"

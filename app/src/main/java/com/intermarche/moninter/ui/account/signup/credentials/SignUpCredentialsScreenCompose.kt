@@ -21,26 +21,33 @@ import com.intermarche.moninter.ui.designsystem.atoms.SecondaryOutlinedButtonBla
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.SubtitleB
+import com.intermarche.moninter.ui.splash.view.LoginProvider
 
 @Composable
 fun SignUpCredentialsScreenCompose(
-    onLoginWithGoogleClick: () -> Unit
+    providers: List<LoginProvider>,
+    onLoginWithProviderClick: (LoginProvider) -> Unit
 ) {
     MonInterTheme {
         Column(
             Modifier.fillMaxWidth()
                 .wrapContentHeight()
+                .padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 0.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            LoginWithGoogleButton(
-                modifier = Modifier
-                    .padding(horizontal = 16.dp, vertical = 24.dp)
-            ) {
-                onLoginWithGoogleClick.invoke()
+            providers.forEach {
+                if (it is LoginProvider.Google) {
+                    LoginWithGoogleButton {
+                        onLoginWithProviderClick.invoke(it)
+                    }
+                } else if (it is LoginProvider.Apple) {
+                    LoginWithAppleButton {
+                        onLoginWithProviderClick.invoke(it)
+                    }
+                }
             }
             DividerWithWordingCompose(
-                R.string.or,
-                modifier = Modifier
-                    .padding(horizontal = 16.dp, vertical = 0.dp)
+                R.string.or
             )
         }
     }
@@ -54,6 +61,20 @@ fun LoginWithGoogleButton(
     SecondaryOutlinedButtonBlack(
         label = stringResource(id = R.string.signup_account_creation_with_google),
         iconRes = R.drawable.ic_google_logo,
+        ignoreDrawableTint = true,
+        onClick = onClick,
+        modifier = modifier.fillMaxWidth()
+    )
+}
+
+@Composable
+fun LoginWithAppleButton(
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit
+) {
+    SecondaryOutlinedButtonBlack(
+        label = stringResource(id = R.string.signup_account_creation_with_apple),
+        iconRes = R.drawable.ic_apple_logo,
         ignoreDrawableTint = true,
         onClick = onClick,
         modifier = modifier.fillMaxWidth()
@@ -92,12 +113,15 @@ fun DividerWithWordingCompose(
 
 @Preview
 @Composable
-fun DividerWithWordingPreview() {
+private fun DividerWithWordingPreview() {
     MonInterTheme {
         Column(Modifier.fillMaxWidth()) {
-            LoginWithGoogleButton {}
-            DividerWithWordingCompose(
-                R.string.or
+            SignUpCredentialsScreenCompose(
+                listOf(
+                    LoginProvider.Google(isActivated = true),
+                    LoginProvider.Apple(isActivated = true)
+                ),
+                {}
             )
         }
     }

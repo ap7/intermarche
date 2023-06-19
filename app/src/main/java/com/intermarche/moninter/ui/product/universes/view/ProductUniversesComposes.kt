@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.product.universes.view
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -16,7 +17,9 @@ import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.pullrefresh.PullRefreshIndicator
 import androidx.compose.material.pullrefresh.pullRefresh
 import androidx.compose.material.pullrefresh.rememberPullRefreshState
+import androidx.compose.material.ripple.rememberRipple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -83,17 +86,17 @@ fun UniversesScreen(
                 LazyColumn(
                     modifier = Modifier
                         .fillMaxSize(),
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp)
+                    contentPadding = PaddingValues(vertical = 16.dp)
                 ) {
                     stateValue.list.forEachIndexed { index, universeItemViewHolder ->
                         item {
-                            ItmDivider()
+                            ItmDivider(Modifier.padding(horizontal = 16.dp))
                             UniversesItemCompose(
                                 universeItemViewHolder = universeItemViewHolder,
                                 onUniversesItemClicked = onUniversesItemClicked
                             )
                             if (index == stateValue.list.lastIndex) {
-                                ItmDivider()
+                                ItmDivider(Modifier.padding(horizontal = 16.dp))
                             }
                         }
                     }
@@ -137,28 +140,30 @@ fun UniversesSplitListViewComposable(
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 24.dp)
+        contentPadding = PaddingValues(vertical = 24.dp)
     ) {
-        models.entries.forEachIndexed { index, entry ->
+        models.entries.forEachIndexed { itemIndex, entry ->
             item(key = entry.key) {
                 TextTitle1(
                     labelRes = entry.key.title,
                     modifier = Modifier.padding(
-                        top = if (index > 0) 48.dp else 0.dp,
-                        bottom = 12.dp
+                        top = if (itemIndex > 0) 48.dp else 0.dp,
+                        bottom = 12.dp,
+                        start = 16.dp,
+                        end = 16.dp,
                     )
                 )
             }
             itemsIndexed(items = entry.value, key = { _: Int, item: UniverseItemViewHolder ->
                 item.name
             }) { index: Int, item ->
-                ItmDivider()
+                ItmDivider(Modifier.padding(horizontal = 16.dp))
                 UniversesItemCompose(
                     universeItemViewHolder = item,
                     onUniversesItemClicked = onUniversesItemClicked
                 )
                 if (index == entry.value.lastIndex) {
-                    ItmDivider()
+                    ItmDivider(Modifier.padding(horizontal = 16.dp))
                 }
             }
         }
@@ -167,15 +172,21 @@ fun UniversesSplitListViewComposable(
 
 @Composable
 fun UniversesItemCompose(
+    modifier: Modifier = Modifier,
     universeItemViewHolder: UniverseItemViewHolder,
     onUniversesItemClicked: (ProductCategory?) -> Unit
 ) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
-            .clickable(role = Role.Button) {
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = rememberRipple(bounded = true),
+                role = Role.Button
+            ) {
                 onUniversesItemClicked(universeItemViewHolder.productCategory)
             }
+            .padding(horizontal = 16.dp)
             .padding(vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
 

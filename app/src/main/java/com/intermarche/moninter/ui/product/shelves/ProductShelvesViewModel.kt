@@ -1,39 +1,71 @@
 package com.intermarche.moninter.ui.product.shelves
 
-import androidx.databinding.ObservableBoolean
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
-import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.ui.product.UiCategory
-import com.intermarche.moninter.ui.shared.logic.observeSearchTextAvailability
-import io.reactivex.Observable
+import com.intermarche.moninter.ui.State
+import com.intermarche.moninter.ui.product.shelves.view.ShelvesUiData
+import com.intermarche.moninter.ui.product.shelves.view.retrieveNavigationMedia
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.rx2.asFlow
 
 @Suppress("LongParameterList")
 class ProductShelvesViewModelFactory(
     private val repository: ProductCategoryRepository,
-    private val storesManager: UserStoresManager
 ) {
-    fun supply() = ProductShelvesViewModel(repository, storesManager)
+    fun supply(parentCategory: ProductCategory) = ProductShelvesViewModel(
+        repository = repository,
+        parentCategory = parentCategory
+    )
 }
 
 class ProductShelvesViewModel(
     private val repository: ProductCategoryRepository,
-    private val storesManager: UserStoresManager
+    parentCategory: ProductCategory,
+    @BackgroundDispatcher
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
 
-    val isShelveAlcoholVisible = ObservableBoolean(false)
+    private val _state = MutableStateFlow<State<ShelvesUiData>>(State.Loading())
 
-    fun observeCategories(parent: ProductCategory): Observable<List<UiCategory>> {
-        parent.isPresentAlcoholProduct?.let {
-            if (it) {
-                isShelveAlcoholVisible.set(true)
-            }
-        }
+    val state: StateFlow<State<ShelvesUiData>> = _state
 
-        return repository.observeCategories(parent)
-            .map { categories -> categories.map { UiCategory(it) } }
+    init {
+        updateCurrentCategories(parentCategory)
     }
 
-    fun observeSearchAvailability() = observeSearchTextAvailability(storesManager)
+    private fun updateCurrentCategories(parent: ProductCategory) {
+        viewModelScope.launch(backgroundDispatcher) {
+            val isShelveAlcoholVisible = parent.isPresentAlcoholProduct == true
+            val navigationTile = parent.retrieveNavigationMedia()
+
+            repository.observeCategories(parent).asFlow()
+                .flowOn(backgroundDispatcher)
+                .catch {
+                    emit(emptyList())
+                }
+                .onEach { categories ->
+                    _state.update {
+                        State.Success(
+                            data = ShelvesUiData(
+                                categories = categories,
+                                navigationTile = navigationTile,
+                                showShelfAlcohol = isShelveAlcoholVisible
+                            )
+                        )
+                    }
+                }.flowOn(backgroundDispatcher).launchIn(viewModelScope)
+        }
+    }
 }

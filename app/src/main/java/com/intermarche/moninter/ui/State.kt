@@ -6,12 +6,15 @@ import timber.log.Timber
 sealed class State<T>(
     val loading: Boolean = false,
     val success: Boolean = false,
-    val error: Boolean = false
+    val error: Boolean = false,
+    open val data: T?
 ) {
 
-    data class Loading<T>(val data: T? = null) : State<T>(loading = true)
-    data class Error<T>(val throwable: Throwable, val data: T? = null) : State<T>(error = true)
-    data class Success<T>(val data: T) : State<T>(success = true)
+    data class Loading<T>(override val data: T? = null) : State<T>(loading = true, data = data)
+    data class Error<T>(val throwable: Throwable, override val data: T? = null) :
+        State<T>(error = true, data = data)
+
+    data class Success<T>(override val data: T) : State<T>(success = true, data = data)
 }
 
 // Factory helper methods

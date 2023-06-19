@@ -38,7 +38,7 @@ class ShoppingCartsUseCase(
 
     suspend fun clearSellerCart(sellerId: String): Result<List<ShoppingCart.Item>> {
         val deletedItems = shoppingCartRepository.getAllCartItems()
-            .entries.firstOrNull { (seller, items) -> seller.id == sellerId }?.value ?: emptyList()
+            .entries.firstOrNull { (seller, _) -> seller.id == sellerId }?.value ?: emptyList()
 
         val res = if (onlinePreferences.containsAccount()) {
             val rcId = onlinePreferences.getAuthProfile()?.accountId ?: ""

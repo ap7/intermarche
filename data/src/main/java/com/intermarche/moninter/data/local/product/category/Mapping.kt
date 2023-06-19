@@ -1,19 +1,26 @@
 package com.intermarche.moninter.data.local.product.category
 
+import com.intermarche.moninter.data.network.product.category.ContributionTileJson
 import com.intermarche.moninter.data.network.product.category.ProductCategoryJson
 import com.intermarche.moninter.data.network.product.category.getImageSquareUrl
+import com.intermarche.moninter.data.network.product.category.toDomain
+import com.intermarche.moninter.domain.product.category.ContributionTile
 import com.intermarche.moninter.domain.product.category.ProductCategory
 
 fun ProductCategoryEntity.toCategory() = ProductCategory(
-    categoryId,
-    name,
-    imageUrl,
-    productCount,
-    hasChildren,
-    isPresentAlcoholProduct,
+    id = categoryId,
+    name = name,
+    imageUrl = imageUrl,
+    productCount = productCount,
+    hasSubCategories = hasChildren,
+    isPresentAlcoholProduct = isPresentAlcoholProduct,
     imageSquareUrl = imageSquareUrl,
-    shopId = shopId
+    shopId = shopId,
+    contributionTiles = contributionTiles.toDomain()
 )
+
+private fun Iterable<ContributionTileJson>?.toDomain(): List<ContributionTile> =
+    this?.mapNotNull { it.toDomain() } ?: emptyList()
 
 internal fun ProductCategoryJson.toEntity(order: Int, parentId: Int? = null) =
     ProductCategoryEntity(
@@ -26,7 +33,8 @@ internal fun ProductCategoryJson.toEntity(order: Int, parentId: Int? = null) =
         order = order,
         isPresentAlcoholProduct = isPresentAlcoholProduct ?: false,
         imageSquareUrl = getImageSquareUrl(),
-        shopId = shopId
+        shopId = shopId,
+        contributionTiles = contributionTiles
     )
 
 internal fun Iterable<ProductCategoryJson>.toEntities(

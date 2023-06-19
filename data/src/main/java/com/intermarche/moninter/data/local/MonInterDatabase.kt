@@ -9,6 +9,7 @@ import com.intermarche.moninter.data.cart.DaoCartEventTypeConverters
 import com.intermarche.moninter.data.cart.ShoppingCartItemsDao
 import com.intermarche.moninter.data.local.config.ConfigDao
 import com.intermarche.moninter.data.local.config.ConfigEntity
+import com.intermarche.moninter.data.local.product.category.ContributionTileTypeConverter
 import com.intermarche.moninter.data.local.product.category.ProductCategoryDao
 import com.intermarche.moninter.data.local.product.category.ProductCategoryEntity
 import com.intermarche.moninter.data.search.UserQuery
@@ -20,7 +21,8 @@ import org.threeten.bp.format.DateTimeFormatter
 @TypeConverters(
     Converters::class,
     DaoCartEventTypeConverters::class,
-    DaoCatalogTypeConverters::class
+    DaoCatalogTypeConverters::class,
+    ContributionTileTypeConverter::class
 )
 @Database(
     entities = [
@@ -34,7 +36,7 @@ import org.threeten.bp.format.DateTimeFormatter
 
 abstract class MonInterDatabase : RoomDatabase(), DaoProvider {
     companion object {
-        const val VERSION = 23
+        const val VERSION = 24
     }
 }
 

@@ -53,7 +53,7 @@ class GetUniversesUseCase(
                                     .map {
                                         SuccessResult(promotionShop.safeGet(), it, refreshFail)
                                     }
-                            }.onErrorReturn { t: Throwable ->
+                            }.onErrorReturn { _ ->
                                 SuccessResult(null, emptyList(), false)
                             }
                     }

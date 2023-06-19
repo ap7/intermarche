@@ -675,12 +675,8 @@ class AppModule(private val application: Application) {
     @Provides
     fun provideProductShelvesViewModelFactory(
         productCategoryRepository: ProductCategoryRepository,
-        storesManager: UserStoresManager
     ): ProductShelvesViewModelFactory {
-        return ProductShelvesViewModelFactory(
-            productCategoryRepository,
-            storesManager
-        )
+        return ProductShelvesViewModelFactory(productCategoryRepository)
     }
 
     @Provides

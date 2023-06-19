@@ -411,7 +411,7 @@ class DataModule {
             gson,
             RawProductCategories::class.java,
             diskLruCache,
-            TTL.expiringTomorrow()
+            TTL.expiringOnNextHour()
         )
     }
 

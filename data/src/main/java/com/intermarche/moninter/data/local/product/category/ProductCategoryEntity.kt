@@ -6,6 +6,7 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import com.intermarche.moninter.data.network.product.category.ContributionTileJson
 
 @Entity(
     tableName = "product_category",
@@ -31,5 +32,6 @@ data class ProductCategoryEntity(
     @ColumnInfo(name = "image_home_url") val imageHomeUrl: String? = null,
     @ColumnInfo(name = "is_present_alcohol_product") val isPresentAlcoholProduct: Boolean?,
     @ColumnInfo(name = "image_grid_url") val imageSquareUrl: String?,
-    @ColumnInfo(name = "shop_id") val shopId: String? = null
+    @ColumnInfo(name = "shop_id") val shopId: String? = null,
+    @ColumnInfo(name = "editorial_tiles") val contributionTiles: List<ContributionTileJson>? = null,
 )

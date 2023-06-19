@@ -1,14 +1,23 @@
 package com.intermarche.moninter.ui.product.shelves.view
 
 import android.app.Activity
+import android.net.Uri
 import android.os.Bundle
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ProductShelvesActivityBinding
 import com.intermarche.moninter.domain.product.category.ProductCategory
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.databinding.bind
-import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
+import com.intermarche.moninter.ui.State.Loading
+import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.foundations.TextSubtitle
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModel
 import com.intermarche.moninter.ui.product.shelves.ProductShelvesViewModelFactory
@@ -17,11 +26,7 @@ import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.intermarche.moninter.utils.unsafeLazy
-import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
-import timber.log.Timber
 
 class ProductShelvesActivity :
     BaseShoppingCartToolbarActivity(R.layout.product_shelves_activity) {
@@ -38,21 +43,6 @@ class ProductShelvesActivity :
     @Inject
     lateinit var vmFactory: ProductShelvesViewModelFactory
     private lateinit var viewModel: ProductShelvesViewModel
-
-    private val viewManager by unsafeLazy {
-        ProductShelvesViewManager(
-            rootView
-        ) { uiCategory ->
-            tagContext.updatePageSubCategory(uiCategory.name)
-            tagManager.tagEvent(
-                appellant = getString(R.string.interaction_show_rayon_details),
-                eventLabel = uiCategory.name
-            )
-            goTo(ProductFamiliesActivity.createIntent(this, uiCategory.category, parentCategory))
-        }
-    }
-
-    private val disposables = CompositeDisposable()
     private lateinit var parentCategory: ProductCategory
     val bindings by bind<ProductShelvesActivityBinding>(R.id.root_shelves)
 
@@ -71,9 +61,35 @@ class ProductShelvesActivity :
         )
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
         title = parentCategory.name
-
-        viewModel = getViewModel { vmFactory.supply() }
-        bindings.model = viewModel
+        viewModel = getViewModel { vmFactory.supply(parentCategory) }
+        bindings.shelveContent.setContent {
+            MonInterTheme {
+                val state = viewModel.state.collectAsStateWithLifecycle()
+                with(state.value) {
+                    AnimatedVisibility(visible = this is Loading) {
+                        ItmLoaderLarge()
+                    }
+                    this.data?.run {
+                        if (this.categories.isEmpty()) {
+                            Box(
+                                modifier = Modifier.fillMaxSize(),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                TextSubtitle(
+                                    labelRes = R.string.universes_empty
+                                )
+                            }
+                        } else {
+                            ShelvesContentCompose(
+                                uiData = this,
+                                onClick = ::handleCategoryClicked,
+                                onNavigationTileClick = ::handleNavigationTileClicked
+                            )
+                        }
+                    }
+                }
+            }
+        }
     }
 
     override fun onStart() {
@@ -81,24 +97,7 @@ class ProductShelvesActivity :
         tagManager.sendUniverseVisited(parentCategory.name)
     }
 
-    override fun onResume() {
-        super.onResume()
-        disposables += viewModel.observeCategories(parentCategory)
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe({ categories ->
-                viewManager.setData(categories)
-            }, {
-                Timber.e(it)
-                CrashlyticsExceptionReporter.reportNotFatalException(
-                    it,
-                    "${this::class.java.simpleName}.observeCategories()"
-                )
-            })
-    }
-
     override fun onPause() {
-        disposables.clear()
         super.onPause()
     }
 
@@ -112,4 +111,17 @@ class ProductShelvesActivity :
     }
 
     override fun onSupportNavigateUp() = onBackPressed().let { true }
+
+    private fun handleNavigationTileClicked(uri: Uri) {
+        redirect(uri)
+    }
+
+    private fun handleCategoryClicked(category: ProductCategory) {
+        tagContext.updatePageSubCategory(category.name)
+        tagManager.tagEvent(
+            appellant = getString(R.string.interaction_show_rayon_details),
+            eventLabel = category.name
+        )
+        goTo(ProductFamiliesActivity.createIntent(this, category, parentCategory))
+    }
 }

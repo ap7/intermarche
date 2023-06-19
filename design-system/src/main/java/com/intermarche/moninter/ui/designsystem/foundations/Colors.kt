@@ -17,6 +17,7 @@ object ItmColors {
     val loyaltyColor = Palette.conifer500
     val bundleBenefitColor = Palette.purple500
     val benefitColor = Palette.yellow500
+    val currentlyBenefitColor = Palette.orange500
     val positiveColor = Palette.green500
     val warningColor = Palette.orange500
     val ratingColor = Palette.yellow900

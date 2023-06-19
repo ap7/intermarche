@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,12 +38,14 @@ import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.freeUnits
 import com.intermarche.moninter.domain.product.paidUnits
+import com.intermarche.moninter.ui.designsystem.atoms.buttonShape
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.utils.fixedTextUnit
 import com.intermarche.moninter.ui.designsystem.utils.quantityStringResource
 import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.countryLocale
+import proguard.annotation.Keep
 
 fun formatBenefitValue(isAmount: Boolean, value: Double): String {
     return if (isAmount) PriceFormatter.format(
@@ -54,24 +57,39 @@ fun formatBenefitValue(isAmount: Boolean, value: Double): String {
 }
 
 @Composable
-fun BenefitCard(benefit: Benefit, modifier: Modifier = Modifier) {
+fun BenefitCard(
+    benefit: Benefit,
+    modifier: Modifier = Modifier,
+    style: BenefitViewStyle = BenefitViewStyle.FRAGMENTED
+) {
     when (benefit) {
         is CurrentlyBenefit,
         is GoodDealBenefit -> {
+            Benefit(
+                modifier = modifier,
+                textRight = "",
+                textLeft = stringResource(R.string.benefit_currently_text_right_no_html),
+                backgroundColor = ItmColors.currentlyBenefitColor,
+                textColor = ItmColors.white,
+                style = style
+            )
         }
+
         is ImmediateReduction -> {
             val value = benefit.value ?: benefit.amount
-            BenefitTwoPart(
+            Benefit(
                 modifier = modifier,
                 textRight = stringResource(R.string.benefit_immediate_reduction_text),
                 textLeft = formatBenefitValue(benefit.type == BenefitType.AMOUNT, value),
                 backgroundColor = ItmColors.benefitColor,
-                textColor = ItmColors.defaultTextColor
+                textColor = ItmColors.defaultTextColor,
+                style = style
             )
         }
+
         is LoyaltyCardBenefit -> {
             val value = benefit.value ?: benefit.amount
-            BenefitTwoPart(
+            Benefit(
                 modifier = modifier,
                 textRight = quantityStringResource(
                     R.plurals.benefit_loyalty_card_text_wrapped,
@@ -79,25 +97,28 @@ fun BenefitCard(benefit: Benefit, modifier: Modifier = Modifier) {
                 ),
                 textLeft = formatBenefitValue(benefit.type == BenefitType.AMOUNT, value),
                 backgroundColor = ItmColors.loyaltyColor,
-                textColor = ItmColors.white
+                textColor = ItmColors.white,
+                style = style
             )
         }
+
         is BundleDiscount -> {
             when (benefit.type) {
                 BundleDiscount.Type.UNIT -> {
-                    BenefitTwoPart(
+                    Benefit(
                         modifier = modifier,
                         textRight = quantityStringResource(
                             R.plurals.benefit_bundle_discount_unit_left,
                             benefit.freeUnits
                         ),
-                        textLeft = "${benefit.paidUnits}+${benefit.freeUnits}"
+                        textLeft = "${benefit.paidUnits}+${benefit.freeUnits}",
+                        style = style
                     )
                 }
+
                 else -> {
                     val value = benefit.value ?: benefit.amount
-
-                    BenefitTwoPart(
+                    Benefit(
                         modifier = modifier,
                         textLeft = "-${
                         formatBenefitValue(
@@ -108,7 +129,8 @@ fun BenefitCard(benefit: Benefit, modifier: Modifier = Modifier) {
                         textRight = stringResource(
                             R.string.benefit_bundle_discount_text_right,
                             benefit.bundleSize
-                        )
+                        ),
+                        style = style
                     )
                 }
             }
@@ -117,7 +139,57 @@ fun BenefitCard(benefit: Benefit, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun BenefitTwoPart(
+private fun Benefit(
+    modifier: Modifier = Modifier,
+    textRight: String,
+    textLeft: String,
+    backgroundColor: Color = ItmColors.benefitColor,
+    textColor: Color = ItmColors.defaultTextColor,
+    style: BenefitViewStyle = BenefitViewStyle.FRAGMENTED
+) {
+    when (style) {
+        BenefitViewStyle.COMPACT -> {
+            BenefitCompact(
+                modifier = modifier,
+                text = "$textLeft ${textRight.replace("\n", " ")}",
+                backgroundColor = backgroundColor,
+                textColor = textColor
+            )
+        }
+        BenefitViewStyle.FRAGMENTED -> {
+            BenefitFragmented(
+                modifier = modifier,
+                textRight = textRight,
+                textLeft = textLeft,
+                backgroundColor = backgroundColor,
+                textColor = textColor
+            )
+        }
+    }
+}
+
+@Composable
+private fun BenefitCompact(
+    modifier: Modifier = Modifier,
+    text: String,
+    backgroundColor: Color = ItmColors.benefitColor,
+    textColor: Color = ItmColors.defaultTextColor
+) {
+    Text(
+        modifier = modifier
+            .wrapContentSize()
+            .background(shape = buttonShape, color = backgroundColor)
+            .padding(all = 8.dp),
+        maxLines = 2,
+        text = text,
+        style = riBc12,
+        color = textColor,
+        textAlign = TextAlign.Start
+    )
+}
+
+@Composable
+private fun BenefitFragmented(
     modifier: Modifier = Modifier,
     textRight: String,
     textLeft: String,
@@ -311,4 +383,15 @@ private fun percentageOrAmountLeftText(
             )
         }
     }
+}
+
+/**
+ * Define which style to use for the benefit composable view
+ * @property COMPACT The benefit cell view is compacted into one cell
+ * @property FRAGMENTED The benefit cell view is fragmented into two cells
+ */
+@Keep
+enum class BenefitViewStyle {
+    COMPACT,
+    FRAGMENTED
 }

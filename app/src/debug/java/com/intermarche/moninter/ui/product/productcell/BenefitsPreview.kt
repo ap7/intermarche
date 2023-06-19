@@ -117,8 +117,8 @@ fun PresentBenefits() {
 }
 
 @Composable
-@Preview
-fun PresentBenefitsV2() {
+@Preview(name = "Fragmented")
+private fun PresentBenefitsV2Fragmented() {
     MonInterTheme {
         Column(
             verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -134,7 +134,31 @@ fun PresentBenefitsV2() {
                 benefitAcPct,
                 benefitAcDevice
             ).forEach {
-                BenefitCard(benefit = it)
+                BenefitCard(benefit = it, style = BenefitViewStyle.FRAGMENTED)
+            }
+        }
+    }
+}
+
+@Composable
+@Preview(name = "Compact")
+private fun PresentBenefitsV2Compact() {
+    MonInterTheme {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+            modifier = Modifier.padding(16.dp)
+        ) {
+            listOf(
+                benefitLvPct,
+                benefitLvDevise,
+                benefitLvUnite,
+                benefitRIPct,
+                benefitRiDevise,
+                benefitNow,
+                benefitAcPct,
+                benefitAcDevice
+            ).forEach {
+                BenefitCard(benefit = it, style = BenefitViewStyle.COMPACT)
             }
         }
     }

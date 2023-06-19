@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -34,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.ui.ImageLoadingPlaceholders
 import com.intermarche.moninter.ui.LoadImage
@@ -139,6 +141,11 @@ internal fun ProductCellRightColumn(
                 CartMarketPlaceDelivery(text = it)
             }
 
+            BenefitCardSection(
+                shouldDisplayPrice = state.shouldDisplayPrice(),
+                benefit = state.benefit, modifier = Modifier.wrapContentWidth().padding(top = 8.dp, end = 16.dp)
+            )
+
             Spacer(
                 modifier = Modifier
                     .padding(8.dp)
@@ -148,7 +155,7 @@ internal fun ProductCellRightColumn(
             Pictos(state = state, modifier = Modifier.padding(top = 8.dp, end = 8.dp))
 
             // Benefit and price
-            CartBenefitAndPrice(
+            CartPrice(
                 state = state,
                 listener = listener,
                 modifier = Modifier.padding(top = 8.dp, end = 8.dp, bottom = 4.dp)
@@ -171,27 +178,32 @@ internal fun ProductCellRightColumn(
 
 @ComposePackagePrivate
 @Composable
-internal fun CartBenefitAndPrice(
+internal fun BenefitCardSection(
+    modifier: Modifier = Modifier,
+    shouldDisplayPrice: Boolean,
+    benefit: Benefit?
+) {
+    if (shouldDisplayPrice && benefit != null) {
+        if (CellProductRenderChooser.isProductCellRedesignEnabled) {
+            BenefitCard(benefit = benefit, modifier = modifier, style = BenefitViewStyle.COMPACT)
+        } else {
+            BenefitCardOld(benefit)
+        }
+    }
+}
+
+@ComposePackagePrivate
+@Composable
+internal fun CartPrice(
     state: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Row(verticalAlignment = Alignment.Bottom, modifier = modifier.fillMaxWidth()) {
-        if (state.shouldDisplayPrice()) {
-            state.benefit?.let {
-                if (CellProductRenderChooser.isProductCellRedesignEnabled) {
-                    BenefitCard(benefit = it)
-                } else {
-                    BenefitCardOld(it)
-                }
-            }
-        }
-
         Spacer(modifier = Modifier.weight(1f))
         if (state.shouldDisplayPrice()) {
             state.price?.let { CartPrice(it) }
         }
-
         Quantity(model = state, listener = listener, modifier = Modifier.padding(start = 8.dp))
     }
 }

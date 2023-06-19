@@ -202,7 +202,7 @@ internal fun CartPrice(
     Row(verticalAlignment = Alignment.Bottom, modifier = modifier.fillMaxWidth()) {
         Spacer(modifier = Modifier.weight(1f))
         if (state.shouldDisplayPrice()) {
-            state.price?.let { CartPrice(it) }
+            state.price?.let { CellPrice(it) }
         }
         Quantity(model = state, listener = listener, modifier = Modifier.padding(start = 8.dp))
     }

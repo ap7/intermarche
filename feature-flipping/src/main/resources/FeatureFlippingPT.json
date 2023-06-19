@@ -459,7 +459,7 @@
       "isEnabled": false
     },
     {
-      "id": "tech_social_login_with_apple",
+      "id": "social_login_with_apple",
       "name": "Social Login avec apple",
       "description": "active la connexion avec apple",
       "isEnabled": false

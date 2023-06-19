@@ -27,6 +27,7 @@
             android:text="@{model.mode.label}"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/delivery_label_barrier"
             tools:text="Livraison au pied du domicile - Standard" />
 
         <TextView
@@ -39,6 +40,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="@+id/labelDeliveryText"
             app:layout_constraintTop_toBottomOf="@+id/labelDeliveryText"
+            app:layout_constraintEnd_toStartOf="@+id/delivery_label_barrier"
             tools:text="A partir du vendredi 23 septembre"
             app:layout_constraintHorizontal_bias="0.0"
             />
@@ -94,6 +96,13 @@
             app:layout_constraintTop_toTopOf="@+id/labelDeliveryText"
             tools:visibility="visible"
             tools:text="7,75€" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/delivery_label_barrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="start"
+            app:constraint_referenced_ids="feeDeliveryText,tagStatusText" />
 
 
         <androidx.constraintlayout.widget.Barrier

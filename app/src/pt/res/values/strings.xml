@@ -1276,13 +1276,9 @@
     <string name="store_locator_cell_choose_label">Escolher</string>
     <string name="store_locator_cell_chosen_label">A minha loja</string>
     <string name="store_locator_cell_closed_will_open_same_day_msg">Fechada • Abre às %s</string>
-    <string name="store_locator_cell_closed_will_open_same_day_msg_with_font"><![CDATA[
-    font color="#f48a3a"><b>Fechada</b></font> • Abre às %s
-    ]]></string>
+    <string name="store_locator_cell_closed_will_open_same_day_msg_with_font" formatted="false"><![CDATA[  <font color="#f48a3a"><b>Fechada</b></font> • Abre às %s ]]></string>
     <string name="store_locator_cell_closed_will_open_next_days_msg">Fechada • Abre %s às %s</string>
-    <string name="store_locator_cell_closed_will_open_next_days_msg_with_font"><![CDATA[
-    font color="#f48a3a"><b>Fechada</b></font> • Abre <b>%s</b> às %s
-    ]]></string>
+    <string name="store_locator_cell_closed_will_open_next_days_msg_with_font" formatted="false"><![CDATA[<font color="#f48a3a"><b>Fechada</b></font> • Abre <b>%s</b> às %s]]></string>
     <string name="store_locator_cell_detail">%1$s • %2$s</string>
     <string name="store_locator_cell_open_till_msg">Aberta até às %s</string>
     <string name="store_locator_cell_open_till_msg_with_font"><![CDATA[<font color="#56A559"><b>Aberta</font> até às %s</b>]]></string>

@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.shared.retailmedia
 import androidx.databinding.ObservableArrayList
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager.Direction
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
@@ -114,6 +115,15 @@ abstract class SliderProductsRetailMedia(
     open fun notifyProductListChange(list: List<ProductItemViewModel>) {
         productViewModels.clear()
         productViewModels.addAll(list)
+    }
+
+    fun sendUserSlideInteraction(scrollDirection: Direction) {
+        retailMediaAdFormat.retailMediaAd.auctionId?.let { auctionId ->
+            tagManager.sendRetailMediaInteraction(
+                auctionId = auctionId,
+                direction = scrollDirection
+            )
+        }
     }
 
     private fun onFormatShowed() {

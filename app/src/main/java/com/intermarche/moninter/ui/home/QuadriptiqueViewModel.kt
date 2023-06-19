@@ -22,6 +22,8 @@ import androidx.viewpager2.widget.ViewPager2
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager.Direction.LEFT
+import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager.Direction.RIGHT
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.retailmedia.Quadriptique
@@ -31,6 +33,11 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.home.view.QuadriptiqueRedirectionUiModel
 import com.intermarche.moninter.ui.home.view.QuadriptiqueV2Compose
+import com.intermarche.moninter.ui.home.view.ScrollDirection
+import com.intermarche.moninter.ui.home.view.ScrollDirection.BOTTOM_TO_TOP
+import com.intermarche.moninter.ui.home.view.ScrollDirection.END_TO_START
+import com.intermarche.moninter.ui.home.view.ScrollDirection.START_TO_END
+import com.intermarche.moninter.ui.home.view.ScrollDirection.TOP_TO_BOTTOM
 import com.intermarche.moninter.ui.product.productcell.ProductItemViewCompose
 import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatInteractionListener
 import com.intermarche.moninter.ui.shared.retailmedia.SliderProductsRetailMedia
@@ -164,13 +171,29 @@ fun bindQuadriptyqueV2(
         view.setContent {
             MonInterTheme {
                 val productUiState = viewModel.stateFlow.collectAsStateWithLifecycle()
+
                 QuadriptiqueV2Compose(
                     redirectionUiModel = quadriptiqueRedirectionUiModel,
                     productUiList = productUiState.value,
                     bannerBackgroundImage = viewModel.bannerBackground,
-                    onClick = viewModel::onRedirectionClicked
+                    onClick = viewModel::onRedirectionClicked,
+                    onScrollChangeListener = { scrollDirection, _ ->
+                        viewModel.onScrollChangeListener(scrollDirection)
+                    }
                 )
             }
         }
+    }
+}
+
+fun SliderProductsRetailMedia.onScrollChangeListener(
+    scrollDirection: ScrollDirection
+) {
+    when (scrollDirection) {
+        START_TO_END -> RIGHT
+        END_TO_START -> LEFT
+        TOP_TO_BOTTOM, BOTTOM_TO_TOP -> null
+    }?.let {
+        this.sendUserSlideInteraction(scrollDirection = it)
     }
 }

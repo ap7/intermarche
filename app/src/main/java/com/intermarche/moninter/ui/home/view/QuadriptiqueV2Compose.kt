@@ -37,16 +37,15 @@ import com.intermarche.moninter.ui.home.view.QuadriptiqueUiConfig.QUADRIPTIQUE_B
 import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering.QUADRIPTIQUE_SLIDER
 import com.intermarche.moninter.ui.product.productcell.ProductItemViewCompose
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
-import dev.chrisbanes.snapper.ExperimentalSnapperApi
 
-@OptIn(ExperimentalSnapperApi::class)
 @Composable
 fun QuadriptiqueV2Compose(
     redirectionUiModel: QuadriptiqueRedirectionUiModel,
     productUiList: List<ProductItemViewModel>,
     bannerBackgroundImage: String? = null,
     bannerBackgroundColor: Color? = null,
-    onClick: (() -> Unit)? = null
+    onClick: (() -> Unit)? = null,
+    onScrollChangeListener: (scrollDirection: ScrollDirection, offset: Int) -> Unit = { _, _ -> }
 ) {
     val modifier = bannerBackgroundColor?.takeIf { bannerBackgroundImage.isNullOrBlank() }?.let {
         Modifier.background(bannerBackgroundColor)
@@ -65,11 +64,12 @@ fun QuadriptiqueV2Compose(
             )
         }
         val hasForeground = redirectionUiModel.foregroundImage.isNotBlank()
+        val scrollState = rememberScrollState()
         Row(
             modifier = Modifier
                 .requiredHeight(QUADRIPTIQUE_BLOC_HEIGHT)
                 .fillMaxWidth()
-                .horizontalScroll(rememberScrollState())
+                .horizontalScroll(scrollState)
                 .padding(all = DP_16)
                 .align(Alignment.Center),
             horizontalArrangement = if (productUiList.size == 1 && !hasForeground) {
@@ -97,6 +97,10 @@ fun QuadriptiqueV2Compose(
                 }
             }
         }
+        ScrollListenerDirection(
+            scrollState = scrollState,
+            onScrollChangeListener = onScrollChangeListener
+        )
     }
 }
 

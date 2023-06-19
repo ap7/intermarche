@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.retailmedia.Marronniers
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
+import com.intermarche.moninter.ui.home.onScrollChangeListener
 import com.intermarche.moninter.ui.home.view.QuadriptiqueRedirectionUiModel
 import com.intermarche.moninter.ui.home.view.QuadriptiqueV2Compose
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
@@ -88,7 +89,10 @@ fun bindMarroniers(
                     redirectionUiModel = viewModel.quadriptiqueRedirectionUiModel,
                     productUiList = productUiState.value,
                     bannerBackgroundColor = viewModel.backgroundColor?.let { Color(it) },
-                    onClick = viewModel::onRedirectionClicked
+                    onClick = viewModel::onRedirectionClicked,
+                    onScrollChangeListener = { scrollDirection, _ ->
+                        viewModel.onScrollChangeListener(scrollDirection)
+                    }
                 )
             }
         }

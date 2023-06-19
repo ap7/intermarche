@@ -46,12 +46,6 @@ class DiptyqueV2ViewModel(
         }
 
         override fun onPageSelected(position: Int) {
-            tagManager.sendRetailMediaClick(
-                retailMediaAd = diptyqueV2.retailMediaAd,
-                from = fromCalled,
-                enableRetailMediaTags = false
-            )
-
             diptyqueV2.retailMediaAd.auctionId.takeUnless { it.isNullOrBlank() }?.let { auctionId ->
                 val scrollDirection: Direction? = when {
                     currentPagePosition == position -> null
@@ -59,10 +53,7 @@ class DiptyqueV2ViewModel(
                     else -> LEFT
                 }
                 scrollDirection?.let {
-                    tagManager.sendRetailMediaInteraction(
-                        auctionId = auctionId,
-                        direction = scrollDirection
-                    )
+                    sendUserSlideInteraction(it)
                 }
             }
             currentPagePosition = position

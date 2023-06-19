@@ -44,6 +44,13 @@ object BannerConfig {
         }
 
     private fun resolvePlacementId(debugId: Int, releaseId: Int) =
-        if (BuildConfig.DEBUG) debugId
-        else releaseId
+        if (isRelease) {
+            releaseId
+        } else {
+            debugId
+        }
+}
+
+val isRelease: Boolean by lazy {
+    BuildConfig.BUILD_TYPE.contains("release", ignoreCase = true)
 }

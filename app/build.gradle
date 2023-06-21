@@ -227,6 +227,7 @@ android {
             unitTests.returnDefaultValues = true
         }
     }
+    namespace 'com.intermarche.moninter'
 
     buildFeatures {
         dataBinding true

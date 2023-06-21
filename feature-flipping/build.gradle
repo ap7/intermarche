@@ -35,6 +35,7 @@ android {
             buildConfigField "String", "FF_FILENAME", "\"FeatureFlippingPT.json\""
         }
     }
+    namespace 'com.intermarche.moninter.featureflipping'
 }
 
 dependencies {

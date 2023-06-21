@@ -44,6 +44,7 @@ android {
             jvmArgs '-noverify'
         }
     }
+    namespace 'com.intermarche.moninter.utils'
 }
 
 dependencies {

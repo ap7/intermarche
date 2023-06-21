@@ -43,6 +43,7 @@ android {
             dimension "country"
         }
     }
+    namespace 'com.intermarche.moninter.domain'
 }
 
 dependencies {

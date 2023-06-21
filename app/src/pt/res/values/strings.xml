@@ -1816,6 +1816,7 @@
         <item quantity="many">DE DESCONTO\nEM CARTÃO</item>
         <item quantity="other">DE DESCONTO\nEM CARTÃO</item>
     </plurals>
+    <string name="benefit_loyalty_card">T_cumulés sur votre carte</string>
     <string name="benefit_bundle_discount_text"><![CDATA[NO<br /><font color="#fff35f">%1$s.º</font>]]></string>
     <string name="benefit_bundle_discount_unit_text"><![CDATA[<font color="#fff35f">OFERECIDO</font>]]></string>
     <string name="benefit_bundle_discount_unit_plurals_text"><![CDATA[<font color="#fff35f">OFERECIDOS</font>]]></string>
@@ -3249,5 +3250,17 @@
     <string name="opening_days_sheet_title">T_Horaires du magasin</string>
     <string name="exceptional_opening_days_sheet_title">T_Ouvertures exceptionnelles :</string>
     <string name="exceptional_closure_days_sheet_title">T_Fermetures exceptionnelles :</string>
+
+    <plurals name="benefit_bundle_discount_amount">
+      <item quantity="one">T_encore %s article pour bénéficier de l’offre</item>
+      <item quantity="other">T_encore %s articles pour bénéficier de l’offre</item>
+    </plurals>
+
+    <plurals name="benefit_bundle_discount_amount_more">
+      <item quantity="one">T_encore %s article pour bénéficier d’une remise complémentaire</item>
+      <item quantity="other">T_encore %s articles pour bénéficier d’une remise complémentaire</item>
+    </plurals>
+
+    <string name="benefit_bundle_discount_amount_applied">T_vous bénéficiez de %s de remise</string>
 </resources>
 

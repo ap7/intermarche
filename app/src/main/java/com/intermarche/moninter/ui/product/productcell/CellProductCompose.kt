@@ -356,7 +356,7 @@ fun BenefitPrice(
         verticalAlignment = Alignment.CenterVertically
     ) {
         benefit?.let {
-            BenefitCard(benefit = it)
+            BenefitCard(benefit = it, productQuantity = state.quantity)
         } ?: kotlin.run {
             Spacer(Modifier.width(NEW_IMAGE_SIZE))
         }

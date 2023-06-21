@@ -143,7 +143,8 @@ internal fun ProductCellRightColumn(
 
             BenefitCardSection(
                 shouldDisplayPrice = state.shouldDisplayPrice(),
-                benefit = state.benefit, modifier = Modifier.wrapContentWidth().padding(top = 8.dp, end = 16.dp)
+                benefit = state.benefit, modifier = Modifier.wrapContentWidth().padding(top = 8.dp, end = 32.dp),
+                productQuantity = state.quantity
             )
 
             Spacer(
@@ -181,11 +182,15 @@ internal fun ProductCellRightColumn(
 internal fun BenefitCardSection(
     modifier: Modifier = Modifier,
     shouldDisplayPrice: Boolean,
-    benefit: Benefit?
+    benefit: Benefit?,
+    productQuantity: Int
 ) {
     if (shouldDisplayPrice && benefit != null) {
         if (CellProductRenderChooser.isProductCellRedesignEnabled) {
-            BenefitCard(benefit = benefit, modifier = modifier, style = BenefitViewStyle.COMPACT)
+            BenefitCard(
+                benefit = benefit, modifier = modifier,
+                isCartRendering = true, productQuantity = productQuantity
+            )
         } else {
             BenefitCardOld(benefit)
         }

@@ -134,7 +134,7 @@ private fun PresentBenefitsV2Fragmented() {
                 benefitAcPct,
                 benefitAcDevice
             ).forEach {
-                BenefitCard(benefit = it, style = BenefitViewStyle.FRAGMENTED)
+                BenefitCard(benefit = it, productQuantity = 1)
             }
         }
     }
@@ -158,7 +158,7 @@ private fun PresentBenefitsV2Compact() {
                 benefitAcPct,
                 benefitAcDevice
             ).forEach {
-                BenefitCard(benefit = it, style = BenefitViewStyle.COMPACT)
+                BenefitCard(benefit = it, isCartRendering = true, productQuantity = 1)
             }
         }
     }

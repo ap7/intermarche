@@ -164,7 +164,8 @@ fun ProductDetailFooterBenefitPriceBlocCompose(
     ) {
         FooterBenefitsListCompose(
             modifier = Modifier.weight(1F, fill = true),
-            benefits = benefits
+            benefits = benefits,
+            productQuantity = state?.quantity ?: 0
         )
         state?.let { cellProductUiState ->
             cellProductUiState.price?.let {
@@ -188,7 +189,11 @@ fun ProductDetailFooterBenefitPriceBlocCompose(
 }
 
 @Composable
-private fun FooterBenefitsListCompose(modifier: Modifier, benefits: List<Benefit>) {
+private fun FooterBenefitsListCompose(
+    modifier: Modifier,
+    benefits: List<Benefit>,
+    productQuantity: Int
+) {
     if (benefits.isNotEmpty()) {
         BoxWithConstraints(
             modifier = modifier,
@@ -216,7 +221,8 @@ private fun FooterBenefitsListCompose(modifier: Modifier, benefits: List<Benefit
             ) {
                 benefits.forEach {
                     BenefitCard(
-                        benefit = it
+                        benefit = it,
+                        productQuantity = productQuantity
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                 }

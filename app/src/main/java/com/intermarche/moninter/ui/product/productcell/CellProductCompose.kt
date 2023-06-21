@@ -67,12 +67,14 @@ import com.intermarche.moninter.ui.smartconsoDesignSystem.SmartConsoColors
 import com.intermarche.moninter.ui.utils.toComposeColor
 import com.intermarche.moninter.utils.ComposePackagePrivate
 
+@OptIn(ComposePackagePrivate::class)
 @Composable
 fun CellProductSlider(
     state: CellProductUiState,
     listener: (CellProductActions, CellProductUiState) -> Unit,
     listActionsOverflow: ArrayList<Pair<String, () -> Unit>> = arrayListOf(),
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isCartScope: Boolean = false
 ) {
     ItmCard(
         modifier = modifier
@@ -86,14 +88,24 @@ fun CellProductSlider(
             ),
         withElevation = true
     ) {
-        CellProduct(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight(),
-            state = state,
-            listener = listener,
-            listActionsOverflow = listActionsOverflow
-        )
+        // Use Cart Product Card for lucky cart
+        if (isCartScope) {
+            CartCellProduct(
+                modifier = Modifier
+                    .fillMaxSize(),
+                state = state,
+                listener = listener,
+                listActionsOverflow = listActionsOverflow
+            )
+        } else {
+            CellProduct(
+                modifier = Modifier
+                    .fillMaxSize(),
+                state = state,
+                listener = listener,
+                listActionsOverflow = listActionsOverflow
+            )
+        }
     }
 }
 

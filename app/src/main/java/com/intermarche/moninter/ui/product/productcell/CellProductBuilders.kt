@@ -282,6 +282,7 @@ fun CellProductSlider(
     CellProductSlider(
         state = viewModel.state,
         listener = viewModel.listener,
-        modifier = modifier
+        modifier = modifier,
+        isCartScope = true
     )
 }

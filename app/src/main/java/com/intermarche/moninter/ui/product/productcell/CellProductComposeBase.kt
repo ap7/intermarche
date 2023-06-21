@@ -155,7 +155,7 @@ internal fun ProductCellRightColumn(
 
             Pictos(state = state, modifier = Modifier.padding(top = 8.dp, end = 8.dp))
 
-            // Benefit and price
+            // Price
             CartPrice(
                 state = state,
                 listener = listener,
@@ -207,7 +207,7 @@ internal fun CartPrice(
     Row(verticalAlignment = Alignment.Bottom, modifier = modifier.fillMaxWidth()) {
         Spacer(modifier = Modifier.weight(1f))
         if (state.shouldDisplayPrice()) {
-            state.price?.let { CellPrice(it) }
+            state.price?.let { CellPrice(it, state.renderingMode) }
         }
         Quantity(model = state, listener = listener, modifier = Modifier.padding(start = 8.dp))
     }

@@ -366,7 +366,7 @@ fun BenefitPrice(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                CellPrice(state.price)
+                CellPrice(state.price, state.renderingMode)
                 Spacer(Modifier.width(8.dp))
                 Quantity(state, listener)
             }

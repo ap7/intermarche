@@ -31,6 +31,13 @@ val price = TextStyle(
     lineHeight = 24.sp
 )
 
+val priceCart = TextStyle(
+    fontSize = 16.sp,
+    fontFamily = intermarcheFont,
+    fontWeight = FontWeight.Bold,
+    lineHeight = 16.sp
+)
+
 // old_price  in figma
 
 val oldPrice = TextStyle(
@@ -39,6 +46,14 @@ val oldPrice = TextStyle(
     fontWeight = FontWeight.Bold,
     lineHeight = 16.sp
 )
+
+val oldPriceCart = TextStyle(
+    fontFamily = intermarcheFont,
+    fontSize = 12.sp,
+    fontWeight = FontWeight.Bold,
+    lineHeight = 12.sp
+)
+
 // price_by_unit in figma
 
 val priceByUnit = TextStyle(

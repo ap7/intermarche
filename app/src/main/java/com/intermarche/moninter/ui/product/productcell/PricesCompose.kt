@@ -15,17 +15,22 @@ import com.intermarche.moninter.ui.utils.highLightPromotionBackground
 
 @Composable
 fun CellPrice(
-    priceModel: ProductPriceModel
+    priceModel: ProductPriceModel,
+    cellRenderingMode: CellProductCartRendering
 ) {
+    val isCartRendering = cellRenderingMode == CellProductCartRendering.CART
     Column(
         modifier = Modifier,
         horizontalAlignment = Alignment.End
     ) {
-        MainPriceText(isHighlighted = priceModel.isPriceHighlighted, priceText = priceModel.price)
+        MainPriceText(
+            isHighlighted = priceModel.isPriceHighlighted, priceText = priceModel.price,
+            cellRenderingMode = cellRenderingMode
+        )
         priceModel.strikeThroughPrice?.let {
             Text(
                 text = stringResource(R.string.old_price_prefix, it),
-                style = oldPrice
+                style = if (isCartRendering) oldPriceCart else oldPrice
             )
         }
 
@@ -39,7 +44,13 @@ fun CellPrice(
 }
 
 @Composable
-private fun MainPriceText(isHighlighted: Boolean, priceText: String) {
+private fun MainPriceText(
+    isHighlighted: Boolean,
+    priceText: String,
+    cellRenderingMode: CellProductCartRendering
+) {
+
+    val isCartRendering = cellRenderingMode == CellProductCartRendering.CART
     val modifier = if (isHighlighted) {
         Modifier.highLightPromotionBackground(ItmColors.benefitColor)
     } else Modifier
@@ -47,6 +58,6 @@ private fun MainPriceText(isHighlighted: Boolean, priceText: String) {
     Text(
         priceText,
         modifier = modifier,
-        style = price
+        style = if (isCartRendering) priceCart else price
     )
 }

@@ -176,7 +176,7 @@ fun ProductDetailFooterBenefitPriceBlocCompose(
                     Column(
                         horizontalAlignment = Alignment.End
                     ) {
-                        CellPrice(cellProductUiState.price)
+                        CellPrice(cellProductUiState.price, cellProductUiState.renderingMode)
                     }
                     Spacer(Modifier.width(8.dp))
                     Quantity(cellProductUiState, listener)

@@ -13,6 +13,7 @@
         autobind="@{modelRecommended.items}"
         itemDecoration="@{modelRecommended.getItemDecoration()}"
         onScrollListener="@{modelRecommended.onScrollListener}"
+        adaptPagingUpdate="@{true}"
         visible="@{modelRecommended.visible}"
         android:layout_width="wrap_content"
         android:layout_height="match_parent"

@@ -189,4 +189,14 @@ class IncentiveBlockSmartConso(
         }
         onIncentiveBlockSmartConsoClicked?.invoke()
     }
+
+    override fun isSameItem(other: AutobindedViewModel?): Boolean =
+        other is IncentiveBlockSmartConso
+
+    override fun equals(other: Any?): Boolean =
+        this === other || (other is IncentiveBlockSmartConso && layout == other.layout)
+
+    override fun hashCode(): Int {
+        return layout
+    }
 }

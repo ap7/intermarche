@@ -8,13 +8,18 @@ import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.utils.isNullOrEmpty
 import com.intermarche.moninter.utils.runSuspendCatching
 import io.reactivex.Single
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.rx2.await
 
 class IncidentsUseCase(
     private val repository: IncidentsRepository,
-    val userStoresManager: UserStoresManager
+    val userStoresManager: UserStoresManager,
+    // FIXME to move to repo with refacto getStore
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) {
     val globalIncident: Flow<GlobalIncident?> = repository.globalIncident.map { globalIncident ->
         if (globalIncident != null) {
@@ -27,7 +32,7 @@ class IncidentsUseCase(
                 globalIncident
             }
         } else null
-    }
+    }.flowOn(backgroundDispatcher)
 
     suspend fun onUserActionGlobalIncident(globalIncident: GlobalIncident) {
         repository.setGlobalIncidentHandled(globalIncident.id)

@@ -13,14 +13,18 @@ import com.intermarche.moninter.domain.incidents.StatusIncidents.CLOSED
 import com.intermarche.moninter.domain.incidents.StatusIncidents.LIVE
 import com.intermarche.moninter.domain.store.Data
 import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import io.reactivex.Single
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
@@ -35,6 +39,12 @@ class IncidentUseCaseTest {
 
     @Mock
     lateinit var userStoresManager: UserStoresManager
+
+    private val testDispatcher = UnconfinedTestDispatcher()
+
+    @ExperimentalCoroutinesApi
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule(testDispatcher)
 
     @Test
     fun `test global incident flow with specific stores`() = runTest {

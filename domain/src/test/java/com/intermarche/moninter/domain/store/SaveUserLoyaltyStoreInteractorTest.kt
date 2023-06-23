@@ -4,7 +4,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
-import io.reactivex.Single
+import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -55,13 +55,17 @@ class SaveUserLoyaltyStoreInteractorTest {
     }
 
     @Test
-    fun should_get_store_detail_and_save_to_userProfile_when_save_loyaltyStore() {
+    fun should_get_store_detail_and_save_to_userProfile_when_save_loyaltyStore() = runTest {
         // Given
         val loyaltyStore = Data.store
-        given(storeRepository.getStoreDetails(loyaltyStore.id)).willReturn(Single.just(loyaltyStore))
+        given(storeRepository.getStoreDetails(loyaltyStore.id)).willReturn(
+            Result.success(
+                loyaltyStore
+            )
+        )
 
         // When
-        val test = interactor.execute(loyaltyStore.id).test()
+        val test = interactor.execute(loyaltyStore.id).test().await()
 
         // Then
         test.assertComplete()

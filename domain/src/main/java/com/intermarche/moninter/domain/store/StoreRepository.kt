@@ -11,7 +11,7 @@ interface StoreRepository {
     suspend fun fetchStores(query: Query): Result<StoresSearchResult>
     suspend fun fetchStoresIdDelivered(city: String, zipCode: String): Result<List<String>>
     fun searchStores(query: Query): Single<List<Store>>
-    fun getStoreDetails(id: String, forceLoad: Boolean = false): Single<Store>
+    suspend fun getStoreDetails(id: String, forceLoad: Boolean = false): Result<Store>
     fun checkPassword(storeId: String, accessCode: String): Single<Boolean>
     suspend fun getNextTimeSlot(storeId: String): Result<List<NextTimeSlot>>
 

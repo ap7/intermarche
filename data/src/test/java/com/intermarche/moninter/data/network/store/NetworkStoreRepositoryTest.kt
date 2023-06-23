@@ -25,6 +25,7 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockResponse
 import org.junit.After
+import org.junit.Assert
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
@@ -84,7 +85,8 @@ class NetworkStoreRepositoryTest {
         val observer = TestObserver<List<Store>>()
         networkStoreRepository.searchStores(
             StoreRepository.Query(
-                LatLon(2.23, 45.54), 20,
+                LatLon(2.23, 45.54),
+                20,
                 LatLonBounds.create(LatLon(2.23, 45.54), 1000)
             )
         ).subscribe(observer)
@@ -99,7 +101,8 @@ class NetworkStoreRepositoryTest {
         val observer = TestObserver<List<Store>>()
         networkStoreRepository.searchStores(
             StoreRepository.Query(
-                LatLon(2.23, 45.54), 20,
+                LatLon(2.23, 45.54),
+                20,
                 LatLonBounds.create(LatLon(2.23, 45.54), 1000)
             )
         ).subscribe(observer)
@@ -107,13 +110,13 @@ class NetworkStoreRepositoryTest {
     }
 
     @Test
-    fun should_get_store_detail_successfully() {
+    fun should_get_store_detail_successfully() = runTest {
         mockServer.setDispatcher {
             createMockResponseFromTestResource("storedetail.json")
         }
-        val observer = TestObserver<Store>()
-        networkStoreRepository.getStoreDetails("06583").subscribe(observer)
-        observer.assertNoErrors()
+
+        networkStoreRepository.getStoreDetails("06583")
+
         verify(detailsCache).put(eq("06583"), any(), any())
     }
 
@@ -172,33 +175,32 @@ class NetworkStoreRepositoryTest {
     }
 
     @Test
-    fun should_get_cache_for_details_when_it_is_present() {
+    fun should_get_cache_for_details_when_it_is_present() = runTest {
         // Given
 
         given(detailsCache.get("storeId")).willReturn(data.domain.store)
 
         // When
-        val test = repository.getStoreDetails("storeId").test()
+        val result = repository.getStoreDetails("storeId")
 
         // Then
-        test.assertValueCount(1)
-            .assertValueAt(0) { it === data.domain.store }
+        Assert.assertEquals(result.getOrNull(), data.domain.store)
 
         verifyNoInteractions(storeApi)
     }
 
     @Test
-    fun should_not_get_cache_for_details_when_forceLoad_is_true() {
+    fun should_not_get_cache_for_details_when_forceLoad_is_true() = runTest {
         // Given
 
-        given(storeApi.storeDetails(eq("storeId"))).willReturn(Single.just(data.json.storeJson))
+        given(storeApi.storeDetails(eq("storeId")))
+            .willReturn(data.json.storeJson)
 
         // When
-        val test = repository.getStoreDetails("storeId", forceLoad = true).test()
+        val result = repository.getStoreDetails("storeId", forceLoad = true)
 
         // Then
-        test.assertValueCount(1)
-            .assertValueAt(0) { it == data.domain.store }
+        Assert.assertEquals(result.getOrNull(), data.domain.store)
 
         verify(detailsCache, never()).get(any())
         verify(detailsCache).put(eq("storeId"), eq(data.domain.store), any())

@@ -44,6 +44,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle1
 import com.intermarche.moninter.ui.designsystem.molecules.store.StoreNameCompose
 import com.intermarche.moninter.ui.designsystem.molecules.store.StoreServiceItemCompose
+import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -68,18 +69,32 @@ fun StoreDetailScreenCompose(
             },
             modifier = Modifier.fillMaxSize()
         ) {
-            StoreInfoCompose(
-                storeDetailUiState = storeDetailUiState,
-                onAction = { action ->
-                    onAction(action)
-                },
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .background(ItmColors.blueGrey)
-                    .padding(it)
-                    .padding(16.dp)
-            )
+            if (storeDetailUiState.errorRes != null) {
+                EmptyState(
+                    titleRes = R.string.store_locator_result_error_title,
+                    descRes = storeDetailUiState.errorRes,
+                    primaryActionLabelRes = R.string.retry,
+                    primaryAction = {
+                        onAction(StoreDetailActions.RetryStoreDetailsCall)
+                    },
+                    imageRef = R.drawable.img_warning_connect,
+                    modifier = Modifier
+                        .background(ItmColors.blueGrey)
+                )
+            } else {
+                StoreInfoCompose(
+                    storeDetailUiState = storeDetailUiState,
+                    onAction = { action ->
+                        onAction(action)
+                    },
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .verticalScroll(rememberScrollState())
+                        .background(ItmColors.blueGrey)
+                        .padding(it)
+                        .padding(16.dp)
+                )
+            }
         }
     }
 }
@@ -90,36 +105,37 @@ fun StoreInfoCompose(
     onAction: (StoreDetailActions) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val store = storeDetailUiState.store
     Column(
         modifier = modifier
     ) {
-        StoreNameCompose(
-            storeName = store.fullStoreName,
-            storeVocation = store.modelLabel
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-        StoreAddressInfoCompose(store)
-        Spacer(modifier = Modifier.height(8.dp))
-        StoreDeliveryTypes(store = store)
-        Spacer(modifier = Modifier.height(16.dp))
-        SegmentedButtons(
-            firstButton = SegmentedButtonConfig(
-                label = stringResource(id = R.string.store_detail_cta_itinerary_label),
-                image = R.drawable.ic_itinerary_image,
-                action = StoreDetailActions.GoToItinerary
-            ),
-            secondButton = SegmentedButtonConfig(
-                label = stringResource(id = R.string.store_detail_cta_call_label),
-                image = R.drawable.ic_phone_image,
-                action = StoreDetailActions.CallStore
-            ),
-            onButtonClick = { onAction(it) },
-            modifier = Modifier
-                .fillMaxWidth()
-                .align(CenterHorizontally)
-        )
-        Spacer(modifier = Modifier.height(32.dp))
+        storeDetailUiState.store?.let { store ->
+            StoreNameCompose(
+                storeName = store.fullStoreName,
+                storeVocation = store.modelLabel
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            StoreAddressInfoCompose(store)
+            Spacer(modifier = Modifier.height(8.dp))
+            StoreDeliveryTypes(store = store)
+            Spacer(modifier = Modifier.height(16.dp))
+            SegmentedButtons(
+                firstButton = SegmentedButtonConfig(
+                    label = stringResource(id = R.string.store_detail_cta_itinerary_label),
+                    image = R.drawable.ic_itinerary_image,
+                    action = StoreDetailActions.GoToItinerary
+                ),
+                secondButton = SegmentedButtonConfig(
+                    label = stringResource(id = R.string.store_detail_cta_call_label),
+                    image = R.drawable.ic_phone_image,
+                    action = StoreDetailActions.CallStore(store.contact?.tel ?: "")
+                ),
+                onButtonClick = { onAction(it) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .align(CenterHorizontally)
+            )
+            Spacer(modifier = Modifier.height(32.dp))
+        }
         storeDetailUiState.storeOpenTillMessageUi?.let {
             StoreOpeningStateCompose(
                 state = it,
@@ -141,7 +157,9 @@ fun StoreInfoCompose(
             ItmFilledButton(
                 labelRes = R.string.store_detail_cta_choose_label,
                 onClick = {
-                    onAction(StoreDetailActions.ChangeStore)
+                    storeDetailUiState.store?.let {
+                        onAction(StoreDetailActions.ChangeStore(it))
+                    }
                 },
                 modifier = Modifier
                     .align(CenterHorizontally)

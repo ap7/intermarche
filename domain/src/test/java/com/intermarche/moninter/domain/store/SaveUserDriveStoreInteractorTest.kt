@@ -10,7 +10,6 @@ import com.intermarche.moninter.utils.inOrder
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import io.reactivex.Completable
-import io.reactivex.Single
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Test
@@ -79,7 +78,9 @@ class SaveUserDriveStoreInteractorTest {
     @Test
     fun should_trigger_error_and_not_do_local_save_when_web_sync_failed() {
         // Given
-        given(storesManager.saveStore(any())).willReturn(Completable.error(RuntimeException("test error")))
+        given(storesManager.saveStore(any())).willReturn(
+            Completable.error(RuntimeException("test error"))
+        )
 
         // When
         val test = interactor.execute(Data.store).test()
@@ -125,19 +126,19 @@ class SaveUserDriveStoreInteractorTest {
     }
 
     @Test
-    fun should_save_store_when_invoking_interactor_with_storeId() {
+    fun should_save_store_when_invoking_interactor_with_storeId() = runTest {
         // Given
         given(storesManager.saveStore(any())).willReturn(Completable.complete())
 
         val savedStore = Data.store.copy(id = "storeId")
         given(storeRepository.getStoreDetails(eq("storeId"), any())).willReturn(
-            Single.just(
+            Result.success(
                 savedStore
             )
         )
 
         // When
-        val test = interactor.execute("storeId").test()
+        val test = interactor.execute("storeId").test().await()
 
         // Then
         test.assertComplete()

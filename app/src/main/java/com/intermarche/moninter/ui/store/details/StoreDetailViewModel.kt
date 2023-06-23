@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
+import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -14,12 +15,12 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
-import com.intermarche.moninter.ui.shared.entities.parcelable
 import com.intermarche.moninter.ui.store.ChangeStoreManager
 import com.intermarche.moninter.ui.store.ChangeStoreManagerImp
-import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_STORE
+import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_STORE_ID
 import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_STORE_TYPE
 import com.intermarche.moninter.ui.store.data.StoreType
+import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.runSuspendCatching
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -34,9 +35,10 @@ import kotlinx.coroutines.rx2.await
 
 @Suppress("LongParameterList")
 class StoreDetailViewModel(
-    val store: Store,
+    val storeId: String,
     val storeType: StoreType,
     private val mapper: StoreDetailUiMapper,
+    private val userStoresManager: UserStoresManager,
     private val localStoreRepository: UserLocalStoreRepository,
     private val locationSource: LocationSource,
     private val storesManager: UserStoresManager,
@@ -55,7 +57,7 @@ class StoreDetailViewModel(
         saveDriveStore,
         usualProductsRepository
     ) {
-    private val _state = MutableStateFlow(StoreDetailUiState(store))
+    private val _state = MutableStateFlow(StoreDetailUiState())
     val state: StateFlow<StoreDetailUiState> = _state
 
     private val _event = MutableSharedFlow<StoreDetailUiEvent>()
@@ -71,12 +73,16 @@ class StoreDetailViewModel(
     val bottomSheetState: SharedFlow<Boolean> = _bottomSheetState
 
     init {
+        fetchStoreDetails()
+    }
+
+    private fun prepareData(store: Store) {
         viewModelScope.launch(backgroundDispatcher) {
             _state.update {
-                it.copy(isLoading = true)
+                it.copy(isLoading = true, errorRes = null)
             }
             val isLocalStore = localStoreRepository.getLocalStore()?.let {
-                it.id == store.id
+                it.id == storeId
             } ?: false
             val state = mapper.map(store)
             _state.update {
@@ -88,10 +94,34 @@ class StoreDetailViewModel(
         }
     }
 
+    fun fetchStoreDetails() {
+        viewModelScope.launch(backgroundDispatcher) {
+            _state.update {
+                it.copy(errorRes = null, isLoading = true)
+            }
+            userStoresManager.fetchStoreDetails(storeId = storeId, forceLoad = true)
+                .onSuccess {
+                    prepareData(it)
+                }
+                .onFailure { error ->
+                    _state.update {
+                        it.copy(
+                            errorRes = error.toCommonErrorStringRes(
+                                specificMessageRes = R.string.error_tech_message
+                            ),
+                            isLoading = false
+                        )
+                    }
+                }
+        }
+    }
+
     fun getLastKnownLocation() {
         viewModelScope.launch(backgroundDispatcher) {
             val location = locationSource.getLastLocation().getOrNull()
-            _event.emit(StoreDetailUiEvent.LastKnownLocationFetch(location))
+            _state.value.store?.address?.let {
+                _event.emit(StoreDetailUiEvent.LastKnownLocationFetch(location, it))
+            }
         }
     }
 
@@ -99,10 +129,14 @@ class StoreDetailViewModel(
         _state.update { it.copy(isLoading = true) }
         viewModelScope.launch(backgroundDispatcher) {
             runSuspendCatching {
-                saveStore(store, storeType, force).await()
+                state.value.store?.let {
+                    saveStore(it, storeType, force).await()
+                }
             }.onSuccess {
                 _state.update { it.copy(isLoading = false) }
-                _event.emit(StoreDetailUiEvent.ChangeStoreSuccess)
+                _state.value.store?.let {
+                    _event.emit(StoreDetailUiEvent.ChangeStoreSuccess(it))
+                }
             }.onFailure {
                 _state.update { it.copy(isLoading = false) }
                 _event.emit(StoreDetailUiEvent.ChangeStoreFailure(it))
@@ -120,6 +154,7 @@ class StoreDetailViewModel(
 @Suppress("LongParameterList")
 class StoreDetailViewModelFactory(
     private val mapper: StoreDetailUiMapper,
+    private val userStoresManager: UserStoresManager,
     private val localStoreRepository: UserLocalStoreRepository,
     private val locationSource: LocationSource,
     private val storesManager: UserStoresManager,
@@ -131,13 +166,13 @@ class StoreDetailViewModelFactory(
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
-        val store = extras[DEFAULT_ARGS_KEY]?.parcelable<Store>(EXTRA_STORE)!!
+        val storeId = extras[DEFAULT_ARGS_KEY]?.getString(EXTRA_STORE_ID)!!
         val storeType = StoreType.fromInt(
             extras[DEFAULT_ARGS_KEY]?.getInt(EXTRA_STORE_TYPE, StoreType.DRIVE.value)
                 ?: StoreType.DRIVE.value
         )!!
         return StoreDetailViewModel(
-            store, storeType, mapper, localStoreRepository, locationSource,
+            storeId, storeType, mapper, userStoresManager, localStoreRepository, locationSource,
             storesManager,
             userProfile,
             saveDriveStore,

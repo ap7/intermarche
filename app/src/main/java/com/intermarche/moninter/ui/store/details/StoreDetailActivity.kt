@@ -59,16 +59,14 @@ class StoreDetailActivity :
 
     private fun manageAction(action: StoreDetailActions) {
         when (action) {
-            StoreDetailActions.CallStore -> {
-                viewModel.store.contact?.tel?.let { phoneNumber ->
-                    startActivity(createDialerIntent(phoneNumber))
-                }
+            is StoreDetailActions.CallStore -> {
+                startActivity(createDialerIntent(action.phoneNumber))
             }
 
-            StoreDetailActions.ChangeStore -> {
+            is StoreDetailActions.ChangeStore -> {
                 tagManager.tagEvent(
                     getString(R.string.interaction_store_locator_detail_choose),
-                    "${viewModel.store.id}::${viewModel.store.fullStoreName}"
+                    "${viewModel.storeId}::${action.store.fullStoreName}"
                 )
                 viewModel.changeStore(false)
             }
@@ -95,6 +93,10 @@ class StoreDetailActivity :
             }
 
             is StoreDetailActions.ChangeGasStationSheetState -> {
+            }
+
+            StoreDetailActions.RetryStoreDetailsCall -> {
+                viewModel.fetchStoreDetails()
             }
         }
     }
@@ -130,15 +132,15 @@ class StoreDetailActivity :
                 viewModel.event.collect {
                     when (it) {
                         is StoreDetailUiEvent.LastKnownLocationFetch -> {
-                            showMap(it.latLon)
+                            showMap(it.latLon, it.address)
                         }
 
                         is StoreDetailUiEvent.ChangeStoreFailure -> {
                             manageStoreChangeError(it.throwable)
                         }
 
-                        StoreDetailUiEvent.ChangeStoreSuccess -> {
-                            onStoreSaved(viewModel.store)
+                        is StoreDetailUiEvent.ChangeStoreSuccess -> {
+                            onStoreSaved(it.store)
                         }
                     }
                 }
@@ -160,9 +162,11 @@ class StoreDetailActivity :
                 }
             }
 
-            is PrivateStoreException -> PrivateStorePasswordDialogFragment.newInstance(
-                viewModel.store
-            ).show(supportFragmentManager, "TAG_PRIVATE_STORE")
+            is PrivateStoreException -> {
+                PrivateStorePasswordDialogFragment.newInstance(
+                    throwable.store
+                ).show(supportFragmentManager, "TAG_PRIVATE_STORE")
+            }
 
             else -> displaySnackbar(
                 messageRes = R.string.error_operation_failed,
@@ -171,9 +175,8 @@ class StoreDetailActivity :
         }
     }
 
-    private fun showMap(lastKnownLocation: LatLon?) {
-        tagManager.sendItineraryToStore(viewModel.store.id)
-        val address = viewModel.store.address
+    private fun showMap(lastKnownLocation: LatLon?, address: Store.Address) {
+        tagManager.sendItineraryToStore(viewModel.storeId)
         val uri = if (lastKnownLocation != null) {
             String.format(
                 Locale.ENGLISH,

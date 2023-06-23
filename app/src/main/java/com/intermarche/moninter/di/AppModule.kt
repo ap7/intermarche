@@ -674,7 +674,7 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideProductShelvesViewModelFactory(
-        productCategoryRepository: ProductCategoryRepository,
+        productCategoryRepository: ProductCategoryRepository
     ): ProductShelvesViewModelFactory {
         return ProductShelvesViewModelFactory(productCategoryRepository)
     }
@@ -2252,9 +2252,11 @@ class AppModule(private val application: Application) {
         context: Context
     ): StoreDetailUiMapper = StoreDetailUiMapperImpl(context = context)
 
+    @Suppress("LongParameterList")
     @Provides
     fun provideStoreDetailViewModelFactory(
         mapper: StoreDetailUiMapper,
+        userStoresManager: UserStoresManager,
         localStoreRepository: UserLocalStoreRepository,
         locationSource: LocationSource,
         storesManager: UserStoresManager,
@@ -2264,7 +2266,7 @@ class AppModule(private val application: Application) {
         shoppingCart: ShoppingCart,
         usualProductsRepository: ProductSearchRepository
     ): StoreDetailViewModelFactory = StoreDetailViewModelFactory(
-        mapper, localStoreRepository, locationSource,
+        mapper, userStoresManager, localStoreRepository, locationSource,
         storesManager,
         userProfile,
         saveDriveStore,

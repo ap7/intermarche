@@ -17,6 +17,7 @@ import io.reactivex.Single
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.subjects.BehaviorSubject
 import kotlinx.coroutines.rx2.rxCompletable
+import kotlinx.coroutines.rx2.rxSingle
 import timber.log.Timber
 
 class UserStoresManager(
@@ -35,9 +36,13 @@ class UserStoresManager(
             .switchMapSingle { (optAccount, _) ->
                 getStoreStatus(optAccount.value, forceLoad, updateStoreInfo)
                     .onErrorReturn {
-                        if (it is StoreStatusException) throw it else StoreStatusUnknown(
-                            it
-                        )
+                        if (it is StoreStatusException) {
+                            throw it
+                        } else {
+                            StoreStatusUnknown(
+                                it
+                            )
+                        }
                     }
             }
 
@@ -94,9 +99,9 @@ class UserStoresManager(
         }
     }
 
-/* ****************************************
- * Internal implementation
- * ****************************************/
+    /* ****************************************
+     * Internal implementation
+     * ****************************************/
 
     @SuppressLint("CheckResult")
     private fun getStoreStatus(
@@ -111,20 +116,24 @@ class UserStoresManager(
             accountStoreId == null -> {
                 manageNoStoreAccount()
             }
+
             forceLoad -> manageGetAccountStore(
                 accountStoreId,
                 true
             )
+
             localStore != null && accountStoreId == localStore.id -> {
                 if (updateStoreInfo) {
                     Timber.e("updateStoreInfo")
-                    storeRepository.getStoreDetails(localStore.id, forceLoad = true)
-                        .map {
-                            saveToLocalStorageIfNecessary(store = it, forceLoad = true)
-                            it
-                        }.onErrorReturn {
-                            localStore
-                        }
+                    rxSingle {
+                        storeRepository.getStoreDetails(localStore.id, forceLoad = true)
+                            .getOrThrow()
+                    }.map {
+                        saveToLocalStorageIfNecessary(store = it, forceLoad = true)
+                        it
+                    }.onErrorReturn {
+                        localStore
+                    }
                 } else {
                     Single.just(localStore)
                 }.map {
@@ -133,10 +142,12 @@ class UserStoresManager(
                     )
                 }
             }
+
             localStore == null -> manageGetAccountStore(
                 accountStoreId,
                 forceLoad
             )
+
             else -> {
                 manageLocalStoreAndAccountStore(
                     accountStoreId,
@@ -149,8 +160,11 @@ class UserStoresManager(
 
     private fun manageNoAccount(forceLoad: Boolean): Single<StoreStatus> {
         return userLocalStoreRepository.getLocalStore()?.let {
-            if (forceLoad) manageGetAccountStore(it.id, true) else
+            if (forceLoad) {
+                manageGetAccountStore(it.id, true)
+            } else {
                 Single.just(StorePresent(it)) as Single<StoreStatus>
+            }
         } ?: Single.just(UserShouldChoose) as Single<StoreStatus>
     }
 
@@ -166,8 +180,9 @@ class UserStoresManager(
 
     private fun manageNoStoreAccount(): Single<StoreStatus> {
         val localStore = userLocalStoreRepository.getLocalStore()
-        return if (localStore == null) Single.just(UserShouldChoose)
-        else {
+        return if (localStore == null) {
+            Single.just(UserShouldChoose)
+        } else {
             Single.just(StorePresent(localStore))
                 .flatMap { single -> updateAccount(localStore.id).andThen(Single.just(single)) }
         }
@@ -191,11 +206,16 @@ class UserStoresManager(
         updateAccountInformationsUseCase.execute(accountRequest).getOrThrow()
     }
 
-    fun getStore(storeId: String, forceLoad: Boolean = false): Single<Store> {
-        if (!forceLoad) userLocalStoreRepository.getLocalStore()
-            ?.let { if (it.id == storeId) return Single.just(it) }
-        return storeRepository.getStoreDetails(storeId, forceLoad)
+    private fun getStore(storeId: String, forceLoad: Boolean = false): Single<Store> {
+        if (!forceLoad) {
+            userLocalStoreRepository.getLocalStore()
+                ?.let { if (it.id == storeId) return Single.just(it) }
+        }
+        return rxSingle { storeRepository.getStoreDetails(storeId, forceLoad).getOrThrow() }
     }
+
+    suspend fun fetchStoreDetails(storeId: String, forceLoad: Boolean = false): Result<Store> =
+        storeRepository.getStoreDetails(storeId, forceLoad)
 
     private fun saveToServerIfNecessary(store: Store): Completable {
         val authProfile = onlinePreferences.getAuthProfile()
@@ -204,6 +224,7 @@ class UserStoresManager(
             authProfile == null && account == null -> Completable.complete()
             account != null && account.storeId == store.id && !store.eCommerceIsAvailable() ->
                 Completable.complete()
+
             authProfile != null && account != null -> {
                 rxCompletable {
                     val accountRequest = AccountRequestBuilder.createAccountRequest {
@@ -212,6 +233,7 @@ class UserStoresManager(
                     updateAccountInformationsUseCase.execute(accountRequest).getOrThrow()
                 }
             }
+
             else -> Completable.error(
                 IllegalStateException(
                     "AuthProfile and account should be null or non-null simultaneously."

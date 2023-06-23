@@ -20,8 +20,9 @@ import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.some
 import io.reactivex.Observable
-import io.reactivex.Single
+import io.reactivex.observers.TestObserver
 import io.reactivex.subjects.BehaviorSubject
+import kotlinx.coroutines.rx2.awaitFirstOrNull
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Test
@@ -120,7 +121,7 @@ class UserStoresManagerTest {
     }
 
     @Test
-    fun should_fetch_online_store_and_save_it_to_storage_when_local_store_is_absent() {
+    fun should_fetch_online_store_and_save_it_to_storage_when_local_store_is_absent() = runTest {
         // Given
         val distantStore = store.copy(id = "storeId_1")
         given(onlinePreferences.observeAccount()).willReturn(
@@ -132,24 +133,22 @@ class UserStoresManagerTest {
                 )
             )
         )
-        given(storeRepository.getStoreDetails("storeId_1")).willReturn(Single.just(distantStore))
+        given(storeRepository.getStoreDetails("storeId_1"))
+            .willReturn(Result.success(distantStore))
 
         given(userLocalStoreRepository.getLocalStore()).willReturn(null)
 
         // When
-        val test = userStoreManager.observeStoreStatus().test()
+        val value = userStoreManager.observeStoreStatus().awaitFirstOrNull()
 
         // Then
-        test.assertNoErrors()
-            .assertValueCount(1)
-            .assertValueAt(0) { it is StorePresent && it.store == distantStore }
-
+        assert(value is StorePresent && value.store == distantStore)
         verify(userLocalStoreRepository).saveLocalStore(eq(distantStore))
         verifyNoInteractions(updateAccountInformationsUseCase)
     }
 
     @Test
-    fun should_automatically_observe_new_store_when_it_changed_on_account() {
+    fun should_automatically_observe_new_store_when_it_changed_on_account() = runTest {
         // Given
         val distantStore = store.copy(id = "storeId_1")
         given(onlinePreferences.observeAccount()).willReturn(
@@ -161,23 +160,22 @@ class UserStoresManagerTest {
                 )
             )
         )
-        given(storeRepository.getStoreDetails("storeId_1")).willReturn(Single.just(distantStore))
+        given(storeRepository.getStoreDetails("storeId_1"))
+            .willReturn(Result.success(distantStore))
 
         given(userLocalStoreRepository.getLocalStore()).willReturn(null)
 
         // When
-        val test = userStoreManager.observeStoreStatus().test()
+        val value = userStoreManager.observeStoreStatus().awaitFirstOrNull()
 
         // Then
-        test.assertNoErrors()
-            .assertValueCount(1)
-            .assertValueAt(0) { it is StorePresent && it.store == distantStore }
+        assert(value is StorePresent && value.store == distantStore)
 
         verify(userLocalStoreRepository).saveLocalStore(eq(distantStore))
     }
 
     @Test
-    fun should_never_fail_when_something_wrong_happened() {
+    fun should_never_fail_when_something_wrong_happened() = runTest {
         // Given
         val distantStore = store.copy(id = "storeId_1")
         given(onlinePreferences.observeAccount()).willReturn(
@@ -190,7 +188,7 @@ class UserStoresManagerTest {
             )
         )
         given(storeRepository.getStoreDetails("storeId_1")).willReturn(
-            Single.error(
+            Result.failure(
                 RuntimeException(
                     "Test error"
                 )
@@ -200,18 +198,16 @@ class UserStoresManagerTest {
         given(userLocalStoreRepository.getLocalStore()).willReturn(null)
 
         // When
-        val test = userStoreManager.observeStoreStatus().test()
+        val value = userStoreManager.observeStoreStatus().awaitFirstOrNull()
 
         // Then
-        test.assertNoErrors()
-            .assertValueCount(1)
-            .assertValueAt(0) { it is StoreStatusUnknown && it.throwable is RuntimeException }
+        assert(value is StoreStatusUnknown && value.throwable is RuntimeException)
 
         verify(userLocalStoreRepository, never()).saveLocalStore(eq(distantStore))
     }
 
     @Test
-    fun should_ask_user_when_localStore_driveStore_notEqual() {
+    fun should_ask_user_when_localStore_driveStore_notEqual() = runTest {
         // Given
         val driveStore = store.copy(id = "driveStoreId", eCommerceServices = listOf(mock()))
         val localStore = store.copy(id = "localStoreId", eCommerceServices = listOf(mock()))
@@ -226,19 +222,18 @@ class UserStoresManagerTest {
                 )
                 )
         )
-        given(storeRepository.getStoreDetails("driveStoreId")).willReturn(Single.just(driveStore))
+        given(storeRepository.getStoreDetails("driveStoreId"))
+            .willReturn(Result.success(driveStore))
         given(userLocalStoreRepository.getLocalStore()).willReturn(localStore)
         // When
-        val test = userStoreManager.observeStoreStatus().test()
+        val value = userStoreManager.observeStoreStatus().awaitFirstOrNull()
 
         // Then
-        test.assertValueCount(1)
-            .assertNoErrors()
-            .assertValueAt(0) {
-                it is UserShouldChooseBetween && it.stores.contains(localStore) && it.stores.contains(
-                    driveStore
-                )
-            }
+        assert(
+            value is UserShouldChooseBetween && value.stores.contains(localStore) &&
+                value.stores.contains(driveStore)
+        )
+
         verify(userLocalStoreRepository, never()).saveLocalStore(any())
         verifyNoInteractions(updateAccountInformationsUseCase)
     }
@@ -281,9 +276,11 @@ class UserStoresManagerTest {
     fun should_publish_a_new_event_when_localStore_was_updated() = runTest {
         // Given
         given(userLocalStoreRepository.getLocalStore()).willReturn(store.copy(id = "anotherId"))
-        given(storeRepository.getStoreDetails("driveStoreId")).willReturn(Single.just(store))
+        given(storeRepository.getStoreDetails("driveStoreId")).willReturn(Result.success(store))
         given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
-        given(onlinePreferences.getAccount()).willReturn(accountFixture.copy(storeId = "driveStoreId"))
+        given(onlinePreferences.getAccount()).willReturn(
+            accountFixture.copy(storeId = "driveStoreId")
+        )
         given(
             updateAccountInformationsUseCase.execute(
                 any()
@@ -295,12 +292,15 @@ class UserStoresManagerTest {
         given(onlinePreferences.observeAccount()).willReturn(accountSubject)
 
         // When
-        val test = userStoreManager.observeStoreStatus().test()
-        test.assertValueCount(1)
+        val testObserver = TestObserver<StoreStatus>()
+        userStoreManager.observeStoreStatus().subscribe(testObserver)
+        testObserver.awaitCount(1)
+        assert(testObserver.values().size == 1)
 
         val call = userStoreManager.saveStore(store).test()
         call.awaitTerminalEvent()
-        test.assertValueCount(2)
+        testObserver.awaitCount(2)
+        assert(testObserver.values().size == 2)
     }
 
     /* ****************************************
@@ -397,7 +397,9 @@ class UserStoresManagerTest {
         runTest {
             // Given
             given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
-            given(onlinePreferences.getAccount()).willReturn(accountFixture.copy(storeId = "myStoreId"))
+            given(onlinePreferences.getAccount()).willReturn(
+                accountFixture.copy(storeId = "myStoreId")
+            )
             given(
                 updateAccountInformationsUseCase.execute(
                     any()
@@ -405,7 +407,7 @@ class UserStoresManagerTest {
             ).willReturn(Result.success(Unit))
             // When
             val driveStore = store.copy(id = "driveStore", eCommerceServices = listOf(mock()))
-            val test = userStoreManager.saveStore(driveStore).test()
+            val test = userStoreManager.saveStore(driveStore).test().await()
 
             // Then
             verify(updateAccountInformationsUseCase).execute(
@@ -420,7 +422,9 @@ class UserStoresManagerTest {
         runTest {
             // Given
             given(onlinePreferences.getAuthProfile()).willReturn(AuthProfile("accountId"))
-            given(onlinePreferences.getAccount()).willReturn(accountFixture.copy(storeId = "myStoreId"))
+            given(onlinePreferences.getAccount()).willReturn(
+                accountFixture.copy(storeId = "myStoreId")
+            )
             given(
                 updateAccountInformationsUseCase.execute(
                     any()

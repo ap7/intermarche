@@ -1,11 +1,13 @@
 package com.intermarche.moninter.domain.store
 
+import androidx.annotation.Keep
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.CartsSyncerJobsRepository
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import io.reactivex.Completable
 import io.reactivex.Single
+import kotlinx.coroutines.rx2.rxSingle
 
 /**
  * Save the user's drive store. Depending on whether the user is authenticated or not, this will also trigger a sync.
@@ -25,7 +27,7 @@ class SaveUserDriveStoreInteractor(
         if (driveStore.isPrivate && !userProfile.hasAccessToStore(driveStore.id) &&
             !ignorePrivatePdv
         ) {
-            return Completable.error(PrivateStoreException())
+            return Completable.error(PrivateStoreException(driveStore))
         }
 
         return storesManager.saveStore(driveStore).doOnComplete {
@@ -36,7 +38,7 @@ class SaveUserDriveStoreInteractor(
 
     fun saveStoreLocally(store: Store): Completable {
         if (store.isPrivate && !userProfile.hasAccessToStore(store.id)) {
-            return Completable.error(PrivateStoreException())
+            return Completable.error(PrivateStoreException(store))
         }
 
         return storesManager.saveStoreToLocalStorage(store).doOnComplete {
@@ -44,8 +46,9 @@ class SaveUserDriveStoreInteractor(
         }
     }
 
-    fun execute(storeId: String): Completable = storeRepository.getStoreDetails(storeId)
-        .flatMapCompletable { execute(it) }
+    fun execute(storeId: String): Completable =
+        rxSingle { storeRepository.getStoreDetails(storeId).getOrThrow() }
+            .flatMapCompletable { execute(it) }
 }
 
 /**
@@ -61,9 +64,9 @@ class SaveUserLoyaltyStoreInteractor(
     }
 
     fun execute(loyaltyStoreId: String): Completable {
-        return storeRepository.getStoreDetails(loyaltyStoreId)
+        return rxSingle { storeRepository.getStoreDetails(loyaltyStoreId).getOrThrow() }
             .doOnSuccess { loyaltyStore -> userProfile.saveLoyaltyStore(loyaltyStore) }
-            .ignoreElement()
+            .toCompletable()
     }
 }
 
@@ -83,7 +86,9 @@ class StoreNextTimeSlotInteractor(
     }
 }
 
-class PrivateStoreException : Exception("This store is private and requires an access code")
+@Keep
+class PrivateStoreException(val store: Store) :
+    Exception("This store is private and requires an access code")
 
 /* *****************************************************
  * search Store or get favouriteStore
@@ -97,6 +102,7 @@ class StoresFromSearchOrFavoritesInteractor(private val storeRepository: StoreRe
             isStoreSearch && searchQuery == null -> Single.error(
                 Throwable("searchQuery can't be null when searching")
             )
+
             isStoreSearch && searchQuery != null -> storeRepository.searchStores(searchQuery)
             else -> storeRepository.getStoresHistoryForUser()
         }

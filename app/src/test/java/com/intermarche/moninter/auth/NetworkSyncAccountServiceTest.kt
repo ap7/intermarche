@@ -24,6 +24,7 @@ import com.intermarche.moninter.utils.times
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
+import kotlinx.coroutines.test.runTest
 import net.openid.appauth.AuthState
 import org.junit.Before
 import org.junit.Test
@@ -110,7 +111,7 @@ class NetworkSyncAccountServiceTest {
     }
 
     @Test
-    fun should_sign_in_complete() {
+    fun should_sign_in_complete() = runTest {
         // given
         given(authStateManager.currentState).willReturn(currentState)
         given(currentState.accessToken).willReturn(ACCESS_TOKEN)
@@ -121,16 +122,10 @@ class NetworkSyncAccountServiceTest {
                 )
             }
         )
-        given(storeApi.storeDetails(any())).willReturn(
-            Single.create { emitter ->
-                emitter.onSuccess(
-                    any()
-                )
-            }
-        )
         // then
-        itmConnectService.syncUserInfo().test()
-            .assertComplete()
+        val test = itmConnectService.syncUserInfo().test()
+
+        test.assertComplete()
     }
 
     @Test
@@ -288,7 +283,11 @@ class NetworkSyncAccountServiceTest {
         given(authStateManager.observeState()).willReturn(state)
         given(onlinePreferences.getAccount()).willReturn(account)
         given(onlinePreferences.containsAuthProfile()).willReturn(true)
-        given(onlinePreferences.getAuthProfile()).willReturn(authProfile.copy(accountId = "fake id so local account is never the one inside the token"))
+        given(onlinePreferences.getAuthProfile()).willReturn(
+            authProfile.copy(
+                accountId = "fake id so local account is never the one inside the token"
+            )
+        )
         given(accountService.fetchAccount(any())).willReturn(
             Single.just(account),
             Single.just(account),

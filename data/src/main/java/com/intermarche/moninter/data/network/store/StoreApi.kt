@@ -38,11 +38,11 @@ interface StoreApi {
     ): Single<Response<StoresSearchResponseJson>>
 
     @GET("pdvs/v3/pdvs/{idStore}")
-    fun storeDetails(@Path("idStore") id: String): Single<StoreJson>
+    suspend fun storeDetails(@Path("idStore") id: String): StoreJson
 
     @GET("creneaux/v1/pdvs/{storeId}/creneaux?externalLad=true")
     fun storeTimeSlots(
-        @Path("storeId") id: String,
+        @Path("storeId") id: String
     ): Single<StoreDeliveryJson>
 
     @GET("creneaux/v1/pdvs/{storeId}/prochains-creneaux")

@@ -18,13 +18,16 @@ class StoreDetailsActivityResultContract :
     ActivityResultContract<StoreDetailsLauncherParams, Intent?>() {
     override fun createIntent(context: Context, input: StoreDetailsLauncherParams): Intent {
         val intent = if (FeatureFlippingConfig.isNewStoreDetailUiEnabled()) {
-            context.intentFor<StoreDetailActivity>()
+            context.intentFor<StoreDetailActivity>().apply {
+                putExtra(StoreLocatorNavConstant.EXTRA_STORE_ID, input.store.id)
+            }
         } else {
-            context.intentFor<StoreDetailActivityLegacy>()
+            context.intentFor<StoreDetailActivityLegacy>().apply {
+                putExtra(StoreLocatorNavConstant.EXTRA_STORE, input.store)
+            }
         }
         return intent.apply {
             putExtra(StoreLocatorNavConstant.EXTRA_STORE_TYPE, input.storeType.value)
-            putExtra(StoreLocatorNavConstant.EXTRA_STORE, input.store)
         }
     }
 

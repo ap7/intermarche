@@ -80,19 +80,20 @@ class NetworkStoreRepository(
         }
     }
 
-    override fun getStoreDetails(id: String, forceLoad: Boolean): Single<Store> {
+    override suspend fun getStoreDetails(id: String, forceLoad: Boolean): Result<Store> {
         if (!forceLoad) {
             storeDetailsCache.get(id)?.let {
-                return Single.just(it)
+                return Result.success(it)
             }
         }
 
-        return storeApi.storeDetails(id)
-            .map { response ->
-                val store = response.toStore()
-                storeDetailsCache.put(id, store)
-                store
-            }
+        return executeSafeApiCall {
+            storeApi.storeDetails(id)
+        }.map { response ->
+            val store = response.toStore()
+            storeDetailsCache.put(id, store)
+            store
+        }
     }
 
     override fun checkPassword(storeId: String, accessCode: String): Single<Boolean> {

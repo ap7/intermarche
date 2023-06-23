@@ -11,19 +11,23 @@ import javax.annotation.concurrent.Immutable
 
 @Keep
 data class StoreDetailUiState(
-    val store: Store,
+    val store: Store? = null,
     val storeOpenTillMessageUi: StoreOpenTillMessageUi? = null,
     val isGasStation24: Boolean? = false,
     val isLoading: Boolean = false,
     val canChangeStore: Boolean? = null,
     val hasGasStation: Boolean? = false,
-    val storeOpeningDatesSheetUi: StoreOpeningDatesSheetUi? = null
+    val storeOpeningDatesSheetUi: StoreOpeningDatesSheetUi? = null,
+    val errorRes: Int? = null
 )
 
 @Keep
 sealed class StoreDetailUiEvent {
-    data class LastKnownLocationFetch(val latLon: LatLon?) : StoreDetailUiEvent()
-    object ChangeStoreSuccess : StoreDetailUiEvent()
+    data class LastKnownLocationFetch(val latLon: LatLon?, val address: Store.Address) :
+        StoreDetailUiEvent()
+
+    data class ChangeStoreSuccess(val store: Store) : StoreDetailUiEvent()
+
     data class ChangeStoreFailure(val throwable: Throwable) : StoreDetailUiEvent()
 }
 
@@ -75,10 +79,11 @@ fun Store.AccessMode.toStoreDeliveryTypeUi() = when (this) {
 @Keep
 sealed class StoreDetailActions {
     object GoToShop : StoreDetailActions()
-    object ChangeStore : StoreDetailActions()
+    data class ChangeStore(val store: Store) : StoreDetailActions()
     object GoToItinerary : StoreDetailActions()
-    object CallStore : StoreDetailActions()
+    data class CallStore(val phoneNumber: String) : StoreDetailActions()
     object OnBackPressed : StoreDetailActions()
+    object RetryStoreDetailsCall : StoreDetailActions()
     data class ChangeOpeningDatesSheetState(val isExpanded: Boolean) : StoreDetailActions()
     data class ChangeGasStationSheetState(val isExpanded: Boolean) : StoreDetailActions()
 }

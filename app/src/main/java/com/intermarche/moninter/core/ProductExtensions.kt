@@ -145,10 +145,18 @@ fun Product.decoratePriceBeforeDiscount(
     } else {
         strikethroughPrice?.let {
             PriceFormatter.format(locale, currency, it).toSpannable().withStrikethrough()
+            decoratePriceBeforeDiscountForShopping(locale, currency, it)
         } ?: kotlin.run {
             decorateDiscountPrice(locale, currency = currency, quantity = quantity, false)
         }
     }
+}
+fun decoratePriceBeforeDiscountForShopping(
+    locale: Locale,
+    currency: Currency,
+    strikethroughPrice: Double
+): Spannable {
+    return PriceFormatter.format(locale, currency, strikethroughPrice).toSpannable().withStrikethrough()
 }
 
 private fun Product.decorateDiscountPrice(

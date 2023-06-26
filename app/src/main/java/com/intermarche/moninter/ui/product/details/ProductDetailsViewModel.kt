@@ -25,6 +25,7 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.decoratePrice
 import com.intermarche.moninter.core.decoratePriceBeforeDiscount
+import com.intermarche.moninter.core.decoratePriceBeforeDiscountForShopping
 import com.intermarche.moninter.core.decoratePriceMkp
 import com.intermarche.moninter.core.formatQuantity
 import com.intermarche.moninter.core.getQuantityLabel
@@ -43,7 +44,10 @@ import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
 import com.intermarche.moninter.domain.product.Benefit
+import com.intermarche.moninter.domain.product.BundleDiscount
 import com.intermarche.moninter.domain.product.Delivery
+import com.intermarche.moninter.domain.product.ImmediateReduction
+import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Product.Pictogram
 import com.intermarche.moninter.domain.product.Product.Pictogram.CategoryType.QUALITY_LOCAL_PRODUCER
@@ -64,7 +68,6 @@ import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.CUSTOM
 import com.intermarche.moninter.domain.product.details.SCORE_INNIT_TYPE.STANDARD
 import com.intermarche.moninter.domain.product.details.TYPE_FLASH_SALE.PLUSIEURS_JOURS
 import com.intermarche.moninter.domain.product.details.hasNoAlimentaryLegalMention
-import com.intermarche.moninter.domain.product.getBenefitList
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.domain.product.isLocalProducerProduct
@@ -98,6 +101,7 @@ import com.intermarche.moninter.ui.product.productcell.CellProductUiState
 import com.intermarche.moninter.ui.product.productcell.FlashSaleBloc
 import com.intermarche.moninter.ui.product.productcell.HighlightBenefit
 import com.intermarche.moninter.ui.product.productcell.ProductCellHighlightedBloc
+import com.intermarche.moninter.ui.product.productcell.ProductPriceModel
 import com.intermarche.moninter.ui.product.productcell.toCellProductUiState
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.logic.observeEcommerceAvailable
@@ -125,6 +129,7 @@ import com.intermarche.moninter.utils.android.toSpannable
 import com.intermarche.moninter.utils.android.withStrikethrough
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.formatCDNImageUrl
+import com.intermarche.moninter.utils.isNullOrEmpty
 import com.intermarche.moninter.utils.runSuspendCatching
 import io.reactivex.android.schedulers.AndroidSchedulers
 import io.reactivex.disposables.CompositeDisposable
@@ -290,7 +295,7 @@ open class ProductDetailsViewModel(
             hasLotProduct.set(false)
             return
         }
-        lotProductsList.map {
+        lotProductsList?.map {
             ProductItemViewModel(
                 cellModel = lotProductToCellModel(
                     it,
@@ -307,7 +312,7 @@ open class ProductDetailsViewModel(
                 },
                 readOnly = true
             )
-        }.map {
+        }?.map {
             it.isAddToListVisible = false
             lotProductsViewModelList.add(it)
         }
@@ -1362,14 +1367,13 @@ open class ProductDetailsViewModel(
     private fun onSimilarOfferClicked(similarOffer: SimilarOffer) {
         pricePerUnit.set(product.toPricePerUnitLabel(countryLocale, similarOffer))
         product.pricePerUnit = similarOffer.unitPrice
-        price.set(
-            decoratePriceMkp(
-                price = similarOffer.price ?: 0.0,
-                locale = countryLocale,
-                resources = resources,
-                hasDiscount = similarOffer.prixBarre != null
-            )
+        val priceMkp = decoratePriceMkp(
+            price = similarOffer.price,
+            locale = countryLocale,
+            resources = resources,
+            hasDiscount = similarOffer.prixBarre != null
         )
+        price.set(priceMkp)
         val similarOfferToAdd =
             product.marketPlace?.offers?.firstOrNull { it.offerId == currentOfferId }
         ecoTaxPrice.update {
@@ -1385,8 +1389,6 @@ open class ProductDetailsViewModel(
         updatePrivateCopyTax(similarOffer.privateCopyTax)
         stateLabel = similarOffer.state
         currentPrixBarreMarketPlace = similarOffer.prixBarre
-        // similar offer??
-        bindBenefits(getBenefitList(similarOffer.offerId, product) ?: emptyList())
         originPrice.set(getOriginPriceSpannable())
         state.set(getStateSpanned())
         sellerName.set(similarOffer.seller?.name ?: "")
@@ -1414,6 +1416,39 @@ open class ProductDetailsViewModel(
         }
         updateSimilarOfferViewModels()
         onSimilarOfferUpdated.value = currentOfferId
+
+        updateSimilarProductPrice(similarOffer, priceMkp)
+    }
+
+    private fun updateSimilarProductPrice(similarOffer: SimilarOffer, priceMkp: Spannable) {
+        val unitPrice = product.toPricePerUnitLabel(
+            locale = countryLocale,
+            similarOffer = similarOffer,
+        )
+
+        val strikeThroughPrice = similarOffer.prixBarre?.let {
+            decoratePriceBeforeDiscountForShopping(
+                countryLocale,
+                currency,
+                it,
+            ).toString()
+        }
+
+        val productPrice = ProductPriceModel(
+            hasBenefit = similarOffer.benefits != null,
+            price = priceMkp.toString(),
+            strikeThroughPrice = strikeThroughPrice,
+            pricePerUnit = unitPrice,
+            isPriceHighlighted = similarOffer.benefits?.firstOrNull { benefit ->
+                (benefit is LoyaltyCardBenefit || benefit is BundleDiscount || benefit is ImmediateReduction)
+            } != null,
+        )
+
+        productCellFlow.update {
+            it?.copy(price = productPrice)
+        }
+        bindBenefits(similarOffer.benefits ?: emptyList())
+        updatePrivateCopyTax(similarOffer.privateCopyTax)
     }
 
     private fun updateSimilarOfferViewModels() {

@@ -2,12 +2,15 @@ package com.intermarche.moninter.ui.product.productcell
 
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
+import com.intermarche.moninter.core.calculatePriceBeforeDiscount
+import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.formatQuantity
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.utils.PriceFormatter
+import com.intermarche.moninter.utils.countryLocale
 
 class ProductCellViewModel(
     private val product: Product,
@@ -62,8 +65,10 @@ class ProductCellViewModel(
     }
 
     private fun buildStrikethroughPrice(): String? {
-        return product.strikethroughPrice?.let {
-            PriceFormatter.format(price = it)
+        return with(product) {
+            this.calculatePriceBeforeDiscount(1, cartRendering == CellProductCartRendering.CART)
+        }?.run {
+            PriceFormatter.format(countryLocale, currency, this)
         }
     }
 

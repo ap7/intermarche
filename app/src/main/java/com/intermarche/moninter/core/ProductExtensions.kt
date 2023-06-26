@@ -134,23 +134,21 @@ fun Product.toVolumeLabel(locale: Locale = countryLocale): String? {
     }
 }
 
-fun Product.decoratePriceBeforeDiscount(
-    locale: Locale,
-    currency: Currency,
+fun Product.calculatePriceBeforeDiscount(
     quantity: Int,
     inCart: Boolean = false
-): Spannable? {
-    return if (inCart) {
-        decorateDiscountPrice(locale, currency = currency, quantity = quantity, true)
-    } else {
-        strikethroughPrice?.let {
-            PriceFormatter.format(locale, currency, it).toSpannable().withStrikethrough()
-            decoratePriceBeforeDiscountForShopping(locale, currency, it)
-        } ?: kotlin.run {
-            decorateDiscountPrice(locale, currency = currency, quantity = quantity, false)
-        }
+): Double? {
+    val initialPrice = computeInitialPrice(quantity, inCart)
+    val price = discount?.let {
+        if (initialPrice == 0.0) {
+            null
+        } else initialPrice
+    }
+    return if (inCart) price else {
+        strikethroughPrice ?: price
     }
 }
+
 fun decoratePriceBeforeDiscountForShopping(
     locale: Locale,
     currency: Currency,
@@ -159,20 +157,18 @@ fun decoratePriceBeforeDiscountForShopping(
     return PriceFormatter.format(locale, currency, strikethroughPrice).toSpannable().withStrikethrough()
 }
 
-private fun Product.decorateDiscountPrice(
+fun Product.decoratePriceBeforeDiscount(
     locale: Locale,
     currency: Currency,
     quantity: Int,
     inCart: Boolean = false
 ): Spannable? {
-    return discount?.let {
-        val initialPrice = computeInitialPrice(quantity, inCart)
-        if (initialPrice == 0.0) {
-            null
-        } else PriceFormatter.format(locale, currency, initialPrice).toSpannable()
+    return calculatePriceBeforeDiscount(quantity, inCart)?.let { price ->
+        PriceFormatter.format(locale, currency, price).toSpannable()
             .withStrikethrough()
     }
 }
+
 const val NUMBER_OF_PICTO = 3
 fun Product.pictosToQuickView(): List<String> {
     val result = mutableListOf<String>()

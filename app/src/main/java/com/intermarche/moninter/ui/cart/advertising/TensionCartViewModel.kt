@@ -65,7 +65,7 @@ class TensionCartViewModel(
                                     product = it.product,
                                     quantity = it.quantityIncrementCount,
                                     isConnected = banner.isUserConnected,
-                                    cartRendering = CellProductCartRendering.SLIDER,
+                                    cartRendering = CellProductCartRendering.CART,
                                 )
                             }
                         )

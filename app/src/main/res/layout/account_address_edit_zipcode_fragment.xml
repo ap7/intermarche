@@ -38,8 +38,8 @@
             android:paddingTop="@dimen/value_8dp"
             android:text="@string/account_address_edit_check_zipcode_info" />
 
-        <me.zhanghai.android.materialprogressbar.MaterialProgressBar
-            style="@style/AppTheme.Progress.Horizontal"
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            style="@style/AppTheme.LinearProgressHorizontal"
             visible="@{cityViewModel.isLoading()}"
             whenNotVisible="invisible"
             android:indeterminate="true" />

@@ -175,9 +175,8 @@ class GetDeliveriesUseCase(
 
     private suspend fun setShippingAddress(shippingMethod: DeliveryMethod): DeliveryMethod {
         var error: DeliveryMethod.Error? = null
-        var shippingAddress: UserAddress? = null
 
-        shippingAddress = runSuspendCatching {
+        var shippingAddress: UserAddress? = runSuspendCatching {
             userAddressesRepository.getUserAddresses(fromCheckout = true)
                 .await().shippingAddresses.firstOrNull()
         }.onFailure {

@@ -17,26 +17,27 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <com.pixelcan.inkpageindicator.InkPageIndicator
+    <com.google.android.material.tabs.TabLayout
         android:id="@+id/product_image_pager_indicator"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:ipi_currentPageIndicatorColor="@color/primary"
-        app:ipi_pageIndicatorColor="@color/outline"
-        app:layout_constraintTop_toBottomOf="@id/product_image_pager"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/product_image_pager"
+        android:layout_marginBottom="@dimen/value_8dp"
+        style="@style/AppTheme.Indicator"/>
 
     <ImageButton
         android:id="@+id/close_button"
         style="@style/AppTheme.Button.Borderless"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:paddingEnd="@dimen/value_16dp"
-        android:paddingTop="@dimen/value_16dp"
         android:contentDescription="@string/close_dialog_content_desc"
+        android:paddingTop="@dimen/value_16dp"
+        android:paddingEnd="@dimen/value_16dp"
+        android:src="@drawable/ic_close"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        android:src="@drawable/ic_close" />
+        app:layout_constraintTop_toTopOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

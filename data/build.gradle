@@ -88,7 +88,6 @@ dependencies {
     implementation "androidx.room:room-ktx:$androidx_room_version"
     implementation "com.dynatrace.agent:agent-android:$dynatrace_version@aar"
     implementation "com.github.bumptech.glide:glide:$glide_version"
-    implementation "com.github.imangazalievm:slugify:$slugify_version"
     implementation "com.google.android.gms:play-services-ads-identifier:$play_services_ads_identifier_version"
     implementation "com.google.dagger:dagger:$dagger_version"
     implementation "com.google.firebase:firebase-config"

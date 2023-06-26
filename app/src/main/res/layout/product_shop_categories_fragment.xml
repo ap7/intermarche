@@ -56,9 +56,9 @@
     </LinearLayout>
 
     <!-- Progress Bar -->
-    <me.zhanghai.android.materialprogressbar.MaterialProgressBar
+    <com.google.android.material.progressindicator.LinearProgressIndicator
         android:id="@+id/product_list_progressbar"
-        style="@style/AppTheme.Progress.Horizontal"
+        style="@style/AppTheme.LinearProgressHorizontal"
         android:indeterminate="true"
         android:visibility="invisible"
         tools:visibility="visible" />

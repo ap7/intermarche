@@ -1,20 +1,25 @@
 package com.intermarche.moninter.data.util
 
-import com.imangazaliev.slugify.Slugify
+import java.text.Normalizer
+import java.util.Locale
 
 /***
  * Format text with Slugify
  *
- * https://github.com/ImangazalievM/Slugify
+ *
  */
-private val slugifier = Slugify().apply {
-    withLowerCase(true)
-    withUnderscoreSeparator(true)
-    withCustomReplacement("'", "")
-}
 
 fun String.toSlugify(checkForGa: Boolean = true): String = if (checkForGa) {
     if (this.contains("::")) {
         this
-    } else slugifier.slugify(this)
-} else slugifier.slugify(this)
+    } else this.slugify()
+} else this.slugify()
+
+private fun String.slugify(replacement: String = "_", locale: Locale = Locale.getDefault()) =
+    Normalizer
+        .normalize(this, Normalizer.Form.NFD)
+        .replace("[^\\p{ASCII}]".toRegex(), "")
+        .replace("[^a-zA-Z0-9\\s]+".toRegex(), "").trim()
+        .replace("\\s+".toRegex(), replacement)
+        .replace("'", "")
+        .lowercase(locale = locale)

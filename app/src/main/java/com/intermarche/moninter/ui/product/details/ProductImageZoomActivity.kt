@@ -4,12 +4,12 @@ import android.os.Bundle
 import android.widget.ImageButton
 import androidx.fragment.app.FragmentActivity
 import androidx.viewpager.widget.ViewPager
+import com.google.android.material.tabs.TabLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
-import com.pixelcan.inkpageindicator.InkPageIndicator
 
 class ProductImageZoomActivity : BaseActivity(layoutId = R.layout.product_details_image_zoom) {
 
@@ -26,7 +26,7 @@ class ProductImageZoomActivity : BaseActivity(layoutId = R.layout.product_detail
             .putExtra(EXTRA_POSITION, position)
     }
 
-    private val pagerIndicator by bindView<InkPageIndicator>(R.id.product_image_pager_indicator)
+    private val pagerIndicator by bindView<TabLayout>(R.id.product_image_pager_indicator)
     private val pagerView by bindView<ViewPager>(R.id.product_image_pager)
     private val closeButton by bindView<ImageButton>(R.id.close_button)
     var imageUrls: List<String>? = null
@@ -50,7 +50,7 @@ class ProductImageZoomActivity : BaseActivity(layoutId = R.layout.product_detail
             isClickable = false,
             gray = false
         )
-        imageUrls?.let { if (it.size > 1) pagerIndicator.setViewPager(pagerView) }
+        imageUrls?.let { if (it.size > 1) pagerIndicator.setupWithViewPager(pagerView) }
 
         pagerView.currentItem = position
 

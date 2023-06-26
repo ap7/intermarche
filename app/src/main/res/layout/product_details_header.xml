@@ -87,18 +87,18 @@
             app:layout_constraintEnd_toEndOf="@id/product_image_pager"
             app:layout_constraintTop_toTopOf="@id/product_image_pager" />
 
-        <com.pixelcan.inkpageindicator.InkPageIndicator
+        <com.google.android.material.tabs.TabLayout
             android:id="@+id/product_image_pager_indicator"
             visible="@{model.imageUrls.size() > 1}"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/value_16dp"
-            android:padding="@dimen/value_8dp"
-            app:ipi_currentPageIndicatorColor="@color/primary"
-            app:ipi_pageIndicatorColor="@color/outline"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/product_image_pager" />
+            app:layout_constraintTop_toBottomOf="@id/product_image_pager"
+            style="@style/AppTheme.Indicator"
+            app:tabIndicatorHeight="@dimen/value_0dp" />
+
 
         <!-- Important Picto -->
         <include
@@ -316,12 +316,12 @@
 
         <TextView
             android:id="@+id/product_details_conditioning"
+            visible="@{model.isConditioningVisible}"
+            whenNotVisible='"gone"'
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="@dimen/value_16dp"
             android:text="@{model.conditioning}"
-            visible="@{model.isConditioningVisible}"
-            whenNotVisible='"gone"'
             android:transitionName="@string/shared_elt_conditioning"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"

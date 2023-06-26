@@ -608,12 +608,6 @@
             android:screenOrientation="sensorPortrait"
             android:theme="@style/AppTheme.SmartConso" />
 
-        <activity
-            android:name=".ui.account.management.smartconso.form.recap.ConsoMieuxRecapActivity"
-            android:label="@string/score_title"
-            android:parentActivityName=".ui.account.consomieux.AccountConsoMieuxActivity"
-            android:screenOrientation="sensorPortrait"
-            android:theme="@style/AppTheme.SmartConso" />
 
         <activity
             android:name=".ui.account.management.smartconso.form.recap.ConsoMieuxRecapActivity"
@@ -821,8 +815,8 @@
         <activity
             android:name=".ui.store.shop.view.PromoShopActivity"
             android:label=""
-            android:theme="@style/AppTheme.NavigableActivity"
-            android:screenOrientation="sensorPortrait" />
+            android:screenOrientation="sensorPortrait"
+            android:theme="@style/AppTheme.NavigableActivity" />
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"

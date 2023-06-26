@@ -107,7 +107,7 @@ class ProspectusProductsUseCase(
                 stateSubject.onNext(RequestState.Success(it))
             }
             .doOnError { stateSubject.onNext(RequestState.Error(it)) }
-            .toCompletable()
+            .ignoreElement()
     }
 
     fun getStoreIdProspectus(): Single<String> {

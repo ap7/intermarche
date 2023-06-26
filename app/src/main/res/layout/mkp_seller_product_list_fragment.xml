@@ -70,9 +70,9 @@
             android:textAppearance="?attr/textAppearanceHeadlineMedium" />
     </LinearLayout>
     <!-- Progress Bar -->
-    <me.zhanghai.android.materialprogressbar.MaterialProgressBar
+    <com.google.android.material.progressindicator.LinearProgressIndicator
         android:id="@+id/product_list_progressbar"
-        style="@style/AppTheme.Progress.Horizontal"
+        style="@style/AppTheme.LinearProgressHorizontal"
         android:layout_height="3dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

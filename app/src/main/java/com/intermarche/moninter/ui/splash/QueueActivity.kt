@@ -7,38 +7,14 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.injector
 import com.queue_it.androidsdk.Error
+import com.queue_it.androidsdk.QueueDisabledInfo
 import com.queue_it.androidsdk.QueueITEngine
 import com.queue_it.androidsdk.QueueITException
 import com.queue_it.androidsdk.QueueListener
 import com.queue_it.androidsdk.QueuePassedInfo
 import timber.log.Timber
 
-class QueueActivity : BaseActivity(0), QueueListener {
-
-    override fun onQueuePassed(queuePassedInfo: QueuePassedInfo?) {
-        setResult(RESULT_OK)
-        finish()
-    }
-
-    override fun onQueueItUnavailable() {
-        Timber.e("Queue It Unavailable")
-        setResult(RESULT_CANCELED)
-    }
-
-    override fun onQueueViewWillOpen() {
-        queueDisplayed = true
-    }
-
-    override fun onQueueDisabled() {
-        Timber.e("Queue It disabled")
-        setResult(RESULT_CANCELED)
-        finish()
-    }
-
-    override fun onError(error: Error?, errorMessage: String?) {
-        setResult(RESULT_CANCELED)
-        finish()
-    }
+class QueueActivity : BaseActivity(0) {
 
     var queueDisplayed = false
 
@@ -51,7 +27,32 @@ class QueueActivity : BaseActivity(0), QueueListener {
             BuildConfig.QUEUE_EVENT_ALIAS,
             "",
             countryLocale.language,
-            this
+            object : QueueListener() {
+                override fun onQueuePassed(queuePassedInfo: QueuePassedInfo?) {
+                    setResult(RESULT_OK)
+                    finish()
+                }
+
+                override fun onQueueItUnavailable() {
+                    Timber.e("Queue It Unavailable")
+                    setResult(RESULT_CANCELED)
+                }
+
+                override fun onQueueViewWillOpen() {
+                    queueDisplayed = true
+                }
+
+                override fun onQueueDisabled(queueDisabledInfo: QueueDisabledInfo?) {
+                    Timber.e("Queue It disabled")
+                    setResult(RESULT_CANCELED)
+                    finish()
+                }
+
+                override fun onError(error: Error?, errorMessage: String?) {
+                    setResult(RESULT_CANCELED)
+                    finish()
+                }
+            }
         )
         try {
             engine.run(this)

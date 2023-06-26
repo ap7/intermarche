@@ -28,8 +28,8 @@
             <include layout="@layout/toolbar" />
         </com.google.android.material.appbar.AppBarLayout>
 
-        <me.zhanghai.android.materialprogressbar.MaterialProgressBar
-            style="@style/AppTheme.Progress.Horizontal"
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            style="@style/AppTheme.LinearProgressHorizontal"
             visible="@{model.isLoading}"
             android:indeterminate="true"
             app:layout_anchor="@id/toolbar"

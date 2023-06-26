@@ -25,19 +25,18 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <com.pixelcan.inkpageindicator.InkPageIndicator
+        <com.google.android.material.tabs.TabLayout
             android:id="@+id/onboarding_indicator"
             visible="@{model.indicatorVisibility}"
+            style="@style/AppTheme.Indicator"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/value_24dp"
-            android:padding="@dimen/value_8dp"
-            app:ipi_currentPageIndicatorColor="@color/primary"
-            app:ipi_pageIndicatorColor="@color/outline"
+            android:layout_marginTop="@dimen/value_8dp"
             app:layout_constraintBottom_toTopOf="@id/onboarding_action_button"
             app:layout_constraintEnd_toEndOf="@id/guideline_right"
             app:layout_constraintStart_toStartOf="@id/guideline_left"
-            app:layout_constraintTop_toBottomOf="@id/onboarding_pager" />
+            app:layout_constraintTop_toBottomOf="@id/onboarding_pager"
+            app:tabIndicatorHeight="@dimen/value_0dp" />
 
         <Button
             android:id="@+id/onboarding_action_button"
@@ -56,8 +55,8 @@
             android:id="@+id/onboarding_skip_button"
             style="@style/AppTheme.Button.Borderless"
             animated="@{true}"
-            whenNotVisible='@{"invisible"}'
             visible="@{model.skipButtonVisibility}"
+            whenNotVisible='@{"invisible"}'
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:onClick="@{() -> model.onClickSkipButton()}"

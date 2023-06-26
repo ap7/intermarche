@@ -113,8 +113,8 @@
                 app:tabGravity="center"
                 app:tabMode="scrollable" />
 
-            <me.zhanghai.android.materialprogressbar.MaterialProgressBar
-                style="@style/AppTheme.Progress.Horizontal"
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                style="@style/AppTheme.LinearProgressHorizontal"
                 visible="@{isGlobalLoading}"
                 android:indeterminate="true" />
 

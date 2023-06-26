@@ -27,6 +27,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.LinearSmoothScroller
 import androidx.viewpager.widget.ViewPager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayout.OnTabSelectedListener
 import com.google.android.material.tabs.TabLayout.Tab
 import com.intermarche.moninter.BuildConfig
@@ -62,7 +63,6 @@ import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.show
-import com.pixelcan.inkpageindicator.InkPageIndicator
 import kotlinx.coroutines.launch
 
 open class ProductDetailsFragment : BaseFragment() {
@@ -300,8 +300,8 @@ open class ProductDetailsFragment : BaseFragment() {
                 childFragmentManager,
                 gray = viewModel.productInfoUnavailableType != null && viewModel.isMarketPlace
             )
-            binding.root.findViewById<InkPageIndicator>(R.id.product_image_pager_indicator)
-                .setViewPager(it)
+            binding.root.findViewById<TabLayout>(R.id.product_image_pager_indicator)
+                .setupWithViewPager(it)
         }
 
         viewModel.liveDataNavigationTabs.observe(
@@ -614,10 +614,14 @@ open class ProductDetailsFragment : BaseFragment() {
                         if (shops.isNotEmpty()) {
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 shops.forEach { (label, shopId) ->
-                                    ShopSpotLightButton(name = label, shopId = shopId, onShopClick = {
-                                        tagManager.tagMDDProduct(label, it)
-                                        goTo(ShopActivity.createIntent(requireContext(), it))
-                                    })
+                                    ShopSpotLightButton(
+                                        name = label,
+                                        shopId = shopId,
+                                        onShopClick = {
+                                            tagManager.tagMDDProduct(label, it)
+                                            goTo(ShopActivity.createIntent(requireContext(), it))
+                                        }
+                                    )
                                 }
                             }
                         }

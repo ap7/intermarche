@@ -42,9 +42,9 @@
             <!-- List Header -->
 
             <!-- Progress Bar -->
-            <me.zhanghai.android.materialprogressbar.MaterialProgressBar
+            <com.google.android.material.progressindicator.LinearProgressIndicator
                 android:id="@+id/search_progressbar"
-                style="@style/AppTheme.Progress.Horizontal"
+                style="@style/AppTheme.LinearProgressHorizontal"
                 android:indeterminate="true"
                 android:visibility="invisible"
                 tools:visibility="visible" />
@@ -66,8 +66,8 @@
                 android:background="@color/shade_black_40" />
 
 
-            <me.zhanghai.android.materialprogressbar.MaterialProgressBar
-                style="@style/AppTheme.Progress.Horizontal"
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                style="@style/AppTheme.LinearProgressHorizontal"
                 visible="@{model.state.loading}"
                 android:indeterminate="true"
                 compat:layout_behavior="@string/appbar_scrolling_view_behavior" />

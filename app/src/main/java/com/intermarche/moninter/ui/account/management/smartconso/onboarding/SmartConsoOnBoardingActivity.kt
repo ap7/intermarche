@@ -10,6 +10,7 @@ import androidx.lifecycle.Observer
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import androidx.viewpager2.widget.MarginPageTransformer
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
+import com.google.android.material.tabs.TabLayoutMediator
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_BETA_SMART_CONSO
 import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_SCROLL_SMART_CONSO
@@ -32,7 +33,6 @@ class SmartConsoOnBoardingActivity :
     BaseSmartConsoActivity(R.layout.smart_conso_on_boarding_activity) {
 
     private val binding by bind<SmartConsoOnBoardingActivityBinding>(R.id.smart_conso_onboarding)
-
     @Inject
     lateinit var factory: SmartConsoOnBoardingViewModelFactory
     val viewModel by viewModels<SmartConsoOnBoardingViewModel> { factory }
@@ -65,7 +65,9 @@ class SmartConsoOnBoardingActivity :
                     )
                 )
             )
-            binding.indicator.setViewPager2(binding.pager)
+            TabLayoutMediator(binding.indicator, binding.pager) { tab, _ ->
+                tab.select()
+            }.attach()
         }
 
         viewModel.nextClicked.observe(

@@ -9,6 +9,7 @@ import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.Observer
 import androidx.lifecycle.lifecycleScope
 import androidx.viewpager.widget.ViewPager.OnPageChangeListener
+import com.google.android.material.tabs.TabLayout
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.OnboardingActivityBinding
 import com.intermarche.moninter.domain.remoteconfig.onboardingtemplates.OnboardingTemplates
@@ -23,7 +24,6 @@ import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.toJavaArrayList
-import com.pixelcan.inkpageindicator.InkPageIndicator
 import javax.inject.Inject
 import kotlinx.coroutines.launch
 
@@ -42,7 +42,7 @@ class OnboardingActivity : PagerViewBaseActivity(R.layout.onboarding_activity) {
         const val ONBOARDING_UPDATE = "onboarding_update"
     }
 
-    private val pagerIndicator by bindView<InkPageIndicator>(R.id.onboarding_indicator)
+    private val pagerIndicator by bindView<TabLayout>(R.id.onboarding_indicator)
 
     @Inject
     lateinit var factory: OnboardingViewModelFactory
@@ -75,11 +75,13 @@ class OnboardingActivity : PagerViewBaseActivity(R.layout.onboarding_activity) {
                         }
                         finish()
                     }
+
                     OnboardingActions.NEXT -> {
                         pagerView?.apply {
                             currentItem++
                         }
                     }
+
                     OnboardingActions.REDIRECTION -> {
                         lifecycleScope.launch {
                             viewModel.isLoading.set(true)
@@ -94,6 +96,7 @@ class OnboardingActivity : PagerViewBaseActivity(R.layout.onboarding_activity) {
                             finish()
                         }
                     }
+
                     else -> {
                         // No thing to do
                     }
@@ -129,7 +132,7 @@ class OnboardingActivity : PagerViewBaseActivity(R.layout.onboarding_activity) {
                         viewModel.updateCurrentPosition(position)
                     }
                 })
-                pagerIndicator.setViewPager(pagerView)
+                pagerIndicator.setupWithViewPager(this@apply)
             }
         }
     }

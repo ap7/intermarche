@@ -63,9 +63,9 @@
             </com.google.android.material.appbar.AppBarLayout>
 
             <!-- Progress Bar -->
-            <me.zhanghai.android.materialprogressbar.MaterialProgressBar
+            <com.google.android.material.progressindicator.LinearProgressIndicator
                 android:id="@+id/search_progressbar"
-                style="@style/AppTheme.Progress.Horizontal"
+                style="@style/AppTheme.LinearProgressHorizontal"
                 android:indeterminate="true"
                 android:visibility="invisible"
                 tools:visibility="visible" />
@@ -177,8 +177,8 @@
                     android:visibility="visible" />
             </LinearLayout>
             <!-- Progress Bar -->
-            <me.zhanghai.android.materialprogressbar.MaterialProgressBar
-                style="@style/AppTheme.Progress.Horizontal"
+            <com.google.android.material.progressindicator.LinearProgressIndicator
+                style="@style/AppTheme.LinearProgressHorizontal"
                 visible="@{autocomplete.isLoading}"
                 android:indeterminate="true"
                 compat:layout_behavior="@string/appbar_scrolling_view_behavior" />

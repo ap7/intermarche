@@ -46,7 +46,8 @@ class AccountInfoActivity : BaseActivity(R.layout.account_info_activity) {
         findViewById<ComposeView>(R.id.account_info_layout).setContent {
             AccountInfoCompose(
                 actionListener = actionListener,
-                loading = viewModel.isLoading
+                loading = viewModel.isLoading,
+                accountInfoEntries = AccountInfoEntries.values().filter { it.isVisible }.toList()
             )
         }
         collectEvents()

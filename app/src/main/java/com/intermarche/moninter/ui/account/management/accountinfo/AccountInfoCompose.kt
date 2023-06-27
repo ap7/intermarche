@@ -45,7 +45,8 @@ import kotlinx.coroutines.flow.StateFlow
 @Composable
 fun AccountInfoCompose(
     actionListener: (AccountInfoEntries) -> Unit,
-    loading: StateFlow<Boolean>
+    loading: StateFlow<Boolean>,
+    accountInfoEntries: List<AccountInfoEntries>
 ) {
     val isLoading = loading.collectAsStateWithLifecycle().value
     MonInterTheme {
@@ -59,11 +60,9 @@ fun AccountInfoCompose(
                 modifier = Modifier.weight(1F, true),
                 contentPadding = PaddingValues(16.dp)
             ) {
-                items(AccountInfoEntries.values()) { entry ->
-                    if (entry.isVisible) {
-                        AccountInfoItem(imageRes = entry.imageRes, textRes = entry.textRes) {
-                            actionListener(entry)
-                        }
+                items(accountInfoEntries) { entry ->
+                    AccountInfoItem(imageRes = entry.imageRes, textRes = entry.textRes) {
+                        actionListener(entry)
                     }
                 }
             }
@@ -169,6 +168,10 @@ fun PreviewAccountInfoItem() {
 @Composable
 fun PreviewAccountInfoCompose() {
     MonInterTheme {
-        AccountInfoCompose({}, MutableStateFlow(false))
+        AccountInfoCompose(
+            {},
+            MutableStateFlow(false),
+            accountInfoEntries = AccountInfoEntries.values().toList()
+        )
     }
 }

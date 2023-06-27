@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
 import androidx.compose.ui.platform.ComposeView
+import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.account.tickets.StoreTicket
@@ -24,11 +25,16 @@ import com.intermarche.moninter.ui.account.ordersList.v2.tickets.TicketsHistoryV
 import com.intermarche.moninter.ui.account.ordersList.v2.tickets.TicketsHistoryViewModelFactory
 import com.intermarche.moninter.ui.account.ordersList.v2.tickets.details.TicketDetailActivity
 import com.intermarche.moninter.ui.account.sav.AccountContactFormThemesActivity
+import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.openCustomTab
-import com.intermarche.moninter.ui.order.itm.OrderDetailActivity
-import com.intermarche.moninter.ui.order.mkp.MKPOrderDetailActivity
+import com.intermarche.moninter.ui.order.ActionFromOrderDetailResult
+import com.intermarche.moninter.ui.order.OrderDetailActivityResultContract
+import com.intermarche.moninter.ui.order.OrderType
+import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.ui.store.shop.view.PromoShopActivity
+import com.intermarche.moninter.utils.SnackbarType
+import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -118,24 +124,65 @@ class OrdersHistoryActivity :
         return true
     }
 
+    private val orderDetailActivityResultLauncher =
+        registerForActivityResult(OrderDetailActivityResultContract()) { result ->
+            result?.let {
+                when (it) {
+                    is ActionFromOrderDetailResult.OrderCanceled ->
+                        when (it.orderType) {
+                            is OrderType.ITM -> viewModelItm.getItmOrders()
+                            is OrderType.MKP -> {
+                                showAlertDialog {
+                                    setTitle(
+                                        getString(R.string.order_mkp_cancellation_success_title)
+                                    )
+                                    setMessage(
+                                        getString(R.string.order_mkp_cancellation_success_message)
+                                    )
+                                    setPositiveButton(R.string.ok) { _, _ ->
+                                    }
+                                }
+                            }
+                        }
+
+                    ActionFromOrderDetailResult.SynchroniseCart -> showSyncCartInformationMessage()
+                }
+            }
+        }
+
+    private fun showSyncCartInformationMessage() {
+        displaySnackbar(
+            messageRes = R.string.order_relaunch_poduct_successfully_added,
+            duration = Snackbar.LENGTH_LONG,
+            snackbarType = SnackbarType.ERROR
+        ).apply {
+            setAction(getString(R.string.order_details_see_cart)) {
+                dismiss()
+                goTo(ShoppingCartActivity.createIntent(this@OrdersHistoryActivity))
+            }
+            show()
+        }
+    }
+
     private val ordersAction: (action: OrdersHistoryActions) -> Unit = {
         when (it) {
             is OrdersHistoryActions.OrderClicked -> {
-                goTo(
-                    OrderDetailActivity
-                        .createIntent(this@OrdersHistoryActivity, it.order.orderNumber)
-                )
+                orderDetailActivityResultLauncher.launch(OrderType.ITM(it.order.orderNumber))
             }
+
             OrdersHistoryActions.RetryItmOrders -> {
                 viewModelItm.getItmOrders()
             }
+
             OrdersHistoryActions.RetryMkpOrders,
             OrdersHistoryActions.SeeMoreMkpOrders -> {
                 viewModelMkp.getMkpOrders()
             }
+
             is OrdersHistoryActions.OrderTemporalityChanged -> {
                 viewModelItm.temporalityChanged(it.newPos)
             }
+
             OrdersHistoryActions.SeePromos -> {
                 tagManager.tagGoToPromosFromEmptyOrderHistory()
                 goTo(
@@ -144,27 +191,34 @@ class OrdersHistoryActivity :
             }
 
             is OrdersHistoryActions.MkpClicked -> {
-                goTo(MKPOrderDetailActivity.createIntent(this, it.id))
+                orderDetailActivityResultLauncher.launch(OrderType.MKP(it.id))
             }
+
             is OrdersHistoryActions.TicketClicked -> {
                 tagManager.tagEvent(getString(R.string.interaction_tickets_detail))
                 goTo(TicketDetailActivity.createIntent(this, it.ticket))
             }
+
             OrdersHistoryActions.RetryTicketsOrders -> {
                 viewModelTickets.getTickets()
             }
+
             OrdersHistoryActions.CardAdvantages -> {
                 openCustomTab(urlEnvConfig.loyaltyAdvantagesUrl)
             }
+
             OrdersHistoryActions.CardCreate -> {
                 goTo(LoyaltyTosActivity.createIntent(this))
             }
+
             OrdersHistoryActions.CardLink -> {
                 goTo(LoyaltyLinkingActivity.createIntent(this))
             }
+
             OrdersHistoryActions.SeeMoreTicketsOrders -> {
                 viewModelTickets.requestTickets(override = false)
             }
+
             OrdersHistoryActions.SupportLink -> {
                 goTo(AccountContactFormThemesActivity.createIntent(this))
             }

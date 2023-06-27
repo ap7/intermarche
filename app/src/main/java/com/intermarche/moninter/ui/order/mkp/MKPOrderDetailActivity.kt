@@ -20,6 +20,9 @@ import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.mkp.sellerinfo.MkpSellerInfoActivity
 import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.order.OrderDetailActivityResultContract.Companion.EXTRA_ORDER_CANCELED_RESULT
+import com.intermarche.moninter.ui.order.OrderDetailActivityResultContract.Companion.EXTRA_SYNC_CART_RESULT
+import com.intermarche.moninter.ui.order.OrderType
 import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.AskToCancelMkpOrder
 import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.AskToMakeTheSameOrderAgain
 import com.intermarche.moninter.ui.order.mkp.TypeEventMKPOrderDetail.CancelMkpOrderFail
@@ -39,8 +42,6 @@ import javax.inject.Inject
 
 class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_details_item) {
     companion object {
-        const val EXTRA_SYNC_CART_RESULT = "EXTRA_SYNC_CART_RESULT"
-        const val EXTRA_ORDER_CANCELED_RESULT = "EXTRA_ORDER_CANCELED_RESULT"
         const val EXTRA_KEY_MKP = "EXTRA_ORDER"
         fun createIntent(source: Context, orderId: String): Intent {
             return Intent(source, MKPOrderDetailActivity::class.java)
@@ -62,7 +63,7 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
     lateinit var mkpDetailOrderViewModelFactoryBuilder: MKPOrderDetailViewModelFactoryBuilder
     val viewModel by viewModels<MKPOrderDetailViewModel> {
         mkpDetailOrderViewModelFactoryBuilder.build(
-            intent.getStringExtra(EXTRA_KEY_MKP)!!,
+            intent.getStringExtra(EXTRA_KEY_MKP)!!
         )
     }
     val binding by bind<OrderMkpDetailsItemBinding>(R.id.mkp_view_order_details)
@@ -95,11 +96,14 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                     messageRes = R.string.order_details_cancellation_failed,
                     duration = Snackbar.LENGTH_LONG
                 )
+
                 CancelMkpOrderSuccess -> addResultAndFinish(
-                    bundleOf(EXTRA_ORDER_CANCELED_RESULT to true)
+                    bundleOf(EXTRA_ORDER_CANCELED_RESULT to OrderType.MKP())
                 )
+
                 is ReorderSuccess ->
                     addResultAndFinish(bundleOf(EXTRA_SYNC_CART_RESULT to true))
+
                 is TypeEventMKPOrderDetail.NavigateToSellerContact -> {
                     tagManager.tagContactSellerButtonClick()
                     goTo(
@@ -110,6 +114,7 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                         )
                     )
                 }
+
                 TypeEventMKPOrderDetail.DownloadInvoiceError ->
                     displaySnackbar(
                         messageRes = R.string.error_ws,
@@ -121,9 +126,11 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                 is TypeEventMKPOrderDetail.ShareInvoiceFile -> {
                     displayPdfFileOrShowError(event.uri)
                 }
+
                 is TypeEventMKPOrderDetail.NavigateToSellerInfo -> {
                     goTo(MkpSellerInfoActivity.createIntent(this, event.seller))
                 }
+
                 is TypeEventMKPOrderDetail.ConfirmOrderReceptionError -> {
                     if (event.throwable is OrderAlreadyConfirmedException) {
                         showAlertDialog {
@@ -133,17 +140,20 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                                 dialog.dismiss()
                             }
                         }
-                    } else displaySnackbar(
-                        messageRes = event.throwable.toCommonErrorStringRes(
-                            specificMessageRes = R.string.error_tech_message
-                        ),
-                        actionLabelRes = R.string.retry,
-                        duration = Snackbar.LENGTH_LONG,
-                        snackbarType = SnackbarType.ERROR
-                    ) {
-                        viewModel.confirmOrderReception()
+                    } else {
+                        displaySnackbar(
+                            messageRes = event.throwable.toCommonErrorStringRes(
+                                specificMessageRes = R.string.error_tech_message
+                            ),
+                            actionLabelRes = R.string.retry,
+                            duration = Snackbar.LENGTH_LONG,
+                            snackbarType = SnackbarType.ERROR
+                        ) {
+                            viewModel.confirmOrderReception()
+                        }
                     }
                 }
+
                 TypeEventMKPOrderDetail.OpenSellerRatingPopup -> {
                     tagManager.tagConfirmOrderPopup()
                     showAlertDialog {
@@ -154,7 +164,8 @@ class MKPOrderDetailActivity : BaseActivity(layoutId = R.layout.order_mkp_detail
                             tagSellerRatingFormRedirection()
                             sellerRatingFormActivityLauncher.launch(
                                 SellerRatingFormActivity.createIntent(
-                                    this@MKPOrderDetailActivity, viewModel.orderId
+                                    this@MKPOrderDetailActivity,
+                                    viewModel.orderId
                                 )
                             )
                         }

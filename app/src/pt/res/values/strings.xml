@@ -3262,5 +3262,8 @@
     </plurals>
 
     <string name="benefit_bundle_discount_amount_applied">T_vous bénéficiez de %s de remise</string>
+
+    <string name="order_mkp_cancellation_success_message">T_Votre demande d\'annulation a bien été prise en compte. Elle sera mise à jour dès qu\’elle sera effective auprès du vendeur partenaire.</string>
+    <string name="order_mkp_cancellation_success_title">T_Annulation en cours</string>
 </resources>
 

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.order.itm
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
@@ -21,6 +22,9 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
+import com.intermarche.moninter.ui.order.OrderDetailActivityResultContract.Companion.EXTRA_ORDER_CANCELED_RESULT
+import com.intermarche.moninter.ui.order.OrderDetailActivityResultContract.Companion.EXTRA_SYNC_CART_RESULT
+import com.intermarche.moninter.ui.order.OrderType
 import com.intermarche.moninter.ui.showAlertDialog
 import com.intermarche.moninter.utils.SnackbarType
 import com.intermarche.moninter.utils.addEventToCalendar
@@ -44,10 +48,8 @@ import timber.log.Timber
 class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
 
     companion object {
-        const val EXTRA_SYNC_CART_RESULT = "EXTRA_SYNC_CART_RESULT"
-        const val REFRESH_ITM_ORDERS_LIST = "REFRESH_ITM_ORDERS_LIST"
         private const val EXTRA_ORDER_ID = "EXTRA_ORDER_ID"
-        fun createIntent(source: Activity, orderId: String) =
+        fun createIntent(source: Context, orderId: String) =
             source.intentFor<OrderDetailActivity>().apply {
                 putExtra(EXTRA_ORDER_ID, orderId)
             }
@@ -113,6 +115,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                     emptyState.go()
                     loader.show()
                 }
+
                 is State.Success -> {
                     emptyState.go()
                     loader.go()
@@ -121,6 +124,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                         remoteOrderStatusConfigUseCase.remoteOrderStatusConfig
                     )
                 }
+
                 is State.Error -> {
                     loader.go()
                     emptyState.show()
@@ -160,6 +164,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                             duration = Snackbar.LENGTH_LONG,
                             snackbarType = SnackbarType.ERROR
                         ) { it.dismiss() }
+
                         is OrderDetailEventType.ShareInvoiceFile ->
                             displayPdfFileOrShowError(it.uri)
                     }
@@ -196,7 +201,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
                 )
                 setResult(
                     Activity.RESULT_OK,
-                    Intent().putExtra(REFRESH_ITM_ORDERS_LIST, true)
+                    Intent().putExtra(EXTRA_ORDER_CANCELED_RESULT, OrderType.ITM())
                 )
                 finish()
             }, { showCancellationFailedSnackBar() })
@@ -221,6 +226,7 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
             }
             true
         }
+
         R.id.itm_order_detail_menu_download_invoices -> {
             viewManager.orderPlaced?.invoiceUrl?.let {
                 tagManager.tagOrderHistoryMoreMenuActionClicked(MoreMenuAction.DownloadInvoice)

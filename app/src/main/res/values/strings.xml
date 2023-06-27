@@ -987,6 +987,8 @@
     <string name="order_details_mkp_rate_seller_popup_message">Nous sommes ravis d\’apprendre que votre commande est bien arrivée. Prenez quelques secondes pour donner une note à votre vendeur.</string>
     <string name="order_details_cancellation_failed">Votre demande d\’annulation n\’a pas pu aboutir. Veuillez réessayer ultérieurement.</string>
     <string name="order_details_invoice_open_pdf_failed">Impossible d\'ouvrir le fichier. Pour visualiser votre facture, installez une application de lecture PDF.</string>
+    <string name="order_mkp_cancellation_success_message">Votre demande d\'annulation a bien été prise en compte. Elle sera mise à jour dès qu\’elle sera effective auprès du vendeur partenaire.</string>
+    <string name="order_mkp_cancellation_success_title">Annulation en cours</string>
     <string name="order_details_non_cancelable_msg">Nous sommes déjà en train de préparer votre commande. Vous ne pouvez plus l\'annuler.</string>
     <string name="order_details_non_cancelable_title">@string/reminder</string>
     <string name="order_details_see_cart">Voir panier</string>

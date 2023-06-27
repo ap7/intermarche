@@ -28,7 +28,8 @@ data class Store(
     val isPhysical: Boolean = false,
     val geoIdentity: GeoIdentity? = null,
     var storeNewsList: List<StoreNews>? = emptyList(),
-    val isSatellite: Boolean = false
+    val isSatellite: Boolean = false,
+    val gasStation: GasStation? = null
 ) : Parcelable {
     @Parcelize
     @Keep
@@ -38,6 +39,12 @@ data class Store(
         PICKUP("DRIVE_PIETON"),
         SHIPPING("A_DOMICILE")
     }
+
+    @Parcelize
+    @Keep
+    data class GasStation(
+        val isGasStation24: Boolean
+    ) : Parcelable
 
     @Parcelize
     @Keep
@@ -170,16 +177,6 @@ class StoreNotSelectedException : Exception()
 
 fun Store.formatPdvAddress() = address.address + " " + address.postCode + " " + address.townLabel
 
-enum class StoreGasStationServicesCodes(val code: String) {
-    GAS_STATION("ess"),
-    GAS_STATION_24("ess24")
-}
+fun Store.containsGasStationServices() = gasStation != null
 
-fun Store.containsGasStationServices() = this.services.any {
-    it.serviceCode == StoreGasStationServicesCodes.GAS_STATION.code ||
-        it.serviceCode == StoreGasStationServicesCodes.GAS_STATION_24.code
-}
-
-fun Store.hasGasStation24() = this.services.any {
-    it.serviceCode == StoreGasStationServicesCodes.GAS_STATION_24.code
-}
+fun Store.hasGasStation24() = gasStation?.isGasStation24 == true

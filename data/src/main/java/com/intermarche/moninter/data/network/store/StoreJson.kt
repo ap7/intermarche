@@ -15,7 +15,8 @@ data class StoreJson(
     @SerializedName("geoIdentity") val geoIdentity: GeoIdentityJson?,
     @SerializedName("ecommerce") val eCommerce: ECommerceJson?,
     @SerializedName("calendar") val calendar: CalendarJson?,
-    @SerializedName("carrelage") val isPhysical: Boolean?
+    @SerializedName("carrelage") val isPhysical: Boolean?,
+    @SerializedName("gasStation") val gasStationInfo: GasStationInfoJson?
 ) {
 
     @Keep
@@ -96,5 +97,10 @@ data class StoreJson(
         @SerializedName("startDate") val startDateISO8601: String?,
         @SerializedName("startHours") val startHour: String?,
         @SerializedName("isRecurrent") val isRecurring: Boolean
+    )
+
+    @Keep
+    data class GasStationInfoJson(
+        @SerializedName("is24") val is24: Boolean
     )
 }

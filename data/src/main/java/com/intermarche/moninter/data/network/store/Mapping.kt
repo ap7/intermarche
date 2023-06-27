@@ -57,13 +57,18 @@ internal fun StoreJson.toStore(): Store {
         },
         exceptionalDates = exceptionalDates,
         storeNewsList = mapStoreNews(eCommerce?.configurationStoreJson?.storeNewsJsons),
-        isSatellite = eCommerce?.isSatellite ?: false
+        isSatellite = eCommerce?.isSatellite ?: false,
+        gasStation = gasStationInfo?.let {
+            Store.GasStation(it.is24)
+        }
     )
 }
 
-private fun mapModelLabel(isSatellite: Boolean?, modelLabel: String?) = if (isSatellite == true)
+private fun mapModelLabel(isSatellite: Boolean?, modelLabel: String?) = if (isSatellite == true) {
     modelLabel?.lowercase()?.capitalize() ?: ""
-else modelLabel?.firstWord()?.lowercase()?.capitalize() ?: ""
+} else {
+    modelLabel?.firstWord()?.lowercase()?.capitalize() ?: ""
+}
 
 fun StoreAutocompleteJson.toStoreAutocomplete(): StoreAutocomplete {
     return StoreAutocomplete(
@@ -102,7 +107,6 @@ private fun List<ContactJson>.toContact(): Contact {
 }
 
 private fun StoreJson.extractAddress(): Address {
-
     val mainAddress = addresses.filter { it.typeAddress == 1 }.firstOrNull()
     return Address(
         address = mainAddress?.address ?: "",
@@ -145,7 +149,9 @@ internal fun CalendarJson.toExceptionalDates(): List<ExceptionalDate> {
                 .map { v ->
                     if (!v.startHour.isNullOrEmpty() && !v.endHour.isNullOrEmpty()) {
                         TimeSlot(v.startHour.toLocalTime(), v.endHour.toLocalTime())
-                    } else null
+                    } else {
+                        null
+                    }
                 }.toList()
             mapSlots[it.key.toString()] = slots
         }
@@ -183,8 +189,9 @@ internal fun CalendarJson.toExceptionalDates(): List<ExceptionalDate> {
         if (!parsedDates.contains(exDate) &&
             dateSlot != null &&
             (dateSlot.to.isAfter(LocalDate.now()) || dateSlot.to.isEqual(LocalDate.now()))
-        )
+        ) {
             parsedDates.add(exDate)
+        }
     }
 
     return parsedDates.sortedBy { it.date?.from?.toEpochDay() }
@@ -237,7 +244,9 @@ fun StoreNewsJson.toStoreNews(): StoreNews? {
                 message = news
                     ?: ""
             )
-        } else null
+        } else {
+            null
+        }
     }
 }
 

@@ -168,9 +168,11 @@ fun Store.getStoreTypeUI(): StoreTypeUi {
         isPhysical && !eCommerceIsAvailable() -> {
             StoreTypeUi.IN_STORE_ONLY
         }
+
         isEcommerceOnly -> {
             StoreTypeUi.ECOMMERCE_ONLY
         }
+
         else -> {
             StoreTypeUi.OTHER
         }

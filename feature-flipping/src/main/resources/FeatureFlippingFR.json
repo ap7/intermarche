@@ -378,14 +378,14 @@
       "isEnabled": true
     },
     {
-      "id": "tech_game_hub",
+      "id": "game_hub",
       "name": "Hub Jeux",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
-      "id": "tech_game_instant",
+      "id": "game_instant",
       "name": "Jeu du moment",
-      "isEnabled": true
+      "isEnabled": false
     },
     {
       "id": "realm_customers",
@@ -462,7 +462,7 @@
       "id": "social_login_with_apple",
       "name": "Social Login avec apple",
       "description": "active la connexion avec apple",
-      "isEnabled": false
+      "isEnabled": true
     }
   ]
 }

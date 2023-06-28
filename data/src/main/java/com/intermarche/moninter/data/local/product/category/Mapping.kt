@@ -19,7 +19,7 @@ fun ProductCategoryEntity.toCategory() = ProductCategory(
     contributionTiles = contributionTiles.toDomain()
 )
 
-private fun Iterable<ContributionTileJson>?.toDomain(): List<ContributionTile> =
+fun Iterable<ContributionTileJson>?.toDomain(): List<ContributionTile> =
     this?.mapNotNull { it.toDomain() } ?: emptyList()
 
 internal fun ProductCategoryJson.toEntity(order: Int, parentId: Int? = null) =

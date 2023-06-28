@@ -21,6 +21,7 @@ import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
@@ -32,6 +33,7 @@ import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV2ViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatInteractionListener
 import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.ContributionTileViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EndCapViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig
@@ -49,10 +51,12 @@ import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 import kotlin.properties.Delegates
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @Suppress("TooManyFunctions")
 class ProductFamilyFragment :
     BaseListProductFragment<ProductListViewModelFamilyFactory>(R.layout.product_families_fragment) {
@@ -161,11 +165,28 @@ class ProductFamilyFragment :
 
         viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
             viewLifecycleOwner.repeatOnLifecycle(State.RESUMED) {
-                viewModel.endCapProductsFlow.collectLatest { products ->
-                    activityViewModel?.let { parentViewModel ->
-                        parentViewModel.updateEndCapProduct(products)
-                        products.firstOrNull()?.let { product ->
-                            handleEndCapBloc(product, parentViewModel)
+                viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
+                    viewModel.endCapProductsFlow.collectLatest { products ->
+                        activityViewModel?.let { parentViewModel ->
+                            parentViewModel.updateEndCapProduct(products)
+                            products.firstOrNull()?.let { product ->
+                                handleEndCapBloc(product, parentViewModel)
+                            }
+                        }
+                    }
+                }
+                viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
+                    viewModel.contributionTilesStateFlow.collectLatest { editorialTiles ->
+                        val contributionTileViewModels = editorialTiles.map { tile ->
+                            ContributionTileViewModel(
+                                contributionTile = tile,
+                                redirectHandler = { uri ->
+                                    (activity as? BaseActivity)?.redirect(uri)
+                                }
+                            )
+                        }
+                        withContext(Dispatchers.Main) {
+                            productListViewManager.updateEditorialTiles(contributionTileViewModels)
                         }
                     }
                 }
@@ -307,7 +328,7 @@ class ProductFamilyFragment :
                     fromCalled = retailMediaFromCalled
                 ).also {
                     productListViewManager.setDiptyque(it)
-                    activity?.let { context ->
+                    activity?.let { _ ->
                         tagManager.sendRetailMediaImpression(
                             retailAdFormat.retailMediaAd,
                             from = retailMediaFromCalled
@@ -335,7 +356,7 @@ class ProductFamilyFragment :
                     tagManager = tagManager
                 ).also {
                     productListViewManager.setDiptyque(it)
-                    activity?.let { context ->
+                    activity?.let { _ ->
                         tagManager.sendRetailMediaImpression(
                             retailAdFormat.retailMediaAd,
                             from = retailMediaFromCalled

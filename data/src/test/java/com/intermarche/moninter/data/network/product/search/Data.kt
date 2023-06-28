@@ -15,9 +15,11 @@ class Data {
     class Json(productData: productData) {
         val filter = ProductSearchFilterJson(3, 1, "name", 2)
         val response = ProductsSearchResponseJson(
-            ProductsSearchResponseJson.MetadataJson(1, 2, 3, 4),
-            listOf(productData.json.product),
-            listOf(filter), false,
+            metadata = ProductsSearchResponseJson.MetadataJson(1, 2, 3, 4),
+            products = listOf(productData.json.product),
+            filters = listOf(filter),
+            contributionTiles = emptyList(),
+            isPresentAlcoholProduct = false,
             redirectionShopId = null
         )
         val queryMkpON = ProductSearchRequestJson(

@@ -10,19 +10,22 @@ import com.intermarche.moninter.domain.product.category.ContributionTile.Type.NA
 import com.intermarche.moninter.domain.product.category.ProductCategory
 
 private const val DEEP_LINK_SHOP =
-    "{${BuildConfig.APP_SCHEME}://${BuildConfig.APP_SCHEME}/boutique/"
+    "${BuildConfig.APP_SCHEME}://${BuildConfig.APP_HOST}/boutique/"
 private const val DEEP_LINK_FAMILY =
-    "{${BuildConfig.APP_SCHEME}://${BuildConfig.APP_SCHEME}/rayons/"
+    "${BuildConfig.APP_SCHEME}://${BuildConfig.APP_HOST}/rayons/"
 
-fun ProductCategory.retrieveNavigationMedia(): ContributionTile? =
+fun ProductCategory.retrieveNavigationMedia(): ContributionTileUi? =
     this.contributionTiles.filter {
         it.type == NAVIGATION
-    }.flatMap { it.medias }.firstOrNull()?.let { contributionMedia ->
-        contributionMedia.resolveRedirectUri()?.let { uri ->
-            ContributionTile(
-                imageUrl = contributionMedia.imageUrl,
-                uri = uri
-            )
+    }.firstNotNullOfOrNull { tile ->
+        tile.medias.firstOrNull()?.let { contributionMedia ->
+            contributionMedia.resolveRedirectUri()?.let { uri ->
+                ContributionTileUi(
+                    imageUrl = contributionMedia.imageUrl,
+                    uri = uri,
+                    trackingLabel = tile.label
+                )
+            }
         }
     }
 

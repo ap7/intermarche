@@ -260,11 +260,11 @@ class ProductListViewModelTest {
         given(repository.getProductByQuery(any(), argThat { it.pageIndex == 1 }, any())).willReturn(
             Single.just(
                 ProductList(
-                    21,
-                    1,
-                    3,
-                    listOf(product1),
-                    emptyList(),
+                    totalCount = 21,
+                    lastPageIndex = 1,
+                    totalPageCount = 3,
+                    products = listOf(product1),
+                    filters = emptyList(),
                     containsAlcohol = false
                 )
             )
@@ -284,11 +284,11 @@ class ProductListViewModelTest {
         given(repository.getProductByQuery(any(), argThat { it.pageIndex == 3 }, any())).willReturn(
             Single.just(
                 ProductList(
-                    21,
-                    3,
-                    3,
-                    listOf(product3),
-                    emptyList(),
+                    totalCount = 21,
+                    lastPageIndex = 3,
+                    totalPageCount = 3,
+                    products = listOf(product3),
+                    filters = emptyList(),
                     containsAlcohol = false
                 )
             )
@@ -337,11 +337,11 @@ class ProductListViewModelTest {
         ).willReturn(
             Single.just(
                 ProductList(
-                    21,
-                    1,
-                    2,
-                    listOf(product1),
-                    emptyList(),
+                    totalCount = 21,
+                    lastPageIndex = 1,
+                    totalPageCount = 2,
+                    products = listOf(product1),
+                    filters = emptyList(),
                     containsAlcohol = false
                 )
             )
@@ -355,11 +355,11 @@ class ProductListViewModelTest {
         ).willReturn(
             Single.just(
                 ProductList(
-                    21,
-                    2,
-                    2,
-                    listOf(product2),
-                    emptyList(),
+                    totalCount = 21,
+                    lastPageIndex = 2,
+                    totalPageCount = 2,
+                    products = listOf(product2),
+                    filters = emptyList(),
                     containsAlcohol = false
                 )
             )
@@ -411,11 +411,11 @@ class ProductListViewModelTest {
             .willReturn(
                 Single.just(
                     ProductList(
-                        21,
-                        1,
-                        2,
-                        listOf(product1),
-                        emptyList(),
+                        totalCount = 21,
+                        lastPageIndex = 1,
+                        totalPageCount = 2,
+                        products = listOf(product1),
+                        filters = emptyList(),
                         containsAlcohol = false
                     )
                 )
@@ -431,11 +431,11 @@ class ProductListViewModelTest {
             .willReturn(
                 Single.just(
                     ProductList(
-                        21,
-                        2,
-                        2,
-                        listOf(product2),
-                        emptyList(),
+                        totalCount = 21,
+                        lastPageIndex = 2,
+                        totalPageCount = 2,
+                        products = listOf(product2),
+                        filters = emptyList(),
                         containsAlcohol = false
                     )
                 )
@@ -508,7 +508,14 @@ private val store = Store(
 
 private val product = com.intermarche.moninter.ui.product.Data().domain.product
 private val monoProductList: ProductList =
-    ProductList(1, 1, 1, listOf(product), emptyList(), containsAlcohol = false)
+    ProductList(
+        totalCount = 1,
+        lastPageIndex = 1,
+        totalPageCount = 1,
+        products = listOf(product),
+        filters = emptyList(),
+        containsAlcohol = false
+    )
 
 private fun timeSlot(start: String, end: String) =
     Store.TimeSlot(LocalTime.parse(start), LocalTime.parse(end))

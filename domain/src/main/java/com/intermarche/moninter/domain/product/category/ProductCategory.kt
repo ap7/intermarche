@@ -39,6 +39,7 @@ const val MKP_UNIVERSE_ID = 12195
 @Parcelize
 data class ContributionTile(
     val type: Type,
+    val label: String,
     val medias: List<ContributionMedia>
 ) : Parcelable {
     @Keep

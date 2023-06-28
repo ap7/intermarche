@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.product.search
 
 import androidx.annotation.Keep
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.category.ContributionTile
 
 @Keep
 data class ProductList(
@@ -13,7 +14,8 @@ data class ProductList(
     val itemsByPage: Int = 0,
     val containsAlcohol: Boolean,
     val redirectionShopId: String? = null,
-    val luckyCartSearchCategoryId: String? = null
+    val luckyCartSearchCategoryId: String? = null,
+    val contributionTiles: List<ContributionTile> = emptyList()
 ) : Iterable<Product> by products {
     val size = products.size
 

@@ -22,7 +22,6 @@ import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.AUTO_COMPL
 import com.intermarche.moninter.analytics.TagManager.SearchProductData
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.databinding.SearchActivityBinding
-import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.getIdProduct
@@ -72,7 +71,6 @@ import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
-import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.FABFiltersComponent
@@ -220,10 +218,10 @@ class SearchActivity :
             isUserConnected = viewModel.userSession.isSignedIn(),
             tagManager = tagManager,
             coroutineScope = lifecycleScope,
-            luckyCartClickListener = object : ProductListAdapter.LuckyCartClickListener {
-                override fun onAdClicked(luckyCartAd: LuckyCartAd) {
-                    this@SearchActivity.handleLuckyCartClick(luckyCartAd)
-                }
+            luckyCartClickListener = { luckyCartAd ->
+                this@SearchActivity.handleLuckyCartClick(
+                    luckyCartAd
+                )
             }
         ) { cellProductActions, cellProductModel ->
             when (cellProductActions) {

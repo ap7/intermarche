@@ -23,7 +23,8 @@ val navigationTileFixture by lazy {
         type = ContributionTile.Type.NAVIGATION,
         medias = listOf(
             mediaLinkFixture, mediaShopFixture, mediaFamilyFixture
-        )
+        ),
+        label = "trackingLabel"
     )
 }
 val listTileFixture by lazy { navigationTileFixture.copy(type = LIST) }

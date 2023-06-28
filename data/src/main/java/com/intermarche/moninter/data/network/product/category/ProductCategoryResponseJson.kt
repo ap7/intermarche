@@ -38,6 +38,10 @@ data class ProductCategoryJson(
 
 @Keep
 data class ContributionTileJson(
+    @SerializedName("id")
+    val id: String?,
+    @SerializedName("label")
+    val label: String?,
     @SerializedName("type")
     val type: TypeJson?,
     @SerializedName("medias")
@@ -115,12 +119,13 @@ fun ProductCategoryJson.getImageSquareUrl(): String? {
 fun ContributionTileJson.toDomain(): ContributionTile? {
     val type = type.toDomain()
     val media = medias.toDomain()
-    return if (media.isEmpty() || type == null) {
+    return if (media.isEmpty() || type == null || label.isNullOrBlank()) {
         null
     } else {
         ContributionTile(
             type = type,
-            medias = media
+            medias = media,
+            label = label
         )
     }
 }

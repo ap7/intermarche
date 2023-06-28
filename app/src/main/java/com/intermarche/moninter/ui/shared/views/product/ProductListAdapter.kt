@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.databinding.ContributionTileBlocLayoutBinding
 import com.intermarche.moninter.databinding.DiptyqueLayoutBinding
 import com.intermarche.moninter.databinding.DiptyqueV2LayoutBinding
 import com.intermarche.moninter.databinding.EndcapBlocLayoutBinding
@@ -34,6 +35,7 @@ import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV1ViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV2ViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.MarronniersViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.ContributionTileViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EndCapViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
 import com.intermarche.moninter.ui.shared.views.DisplayRetailMediaCompose
@@ -65,7 +67,7 @@ class ProductListAdapter(
     enum class ViewType {
         PRODUCT, LUCKY_CART, ALCOHOL_BANNER, DIPTYQUEV1, DISPLAY,
         LOADER, ERROR, DIPTYQUEV2, MARRONNIERS, SEARCH_ERROR_MESSAGE,
-        END_CAP_PRODUCT
+        END_CAP_PRODUCT, CONTRIBUTION_TILE
     }
 
     private var displayedModels: List<ItemListModels> = emptyList()
@@ -87,6 +89,7 @@ class ProductListAdapter(
     private var displayFormat: DisplayFormat? = null
     private var productNotFoundViewModel: ProductNotFoundViewModel? = null
     private var endCapViewModel: EndCapViewModel? = null
+    private var editorialTiles: List<ContributionTileViewModel> = emptyList()
 
     fun setLuckyCartBanner(banner: LuckyCartAd, position: Int, repeatAfter: Int = Int.MAX_VALUE) {
         bannerPosition = position - 1
@@ -150,6 +153,11 @@ class ProductListAdapter(
 
     fun updateEndCapProduct(gondolaViewModel: EndCapViewModel?) {
         this.endCapViewModel = gondolaViewModel
+        regenerateListUiData()
+    }
+
+    fun updateEditorialTiles(editorialTiles: List<ContributionTileViewModel>) {
+        this.editorialTiles = editorialTiles
         regenerateListUiData()
     }
 
@@ -230,8 +238,7 @@ class ProductListAdapter(
                     holder.setErrorMessage(message = errorModel.errorString)
                 }
             }
-            else -> {
-            }
+            else -> Unit
         }
     }
 
@@ -341,6 +348,11 @@ class ProductListAdapter(
                     EndcapBlocLayoutBinding.inflate(inflater, parent, false)
                 )
             }
+            ViewType.CONTRIBUTION_TILE.ordinal -> {
+                GenericAutobindedViewHolder(
+                    ContributionTileBlocLayoutBinding.inflate(inflater, parent, false)
+                )
+            }
             else -> {
                 createErrorHolder(inflater = inflater, parent = parent)
             }
@@ -360,6 +372,7 @@ class ProductListAdapter(
             is ErrorListItem -> ViewType.ERROR.ordinal
             is ProductNotFoundViewModel -> ViewType.SEARCH_ERROR_MESSAGE.ordinal
             is EndCapViewModel -> ViewType.END_CAP_PRODUCT.ordinal
+            is ContributionTileViewModel -> ViewType.CONTRIBUTION_TILE.ordinal
             else -> -1
         }
     }
@@ -368,7 +381,7 @@ class ProductListAdapter(
         return displayedModels[position]
     }
 
-    @SuppressWarnings("ComplexMethod")
+    @SuppressWarnings("ComplexMethod", "LongMethod")
     fun updateData(
         models: List<CellProductModel>,
         containsAlcohol: Boolean = false,
@@ -384,13 +397,27 @@ class ProductListAdapter(
                 DisplayViewModel(it)
         }
         diptyqueViewModel?.let {
-            dynamicPositionItems[
-                (
-                    if (isSearch) DIPTYQUE_BANNER_SEARCH_POSITION
-                    else DIPTYQUE_BANNER_POSITION
-                    ) - 1
-            ] =
-                it
+            val dyptiqueCalculatedPosition = (
+                if (isSearch) DIPTYQUE_BANNER_SEARCH_POSITION
+                else DIPTYQUE_BANNER_POSITION
+                ) - 1
+            dynamicPositionItems[dyptiqueCalculatedPosition] = it
+        }
+
+        val editorialTilesShiftPosition =
+            dynamicPositionItems.size + if (luckyCartBanner != null) 1 else 0
+
+        editorialTiles.firstOrNull()?.let {
+            if (models.size >= FIRST_EDITORIAL_TILE_POSITION) {
+                dynamicPositionItems[FIRST_EDITORIAL_TILE_POSITION + editorialTilesShiftPosition] =
+                    it
+            }
+        }
+        editorialTiles.getOrNull(1)?.let {
+            if (models.size >= SECOND_EDITORIAL_TILE_POSITION) {
+                dynamicPositionItems[SECOND_EDITORIAL_TILE_POSITION + editorialTilesShiftPosition] =
+                    it
+            }
         }
 
         marronierViewModel?.let {
@@ -515,7 +542,7 @@ class ProductListAdapter(
     /*  ItemCallBacks */
     /* ******************** */
 
-    interface LuckyCartClickListener {
+    fun interface LuckyCartClickListener {
         fun onAdClicked(luckyCartAd: LuckyCartAd)
     }
 
@@ -636,6 +663,9 @@ class ProductListAdapter(
     }
 
     companion object {
+        const val FIRST_EDITORIAL_TILE_POSITION = 9
+        const val SECOND_EDITORIAL_TILE_POSITION = 34
+
         fun bindFlashSale(
             hide: () -> Unit,
             show: () -> Unit,

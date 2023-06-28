@@ -3,6 +3,7 @@ package com.intermarche.moninter.data.network.product.search
 import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.data.network.product.ProductJson
+import com.intermarche.moninter.data.network.product.category.ContributionTileJson
 
 @Keep
 data class ProductsSearchResponseJson(
@@ -12,6 +13,7 @@ data class ProductsSearchResponseJson(
         alternate = ["results", "products"]
     ) val products: List<ProductJson>,
     @SerializedName("filtres", alternate = ["filters"]) val filters: List<ProductSearchFilterJson>,
+    @SerializedName("editorialTiles") val contributionTiles: List<ContributionTileJson>? = null,
     @SerializedName("isPresentAlcoholProduct") val isPresentAlcoholProduct: Boolean = false,
     @SerializedName("redirectionShopId") val redirectionShopId: String?
 ) {

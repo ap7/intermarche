@@ -23,6 +23,7 @@ import com.intermarche.moninter.domain.product.FiltrableProductListUseCase
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.ProductsFilters
 import com.intermarche.moninter.domain.product.Sort
+import com.intermarche.moninter.domain.product.category.ContributionTile.Type.LIST
 import com.intermarche.moninter.domain.product.category.MKP_UNIVERSE_ID
 import com.intermarche.moninter.domain.product.search.ProductList
 import com.intermarche.moninter.domain.product.search.Query
@@ -39,6 +40,8 @@ import com.intermarche.moninter.tools.consent.Vendors
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.mapStateWithRetry
+import com.intermarche.moninter.ui.product.shelves.view.ContributionTileUi
+import com.intermarche.moninter.ui.product.shelves.view.resolveRedirectUri
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
@@ -110,9 +113,14 @@ open class BaseViewModelProductList(
     private val _endCapProductsFlow = MutableStateFlow<List<Product>>(emptyList())
     val endCapProductsFlow: StateFlow<List<Product>> = _endCapProductsFlow
 
+    private val _contributionTilesState = MutableStateFlow<List<ContributionTileUi>>(emptyList())
+    val contributionTilesStateFlow: StateFlow<List<ContributionTileUi>> = _contributionTilesState
+
     companion object {
         const val PROMOTIONS_ID = "1332"
         private const val FIRST_TWO_EAN: Int = 2
+        private const val MIN_PRODUCTS_TO_SHOW_FILTER = 2
+        private const val MAX_EDITORIAL_LIST_TILE_COUNT = 2
     }
 
     override val isSortable: Boolean = true
@@ -181,6 +189,9 @@ open class BaseViewModelProductList(
                         .toObservable()
                         .subscribeOn(ItmSchedulers.io())
                         .map { productList ->
+                            if (query.pageIndex == 1) {
+                                updateContributionsTiles(productList)
+                            }
                             tagManager.tagProductList(
                                 productList.products,
                                 lastProductList.totalPageCount,
@@ -205,7 +216,7 @@ open class BaseViewModelProductList(
                                         filters.count { it.state == Query.FilterState.SELECTED } +
                                             if (itmOnly) 1 else 0
                                     val showFilter = if (selectedFiltersCount > 0) true else {
-                                        productList.size > 2
+                                        productList.size > MIN_PRODUCTS_TO_SHOW_FILTER
                                     }
                                     val refineState = if (!showFilter) {
                                         RefineFABState.NoRefine
@@ -219,9 +230,7 @@ open class BaseViewModelProductList(
                                                 ?: true
                                         )
                                     }
-
                                     filtersFabState.postValue(refineState)
-
                                     totalProductsCount.postValue(productList.totalCount)
                                     ProductListResult(
                                         products = products,
@@ -246,6 +255,23 @@ open class BaseViewModelProductList(
                     onComplete = productListSubject::onComplete
                 )
         }
+
+    private fun updateContributionsTiles(productList: ProductList) {
+        val listTile = productList.contributionTiles.filter {
+            it.type == LIST
+        }.mapNotNull { tile ->
+            tile.medias.firstOrNull()?.let { contributionMedia ->
+                contributionMedia.resolveRedirectUri()?.let { uri ->
+                    ContributionTileUi(
+                        imageUrl = contributionMedia.imageUrl,
+                        uri = uri,
+                        trackingLabel = tile.label
+                    )
+                }
+            }
+        }.take(MAX_EDITORIAL_LIST_TILE_COUNT)
+        _contributionTilesState.update { listTile }
+    }
 
     init {
         modeFilter = initialFilterMode
@@ -414,8 +440,7 @@ open class BaseViewModelProductList(
             is RefineFABState.RefineAvailable -> {
                 filtersFabState.value = currentState.copy(expanded = expanded)
             }
-            is RefineFABState.NoRefine -> {
-            }
+            is RefineFABState.NoRefine -> Unit
         }
     }
 

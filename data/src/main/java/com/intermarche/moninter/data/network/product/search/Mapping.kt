@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.product.search
 
+import com.intermarche.moninter.data.local.product.category.toDomain
 import com.intermarche.moninter.data.network.product.toProducts
 import com.intermarche.moninter.domain.cart.CatalogType
 import com.intermarche.moninter.domain.product.ScoreLevel
@@ -68,18 +69,18 @@ internal fun ProductsSearchResponseJson.toProductList(
     scoreLevelList: List<ScoreLevel> = emptyList()
 ) =
     ProductList(
-        metadata.totalProductCount,
-        metadata.currentPage,
-        metadata.totalPages,
-        products.toProducts(scoreLevels = scoreLevelList),
-        filters.mapNotNull { it.toFilter() },
-        metadata.resultsPerPage,
-        isPresentAlcoholProduct,
-        redirectionShopId,
+        totalCount = metadata.totalProductCount,
+        lastPageIndex = metadata.currentPage,
+        totalPageCount = metadata.totalPages,
+        products = products.toProducts(scoreLevels = scoreLevelList),
+        filters = filters.mapNotNull { it.toFilter() },
+        itemsByPage = metadata.resultsPerPage,
+        containsAlcohol = isPresentAlcoholProduct,
+        redirectionShopId = redirectionShopId,
         luckyCartSearchCategoryId = metadata.categories?.filter {
             it.categoryId != null && it.productCount != null
-        }
-            ?.maxByOrNull { it.productCount!! }?.categoryId
+        }?.maxByOrNull { it.productCount!! }?.categoryId,
+        contributionTiles = contributionTiles.toDomain()
     )
 
 fun ProductSearchFilterJson.resolveFilterType(parentLabel: String): FilterType? {

@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.MarronniersViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.ContributionTileViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EndCapViewModel
 import com.intermarche.moninter.ui.widget.FilterChip
 import com.intermarche.moninter.utils.bindView
@@ -60,11 +61,7 @@ class ProductListViewManager(
             listener = listener,
             isUserConnected,
             tagManager = tagManager,
-            object : ProductListAdapter.LuckyCartClickListener {
-                override fun onAdClicked(luckyCartAd: LuckyCartAd) {
-                    luckyCartClickListener?.onAdClicked(luckyCartAd)
-                }
-            },
+            { luckyCartAd -> luckyCartClickListener?.onAdClicked(luckyCartAd) },
             isInSearch,
             onErrorAction = {
                 onRetry(it)
@@ -88,6 +85,10 @@ class ProductListViewManager(
 
     fun updateEndCap(gondolaViewModel: EndCapViewModel?) {
         productsAdapter.updateEndCapProduct(gondolaViewModel)
+    }
+
+    fun updateEditorialTiles(editorialTiles: List<ContributionTileViewModel>) {
+        productsAdapter.updateEditorialTiles(editorialTiles)
     }
 
     var loading = true

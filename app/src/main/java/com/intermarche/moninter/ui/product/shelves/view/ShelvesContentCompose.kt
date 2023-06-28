@@ -36,11 +36,15 @@ private const val CONTRIBUTION_TILE = "CONTRIBUTION_TILE"
 
 data class ShelvesUiData(
     val categories: List<ProductCategory>,
-    val navigationTile: ContributionTile?,
+    val navigationTile: ContributionTileUi?,
     val showShelfAlcohol: Boolean = false
 )
 
-data class ContributionTile(val imageUrl: String, val uri: Uri)
+data class ContributionTileUi(
+    val imageUrl: String,
+    val uri: Uri,
+    val trackingLabel: String
+)
 
 @Composable
 fun ShelvesContentCompose(
@@ -79,16 +83,9 @@ fun ShelvesContentCompose(
                     key = navigationTile.imageUrl,
                     contentType = CONTRIBUTION_TILE
                 ) {
-                    LoadImage(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                onNavigationTileClick.invoke(navigationTile.uri)
-                            },
-                        imageUrl = navigationTile.imageUrl,
-                        imageOptions = ImageLoadingOptions(
-                            contentScale = ContentScale.Fit
-                        )
+                    ContributionTileBlocComposable(
+                        onNavigationTileClick = onNavigationTileClick,
+                        navigationTile = navigationTile
                     )
                 }
             }
@@ -106,6 +103,25 @@ fun ShelvesContentCompose(
             )
         }
     }
+}
+
+@Composable
+fun ContributionTileBlocComposable(
+    modifier: Modifier = Modifier,
+    onNavigationTileClick: (Uri) -> Unit,
+    navigationTile: ContributionTileUi
+) {
+    LoadImage(
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable {
+                onNavigationTileClick.invoke(navigationTile.uri)
+            },
+        imageUrl = navigationTile.imageUrl,
+        imageOptions = ImageLoadingOptions(
+            contentScale = ContentScale.Fit
+        )
+    )
 }
 
 @Composable

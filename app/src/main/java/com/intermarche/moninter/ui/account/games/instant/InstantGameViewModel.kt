@@ -22,6 +22,7 @@ import com.intermarche.moninter.domain.games.GameSessionPlay
 import com.intermarche.moninter.domain.games.GamesUseCase
 import com.intermarche.moninter.domain.loyalty.CreateLoyaltyCardUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
+import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.account.signup.loyalty.LoyaltyCardChoicesDelegate
 import com.intermarche.moninter.ui.account.signup.loyalty.LoyaltyCardChoicesDelegateImpl
 import com.intermarche.moninter.ui.account.signup.loyalty.UiLoyaltyChoiceState
@@ -149,6 +150,12 @@ class InstantGameViewModel(
                         playLoading = false
                     )
                 }
+                sessionRes.exceptionOrNull()?.let {
+                    CrashlyticsExceptionReporter.reportNotFatalException(
+                        it,
+                        "${this::class.java.simpleName}.sendReceiptNumber()"
+                    )
+                }
             }
         }
     }
@@ -173,6 +180,12 @@ class InstantGameViewModel(
                         it.copy(
                             playError = true,
                             playLoading = false
+                        )
+                    }
+                    sessionRes.exceptionOrNull()?.let {
+                        CrashlyticsExceptionReporter.reportNotFatalException(
+                            it,
+                            "${this::class.java.simpleName}.fetchSessionsFromCard()"
                         )
                     }
                 }
@@ -200,6 +213,12 @@ class InstantGameViewModel(
                     it.copy(
                         playError = true,
                         playLoading = false
+                    )
+                }
+                playRes.exceptionOrNull()?.let {
+                    CrashlyticsExceptionReporter.reportNotFatalException(
+                        it,
+                        "${this::class.java.simpleName}.playSession()"
                     )
                 }
             }

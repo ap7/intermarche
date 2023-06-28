@@ -291,9 +291,13 @@ fun CreateMonthDiscountTile(discountTile: VisitDiscountInfosUIData) {
 }
 
 @Composable
-fun HomeLoyaltyVisitCounter(uiData: VisitDiscountUIData, clickListener: () -> Unit) {
+fun HomeLoyaltyVisitCounter(
+    modifier: Modifier = Modifier,
+    uiData: VisitDiscountUIData,
+    clickListener: () -> Unit
+) {
     ItmCard(
-        modifier = Modifier,
+        modifier = modifier,
         withElevation = true
     ) {
         Row(
@@ -329,9 +333,9 @@ fun HomeLoyaltyVisitCounter(uiData: VisitDiscountUIData, clickListener: () -> Un
 }
 
 @Composable
-fun HomeLoyaltyNoCard(clickListener: () -> Unit) {
+fun HomeLoyaltyNoCard(modifier: Modifier = Modifier, clickListener: () -> Unit) {
     ItmCard(
-        modifier = Modifier,
+        modifier = modifier,
         withElevation = true
     ) {
         Box(modifier = Modifier.clickable { clickListener.invoke() }) {

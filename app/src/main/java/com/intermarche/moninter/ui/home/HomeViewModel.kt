@@ -461,7 +461,7 @@ class HomeViewModel(
             _state.update {
                 it.copy(
                     headerState = it.headerState.copy(
-                        userName = userFirstName,
+                        userName = userFirstName?.trim().orEmpty(),
                         messagePrefixRes = welcomeMsgRes
                     )
                 )

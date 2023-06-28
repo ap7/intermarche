@@ -20,18 +20,17 @@ import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextSubtitle
-import com.intermarche.moninter.ui.designsystem.utils.DP_16
 import com.intermarche.moninter.ui.designsystem.utils.DP_8
 import com.intermarche.moninter.ui.home.v2.HomePromoShopsViewModel.Companion.PROSPECTUS_ITEM_IMAGE_URL
 
 @Composable
 fun HomeTileProspectusComposable(
+    modifier: Modifier = Modifier,
     onProspectusRedirection: () -> Unit
 ) {
     ItmCard(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = DP_16),
+        modifier = modifier
+            .fillMaxWidth(),
         onClick = {
             onProspectusRedirection()
         },

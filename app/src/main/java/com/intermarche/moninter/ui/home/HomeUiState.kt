@@ -20,7 +20,7 @@ data class HomeUiState(
 )
 
 data class HomeHeaderState(
-    val userName: String? = null,
+    val userName: String = "",
     @StringRes val messagePrefixRes: Int = R.string.welcome_home_screen
 )
 

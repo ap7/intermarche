@@ -33,6 +33,8 @@ object ItmTextStyles {
         lineHeight = 19.sp
     )
 
+    val subtitleR = subtitleB.copy(fontWeight = FontWeight.Normal)
+
     val contentLR = TextStyle(
         fontFamily = opensansFont,
         fontWeight = FontWeight.Normal,

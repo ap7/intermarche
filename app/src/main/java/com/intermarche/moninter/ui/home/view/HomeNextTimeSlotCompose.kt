@@ -56,6 +56,7 @@ import com.intermarche.moninter.utils.uiFormat
 
 @Composable
 fun StoreInformationView(
+    modifier: Modifier = Modifier,
     store: Store?,
     ladTimeSlot: NextTimeSlot?,
     onClick: () -> Unit,
@@ -64,7 +65,7 @@ fun StoreInformationView(
 ) {
     ItmCard(
         withElevation = true,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .wrapContentHeight(),
         onClick = onClick

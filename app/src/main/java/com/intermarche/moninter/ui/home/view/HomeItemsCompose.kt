@@ -18,11 +18,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -40,6 +44,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.ItmLoyaltyTheme
 import com.intermarche.moninter.ui.designsystem.foundations.ItmTextStyles
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
+import com.intermarche.moninter.ui.designsystem.utils.DP_16
 import com.intermarche.moninter.ui.home.ConsumerPromotionBlocLoyaltyState
 import com.intermarche.moninter.ui.home.ConsumerPromotionProductUiDataState
 import com.intermarche.moninter.ui.home.HomeUiState
@@ -53,6 +58,8 @@ import com.intermarche.moninter.ui.utils.highLightPromotionBackground
 import kotlinx.coroutines.flow.StateFlow
 
 private const val IMAGE_SCALE = 2.5f
+val HOME_HORIZONTAL_PADDING = 16.dp
+private val HOME_GRADIENT_BG_OVERLAY_SIZE = 128.dp
 
 @Composable
 @Suppress("ComplexMethod", "LongParameterList")
@@ -77,43 +84,62 @@ fun StoreAndLastOrderCompose(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(ItmColors.blueGrey)
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                    .drawWithCache {
+                        val gradientHeight = HOME_GRADIENT_BG_OVERLAY_SIZE.toPx()
+                        val gradient = Brush.verticalGradient(
+                            colors = listOf(ItmColors.white, Color.Transparent),
+                            endY = gradientHeight
+                        )
+                        onDrawBehind {
+                            drawRect(
+                                brush = gradient,
+                                size = Size(
+                                    width = size.width,
+                                    height = gradientHeight
+                                )
+                            )
+                        }
+                    }
+                    .padding(vertical = DP_16),
+                verticalArrangement = Arrangement.spacedBy(HOME_HORIZONTAL_PADDING)
             ) {
+                // Welcome message
+                val welcomeMessage =
+                    "${stringResource(headerState.messagePrefixRes)} ${headerState.userName}".trim()
+                Text(
+                    style = ItmTextStyles.subtitleR,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = HOME_HORIZONTAL_PADDING),
+                    text = welcomeMessage,
+                    textAlign = TextAlign.Center
+                )
+
                 if (showReceipt) {
-                    ReceiptHomePageBlocCompose(onClick = onReceiptClick)
+                    ReceiptHomePageBlocCompose(
+                        Modifier.padding(horizontal = HOME_HORIZONTAL_PADDING), onClick = onReceiptClick
+                    )
                 }
                 orderInfo?.let {
                     LastOrderSection(
+                        modifier = Modifier.padding(horizontal = HOME_HORIZONTAL_PADDING),
                         orderInfo = it,
                         onOrderClick = onOrderClick
                     )
                 }
 
                 StoreInformationView(
+                    modifier = Modifier.padding(horizontal = HOME_HORIZONTAL_PADDING),
                     store = store,
                     ladTimeSlot = ladTimeSlot,
                     onClick = onClickStoreDetails,
                     onClickChangeStore = onClickChangeStore,
                     onClickTimeSlots = onClickTimeSlots
                 )
-
-                // Welcome message
-                val welcomeMessage =
-                    headerState.userName?.trim().orEmpty().let { name ->
-                        "${stringResource(headerState.messagePrefixRes)} $name"
-                    }
-                Text(
-                    style = ItmTextStyles.title2.copy(fontWeight = FontWeight.Normal),
-                    modifier = Modifier
-                        .padding(top = 16.dp, bottom = 8.dp)
-                        .fillMaxWidth(),
-                    text = welcomeMessage
-                )
-
                 if (CellProductRenderChooser.isPromotionProductBlocEnabled) {
                     consumerPromotionProductUiDataState?.let {
                         ConsumerPromotionProductBloc(
+                            modifier = Modifier.padding(horizontal = HOME_HORIZONTAL_PADDING),
                             dataState = consumerPromotionProductUiDataState,
                             consumerPromotionBlocLoyaltyState = consumerPromotionBlocLoyaltyState,
                             onClickPromotionProductBloc = onClickPromotionProductBloc,
@@ -126,17 +152,22 @@ fun StoreAndLastOrderCompose(
                             when (status) {
                                 LoyaltyState.Status.NO_LOYALTY, LoyaltyState.Status.NOT_CONNECTED -> {
                                     HomeLoyaltyNoCard {
+                                        Modifier.padding(horizontal = HOME_HORIZONTAL_PADDING)
                                         onClickNoLoyalty()
                                     }
                                 }
                                 LoyaltyState.Status.OK -> {
                                     uiData?.let {
-                                        HomeLoyaltyVisitCounter(it) {
+                                        HomeLoyaltyVisitCounter(
+                                            modifier = Modifier.padding(horizontal = HOME_HORIZONTAL_PADDING),
+                                            uiData = it
+                                        ) {
                                             onClickLoyatyOk()
                                         }
                                     }
                                     if (loyaltyPortugalUiState != null) {
                                         HomeLoyaltyPortugal(
+                                            modifier = Modifier.padding(horizontal = HOME_HORIZONTAL_PADDING),
                                             loyaltyPortugalUiState =
                                             loyaltyPortugalUiState
                                         ) {
@@ -150,12 +181,14 @@ fun StoreAndLastOrderCompose(
                             }
                         } ?: kotlin.run {
                             HomeLoyaltyNoCard {
+                                Modifier.padding(horizontal = HOME_HORIZONTAL_PADDING)
                                 onClickNoLoyalty()
                             }
                         }
                     }
                 }
                 HomeTileProspectusComposable(
+                    modifier = Modifier.padding(horizontal = HOME_HORIZONTAL_PADDING),
                     onProspectusRedirection = onProspectusRedirection
                 )
             }
@@ -182,10 +215,14 @@ fun LoyaltyBalanceItem(loyaltyBalanceUiState: LoyaltyBalanceUiState) {
 }
 
 @Composable
-fun HomeLoyaltyPortugal(loyaltyPortugalUiState: LoyaltyPortugalUiState, onClick: () -> Unit) {
+fun HomeLoyaltyPortugal(
+    modifier: Modifier = Modifier,
+    loyaltyPortugalUiState: LoyaltyPortugalUiState,
+    onClick: () -> Unit
+) {
     ItmLoyaltyTheme {
         ItmCard(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = modifier.fillMaxWidth(),
             withElevation = false,
             containerColor = ItmColors.loyaltyColor,
             onClick = onClick
@@ -193,7 +230,7 @@ fun HomeLoyaltyPortugal(loyaltyPortugalUiState: LoyaltyPortugalUiState, onClick:
             Column(
                 Modifier
                     .fillMaxWidth()
-                    .padding(16.dp)
+                    .padding(HOME_HORIZONTAL_PADDING)
             ) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Image(
@@ -231,15 +268,16 @@ fun HomeLoyaltyPortugal(loyaltyPortugalUiState: LoyaltyPortugalUiState, onClick:
 
 @Composable
 fun ConsumerPromotionProductBloc(
+    modifier: Modifier = Modifier,
     dataState: ConsumerPromotionProductUiDataState,
     consumerPromotionBlocLoyaltyState: ConsumerPromotionBlocLoyaltyState,
     onClickPromotionProductBloc: (PromotionType) -> Unit,
     onClickLoyaltyBenefitsBloc: (LoyaltyType) -> Unit
 ) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .height(intrinsicSize = IntrinsicSize.Max),
-        horizontalArrangement = Arrangement.spacedBy(16.dp)
+        horizontalArrangement = Arrangement.spacedBy(HOME_HORIZONTAL_PADDING)
     ) {
         ItmCard(
             modifier = Modifier
@@ -251,7 +289,7 @@ fun ConsumerPromotionProductBloc(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(all = 16.dp)
+                    .padding(all = HOME_HORIZONTAL_PADDING)
             ) {
                 HighLightText(highLightText = dataState.highLightText)
                 TextContentSR(
@@ -328,7 +366,7 @@ private fun HighLightText(modifier: Modifier = Modifier, highLightText: String) 
             text = line,
             modifier = modifier
                 .highLightPromotionBackground(color = ItmColors.benefitColor),
-            style = ItmTextStyles.subtitleB,
+            style = ItmTextStyles.subtitleB
         )
     }
 }
@@ -350,6 +388,7 @@ fun PreviewConsumerPromotionProductBloc() {
         )
 
     ConsumerPromotionProductBloc(
+        Modifier.padding(horizontal = HOME_HORIZONTAL_PADDING),
         consumerPromotionProductUiFakeData,
         consumerLoyaltyUiFakeData,
         {},
@@ -373,10 +412,10 @@ fun PreviewHomeLoyaltyVisitCounter() {
         maxVisitBonus = MaxVisitBonus,
         remainingOrderOnline = 3,
         remainingVisitStore = 4,
-        listVisits = arrayListOf(),
+        listVisits = arrayListOf()
     )
 
-    HomeLoyaltyVisitCounter(visitDiscountInfosUIData) {}
+    HomeLoyaltyVisitCounter(Modifier.padding(horizontal = 16.dp), visitDiscountInfosUIData) {}
 }
 
 @Preview
@@ -392,7 +431,7 @@ fun PreviewPortugalLoyaty() {
                 LoyaltyBalanceUiState("Disponível loja de 18/03/2023 a 19/03/2023", "12,0 $"),
                 LoyaltyBalanceUiState("Disponível loja de 17/03/2023 a 11/03/2023", "13,0 $"),
             ),
-        ),
+        )
     ) {
     }
 }

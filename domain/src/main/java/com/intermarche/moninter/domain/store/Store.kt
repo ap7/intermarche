@@ -29,6 +29,7 @@ data class Store(
     val geoIdentity: GeoIdentity? = null,
     var storeNewsList: List<StoreNews>? = emptyList(),
     val isSatellite: Boolean = false,
+    val paymentModes: List<StoreService>? = emptyList(),
     val gasStation: GasStation? = null
 ) : Parcelable {
     @Parcelize
@@ -44,6 +45,14 @@ data class Store(
     @Keep
     data class GasStation(
         val isGasStation24: Boolean
+    ) : Parcelable
+
+    @Parcelize
+    @Keep
+    data class StoreService(
+        val label: String?,
+        val description: String?,
+        val pictoUrl: String?
     ) : Parcelable
 
     @Parcelize

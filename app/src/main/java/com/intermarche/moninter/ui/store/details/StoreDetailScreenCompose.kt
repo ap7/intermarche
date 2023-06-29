@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -28,6 +29,7 @@ import com.intermarche.moninter.core.StoreOpenTillMessageUi
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.fullStoreName
+import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
@@ -71,7 +73,7 @@ fun StoreDetailScreenCompose(
         ) {
             if (storeDetailUiState.errorRes != null) {
                 EmptyState(
-                    titleRes = R.string.store_locator_result_error_title,
+                    titleRes = R.string.error_title,
                     descRes = storeDetailUiState.errorRes,
                     primaryActionLabelRes = R.string.retry,
                     primaryAction = {
@@ -153,6 +155,10 @@ fun StoreInfoCompose(
             }
             Spacer(modifier = Modifier.height(32.dp))
         }
+        storeDetailUiState.paymentModesPictoUrls?.let {
+            StorePaymentModes(it)
+            Spacer(modifier = Modifier.height(32.dp))
+        }
         if (storeDetailUiState.canChangeStore == true) {
             ItmFilledButton(
                 labelRes = R.string.store_detail_cta_choose_label,
@@ -194,6 +200,30 @@ fun StoreDeliveryTypes(store: Store) {
                 it.imageRes,
                 imageBackgroundColor = ItmColors.blueGrey
             )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun StorePaymentModes(
+    paymentModesUrls: List<String>,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+    ) {
+        TextTitle1(labelRes = R.string.store_detail_payment_modes_title)
+        Spacer(modifier = Modifier.height(8.dp))
+        FlowRow(Modifier.fillMaxWidth()) {
+            paymentModesUrls.forEach {
+                LoadImage(
+                    imageUrl = it,
+                    modifier = modifier.size(48.dp)
+                        .padding(8.dp)
+                )
+            }
         }
     }
 }

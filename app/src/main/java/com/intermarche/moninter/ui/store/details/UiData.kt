@@ -18,7 +18,8 @@ data class StoreDetailUiState(
     val canChangeStore: Boolean? = null,
     val hasGasStation: Boolean? = false,
     val storeOpeningDatesSheetUi: StoreOpeningDatesSheetUi? = null,
-    val errorRes: Int? = null
+    val errorRes: Int? = null,
+    val paymentModesPictoUrls: List<String>? = null
 )
 
 @Keep

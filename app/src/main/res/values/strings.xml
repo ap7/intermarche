@@ -1462,6 +1462,7 @@
     <string name="store_detail_feedback">Je donne mon avis</string>
     <string name="store_detail_cta_itinerary_label">Itinéraire</string>
     <string name="store_detail_timeslot_title">Horaires</string>
+    <string name="store_detail_payment_modes_title">Moyens de paiement en magasin</string>
     <string name="store_detail_gas_station_timeslot_title">Station-service</string>
     <string name="store_detail_gas_station_24_7">24/7</string>
     <string name="opening_days_sheet_title">Horaires du magasin</string>

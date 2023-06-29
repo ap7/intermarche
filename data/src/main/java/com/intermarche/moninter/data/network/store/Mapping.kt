@@ -58,6 +58,13 @@ internal fun StoreJson.toStore(): Store {
         exceptionalDates = exceptionalDates,
         storeNewsList = mapStoreNews(eCommerce?.configurationStoreJson?.storeNewsJsons),
         isSatellite = eCommerce?.isSatellite ?: false,
+        paymentModes = paymentModes?.map {
+            Store.StoreService(
+                label = it.label,
+                description = it.description,
+                pictoUrl = it.pictoUrl
+            )
+        },
         gasStation = gasStationInfo?.let {
             Store.GasStation(it.is24)
         }

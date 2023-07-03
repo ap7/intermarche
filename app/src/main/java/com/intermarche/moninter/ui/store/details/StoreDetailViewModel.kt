@@ -72,6 +72,15 @@ class StoreDetailViewModel(
     }
     val bottomSheetState: SharedFlow<Boolean> = _bottomSheetState
 
+    private val _bottomSheetContent = MutableSharedFlow<BottomSheetContentType?>(
+        replay = 1,
+        extraBufferCapacity = 1,
+        onBufferOverflow = BufferOverflow.DROP_OLDEST
+    ).apply {
+        tryEmit(null)
+    }
+    val bottomSheetContent: SharedFlow<BottomSheetContentType?> = _bottomSheetContent
+
     init {
         fetchStoreDetails()
     }
@@ -144,9 +153,10 @@ class StoreDetailViewModel(
         }
     }
 
-    fun changeOpeningDaysBottomSheetState(isExpanded: Boolean) {
+    fun changeBottomSheetState(isExpanded: Boolean, owner: BottomSheetContentType) {
         viewModelScope.launch {
             _bottomSheetState.emit(isExpanded)
+            _bottomSheetContent.emit(owner)
         }
     }
 }

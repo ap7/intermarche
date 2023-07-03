@@ -18,8 +18,7 @@ data class StoreDetailUiState(
     val canChangeStore: Boolean? = null,
     val hasGasStation: Boolean? = false,
     val storeOpeningDatesSheetUi: StoreOpeningDatesSheetUi? = null,
-    val errorRes: Int? = null,
-    val paymentModesPictoUrls: List<String>? = null
+    val errorRes: Int? = null
 )
 
 @Keep
@@ -85,6 +84,13 @@ sealed class StoreDetailActions {
     data class CallStore(val phoneNumber: String) : StoreDetailActions()
     object OnBackPressed : StoreDetailActions()
     object RetryStoreDetailsCall : StoreDetailActions()
-    data class ChangeOpeningDatesSheetState(val isExpanded: Boolean) : StoreDetailActions()
-    data class ChangeGasStationSheetState(val isExpanded: Boolean) : StoreDetailActions()
+    data class ChangeBottomSheetState(val isExpanded: Boolean, val content: BottomSheetContentType) :
+        StoreDetailActions()
+
+    data class RedirectToServiceUrl(val url: String) : StoreDetailActions()
+}
+
+@Keep
+enum class BottomSheetContentType {
+    OPENING_DAYS, GAS_STATION, STORE_SERVICES
 }

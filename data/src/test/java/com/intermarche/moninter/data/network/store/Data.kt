@@ -124,7 +124,8 @@ class Data {
             geoIdentity = GeoIdentityJson("Nord", "1", "002", "FR"),
             isPhysical = true,
             gasStationInfo = StoreJson.GasStationInfoJson(true),
-            paymentModes = emptyList()
+            paymentModes = emptyList(),
+            groupedServices = emptyList()
         )
 
         val multipleSlotsPerDayStoreJson = StoreJson(
@@ -147,7 +148,8 @@ class Data {
             geoIdentity = GeoIdentityJson("Nord", "1", "002", "FR"),
             isPhysical = true,
             gasStationInfo = StoreJson.GasStationInfoJson(true),
-            paymentModes = emptyList()
+            paymentModes = emptyList(),
+            groupedServices = emptyList()
         )
 
         val sameDayMultipleSlotEntriesStoreJson = StoreJson(
@@ -170,7 +172,8 @@ class Data {
             geoIdentity = GeoIdentityJson("Nord", "1", "002", "FR"),
             isPhysical = true,
             gasStationInfo = StoreJson.GasStationInfoJson(true),
-            paymentModes = emptyList()
+            paymentModes = emptyList(),
+            groupedServices = emptyList()
         )
 
         val responseOrder by lazy { OrderResponseJson("1234", "url") }
@@ -538,7 +541,9 @@ class Data {
                 countryCode = "FR"
             ),
             exceptionalDates = emptyList(),
-            gasStation = Store.GasStation(true)
+            gasStation = Store.GasStation(true),
+            storeGroupedServices = null,
+            paymentModesPictoUrls = null
         )
 
         val date = LocalDate.of(2018, 1, 1)

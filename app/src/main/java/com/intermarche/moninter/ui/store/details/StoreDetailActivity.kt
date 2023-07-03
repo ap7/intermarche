@@ -19,6 +19,7 @@ import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.system.createDialerIntent
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.product.families.endcaps.RoundModalBottomSheetCompose
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.showAlertDialog
@@ -86,17 +87,19 @@ class StoreDetailActivity :
                 finish()
             }
 
-            is StoreDetailActions.ChangeOpeningDatesSheetState -> {
-                viewModel.changeOpeningDaysBottomSheetState(
-                    isExpanded = action.isExpanded
+            is StoreDetailActions.ChangeBottomSheetState -> {
+                viewModel.changeBottomSheetState(
+                    isExpanded = action.isExpanded,
+                    owner = action.content
                 )
-            }
-
-            is StoreDetailActions.ChangeGasStationSheetState -> {
             }
 
             StoreDetailActions.RetryStoreDetailsCall -> {
                 viewModel.fetchStoreDetails()
+            }
+
+            is StoreDetailActions.RedirectToServiceUrl -> {
+                openCustomTab(action.url)
             }
         }
     }
@@ -110,16 +113,36 @@ class StoreDetailActivity :
         findViewById<ComposeView>(R.id.compose_view_container).setContent {
             MonInterTheme {
                 val state = viewModel.state.collectAsStateWithLifecycle()
+                val contentType = viewModel.bottomSheetContent.collectAsStateWithLifecycle(
+                    initialValue = null
+                )
                 RoundModalBottomSheetCompose(
                     sheetOpeningState = viewModel.bottomSheetState
                 ) {
-                    state.value.storeOpenTillMessageUi?.let {
-                        StoreOpeningDaysCompose(
-                            state.value,
-                            onAction = { action ->
-                                manageAction(action)
+                    when (contentType.value) {
+                        BottomSheetContentType.OPENING_DAYS -> {
+                            state.value.storeOpenTillMessageUi?.let {
+                                StoreOpeningDaysCompose(
+                                    state.value,
+                                    onAction = { action ->
+                                        manageAction(action)
+                                    }
+                                )
                             }
-                        )
+                        }
+
+                        BottomSheetContentType.GAS_STATION -> Unit
+                        BottomSheetContentType.STORE_SERVICES -> {
+                            state.value.store?.storeGroupedServices?.let {
+                                StoreServicesCompose(
+                                    it
+                                ) {
+                                    manageAction(it)
+                                }
+                            }
+                        }
+
+                        null -> Unit
                     }
                 }
             }

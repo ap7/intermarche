@@ -58,16 +58,23 @@ internal fun StoreJson.toStore(): Store {
         exceptionalDates = exceptionalDates,
         storeNewsList = mapStoreNews(eCommerce?.configurationStoreJson?.storeNewsJsons),
         isSatellite = eCommerce?.isSatellite ?: false,
-        paymentModes = paymentModes?.map {
-            Store.StoreService(
-                label = it.label,
-                description = it.description,
-                pictoUrl = it.pictoUrl
-            )
-        },
+        paymentModesPictoUrls = paymentModes?.map { it.pictoUrl }?.takeIf { it.isNotEmpty() },
         gasStation = gasStationInfo?.let {
             Store.GasStation(it.is24)
-        }
+        },
+        storeGroupedServices = groupedServices?.map { serviceJson ->
+            Store.ServiceGroup(
+                title = serviceJson.title,
+                serviceList = serviceJson.serviceList?.map { service ->
+                    Store.StoreService(
+                        label = service.label,
+                        description = service.description.takeUnless { it.isNullOrBlank() },
+                        pictoUrl = service.pictoUrl,
+                        redirectionUrl = service.redirectionUrl.takeUnless { it.isNullOrBlank() }
+                    )
+                } ?: emptyList()
+            )
+        }?.filter { it.serviceList.isNotEmpty() }?.takeIf { it.isNotEmpty() }
     )
 }
 

@@ -42,6 +42,7 @@
     <string name="optional">Facultatif</string>
     <string name="not_disclosed">Non communiqué(e)</string>
     <string name="or">ou</string>
+    <string name="know_more">En savoir plus</string>
 
     <string name="error_ws">Une erreur est survenue</string>
     <string name="dialog_error_support_code">Code erreur : %s</string>
@@ -1468,6 +1469,7 @@
     <string name="opening_days_sheet_title">Horaires du magasin</string>
     <string name="exceptional_opening_days_sheet_title">Ouvertures exceptionnelles :</string>
     <string name="exceptional_closure_days_sheet_title">Fermetures exceptionnelles :</string>
+    <string name="store_services_sheet_title">Services en magasin</string>
 
     <string name="store_locator_cell_choose_label">Choisir</string>
     <string name="store_locator_cell_chosen_label">Mon magasin</string>

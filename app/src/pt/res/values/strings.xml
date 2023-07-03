@@ -3266,5 +3266,7 @@
 
     <string name="order_mkp_cancellation_success_message">T_Votre demande d\'annulation a bien été prise en compte. Elle sera mise à jour dès qu\’elle sera effective auprès du vendeur partenaire.</string>
     <string name="order_mkp_cancellation_success_title">T_Annulation en cours</string>
+    <string name="store_services_sheet_title">T_Services en magasin</string>
+    <string name="know_more">T_En savoir plus</string>
 </resources>
 

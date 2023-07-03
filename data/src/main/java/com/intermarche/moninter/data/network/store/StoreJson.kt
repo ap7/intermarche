@@ -17,7 +17,8 @@ data class StoreJson(
     @SerializedName("calendar") val calendar: CalendarJson?,
     @SerializedName("carrelage") val isPhysical: Boolean?,
     @SerializedName("paymentModes") val paymentModes: List<StoreServiceJson>?,
-    @SerializedName("gasStation") val gasStationInfo: GasStationInfoJson?
+    @SerializedName("gasStation") val gasStationInfo: GasStationInfoJson?,
+    @SerializedName("groupedServices") val groupedServices: List<ServiceGroupJson>?
 ) {
 
     @Keep
@@ -107,8 +108,15 @@ data class StoreJson(
 
     @Keep
     data class StoreServiceJson(
-        @SerializedName("label") val label: String?,
+        @SerializedName("label") val label: String,
         @SerializedName("description") val description: String?,
-        @SerializedName("pictoUrl") val pictoUrl: String?
+        @SerializedName("pictoUrl") val pictoUrl: String,
+        @SerializedName("redirectionUrl") val redirectionUrl: String?
+    )
+
+    @Keep
+    data class ServiceGroupJson(
+        @SerializedName("title") val title: String,
+        @SerializedName("services") val serviceList: List<StoreServiceJson>?
     )
 }

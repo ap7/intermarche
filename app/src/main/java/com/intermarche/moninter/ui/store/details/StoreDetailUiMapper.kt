@@ -56,8 +56,6 @@ class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMappe
                     }
                 }
             } ?: emptyList()
-        ),
-        paymentModesPictoUrls = store.paymentModes?.mapNotNull { it.pictoUrl }
-            ?.takeIf { it.isNotEmpty() }
+        )
     )
 }

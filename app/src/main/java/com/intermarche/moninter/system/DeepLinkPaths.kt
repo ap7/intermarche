@@ -1,5 +1,8 @@
 package com.intermarche.moninter.system
 
+import android.net.Uri
+import com.intermarche.moninter.BuildConfig
+
 internal const val HOME_PATH = "/accueil"
 internal const val STORE_LOCATOR_PATH = "/magasins"
 internal const val FEEDBACK_PATH = "/feedback"
@@ -56,3 +59,7 @@ internal const val WEB_ACCOUNT_MANAGEMENT = "/gestion-de-compte/.*"
 internal const val WEB_PROSPECTUS_HUB = "/catalogues"
 internal const val WEB_CART = "/commandes/panier"
 internal const val WEB_HELP_CENTER = "/aide-et-contact/sav"
+
+fun String.resolveDeeplinkUriForPath(): Uri? = runCatching {
+    Uri.parse("${BuildConfig.APP_SCHEME}://${BuildConfig.APP_HOST}$this")
+}.getOrNull()

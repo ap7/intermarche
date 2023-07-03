@@ -71,6 +71,7 @@ import com.intermarche.moninter.system.UriToIntentMapper
 import com.intermarche.moninter.system.UriToIntentMapperFactory
 import com.intermarche.moninter.system.UsabillaKeysUtils
 import com.intermarche.moninter.system.UserNoAuthenticated
+import com.intermarche.moninter.system.resolveDeeplinkUriForPath
 import com.intermarche.moninter.tools.NetworkStateMonitor
 import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
@@ -717,7 +718,9 @@ abstract class BaseActivity(
     }
 
     fun redirectToDeeplink(deeplinkValue: String) {
-        redirect(Uri.parse("${BuildConfig.APP_SCHEME}://${BuildConfig.APP_HOST}$deeplinkValue"))
+        deeplinkValue.resolveDeeplinkUriForPath()?.let {
+            redirect(it)
+        }
     }
 
     fun resetBaseUsabillaConfig() {

@@ -1,18 +1,16 @@
 package com.intermarche.moninter.ui.product.shelves.view
 
 import android.net.Uri
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.domain.product.category.ContributionTile.ContributionMedia
 import com.intermarche.moninter.domain.product.category.ContributionTile.ContributionMedia.MediaLinkType.FAMILY
 import com.intermarche.moninter.domain.product.category.ContributionTile.ContributionMedia.MediaLinkType.SHOP
 import com.intermarche.moninter.domain.product.category.ContributionTile.ContributionMedia.MediaLinkType.URL
 import com.intermarche.moninter.domain.product.category.ContributionTile.Type.NAVIGATION
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.system.resolveDeeplinkUriForPath
 
-private const val DEEP_LINK_SHOP =
-    "${BuildConfig.APP_SCHEME}://${BuildConfig.APP_HOST}/boutique/"
-private const val DEEP_LINK_FAMILY =
-    "${BuildConfig.APP_SCHEME}://${BuildConfig.APP_HOST}/rayons/"
+private const val DEEP_LINK_SHOP_BASE_PATH = "/boutique/"
+private const val DEEP_LINK_FAMILY_BASE_PATH = "/rayons/"
 
 fun ProductCategory.retrieveNavigationMedia(): ContributionTileUi? =
     this.contributionTiles.filter {
@@ -32,8 +30,8 @@ fun ProductCategory.retrieveNavigationMedia(): ContributionTileUi? =
 fun ContributionMedia.resolveRedirectUri(): Uri? = runCatching {
     val redirectLink = this.link.trim()
     when (this.linkType) {
-        FAMILY -> Uri.parse("$DEEP_LINK_FAMILY$redirectLink")
-        SHOP -> Uri.parse("$DEEP_LINK_SHOP$redirectLink")
+        FAMILY -> "$DEEP_LINK_FAMILY_BASE_PATH$redirectLink".resolveDeeplinkUriForPath()
+        SHOP -> "$DEEP_LINK_SHOP_BASE_PATH$redirectLink".resolveDeeplinkUriForPath()
         URL -> Uri.parse(redirectLink)
     }
 }.getOrNull()

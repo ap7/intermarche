@@ -57,7 +57,7 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
 import com.intermarche.moninter.ui.designsystem.organisms.ErrorState
-import com.intermarche.moninter.ui.home.view.LoyaltyBalanceItem
+import com.intermarche.moninter.ui.home.view.bloc.LoyaltyBalanceItem
 import com.intermarche.moninter.utils.isNullOrEmpty
 
 @OptIn(ExperimentalMaterialApi::class)

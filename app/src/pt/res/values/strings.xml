@@ -3238,7 +3238,7 @@
     <string name="account_incomplete_title">Criar a minha conta</string>
     <string name="games_instant_how_to_play_rules">T_Règlement du jeu</string>
 
-    <string name="home_receipt_bloc_item_title">T_Voir mes tickets de caisse</string>
+    <string name="home_receipt_bloc_item_title">T_Mes achats</string>
     <string name="store_detail_cta_itinerary_label">T_Itinéraire</string>
     <string name="store_detail_timeslot_title">T_Horaires</string>
     <string name="store_detail_gas_station_timeslot_title">T_Station-service</string>
@@ -3269,5 +3269,8 @@
     <string name="store_services_sheet_title">T_Services en magasin</string>
     <string name="know_more">T_En savoir plus</string>
     <string name="closed">T_Fermé</string>
+    <string name="home_no_loyalty_desc_bold_new_bloc">T_Profitez des avantages fidélité</string>
+    <string name="home_no_loyalty_desc_regular_new_bloc">T_Créez ou associez votre carte</string>
+
 </resources>
 

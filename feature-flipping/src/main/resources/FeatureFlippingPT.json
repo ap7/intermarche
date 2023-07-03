@@ -418,12 +418,6 @@
       "isEnabled": false
     },
     {
-      "id": "consumer_promotion_product",
-      "name": "Nouveau bloc Promo & Promo Produits habituels",
-      "description": "affiché le nouveau design contenant le bloc promo et bloc FID",
-      "isEnabled": false
-    },
-    {
       "id": "gas_station_home",
       "name": "Carburants home Page",
       "description": "",
@@ -440,12 +434,6 @@
       "name": "Prospectus Ipaper (Portugal on fr off)",
       "description": "",
       "isEnabled": true
-    },
-    {
-      "id": "home_bloc_show_receipt",
-      "name": "Nouveau bloc carreleur ticket de caisse(securite FF)",
-      "description": "FF du bloc carreleur, il est là en cas où le partenaire ne suit pas la monte en charge. PS: ne pas ajouter au FF firebase.",
-      "isEnabled": false
     },
     {
       "id": "tech_new_store_detail_ui",

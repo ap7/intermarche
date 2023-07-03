@@ -1,10 +1,11 @@
 package com.intermarche.moninter.ui.home.view
 
-import androidx.annotation.DrawableRes
-import androidx.annotation.StringRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -29,47 +30,30 @@ fun ReceiptHomePageBlocCompose(
     modifier: Modifier = Modifier,
     onClick: () -> Unit = {},
 ) {
-    BaseTextLabelHomePageBlocCompose(
-        modifier = modifier,
-        label = R.string.home_receipt_bloc_item_title,
-        icon = R.drawable.ic_contact_receipts,
-        onClick = onClick
-
-    )
-}
-
-@Composable
-fun BaseTextLabelHomePageBlocCompose(
-    modifier: Modifier = Modifier,
-    @StringRes
-    label: Int,
-    @DrawableRes
-    icon: Int,
-    onClick: () -> Unit = {},
-) {
     ItmCard(
         modifier = modifier,
         onClick = onClick,
         withElevation = true,
         containerColor = ItmColors.white
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp)
+                .fillMaxSize()
+                .defaultMinSize(minHeight = 80.dp)
+                .padding(vertical = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
             Icon(
-                painter = painterResource(icon),
+                painter = painterResource(R.drawable.ic_contact_receipts),
                 contentDescription = null,
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(32.dp),
+                tint = ItmColors.primary
             )
+            Spacer(modifier = Modifier.size(4.dp))
             TextSubtitle(
-                labelRes = label,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = 16.dp),
-                textAlign = TextAlign.Left,
+                labelRes = R.string.home_receipt_bloc_item_title,
+                textAlign = TextAlign.Center,
                 overflow = TextOverflow.Ellipsis
             )
         }

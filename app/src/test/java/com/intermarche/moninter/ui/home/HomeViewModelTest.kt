@@ -8,7 +8,6 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.Account.LoyaltyCard
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
-import com.intermarche.moninter.domain.account.tickets.TicketsUseCase
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
@@ -66,6 +65,7 @@ import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.subjects.BehaviorSubject
 import java.util.Calendar
+import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -150,15 +150,13 @@ class HomeViewModelTest {
     private lateinit var quantityUpdateUseCase: QuantityUpdateUseCase
 
     @Mock
-    private lateinit var ticketsUseCase: TicketsUseCase
-
-    @Mock
     private lateinit var consumerPromotionProductUseCase: ConsumerPromotionProductUseCase
+    private lateinit var closeable: AutoCloseable
 
     @Before
     fun before() {
         ItmSchedulers.initForTests()
-        MockitoAnnotations.initMocks(this)
+        closeable = MockitoAnnotations.openMocks(this)
         FeatureFlippingLocal.init(mockPrefs)
         productData = productData()
         storeData = storeData()
@@ -206,9 +204,13 @@ class HomeViewModelTest {
             consumerPromotionProductUseCase = consumerPromotionProductUseCase,
             abTest = mock(),
             consentManager = mock(),
-            calendar = currentTime,
-            ticketsUseCase = ticketsUseCase
+            calendar = currentTime
         )
+    }
+
+    @After
+    fun tearDown() {
+        closeable.close()
     }
 
     @Test

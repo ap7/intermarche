@@ -10,10 +10,6 @@ class TicketsUseCase(
     private val userProfile: UserProfile,
 ) {
 
-    suspend fun hasUserReceipt(): Boolean =
-        getTicketsOrdered(page = 0, size = 1).map { it.isNotEmpty() }
-            .getOrDefault(defaultValue = false)
-
     suspend fun getTicketsOrdered(page: Int, size: Int): Result<List<StoreTicket>> {
         val accountId = userProfile.getAuthProfile()?.accountId
         return if (accountId?.isEmpty() != false) {

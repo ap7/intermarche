@@ -12,6 +12,8 @@ import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.TagManager.ConsumerLoyaltyCardType.WITHOUT_LOYALTY_CARD
+import com.intermarche.moninter.analytics.TagManager.ConsumerLoyaltyCardType.WITH_LOYALTY_CARD
 import com.intermarche.moninter.core.showOnHomePage
 import com.intermarche.moninter.data.util.isFRFlavor
 import com.intermarche.moninter.data.util.isPTFlavor
@@ -21,7 +23,6 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.account.isAccountIncomplete
-import com.intermarche.moninter.domain.account.tickets.TicketsUseCase
 import com.intermarche.moninter.domain.advertisement.LUCKY_CART_PAGE_TYPE.PAGE_HOME
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
@@ -43,6 +44,7 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.INELIGIBLE
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NOT_CONNECTED
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.NO_LOYALTY
+import com.intermarche.moninter.domain.loyalty.LoyaltyState.Status.OK
 import com.intermarche.moninter.domain.loyalty.toLoyaltyIdentifiers
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.domain.order.OrdersPlacedRepository
@@ -83,7 +85,6 @@ import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.consent.Vendors
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
-import com.intermarche.moninter.ui.account.management.discount.formatVisitsInfos
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.home.v2.HomePromoShopsViewModel
@@ -150,7 +151,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
 import kotlinx.coroutines.rx2.asFlow
 import kotlinx.coroutines.withContext
-import org.threeten.bp.LocalDate
 import org.threeten.bp.ZonedDateTime
 import timber.log.Timber
 
@@ -185,7 +185,6 @@ class HomeViewModel(
     val retailMediaUseCase: RetailMediaUseCase,
     quantityUpdateUseCase: QuantityUpdateUseCase,
     private val consumerPromotionProductUseCase: ConsumerPromotionProductUseCase,
-    private val ticketsUseCase: TicketsUseCase,
     private val abTest: ABTest,
     private val consentManager: ConsentManager,
     val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
@@ -285,20 +284,25 @@ class HomeViewModel(
     }
 
     fun trackLoyaltyBloc() {
+        // FIXME remove bloc screenImpression from ViewModel.
         viewModelScope.launch(backgroundDispatcher) {
-            state.map { it.consumerPromotionBlocLoyaltyState.loyaltyType }
+            state.map { it.loyaltyUiData }
                 .distinctUntilChanged()
                 .onEach { loyaltyType ->
-                    if (loyaltyType == LoyaltyType.WITH_LOYALTY_CARD) {
-                        tagManager.tagScreenView(
-                            TagManager.BLOC_LOYALTY,
-                            overrideTagName = TagManager.ConsumerLoyaltyCardType.WITH_LOYALTY_CARD.value
-                        )
-                    } else if (loyaltyType == LoyaltyType.WITHOUT_LOYALTY_CARD) {
-                        tagManager.tagScreenView(
-                            TagManager.BLOC_LOYALTY,
-                            overrideTagName = TagManager.ConsumerLoyaltyCardType.WITHOUT_LOYALTY_CARD.value
-                        )
+                    when (loyaltyType) {
+                        EmptyLoyaltyUiData -> {
+                            tagManager.tagScreenView(
+                                TagManager.BLOC_LOYALTY,
+                                overrideTagName = WITHOUT_LOYALTY_CARD.value
+                            )
+                        }
+                        is LoyaltyCardUiData -> {
+                            tagManager.tagScreenView(
+                                TagManager.BLOC_LOYALTY,
+                                overrideTagName = WITH_LOYALTY_CARD.value
+                            )
+                        }
+                        UndefinedHomeLoyaltyUiData -> Unit
                     }
                 }.flowOn(backgroundDispatcher).launchIn(viewModelScope)
         }
@@ -353,7 +357,6 @@ class HomeViewModel(
         addBaseHomeBlocs()
         fetchConsumerPromotionProducts()
         fetchConsumerLoyaltyInfo()
-        handleReceiptBloc()
     }
 
     private fun addBaseHomeBlocs() {
@@ -400,11 +403,10 @@ class HomeViewModel(
         if (isFRFlavor()) {
             uiLifeCycleDisposable += loyaltyLastOrderZip
                 .distinctUntilChanged()
-                .subscribe({ (lastOrder, loyaltyState, numberVisitToBonus) ->
+                .subscribe({ (lastOrder, loyaltyState) ->
                     updateFidAndLastOrderUi(
                         lastOrder = lastOrder,
                         loyaltyState = loyaltyState,
-                        numberVisitToBonus = numberVisitToBonus,
                         loyaltyPortugalUiState = null
                     )
                 }, {
@@ -428,7 +430,6 @@ class HomeViewModel(
                     updateFidAndLastOrderUi(
                         lastOrder = it.first,
                         loyaltyState = it.second,
-                        numberVisitToBonus = -1,
                         loyaltyPortugalUiState = it.third
                     )
                 }, {
@@ -543,28 +544,18 @@ class HomeViewModel(
     private fun updateFidAndLastOrderUi(
         lastOrder: Optional<UiLastOrder>,
         loyaltyState: LoyaltyState?,
-        numberVisitToBonus: Int,
         loyaltyPortugalUiState: LoyaltyPortugalUiState?
     ) {
         loyaltyState?.infos?.stickersBalances?.let {
             _singleEvent.tryEmit(SingleEvent.TagStickersBalance(it))
         }
+
+        val portugalLoyaltyUiData =
+            loyaltyState.computeLoyaltyPortugalUiState(loyaltyPortugalUiState = loyaltyPortugalUiState)
         _state.update {
             it.copy(
                 orderInfo = lastOrder.value,
-                loyaltyState = Triple(
-                    loyaltyState,
-                    if (isFRFlavor()) {
-                        formatVisitsInfos(
-                            loyaltyState?.infos,
-                            numberVisitToBonus,
-                            LocalDate.now().monthValue - 1
-                        )
-                    } else {
-                        null
-                    },
-                    if (isFRFlavor()) null else loyaltyPortugalUiState
-                )
+                portugalLoyaltyUiData = portugalLoyaltyUiData
             )
         }
     }
@@ -619,21 +610,6 @@ class HomeViewModel(
         }.launchIn(viewModelScope + backgroundDispatcher)
     }
 
-    private fun handleReceiptBloc() {
-        viewModelScope.launch(backgroundDispatcher) {
-            if (FeatureFlippingConfig.isHomeBlocShowReceiptEnabled()) {
-                _lastOrderFlow.conflate().mapLatest { order ->
-                    order == null && ticketsUseCase.hasUserReceipt()
-                }.onEach { showReceiptBloc ->
-                    _state.update { it.copy(showReceipt = showReceiptBloc) }
-                    if (showReceiptBloc) {
-                        tagManager.tagScreenView(appellant = TagManager.SCREEN_IMPRESSION_BLOC_HOME_RECEIPT)
-                    }
-                }.flowOn(backgroundDispatcher).launchIn(viewModelScope + backgroundDispatcher)
-            }
-        }
-    }
-
     private fun refreshStoreData(storeStatus: StoreStatus) {
         viewModelScope.launch(backgroundDispatcher) {
             val store = storeStatus.toStore()
@@ -680,51 +656,35 @@ class HomeViewModel(
     }
 
     private fun fetchConsumerLoyaltyInfo() {
-        disposables += loyaltyMaybe
-            .map { loyaltyState ->
-                if (loyaltyState.status == LoyaltyState.Status.OK) {
-                    val balance = loyaltyState.infos?.balance?.formatPriceFromDecimals() ?: "-"
-                    val dateTime = (loyaltyState.infos?.dateTime ?: ZonedDateTime.now()).let {
-                        DateFormatter.format(it)
+        if (isFrFlavor) {
+            disposables += loyaltyMaybe
+                .map { loyaltyState ->
+                    if (loyaltyState.status == LoyaltyState.Status.OK) {
+                        val balance = loyaltyState.infos?.balance?.formatPriceFromDecimals() ?: "-"
+                        val dateTime = (loyaltyState.infos?.dateTime ?: ZonedDateTime.now()).let {
+                            DateFormatter.format(it)
+                        }
+                        Triple(balance, dateTime, loyaltyState.status)
+                    } else {
+                        Triple("", DateFormatter.format(ZonedDateTime.now()), loyaltyState.status)
                     }
-                    Triple(balance, dateTime, loyaltyState.status)
-                } else {
-                    Triple("", DateFormatter.format(ZonedDateTime.now()), loyaltyState.status)
                 }
-            }
-            .subscribeOn(ItmSchedulers.io())
-            .onErrorReturn {
-                Triple("", DateFormatter.format(ZonedDateTime.now()), LoyaltyState.Status.NO_LOYALTY)
-            }
-            .subscribe { (loyaltyBalance, dateTime, status) ->
-                verifyStatus(loyaltyBalance, dateTime, status)
-            }
-    }
-
-    private fun verifyStatus(
-        loyaltyBalance: String,
-        dateTime: String,
-        status: LoyaltyState.Status
-    ) {
-        _state.update {
-            if (status == LoyaltyState.Status.OK) {
-                it.copy(
-                    consumerPromotionBlocLoyaltyState = it.consumerPromotionBlocLoyaltyState.copy(
-                        blocLoyaltyHighLightText = loyaltyBalance,
-                        blocLoyaltySecondaryText = dateTime,
-                        loyaltyType = LoyaltyType.WITH_LOYALTY_CARD
+                .subscribeOn(ItmSchedulers.io())
+                .onErrorReturn {
+                    Triple(
+                        "",
+                        DateFormatter.format(ZonedDateTime.now()),
+                        LoyaltyState.Status.NO_LOYALTY
                     )
-                )
-            } else {
-                it.copy(
-                    consumerPromotionBlocLoyaltyState = ConsumerPromotionBlocLoyaltyState(
-                        blocLoyaltyHighLightText =
-                        androidResources.getString(R.string.home_no_loyalty_desc_bold_new_bloc),
-                        blocLoyaltySecondaryText =
-                        androidResources.getString(R.string.home_no_loyalty_desc_regular_new_bloc)
-                    )
-                )
-            }
+                }
+                .subscribe { (loyaltyBalance, dateTime, status) ->
+                    val nextLoyaltyState = if (status == LoyaltyState.Status.OK) {
+                        LoyaltyCardUiData(balance = loyaltyBalance, lastUpdateDate = dateTime)
+                    } else {
+                        EmptyLoyaltyUiData
+                    }
+                    _state.update { it.copy(loyaltyUiData = nextLoyaltyState) }
+                }
         }
     }
 
@@ -744,11 +704,9 @@ class HomeViewModel(
 
     private val loyaltyLastOrderZip = Observable.zip(
         lastOrderMaybe,
-        loyaltyMaybe,
-        remoteParamsUseCase.getRemoteNumberVisitToBonus()
-            .toObservable()
-    ) { uiPendingOrder: Optional<UiLastOrder>, loyaltyState: LoyaltyState?, nbToBonus: Int ->
-        Triple(uiPendingOrder, loyaltyState, nbToBonus)
+        loyaltyMaybe
+    ) { uiPendingOrder: Optional<UiLastOrder>, loyaltyState: LoyaltyState? ->
+        Pair(uiPendingOrder, loyaltyState)
     }.subscribeOn(ItmSchedulers.io())
         .observeOn(ItmSchedulers.mainThread())
 
@@ -1186,6 +1144,20 @@ class HomeViewModel(
         productItemViewModel: ProductItemViewModel
     ) {
         onShowProductDetails.value = productItemViewModel.cellModel.product
+    }
+}
+
+private fun LoyaltyState?.computeLoyaltyPortugalUiState(
+    loyaltyPortugalUiState: LoyaltyPortugalUiState?
+): HomePortugalLoyaltyUiData {
+    return if (isPTFlavor() && this != null) {
+        when (status) {
+            OK -> loyaltyPortugalUiState ?: EmptyLoyaltyPortugalUiData
+            NO_LOYALTY, NOT_CONNECTED -> EmptyLoyaltyPortugalUiData
+            else -> UndefinedLoyaltyPortugalUiData
+        }
+    } else {
+        UndefinedLoyaltyPortugalUiData
     }
 }
 

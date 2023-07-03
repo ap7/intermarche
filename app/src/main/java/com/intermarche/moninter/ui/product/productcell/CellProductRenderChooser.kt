@@ -14,7 +14,6 @@ import kotlinx.coroutines.launch
  */
 object CellProductRenderChooser {
     var isProductCellRedesignEnabled = false
-    var isPromotionProductBlocEnabled = false
 
     init {
         val lifecycle = ProcessLifecycleOwner.get().lifecycle
@@ -28,6 +27,5 @@ object CellProductRenderChooser {
 
     private fun updateFeatureFlippingValue() {
         isProductCellRedesignEnabled = FeatureFlippingConfig.isProductTileRedesignEnabled()
-        isPromotionProductBlocEnabled = FeatureFlippingConfig.isConsumerPromotionProductEnabled()
     }
 }

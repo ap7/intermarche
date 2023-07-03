@@ -46,13 +46,12 @@ import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserShouldChooseBetween
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.ShortcutFactory
+import com.intermarche.moninter.system.TICKETS_HISTORY_PATH
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.LuckyCartBannerCompose
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.account.management.AccountActivity
-import com.intermarche.moninter.ui.account.management.OrdersRedirectionType.RECEIPTS
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
-import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
 import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegate
 import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegateImpl
 import com.intermarche.moninter.ui.addToShoppingCartList
@@ -61,9 +60,11 @@ import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFra
 import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
+import com.intermarche.moninter.ui.home.EmptyLoyaltyUiData
 import com.intermarche.moninter.ui.home.HomeViewModel
-import com.intermarche.moninter.ui.home.LoyaltyType
+import com.intermarche.moninter.ui.home.LoyaltyCardUiData
 import com.intermarche.moninter.ui.home.PromotionType
+import com.intermarche.moninter.ui.home.UndefinedHomeLoyaltyUiData
 import com.intermarche.moninter.ui.home.v3.homepromotion.ConsumerPromotionProductBottomSheetContent
 import com.intermarche.moninter.ui.home.v3.homepromotion.HomePromotionSliderComposable
 import com.intermarche.moninter.ui.home.view.StoreAndLastOrderCompose
@@ -322,7 +323,7 @@ class HomeActivity :
 
         bindings.homeStoreAndLastOrderCompose.setContent {
             StoreAndLastOrderCompose(
-                viewModel.state,
+                state = viewModel.state,
                 onOrderClick = { orderPlaced ->
                     goTo(OrderDetailActivity.createIntent(this, orderPlaced.orderNumber))
                 },
@@ -355,11 +356,12 @@ class HomeActivity :
                     tagManager.tagEvent(INTERACT_SHOW_TIME_SLOT_EVENT)
                     goTo(TimeSlotsActivity.createIntent(this))
                 },
-                onClickNoLoyalty = {
-                    goTo(AccountActivity.createIntent(this@HomeActivity))
-                },
-                onClickLoyatyOk = {
-                    goTo(AccountAdvantagesActivity.createIntent(this@HomeActivity))
+                onPortugalLoyaltyClicked = { hasValidLoyaltyCard ->
+                    if (hasValidLoyaltyCard) {
+                        goTo(AccountAdvantagesActivity.createIntent(this@HomeActivity))
+                    } else {
+                        goTo(AccountActivity.createIntent(this@HomeActivity))
+                    }
                 },
                 onProspectusRedirection = ::redirectToProspectus,
 
@@ -385,24 +387,25 @@ class HomeActivity :
                         }
                     }
                 },
-                onClickLoyaltyBenefitsBloc = { blocLoyaltyType ->
-                    when (blocLoyaltyType) {
-                        LoyaltyType.WITH_LOYALTY_CARD -> {
-                            goTo(AccountAdvantagesActivity.createIntent(this))
-                            tagManager.tagInteractionLoyaltyBloc(
-                                type = TagManager.ConsumerLoyaltyCardType.WITH_LOYALTY_CARD
-                            )
-                        }
-                        LoyaltyType.WITHOUT_LOYALTY_CARD -> {
+                onLoyaltyBlockClicked = { homeLoyaltyUiData ->
+                    when (homeLoyaltyUiData) {
+                        EmptyLoyaltyUiData -> {
                             goTo(AccountActivity.createIntent(this))
                             tagManager.tagInteractionLoyaltyBloc(
                                 type = TagManager.ConsumerLoyaltyCardType.WITHOUT_LOYALTY_CARD
                             )
                         }
+                        is LoyaltyCardUiData -> {
+                            goTo(AccountAdvantagesActivity.createIntent(this))
+                            tagManager.tagInteractionLoyaltyBloc(
+                                type = TagManager.ConsumerLoyaltyCardType.WITH_LOYALTY_CARD
+                            )
+                        }
+                        UndefinedHomeLoyaltyUiData -> Unit
                     }
                 },
                 onReceiptClick = {
-                    goTo(OrdersHistoryActivity.createIntent(this, redirection = RECEIPTS))
+                    redirectToDeeplink(TICKETS_HISTORY_PATH)
                     tagManager.tagEvent(INTERACTION_BLOC_HOME_RECEIPT)
                 }
             )

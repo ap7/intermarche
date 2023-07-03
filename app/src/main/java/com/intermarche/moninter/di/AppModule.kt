@@ -1692,8 +1692,7 @@ class AppModule(private val application: Application) {
         quantityUpdateUseCase: QuantityUpdateUseCase,
         consumerPromotionProductUseCase: ConsumerPromotionProductUseCase,
         abTest: ABTest,
-        consentManager: ConsentManager,
-        ticketsUseCase: TicketsUseCase
+        consentManager: ConsentManager
     ): HomeViewModel {
         return HomeViewModel(
             shoppingCart = shoppingCart,
@@ -1726,8 +1725,7 @@ class AppModule(private val application: Application) {
             quantityUpdateUseCase = quantityUpdateUseCase,
             consumerPromotionProductUseCase = consumerPromotionProductUseCase,
             abTest = abTest,
-            consentManager = consentManager,
-            ticketsUseCase = ticketsUseCase
+            consentManager = consentManager
         )
     }
 

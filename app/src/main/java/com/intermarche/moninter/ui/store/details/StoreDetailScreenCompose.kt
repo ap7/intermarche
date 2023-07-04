@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -486,11 +487,17 @@ fun StoreOpeningDaysCompose(
         storeDetailUiState.storeOpeningDatesSheetUi?.openingDaysUi?.forEach {
             Row(Modifier.fillMaxWidth()) {
                 if (it.isBold) {
-                    TextContentMB(labelString = it.day, modifier = Modifier.width(72.dp))
+                    TextContentMB(
+                        labelString = it.day,
+                        modifier = Modifier.defaultMinSize(minWidth = 72.dp)
+                    )
                     Spacer(modifier = Modifier.width(24.dp))
                     TextContentMB(labelString = it.time)
                 } else {
-                    TextContentMR(labelString = it.day, modifier = Modifier.width(72.dp))
+                    TextContentMR(
+                        labelString = it.day,
+                        modifier = Modifier.defaultMinSize(minWidth = 72.dp)
+                    )
                     Spacer(modifier = Modifier.width(24.dp))
                     TextContentMR(labelString = it.time)
                 }

@@ -95,7 +95,7 @@ class StoreOpeningDayViewModel(
         val openingDay = day.getLabel()
         var exceptionalIdentifier = ""
         val exceptionalDayOfWeekList = exceptionalDates?.currentWeekDaysList()
-        exceptionalDayOfWeekList?.let {
+        exceptionalDayOfWeekList?.map { it.dayOfWeek }?.let {
             if (it.contains(day.dayOfWeek)) exceptionalIdentifier = "*"
         }
         return "${openingDay}$exceptionalIdentifier"

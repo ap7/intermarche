@@ -1,7 +1,9 @@
 package com.intermarche.moninter.ui.store.details
 
 import android.content.Context
+import com.intermarche.moninter.R
 import com.intermarche.moninter.core.computeOpenTillMessage
+import com.intermarche.moninter.core.currentWeekDaysList
 import com.intermarche.moninter.core.getExceptionalClosings
 import com.intermarche.moninter.core.getExceptionalOpenings
 import com.intermarche.moninter.core.getLabel
@@ -29,12 +31,12 @@ class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMappe
             openingDaysUi = store.openingDays.map {
                 OpeningDayUi(
                     it.dayOfWeek.getLabel(),
-                    it.slots
-                        .sortedBy { it.from }
-                        .joinToString(
-                            separator = ", ",
-                            transform = { "${it.from.uiFormat()} - ${it.to.uiFormat()}" }
-                        ),
+                    getTimeSlotUiLabel(
+                        context,
+                        it,
+                        store.getExceptionalClosings(),
+                        store.getExceptionalOpenings()
+                    ),
                     it.dayOfWeek == now().dayOfWeek
                 )
             },
@@ -58,4 +60,27 @@ class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMappe
             } ?: emptyList()
         )
     )
+
+    private fun getTimeSlotUiLabel(
+        context: Context,
+        openingDay: Store.OpeningDay,
+        exceptionalClosureDates: List<Store.ExceptionalDate>?,
+        exceptionalOpeningDates: List<Store.ExceptionalDate>?
+    ): String = exceptionalClosureDates?.currentWeekDaysList()?.firstOrNull {
+        it.dayOfWeek == openingDay.dayOfWeek
+    }?.let {
+        context.getString(R.string.closed)
+    } ?: kotlin.run {
+        exceptionalOpeningDates?.currentWeekDaysList()?.firstOrNull {
+            it.dayOfWeek == openingDay.dayOfWeek
+        }?.let {
+            it.exceptionalDate.slots.getSlotLabel().takeUnless { it.isNullOrBlank() } ?: ""
+        } ?: openingDay.slots.getSlotLabel() ?: ""
+    }
+
+    private fun List<Store.TimeSlot?>?.getSlotLabel() = this?.sortedBy { it?.from }
+        ?.joinToString(
+            separator = "   ",
+            transform = { "${it?.from?.uiFormat()} - ${it?.to?.uiFormat()}" }
+        )
 }

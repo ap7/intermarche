@@ -7,6 +7,7 @@ import android.text.SpannableStringBuilder
 import android.text.style.StyleSpan
 import androidx.annotation.ColorRes
 import androidx.annotation.DrawableRes
+import androidx.annotation.Keep
 import androidx.compose.ui.graphics.Color
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.resources
@@ -478,8 +479,8 @@ fun Store.nextExceptionalDates(): List<Store.ExceptionalDate>? {
     }
 }
 
-fun List<Store.ExceptionalDate>.currentWeekDaysList(): MutableList<DayOfWeek> {
-    val exceptionalDayOfWeekList = mutableListOf<DayOfWeek>()
+fun List<Store.ExceptionalDate>.currentWeekDaysList(): MutableList<CurrentWeekExceptionalDate> {
+    val exceptionalDayOfWeekList = mutableListOf<CurrentWeekExceptionalDate>()
 
     this.map {
         var d = it.date?.from
@@ -488,7 +489,11 @@ fun List<Store.ExceptionalDate>.currentWeekDaysList(): MutableList<DayOfWeek> {
                 val weekFields = WeekFields.of(countryLocale)
                 val localDateWeek = localDate.get(weekFields.weekOfWeekBasedYear())
                 val currentWeek = LocalDate.now().get(weekFields.weekOfWeekBasedYear())
-                if (localDateWeek == currentWeek) exceptionalDayOfWeekList.add(localDate.dayOfWeek)
+                if (localDateWeek == currentWeek) {
+                    exceptionalDayOfWeekList.add(
+                        CurrentWeekExceptionalDate(it, localDate.dayOfWeek)
+                    )
+                }
             }
             d = d?.plusDays(1)
         }
@@ -496,6 +501,12 @@ fun List<Store.ExceptionalDate>.currentWeekDaysList(): MutableList<DayOfWeek> {
 
     return exceptionalDayOfWeekList
 }
+
+@Keep
+data class CurrentWeekExceptionalDate(
+    val exceptionalDate: Store.ExceptionalDate,
+    val dayOfWeek: DayOfWeek
+)
 
 fun ShippingTypeEnum.toImageResource(): Int {
     return when (this) {

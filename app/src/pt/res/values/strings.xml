@@ -3268,5 +3268,6 @@
     <string name="order_mkp_cancellation_success_title">T_Annulation en cours</string>
     <string name="store_services_sheet_title">T_Services en magasin</string>
     <string name="know_more">T_En savoir plus</string>
+    <string name="closed">T_Fermé</string>
 </resources>
 

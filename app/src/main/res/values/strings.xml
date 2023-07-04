@@ -2109,8 +2109,9 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="home_shop_promotions">Toutes nos promos</string>
     <string name="home_promo_shops_title">Promotions et prospectus</string>
     <string name="home_promo_shops_slider_title">Promotions</string>
-    <string name="prospectus_item_title">Feuilleter les prospectus</string>
+    <string name="home_prospectus_bloc_item_title">Feuilleter les prospectus</string>
     <string name="home_receipt_bloc_item_title">Mes achats</string>
+    <string name="home_games_bloc_item_title">Mes jeux</string>
 
     <string name="shop_no_product">Il n\'y a pas de produits correspondants à cette opération commerciale dans ce magasin</string>
 
@@ -2507,11 +2508,10 @@ en cours</string>
     <string name="home_check_order_popup_message">Une erreur s\'est produite, nous vous prions de nous excuser. Nous vous invitons à vérifier que votre commande a bien été enregistrée.</string>
 
     <!--home promotion products bloc -->
-    <string name="home_high_light_message_connected_user">%s Promotions</string>
-    <string name="home_high_light_message_connected_user_whithout_product_number">Vos\nPromotions</string>
-    <string name="home_secondary_message_connected_user">sur vos produits déja achetés</string>
-    <string name="home_high_light_message_disconnected_user">Découvrir nos\npromotions</string>
-    <string name="home_secondary_message_disconnected_user">sur une large sélection de produits</string>
+    <string name="home_high_light_message_connected_user">%s promotions</string>
+    <string name="home_high_light_message_connected_user_whithout_product_number">Les promotions</string>
+    <string name="home_secondary_message_connected_user">sur vos achats passés</string>
+    <string name="home_high_light_message_disconnected_user">Toutes nos promotions</string>
     <string name="home_bottom_sheet_title_button">Tous mes produits habituels</string>
     <string name="home_high_light_message_connected_user_fid">Solde de fidélité</string>
     <string name="home_secondary_message_connected_user_fid">Mis à jour le %s</string>

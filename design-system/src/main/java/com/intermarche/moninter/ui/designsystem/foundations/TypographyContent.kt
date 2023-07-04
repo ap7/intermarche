@@ -303,3 +303,32 @@ fun SubtitleB(
         onTextLayout = onTextLayout
     )
 }
+
+@Composable
+fun SubtitleR(
+    labelString: String? = null,
+    @StringRes labelRes: Int? = null,
+    labelAnnotatedString: AnnotatedString? = null,
+    labelResData: LabelHolder? = null,
+    modifier: Modifier = Modifier,
+    color: Color = defaultTextColor,
+    textAlign: TextAlign? = null,
+    overflow: TextOverflow = TextOverflow.Clip,
+    softWrap: Boolean = true,
+    maxLines: Int = Int.MAX_VALUE,
+    inlineContent: Map<String, InlineTextContent> = mapOf(),
+    onTextLayout: (TextLayoutResult) -> Unit = {}
+) {
+    Text(
+        style = ItmTextStyles.subtitleR,
+        text = toAnnotatedString(labelString, labelRes, labelAnnotatedString, labelResData),
+        modifier = modifier,
+        color = color,
+        textAlign = textAlign,
+        overflow = overflow,
+        softWrap = softWrap,
+        maxLines = maxLines,
+        inlineContent = inlineContent,
+        onTextLayout = onTextLayout
+    )
+}

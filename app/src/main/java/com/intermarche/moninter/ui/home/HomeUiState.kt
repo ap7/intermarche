@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 
 data class HomeUiState(
     val store: Store? = null,
@@ -13,7 +14,7 @@ data class HomeUiState(
     val headerState: HomeHeaderState = HomeHeaderState(),
     val loyaltyUiData: HomeLoyaltyUiData = UndefinedHomeLoyaltyUiData,
     val portugalLoyaltyUiData: HomePortugalLoyaltyUiData = UndefinedLoyaltyPortugalUiData,
-    val consumerPromotionProductUiDataState: ConsumerPromotionProductUiDataState? = null
+    val consumerPromotionProductUiData: ConsumerPromotionProductUiData? = null
 )
 
 data class HomeHeaderState(
@@ -32,10 +33,10 @@ data class LoyaltyPortugalUiState(
 object EmptyLoyaltyPortugalUiData : HomePortugalLoyaltyUiData()
 object UndefinedLoyaltyPortugalUiData : HomePortugalLoyaltyUiData()
 
-data class ConsumerPromotionProductUiDataState(
-    val highLightText: String,
-    val secondaryText: String,
-    val blocType: PromotionType = PromotionType.WITHOUT_PROMOTION
+data class ConsumerPromotionProductUiData(
+    val title: LabelHolder,
+    val description: LabelHolder? = null,
+    val blocType: PromotionType
 )
 
 sealed class HomeLoyaltyUiData

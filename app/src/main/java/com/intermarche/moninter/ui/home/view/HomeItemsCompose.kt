@@ -1,7 +1,6 @@
 package com.intermarche.moninter.ui.home.view
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,11 +23,10 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.utils.DP_16
 import com.intermarche.moninter.ui.home.HomeLoyaltyUiData
 import com.intermarche.moninter.ui.home.HomeUiState
-import com.intermarche.moninter.ui.home.PromotionType
-import com.intermarche.moninter.ui.home.PromotionType.PROMOTION_PRODUCT
-import com.intermarche.moninter.ui.home.v3.homepromotion.HomeTileProspectusComposable
 import com.intermarche.moninter.ui.home.view.bloc.HomeLoyaltyAndReceiptBlocCompose
 import com.intermarche.moninter.ui.home.view.bloc.HomeLoyaltyPortugalBlocCompose
+import com.intermarche.moninter.ui.home.view.bloc.HomePromotionItemAction
+import com.intermarche.moninter.ui.home.view.bloc.HomePromotionProspectusSliderBlocCompose
 import kotlinx.coroutines.flow.StateFlow
 
 val HOME_HORIZONTAL_PADDING = 16.dp
@@ -43,10 +41,9 @@ fun StoreAndLastOrderCompose(
     onClickChangeStore: () -> Unit,
     onClickTimeSlots: () -> Unit,
     onPortugalLoyaltyClicked: (hasValidLoyaltyCard: Boolean) -> Unit,
-    onProspectusRedirection: () -> Unit,
-    onClickPromotionProductBloc: (PromotionType) -> Unit,
     onLoyaltyBlockClicked: (HomeLoyaltyUiData) -> Unit,
-    onReceiptClick: () -> Unit = {}
+    onReceiptClick: () -> Unit = {},
+    onItemClicked: (HomePromotionItemAction) -> Unit = { _ -> }
 ) {
     val currentState = state.collectAsStateWithLifecycle()
 
@@ -86,6 +83,7 @@ fun StoreAndLastOrderCompose(
                     text = welcomeMessage,
                     textAlign = TextAlign.Center
                 )
+                // Last Order
                 orderInfo?.let {
                     LastOrderSection(
                         modifier = Modifier.padding(horizontal = HOME_HORIZONTAL_PADDING),
@@ -93,7 +91,7 @@ fun StoreAndLastOrderCompose(
                         onOrderClick = onOrderClick
                     )
                 }
-
+                // Store Information
                 StoreInformationView(
                     modifier = Modifier.padding(horizontal = HOME_HORIZONTAL_PADDING),
                     store = store,
@@ -103,7 +101,6 @@ fun StoreAndLastOrderCompose(
                     onClickTimeSlots = onClickTimeSlots
                 )
                 // LoyalTy Fr bloc.
-
                 HomeLoyaltyAndReceiptBlocCompose(
                     modifier = Modifier.padding(horizontal = HOME_HORIZONTAL_PADDING),
                     loyaltyUiData = loyaltyUiData,
@@ -116,23 +113,13 @@ fun StoreAndLastOrderCompose(
                     portugalLoyaltyUiData = portugalLoyaltyUiData,
                     onPortugalLoyaltyClicked = onPortugalLoyaltyClicked
                 )
-                // PROMOTIONS SLIDER NEXT US.
-                consumerPromotionProductUiDataState?.let {
-                    // Add here implementation for slider!
-                    Column(
-                        modifier = Modifier.clickable {
-                            onClickPromotionProductBloc(
-                                PROMOTION_PRODUCT
-                            )
-                        }
-                    ) {}
+                // PROMOTIONS SLIDER
+                consumerPromotionProductUiData?.let {
+                    HomePromotionProspectusSliderBlocCompose(
+                        modifier = Modifier.fillMaxWidth(), it,
+                        onItemClicked = onItemClicked
+                    )
                 }
-
-                // Delete on next US with all config
-                HomeTileProspectusComposable(
-                    modifier = Modifier.padding(horizontal = HOME_HORIZONTAL_PADDING),
-                    onProspectusRedirection = onProspectusRedirection
-                )
             }
         }
     }

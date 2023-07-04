@@ -132,7 +132,7 @@ private fun BaseHomeHomeLoyaltyItemCompose(
             modifier = Modifier
                 .fillMaxWidth()
                 .paint(
-                    painter = painterResource(id = R.drawable.home_kiwi_loyalty),
+                    painter = painterResource(id = R.drawable.img_home_kiwi_loyalty),
                     contentScale = ContentScale.Crop
                 )
                 .padding(DP_16),

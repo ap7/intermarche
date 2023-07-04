@@ -37,7 +37,7 @@ class HomePromoShopsViewModel(
 ) : HomeItemViewModel,
     BaseHomeSliderViewModel(title = R.string.home_promo_shops_title) {
     companion object {
-        const val PROSPECTUS_ITEM_IMAGE_URL =
+        private const val PROSPECTUS_ITEM_IMAGE_URL =
             BuildConfig.CDN_URL_BASE_URL + "visuels/visuel-prospectus-generique.png"
     }
 
@@ -58,7 +58,7 @@ class HomePromoShopsViewModel(
 
     private fun buildProspectusItem(): HomeShopItemViewHolder {
         return HomeShopItemViewHolder(
-            title = MonInterApplication.getStringI18N(R.string.prospectus_item_title),
+            title = MonInterApplication.getStringI18N(R.string.home_prospectus_bloc_item_title),
             imageUrl = PROSPECTUS_ITEM_IMAGE_URL,
             onItemClick = {
                 onProspectusRedirection()

@@ -46,7 +46,7 @@ class ProspectusListActivity : BaseActivity(R.layout.generic_activity_nocart_com
         super.onCreate(savedInstanceState)
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        supportActionBar?.title = getString(R.string.prospectus_item_title)
+        supportActionBar?.title = getString(R.string.home_prospectus_bloc_item_title)
         lifecycle.addObserver(viewModel)
 
         findViewById<ComposeView>(R.id.generic_compose_view).setContent {

@@ -17,72 +17,67 @@
             type="com.intermarche.moninter.ui.home.HomeViewModel" />
     </data>
 
-    <RelativeLayout
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:id="@+id/cl_root_content"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/transparent">
+        android:layout_height="match_parent">
 
-        <androidx.coordinatorlayout.widget.CoordinatorLayout
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/app_bar_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:elevation="@dimen/value_4dp"
+            app:liftOnScroll="true"
+            app:liftOnScrollTargetViewId="@id/home_scroll_container">
+
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/home_toolbar"
+                android:layout_width="match_parent"
+                android:background="@color/white"
+                android:layout_height="@dimen/toolbar_shopping_cart_summary_height"
+                app:contentInsetStart="0dp">
+
+                <androidx.compose.ui.platform.ComposeView
+                    android:id="@+id/toolbar_compose_content"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </com.google.android.material.appbar.MaterialToolbar>
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipe_refresh_home"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:animateLayoutChanges="true"
-            android:background="@color/bluegrey">
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-            <com.google.android.material.appbar.AppBarLayout
-                android:id="@+id/app_bar_layout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@color/white">
-
-                <com.google.android.material.appbar.MaterialToolbar
-                    android:id="@+id/home_toolbar"
-                    android:layout_width="match_parent"
-                    android:layout_height="@dimen/toolbar_shopping_cart_summary_height"
-                    android:elevation="@dimen/value_4dp"
-                    app:contentInsetStart="0dp">
-
-                    <androidx.compose.ui.platform.ComposeView
-                        android:id="@+id/toolbar_compose_content"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
-                </com.google.android.material.appbar.MaterialToolbar>
-            </com.google.android.material.appbar.AppBarLayout>
-
-            <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
-                android:id="@+id/swipe_refresh_home"
+            <androidx.core.widget.NestedScrollView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:clipChildren="false"
-                app:behavior_overlapTop="32dp"
-                app:layout_behavior="@string/appbar_scrolling_view_behavior">
+                android:background="@color/bluegrey"
+                android:fillViewport="true"
+                android:id="@+id/home_scroll_container"
+                android:scrollbars="none">
 
-
-                <androidx.core.widget.NestedScrollView
+                <LinearLayout
+                    android:id="@+id/root_scroll"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:scrollbars="none"
-                    app:layout_behavior="@string/appbar_scrolling_view_behavior">
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
 
-                    <LinearLayout
-                        android:id="@+id/root_scroll"
+                    <!-- Store -->
+                    <androidx.compose.ui.platform.ComposeView
+                        android:id="@+id/home_store_and_last_order_compose"
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
+                        android:layout_height="wrap_content" />
 
-                        <!-- Store -->
-                        <androidx.compose.ui.platform.ComposeView
-                            android:id="@+id/home_store_and_last_order_compose"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content" />
+                    <androidx.compose.ui.platform.ComposeView
+                        android:id="@+id/home_promotion_slider"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
 
-                        <androidx.compose.ui.platform.ComposeView
-                            android:id="@+id/home_promotion_slider"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content" />
-
-                        <androidx.recyclerview.widget.RecyclerView
-                            android:id="@+id/dynamic_items"
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/dynamic_items"
                             autobind="@{model.viewModelItems}"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
@@ -123,7 +118,5 @@
 
             </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
         </androidx.coordinatorlayout.widget.CoordinatorLayout>
-    </RelativeLayout>
-
 
 </layout>

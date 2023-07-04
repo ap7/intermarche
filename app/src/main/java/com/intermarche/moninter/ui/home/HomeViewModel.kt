@@ -85,6 +85,7 @@ import com.intermarche.moninter.tools.ABTest
 import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.consent.Vendors
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
+import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel.ProductRegularListener
 import com.intermarche.moninter.ui.home.v2.HomeActivity
 import com.intermarche.moninter.ui.home.v2.HomePromoShopsViewModel
@@ -576,32 +577,27 @@ class HomeViewModel(
             val nextPromotionUiState = promotionProducts?.takeUnless { it.products.isEmpty() }
                 ?.let { consumerPromotionProduct ->
                     val (type, label) = if (isShowProductNumberEnabled) {
-                        PromotionType.PROMOTION_PRODUCT to androidResources.getString(
+                        PromotionType.PROMOTION_PRODUCT to stringRes(
                             R.string.home_high_light_message_connected_user,
                             consumerPromotionProduct.products.size,
                         )
                     } else {
-                        PromotionType.NEUTRAL_PROMOTION_PRODUCT to androidResources.getString(
+                        PromotionType.NEUTRAL_PROMOTION_PRODUCT to stringRes(
                             R.string.home_high_light_message_connected_user_whithout_product_number,
                         )
                     }
-                    ConsumerPromotionProductUiDataState(
-                        blocType = type,
-                        highLightText = label,
-                        secondaryText = androidResources
-                            .getString(R.string.home_secondary_message_connected_user)
+                    ConsumerPromotionProductUiData(
+                        title = label,
+                        description = stringRes(R.string.home_secondary_message_connected_user),
+                        blocType = type
                     )
-                } ?: ConsumerPromotionProductUiDataState(
-                highLightText = androidResources.getString(
-                    R.string.home_high_light_message_disconnected_user
-                ),
-                secondaryText = androidResources.getString(
-                    R.string.home_secondary_message_disconnected_user
-                )
+                } ?: ConsumerPromotionProductUiData(
+                title = stringRes(R.string.home_high_light_message_disconnected_user),
+                blocType = PromotionType.WITHOUT_PROMOTION
             )
             _state.update {
                 it.copy(
-                    consumerPromotionProductUiDataState = nextPromotionUiState
+                    consumerPromotionProductUiData = nextPromotionUiState
                 )
             }
             _currentPromotionProducts.update {

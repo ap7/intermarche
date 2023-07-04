@@ -2966,11 +2966,9 @@
     <string name="captcha_error_message">T_reCAPTCHA a détecté une activité suspecte sur notre application.</string>
 
     <!--home promotion products bloc -->
-    <string name="home_high_light_message_connected_user">T_%s Promotions</string>
-    <string name="home_high_light_message_connected_user_whithout_product_number">T_Vos Promotions</string>
+    <string name="home_high_light_message_connected_user">T_%s promotions</string>
     <string name="home_secondary_message_connected_user">T_sur vos produits déja achetés</string>
-    <string name="home_high_light_message_disconnected_user">T_Découvrir nos\npromotions</string>
-    <string name="home_secondary_message_disconnected_user">T_sur une large sélection de produits</string>
+    <string name="home_high_light_message_disconnected_user">T_Toutes nos promotions</string>
     <string name="home_bottom_sheet_title_button">T_Tous mes produits habituels</string>
     <string name="home_high_light_message_connected_user_fid">T_Solde de fidélité</string>
     <string name="home_secondary_message_connected_user_fid">T_Mis à jour le %s</string>
@@ -3238,7 +3236,6 @@
     <string name="account_incomplete_title">Criar a minha conta</string>
     <string name="games_instant_how_to_play_rules">T_Règlement du jeu</string>
 
-    <string name="home_receipt_bloc_item_title">T_Mes achats</string>
     <string name="store_detail_cta_itinerary_label">T_Itinéraire</string>
     <string name="store_detail_timeslot_title">T_Horaires</string>
     <string name="store_detail_gas_station_timeslot_title">T_Station-service</string>
@@ -3271,6 +3268,9 @@
     <string name="closed">T_Fermé</string>
     <string name="home_no_loyalty_desc_bold_new_bloc">T_Profitez des avantages fidélité</string>
     <string name="home_no_loyalty_desc_regular_new_bloc">T_Créez ou associez votre carte</string>
+    <string name="home_games_bloc_item_title">T_Mes jeux</string>
+    <string name="home_receipt_bloc_item_title">T_Mes achats</string>
+    <string name="home_high_light_message_connected_user_whithout_product_number">T_Les promotions</string>
 
 </resources>
 

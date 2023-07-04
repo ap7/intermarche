@@ -45,6 +45,7 @@ import com.intermarche.moninter.domain.store.user.StoreStatusUnknown
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserShouldChooseBetween
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.system.GAMES_HUB_PATH
 import com.intermarche.moninter.system.ShortcutFactory
 import com.intermarche.moninter.system.TICKETS_HISTORY_PATH
 import com.intermarche.moninter.tools.databinding.bind
@@ -68,6 +69,9 @@ import com.intermarche.moninter.ui.home.UndefinedHomeLoyaltyUiData
 import com.intermarche.moninter.ui.home.v3.homepromotion.ConsumerPromotionProductBottomSheetContent
 import com.intermarche.moninter.ui.home.v3.homepromotion.HomePromotionSliderComposable
 import com.intermarche.moninter.ui.home.view.StoreAndLastOrderCompose
+import com.intermarche.moninter.ui.home.view.bloc.ConsumerPromotionItemAction
+import com.intermarche.moninter.ui.home.view.bloc.GameItemAction
+import com.intermarche.moninter.ui.home.view.bloc.ProspectusItemAction
 import com.intermarche.moninter.ui.order.itm.OrderDetailActivity
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_FLAGSHIP
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
@@ -363,28 +367,15 @@ class HomeActivity :
                         goTo(AccountActivity.createIntent(this@HomeActivity))
                     }
                 },
-                onProspectusRedirection = ::redirectToProspectus,
-
-                onClickPromotionProductBloc = { blocPromotionType ->
-                    when (blocPromotionType) {
-                        PromotionType.PROMOTION_PRODUCT -> {
-                            viewModel.showAllConsumerProducts()
-                            tagManager.tagInteractionConsumerPromotionBloc(
-                                type = ConsumerPromotionType.WITH_PROMOTION_PRODUCT
-                            )
+                onItemClicked = { action ->
+                    when (action) {
+                        is ConsumerPromotionItemAction -> {
+                            handleConsumerPromotionBlockClicked(blocPromotionType = action.type)
                         }
-                        PromotionType.NEUTRAL_PROMOTION_PRODUCT -> {
-                            viewModel.showAllConsumerProducts()
-                            tagManager.tagInteractionConsumerPromotionBloc(
-                                type = ConsumerPromotionType.NEUTRAL_PROMOTION_PRODUCT
-                            )
+                        GameItemAction -> {
+                            redirectToDeeplink(deeplinkValue = GAMES_HUB_PATH)
                         }
-                        PromotionType.WITHOUT_PROMOTION -> {
-                            goTo(PromoShopActivity.createIntent(this@HomeActivity))
-                            tagManager.tagInteractionConsumerPromotionBloc(
-                                type = ConsumerPromotionType.WITHOUT_PROMOTION_PRODUCT
-                            )
-                        }
+                        ProspectusItemAction -> redirectToProspectus()
                     }
                 },
                 onLoyaltyBlockClicked = { homeLoyaltyUiData ->
@@ -766,5 +757,28 @@ class HomeActivity :
     private fun redirectToProspectus() {
         goTo(ProspectusListActivity.createIntent(this@HomeActivity))
         tagManager.tagInteractionProspectusCardClick()
+    }
+
+    private fun handleConsumerPromotionBlockClicked(blocPromotionType: PromotionType) {
+        when (blocPromotionType) {
+            PromotionType.PROMOTION_PRODUCT -> {
+                viewModel.showAllConsumerProducts()
+                tagManager.tagInteractionConsumerPromotionBloc(
+                    type = ConsumerPromotionType.WITH_PROMOTION_PRODUCT
+                )
+            }
+            PromotionType.NEUTRAL_PROMOTION_PRODUCT -> {
+                viewModel.showAllConsumerProducts()
+                tagManager.tagInteractionConsumerPromotionBloc(
+                    type = ConsumerPromotionType.NEUTRAL_PROMOTION_PRODUCT
+                )
+            }
+            PromotionType.WITHOUT_PROMOTION -> {
+                goTo(PromoShopActivity.createIntent(this@HomeActivity))
+                tagManager.tagInteractionConsumerPromotionBloc(
+                    type = ConsumerPromotionType.WITHOUT_PROMOTION_PRODUCT
+                )
+            }
+        }
     }
 }

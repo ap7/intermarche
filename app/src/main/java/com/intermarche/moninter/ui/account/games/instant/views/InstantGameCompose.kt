@@ -240,6 +240,7 @@ fun InstantGameNoCard(
                     keyboardType = KeyboardType.Number,
                     imeAction = ImeAction.Done,
                     maxChars = RECEIPT_LENGTH,
+                    singleLine = true,
                     isError = uiState.receiptInfos.hasInputErrorMessage(),
                     errorMessageRes = R.string.games_instant_error_input,
                     trailingIcon = {

@@ -38,6 +38,7 @@ import com.intermarche.moninter.domain.account.SyncAccountInteractor
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.getIdProduct
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
+import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.StoreStatus
 import com.intermarche.moninter.domain.store.user.StoreStatusException
@@ -91,7 +92,6 @@ import com.intermarche.moninter.ui.store.details.StoreDetailsLauncherParams
 import com.intermarche.moninter.ui.store.handleStoreStatus
 import com.intermarche.moninter.ui.store.shop.defaultList.ProductDefaultListViewModel
 import com.intermarche.moninter.ui.store.shop.defaultList.ProductListData
-import com.intermarche.moninter.ui.store.shop.view.PromoShopActivity
 import com.intermarche.moninter.ui.store.shop.view.ShopActivity
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorActivityResultContract
 import com.intermarche.moninter.ui.store.storeLocator.StoreLocatorLauncherParams
@@ -491,6 +491,9 @@ class HomeActivity :
                 consumerPromotionProductListViewModel.productListData.collectAsStateWithLifecycle(
                     initialValue = ProductListData(emptyList(), false)
                 )
+            if (listProductCell.value.list.isEmpty()) {
+                viewModel.hideAllConsumerProducts()
+            }
             RoundModalBottomSheetCompose(
                 sheetOpeningState = viewModel.consumerPromotionProductBottomSheetState,
                 onContentVisible = {
@@ -774,7 +777,12 @@ class HomeActivity :
                 )
             }
             PromotionType.WITHOUT_PROMOTION -> {
-                goTo(PromoShopActivity.createIntent(this@HomeActivity))
+                goTo(
+                    ShopActivity.createIntent(
+                        source = this,
+                        shopId = PROMOTION_SHOP_ID
+                    )
+                )
                 tagManager.tagInteractionConsumerPromotionBloc(
                     type = ConsumerPromotionType.WITHOUT_PROMOTION_PRODUCT
                 )

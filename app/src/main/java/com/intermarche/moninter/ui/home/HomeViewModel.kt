@@ -279,8 +279,16 @@ class HomeViewModel(
     }
 
     fun showAllConsumerProducts() {
+        updateAllConsumerProductBottomSheetState(open = true)
+    }
+
+    fun hideAllConsumerProducts() {
+        updateAllConsumerProductBottomSheetState(open = false)
+    }
+
+    private fun updateAllConsumerProductBottomSheetState(open: Boolean) {
         viewModelScope.launch {
-            _consumerPromotionProductBottomSheetState.emit(true)
+            _consumerPromotionProductBottomSheetState.emit(open)
         }
     }
 

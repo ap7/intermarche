@@ -8,6 +8,7 @@ import android.widget.Button
 import android.widget.ProgressBar
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.Lifecycle
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
@@ -45,7 +46,8 @@ class SearchViewManager(
     private val tagManager: TagManager,
     private val coroutineScope: CoroutineScope,
     luckyCartClickListener: ProductListAdapter.LuckyCartClickListener?,
-    private val listener: (CellProductActions, CellProductModel) -> Unit,
+    private val lifecycle: Lifecycle,
+    private val listener: (CellProductActions, CellProductModel) -> Unit
 ) {
 
     private val completionLayout by rootView.bindView<RecyclerView>(R.id.search_completion_layout)
@@ -74,7 +76,8 @@ class SearchViewManager(
             isUserConnected = isUserConnected,
             luckyCartClickListener = luckyCartClickListener,
             isInSearch = true,
-            listener = listener
+            listener = listener,
+            lifecycle = lifecycle
         )
     }
 

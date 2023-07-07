@@ -5,6 +5,9 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.ProgressBar
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.divider.MaterialDividerItemDecoration
@@ -40,8 +43,9 @@ class ProductListViewManager(
     private val isUserConnected: Boolean,
     private val luckyCartClickListener: ProductListAdapter.LuckyCartClickListener?,
     private val isInSearch: Boolean = false,
-    private val listener: (CellProductActions, CellProductModel) -> Unit
-) : RefreshCallbacks, RecyclerView.OnScrollListener() {
+    private val lifecycle: Lifecycle,
+    private val listener: (CellProductActions, CellProductModel) -> Unit,
+) : RefreshCallbacks, DefaultLifecycleObserver, RecyclerView.OnScrollListener() {
 
     companion object {
         private const val STATE_RECYCLER_VIEW = "ProductListViewManager-recycler.view"
@@ -133,6 +137,7 @@ class ProductListViewManager(
     }
 
     init {
+        lifecycle.addObserver(this)
         recyclerView.apply {
             this.itemAnimator = null
             layoutManager = LinearLayoutManager(context, RecyclerView.VERTICAL, false)
@@ -144,6 +149,11 @@ class ProductListViewManager(
             )
             addOnScrollListener(endLessScrollListener)
         }
+    }
+
+    override fun onDestroy(owner: LifecycleOwner) {
+        super.onDestroy(owner)
+        productsAdapter.clear()
     }
 
     fun clearData() {

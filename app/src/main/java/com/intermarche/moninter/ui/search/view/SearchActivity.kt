@@ -222,7 +222,8 @@ class SearchActivity :
                 this@SearchActivity.handleLuckyCartClick(
                     luckyCartAd
                 )
-            }
+            },
+            lifecycle = lifecycle
         ) { cellProductActions, cellProductModel ->
             when (cellProductActions) {
                 CellProductActions.PRODUCT -> {

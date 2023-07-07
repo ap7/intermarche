@@ -472,6 +472,12 @@ class ProductListAdapter(
     }
 
     fun clear() {
+        displayedModels.filterIsInstance<AutobindedViewModel>().forEach {
+            it.onCleared()
+        }
+        toDisplayModels.filterIsInstance<AutobindedViewModel>().forEach {
+            it.onCleared()
+        }
         updateData(listOf())
         clearTimers()
     }

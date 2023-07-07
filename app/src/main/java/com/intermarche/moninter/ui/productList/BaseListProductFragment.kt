@@ -121,20 +121,21 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
         })
 
         productListViewManager = ProductListViewManager(
-            recyclerView,
-            view.findViewById(R.id.product_list_emptyview),
-            headerView,
-            view.findViewById(R.id.product_list_progressbar),
-            this,
+            recyclerView = recyclerView,
+            emptyView = view.findViewById(R.id.product_list_emptyview),
+            headerView = headerView,
+            progressBar = view.findViewById(R.id.product_list_progressbar),
+            callbacks = this,
             filterEnabled = true,
             headerEnabled = true,
             tagManager = tagManager,
             isUserConnected = viewModel.userSession.isSignedIn(),
-            object : ProductListAdapter.LuckyCartClickListener {
+            luckyCartClickListener = object : ProductListAdapter.LuckyCartClickListener {
                 override fun onAdClicked(luckyCartAd: LuckyCartAd) {
                     activity?.handleLuckyCartClick(luckyCartAd)
                 }
-            }
+            },
+            lifecycle = lifecycle
         ) { cellProductActions, cellProductModel ->
             when (cellProductActions) {
                 CellProductActions.PRODUCT -> {

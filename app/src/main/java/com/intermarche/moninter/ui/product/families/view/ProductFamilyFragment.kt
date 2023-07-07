@@ -2,7 +2,7 @@ package com.intermarche.moninter.ui.product.families.view
 
 import android.os.Bundle
 import android.view.View
-import androidx.core.view.isVisible
+import android.view.ViewStub
 import androidx.lifecycle.Lifecycle.State
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -156,11 +156,12 @@ class ProductFamilyFragment :
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        view.findViewById<View>(R.id.choose_wine_view)?.let {
-            it.isVisible = wineProvider.showWineProposal(
-                idFamille = family.id.toString(),
-                idCategory = shelf.id.toString()
-            )
+        val showWineView = wineProvider.showWineProposal(
+            idFamille = family.id.toString(),
+            idCategory = shelf.id.toString()
+        )
+        if (showWineView) {
+            view.findViewById<ViewStub>(R.id.wine_stub)?.inflate()
         }
 
         viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {

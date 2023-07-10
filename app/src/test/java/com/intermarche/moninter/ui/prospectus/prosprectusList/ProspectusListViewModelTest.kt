@@ -73,7 +73,8 @@ class ProspectusListViewModelTest {
         validityStartDate = ZonedDateTime.of(2023, 1, 16, 0, 0, 6, 0, ZoneId.of("+01:00")),
         validityEndDate = ZonedDateTime.of(2023, 1, 21, 23, 55, 6, 0, ZoneId.of("+01:00")),
         catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
-        catalogId = 3605
+        catalogId = 3605,
+        campaignDesignation = "050727062023-PfTm5nRF"
     )
     val uiHomeProspectus = UiHomeProspectus(
         homeProspectus = prospectus,

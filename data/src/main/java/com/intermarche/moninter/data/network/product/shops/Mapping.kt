@@ -33,7 +33,8 @@ fun ShopJson.toShop(imageUrl: String?, scoreLevels: List<ScoreLevel>) = Shop(
         scoreLevels = scoreLevels
     ),
     images = ShopImg(imageUrls?.shopMain, imageUrls?.shopHeader),
-    prospectusIdAssociated = this.prospectusIdAssociated?.toLongOrNull()
+    prospectusIdAssociated = this.prospectusIdAssociated?.toLongOrNull(),
+    campaignDesignation = campaignDesignation
 )
 
 fun ShopJson.CategoryLightJson.toCategory() =

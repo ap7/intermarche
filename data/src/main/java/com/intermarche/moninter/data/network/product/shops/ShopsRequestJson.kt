@@ -31,7 +31,8 @@ data class ShopJson(
     @SerializedName("rubriques") val categories: List<CategoryLightJson>,
     @SerializedName("produits") val defaultCategoryProducts: List<ProductJson>,
     @SerializedName("images") val imageUrls: ShopImages?,
-    @SerializedName("mobileProspectusUrlRedirection") val prospectusIdAssociated: String? = null
+    @SerializedName("mobileProspectusUrlRedirection") val prospectusIdAssociated: String? = null,
+    @SerializedName("campaignDesignation") val campaignDesignation: String? = null
 ) {
 
     @Keep

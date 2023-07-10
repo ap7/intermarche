@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.store.shop
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -28,6 +29,7 @@ class ShopViewModelTest {
     private lateinit var locale: Locale
     private lateinit var shoppingCart: ShoppingCart
     private lateinit var useCase: GetShopUseCase
+    private lateinit var prospectusUseCase: ProspectusProviderUseCase
     private lateinit var viewModel: ShopViewModel
     private lateinit var productData: productData
     private lateinit var storeData: storeData
@@ -42,12 +44,14 @@ class ShopViewModelTest {
         productData = productData()
         storeData = storeData()
         useCase = mock()
+        prospectusUseCase = mock()
         locale = Locale.FRANCE
         shoppingCart = mock()
         localPreferences = mock()
         storesManager = mock()
         quantityUpdateUseCase = mock()
         viewModel = ShopViewModel(
+            prospectusUseCase = prospectusUseCase,
             getShopUseCase = useCase,
             storesManager = storesManager,
             luckyCartUseCase = mock(),

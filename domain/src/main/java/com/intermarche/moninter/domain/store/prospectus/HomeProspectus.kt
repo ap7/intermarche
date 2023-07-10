@@ -13,5 +13,6 @@ data class HomeProspectus(
     val validityStartDate: ZonedDateTime,
     val validityEndDate: ZonedDateTime,
     val catalogUrl: String,
-    val catalogId: Long
+    val catalogId: Long,
+    val campaignDesignation: String? = null
 ) : Parcelable

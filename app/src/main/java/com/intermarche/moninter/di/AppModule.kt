@@ -1095,8 +1095,10 @@ class AppModule(private val application: Application) {
         )
     }
 
+    @Suppress("LongParameterList")
     @Provides
     fun provideShopViewModelFactory(
+        prospectusUseCase: ProspectusProviderUseCase,
         getShopUseCase: GetShopUseCase,
         storesManager: UserStoresManager,
         luckyCartUseCase: LuckyCartUseCase,
@@ -1106,6 +1108,7 @@ class AppModule(private val application: Application) {
         consentManager: ConsentManager
     ): ShopViewModelFactory {
         return ShopViewModelFactory(
+            prospectusUseCase = prospectusUseCase,
             getShopUseCase = getShopUseCase,
             storesManager = storesManager,
             luckyCartUseCase = luckyCartUseCase,

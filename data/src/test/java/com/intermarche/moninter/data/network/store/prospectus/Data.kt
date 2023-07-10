@@ -31,7 +31,8 @@ class Data {
                 validityEndDate = "2018-01-21T23:55:06+01:00",
                 thumbnailUrl = "https://intermarche.webalogues.fr/uploads/catalog/3255/images/3/0.jpg",
                 pageCount = 86,
-                lastModified = "2018-01-15T10:36:03+01:00"
+                lastModified = "2018-01-15T10:36:03+01:00",
+                campaignDesignation = "050727062023-PfTm5nRF"
             )
         }
 
@@ -57,7 +58,8 @@ class Data {
                 validityEndDate = "2018-01-21T23:55:23+01:00",
                 thumbnailUrl = "https://intermarche.webalogues.fr/uploads/catalog/3257/images/3/0.jpg",
                 pageCount = 20,
-                lastModified = "2018-01-04T09:06:45+01:00"
+                lastModified = "2018-01-04T09:06:45+01:00",
+                campaignDesignation = "050727062023-PfTm5nRF"
             )
         }
 
@@ -72,7 +74,8 @@ class Data {
                 validityEndDate = "2018-01-28T23:55:14+01:00",
                 thumbnailUrl = "https://intermarche.webalogues.fr/uploads/catalog/3290/images/3/0.jpg",
                 pageCount = 24,
-                lastModified = "2018-01-11T16:56:22+01:00"
+                lastModified = "2018-01-11T16:56:22+01:00",
+                campaignDesignation = "050727062023-PfTAp7m5nRF"
             )
         }
 
@@ -257,7 +260,8 @@ class Data {
                 validityStartDate = ZonedDateTime.of(2018, 1, 16, 0, 0, 6, 0, ZoneId.of("+01:00")),
                 validityEndDate = ZonedDateTime.of(2018, 1, 21, 23, 55, 6, 0, ZoneId.of("+01:00")),
                 catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
-                catalogId = 3255
+                catalogId = 3255,
+                campaignDesignation = "050727062023-PfTm5nRF"
             )
         }
 
@@ -279,7 +283,8 @@ class Data {
                 validityStartDate = ZonedDateTime.of(2018, 1, 9, 0, 0, 23, 0, ZoneId.of("+01:00")),
                 validityEndDate = ZonedDateTime.of(2018, 1, 21, 23, 55, 23, 0, ZoneId.of("+01:00")),
                 catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118MGGros_Volume?v=v01",
-                catalogId = 3257
+                catalogId = 3257,
+                campaignDesignation = "050727062023-PfTm5nRF"
             )
         }
 
@@ -290,7 +295,8 @@ class Data {
                 validityStartDate = ZonedDateTime.of(2018, 1, 16, 0, 0, 14, 0, ZoneId.of("+01:00")),
                 validityEndDate = ZonedDateTime.of(2018, 1, 28, 23, 55, 14, 0, ZoneId.of("+01:00")),
                 catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118MGPetit_Dejeuner?v=v01",
-                catalogId = 3290
+                catalogId = 3290,
+                campaignDesignation = "050727062023-PfTAp7m5nRF"
             )
         }
 

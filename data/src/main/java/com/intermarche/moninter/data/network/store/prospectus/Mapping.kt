@@ -26,6 +26,7 @@ internal fun HomeProspectusResponseJson.HomeProspectusJson.toHomeProspectus() =
         validityStartDate = validityStartDate.toZonedDateTime(),
         validityEndDate = validityEndDate.toZonedDateTime(),
         catalogUrl = catalogUrl,
+        campaignDesignation = campaignDesignation,
         catalogId = catalogId
     )
 

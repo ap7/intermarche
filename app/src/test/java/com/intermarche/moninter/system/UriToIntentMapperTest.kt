@@ -663,7 +663,8 @@ class UriToIntentMapperTest {
                 validityStartDate = mock(),
                 validityEndDate = mock(),
                 catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
-                catalogId = 3605
+                catalogId = 3605,
+                campaignDesignation = "050727062023-PfTm5nRF"
             )
             given(userStoreManager.getStoreOrError()).willReturn(
                 Single.just(store)
@@ -691,7 +692,8 @@ class UriToIntentMapperTest {
                 validityStartDate = mock(),
                 validityEndDate = mock(),
                 catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
-                catalogId = 36
+                catalogId = 36,
+                campaignDesignation = "050727062023-PfTm5nRF"
             )
 
             given(prospectusProviderUseCase.getHomeProspectuses(storeStatusPresent.store.id)).willReturn(

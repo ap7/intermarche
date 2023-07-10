@@ -14,10 +14,8 @@ data class HomeProspectusResponseJson(
     data class HomeProspectusJson(
         @SerializedName("name") val name: String,
         @SerializedName("catalogid", alternate = arrayOf("prospectusCode")) val catalogId: Long,
-        @SerializedName(
-            "cataloglink",
-            alternate = arrayOf("prospectusLink")
-        ) val catalogUrl: String,
+        @SerializedName("cataloglink", alternate = arrayOf("prospectusLink")) val catalogUrl: String,
+        @SerializedName("campaignDesignation") val campaignDesignation: String,
         @SerializedName("start_date", alternate = arrayOf("startDate")) val startDate: String,
         @SerializedName("end_date", alternate = arrayOf("endDate")) val endDate: String,
         @SerializedName(

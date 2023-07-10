@@ -36,7 +36,8 @@ data class Shop(
     val categories: List<Category>,
     val defaultCategoryProducts: List<Product>,
     val images: ShopImg,
-    val prospectusIdAssociated: Long? = null
+    val prospectusIdAssociated: Long? = null,
+    val campaignDesignation: String? = null
 ) : Parcelable {
 
     @Parcelize

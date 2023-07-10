@@ -23,7 +23,8 @@ class ProspectusDataProviderPreview : PreviewParameterProvider<HomeProspectus> {
             ),
             catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite" +
                 "/0118GRJanvier2?v=v01",
-            catalogId = 17
+            catalogId = 17,
+            campaignDesignation = ""
         )
     )
 }

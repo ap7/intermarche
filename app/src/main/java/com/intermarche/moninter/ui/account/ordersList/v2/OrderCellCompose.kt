@@ -76,7 +76,14 @@ fun CellOrderHistory(cellUi: CellOrderDataUi, listenerClick: () -> Unit) {
                             TextTitle2(labelAnnotatedString = annotatedPdv)
                         }
                     } ?: kotlin.run {
-                        TextTitle2(labelRes = R.string.account_tickets_no_tickets_no_data)
+                        if (cellUi.mkpOrder && cellUi.orderNumber != null) {
+                            TextTitle2(
+                                labelString =
+                                stringResource(id = R.string.order_recap_number, cellUi.orderNumber)
+                            )
+                        } else {
+                            TextTitle2(labelRes = R.string.account_tickets_no_tickets_no_data)
+                        }
                     }
                     cellUi.optionnalDesc?.let {
                         TextContentMR(labelAnnotatedString = toAnnotatedString(labelResData = it))

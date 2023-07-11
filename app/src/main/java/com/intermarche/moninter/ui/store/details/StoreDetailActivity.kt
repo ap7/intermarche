@@ -169,6 +169,17 @@ class StoreDetailActivity :
                 }
             }
         }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.msgStore.collect {
+                    dialog = showAlertDialog {
+                        setTitle(R.string.store_detail_msg_store_title)
+                        setMessage(it)
+                        setPositiveButton(R.string.close_dialog) { dialog, _ -> dialog.dismiss() }
+                    }
+                }
+            }
+        }
     }
 
     private fun manageStoreChangeError(throwable: Throwable) {

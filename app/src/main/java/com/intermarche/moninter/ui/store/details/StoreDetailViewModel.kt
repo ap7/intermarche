@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
@@ -15,6 +16,7 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
+import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.ui.store.ChangeStoreManager
 import com.intermarche.moninter.ui.store.ChangeStoreManagerImp
 import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_STORE_ID
@@ -32,6 +34,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
+import org.threeten.bp.LocalDate
 
 @Suppress("LongParameterList")
 class StoreDetailViewModel(
@@ -47,6 +50,8 @@ class StoreDetailViewModel(
     private val saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
     private val shoppingCart: ShoppingCart,
     private val usualProductsRepository: ProductSearchRepository,
+    private val localPreferences: LocalPreferences,
+    private val now: Now,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel(),
     ChangeStoreManager by ChangeStoreManagerImp(
@@ -81,6 +86,9 @@ class StoreDetailViewModel(
     }
     val bottomSheetContent: SharedFlow<BottomSheetContentType?> = _bottomSheetContent
 
+    private val _msgStore = MutableSharedFlow<String>()
+    val msgStore: SharedFlow<String> = _msgStore
+
     init {
         fetchStoreDetails()
     }
@@ -100,6 +108,7 @@ class StoreDetailViewModel(
                     canChangeStore = !isLocalStore
                 )
             }
+            prepareStoreNews(store)
         }
     }
 
@@ -122,6 +131,25 @@ class StoreDetailViewModel(
                         )
                     }
                 }
+        }
+    }
+
+    private fun prepareStoreNews(store: Store) {
+        viewModelScope.launch(backgroundDispatcher) {
+            // We don't display the store internal news more than once a day
+            val shouldDisplay =
+                localPreferences.getStoreMessageLatestDisplayDate().takeIf { it != 0L }?.let {
+                    LocalDate.ofEpochDay(it).dayOfYear != now.localDate().dayOfYear
+                } ?: true
+            if (shouldDisplay) {
+                store.storeNewsList?.sortedBy { it.highestPriority }?.firstOrNull { it.isActive }
+                    ?.let {
+                        _msgStore.emit(it.message)
+                        localPreferences.saveStoreMessageLatestDisplayDate(
+                            now.localDate().toEpochDay()
+                        )
+                    }
+            }
         }
     }
 
@@ -172,7 +200,9 @@ class StoreDetailViewModelFactory(
     private val saveDriveStore: SaveUserDriveStoreInteractor,
     private val saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
     private val shoppingCart: ShoppingCart,
-    private val usualProductsRepository: ProductSearchRepository
+    private val usualProductsRepository: ProductSearchRepository,
+    private val localPreferences: LocalPreferences,
+    private val now: Now
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
@@ -188,7 +218,9 @@ class StoreDetailViewModelFactory(
             saveDriveStore,
             saveLoyaltyStore,
             shoppingCart,
-            usualProductsRepository
+            usualProductsRepository,
+            localPreferences,
+            now
         ) as T
     }
 }

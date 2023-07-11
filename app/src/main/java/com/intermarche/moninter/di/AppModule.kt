@@ -2265,7 +2265,9 @@ class AppModule(private val application: Application) {
         saveDriveStore: SaveUserDriveStoreInteractor,
         saveLoyaltyStore: SaveUserLoyaltyStoreInteractor,
         shoppingCart: ShoppingCart,
-        usualProductsRepository: ProductSearchRepository
+        usualProductsRepository: ProductSearchRepository,
+        localPreferences: LocalPreferences,
+        now: Now
     ): StoreDetailViewModelFactory = StoreDetailViewModelFactory(
         mapper, userStoresManager, localStoreRepository, locationSource,
         storesManager,
@@ -2273,6 +2275,8 @@ class AppModule(private val application: Application) {
         saveDriveStore,
         saveLoyaltyStore,
         shoppingCart,
-        usualProductsRepository
+        usualProductsRepository,
+        localPreferences,
+        now
     )
 }

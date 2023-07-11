@@ -3271,6 +3271,7 @@
     <string name="home_games_bloc_item_title">T_Mes jeux</string>
     <string name="home_receipt_bloc_item_title">T_Mes achats</string>
     <string name="home_high_light_message_connected_user_whithout_product_number">T_Les promotions</string>
+    <string name="store_detail_msg_store_title">T_L\'actu de votre Intermarché</string>
 
 </resources>
 

@@ -56,4 +56,7 @@ interface LocalPreferences {
 
     fun getOnlyItmProductOptin(): Boolean
     fun saveOnlyItmProductOptin(optin: Boolean)
+
+    fun saveStoreMessageLatestDisplayDate(date: Long)
+    fun getStoreMessageLatestDisplayDate(): Long
 }

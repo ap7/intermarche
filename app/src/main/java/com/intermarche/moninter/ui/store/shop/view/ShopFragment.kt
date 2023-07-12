@@ -1,11 +1,11 @@
 package com.intermarche.moninter.ui.store.shop.view
 
-import android.os.Build
 import android.os.Bundle
 import android.os.Parcelable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.os.BundleCompat
 import androidx.core.view.isVisible
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.activityViewModels
@@ -92,17 +92,13 @@ class ShopFragment :
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
-        val productShopFragmentArguments =
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                arguments?.getParcelable(
-                    ARG_SHOP_FRAGMENT_KEY,
-                    ProductShopFragmentArguments::class.java
-                )
-            } else {
-                arguments?.getParcelable(
-                    ARG_SHOP_FRAGMENT_KEY,
-                )
-            }
+        val productShopFragmentArguments = arguments?.let {
+            BundleCompat.getParcelable(
+                it,
+                ARG_SHOP_FRAGMENT_KEY,
+                ProductShopFragmentArguments::class.java
+            )
+        }
         if (productShopFragmentArguments == null) {
             activity?.finish()
         } else {

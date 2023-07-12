@@ -2,6 +2,11 @@ package com.intermarche.moninter.ui.substitution
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.view.View
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.ComposeView
+import androidx.databinding.BindingAdapter
 import androidx.databinding.Observable
 import androidx.databinding.ObservableArrayList
 import androidx.databinding.ObservableBoolean
@@ -10,14 +15,15 @@ import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.recyclerview.widget.RecyclerView.ItemDecoration
 import com.google.android.material.divider.MaterialDividerItemDecoration
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.core.calculatePriceBeforeDiscount
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.core.decoratePrice
-import com.intermarche.moninter.core.decoratePriceBeforeDiscount
 import com.intermarche.moninter.core.toPricePerUnitLabel
 import com.intermarche.moninter.core.toVolumeLabel
 import com.intermarche.moninter.di.BackgroundDispatcher
@@ -27,35 +33,46 @@ import com.intermarche.moninter.domain.cart.ShoppingCart.Item
 import com.intermarche.moninter.domain.cart.SubstitutionUseCase
 import com.intermarche.moninter.domain.cart.isSubstituteAll
 import com.intermarche.moninter.domain.cart.substitutables
-import com.intermarche.moninter.domain.product.CurrentlyBenefit
+import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.benefit
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
+import com.intermarche.moninter.domain.product.hasBenefit
 import com.intermarche.moninter.domain.product.hasUnitDiscount
 import com.intermarche.moninter.domain.product.isAvailable
+import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.AndroidResources
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.product.productcell.BenefitCard
+import com.intermarche.moninter.ui.product.productcell.CellPrice
+import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
+import com.intermarche.moninter.ui.product.productcell.ProductPriceModel
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ImportantPictoViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductHeaderViewModel
-import com.intermarche.moninter.ui.shared.views.benefit.UiBenefit
-import com.intermarche.moninter.ui.shared.views.benefit.toUiBenefit
 import com.intermarche.moninter.ui.shared.views.product.chooseImportantPictoAsViewModel
 import com.intermarche.moninter.ui.shared.views.product.formatOrigin
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.utils.android.toCategoryFormat
 import com.intermarche.moninter.utils.countryLocale
+import com.intermarche.moninter.utils.formatPrice
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.Observables
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Currency
 import java.util.Locale
+import javax.annotation.concurrent.Immutable
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import proguard.annotation.Keep
 import timber.log.Timber
 
 class SubstitutionViewModel(
@@ -325,6 +342,12 @@ class SubstitutionHeaderViewModel(
     }
 }
 
+@Deprecated(
+    message = "This should be replaced by the usage of Compose after CartCell Unification",
+    replaceWith = ReplaceWith(
+        "CellProduct", imports = ["com.intermarche.moninter.ui.product.productcell"]
+    )
+)
 @SuppressLint("CheckResult")
 class SubstitutableProductViewModel(
     val cartItem: Item,
@@ -339,28 +362,43 @@ class SubstitutableProductViewModel(
     private val product = cartItem.product
 
     val origin = product.productOrigin.formatOrigin()
+    private val _benefitStateFlow: MutableStateFlow<BenefitUiState?> = MutableStateFlow(null)
+    val benefitStateFlow: StateFlow<BenefitUiState?> = _benefitStateFlow
+
+    private val _priceStateFlow: MutableStateFlow<ProductPriceModel?> = MutableStateFlow(null)
+    val priceStateFlow: StateFlow<ProductPriceModel?> = _priceStateFlow
 
     // ================================================
     // Exposed data
     // ================================================
 
+    init {
+        // Provide Benefit Binding
+        _benefitStateFlow.update {
+            BenefitUiState(
+                benefit = product.benefit,
+                productQuantity = cartItem.quantityIncrementCount,
+                isCart = true
+            )
+        }
+
+        // Provide Price Binding
+        val strikeThroughPrice = if (cartItem.product.hasUnitDiscount) {
+            cartItem.product.calculatePriceBeforeDiscount(quantity = 1)?.formatPrice()
+        } else null
+        _priceStateFlow.update {
+            ProductPriceModel(
+                hasBenefit = cartItem.product.hasBenefit,
+                price = cartItem.product.decoratePrice(resources, locale).toString(),
+                strikeThroughPrice = strikeThroughPrice,
+                pricePerUnit = cartItem.product.toPricePerUnitLabel(locale),
+                isPriceHighlighted = strikeThroughPrice != null
+            )
+        }
+    }
+
     val isSubstitutable = product.isSubstitutable
     val description: CharSequence = product.label
-    val price: CharSequence = product.decoratePrice(resources, locale)
-    val priceOrigin: CharSequence? = if (product.hasUnitDiscount) {
-        product.decoratePriceBeforeDiscount(
-            locale,
-            currency,
-            1
-        )
-    } else null
-
-    val pricePerUnit: CharSequence? = product.toPricePerUnitLabel(locale)
-    val benefit: UiBenefit? = when (product.benefit) {
-        is CurrentlyBenefit -> null
-        else -> product.benefit?.toUiBenefit(resources, locale, currency)
-    }
-    val hasBenefit: Boolean by lazy { benefit != null }
     val imageUrl: String? = product.imageUrl
     val volume: String? = product.toVolumeLabel()
     val hasVolume: Boolean = !product.toVolumeLabel().isNullOrEmpty()
@@ -384,6 +422,57 @@ class SubstitutableProductViewModel(
 
     fun onCheckClick() {
         onCheckChange()
+    }
+}
+
+@Keep
+@Immutable
+data class BenefitUiState(
+    val benefit: Benefit?,
+    val productQuantity: Int,
+    val isCart: Boolean
+)
+
+@BindingAdapter("bindBenefit", requireAll = false)
+fun bindBenefit(
+    view: View?,
+    viewModel: SubstitutableProductViewModel?
+) {
+    if (view is ComposeView && viewModel != null) {
+        view.setContent {
+            MonInterTheme {
+                val benefitUiState = viewModel.benefitStateFlow.collectAsStateWithLifecycle()
+                benefitUiState.value?.let { uiState ->
+                    uiState.benefit?.let { benefit ->
+                        BenefitCard(
+                            modifier = Modifier.wrapContentSize(),
+                            benefit = benefit, productQuantity = uiState.productQuantity,
+                            isCartRendering = uiState.isCart
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@BindingAdapter("bindPrice", requireAll = false)
+fun bindPrice(
+    view: View?,
+    viewModel: SubstitutableProductViewModel?
+) {
+    if (view is ComposeView && viewModel != null) {
+        view.setContent {
+            MonInterTheme {
+                val priceUiState = viewModel.priceStateFlow.collectAsStateWithLifecycle()
+                priceUiState.value?.let { uiState ->
+                    CellPrice(
+                        priceModel = uiState,
+                        cellRenderingMode = CellProductCartRendering.CART
+                    )
+                }
+            }
+        }
     }
 }
 

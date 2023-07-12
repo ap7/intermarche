@@ -135,19 +135,6 @@ class SubstitutionViewModelTest {
             "Saumon fumé BIO"
         )
         assertThat(
-            (viewModel.viewModels[2] as SubstitutableProductViewModel).price.toString()
-        ).isEqualTo(
-            "7,43 €"
-        )
-        assertThat((viewModel.viewModels[2] as SubstitutableProductViewModel).priceOrigin).isNull()
-        assertThat(
-            (viewModel.viewModels[2] as SubstitutableProductViewModel).pricePerUnit
-        ).isEqualTo(
-            "2,20 €/Kilo"
-        )
-        assertThat((viewModel.viewModels[2] as SubstitutableProductViewModel).benefit).isNull()
-        assertThat((viewModel.viewModels[2] as SubstitutableProductViewModel).hasBenefit).isFalse()
-        assertThat(
             (viewModel.viewModels[2] as SubstitutableProductViewModel).imageUrl
         ).isEqualTo("url1")
         assertThat((viewModel.viewModels[2] as SubstitutableProductViewModel).volume).isNull()

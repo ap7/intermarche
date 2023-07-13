@@ -142,13 +142,10 @@ class StoreDetailViewModel(
                     LocalDate.ofEpochDay(it).dayOfYear != now.localDate().dayOfYear
                 } ?: true
             if (shouldDisplay) {
-                store.storeNewsList?.sortedBy { it.highestPriority }?.firstOrNull { it.isActive }
-                    ?.let {
-                        _msgStore.emit(it.message)
-                        localPreferences.saveStoreMessageLatestDisplayDate(
-                            now.localDate().toEpochDay()
-                        )
-                    }
+                store.getStoreNews()?.let {
+                    _msgStore.emit(it)
+                    localPreferences.saveStoreMessageLatestDisplayDate(now.localDate().toEpochDay())
+                }
             }
         }
     }

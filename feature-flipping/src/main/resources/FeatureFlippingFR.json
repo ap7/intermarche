@@ -380,12 +380,12 @@
     {
       "id": "game_hub",
       "name": "Hub Jeux",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "game_instant",
       "name": "Jeu du moment",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "realm_customers",

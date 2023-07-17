@@ -21,6 +21,7 @@ import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.MarronniersViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ContributionTileViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EndCapViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.WineProposalViewModel
 import com.intermarche.moninter.ui.widget.FilterChip
 import com.intermarche.moninter.utils.bindView
 import com.intermarche.moninter.utils.convertDpToPixel
@@ -95,6 +96,10 @@ class ProductListViewManager(
         productsAdapter.updateEditorialTiles(editorialTiles)
     }
 
+    fun updateWineProposal(wineProposalViewModel: WineProposalViewModel?) {
+        productsAdapter.updateWineProposal(wineProposalViewModel)
+    }
+
     var loading = true
         set(value) {
             if (!fullScrolled) {
@@ -153,6 +158,7 @@ class ProductListViewManager(
 
     override fun onDestroy(owner: LifecycleOwner) {
         super.onDestroy(owner)
+        lifecycle.removeObserver(this)
         productsAdapter.clear()
     }
 

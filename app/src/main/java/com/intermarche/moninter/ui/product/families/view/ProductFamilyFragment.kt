@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.product.families.view
 
 import android.os.Bundle
 import android.view.View
-import android.view.ViewStub
 import androidx.lifecycle.Lifecycle.State
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -26,6 +25,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
+import com.intermarche.moninter.ui.product.families.view.wine.WineProposalActivity
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV1ViewModel
@@ -36,6 +36,7 @@ import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ContributionTileViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EndCapViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.WineProposalViewModel
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_BANNER_POSITION
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_REPEAT_AFTER
@@ -50,6 +51,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 import kotlin.properties.Delegates
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.collectLatest
@@ -140,6 +142,9 @@ class ProductFamilyFragment :
         }
     }
 
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
+
     /* ***************** */
     /*     Life cycle    */
     /* ***************** */
@@ -156,17 +161,13 @@ class ProductFamilyFragment :
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val showWineView = wineProvider.showWineProposal(
+        viewModel.updateWineProposalConfiguration(
             idFamille = family.id.toString(),
             idCategory = shelf.id.toString()
         )
-        if (showWineView) {
-            view.findViewById<ViewStub>(R.id.wine_stub)?.inflate()
-        }
-
-        viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
+        viewLifecycleOwner.lifecycleScope.launch(backgroundDispatcher) {
             viewLifecycleOwner.repeatOnLifecycle(State.RESUMED) {
-                viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
+                viewLifecycleOwner.lifecycleScope.launch(backgroundDispatcher) {
                     viewModel.endCapProductsFlow.collectLatest { products ->
                         activityViewModel?.let { parentViewModel ->
                             parentViewModel.updateEndCapProduct(products)
@@ -176,7 +177,7 @@ class ProductFamilyFragment :
                         }
                     }
                 }
-                viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
+                viewLifecycleOwner.lifecycleScope.launch(backgroundDispatcher) {
                     viewModel.contributionTilesStateFlow.collectLatest { editorialTiles ->
                         val contributionTileViewModels = editorialTiles.map { tile ->
                             ContributionTileViewModel(
@@ -186,8 +187,32 @@ class ProductFamilyFragment :
                                 }
                             )
                         }
-                        withContext(Dispatchers.Main) {
+                        withContext(uiDispatcher) {
                             productListViewManager.updateEditorialTiles(contributionTileViewModels)
+                        }
+                    }
+                }
+                viewLifecycleOwner.lifecycleScope.launch(backgroundDispatcher) {
+                    viewModel.wineProposalState.collectLatest { wineUiData ->
+                        val wineProposalViewModel = wineUiData?.let {
+                            WineProposalViewModel(
+                                wineProposalUiData = it,
+                                redirectHandler = { wineItem ->
+                                    goTo(
+                                        WineProposalActivity.createIntent(
+                                            requireContext(),
+                                            wineItem
+                                        )
+                                    )
+                                }
+                            )
+                        }
+
+                        withContext(uiDispatcher) {
+                            if (wineProposalViewModel != null) {
+                                wineProvider.trackWineProposalImpression()
+                            }
+                            productListViewManager.updateWineProposal(wineProposalViewModel)
                         }
                     }
                 }
@@ -214,7 +239,7 @@ class ProductFamilyFragment :
             )
             holder
         }
-        withContext(Dispatchers.Main) {
+        withContext(uiDispatcher) {
             productListViewManager.updateEndCap(endCapHolder)
         }
     }
@@ -403,7 +428,7 @@ class ProductFamilyFragment :
     }
 
     override suspend fun shouldAddLuckyCart(): Boolean {
-        return withContext(Dispatchers.IO) {
+        return withContext(backgroundDispatcher) {
             FeatureFlippingConfig.isLuckyCartProductListEnabled()
         }
     }

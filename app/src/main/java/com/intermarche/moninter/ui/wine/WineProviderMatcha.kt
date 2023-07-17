@@ -2,11 +2,11 @@ package com.intermarche.moninter.ui.wine
 
 import android.content.Context
 import androidx.annotation.Keep
+import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.coroutineScope
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.analytics.OrderPurchaseTag
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
@@ -18,8 +18,12 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.wine.matcha.configuration.MatchaRemoteConfigRepository
+import com.intermarche.moninter.ui.wine.matcha.data.MatchaShelfItem
 import com.intermarche.moninter.utils.runSuspendCatching
 import com.matcha.advisor.BeverageWorld
+import com.matcha.advisor.BeverageWorld.BEER
+import com.matcha.advisor.BeverageWorld.SPIRIT
+import com.matcha.advisor.BeverageWorld.WINE
 import com.matcha.advisor.ClientKartData
 import com.matcha.advisor.Environment
 import com.matcha.advisor.KartProduct
@@ -31,10 +35,13 @@ import io.reactivex.disposables.CompositeDisposable
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.await
 import kotlinx.coroutines.withContext
 
+@Suppress("LongParameterList")
 class WineProviderMatcha(
     val context: Context,
     val userStoresManager: UserStoresManager,
@@ -58,11 +65,12 @@ class WineProviderMatcha(
     private var isInitialized = false
     private val isWineProviderEnabled by lazy { FeatureFlippingConfig.isMatchaEnabled() }
     private val environment: Environment by lazy {
-        when (BuildConfig.BUILD_TYPE) {
-            "rc" -> Environment.PREPROD
-            "debug" -> Environment.DEV
-            else -> Environment.PROD
-        }
+//        when (BuildConfig.BUILD_TYPE) {
+//            "rc" -> Environment.PREPROD
+//            "debug" -> Environment.DEV
+//            else -> Environment.PROD
+//        }
+        Environment.PROD
     }
 
     init {
@@ -94,10 +102,11 @@ class WineProviderMatcha(
         }
     }
 
-    private fun setUpSDK(storeId: String, beverageWorld: BeverageWorld = BeverageWorld.WINE) {
+    private fun setUpSDK(storeId: String, beverageWorld: BeverageWorld = WINE) {
         if (storeId.isNotBlank()) {
             val configuration = MatchaConfiguration.build {
                 setClientId(MATCHA_CLIENT_ID)
+                setAutoCloseWebView(false)
                 setShopId(storeId)
                 setEnvironment(environment)
                 setLanguage(Language.FR)
@@ -153,21 +162,50 @@ class WineProviderMatcha(
         }
     }
 
-    override fun showWineProposal(
+    override val backNavigationResultFlow: SharedFlow<Boolean>
+        get() = if (isWineProviderEnabled) {
+            MatchaAdvisor.backNavigationResultFlow
+        } else {
+            MutableSharedFlow<Boolean>().also {
+                scope.launch {
+                    it.emit(true)
+                }
+            }
+        }
+
+    override fun fetchWineProposal(
         idCategory: String?,
-        idFamille: String?,
-        idShop: String?
-    ): Boolean = if (isWineProviderEnabled) {
-        val matchaConfigItem = configRepository.matchaSelfConfiguration.selfList.find {
-            val id = it.shelfId
-            id == idCategory || id == idFamille || id == idShop
+        idFamille: String?
+    ): WineShelfItem? = runCatching {
+        if (isWineProviderEnabled) {
+            val matchaConfigItem = configRepository.matchaSelfConfiguration.selfList.find {
+                val id = it.shelfId
+                id == idCategory || id == idFamille
+            }
+            matchaConfigItem.toDomain()
+        } else {
+            null
         }
-        if (matchaConfigItem != null && storeId.isNotBlank()) {
-            setUpSDK(storeId, matchaConfigItem.type)
+    }.onFailure {
+        CrashlyticsExceptionReporter.reportNotFatalException(
+            MatchaUnhandledError(
+                message = this@WineProviderMatcha::fetchWineProposal.name,
+                cause = it
+            )
+        )
+    }.getOrNull()
+
+    override fun trackWineProposalImpression() {
+        runCatching {
+            MatchaAdvisor.advisorLauncherDisplayed(context)
+        }.onFailure {
+            CrashlyticsExceptionReporter.reportNotFatalException(
+                MatchaUnhandledError(
+                    message = this@WineProviderMatcha::trackWineProposalImpression.name,
+                    cause = it
+                )
+            )
         }
-        matchaConfigItem != null
-    } else {
-        false
     }
 
     override fun trackPurchaseEnds(orderPurchaseTag: OrderPurchaseTag) {
@@ -189,17 +227,63 @@ class WineProviderMatcha(
         }
     }
 
+    override fun updateCurrentItem(configWorld: WineShelfItem, container: ComposeView) {
+        runCatching {
+            if (isWineProviderEnabled) {
+                val matchaConfigItem = configRepository.matchaSelfConfiguration.selfList.find {
+                    configWorld.shelfId == it.shelfId
+                }
+                if (matchaConfigItem != null && storeId.isNotBlank()) {
+                    setUpSDK(storeId, matchaConfigItem.type)
+                    MatchaAdvisor.openAdvisor(containerView = container)
+                }
+            }
+        }.onFailure {
+            CrashlyticsExceptionReporter.reportNotFatalException(
+                MatchaUnhandledError(
+                    message = this@WineProviderMatcha::updateCurrentItem.name,
+                    cause = it
+                )
+            )
+        }
+    }
+
+    override fun navigateBack() {
+        runCatching {
+            if (isWineProviderEnabled) {
+                MatchaAdvisor.navigateBack()
+            }
+        }.onFailure {
+            CrashlyticsExceptionReporter.reportNotFatalException(
+                MatchaUnhandledError(
+                    message = this@WineProviderMatcha::navigateBack.name,
+                    cause = it
+                )
+            )
+        }
+    }
+
     override fun onStop(owner: LifecycleOwner) {
         super.onStop(owner)
         compositeDisposable.clear()
     }
 }
 
+private fun MatchaShelfItem?.toDomain(): WineShelfItem? = this?.let {
+    WineShelfItem(shelfId = it.shelfId, it.type.toDomain())
+}
+
+private fun BeverageWorld.toDomain(): BeverageConfigWorld = when (this) {
+    BEER -> BeverageConfigWorld.BEER
+    SPIRIT -> BeverageConfigWorld.SPIRIT
+    WINE -> BeverageConfigWorld.WINE
+}
+
 private data class AddProductRequest(val quantity: Int, val productId: String)
 
 private fun OrderPurchaseTag.toClientKartData(): ClientKartData {
     val products = this.shoppingCartItems.mapNotNull {
-        kotlin.runCatching {
+        runCatching {
             KartProduct(
                 id = it.product.idProduit,
                 price = it.price.toFloat(),
@@ -222,4 +306,8 @@ private class MatchaSetUpError(message: String? = null, cause: Throwable? = null
 
 @Keep
 private class MatchaAddToCartError(message: String? = null, cause: Throwable? = null) :
+    Throwable(message = message, cause = cause)
+
+@Keep
+private class MatchaUnhandledError(message: String? = null, cause: Throwable? = null) :
     Throwable(message = message, cause = cause)

@@ -131,6 +131,7 @@ import com.intermarche.moninter.ui.product.details.ProductDetailsImageFragment
 import com.intermarche.moninter.ui.product.details.ProductImageZoomActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamiliesActivity
 import com.intermarche.moninter.ui.product.families.view.ProductFamilyFragment
+import com.intermarche.moninter.ui.product.families.view.wine.WineProposalActivity
 import com.intermarche.moninter.ui.product.shelves.view.ProductShelvesActivity
 import com.intermarche.moninter.ui.product.universes.view.ProductUniversesActivity
 import com.intermarche.moninter.ui.prospectus.prosprectusList.ProspectusListActivity
@@ -377,4 +378,6 @@ interface AppComponent {
 
     fun inject(promoShopActivity: PromoShopActivity)
     fun inject(shopFragment: ShopFragment)
+
+    fun inject(wineProposalActivity: WineProposalActivity)
 }

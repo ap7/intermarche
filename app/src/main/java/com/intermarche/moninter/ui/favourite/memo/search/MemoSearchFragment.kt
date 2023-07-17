@@ -92,14 +92,14 @@ class MemoSearchListViewModelFactory(
 ) : ProductListViewModelFactory {
     override fun supply(): BaseViewModelProductList {
         return BaseViewModelProductList(
-            productSearchRepository,
-            shoppingCart,
-            locale,
-            resources,
-            exceptionReporter,
-            userSession,
-            tagContext,
-            storesManager,
+            productListRepository = productSearchRepository,
+            shoppingCart = shoppingCart,
+            locale = locale,
+            resources = resources,
+            exceptionReporter = exceptionReporter,
+            userSession = userSession,
+            tagContext = tagContext,
+            storesManager = storesManager,
             luckyCartUseCase = luckyCartUseCase,
             initialFilterMode = Mode.Search,
             localPreferences = localPreferences,

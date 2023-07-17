@@ -135,7 +135,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
                     activity?.handleLuckyCartClick(luckyCartAd)
                 }
             },
-            lifecycle = lifecycle
+            lifecycle = viewLifecycleOwner.lifecycle
         ) { cellProductActions, cellProductModel ->
             when (cellProductActions) {
                 CellProductActions.PRODUCT -> {

@@ -19,6 +19,7 @@ import com.intermarche.moninter.databinding.DiptyqueV2LayoutBinding
 import com.intermarche.moninter.databinding.EndcapBlocLayoutBinding
 import com.intermarche.moninter.databinding.MarroniersLayoutBinding
 import com.intermarche.moninter.databinding.ProductListItemOldBinding
+import com.intermarche.moninter.databinding.WineProposalBlocLayoutBinding
 import com.intermarche.moninter.domain.advertisement.LuckyCartAd
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.details.FlashSale
@@ -38,6 +39,7 @@ import com.intermarche.moninter.ui.shared.retailmedia.MarronniersViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ContributionTileViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EndCapViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
+import com.intermarche.moninter.ui.shared.viewmodel.WineProposalViewModel
 import com.intermarche.moninter.ui.shared.views.DisplayRetailMediaCompose
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DIPTYQUE_BANNER_POSITION
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.DIPTYQUE_BANNER_SEARCH_POSITION
@@ -67,7 +69,7 @@ class ProductListAdapter(
     enum class ViewType {
         PRODUCT, LUCKY_CART, ALCOHOL_BANNER, DIPTYQUEV1, DISPLAY,
         LOADER, ERROR, DIPTYQUEV2, MARRONNIERS, SEARCH_ERROR_MESSAGE,
-        END_CAP_PRODUCT, CONTRIBUTION_TILE
+        END_CAP_PRODUCT, CONTRIBUTION_TILE, MATCHA_WINE_PROPOSAL
     }
 
     private var displayedModels: List<ItemListModels> = emptyList()
@@ -90,6 +92,7 @@ class ProductListAdapter(
     private var productNotFoundViewModel: ProductNotFoundViewModel? = null
     private var endCapViewModel: EndCapViewModel? = null
     private var editorialTiles: List<ContributionTileViewModel> = emptyList()
+    private var wineProposalViewModel: WineProposalViewModel? = null
 
     fun setLuckyCartBanner(banner: LuckyCartAd, position: Int, repeatAfter: Int = Int.MAX_VALUE) {
         bannerPosition = position - 1
@@ -158,6 +161,11 @@ class ProductListAdapter(
 
     fun updateEditorialTiles(editorialTiles: List<ContributionTileViewModel>) {
         this.editorialTiles = editorialTiles
+        regenerateListUiData()
+    }
+
+    fun updateWineProposal(wineProposalViewModel: WineProposalViewModel?) {
+        this.wineProposalViewModel = wineProposalViewModel
         regenerateListUiData()
     }
 
@@ -353,12 +361,18 @@ class ProductListAdapter(
                     ContributionTileBlocLayoutBinding.inflate(inflater, parent, false)
                 )
             }
+            ViewType.MATCHA_WINE_PROPOSAL.ordinal -> {
+                GenericAutobindedViewHolder(
+                    WineProposalBlocLayoutBinding.inflate(inflater, parent, false)
+                )
+            }
             else -> {
                 createErrorHolder(inflater = inflater, parent = parent)
             }
         }
     }
 
+    @Suppress("ComplexMethod")
     override fun getItemViewType(position: Int): Int {
         return when (getItem(position)) {
             is CellProductModel -> ViewType.PRODUCT.ordinal
@@ -373,6 +387,7 @@ class ProductListAdapter(
             is ProductNotFoundViewModel -> ViewType.SEARCH_ERROR_MESSAGE.ordinal
             is EndCapViewModel -> ViewType.END_CAP_PRODUCT.ordinal
             is ContributionTileViewModel -> ViewType.CONTRIBUTION_TILE.ordinal
+            is WineProposalViewModel -> ViewType.MATCHA_WINE_PROPOSAL.ordinal
             else -> -1
         }
     }
@@ -449,6 +464,9 @@ class ProductListAdapter(
         }
 
         endCapViewModel?.let {
+            updatedModels.add(0, it)
+        }
+        wineProposalViewModel?.let {
             updatedModels.add(0, it)
         }
 

@@ -71,16 +71,6 @@
         android:visibility="invisible"
         tools:visibility="visible" />
 
-    <ViewStub
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:id="@+id/wine_stub"
-        android:inflatedId="@+id/choose_wine_view"
-        android:layout_gravity="top|end"
-        android:layout_marginTop="@dimen/value_64dp"
-        android:minHeight="@dimen/value_64dp"
-        android:layout="@layout/matcha_wine_launcher_view" />
-
     <androidx.compose.ui.platform.ComposeView
         android:id="@+id/fab_filter"
         android:layout_width="match_parent"

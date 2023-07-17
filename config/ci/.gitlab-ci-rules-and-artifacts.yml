@@ -33,6 +33,10 @@
     - if: &condition_fr_auto
             $CI_COMMIT_BRANCH == "develop" && ($PIPELINE_TYPE == "FR_AUTO" || $CI_PIPELINE_SOURCE == "push")
 
+.rules_fr_auto_snapshots:
+  rules:
+    - if: $PIPELINE_TYPE == "FR_AUTO_SNAPSHOT"
+
 .rules_fr_rc:
   rules:
     - if: &condition_fr_rc

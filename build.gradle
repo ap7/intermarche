@@ -181,7 +181,7 @@ ext {
     datadome_version = "1.6.11"
     mlkit_barcode_version = "18.2.0"
     camerax_version = "1.2.2"
-    matcha_wine_version = "0.1.6"
+    matcha_wine_version = "1.0.1"
 
     // Test
     androidx_arch_test_version = "2.1.0"

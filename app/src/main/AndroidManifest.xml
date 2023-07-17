@@ -812,6 +812,12 @@
         <activity
             android:name=".ui.CriticalIncidentActivity"
             android:screenOrientation="sensorPortrait" />
+
+        <activity
+            android:name=".ui.product.families.view.wine.WineProposalActivity"
+            android:label="@string/wine_proposal_screen_title"
+            android:launchMode="singleTop"
+            android:screenOrientation="sensorPortrait" />
         <activity
             android:name=".ui.store.shop.view.PromoShopActivity"
             android:label=""

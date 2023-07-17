@@ -2,6 +2,7 @@ build_fr_auto:
   stage: build
   extends:
     - .rules_build_fr_auto
+    - .rules_fr_auto_snapshots
     - .artifacts_assemble_auto
     - .build_cache_pull_push
     - .rules_tags_large
@@ -45,6 +46,7 @@ appdistrib_fr_auto:
   stage: deploy
   extends:
     - .rules_fr_auto
+    - .rules_fr_auto_snapshots
     - .rules_tags_small
     - .rules_env_dev
     - .bin_cache_pull_push

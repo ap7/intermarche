@@ -20,6 +20,7 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.Category
+import com.intermarche.moninter.ui.wine.WinePartnerProvider
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
@@ -62,6 +63,7 @@ class ProductListViewModelTest {
     private val getShopUseCase: GetShopUseCase = mock()
 
     private val testDispatcher = UnconfinedTestDispatcher()
+    private val winePartnerProvider: WinePartnerProvider = mock()
 
     @Before
     fun before() {
@@ -73,14 +75,17 @@ class ProductListViewModelTest {
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
         given(shoppingCart.getItems()).willReturn(emptyList())
         given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(emptyList()))
+        given(winePartnerProvider.fetchWineProposal(any(), any())).willReturn(null)
         resources = AndroidResources(RuntimeEnvironment.application)
         viewModel = ProductListViewModel(
-            repository,
-            shoppingCart,
-            locale,
-            storesManager,
-            resources,
-            exceptionReporter,
+            productSearchRepository = repository,
+            winePartnerProvider = winePartnerProvider,
+            backgroundDispatcher = testDispatcher,
+            shoppingCart = shoppingCart,
+            locale = locale,
+            storesManager = storesManager,
+            resources = resources,
+            exceptionReporter = exceptionReporter,
             userSession = mock(),
             tagContext = mock(),
             luckyCartUseCase = adsFactory,
@@ -88,7 +93,6 @@ class ProductListViewModelTest {
             localPreferences = mock(),
             tagManager = mock(),
             quantityUpdateUseCase = quantityUpdateUseCase,
-            backgroundDispatcher = testDispatcher,
             getShopUseCase = getShopUseCase,
             consentManager = mock()
         )

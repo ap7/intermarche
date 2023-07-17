@@ -3312,5 +3312,12 @@ en cours</string>
 
     <!-- reCaptcha -->
     <string name="captcha_error_message">reCAPTCHA a détecté une activité suspecte sur notre application.</string>
+
+    <string name="shelf_wine_proposal_title">Besoin d’un coup de main ?</string>
+    <string name="shelf_wine_proposal_beer_cta">Trouver une bière</string>
+    <string name="shelf_wine_proposal_wine_cta">Choisir du vin</string>
+    <string name="shelf_wine_proposal_spirit_cta">Choisir un spiritueux</string>
+    <string name="wine_proposal_screen_title">Votre caviste virtuel</string>
+
 </resources>
 

@@ -40,6 +40,7 @@ import com.intermarche.moninter.tools.consent.Vendors
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.mapStateWithRetry
+import com.intermarche.moninter.ui.product.productcell.WineProposalUiData
 import com.intermarche.moninter.ui.product.shelves.view.ContributionTileUi
 import com.intermarche.moninter.ui.product.shelves.view.resolveRedirectUri
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
@@ -47,6 +48,7 @@ import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.Category
 import com.intermarche.moninter.ui.shared.views.product.filter.RefineFABState
+import com.intermarche.moninter.ui.wine.WineProposalFatalException
 import com.jakewharton.rxrelay2.BehaviorRelay
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Completable
@@ -115,6 +117,9 @@ open class BaseViewModelProductList(
 
     private val _contributionTilesState = MutableStateFlow<List<ContributionTileUi>>(emptyList())
     val contributionTilesStateFlow: StateFlow<List<ContributionTileUi>> = _contributionTilesState
+
+    protected val wineProposalMutableState = MutableStateFlow<WineProposalUiData?>(null)
+    val wineProposalState: StateFlow<WineProposalUiData?> = wineProposalMutableState
 
     companion object {
         const val PROMOTIONS_ID = "1332"
@@ -465,6 +470,15 @@ open class BaseViewModelProductList(
 
     @WorkerThread
     fun saveOnlyItmProductOptin(optin: Boolean) = localPreferences.saveOnlyItmProductOptin(optin)
+
+    open fun updateWineProposalConfiguration(
+        idCategory: String,
+        idFamille: String
+    ) {
+        exceptionReporter.reportException(
+            WineProposalFatalException("WineProposal available only on Shelf")
+        )
+    }
 
     override fun onCleared() {
         super.onCleared()

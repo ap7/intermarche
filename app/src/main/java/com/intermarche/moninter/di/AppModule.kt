@@ -725,7 +725,8 @@ class AppModule(private val application: Application) {
         tagManager: TagManager,
         getShopUseCase: GetShopUseCase,
         consentManager: ConsentManager,
-        endCapUseCase: EndCapUseCase
+        endCapUseCase: EndCapUseCase,
+        winePartnerProvider: WinePartnerProvider
     ): ProductListViewModelFamilyFactory {
         return ProductListViewModelFamilyFactory(
             productSearchRepository = productSearchRepository,
@@ -742,7 +743,8 @@ class AppModule(private val application: Application) {
             quantityUpdateUseCase = quantityUpdateUseCase,
             getShopUseCase = getShopUseCase,
             consentManager = consentManager,
-            endCapUseCase = endCapUseCase
+            endCapUseCase = endCapUseCase,
+            winePartnerProvider = winePartnerProvider
         )
     }
 
@@ -1132,7 +1134,6 @@ class AppModule(private val application: Application) {
         tagContext: TagContext,
         storesManager: UserStoresManager,
         luckyCartUseCase: LuckyCartUseCase,
-        remoteParamsUseCase: RemoteParamsUseCase,
         localPreferences: LocalPreferences,
         tagManager: TagManager,
         quantityUpdateUseCase: QuantityUpdateUseCase,
@@ -1140,16 +1141,15 @@ class AppModule(private val application: Application) {
         consentManager: ConsentManager
     ): ProductListViewModelShopFactory {
         return ProductListViewModelShopFactory(
-            shopRepository,
-            shoppingCart,
-            locale,
-            resources,
-            exceptionReporter,
+            shopRepository = shopRepository,
+            shoppingCart = shoppingCart,
+            locale = locale,
+            resources = resources,
+            exceptionReporter = exceptionReporter,
             userSession = userSession,
             tagContext = tagContext,
             luckyCartUseCase = luckyCartUseCase,
             storesManager = storesManager,
-            remoteParamsUseCase = remoteParamsUseCase,
             localPreferences = localPreferences,
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,

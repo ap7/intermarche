@@ -369,37 +369,10 @@
 
     <string name="delivery_card_drive24_pricing_subtitle">Taxa do Drive 24</string>
     <string name="delivery_card_drive24_pricing">Taxa do Drive 24</string>
-
-    <plurals name="delivery_card_drive24_error_cumbersome_title">
-        <item quantity="one">T_1 produit non stockable en Drive 24/24</item>
-        <item quantity="other">T_%s produits non stockables en Drive 24/24</item>
-    </plurals>
-
-    <string name="delivery_card_drive24_error_cumbersomes_cta">T_Voir les produits concernés</string>
-    <plurals name="delivery_card_drive24_error_cumbersome_dialog_title">
-        <item quantity="one">T_1 produit non stockable en Drive 24/24</item>
-        <item quantity="other">T_%s produits non stockables en Drive 24/24</item>
-    </plurals>
-    <plurals name="delivery_card_drive24_error_cumbersome_dialog_message">
-        <item quantity="one">T_Pour commander ce produit, choisissez un autre mode de retrait ou de livraison.   Si vous souhaitez tout de même bénéficier du retrait en Drive 24/24, supprimez ce produit de votre panier.</item>
-        <item quantity="other">T_Pour commander ces produits, choisissez un autre mode de retrait ou de livraison.   Si vous souhaitez tout de même bénéficier du retrait en Drive 24/24, supprimez ces produits de votre panier.</item>
-    </plurals>
-    <plurals name="delivery_card_drive24_error_cumbersome_dialog_cta">
-        <item quantity="one">T_Supprimer ce produit</item>
-        <item quantity="other">T_Supprimer ces produits</item>
-    </plurals>
-
     <string name="timeslots_drive_label">%1s - %2s</string>
 
 
     <string name="timeslots_drive24_datetime_formatter">EEEE d MMMM HH\'h\'mm</string>
-
-
-    <plurals name="timeslots_remainings">
-        <item quantity="one">T_1 créneau</item>
-        <item quantity="other">T_%s créneaux</item>
-    </plurals>
-
     <string name="error_service_unavailable">@string/error_ws</string>
     <string name="error_unexpected">Lamentamos, mas não nos foi possível apresentar a informação.</string>
     <string name="error_operation_failed">Lamentamos, mas não nos foi possível efetuar a operação</string>
@@ -535,16 +508,6 @@
     <string name="loyalty_form_error_card_format">Introduza 19 algarismos</string>
     <string name="loyalty_form_link_cta">Associar o meu cartão</string>
     <string name="loyalty_form_error_dialog_verify_msg">A verificação do cartão falhou</string>
-    <string name="loyalty_error_dialog_verify_msg_unavailable">T_Cette opération est momentanément indisponible. Veuillez réessayer ultérieurement.</string>
-    <string name="loyalty_error_dialog_user_info_incorrect">T_Les informations de votre compte ne correspondent pas à celles de votre carte fidélité. Merci de les vérifier dans votre espace compte. En cas de difficultés, contactez le service client.</string>
-    <string name="loyalty_error_dialog_card_resiliated">T_Votre carte de fidélité est résiliée. Pour plus d’informations, contactez le service client.</string>
-    <string name="loyalty_error_dialog_card_expired">T_Votre carte a expiré. La carte doit être associée à un compte dans les deux mois suivant sa première utilisation.</string>
-    <string name="loyalty_error_dialog_card_already_associated">T_La carte est actuellement associée à un autre compte. Pour profiter de la fidélité Intermarché, créez ou associez une autre carte.</string>
-    <string name="loyalty_error_dialog_general_error">T_Un problème technique est survenu. Merci de réessayer plus tard depuis votre compte.</string>
-    <string name="loyalty_error_dialog_invalid_card">T_Le numéro de carte est invalide. Merci de réessayer plus tard depuis votre compte. En cas de difficultés, contactez le service client.</string>
-    <string name="loyalty_error_dialog_card_linking_title">T_Nous n’avons pas pu associer votre carte de fidélité à votre compte.</string>
-    <string name="loyalty_error_dialog_card_creation_title">T_Nous n’avons pas pu créer votre carte de fidélité.</string>
-    <string name="loyalty_error_dialog_contact_sav">T_Contacter le SAV</string>
     <string name="loyalty_form_error_dialog_unkown_msg">A criação do cartão falhou</string>
     <string name="loyalty_linking_error_dialog_unkown_msg">A associação do cartão falhou</string>
     <string name="loyalty_validate_error_already_linked">Este cartão já se encontra associado a uma conta. Introduza outro número de cartão ou aceda diretamente à sua conta. Se perdeu a sua palavra-passe, termine a sessão e, em seguida, clique em “Esqueci-me da palavra-passe</string>
@@ -1632,15 +1595,6 @@
     <string name="account_dashboard_entry_sav_title">Ajuda e contacto</string>
     <string name="account_dashboard_entry_legal_notice">Aviso legal</string>
 
-    <plurals name="games_instant_card_title">
-        <item quantity="one">T_chance de gagner</item>
-        <item quantity="other">T_chances de gagner</item>
-    </plurals>
-    <string name="games_instant_card_desc">T_jusqu\'au %s</string>
-    <string name="games_instant_card_empty_desc">T_Pour d’autres chances de gagner, faites vos courses en ligne ou en magasin.</string>
-    <string name="games_instant_card_empty_cta">T_Faire mes courses</string>
-    <string name="games_instant_reward_no_card_cta_wording">T_Valider</string>
-
     <string name="account_tickets_return">Talão de devolução</string>
     <string name="account_tickets_return_detail">A minha nota de crédito no valor de %s</string>
     <string name="account_tickets_return_paid_detail">O seu reembolso de %s</string>
@@ -1648,12 +1602,8 @@
     <string name="account_tickets_at">%1$s a %2$s</string>
     <string name="account_tickets_no_tickets">Não tem talões de compra.</string>
     <string name="account_tickets_no_tickets_desc"><![CDATA[Para aceder a todos os talões de compra na sua conta, não se esqueça de <b>apresentar sempre o seu cartão de fidelidade</b> quando passa na caixa.<br /><br /><br />%s]]></string>
-    <string name="account_tickets_no_tickets_desc_card"><![CDATA[<b>T_Votre numéro de carte fidélité associée : %s</b>]]></string>
     <string name="account_tickets_no_tickets_no_card">Não encontra os seus talões de compra?</string>
     <string name="account_tickets_no_tickets_no_card_desc"><![CDATA[Comece por <b>associar o seu cartão de fidelidade</b> à sua conta Intermarché. E não se esqueça de o apresentar quando passa na caixa.]]></string>
-    <string name="account_tickets_error_no_retry">T_Impossible d’afficher\nvos tickets de caisse</string>
-    <string name="account_tickets_error_no_retry_desc">T_Merci de contacter le service client\npour trouver une solution.</string>
-    <string name="account_tickets_error_no_retry_action">T_Nous contacter</string>
 
     <string name="account_ticket_download_title">O meu talão de</string>
     <string name="account_ticket_download_receipt">Descarregar o meu talão de compra</string>
@@ -2072,23 +2022,11 @@
     <string name="email_activation_header_account_already_activated">A sua conta já está ativada</string>
     <string name="email_activation_body_already_activated">Usufrua da sua nova aplicação Intermarché, iniciando sessão com as informações de acesso que acabou de criar.</string>
     <string name="email_activation_body_sucess">A sua conta foi ativada com sucesso.\n\nUsufrua da sua aplicação Intermarché, iniciando sessão com as informações de acesso que acabou de criar.</string>
-    <string name="confirmation_screen_begin_shopping">T_Faire mes courses</string>
-    <string name="confirmation_screen_without_activation_title_with_error">T_Votre compte a bien été créé.</string>
-    <string name="confirmation_screen_without_activation_title">T_Félicitations, votre compte a bien été créé !</string>
-    <string name="confirmation_screen_creation_success_with_FAQ">T_Voici l’e-mail associé à votre compte :\n%s\nEn cas d’erreur de saisie, consultez la FAQ.</string>
     <string name="email_error_rety">Tentar novamente</string>
     <string name="dissmis">Mais tarde</string>
     <string name="rayons_items_delet">Os produtos indisponíveis foram eliminados</string>
     <string name="confirmation_screen_card_linking_error_title">@string/loyalty_error_dialog_card_linking_title</string>
     <string name="confirmation_screen_card_creation_error_title">@string/loyalty_error_dialog_card_creation_title</string>
-    <string name="confirmation_screen_card_resiliated_description">T_Votre carte de fidélité est résiliée. Pour plus d’informations, contactez le service client.</string>
-    <string name="confirmation_screen_invalid_user_info_description">T_Les informations de votre compte ne correspondent pas à celles de votre carte fidélité. Merci de les vérifier dans votre espace compte. En cas de difficultés, contactez le service client.</string>
-    <string name="confirmation_screen_invalid_card_number_description">T_Le numéro de carte est invalide. Merci de réessayer plus tard depuis votre compte. En cas de difficultés, contactez le service client.</string>
-    <string name="confirmation_screen_card_outdated_description">T_Votre carte a expiré. La carte doit être associée à un compte dans les deux mois suivant sa première utilisation.</string>
-    <string name="confirmation_screen_card_unknown_error_description">T_Un problème technique est survenu. Merci de réessayer plus tard depuis votre compte.</string>
-    <string name="confirmation_screen_card_already_used_description">T_La carte est actuellement associée à un autre compte. Pour profiter de la fidélité Intermarché, créez ou associez une autre carte.</string>
-    <string name="confirmation_screen_invalid_card_status_description">T_Un problème technique est survenu. Merci de réessayer plus tard depuis votre compte.</string>
-    <string name="confirmation_screen_sav_link">T_contactez le service client.</string>
 
     <!-- checkout conflict -->
 
@@ -2958,18 +2896,9 @@
     <string name="payment_error_invalid_payment_card_message">@string/payment_error_payment_refused_check_card_message</string>
 
     <string name="store_locator_result_error_description">@string/error_tech_message</string>
-    <string name="description_label">T_Label certifiant qu\'un produit est issu de l\'agriculture biologique telle que pratiquée sur le territoire européen. Ce nouveau label a été sélectionné par les européens à l\'issue d\'un vote public. Il s\'applique à tous les produits biologiques de l\'Union Européenne depuis juillet 2010.</string>
     <string name="order_mkp_contact_seller_mail_length">%1d/%2d</string>
 
-
-    <!-- reCaptcha -->
-    <string name="captcha_error_message">T_reCAPTCHA a détecté une activité suspecte sur notre application.</string>
-
     <!--home promotion products bloc -->
-    <string name="home_high_light_message_connected_user">T_%s promotions</string>
-    <string name="home_secondary_message_connected_user">T_sur vos produits déja achetés</string>
-    <string name="home_high_light_message_disconnected_user">T_Toutes nos promotions</string>
-    <string name="home_bottom_sheet_title_button">T_Tous mes produits habituels</string>
     <string name="home_high_light_message_connected_user_fid">T_Solde de fidélité</string>
     <string name="home_secondary_message_connected_user_fid">T_Mis à jour le %s</string>
 
@@ -3104,17 +3033,6 @@
     <string name="delivery_card_shipping_error_rectification_message">Verifique se a sua morada está correta.</string>
     <string name="delivery_card_shipping_error_rectification_cta">Verificar a minha morada</string>
     <string name="delivery_card_drive24_error_minimum_amount_message">Faltam </string>
-    <string name="home_store_free_delivery_first_order">T_<![CDATA[<font color="#26845F"><b>Livraison offerte</b></font> sur votre 1re commande, hors produits partenaires]]></string>
-    <string name="home_store_free_delivery_first_order_cart_threshold">T_<![CDATA[<font color="#26845F"><b>Livraison offerte</b></font> sur votre 1re commande dès %s d’achats, hors produits partenaires]]></string>
-    <string name="home_store_free_delivery_cart_threshold">T_<![CDATA[<font color="#26845F"><b>Livraison offerte</b></font> dès %s d’achats, hors produits partenaires]]></string>
-    <string name="home_store_free_delivery_extra_costs_cart_threshold">T_<![CDATA[<font color="#26845F"><b>Livraison offerte</b></font> dès %s d’achats, hors produits partenaires, hors surcoûts éventuels]]></string>
-    <string name="home_store_free_delivery_depend_timeslot_cart_threshold">T_<![CDATA[<font color="#26845F"><b>Livraison offerte</b></font> dès %s d’achats, hors produits partenaires et selon les créneaux disponibles]]></string>
-    <string name="home_store_free_delivery_extra_costs_depend_timeslot_cart_threshold">T_<![CDATA[<font color="#26845F"><b>Livraison offerte</b></font> dès %s d’achats, hors produits partenaires, hors surcoûts éventuels et selon les créneaux disponibles]]></string>
-    <string name="home_store_free_delivery">T_<![CDATA[<font color="#26845F"><b>Livraison offerte</b></font> hors produits partenaires]]></string>
-    <string name="home_store_free_delivery_extra_costs">T_<![CDATA[<font color="#26845F"><b>Livraison offerte</b></font> hors produits partenaires, hors surcoûts éventuels]]></string>
-    <string name="home_store_free_delivery_depend_timeslot">T_<![CDATA[<font color="#26845F"><b>Livraison offerte</b></font> hors produits partenaires, selon les créneaux disponibles]]></string>
-    <string name="home_store_free_delivery_extra_costs_depend_timeslot">T_<![CDATA[<font color="#26845F"><b>Livraison offerte</b></font> hors produits partenaires, hors surcoûts éventuels et selon les créneaux disponibles]]></string>
-
     <string name="home_next_timeslot_date_format">EEEE, dd\/MM \'às\' HH:mm</string>
     <string name="loyalty_validate_error_already_linked_title">Informações</string>
     <string name="loyalty_setup_linking_cta_primary">Associar o meu cartão de fidelidade</string>
@@ -3249,13 +3167,13 @@
     <string name="exceptional_closure_days_sheet_title">T_Fermetures exceptionnelles :</string>
 
     <plurals name="benefit_bundle_discount_amount">
-      <item quantity="one">T_encore %s article pour bénéficier de l’offre</item>
-      <item quantity="other">T_encore %s articles pour bénéficier de l’offre</item>
+        <item quantity="one">T_encore %s article pour bénéficier de l’offre</item>
+        <item quantity="other">T_encore %s articles pour bénéficier de l’offre</item>
     </plurals>
 
     <plurals name="benefit_bundle_discount_amount_more">
-      <item quantity="one">T_encore %s article pour bénéficier d’une remise complémentaire</item>
-      <item quantity="other">T_encore %s articles pour bénéficier d’une remise complémentaire</item>
+        <item quantity="one">T_encore %s article pour bénéficier d’une remise complémentaire</item>
+        <item quantity="other">T_encore %s articles pour bénéficier d’une remise complémentaire</item>
     </plurals>
 
     <string name="benefit_bundle_discount_amount_applied">T_vous bénéficiez de %s de remise</string>
@@ -3270,7 +3188,6 @@
     <string name="home_no_loyalty_desc_regular_new_bloc">T_Créez ou associez votre carte</string>
     <string name="home_games_bloc_item_title">T_Mes jeux</string>
     <string name="home_receipt_bloc_item_title">T_Mes achats</string>
-    <string name="home_high_light_message_connected_user_whithout_product_number">T_Les promotions</string>
     <string name="store_detail_msg_store_title">T_L\'actu de votre Intermarché</string>
     <string name="shelf_wine_proposal_title">T_Besoin d’un coup de main ?</string>
     <string name="shelf_wine_proposal_beer_cta">T_Trouver une bière</string>
@@ -3278,5 +3195,86 @@
     <string name="shelf_wine_proposal_spirit_cta">T_Choisir un spiritueux</string>
     <string name="wine_proposal_screen_title">T_Votre caviste virtuel</string>
 
+    <string name="home_store_free_delivery_first_order"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> na 1.ª encomenda, exceto produtos parceiros]]></string>
+    <string name="home_store_free_delivery_first_order_cart_threshold"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> na 1.ª encomenda a partir de %s em compras, exceto produtos parceiros]]></string>
+    <string name="home_store_free_delivery_cart_threshold"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> a partir de %s em compras, exceto produtos parceiros]]></string>
+    <string name="home_store_free_delivery_extra_costs_cart_threshold"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> a partir de %s em compras, exceto produtos parceiros e eventuais custos adicionais]]></string>
+    <string name="home_store_free_delivery_depend_timeslot_cart_threshold"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> a partir de %s em compras, exceto produtos parceiros e em função dos horários disponíveis]]></string>
+    <string name="home_store_free_delivery_extra_costs_depend_timeslot_cart_threshold"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> a partir de %s em compras, exceto produtos parceiros e eventuais custos adicionais, e em função dos horários disponíveis]]></string>
+    <string name="home_store_free_delivery"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> exceto produtos parceiros]]></string>
+    <string name="home_store_free_delivery_extra_costs"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> exceto produtos parceiros e eventuais custos adicionais]]></string>
+    <string name="home_store_free_delivery_depend_timeslot"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> exceto produtos parceiros, em função dos horários disponíveis]]></string>
+    <string name="home_store_free_delivery_extra_costs_depend_timeslot"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> exceto produtos parceiros e eventuais custos adicionais, e em função dos horários disponíveis]]></string>
+
+    <string name="captcha_error_message">O reCAPTCHA detetou uma atividade suspeita na nossa aplicação.</string>
+
+    <!--home promotion products bloc -->
+    <string name="home_high_light_message_connected_user">%s promoções</string>
+    <string name="home_high_light_message_connected_user_whithout_product_number">As suas promoções</string>
+    <string name="home_secondary_message_connected_user">em produtos que já comprou</string>
+    <string name="home_high_light_message_disconnected_user">Descobrir as nossas\npromoções</string>
+    <string name="home_secondary_message_disconnected_user">numa grande seleção de produtos</string>
+    <string name="home_bottom_sheet_title_button">Todos os meus produtos habituais</string>
+
+    <string name="description_label">Rótulo que certifica que se trata de um produto da agricultura biológica, tal como praticada em território europeu. Este novo rótulo foi selecionado pelos europeus em resultado de uma votação pública. É aplicável a todos os produtos biológicos da União Europeia desde julho de 2010.</string>
+
+    <string name="confirmation_screen_card_resiliated_description">O seu cartão de fidelidade foi cancelado. Para mais informações, contacte o serviço de apoio ao cliente.</string>
+    <string name="confirmation_screen_invalid_user_info_description">As informações da sua conta não correspondem às do seu cartão de fidelidade. Por favor, verifique-as na sua área pessoal. Em caso de dificuldade, contacte o serviço de apoio ao cliente.</string>
+    <string name="confirmation_screen_invalid_card_number_description">O número do cartão é inválido. Tente novamente mais tarde a partir da sua conta. Em caso de dificuldade, contacte o serviço de apoio ao cliente.</string>
+    <string name="confirmation_screen_card_outdated_description">O seu cartão expirou. O cartão deve ser associado a uma conta no prazo de dois meses após a primeira utilização.</string>
+    <string name="confirmation_screen_card_unknown_error_description">Ocorreu um problema técnico. Tente novamente mais tarde a partir da sua conta.</string>
+    <string name="confirmation_screen_card_already_used_description">O cartão está associado a outra conta. Para usufruir do programa de fidelidade Intermarché, crie ou associe outro cartão.</string>
+    <string name="confirmation_screen_invalid_card_status_description">Ocorreu um problema técnico. Tente novamente mais tarde a partir da sua conta.</string>
+    <string name="confirmation_screen_sav_link">contacte o serviço de apoio ao cliente.</string>
+
+    <string name="confirmation_screen_begin_shopping">Fazer compras</string>
+    <string name="confirmation_screen_without_activation_title_with_error">A sua conta foi criada com sucesso.</string>
+    <string name="confirmation_screen_without_activation_title">Parabéns, a sua conta foi criada com sucesso!</string>
+    <string name="confirmation_screen_creation_success_with_FAQ">Este é o endereço de e-mail associado à sua conta:\n%s\nCaso haja algum erro, consulte as FAQ.</string>
+    <string name="account_tickets_error_no_retry">É impossível apresentar\nos seus talões de compra</string>
+    <string name="account_tickets_error_no_retry_desc">Contacte o serviço de apoio ao cliente\npara encontrar uma solução.</string>
+    <string name="account_tickets_error_no_retry_action">Contacte-nos</string>
+    <string name="account_tickets_no_tickets_desc_card"><![CDATA[<b>O número do cartão de fidelidade associado: %s</b>]]></string>
+    <plurals name="games_instant_card_title">
+        <item quantity="one">hipótese de ganhar</item>
+        <item quantity="other">hipóteses de ganhar</item>
+    </plurals>
+    <string name="games_instant_card_desc">até %s</string>
+    <string name="games_instant_card_empty_desc">Para obter mais hipóteses de ganhar, faça as suas compras online ou na loja.</string>
+    <string name="games_instant_card_empty_cta">Fazer compras</string>
+    <string name="games_instant_reward_no_card_cta_wording">Validar</string>
+    <string name="loyalty_error_dialog_verify_msg_unavailable">Esta operação está momentaneamente indisponível. Tente novamente mais tarde.</string>
+    <string name="loyalty_error_dialog_user_info_incorrect">As informações da sua conta não correspondem às do seu cartão de fidelidade. Por favor, verifique-as na sua área pessoal. Em caso de dificuldade, contacte o serviço de apoio ao cliente.</string>
+    <string name="loyalty_error_dialog_card_resiliated">O seu cartão de fidelidade foi cancelado. Para mais informações, contacte o serviço de apoio ao cliente.</string>
+    <string name="loyalty_error_dialog_card_expired">O seu cartão expirou. O cartão deve ser associado a uma conta no prazo de dois meses após a primeira utilização.</string>
+    <string name="loyalty_error_dialog_card_already_associated">O cartão está associado a outra conta. Para usufruir do programa de fidelidade Intermarché, crie ou associe outro cartão.</string>
+    <string name="loyalty_error_dialog_general_error">Ocorreu um problema técnico. Tente novamente mais tarde a partir da sua conta.</string>
+    <string name="loyalty_error_dialog_invalid_card">O número do cartão é inválido. Tente novamente mais tarde a partir da sua conta. Em caso de dificuldade, contacte o serviço de apoio ao cliente.</string>
+    <string name="loyalty_error_dialog_card_linking_title">Não foi possível associar o seu cartão de fidelidade à conta.</string>
+    <string name="loyalty_error_dialog_card_creation_title">Não foi possível criar o seu cartão de fidelidade.</string>
+    <string name="loyalty_error_dialog_contact_sav">Contactar o serviço pós-venda</string>
+    <plurals name="timeslots_remainings">
+        <item quantity="one">1 horário</item>
+        <item quantity="other">%s horários</item>
+    </plurals>
+
+    <plurals name="delivery_card_drive24_error_cumbersome_title">
+        <item quantity="one">1 produto não pode ser guardado no Drive 24/24</item>
+        <item quantity="other">%s produtos não podem ser guardados no Drive 24/24</item>
+    </plurals>
+
+    <string name="delivery_card_drive24_error_cumbersomes_cta">Ver os produtos em questão</string>
+    <plurals name="delivery_card_drive24_error_cumbersome_dialog_title">
+        <item quantity="one">1 produto não pode ser guardado no Drive 24/24</item>
+        <item quantity="other">%s produtos não podem ser guardados no Drive 24/24</item>
+    </plurals>
+    <plurals name="delivery_card_drive24_error_cumbersome_dialog_message">
+        <item quantity="one">Para encomendar este produto, escolha outra modalidade de recolha ou entrega.   Ainda assim, se pretende usufruir da recolha no Drive 24/24, elimine este produto do seu carrinho.</item>
+        <item quantity="other">Para encomendar estes produtos, escolha outra modalidade de recolha ou entrega.   Ainda assim, se pretende usufruir da recolha no Drive 24/24, elimine estes produtos do seu carrinho.</item>
+    </plurals>
+    <plurals name="delivery_card_drive24_error_cumbersome_dialog_cta">
+        <item quantity="one">Eliminar este produto</item>
+        <item quantity="other">Eliminar estes produtos</item>
+    </plurals>
 </resources>
 

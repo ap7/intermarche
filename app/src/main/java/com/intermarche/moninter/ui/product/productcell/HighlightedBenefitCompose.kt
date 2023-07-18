@@ -17,7 +17,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.system.AndroidResources
-import com.intermarche.moninter.ui.designsystem.ItmLocalColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.shared.views.product.mapHighlightBenefit
 import kotlinx.coroutines.Dispatchers
@@ -51,7 +50,7 @@ fun FlashSaleBloc(highlightBenefit: HighlightBenefit?, benefit: Benefit?) {
 @Composable
 fun ProductCellHighlightedBloc(
     label: String,
-    backgroundColor: Color = ItmLocalColors.currentlyBenefitColor,
+    backgroundColor: Color = ItmColors.warningColor,
     textColor: Color = ItmColors.white
 ) {
     Text(

@@ -38,7 +38,6 @@ import com.intermarche.moninter.domain.product.ImmediateReduction
 import com.intermarche.moninter.domain.product.LoyaltyCardBenefit
 import com.intermarche.moninter.domain.product.freeUnits
 import com.intermarche.moninter.domain.product.paidUnits
-import com.intermarche.moninter.ui.designsystem.ItmLocalColors
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.intermarcheFont
 import com.intermarche.moninter.ui.designsystem.utils.fixedTextUnit
@@ -116,7 +115,7 @@ private fun BenefitGoodDeals(
             modifier = modifier,
             textRight = "",
             textLeft = stringResource(R.string.benefit_currently_text_right_no_html),
-            backgroundColor = ItmLocalColors.currentlyBenefitColor,
+            backgroundColor = ItmColors.currentlyBenefitColor,
             textColor = ItmColors.white,
             style = COMPACT
         )

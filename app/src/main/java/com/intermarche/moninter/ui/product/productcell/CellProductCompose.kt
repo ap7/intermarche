@@ -47,7 +47,6 @@ import com.intermarche.moninter.domain.product.details.isAvoidableScore
 import com.intermarche.moninter.ui.ImageLoadingOptions
 import com.intermarche.moninter.ui.ImageLoadingPlaceholders
 import com.intermarche.moninter.ui.LoadImage
-import com.intermarche.moninter.ui.designsystem.ItmLocalColors
 import com.intermarche.moninter.ui.designsystem.atoms.ItmBadge
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.atoms.TagDisabled
@@ -159,7 +158,7 @@ internal fun CellProduct(
                     if (banner != null) {
                         ProductCellHighlightedBloc(
                             label = banner.title,
-                            backgroundColor = banner.backgroundColor.toComposeColor(ItmLocalColors.currentlyBenefitColor),
+                            backgroundColor = banner.backgroundColor.toComposeColor(ItmColors.warningColor),
                             textColor = banner.textColor.toComposeColor(ItmColors.white)
                         )
                     } else {

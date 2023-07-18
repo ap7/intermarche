@@ -21,7 +21,7 @@ import timber.log.Timber
 class AuthStateManager(
     private val securedSharedPref: SecuredSharedPref,
     private val exceptionReporter: ExceptionReporter,
-    private val urlEnvConfig: UrlEnvConfig,
+    private val urlEnvConfig: UrlEnvConfig
 ) : AuthStateRepository {
 
     companion object {
@@ -74,9 +74,16 @@ class AuthStateManager(
     }
 
     override fun getEndSessionUrl(): String {
-        val baseUrl = if (FeatureFlippingConfig.isRealmCustomersEnabled())
-            urlEnvConfig.itmConnectWithSocialLoginBaseUrl else urlEnvConfig.itmConnectBaseUrl
-        return baseUrl + END_SESSION_ENDPOINT
+        val baseUrl = if (FeatureFlippingConfig.isRealmCustomersEnabled()) {
+            urlEnvConfig.itmConnectWithSocialLoginBaseUrl
+        } else {
+            urlEnvConfig.itmConnectBaseUrl
+        }
+        val idToken = currentState.idToken.takeUnless { it.isNullOrBlank() }
+        val rootUrl = baseUrl + END_SESSION_ENDPOINT
+        return idToken?.let {
+            "$rootUrl?id_token_hint=$it"
+        } ?: rootUrl
     }
 
     fun updateAfterAuthorization(

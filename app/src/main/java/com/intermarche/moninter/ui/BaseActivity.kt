@@ -307,6 +307,7 @@ abstract class BaseActivity(
     override fun onCreate(savedInstanceState: Bundle?) {
         injector.appComponent().inject(this)
         super.onCreate(savedInstanceState)
+        signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
         lifecycleScope.launch {
             repeatOnLifecycle(RESUMED) {
                 incidentsUseCase.globalIncident.collectLatest { globalIncident ->
@@ -355,6 +356,17 @@ abstract class BaseActivity(
         if (layoutId > 0) setContentView(layoutId)
         manageOnAddToCartAdditionalEvents()
         observeConsent()
+        observeSessionEndAction()
+    }
+
+    open fun observeSessionEndAction() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(STARTED) {
+                signOutViewModel.forceSessionEnd.collectLatest {
+                    logoutSessionEnded()
+                }
+            }
+        }
     }
 
     open fun observeConsent() {
@@ -575,12 +587,6 @@ abstract class BaseActivity(
 
     override fun onStart() {
         super.onStart()
-        if (!::signOutViewModel.isInitialized) {
-            signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
-            signOutViewModel.actionShowLogoutTab.observe(this) {
-                logoutSessionEnded(false)
-            }
-        }
         LocalBroadcastManager.getInstance(this)
             .registerReceiver(usabillaReceiverClosePassive, closerFilter)
         LocalBroadcastManager.getInstance(this)
@@ -1027,15 +1033,19 @@ abstract class BaseActivity(
         }
     }
 
-    fun showCustomTabSignOut() {
+    fun showCustomTabSignOut(endSessionUrl: String) {
         CustomTabsLogoutHelper(
-            this,
-            signOutViewModel.endSessionUrl,
-            {
+            activity = this,
+            onFinishCallback = {
                 onSignOut()
             },
-            BrowserSelector.select(this, signOutViewModel.authConfig.browserMatcher)?.packageName,
-            true
+            browserPackageName = BrowserSelector.select(
+                this,
+                signOutViewModel.authConfig.browserMatcher
+            )?.packageName,
+            onCustomTabReady = {
+                it.startCustomTabsForLogout(this, endSessionUrl = endSessionUrl)
+            }
         )
     }
 

@@ -11,6 +11,7 @@ import com.intermarche.moninter.statup.SmartConsoRefreshStrategyInitializer
 import com.intermarche.moninter.statup.TagManagerInitializer
 import com.intermarche.moninter.statup.UniqueIdGeneratorInitializer
 import com.intermarche.moninter.system.LinkDispatcherActivity
+import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.BuildTypeActivity
 import com.intermarche.moninter.ui.CriticalIncidentActivity
@@ -198,6 +199,7 @@ interface AppComponent {
 
     fun inject(activity: BuildTypeActivity)
     fun inject(activity: BaseAppLauncherActivity)
+    fun inject(activity: BaseActivity)
     fun inject(activity: ItmWebViewActivity)
     fun inject(activity: StoreDetailActivityLegacy)
     fun inject(activity: StoreDetailActivity)

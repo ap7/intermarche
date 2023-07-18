@@ -43,12 +43,14 @@ class SignOutActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
         signOutViewModel = getViewModel { signOutViewModelFactory.supply() }
-        signOutViewModel.actionShowLogoutTab.observe(this, ::showCustomTabSignOut)
-
         isResetData = intent.getBooleanExtra(RESET_DATA_KEY, false)
         showPopupOnLogout = intent.getBooleanExtra(POPUP_ON_LOGOUT_KEY, false)
+        showCustomTabSignOut(signOutViewModel.getSignOutUrl())
+        signOutViewModel.doSignOut(false)
+    }
 
-        signOutViewModel.doSignOut()
+    override fun observeSessionEndAction() {
+        // Nothing to do here
     }
 
     override fun onSignOut() {

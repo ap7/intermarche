@@ -30,6 +30,7 @@ class ManageAuthUseCase(
         const val CONNECT_WITH_GOOGLE_PARAM = "google"
         const val CONNECT_WITH_APPLE_PARAM = "apple"
         const val CONNECT_WITH_PROVIDER_PARAM_KEY = "kc_idp_hint"
+        const val ITM_CONNECT_SCOPE = "openid"
     }
 
     fun updateServiceConfiguration(): AuthorizationServiceConfiguration {

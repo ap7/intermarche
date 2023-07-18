@@ -4,15 +4,24 @@ import android.annotation.SuppressLint
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.dynatrace.android.agent.Dynatrace
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.account.SignOutInfos
 import com.intermarche.moninter.domain.account.SignOutUseCase
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
-import com.intermarche.moninter.ext.rx.ItmSchedulers
-import com.intermarche.moninter.system.event.EmptyLiveEvent
 import io.reactivex.disposables.CompositeDisposable
-import io.reactivex.rxkotlin.plusAssign
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.rx2.asFlow
+import kotlinx.coroutines.rx2.await
 import net.openid.appauth.AppAuthConfiguration
 import timber.log.Timber
 
@@ -21,49 +30,57 @@ open class SignOutViewModel(
     val authConfig: AppAuthConfiguration,
     private val luckyCartUseCase: LuckyCartUseCase,
     private val tagManager: TagManager,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel(), DefaultLifecycleObserver {
     protected val compositeDisposable = CompositeDisposable()
 
-    val endSessionUrl get() = signOutUseCase.getEndSessionUrl()
+    private val _actionShowLogoutTab: MutableSharedFlow<String> =
+        MutableSharedFlow(
+            extraBufferCapacity = 1,
+            onBufferOverflow = BufferOverflow.DROP_OLDEST,
+            replay = 0
+        )
+    val actionShowLogoutTab: SharedFlow<String> = _actionShowLogoutTab
 
-    val actionShowLogoutTab = EmptyLiveEvent()
+    private val _forceSessionEnd: MutableSharedFlow<Unit> = MutableSharedFlow(
+        extraBufferCapacity = 1,
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
+        replay = 0
+    )
+    val forceSessionEnd: SharedFlow<Unit> = _forceSessionEnd
 
-    override fun onResume(owner: LifecycleOwner) {
-        super.onResume(owner)
-        setNeedReloggingObservable()
+    override fun onCreate(owner: LifecycleOwner) {
+        super.onCreate(owner)
+        viewModelScope.launch(backgroundDispatcher) {
+            signOutUseCase.shouldSignOut()
+                .asFlow().map {
+                    true
+                }.catch {
+                    emit(false)
+                }.collectLatest {
+                    if (it) {
+                        _forceSessionEnd.emit(Unit)
+                    }
+                }
+        }
     }
 
-    fun setNeedReloggingObservable() {
-        compositeDisposable += signOutUseCase.shouldSignOut()
-            .subscribe({
-                doSignOut()
-            }, {
-                Timber.e(it)
-            })
-    }
+    fun getSignOutUrl() = signOutUseCase.getEndSessionUrl()
 
     @SuppressLint("CheckResult")
-    fun doSignOut() {
-        compositeDisposable += signOutUseCase.doSignOut()
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe({
-                signOutTagsAndAds(it)
-                actionShowLogoutTab.pushEvent()
-            }, { error ->
-                signOutTagsAndAds(SignOutInfos())
-                actionShowLogoutTab.pushEvent()
-                Timber.w(error)
-            })
-    }
-
-    override fun onPause(owner: LifecycleOwner) {
-        super.onPause(owner)
-        clearNeedReloggingObservable()
-    }
-
-    fun clearNeedReloggingObservable() {
-        compositeDisposable.clear()
+    fun doSignOut(notifyObserver: Boolean = true) {
+        viewModelScope.launch {
+            // order is important getUrl after doSignOut(to send token id before he's erased by doSignOut)
+            val signOutUrl = getSignOutUrl()
+            val signOutInfos = signOutUseCase.doSignOut().onErrorReturn {
+                Timber.w(it)
+                SignOutInfos()
+            }.await()
+            if (notifyObserver) {
+                _actionShowLogoutTab.emit(signOutUrl)
+            }
+            signOutTagsAndAds(signOutInfos)
+        }
     }
 
     // Private
@@ -80,7 +97,7 @@ class SignOutViewModelFactory(
     private val signOutUseCase: SignOutUseCase,
     private val authConfig: AppAuthConfiguration,
     private val luckyCartUseCase: LuckyCartUseCase,
-    private val tagManager: TagManager,
+    private val tagManager: TagManager
 ) {
     fun supply(): SignOutViewModel = SignOutViewModel(
         signOutUseCase = signOutUseCase,

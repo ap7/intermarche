@@ -16,6 +16,7 @@ import androidx.browser.customtabs.CustomTabsCallback
 import androidx.browser.customtabs.CustomTabsClient
 import androidx.browser.customtabs.CustomTabsIntent
 import androidx.browser.customtabs.CustomTabsServiceConnection
+import androidx.browser.customtabs.CustomTabsSession
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.FragmentActivity
 import androidx.fragment.app.activityViewModels
@@ -54,6 +55,7 @@ import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import net.openid.appauth.AppAuthConfiguration
 import net.openid.appauth.browser.BrowserSelector
@@ -95,6 +97,7 @@ class AccountConnectedFragment : BaseFragment() {
                     )
                 )
             }
+
             AccountDashboardActions.GoToLoyalty -> {
                 tagInteractionOnAccountDashboard(InteractionTags.ADVANTAGES)
                 goTo(
@@ -103,6 +106,7 @@ class AccountConnectedFragment : BaseFragment() {
                     )
                 )
             }
+
             AccountDashboardActions.GoToConso -> {
                 tagInteractionOnAccountDashboard(InteractionTags.CONSOMIEUX)
                 goTo(
@@ -111,6 +115,7 @@ class AccountConnectedFragment : BaseFragment() {
                     )
                 )
             }
+
             AccountDashboardActions.GoToAccountInformation -> {
                 tagInteractionOnAccountDashboard(InteractionTags.INFORMATIONS)
                 goTo(
@@ -119,6 +124,7 @@ class AccountConnectedFragment : BaseFragment() {
                     )
                 )
             }
+
             AccountDashboardActions.GoToSAV -> {
                 tagInteractionOnAccountDashboard(InteractionTags.SAV)
                 goTo(
@@ -127,6 +133,7 @@ class AccountConnectedFragment : BaseFragment() {
                     )
                 )
             }
+
             AccountDashboardActions.GoToLegalNotice -> {
                 tagInteractionOnAccountDashboard(InteractionTags.LEGAL_NOTICE)
                 goTo(
@@ -135,11 +142,13 @@ class AccountConnectedFragment : BaseFragment() {
                     )
                 )
             }
+
             AccountDashboardActions.GoToCard -> goTo(
                 FullScreenLoyaltyCardActivity.createIntent(
                     requireActivity()
                 )
             )
+
             AccountDashboardActions.GoToCreateCard -> {
                 tagManager.tagEvent(
                     getString(R.string.interaction_loyalty_new_card),
@@ -148,6 +157,7 @@ class AccountConnectedFragment : BaseFragment() {
                 )
                 goTo(LoyaltyTosActivity.createIntent(requireActivity()))
             }
+
             AccountDashboardActions.GoToLinkCard -> {
                 tagManager.tagEvent(
                     getString(R.string.interaction_loyalty_keep_card),
@@ -156,6 +166,7 @@ class AccountConnectedFragment : BaseFragment() {
                 )
                 goTo(LoyaltyLinkingActivity.createIntent(requireActivity()))
             }
+
             AccountDashboardActions.GoToGames -> {
                 goTo(GamesHubActivity.createIntent(requireActivity()))
             }
@@ -186,15 +197,34 @@ class AccountConnectedFragment : BaseFragment() {
         }
     }
 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        customTabsLogoutHelper = CustomTabsLogoutHelper(
+            activity = requireActivity(),
+            onFinishCallback = {
+                activity?.let {
+                    startActivity(AccountActivity.createIntent(it))
+                }
+            },
+            browserPackageName = BrowserSelector.select(
+                requireContext(),
+                authConfig.browserMatcher
+            )?.packageName,
+            onCustomTabReady = {
+                lifecycleScope.launch {
+                    repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                        activityViewModel.actionShowLogoutTab.collectLatest {
+                            customTabsLogoutHelper.startCustomTabsForLogout(requireContext(), it)
+                        }
+                    }
+                }
+            }
+        )
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setHasOptionsMenu(true)
-        if (isAdded) {
-            initCustomTabsForLogout()
-        }
-        activityViewModel.actionShowLogoutTab.observe(viewLifecycleOwner) {
-            context?.let { customTabsLogoutHelper.startCustomTabsForLogout(it) }
-        }
         viewModel.hasLoyaltyCard.observe(viewLifecycleOwner) {
             activity?.invalidateOptionsMenu()
         }
@@ -259,12 +289,14 @@ class AccountConnectedFragment : BaseFragment() {
                 )
                 showSignOutDialog()
             }
+
             AccountActivity.MoreMenuItems.DELETE_ACCOUNT.itemId -> context?.let {
                 tagManager.tagAccountMoreMenuInteraction(
                     AccountActivity.MoreMenuItems.DELETE_ACCOUNT.interactionLabel
                 )
                 goTo(AccountDeletionActivity.createIntent(it))
             }
+
             AccountActivity.MoreMenuItems.DISSOCIATE_CARD.itemId -> {
                 tagManager.tagAccountMoreMenuInteraction(
                     AccountActivity.MoreMenuItems.DISSOCIATE_CARD.interactionLabel
@@ -281,18 +313,6 @@ class AccountConnectedFragment : BaseFragment() {
         alertDialog?.dismiss()
         disposable.clear()
         super.onPause()
-    }
-
-    private fun initCustomTabsForLogout() {
-        val activity = requireActivity()
-        customTabsLogoutHelper = CustomTabsLogoutHelper(
-            activity,
-            activityViewModel.endSessionUrl,
-            {
-                startActivity(AccountActivity.createIntent(activity))
-            },
-            BrowserSelector.select(requireContext(), authConfig.browserMatcher)?.packageName
-        )
     }
 
     private fun showSignOutDialog() {
@@ -334,22 +354,23 @@ class AccountConnectedFragment : BaseFragment() {
 
 class CustomTabsLogoutHelper(
     private val activity: FragmentActivity,
-    private val endSessionUrl: String?,
     private val onFinishCallback: () -> Unit,
     private val browserPackageName: String?,
-    private val showOnInit: Boolean = false
+    private val onCustomTabReady: (CustomTabsLogoutHelper) -> Unit
 ) : DefaultLifecycleObserver {
 
     private lateinit var customTabsServiceConnection: CustomTabsServiceConnection
     private lateinit var customTabsClient: CustomTabsClient
     private var customTabsOk: Boolean = false
+    private var session: CustomTabsSession? = null
 
     init {
         activity.lifecycle.addObserver(this)
-        customTabsOk = connectAndInitializeCustomTabs(activity)
+        customTabsOk = connectAndInitializeCustomTabs()
     }
 
-    private fun connectAndInitializeCustomTabs(context: Context): Boolean {
+    @Suppress("TooGenericExceptionCaught")
+    private fun connectAndInitializeCustomTabs(): Boolean {
         val applicationContext = activity.applicationContext
         customTabsServiceConnection = object : CustomTabsServiceConnection() {
             override fun onCustomTabsServiceConnected(
@@ -358,9 +379,40 @@ class CustomTabsLogoutHelper(
             ) {
                 client.warmup(0L)
                 customTabsClient = client
-                if (showOnInit) {
-                    startCustomTabsForLogout(context)
-                }
+                session = customTabsClient.newSession(object : CustomTabsCallback() {
+                    var navigationFinished = false
+                    override fun onNavigationEvent(navigationEvent: Int, extras: Bundle?) {
+                        when (navigationEvent) {
+                            NAVIGATION_FINISHED -> {
+                                navigationFinished = true
+                                try {
+                                    onFinishCallback()
+                                } catch (e: Exception) {
+                                    CrashlyticsExceptionReporter.reportNotFatalException(
+                                        e,
+                                        this::class.java.simpleName +
+                                            ".startCustomTabsForLogout()"
+                                    )
+                                }
+                            }
+
+                            TAB_HIDDEN -> {
+                                if (!navigationFinished) {
+                                    try {
+                                        onFinishCallback()
+                                    } catch (e: Exception) {
+                                        CrashlyticsExceptionReporter.reportNotFatalException(
+                                            e,
+                                            this::class.java.simpleName +
+                                                ".startCustomTabsForLogout()"
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+                })
+                onCustomTabReady(this@CustomTabsLogoutHelper)
             }
 
             override fun onServiceDisconnected(componentName: ComponentName) {
@@ -377,39 +429,8 @@ class CustomTabsLogoutHelper(
     }
 
     @Suppress("TooGenericExceptionCaught")
-    fun startCustomTabsForLogout(context: Context) {
-        if (endSessionUrl == null || !customTabsOk) return
-
-        val session = customTabsClient.newSession(object : CustomTabsCallback() {
-            var navigationFinished = false
-            override fun onNavigationEvent(navigationEvent: Int, extras: Bundle?) {
-                when (navigationEvent) {
-                    NAVIGATION_FINISHED -> {
-                        navigationFinished = true
-                        try {
-                            onFinishCallback()
-                        } catch (e: Exception) {
-                            CrashlyticsExceptionReporter.reportNotFatalException(
-                                e,
-                                "${this::class.java.simpleName}.startCustomTabsForLogout()"
-                            )
-                        }
-                    }
-                    TAB_HIDDEN -> {
-                        if (!navigationFinished) {
-                            try {
-                                onFinishCallback()
-                            } catch (e: Exception) {
-                                CrashlyticsExceptionReporter.reportNotFatalException(
-                                    e,
-                                    "${this::class.java.simpleName}.startCustomTabsForLogout()"
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        })
+    fun startCustomTabsForLogout(context: Context, endSessionUrl: String?) {
+        if (endSessionUrl == null || session == null || !customTabsOk) return
 
         CustomTabsIntent.Builder(session)
             .setStartAnimations(context, R.anim.fade_in, 0)

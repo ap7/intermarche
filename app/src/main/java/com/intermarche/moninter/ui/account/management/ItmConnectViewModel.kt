@@ -27,6 +27,7 @@ import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.AUTH_CLIENT_ID
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.AUTH_CLIENT_ID_FOR_REALM_CUSTOMERS
+import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.ITM_CONNECT_SCOPE
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.account.management.ItmConnectActivity.Companion.LOGIN_PROVIDER_KEY
 import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
@@ -116,6 +117,10 @@ class ItmConnectViewModel(
                 )
             }
         }
+    }
+
+    suspend fun getEndSessionUrl() = withContext(backgroundDispatcher) {
+        authStateManager.getEndSessionUrl()
     }
 
     fun onSelectOption(option: MergeOptions) {
@@ -397,7 +402,7 @@ class ItmConnectViewModel(
                 ResponseTypeValues.CODE,
                 Uri.parse(ManageAuthUseCase.AUTH_REDIRECT_URI)
             ).apply {
-                setScope("offline_access")
+                setScope(ITM_CONNECT_SCOPE)
                 val providerParam = when (loginProvider) {
                     is LoginProvider.Apple -> ManageAuthUseCase.CONNECT_WITH_APPLE_PARAM
                     is LoginProvider.Google -> ManageAuthUseCase.CONNECT_WITH_GOOGLE_PARAM

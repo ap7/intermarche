@@ -229,21 +229,25 @@ class AccountActivity :
                 tagManager.tagAccountMoreMenuInteraction(MoreMenuItems.CGU.interactionLabel)
                 goToCGU()
             }
+
             MoreMenuItems.RECALL_PRODUCT.itemId -> {
                 goToRecallProducts()
             }
+
             MoreMenuItems.PERSONAL_DATA.itemId -> {
                 tagManager.tagAccountMoreMenuInteraction(
                     MoreMenuItems.PERSONAL_DATA.interactionLabel
                 )
                 goToPersonalData()
             }
+
             MoreMenuItems.COOKIES.itemId -> {
                 tagManager.tagAccountMoreMenuInteraction(
                     MoreMenuItems.COOKIES.interactionLabel
                 )
                 goToCookies()
             }
+
             MoreMenuItems.USER_CONSENT.itemId -> {
                 tagManager.tagAccountMoreMenuInteraction(
                     MoreMenuItems.USER_CONSENT.interactionLabel

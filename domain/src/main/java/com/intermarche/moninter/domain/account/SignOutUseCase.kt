@@ -41,7 +41,7 @@ class SignOutUseCase(
             .filter { !it && onlinePreferences.containsAccount() }.map { Unit }
     }
 
-    fun getEndSessionUrl(): String? = authStateManager.getEndSessionUrl()
+    fun getEndSessionUrl(): String = authStateManager.getEndSessionUrl()
 }
 
 data class SignOutInfos(

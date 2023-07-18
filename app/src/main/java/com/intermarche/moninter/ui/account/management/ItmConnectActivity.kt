@@ -116,8 +116,11 @@ class ItmConnectActivity : BaseActivity(R.layout.generic_compose_view) {
                     onSelectOption = viewModel::onSelectOption,
                     onValidateLocalCartChoice = viewModel::onValidateLocalCartChoice,
                     onUserBlocked = {
-                        showCustomTabSignOut()
-                        setResult(RESULT_CANCELED)
+                        lifecycleScope.launch {
+                            val endSessionUrl = viewModel.getEndSessionUrl()
+                            showCustomTabSignOut(endSessionUrl = endSessionUrl)
+                            setResult(RESULT_CANCELED)
+                        }
                     }
                 )
             }

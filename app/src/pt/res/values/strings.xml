@@ -1528,7 +1528,7 @@
     <string name="account_profile_store_updated_dialog_msg">A sua loja foi atualizada</string>
     <string name="account_profile_store_updated_dialog_title">@string/information</string>
     <string name="account_profile_modification_alert_dialog_title">Altere as suas informações pessoais</string>
-    <string name="account_profile_modification_alert_dialog_message">Para proteger os seus dados pessoais, não é possível alterar online o nome próprio e o apelido. Caso pretenda atualizá-los, contacte o nosso serviço de apoio ao cliente, através do</string>
+    <string name="account_profile_modification_alert_dialog_message">Para proteger os seus dados pessoais, não é possivel alterar online o nome próprio e o apelido\nCaso pretenda efetuar atualização dos mesmos, deverá enviar email para itmpa_suporte_intermarche@mousquetaires.com</string>
 
     <string name="account_info_credentials_title">Meus identificadores</string>
     <string name="account_info_change_mail_title">Alterar meu e-mail</string>

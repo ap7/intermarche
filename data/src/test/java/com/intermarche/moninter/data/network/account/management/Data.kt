@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.account.management
 
+import com.intermarche.moninter.data.network.account.entity.NewAccountJson
 import com.intermarche.moninter.data.network.account.management.UserAddressesJson.UserAddressJson
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.address.Floor
@@ -34,27 +35,44 @@ object Data {
         isMainAddress = true
     )
 
-    val address2Json = UserAddressJson(
-        address1 = "rez de chaussée",
-        address2 = null,
-        address3 = null,
-        address4 = null,
-        isCRAddress = null,
-        isFlat = null,
-        hasElevator = null,
-        civility = "M",
-        zipCode = "10210",
-        adviceForDeliveryMan = null,
-        digiCode = null,
-        id = 78945,
-        label = "Maison de campagne",
+    val address1JsonNew = NewAccountJson.NewAddressJson(
+        id = 12345,
+        isMainAddress = true,
+        type = NewAccountJson.AddressType.BILLING,
+        floor = "1er étage",
+        address = "mainAddress",
+        building = "building",
+        sublocality = "postBox",
+        city = "Paris",
+        country = "FRA",
+        postalCode = "75001",
+        label = "My Home",
+        deliveryNote = "Beware wet soil",
+        phoneNumber = "0623456789",
         mobilePhoneNumber = "0623456789",
-        homePhoneNumber = "0600000000",
+        hasElevator = true,
+        isFlat = true,
+        lastName = "Michu",
+        firstName = "Micheline",
+        doorCode = "d161c0de",
+    )
+
+    val address2JsonNew = NewAccountJson.NewAddressJson(
+        id = 78945,
+        isMainAddress = false,
+        type = NewAccountJson.AddressType.DELIVERY,
+        floor = "rez de chaussée",
+        address = null,
+        building = null,
+        sublocality = null,
+        city = "Chaource",
+        country = "UK",
+        postalCode = "10210",
+        label = "Maison de campagne",
+        phoneNumber = "0600000000",
+        mobilePhoneNumber = "0623456789",
         lastName = "Michu",
         firstName = "Marcel",
-        cityName = "Chaource",
-        countryCode = "UK",
-        isMainAddress = false,
         validity = UserAddressesJson.ValidityJson(
             valid = true,
             serviceProvider = "Dqe",

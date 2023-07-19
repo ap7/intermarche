@@ -29,6 +29,7 @@ import kotlinx.coroutines.launch
 class EditShippingAddressViewModel(
     private val editShippingAddressUseCase: EditShippingAddressUseCase,
     private val tagManager: TagManager,
+    scope: AddressFreeEntryScope,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel() {
@@ -55,7 +56,9 @@ class EditShippingAddressViewModel(
     val addressFreeEntryViewModel = AddressFreeEntryViewModel(
         editShippingAddressUseCase = editShippingAddressUseCase,
         done = ::onSelectSuggestion,
-        viewModelScope = viewModelScope
+        viewModelScope = viewModelScope,
+        scope = scope,
+        retrieveLocation = ::retrieveLocation
     )
 
     private val floorOptions = listOf(
@@ -84,12 +87,16 @@ class EditShippingAddressViewModel(
     sealed class SingleEvent {
         data class Finish(val result: Int? = null) : SingleEvent()
         data class ShowError(val throwable: Throwable) : SingleEvent()
+        data class RetrieveLocation(val address: String, val zipCode: String, val city: String?) : SingleEvent()
     }
 
     private val _singleEvent = MutableSharedFlow<SingleEvent>()
     val singleEvent: SharedFlow<SingleEvent> = _singleEvent
 
-    fun setInitialState(initialAddress: UserAddress?, isActiveAddress: Boolean) {
+    fun setInitialState(
+        initialAddress: UserAddress?,
+        isActiveAddress: Boolean
+    ) {
         initialAddress?.apply {
             _state.update {
                 it.copy(
@@ -203,6 +210,17 @@ class EditShippingAddressViewModel(
         addressInputFlow.emit(input)
     }
 
+    private fun retrieveLocation(suggestion: AddressAutoComplete) =
+        viewModelScope.launch(backgroundDispatcher) {
+            _singleEvent.emit(
+                SingleEvent.RetrieveLocation(
+                    suggestion.streetName,
+                    suggestion.postalCode,
+                    suggestion.city
+                )
+            )
+        }
+
     fun onSelectSuggestion(suggestion: AddressAutoComplete) =
         viewModelScope.launch(backgroundDispatcher) {
             if (suggestion == dummyAddressNotFound) {
@@ -247,11 +265,11 @@ class EditShippingAddressViewModel(
         }
 
     fun onClickAddressFreeEntry() {
-        _state.update { it.copy(addressNotFoundError = null) }
+        _state.update { it.copy(addressNotFoundError = null, hasLocationRetrieveError = false) }
         addressFreeEntryViewModel.show()
     }
 
-    fun onDismissAddressNotFoundPopup() {
+    private fun onDismissAddressNotFoundPopup() {
         _state.update { it.copy(addressNotFoundError = null) }
     }
 
@@ -341,6 +359,10 @@ class EditShippingAddressViewModel(
         }
     }
 
+    fun onLocationRetrieveError() {
+        _state.update { it.copy(hasLocationRetrieveError = true) }
+    }
+
     @Suppress("ComplexMethod")
     private fun validateForm(newState: EditShippingAddressUiState): Boolean {
         newState.apply {
@@ -374,11 +396,16 @@ class EditShippingAddressViewModel(
 private fun AddressAutoComplete.asSuggestionTwoLines() =
     "$line3\n$postalCode $city ${if (locality.isNullOrBlank()) "" else "($locality)"}"
 
+data class EditShippingAddressViewModelAsset(
+    val editShippingAddressUseCase: EditShippingAddressUseCase,
+    val tagManager: TagManager
+)
+
 class EditShippingAddressViewModelFactory(
-    private val editShippingAddressUseCase: EditShippingAddressUseCase,
-    private val tagManager: TagManager
+    private val asset: EditShippingAddressViewModelAsset,
+    private val scope: AddressFreeEntryScope
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return EditShippingAddressViewModel(editShippingAddressUseCase, tagManager) as T
+        return EditShippingAddressViewModel(asset.editShippingAddressUseCase, asset.tagManager, scope) as T
     }
 }

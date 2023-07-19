@@ -445,6 +445,12 @@
       "name": "Social Login avec apple",
       "description": "active la connexion avec apple",
       "isEnabled": true
+    },
+    {
+      "id": "tech_courbe_iso",
+      "name": "Courbe Iso",
+      "description": "",
+      "isEnabled": false
     }
   ]
 }

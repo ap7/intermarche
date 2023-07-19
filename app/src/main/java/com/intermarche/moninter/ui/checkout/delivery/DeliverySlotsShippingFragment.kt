@@ -133,7 +133,8 @@ class DeliverySlotsShippingFragment : DeliverySlotsFragment() {
                 requireContext(),
                 templateAddress,
                 isMainAddress = true,
-                restrictToCurrentStore = true
+                restrictToCurrentStore = true,
+                isFromCheckout = true
             ),
             REQUEST_CODE_CREATE_ADDRESS
         )

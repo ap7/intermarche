@@ -330,14 +330,38 @@ private fun TosData.toJson(): TosDataJson {
     return TosDataJson(code = code, dateAcceptation = dateOfAcceptation, version = version)
 }
 
-internal fun UserAddressesJson.toUserAddresses(countries: List<Country>): UserAddresses {
+internal fun List<NewAccountJson.NewAddressJson>.toUserAddresses(countries: List<Country>): UserAddresses {
     val countryPerCode: Map<String, Country> = countries.associateBy { it.code }
     return UserAddresses(
-        billingAddresses = billingAddresses.orEmpty().map { it.asUserAddress(countryPerCode) },
-        shippingAddresses = shippingAddresses.orEmpty().map { it.asUserAddress(countryPerCode) }
+        billingAddresses = filter { it.type == NewAccountJson.AddressType.BILLING }
+            .map { it.toUserAddress(countryPerCode) },
+        shippingAddresses = filter { it.type == NewAccountJson.AddressType.DELIVERY }
+            .map { it.toUserAddress(countryPerCode) }
     )
 }
 
+private fun NewAccountJson.NewAddressJson.toUserAddress(countries: Map<String, Country>): UserAddress =
+    UserAddress(
+        id = id ?: 0,
+        isMainAddress = isMainAddress ?: false,
+        label = label.orEmpty(),
+        addressInfo = UserAddressInfo(
+            floor = floor?.toFloor(),
+            building = building,
+            mainAddress = address,
+            postBox = sublocality,
+            cityName = city.orEmpty(),
+            zipCode = postalCode.orEmpty(),
+            country = country.toCountry(countries),
+            isGroundFloor = floor?.toFloor() == GROUND,
+            isFlat = isFlat ?: false,
+            hasElevator = hasElevator ?: false,
+            digiCode = doorCode,
+            adviceForDeliveryMan = deliveryNote,
+            isValid = validity?.let { it.valid || it.ignore } ?: false
+        ),
+        userInfo = UserInfo(firstName.orEmpty(), lastName.orEmpty(), mobilePhoneNumber, phoneNumber)
+    )
 internal fun UserAddressJson.asUserAddress(countries: Map<String, Country>): UserAddress =
     UserAddress(
         id = id ?: 0,
@@ -373,33 +397,32 @@ internal fun UserAddressJson.toBillingAddress(countries: Map<String, Country>) =
     floor = address1?.toFloor()
 )
 
-internal fun UserAddress.toJson() = UserAddressJson(
-    id = id,
-    address1 = addressInfo.floor?.serverValue ?: "",
-    address2 = addressInfo.building,
-    address3 = addressInfo.mainAddress,
-    address4 = addressInfo.postBox,
-    isCRAddress = addressInfo.isGroundFloor,
-    isFlat = addressInfo.isFlat,
-    adviceForDeliveryMan = addressInfo.adviceForDeliveryMan,
-    cityName = addressInfo.cityName,
-    countryCode = addressInfo.country.code,
-    hasElevator = addressInfo.hasElevator,
+internal fun UserAddress.toAddressJson(isUpdate: Boolean = false) = NewAccountJson.NewAddressJson(
     isMainAddress = isMainAddress,
-    digiCode = addressInfo.digiCode,
+    type = if (!isUpdate) NewAccountJson.AddressType.DELIVERY else null,
+    floor = addressInfo.floor?.serverValue.orEmpty(),
+    address = addressInfo.mainAddress,
+    building = addressInfo.building,
+    sublocality = addressInfo.postBox,
+    city = addressInfo.cityName,
+    country = addressInfo.country.code,
+    postalCode = addressInfo.zipCode,
     label = label,
-    zipCode = addressInfo.zipCode,
     checksum = addressInfo.checksum,
-    firstName = userInfo.firstName,
-    lastName = userInfo.lastName,
+    ignoreValidation = addressInfo.ignoreValidation,
+    deliveryNote = addressInfo.adviceForDeliveryMan,
+    phoneNumber = userInfo.homePhoneNumber,
     mobilePhoneNumber = userInfo.mobilePhoneNumber,
-    homePhoneNumber = userInfo.homePhoneNumber,
-    ignoreValidation = addressInfo.ignoreValidation
+    doorCode = addressInfo.digiCode,
+    hasElevator = addressInfo.hasElevator,
+    isFlat = addressInfo.isFlat,
+    coordinates = if (addressInfo.latitude != null && addressInfo.longitude != null)
+        NewAccountJson.AddressCoordinatesJson(addressInfo.latitude, addressInfo.longitude) else null
 )
 
-private fun String.toCountry(countries: Map<String, Country>): Country =
+private fun String?.toCountry(countries: Map<String, Country>): Country =
     countries[this]
-        ?: Country(this, this).also { Timber.w("Unknown country with code $this") }
+        ?: Country(this.orEmpty(), this.orEmpty()).also { Timber.w("Unknown country with code $this") }
 
 internal fun NewAccountJson.OptinsJson.toOptIns() =
     Account.Optins(

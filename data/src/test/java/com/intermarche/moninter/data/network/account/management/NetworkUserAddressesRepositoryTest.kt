@@ -3,7 +3,8 @@ package com.intermarche.moninter.data.network.account.management
 import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.account.management.Data.address
 import com.intermarche.moninter.data.network.account.management.Data.address1Json
-import com.intermarche.moninter.data.network.account.management.Data.address2Json
+import com.intermarche.moninter.data.network.account.management.Data.address1JsonNew
+import com.intermarche.moninter.data.network.account.management.Data.address2JsonNew
 import com.intermarche.moninter.data.network.account.util.CityJson
 import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.store.SigmaStoreDetailJson
@@ -68,9 +69,7 @@ class NetworkUserAddressesRepositoryTest {
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(accountApi.getUserAddresses(eq(authProfile.accountId), any())).willReturn(
             Single.just(
-                UserAddressesJson(
-                    listOf(address1Json), listOf(address2Json)
-                )
+                listOf(address1JsonNew, address2JsonNew)
             )
         )
 
@@ -91,9 +90,7 @@ class NetworkUserAddressesRepositoryTest {
         given(userProfile.getAuthProfile()).willReturn(authProfile)
         given(accountApi.getUserAddresses(eq(authProfile.accountId), eq(true))).willReturn(
             Single.just(
-                UserAddressesJson(
-                    listOf(address1Json), listOf(address2Json)
-                )
+                listOf(address1JsonNew, address2JsonNew)
             )
         )
 

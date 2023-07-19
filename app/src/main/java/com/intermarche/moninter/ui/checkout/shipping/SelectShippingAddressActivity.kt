@@ -112,7 +112,8 @@ class SelectShippingAddressActivity : CheckoutFlowActivity(R.layout.delivery_shi
                         this,
                         address = redirection.address,
                         isMainAddress = true,
-                        restrictToCurrentStore = redirection.isRestrictedToCurrentStore
+                        restrictToCurrentStore = redirection.isRestrictedToCurrentStore,
+                        isFromCheckout = true
                     ),
                     REQUEST_CODE_UPDATE
                 )
@@ -122,7 +123,8 @@ class SelectShippingAddressActivity : CheckoutFlowActivity(R.layout.delivery_shi
                     EditShippingAddressActivity.createIntent(
                         this,
                         isMainAddress = true,
-                        restrictToCurrentStore = redirection.isRestrictedToCurrentStore
+                        restrictToCurrentStore = redirection.isRestrictedToCurrentStore,
+                        isFromCheckout = true
                     ),
                     REQUEST_CODE_CREATE
                 )

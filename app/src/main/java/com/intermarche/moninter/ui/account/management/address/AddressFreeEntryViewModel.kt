@@ -1,8 +1,10 @@
 package com.intermarche.moninter.ui.account.management.address
 
+import androidx.annotation.Keep
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.address.AddressAutoComplete
 import com.intermarche.moninter.domain.account.address.EditShippingAddressUseCase
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -15,6 +17,8 @@ import kotlinx.coroutines.launch
 class AddressFreeEntryViewModel(
     private val editShippingAddressUseCase: EditShippingAddressUseCase,
     private val done: (AddressAutoComplete) -> Unit,
+    private val retrieveLocation: (AddressAutoComplete) -> Unit,
+    private val scope: AddressFreeEntryScope,
     private val viewModelScope: CoroutineScope,
     @BackgroundDispatcher
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
@@ -23,7 +27,7 @@ class AddressFreeEntryViewModel(
     val state: StateFlow<AddressFreeEntryUiState?> = _state
 
     fun show() {
-        _state.update { AddressFreeEntryUiState() }
+        _state.update { AddressFreeEntryUiState(isFromCheckout = scope == AddressFreeEntryScope.CHECKOUT) }
     }
 
     fun close() {
@@ -92,18 +96,58 @@ class AddressFreeEntryViewModel(
                 !newState.errorPostalCode &&
                 newState.city != null
             ) {
-                done(
-                    AddressAutoComplete(
-                        streetName = newState.addressLine,
-                        postalCode = newState.postalCode,
-                        city = newState.city,
-                        isFreeEntry = true
-                    )
-                )
-                close()
+                handleFreeEntryState()
             } else {
                 _state.update { newState }
             }
         }
     }
+
+    private fun handleFreeEntryState() {
+        _state.value?.let {
+            // Free Entry Address location retrieved or not needed
+            if (it.isLocationSet || !it.isFromCheckout || !FeatureFlippingConfig.isCourbeIsoEnabled()) {
+                done(
+                    AddressAutoComplete(
+                        streetName = it.addressLine,
+                        postalCode = it.postalCode,
+                        city = it.city.orEmpty(),
+                        isFreeEntry = true
+                    )
+                )
+                close()
+            } else {
+                // We need to retrieve geolocation for free entry addresses
+                retrieveLocation(
+                    AddressAutoComplete(
+                        streetName = it.addressLine,
+                        postalCode = it.postalCode,
+                        city = it.city.orEmpty()
+                    )
+                )
+            }
+        }
+    }
+    fun onLocationRetrieved(latitude: String, longitude: String) {
+        _state.update { it?.copy(isLocationSet = true) }
+        _state.value?.let {
+            done(
+                AddressAutoComplete(
+                    streetName = it.addressLine,
+                    postalCode = it.postalCode,
+                    city = it.city.orEmpty(),
+                    isFreeEntry = true,
+                    latitude = latitude.toDoubleOrNull(),
+                    longitude = longitude.toDoubleOrNull()
+                )
+            )
+        }
+        close()
+    }
+}
+
+@Keep
+enum class AddressFreeEntryScope {
+    CHECKOUT,
+    ACCOUNT
 }

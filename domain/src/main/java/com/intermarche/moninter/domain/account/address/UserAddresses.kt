@@ -57,7 +57,9 @@ data class UserAddressInfo(
     val adviceForDeliveryMan: String? = null,
     val checksum: String? = null,
     val isValid: Boolean = false,
-    val ignoreValidation: Boolean? = null
+    val ignoreValidation: Boolean? = null,
+    val latitude: Double? = null,
+    val longitude: Double? = null,
 ) : Parcelable
 
 @Parcelize

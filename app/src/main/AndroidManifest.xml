@@ -146,7 +146,19 @@
             android:label="@string/account_address_edit_title"
             android:parentActivityName=".ui.account.management.address.AccountAddressesActivity"
             android:screenOrientation="sensorPortrait"
-            android:windowSoftInputMode="adjustResize" />
+            android:launchMode="singleTop"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize" >
+            <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="@string/courbe_iso_scheme"/>
+                <data android:host="${hostName}"/>
+                <data android:path="/geolocation"/>
+                <data android:path="/geolocation/mapError"/>
+            </intent-filter>
+        </activity>
 
 
         <activity

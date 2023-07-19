@@ -37,19 +37,19 @@ class NetworkUserAddressesRepository(
     override fun getUserAddresses(fromCheckout: Boolean): Single<UserAddresses> = onlinePreferences.getAuthProfile()
         ?.let {
             accountApi.getUserAddresses(it.accountId, fromCheckout.takeIf { it })
-                .map { it.toUserAddresses(countries) }
+                .map { addresses -> addresses.toUserAddresses(countries) }
         }
         ?: Single.error(IllegalStateException("An auth profile should be defined to fetch user addresses."))
 
     override fun upsertAddress(userAddress: UserAddress): Completable =
         onlinePreferences.getAuthProfile()?.let { authProfile ->
             if (userAddress.id == UserAddress.ID_ADDRESS_IN_CREATION) {
-                accountApi.createUserAddress(authProfile.accountId, userAddress.toJson())
+                accountApi.createUserAddress(authProfile.accountId, userAddress.toAddressJson())
             } else {
                 accountApi.updateUserAddress(
                     authProfile.accountId,
                     userAddress.id,
-                    userAddress.toJson()
+                    userAddress.toAddressJson(isUpdate = true)
                 )
             }
         }

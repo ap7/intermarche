@@ -5,8 +5,6 @@ import com.intermarche.moninter.data.network.account.activation.EmailActivationR
 import com.intermarche.moninter.data.network.account.entity.NewAccountJson
 import com.intermarche.moninter.data.network.account.management.AccountCreationRequestJson
 import com.intermarche.moninter.data.network.account.management.AccountJson
-import com.intermarche.moninter.data.network.account.management.UserAddressesJson
-import com.intermarche.moninter.data.network.account.management.UserAddressesJson.UserAddressJson
 import com.intermarche.moninter.data.network.account.newsletter.NewsletterOptionsJson
 import com.intermarche.moninter.data.network.account.resetPassword.EmailRequestJson
 import com.intermarche.moninter.data.network.account.resetPassword.NewPasswordRequestJson
@@ -74,23 +72,23 @@ interface AccountApi {
      * Addresses
      * *********************************************/
 
-    @GET("gestiondecompte/v1/moncompte/{accountId}/adresses")
+    @GET("profile/v1/profiles/{accountId}/addresses")
     fun getUserAddresses(
         @Path("accountId") accountId: String,
         @Query("cart") fromCheckout: Boolean?
-    ): Single<UserAddressesJson>
+    ): Single<List<NewAccountJson.NewAddressJson>>
 
-    @POST("gestiondecompte/v1/moncompte/{accountId}/adresses")
+    @POST("profile/v1/profiles/{accountId}/addresses")
     fun createUserAddress(
         @Path("accountId") accountId: String,
-        @Body userAddress: UserAddressJson
+        @Body userAddress: NewAccountJson.NewAddressJson
     ): Completable
 
-    @PUT("gestiondecompte/v1/moncompte/{accountId}/adresses/{addressId}")
+    @PATCH("profile/v1/profiles/{accountId}/addresses/{addressId}")
     fun updateUserAddress(
         @Path("accountId") accountId: String,
         @Path("addressId") addressId: Int,
-        @Body userAddress: UserAddressJson
+        @Body userAddress: NewAccountJson.NewAddressJson
     ): Completable
 
     @DELETE("profile/v1/profiles/{accountId}/addresses/{addressId}")

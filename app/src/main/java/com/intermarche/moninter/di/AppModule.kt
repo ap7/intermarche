@@ -197,7 +197,7 @@ import com.intermarche.moninter.ui.account.management.SignOutViewModelFactory
 import com.intermarche.moninter.ui.account.management.accountinfo.AccountInfoViewModelFactory
 import com.intermarche.moninter.ui.account.management.address.EditBillingAddressViewModelAssets
 import com.intermarche.moninter.ui.account.management.address.EditShippingAddressAssets
-import com.intermarche.moninter.ui.account.management.address.EditShippingAddressViewModelFactory
+import com.intermarche.moninter.ui.account.management.address.EditShippingAddressViewModelAsset
 import com.intermarche.moninter.ui.account.management.deletion.AccountDeletionViewModelFactory
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesViewModelFactory
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
@@ -877,10 +877,11 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
+    @Singleton
     fun provideNewEditShippingAddressViewModelFactory(
         editShippingAddressUseCase: EditShippingAddressUseCase,
         tagManager: TagManager
-    ) = EditShippingAddressViewModelFactory(editShippingAddressUseCase, tagManager)
+    ) = EditShippingAddressViewModelAsset(editShippingAddressUseCase, tagManager)
 
     @Provides
     @Singleton

@@ -19,7 +19,8 @@ class UrlEnvConfig private constructor(
     val dmpBaseUrl: String = "https://wamfactory.solution.weborama.fr",
     val xanderApiBaseUrl: String,
     val remoteIncidentDataBaseUrl: String,
-    val baseAuthorizationDomain: String = "intermarche.com"
+    val baseAuthorizationDomain: String = "intermarche.com",
+    val courbeIsoCoordinatesUrl: String
 ) {
 
     companion object {
@@ -37,7 +38,8 @@ class UrlEnvConfig private constructor(
                 "realms/$REALM_ITM_CONNECT_WITH_SOCIAL_LOGIN_DEFAULT",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
-            remoteIncidentDataBaseUrl = "https://qua-incidents-intermarche.europe-west1.firebasedatabase.app"
+            remoteIncidentDataBaseUrl = "https://qua-incidents-intermarche.europe-west1.firebasedatabase.app",
+            courbeIsoCoordinatesUrl = "https://qa-www.dev.intermarche.com/deliveryMap",
         )
 
         val INTEG = wsConfig(
@@ -49,7 +51,8 @@ class UrlEnvConfig private constructor(
                 "realms/$REALM_ITM_CONNECT_WITH_SOCIAL_LOGIN_DEFAULT",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
-            remoteIncidentDataBaseUrl = "https://int-incidents-intermarche.europe-west1.firebasedatabase.app"
+            remoteIncidentDataBaseUrl = "https://int-incidents-intermarche.europe-west1.firebasedatabase.app",
+            courbeIsoCoordinatesUrl = "https://int-www.dev.intermarche.com/deliveryMap",
         )
 
         val PREPROD = wsConfig(
@@ -61,7 +64,8 @@ class UrlEnvConfig private constructor(
                 "realms/$REALM_ITM_CONNECT_WITH_SOCIAL_LOGIN_DEFAULT",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
-            remoteIncidentDataBaseUrl = "https://ppr-incidents-intermarche.europe-west1.firebasedatabase.app"
+            remoteIncidentDataBaseUrl = "https://ppr-incidents-intermarche.europe-west1.firebasedatabase.app",
+            courbeIsoCoordinatesUrl = "https://ppr-www.dev.intermarche.com/deliveryMap",
         )
 
         val HOMOLOGATION = wsConfig(
@@ -73,7 +77,8 @@ class UrlEnvConfig private constructor(
                 "realms/$REALM_ITM_CONNECT_WITH_SOCIAL_LOGIN_DEFAULT",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
-            remoteIncidentDataBaseUrl = "https://hml-incidents-intermarche.europe-west1.firebasedatabase.app"
+            remoteIncidentDataBaseUrl = "https://hml-incidents-intermarche.europe-west1.firebasedatabase.app",
+            courbeIsoCoordinatesUrl = "https://homologation-www.dev.intermarche.com/deliveryMap",
         )
 
         // For partners whitelisted (hml-api.internal only accessible by vpn)
@@ -86,7 +91,8 @@ class UrlEnvConfig private constructor(
                 "realms/$REALM_ITM_CONNECT_WITH_SOCIAL_LOGIN_DEFAULT",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
-            remoteIncidentDataBaseUrl = "https://hml-incidents-intermarche.europe-west1.firebasedatabase.app"
+            remoteIncidentDataBaseUrl = "https://hml-incidents-intermarche.europe-west1.firebasedatabase.app",
+            courbeIsoCoordinatesUrl = "https://homologation-www.dev.intermarche.com/deliveryMap",
         )
         val POSTPROD = wsConfig(
             baseUrl = "https://postprod-api.intermarche.com",
@@ -97,7 +103,8 @@ class UrlEnvConfig private constructor(
                 "realms/$REALM_ITM_CONNECT_WITH_SOCIAL_LOGIN_DEFAULT",
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
-            remoteIncidentDataBaseUrl = "https://prd-incidents.europe-west1.firebasedatabase.app"
+            remoteIncidentDataBaseUrl = "https://prd-incidents.europe-west1.firebasedatabase.app",
+            courbeIsoCoordinatesUrl = "https://postprod-www.dev.intermarche.com/deliveryMap"
         )
 
         val PROD = wsConfig(
@@ -109,7 +116,8 @@ class UrlEnvConfig private constructor(
                 "realms/$REALM_ITM_CONNECT_WITH_SOCIAL_LOGIN_DEFAULT",
             catalinaUrl = "https://www.bons.intermarche.com",
             catalinaKey = catalinaKey,
-            remoteIncidentDataBaseUrl = "https://prd-incidents-intermarche.europe-west1.firebasedatabase.app"
+            remoteIncidentDataBaseUrl = "https://prd-incidents-intermarche.europe-west1.firebasedatabase.app",
+            courbeIsoCoordinatesUrl = "https://www.dev.intermarche.com/deliveryMap",
         )
 
         private fun wsConfig(
@@ -119,7 +127,8 @@ class UrlEnvConfig private constructor(
             itmConnectWithSocialLoginBaseUrl: String,
             catalinaUrl: String,
             catalinaKey: String,
-            remoteIncidentDataBaseUrl: String
+            remoteIncidentDataBaseUrl: String,
+            courbeIsoCoordinatesUrl: String
         ) = UrlEnvConfig(
             baseUrl = baseUrl,
             appVersionApiBaseUrl = appVersionApiBaseUrl,
@@ -130,7 +139,8 @@ class UrlEnvConfig private constructor(
             catalinaBaseUrl = catalinaUrl,
             catalinaKey = catalinaKey,
             xanderApiBaseUrl = "https://mediation.adnxs.com/",
-            remoteIncidentDataBaseUrl = remoteIncidentDataBaseUrl
+            remoteIncidentDataBaseUrl = remoteIncidentDataBaseUrl,
+            courbeIsoCoordinatesUrl = courbeIsoCoordinatesUrl
         )
     }
 }

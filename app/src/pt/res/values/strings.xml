@@ -3279,5 +3279,12 @@
         <item quantity="one">Eliminar este produto</item>
         <item quantity="other">Eliminar estes produtos</item>
     </plurals>
+
+  <!-- Courbe iso -->
+    <string name="courbe_iso_error_title">T_Une Erreur est survenue</string>
+    <string name="courbe_iso_error_message">T_Nous vous conseillons de choisir un autre mode de retrait pour votre commande en cours.</string>
+    <string name="courbe_iso_primary_action">T_Choisir un mode de retrait</string>
+    <string name="courbe_iso_secondary_action">T_Réessayer</string>
+
 </resources>
 

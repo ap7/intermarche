@@ -99,7 +99,8 @@ class ChooseDeliveryModeFragment : BaseFragment() {
                         requireContext(),
                         event.address,
                         isMainAddress = true,
-                        restrictToCurrentStore = true
+                        restrictToCurrentStore = true,
+                        isFromCheckout = true
                     )
                 )
             }

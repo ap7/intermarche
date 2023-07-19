@@ -71,6 +71,7 @@ class EditShippingAddressViewModelTest {
         viewModel = EditShippingAddressViewModel(
             editShippingAddressUseCase,
             tagManager,
+            AddressFreeEntryScope.ACCOUNT,
             testDispatcher
         )
     }
@@ -83,7 +84,7 @@ class EditShippingAddressViewModelTest {
         val testAddress = Data.address
 
         // When
-        viewModel.setInitialState(testAddress, true)
+        viewModel.setInitialState(testAddress, isActiveAddress = true)
 
         // Then
         viewModel.state.value.apply {
@@ -111,7 +112,7 @@ class EditShippingAddressViewModelTest {
             Data.address.copy(addressInfo = Data.address.addressInfo.copy(isValid = true))
 
         // When
-        viewModel.setInitialState(testAddress, true)
+        viewModel.setInitialState(testAddress, isActiveAddress = true)
 
         // Then
         viewModel.state.value.apply {
@@ -292,7 +293,7 @@ class EditShippingAddressViewModelTest {
         // Given
         initViewModel()
         val testAddress = Data.address.copy(id = 1)
-        viewModel.setInitialState(testAddress, false)
+        viewModel.setInitialState(testAddress, isActiveAddress = false)
 
         // When
         viewModel.onDelete()

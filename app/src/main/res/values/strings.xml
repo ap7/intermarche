@@ -3313,6 +3313,12 @@ en cours</string>
     <string name="deffred_loyalty_balance">Disponível %s de %s a %s</string>
     <string name="pending_loyalty_balance">Disponível %s desde %s</string>
 
+    <!-- Courbe iso -->
+    <string name="courbe_iso_error_title">Une Erreur est survenue</string>
+    <string name="courbe_iso_error_message">Nous vous conseillons de choisir un autre mode de retrait pour votre commande en cours.</string>
+    <string name="courbe_iso_primary_action">Choisir un mode de retrait</string>
+    <string name="courbe_iso_secondary_action">Réessayer</string>
+
     <!-- reCaptcha -->
     <string name="captcha_error_message">reCAPTCHA a détecté une activité suspecte sur notre application.</string>
 

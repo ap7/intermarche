@@ -3,8 +3,8 @@ package com.intermarche.moninter.data.network.account.management
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.network.account.entity.NewAccountJson
-import com.intermarche.moninter.data.network.account.management.Data.address1Json
-import com.intermarche.moninter.data.network.account.management.Data.address2Json
+import com.intermarche.moninter.data.network.account.management.Data.address1JsonNew
+import com.intermarche.moninter.data.network.account.management.Data.address2JsonNew
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.address.Floor
@@ -19,10 +19,7 @@ class AccountMappingTest {
     @Test
     fun should_map_empty_userAddresses_when_no_data() {
         // Given
-        val addressesJson = UserAddressesJson(
-            billingAddresses = null,
-            shippingAddresses = null
-        )
+        val addressesJson = listOf<NewAccountJson.NewAddressJson>()
 
         // When
         val (billingAddresses, shippingAddresses) = addressesJson.toUserAddresses(countries)
@@ -35,54 +32,50 @@ class AccountMappingTest {
     @Test
     fun should_map_full_address_when_data_is_present() {
         // Given
-        val addressesJson = UserAddressesJson(
-            billingAddresses = listOf(address1Json),
-            shippingAddresses = listOf(address2Json)
-        )
-
+        val addressesJson = listOf(address1JsonNew, address2JsonNew)
         // When
         val (billingAddresses, shippingAddresses) = addressesJson.toUserAddresses(countries)
 
         // Then
         assertThat(billingAddresses).hasSize(1)
-        assertThat(billingAddresses[0].id).isEqualTo(address1Json.id)
+        assertThat(billingAddresses[0].id).isEqualTo(address1JsonNew.id)
         assertThat(billingAddresses[0].isMainAddress).isTrue()
-        assertThat(billingAddresses[0].label).isEqualTo(address1Json.label)
+        assertThat(billingAddresses[0].label).isEqualTo(address1JsonNew.label)
         assertThat(billingAddresses[0].addressInfo.floor).isEqualTo(Floor.FLOOR_1)
-        assertThat(billingAddresses[0].addressInfo.building).isEqualTo(address1Json.address2)
-        assertThat(billingAddresses[0].addressInfo.mainAddress).isEqualTo(address1Json.address3)
-        assertThat(billingAddresses[0].addressInfo.postBox).isEqualTo(address1Json.address4)
-        assertThat(billingAddresses[0].addressInfo.adviceForDeliveryMan).isEqualTo(address1Json.adviceForDeliveryMan)
-        assertThat(billingAddresses[0].addressInfo.cityName).isEqualTo(address1Json.cityName)
+        assertThat(billingAddresses[0].addressInfo.building).isEqualTo(address1JsonNew.building)
+        assertThat(billingAddresses[0].addressInfo.mainAddress).isEqualTo(address1JsonNew.address)
+        assertThat(billingAddresses[0].addressInfo.postBox).isEqualTo(address1JsonNew.sublocality)
+        assertThat(billingAddresses[0].addressInfo.adviceForDeliveryMan).isEqualTo(address1JsonNew.deliveryNote)
+        assertThat(billingAddresses[0].addressInfo.cityName).isEqualTo(address1JsonNew.city)
         assertThat(billingAddresses[0].addressInfo.country).isEqualTo(france)
-        assertThat(billingAddresses[0].addressInfo.digiCode).isEqualTo(address1Json.digiCode)
+        assertThat(billingAddresses[0].addressInfo.digiCode).isEqualTo(address1JsonNew.doorCode)
         assertThat(billingAddresses[0].addressInfo.hasElevator).isTrue()
         assertThat(billingAddresses[0].addressInfo.isFlat).isTrue()
         assertThat(billingAddresses[0].addressInfo.isValid).isFalse()
-        assertThat(billingAddresses[0].userInfo.firstName).isEqualTo(address1Json.firstName)
-        assertThat(billingAddresses[0].userInfo.lastName).isEqualTo(address1Json.lastName)
-        assertThat(billingAddresses[0].userInfo.homePhoneNumber).isEqualTo(address1Json.homePhoneNumber)
-        assertThat(billingAddresses[0].userInfo.mobilePhoneNumber).isEqualTo(address1Json.mobilePhoneNumber)
+        assertThat(billingAddresses[0].userInfo.firstName).isEqualTo(address1JsonNew.firstName)
+        assertThat(billingAddresses[0].userInfo.lastName).isEqualTo(address1JsonNew.lastName)
+        assertThat(billingAddresses[0].userInfo.homePhoneNumber).isEqualTo(address1JsonNew.phoneNumber)
+        assertThat(billingAddresses[0].userInfo.mobilePhoneNumber).isEqualTo(address1JsonNew.mobilePhoneNumber)
 
         assertThat(shippingAddresses).hasSize(1)
-        assertThat(shippingAddresses[0].id).isEqualTo(address2Json.id)
-        assertThat(shippingAddresses[0].label).isEqualTo(address2Json.label)
+        assertThat(shippingAddresses[0].id).isEqualTo(address2JsonNew.id)
+        assertThat(shippingAddresses[0].label).isEqualTo(address2JsonNew.label)
         assertThat(shippingAddresses[0].isMainAddress).isFalse()
-        assertThat(shippingAddresses[0].addressInfo.floor).isNull()
+        assertThat(shippingAddresses[0].addressInfo.floor).isNotNull()
         assertThat(shippingAddresses[0].addressInfo.building).isNull()
         assertThat(shippingAddresses[0].addressInfo.mainAddress).isNull()
         assertThat(shippingAddresses[0].addressInfo.postBox).isNull()
         assertThat(shippingAddresses[0].addressInfo.adviceForDeliveryMan).isNull()
-        assertThat(shippingAddresses[0].addressInfo.cityName).isEqualTo(address2Json.cityName)
+        assertThat(shippingAddresses[0].addressInfo.cityName).isEqualTo(address2JsonNew.city)
         assertThat(shippingAddresses[0].addressInfo.country).isEqualTo(england)
         assertThat(shippingAddresses[0].addressInfo.digiCode).isNull()
         assertThat(shippingAddresses[0].addressInfo.hasElevator).isFalse()
         assertThat(shippingAddresses[0].addressInfo.isFlat).isFalse()
         assertThat(shippingAddresses[0].addressInfo.isValid).isTrue()
-        assertThat(shippingAddresses[0].userInfo.firstName).isEqualTo(address2Json.firstName)
-        assertThat(shippingAddresses[0].userInfo.lastName).isEqualTo(address2Json.lastName)
-        assertThat(shippingAddresses[0].userInfo.homePhoneNumber).isEqualTo(address2Json.homePhoneNumber)
-        assertThat(shippingAddresses[0].userInfo.mobilePhoneNumber).isEqualTo(address2Json.mobilePhoneNumber)
+        assertThat(shippingAddresses[0].userInfo.firstName).isEqualTo(address2JsonNew.firstName)
+        assertThat(shippingAddresses[0].userInfo.lastName).isEqualTo(address2JsonNew.lastName)
+        assertThat(shippingAddresses[0].userInfo.homePhoneNumber).isEqualTo(address2JsonNew.phoneNumber)
+        assertThat(shippingAddresses[0].userInfo.mobilePhoneNumber).isEqualTo(address2JsonNew.mobilePhoneNumber)
     }
 
     @Test

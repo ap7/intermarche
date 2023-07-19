@@ -3,6 +3,7 @@
     <string name="upper_dash">-</string>
     <string name="percent">%s%%</string>
     <string name="empty"> </string>
+    <string name="courbe_iso_scheme">courbeiso</string>
 
     <!-- content description for automation-->
     <string name="home_store_image_content_desc">image mon magasin</string>

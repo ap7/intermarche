@@ -33,7 +33,8 @@ data class EditShippingAddressUiState(
     val checksum: String? = null,
     val needRectification: Boolean = false,
     val isLoading: Boolean = false,
-    val addressNotFoundError: DialogUIState? = null
+    val addressNotFoundError: DialogUIState? = null,
+    val hasLocationRetrieveError: Boolean = false
 ) {
     val showSearchView get() = suggestions != null
 }
@@ -47,4 +48,6 @@ data class AddressFreeEntryUiState(
     val cityOptionsExpanded: Boolean = false,
     val city: String? = null,
     val errorCity: Boolean = false,
+    val isLocationSet: Boolean = false,
+    val isFromCheckout: Boolean = false
 )

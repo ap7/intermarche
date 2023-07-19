@@ -41,6 +41,8 @@ class AddressFreeEntryViewModelTest {
         viewModel = AddressFreeEntryViewModel(
             editShippingAddressUseCase = editShippingAddressUseCase,
             done = {},
+            retrieveLocation = {},
+            scope = AddressFreeEntryScope.ACCOUNT,
             viewModelScope = TestScope(testDispatcher),
             backgroundDispatcher = testDispatcher
         )

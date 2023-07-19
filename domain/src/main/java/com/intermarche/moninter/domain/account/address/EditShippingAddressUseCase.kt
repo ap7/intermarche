@@ -64,8 +64,8 @@ class EditShippingAddressUseCase(
             addressAutoComplete, SupplementScope.ACCOUNT
         ).getOrNull()?.let { addressSupplement ->
             addressAutoComplete.copy(
-                latitude = addressSupplement.latitude,
-                longitude = addressSupplement.longitude,
+                latitude = addressSupplement.latitude ?: addressAutoComplete.latitude,
+                longitude = addressSupplement.longitude ?: addressAutoComplete.longitude,
                 checksum = addressSupplement.checksum,
                 supplements = addressSupplement.supplements
             )
@@ -109,7 +109,9 @@ class EditShippingAddressUseCase(
                 digiCode = digiCode,
                 adviceForDeliveryMan = adviceForDeliveryMan,
                 checksum = if (address.checksum.isNotBlank()) address.checksum else null,
-                ignoreValidation = address.isFreeEntry.takeIf { it }
+                ignoreValidation = address.isFreeEntry.takeIf { it },
+                latitude = address.latitude,
+                longitude = address.longitude
             ),
             userInfo = userInfo,
             isMainAddress = isMainAddress

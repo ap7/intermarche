@@ -11,8 +11,11 @@ import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.address.UserAddress
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.utils.CourbeIsoHelper
 import com.intermarche.moninter.ui.utils.SnackBarComposeDataHolder
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.injector
@@ -25,16 +28,22 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
     companion object {
         const val INITIAL_ADDRESS_EXTRA = "INITIAL_ADDRESS_EXTRA"
         private const val MAIN_ADDRESS_EXTRA = "MAIN_ADDRESS_EXTRA"
+        private const val IS_FROM_CHECKOUT = "IS_FROM_CHECKOUT"
+        private const val LATITUDE_QUERY_PARAM = "lat"
+        private const val LONGITUDE_QUERY_PARAM = "lng"
+        private const val COURBE_ISO_ERROR = "mapError"
         fun createIntent(
             source: Context,
             address: UserAddress? = null,
             isMainAddress: Boolean? = null,
-            restrictToCurrentStore: Boolean = false
+            restrictToCurrentStore: Boolean = false,
+            isFromCheckout: Boolean = false,
         ): Intent {
             return if (FeatureFlippingConfig.isAddressRectificationEnabled()) {
                 source.intentFor<EditShippingAddressActivity>().apply {
                     address?.let { putExtra(INITIAL_ADDRESS_EXTRA, address) }
                     putExtra(MAIN_ADDRESS_EXTRA, isMainAddress)
+                    putExtra(IS_FROM_CHECKOUT, isFromCheckout)
                 }
             } else AccountEditShippingAddressActivity.createIntent(
                 source,
@@ -46,10 +55,35 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
     }
 
     @Inject
-    lateinit var viewModelFactory: EditShippingAddressViewModelFactory
+    lateinit var editShippingAddressViewModelAssets: EditShippingAddressViewModelAsset
+    @Inject
+    lateinit var urlEnvConfig: UrlEnvConfig
 
-    private val viewModel: EditShippingAddressViewModel by viewModels { viewModelFactory }
+    val viewModelFactory by lazy {
+        EditShippingAddressViewModelFactory(
+            editShippingAddressViewModelAssets,
+            if (intent.getBooleanExtra(IS_FROM_CHECKOUT, false)) {
+                AddressFreeEntryScope.CHECKOUT
+            } else AddressFreeEntryScope.ACCOUNT
+        )
+    }
 
+    private val viewModel: EditShippingAddressViewModel by viewModels {
+        viewModelFactory
+    }
+
+    override fun onNewIntent(intent: Intent?) {
+        intent?.data?.let {
+            if (it.encodedPath?.contains(COURBE_ISO_ERROR) == true) {
+                viewModel.onLocationRetrieveError()
+            } else {
+                viewModel.addressFreeEntryViewModel.onLocationRetrieved(
+                    it.getQueryParameter(LATITUDE_QUERY_PARAM).orEmpty(),
+                    it.getQueryParameter(LONGITUDE_QUERY_PARAM).orEmpty()
+                )
+            }
+        }
+    }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         injector.appComponent().inject(this)
@@ -65,6 +99,9 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
                     is EditShippingAddressViewModel.SingleEvent.Finish -> {
                         it.result?.let { setResult(it) }
                         finish()
+                    }
+                    is EditShippingAddressViewModel.SingleEvent.RetrieveLocation -> {
+                        startCourbeIsoGeolocation(it)
                     }
                     else -> {}
                 }
@@ -102,7 +139,8 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
                         onDelete = ::onDelete,
                         onClickAddressInput = ::onClickAddressInput,
                         onClickCloseSuggestions = ::onClickCloseSuggestions,
-                        addressFreeEntryViewModel = viewModel.addressFreeEntryViewModel
+                        addressFreeEntryViewModel = viewModel.addressFreeEntryViewModel,
+                        onRetryRetrieveLocation = ::onClickAddressFreeEntry
                     )
                 }
             }
@@ -115,5 +153,18 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
         } else {
             super.onBackPressed()
         }
+    }
+
+    private fun startCourbeIsoGeolocation(
+        locationEvent: EditShippingAddressViewModel.SingleEvent.RetrieveLocation
+    ) {
+        openCustomTab(
+            url = CourbeIsoHelper.buildCourbeIsoGeolocationMapUri(
+                path = urlEnvConfig.courbeIsoCoordinatesUrl,
+                address = locationEvent.address,
+                zipCode = locationEvent.zipCode,
+                city = locationEvent.city
+            )
+        )
     }
 }

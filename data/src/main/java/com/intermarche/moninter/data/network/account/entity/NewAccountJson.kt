@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.account.entity
 
 import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.data.network.account.management.UserAddressesJson
 import com.intermarche.moninter.domain.account.Account
 
 @Keep
@@ -35,6 +36,7 @@ data class NewAccountJson(
 
     @Keep
     data class NewAddressJson(
+        @SerializedName("id") val id: Int? = null,
         @SerializedName("isMainAddress") val isMainAddress: Boolean?,
         @SerializedName("type") val type: AddressType?,
         @SerializedName("line1") val floor: String?,
@@ -43,7 +45,25 @@ data class NewAccountJson(
         @SerializedName("line4") val sublocality: String?,
         @SerializedName("city") val city: String?,
         @SerializedName("country") val country: String?,
-        @SerializedName("postalCode") val postalCode: String?
+        @SerializedName("postalCode") val postalCode: String?,
+        @SerializedName("label") val label: String? = null,
+        @SerializedName("cheksum") val checksum: String? = null,
+        @SerializedName("ignoreValidation") val ignoreValidation: Boolean? = null,
+        @SerializedName("deliveryNote") val deliveryNote: String? = null,
+        @SerializedName("phoneNumber") val phoneNumber: String? = null,
+        @SerializedName("mobilePhoneNumber") val mobilePhoneNumber: String? = null,
+        @SerializedName("doorCode") val doorCode: String? = null,
+        @SerializedName("elevator") val hasElevator: Boolean? = null,
+        @SerializedName("coordinates") val coordinates: AddressCoordinatesJson? = null,
+        @SerializedName("apartment") val isFlat: Boolean? = null,
+        @SerializedName("validity") val validity: UserAddressesJson.ValidityJson? = null,
+        @SerializedName("lastName") val lastName: String? = null,
+        @SerializedName("firstName") val firstName: String? = null,
+    )
+
+    data class AddressCoordinatesJson(
+        @SerializedName("latitude") val latitude: Double?,
+        @SerializedName("longitude") val longitude: Double?,
     )
 
     @Keep

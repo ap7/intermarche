@@ -9,10 +9,10 @@ import android.view.MotionEvent
 import android.view.View
 import androidx.activity.viewModels
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.res.stringResource
 import androidx.core.app.ActivityCompat
-import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -109,11 +109,7 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
@@ -412,57 +408,46 @@ class HomeActivity :
             })
         }
 
-        viewModel.homePromotionSliderState.map { it.isVisible }.distinctUntilChanged().onEach {
-            bindings.homePromotionSlider.isVisible = it
-        }.launchIn(lifecycleScope)
-
-        bindings.homePromotionSlider.apply {
-            setContent {
-                val homePromotionSliderState =
-                    viewModel.homePromotionSliderState.collectAsStateWithLifecycle()
-                MonInterTheme {
-                    HomePromotionSliderComposable(
-                        shopsState = homePromotionSliderState.value,
-                        onHomeShopRedirection = {
-                            redirectToShop(it)
-                        },
-                        onHomeShopSelected = { shopSelected ->
-                            viewModel.onHomeShopSelected(shopSelected)
-                        },
-                        retryFetch = {
-                            viewModel.retryFetchHomeShopProductList()
-                        },
-                        listenerCellProduct = { action: CellProductActions,
-                            cell: CellProductModel ->
-                            when (action) {
-                                CellProductActions.PRODUCT -> {
-                                    showDetailsProduct(cell.product)
-                                    tagManager.tagInteractionOnHomeSliderProduct(
-                                        cell.product.idProduit
-                                    )
-                                }
-                                CellProductActions.SHOPPING_LIST -> {
-                                    addToShoppingCartList(cell.product)
-                                }
-                                CellProductActions.ADD_CART -> {
-                                    addToShoppingCart(cell.product, false, null)
-                                }
-                                CellProductActions.ADD_CART_QUANTITY -> {
-                                    addToShoppingCart(cell.product, true, null)
-                                }
-                                CellProductActions.ALTERNATIVES -> {
-                                    // Nothing to do
-                                }
-                                CellProductActions.DELETE -> {
-                                    // Nothing to do
-                                }
-                                CellProductActions.COMMENT -> {
-                                    // Nothing to do
-                                }
+        bindings.homePromotionSlider.setContent {
+            val homePromotionSliderState =
+                viewModel.homePromotionSliderState.collectAsStateWithLifecycle()
+            MonInterTheme {
+                HomePromotionSliderComposable(
+                    modifier = Modifier,
+                    shopsState = homePromotionSliderState.value,
+                    onHomeShopRedirection = {
+                        redirectToShop(it)
+                    },
+                    onHomeShopSelected = { shopSelected ->
+                        viewModel.onHomeShopSelected(shopSelected)
+                    },
+                    retryFetch = {
+                        viewModel.retryFetchHomeShopProductList()
+                    },
+                    listenerCellProduct = { action: CellProductActions,
+                        cell: CellProductModel ->
+                        when (action) {
+                            CellProductActions.PRODUCT -> {
+                                showDetailsProduct(cell.product)
+                                tagManager.tagInteractionOnHomeSliderProduct(
+                                    cell.product.idProduit
+                                )
+                            }
+                            CellProductActions.SHOPPING_LIST -> {
+                                addToShoppingCartList(cell.product)
+                            }
+                            CellProductActions.ADD_CART -> {
+                                addToShoppingCart(cell.product, false, null)
+                            }
+                            CellProductActions.ADD_CART_QUANTITY -> {
+                                addToShoppingCart(cell.product, true, null)
+                            }
+                            CellProductActions.ALTERNATIVES, CellProductActions.DELETE, CellProductActions.COMMENT -> {
+                                // Nothing to do
                             }
                         }
-                    )
-                }
+                    }
+                )
             }
         }
 

@@ -17,19 +17,15 @@ class ABTest(
 ) : StartAppWorker() {
 
     private suspend fun updateData() {
-        val remoteConfigBoolean = remoteConfig.getRemoteConfigBoolean(homeShopsSliderKey)
-        isAbTestShowHomeShopsSliderEnabled.value = remoteConfigBoolean
 
         val remoteConfigAbTestHomeBlocShowProductNumberBoolean =
             remoteConfig.getRemoteConfigBoolean(homeBlocProductNumberKey)
         isAbTestShowHomeBlocProductNumberEnabled.value = remoteConfigAbTestHomeBlocShowProductNumberBoolean
     }
 
-    val isAbTestShowHomeShopsSliderEnabled = MutableStateFlow(false)
     val isAbTestShowHomeBlocProductNumberEnabled = MutableStateFlow(false)
 
     companion object {
-        private const val homeShopsSliderKey = "abTestShowHomeShopsSlider"
         private const val homeBlocProductNumberKey = "abTestHomeBlocShowProductNumber"
     }
 

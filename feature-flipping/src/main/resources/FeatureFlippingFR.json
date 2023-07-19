@@ -277,12 +277,6 @@
       "isEnabled": true
     },
     {
-      "id": "ab_test_slider_home_page",
-      "name": "Slider Home AbTest",
-      "description": "FF pour activer ou désactivé AB_Test ",
-      "isEnabled": true
-    },
-    {
       "id": "consomieux_form_v2",
       "name": "ConsoMieux Form V2",
       "description": "",

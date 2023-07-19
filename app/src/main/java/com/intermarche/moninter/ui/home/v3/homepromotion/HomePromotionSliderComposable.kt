@@ -40,9 +40,11 @@ import com.intermarche.moninter.ui.product.productcell.CellProductCartRendering
 import com.intermarche.moninter.ui.product.productcell.CellProductRenderChooser
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 
+@Suppress("LongMethod")
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun HomePromotionSliderComposable(
+    modifier: Modifier = Modifier,
     shopsState: HomePromotionSliderState,
     onHomeShopSelected: (HomeShop) -> Unit,
     retryFetch: () -> Unit,
@@ -51,7 +53,7 @@ fun HomePromotionSliderComposable(
 ) {
     if (shopsState.homeShops.isNotEmpty()) {
         Column(
-            Modifier
+            modifier = modifier
                 .fillMaxWidth()
                 .background(ItmColors.blueGrey)
                 .padding(top = 8.dp, bottom = 16.dp)

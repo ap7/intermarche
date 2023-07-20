@@ -146,7 +146,7 @@ private fun LoyaltyResponseExtendedJson.DeferredBalances.toLoyaltyBalance():
 
 internal fun String?.toLoyaltyChannel(): LoyaltyState.LoyaltyChannel? {
     return when {
-        isNullOrBlank() -> LoyaltyState.LoyaltyChannel.COMMON
+        isNullOrBlank() || this == "GEN" -> LoyaltyState.LoyaltyChannel.COMMON
         this == "PDV" -> LoyaltyState.LoyaltyChannel.PDV
         this == "POC" -> LoyaltyState.LoyaltyChannel.POSTO
         else -> null

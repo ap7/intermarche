@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.widget.FrameLayout
+import androidx.activity.OnBackPressedCallback
 import androidx.annotation.DrawableRes
 import androidx.annotation.Keep
 import androidx.annotation.StringRes
@@ -89,6 +90,15 @@ abstract class NavigableActivity(
             .setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
         initToolbar()
         initBottomBar()
+
+        val backPressedCallback = object : OnBackPressedCallback(enabled = isRootActivity) {
+            override fun handleOnBackPressed() {
+                if (!dismissUsabileFragmentsIfNeeded()) {
+                    NavigationBehaviour.onBackPressed(this@NavigableActivity)
+                }
+            }
+        }
+        onBackPressedDispatcher.addCallback(this, backPressedCallback)
     }
 
     override fun onNewIntent(intent: Intent?) {
@@ -172,16 +182,6 @@ abstract class NavigableActivity(
 
     override fun onTabUnselected(tab: Tab) {
         // Nothing to do
-    }
-
-    override fun onBackPressed() {
-        if (!dismissUsabileFragmentsIfNeeded()) {
-            if (isRootActivity) {
-                NavigationBehaviour.onBackPressed(this)
-            } else {
-                super.onBackPressed()
-            }
-        }
     }
 
     private fun initBottomBar() {

@@ -18,8 +18,8 @@ import com.intermarche.moninter.domain.retailmedia.RetailMediaAdFormat
 import com.intermarche.moninter.domain.retailmedia.RetailMediaRequest
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
-import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
+import com.intermarche.moninter.domain.store.prospectus.ProspectusSummary
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.domain.store.shop.Shop
@@ -34,8 +34,6 @@ import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.mapStateWithRetry
 import com.intermarche.moninter.ui.shared.dialog.QuantityUpdateViewModel
 import com.intermarche.moninter.ui.shared.views.product.filter.RefineFABState
-import com.intermarche.moninter.utils.empty
-import com.intermarche.moninter.utils.ifPresent
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Observable
 import io.reactivex.Scheduler
@@ -51,7 +49,6 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.rx2.await
 
 @Suppress("LongParameterList")
 class ShopViewModelFactory(
@@ -113,7 +110,7 @@ class ShopViewModel(
         MutableSharedFlow()
     val redirectToProspectus: SharedFlow<RedirectProspectusData> = _redirectToProspectus
 
-    private var specificProspectus: HomeProspectus? = null
+    private var specificProspectus: ProspectusSummary? = null
 
     private var fetchedShop: Shop? = null
 
@@ -188,13 +185,10 @@ class ShopViewModel(
         viewModelScope.launch(backgroundDispatcher) {
             val currentShopCampaignDesignation = fetchedShop?.campaignDesignation
             if (!currentShopCampaignDesignation.isNullOrEmpty()) {
-                val storeOpt = storesManager.getStoreSafe().onErrorReturnItem(empty()).await()
-                storeOpt.ifPresent { store ->
-                    specificProspectus = prospectusUseCase.getHomeProspectuses(store.id, true)
-                        .mapCatching { listProspectus ->
-                            listProspectus.find { it.campaignDesignation == currentShopCampaignDesignation }
-                        }.getOrNull()
-                }
+                specificProspectus = prospectusUseCase.getProspectusSummaryList(true)
+                    .mapCatching { listProspectus ->
+                        listProspectus.find { it.campaignDesignation == currentShopCampaignDesignation }
+                    }.getOrNull()
             }
         }
     }

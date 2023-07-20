@@ -7,7 +7,7 @@ import org.threeten.bp.ZonedDateTime
 
 @Parcelize
 @Keep
-data class HomeProspectus(
+data class ProspectusSummary(
     val name: String,
     val thumbnailUrl: String,
     val validityStartDate: ZonedDateTime,

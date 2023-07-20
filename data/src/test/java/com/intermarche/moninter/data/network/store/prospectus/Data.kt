@@ -5,10 +5,10 @@ import com.intermarche.moninter.data.network.product.ProductJson.ProductTypeJson
 import com.intermarche.moninter.data.network.product.ProductJson.UnitSalesPriceTypeJson
 import com.intermarche.moninter.domain.product.CurrentlyBenefit
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
-import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
+import com.intermarche.moninter.domain.store.prospectus.ProspectusSummary
 import com.intermarche.moninter.utils.toZonedDateTime
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
@@ -21,7 +21,7 @@ class Data {
     class Json {
 
         val prospectus1 by lazy {
-            HomeProspectusResponseJson.HomeProspectusJson(
+            ProspectusSummaryResponseJson.ProspectusSummaryJson(
                 name = "Les 4 semaines les moins chères de France",
                 catalogId = 3255,
                 catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118GRJanvier2?v=v01",
@@ -48,7 +48,7 @@ class Data {
         }
 
         val prospectus2 by lazy {
-            HomeProspectusResponseJson.HomeProspectusJson(
+            ProspectusSummaryResponseJson.ProspectusSummaryJson(
                 name = "En gros, c'est moins cher.",
                 catalogId = 3257,
                 catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118MGGros_Volume?v=v01",
@@ -64,7 +64,7 @@ class Data {
         }
 
         val prospectus3 by lazy {
-            HomeProspectusResponseJson.HomeProspectusJson(
+            ProspectusSummaryResponseJson.ProspectusSummaryJson(
                 name = "Qui a dit que le petit déj devait être petit ?",
                 catalogId = 3290,
                 catalogUrl = "https://www.intermarche.com/home/prospectus.html/proximite/0118MGPetit_Dejeuner?v=v01",
@@ -254,7 +254,7 @@ class Data {
 
     class Domain {
         val prospectus1 by lazy {
-            HomeProspectus(
+            ProspectusSummary(
                 name = "Les 4 semaines les moins chères de France",
                 thumbnailUrl = "https://intermarche.webalogues.fr/uploads/catalog/3255/images/3/0.jpg",
                 validityStartDate = ZonedDateTime.of(2018, 1, 16, 0, 0, 6, 0, ZoneId.of("+01:00")),
@@ -266,7 +266,7 @@ class Data {
         }
 
         val prospectusIpaper by lazy {
-            HomeProspectus(
+            ProspectusSummary(
                 name = "name",
                 thumbnailUrl = "https://intermarche.webalogues.fr/uploads/catalog/3255/images/3/0.jpg",
                 validityStartDate = ZonedDateTime.of(2018, 1, 16, 0, 0, 6, 0, ZoneId.of("+01:00")),
@@ -277,7 +277,7 @@ class Data {
         }
 
         val prospectus2 by lazy {
-            HomeProspectus(
+            ProspectusSummary(
                 name = "En gros, c'est moins cher.",
                 thumbnailUrl = "https://intermarche.webalogues.fr/uploads/catalog/3257/images/3/0.jpg",
                 validityStartDate = ZonedDateTime.of(2018, 1, 9, 0, 0, 23, 0, ZoneId.of("+01:00")),
@@ -289,7 +289,7 @@ class Data {
         }
 
         val prospectus3 by lazy {
-            HomeProspectus(
+            ProspectusSummary(
                 name = "Qui a dit que le petit déj devait être petit ?",
                 thumbnailUrl = "https://intermarche.webalogues.fr/uploads/catalog/3290/images/3/0.jpg",
                 validityStartDate = ZonedDateTime.of(2018, 1, 16, 0, 0, 14, 0, ZoneId.of("+01:00")),

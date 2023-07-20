@@ -1,16 +1,32 @@
 package com.intermarche.moninter.domain.store.prospectus
 
+import com.intermarche.moninter.domain.store.user.StoreStatusException
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
+import com.intermarche.moninter.domain.store.user.UserShouldChoose
+import com.intermarche.moninter.utils.runSuspendCatching
 import io.reactivex.Single
 
 class ProspectusProviderUseCase(
-    private val prospectusRepository: ProspectusRepository
+    private val prospectusRepository: ProspectusRepository,
+    private val userLocalStoreRepository: UserLocalStoreRepository,
 ) {
 
-    suspend fun getHomeProspectuses(
-        storeId: String,
-        forceLoad: Boolean = false
-    ): Result<List<HomeProspectus>> {
-        return prospectusRepository.getHomeProspectuses(storeId, forceLoad)
+    suspend fun getProspectusSummaryList(
+        forceLoad: Boolean = false,
+        isIpaperEnabled: Boolean = false
+    ): Result<List<ProspectusSummary>> {
+        return if (isIpaperEnabled) {
+            prospectusRepository.getProspectusIpaperSummaryList(forceLoad)
+        } else {
+            runSuspendCatching {
+                val storeId =
+                    userLocalStoreRepository.getLocalStore()?.id ?: throw StoreStatusException(
+                        UserShouldChoose
+                    )
+
+                prospectusRepository.getProspectusSummaryListByStore(storeId, forceLoad).getOrThrow()
+            }
+        }
     }
 
     fun getProspectusProductsAndFilters(

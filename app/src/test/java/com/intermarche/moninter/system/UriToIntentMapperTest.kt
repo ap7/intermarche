@@ -13,9 +13,8 @@ import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
-import com.intermarche.moninter.domain.store.user.StorePresent
+import com.intermarche.moninter.domain.store.prospectus.ProspectusSummary
 import com.intermarche.moninter.domain.store.user.StoreStatusException
 import com.intermarche.moninter.domain.store.user.UserShouldChoose
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -104,8 +103,6 @@ class UriToIntentMapperTest {
     private lateinit var mockPreferences: SharedPreferences
 
     private val store = Data().domain.store
-
-    private val storeStatusPresent = StorePresent(store)
 
     private lateinit var intentMapper: UriToIntentMapper
 
@@ -657,7 +654,7 @@ class UriToIntentMapperTest {
     fun should_map_intent_to_prospectus() {
         runTest {
             // given
-            val prospectus = HomeProspectus(
+            val prospectus = ProspectusSummary(
                 name = "Les 4 semaines les moins chères de France",
                 thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/uploads/catalog/3255/images/3/0.jpg",
                 validityStartDate = mock(),
@@ -669,8 +666,8 @@ class UriToIntentMapperTest {
             given(userStoreManager.getStoreOrError()).willReturn(
                 Single.just(store)
             )
-            given(prospectusProviderUseCase.getHomeProspectuses(storeStatusPresent.store.id)).willReturn(
-                Result.success(listOf(prospectus))
+            given(prospectusProviderUseCase.getProspectusSummaryList(any(), any())).willReturn(
+                eq(Result.success(listOf(prospectus)))
             )
             // when
             val result = intentMapper.dispatchData(Uri.parse(prospectusLink)).getOrThrow()
@@ -686,7 +683,7 @@ class UriToIntentMapperTest {
     @Test
     fun should_get_exception_when_dispatch_and_prospectus_not_found() {
         runTest {
-            val prospectus = HomeProspectus(
+            val prospectus = ProspectusSummary(
                 name = "Les 4 semaines les moins chères de France",
                 thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/uploads/catalog/3255/images/3/0.jpg",
                 validityStartDate = mock(),
@@ -696,8 +693,8 @@ class UriToIntentMapperTest {
                 campaignDesignation = "050727062023-PfTm5nRF"
             )
 
-            given(prospectusProviderUseCase.getHomeProspectuses(storeStatusPresent.store.id)).willReturn(
-                Result.success(listOf(prospectus))
+            given(prospectusProviderUseCase.getProspectusSummaryList(any(), any())).willReturn(
+                eq(Result.success(listOf(prospectus)))
             )
             given(userStoreManager.getStoreOrError()).willReturn(
                 Single.just(
@@ -749,10 +746,12 @@ class UriToIntentMapperTest {
     @Test
     fun should_dispatch_prospectusHub_link_to_splash_screen_when_no_store() = runTest {
         // given
-        given(userStoreManager.getStoreOrError()).willReturn(
-            Single.error(
-                StoreStatusException(
-                    UserShouldChoose
+        given(prospectusProviderUseCase.getProspectusSummaryList(any(), any())).willReturn(
+            eq(
+                Result.failure(
+                    StoreStatusException(
+                        UserShouldChoose
+                    )
                 )
             )
         )

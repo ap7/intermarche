@@ -245,9 +245,9 @@ import com.intermarche.moninter.domain.stickers.StickersOperation
 import com.intermarche.moninter.domain.stickers.StickersOperationsRepository
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
-import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
+import com.intermarche.moninter.domain.store.prospectus.ProspectusSummary
 import com.intermarche.moninter.domain.store.shop.Gallery
 import com.intermarche.moninter.domain.store.shop.HomeShops
 import com.intermarche.moninter.domain.store.shop.Shop
@@ -516,10 +516,10 @@ class DataModule {
     fun provideHomeProspectusCache(
         gson: Gson,
         diskLruCache: DiskLruCache
-    ): Cache<Array<HomeProspectus>> {
+    ): Cache<Array<ProspectusSummary>> {
         return LRUPersistentCache(
             gson,
-            Array<HomeProspectus>::class.java,
+            Array<ProspectusSummary>::class.java,
             diskLruCache,
             TTL.expiringAfter(Duration.of(PROSPECTUS_TTL, ChronoUnit.HOURS))
         )
@@ -579,13 +579,13 @@ class DataModule {
     @Singleton
     fun provideNetworkProspectusRepository(
         apiWs: ProspectusITMApi,
-        cacheHomeProspectus: Cache<Array<HomeProspectus>>,
+        cacheProspectusSummary: Cache<Array<ProspectusSummary>>,
         cacheProspectus: Cache<Prospectus>,
         cacheProducts: Cache<ProspectusProductListResponseJson>
     ): ProspectusRepository {
         return NetworkProspectusRepository(
             apiWs,
-            cacheHomeProspectus,
+            cacheProspectusSummary,
             cacheProspectus,
             cacheProducts
         )

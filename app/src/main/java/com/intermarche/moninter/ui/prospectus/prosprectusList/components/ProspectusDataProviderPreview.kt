@@ -1,13 +1,13 @@
 package com.intermarche.moninter.ui.prospectus.prosprectusList.components
 
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
-import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
+import com.intermarche.moninter.domain.store.prospectus.ProspectusSummary
 import org.threeten.bp.ZoneId
 import org.threeten.bp.ZonedDateTime
 
-class ProspectusDataProviderPreview : PreviewParameterProvider<HomeProspectus> {
-    override val values: Sequence<HomeProspectus> = sequenceOf(
-        HomeProspectus(
+class ProspectusDataProviderPreview : PreviewParameterProvider<ProspectusSummary> {
+    override val values: Sequence<ProspectusSummary> = sequenceOf(
+        ProspectusSummary(
             name = "Les 4 semaines les moins chères de France",
             thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/" +
                 "proximite/uploads/catalog/3255/images/3/0.jpg",

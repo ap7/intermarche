@@ -4,14 +4,14 @@ import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 
 @Keep
-data class HomeProspectusResponseJson(
+data class ProspectusSummaryResponseJson(
     @SerializedName("response") val code: Int,
     @SerializedName("message") val message: String,
-    @SerializedName("catalogs") val homeProspectuses: List<HomeProspectusJson>
+    @SerializedName("catalogs") val prospectusSummaryList: List<ProspectusSummaryJson>
 ) {
 
     @Keep
-    data class HomeProspectusJson(
+    data class ProspectusSummaryJson(
         @SerializedName("name") val name: String,
         @SerializedName("catalogid", alternate = arrayOf("prospectusCode")) val catalogId: Long,
         @SerializedName("cataloglink", alternate = arrayOf("prospectusLink")) val catalogUrl: String,

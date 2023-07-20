@@ -2078,11 +2078,9 @@ class AppModule(private val application: Application) {
 
     @Provides
     fun provideProspectusViewModelFactoryBuilder(
-        prospectusUseCase: ProspectusProviderUseCase,
-        storeManager: UserStoresManager
+        prospectusUseCase: ProspectusProviderUseCase
     ) = ProspectusListViewModelFactory(
-        prospectusUseCase,
-        storeManager
+        prospectusUseCase
     )
 
     @Provides

@@ -3,10 +3,12 @@ package com.intermarche.moninter.domain.store.prospectus
 import io.reactivex.Single
 
 interface ProspectusRepository {
-    suspend fun getHomeProspectuses(
+    suspend fun getProspectusSummaryListByStore(
         storeId: String,
         forceLoad: Boolean = false
-    ): Result<List<HomeProspectus>>
+    ): Result<List<ProspectusSummary>>
+
+    suspend fun getProspectusIpaperSummaryList(forceLoad: Boolean): Result<List<ProspectusSummary>>
 
     fun getProspectus(
         prospectusId: Long,

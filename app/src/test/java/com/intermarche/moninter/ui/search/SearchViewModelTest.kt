@@ -142,19 +142,18 @@ class SearchViewModelTest {
     private val productData = ProductData()
     private val storeData = StoreData()
     private lateinit var searchViewModel: SearchViewModel
-    private lateinit var shoppingCart: ShoppingCart
     private lateinit var resources: AndroidResources
     private val mockPreferences = mock<SharedPreferences>()
     private val mockCartsState = MutableStateFlow(CartsState.EmptyCart)
 
     @Mock
     private lateinit var consentManager: ConsentManager
-
+    @Mock
+    private lateinit var shoppingCart: ShoppingCart
     @Before
     fun before() {
         ItmSchedulers.initForTests()
-        MockitoAnnotations.initMocks(SearchViewModelTest::class.java)
-        shoppingCart = mock()
+        MockitoAnnotations.openMocks(SearchViewModelTest::class.java)
         givenCart(emptyList())
         given(storesManager.getStoreOrError()).willReturn(
             Single.just(storeData.domain.store.copy(id = "pdvId"))

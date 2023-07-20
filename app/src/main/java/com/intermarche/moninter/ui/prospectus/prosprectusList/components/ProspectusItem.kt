@@ -20,7 +20,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
+import com.intermarche.moninter.domain.store.prospectus.ProspectusSummary
 import com.intermarche.moninter.ui.ImageLoadingAnimation
 import com.intermarche.moninter.ui.ImageLoadingOptions
 import com.intermarche.moninter.ui.ImageLoadingPlaceholders
@@ -108,10 +108,10 @@ fun ProspectusInfo(uiHomeProspectus: UiHomeProspectus) {
 @Preview(showBackground = true)
 @Composable
 fun ProspectusImagePreview(
-    @PreviewParameter(ProspectusDataProviderPreview::class) fakeHomeProspectus: HomeProspectus
+    @PreviewParameter(ProspectusDataProviderPreview::class) fakeProspectusSummary: ProspectusSummary
 ) {
     val fakeUiHomeProspectus = UiHomeProspectus(
-        homeProspectus = fakeHomeProspectus,
+        prospectusSummary = fakeProspectusSummary,
         name = "",
         thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/" +
             "uploads/catalog/3255/images/3/0.jpg",
@@ -127,10 +127,10 @@ fun ProspectusImagePreview(
 @Preview(showBackground = true)
 @Composable
 fun ProspectusInfoPreview(
-    @PreviewParameter(ProspectusDataProviderPreview::class) fakeHomeProspectus: HomeProspectus
+    @PreviewParameter(ProspectusDataProviderPreview::class) fakeProspectusSummary: ProspectusSummary
 ) {
     val fakeUiHomeProspectus = UiHomeProspectus(
-        homeProspectus = fakeHomeProspectus,
+        prospectusSummary = fakeProspectusSummary,
         name = "Les 4 semaines les moins chères de France",
         thumbnailUrl = "",
         validity = "Du 16/01 au 21/01",
@@ -145,10 +145,10 @@ fun ProspectusInfoPreview(
 @Preview(showBackground = true)
 @Composable
 fun ProspectusItemPreview(
-    @PreviewParameter(ProspectusDataProviderPreview::class) fakeHomeProspectus: HomeProspectus
+    @PreviewParameter(ProspectusDataProviderPreview::class) fakeProspectusSummary: ProspectusSummary
 ) {
     val fakeUiHomeProspectus = UiHomeProspectus(
-        homeProspectus = fakeHomeProspectus,
+        prospectusSummary = fakeProspectusSummary,
         name = "Les 4 semaines les moins chères de France",
         thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/" +
             "uploads/catalog/3255/images/3/0.jpg",

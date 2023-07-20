@@ -8,10 +8,10 @@ import com.intermarche.moninter.data.network.store.prospectus.Data.Json
 import com.intermarche.moninter.domain.product.CurrentlyBenefit
 import com.intermarche.moninter.domain.product.search.FilterType
 import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
+import com.intermarche.moninter.domain.store.prospectus.ProspectusSummary
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.BuildConfig
@@ -47,7 +47,7 @@ class NetworkProspectusRepositoryTest {
     private lateinit var apiItm: ProspectusITMApi
 
     @Mock
-    private lateinit var homeProspectusCache: Cache<Array<HomeProspectus>>
+    private lateinit var prospectusSummaryCache: Cache<Array<ProspectusSummary>>
 
     @Mock
     private lateinit var prospectusCache: Cache<Prospectus>
@@ -73,7 +73,7 @@ class NetworkProspectusRepositoryTest {
 
         repository = NetworkProspectusRepository(
             apiItm,
-            homeProspectusCache,
+            prospectusSummaryCache,
             prospectusCache,
             prospectusListCache
         )
@@ -88,40 +88,6 @@ class NetworkProspectusRepositoryTest {
     }
 
     @Test
-    fun should_choose_regular_api_FF_ipaper_OFF() {
-        runTest {
-            given(
-                mockPrefs.getBoolean(
-                    eq(FeatureFlippingConfig.getProspectusIpaperId()),
-                    any()
-                )
-            ).willReturn(false)
-            given(apiItm.getProspectusesIpaper("2")).willReturn(ProspectusIpaperListJson())
-            given(apiItm.getProspectuses("2")).willReturn(listOf())
-            repository.getHomeProspectuses("2")
-            verify(apiItm, once()).getProspectuses(eq("2"))
-            verify(apiItm, never()).getProspectusesIpaper(eq("2"))
-        }
-    }
-
-    @Test
-    fun should_choose_ipaper_api_FF_ON() {
-        runTest {
-            given(
-                mockPrefs.getBoolean(
-                    eq(FeatureFlippingConfig.getProspectusIpaperId()),
-                    any()
-                )
-            ).willReturn(true)
-            given(apiItm.getProspectusesIpaper("2")).willReturn(ProspectusIpaperListJson())
-            given(apiItm.getProspectuses("2")).willReturn(listOf())
-            repository.getHomeProspectuses("2")
-            verify(apiItm, never()).getProspectuses(eq("2"))
-            verify(apiItm, once()).getProspectusesIpaper(eq("2"))
-        }
-    }
-
-    @Test
     fun should_get_homeProspectuses() {
         runTest {
             given(
@@ -131,7 +97,7 @@ class NetworkProspectusRepositoryTest {
                 )
             ).willReturn(false)
             // Given
-            given(apiItm.getProspectuses("2")).willReturn(
+            given(apiItm.getProspectusesByStoreId("2")).willReturn(
                 listOf(
                     data.json.prospectus1,
                     data.json.prospectus2,
@@ -139,7 +105,7 @@ class NetworkProspectusRepositoryTest {
                 )
             )
             // Then
-            Truth.assertThat(repository.getHomeProspectuses("2"))
+            Truth.assertThat(repository.getProspectusSummaryListByStore("2"))
                 .isEqualTo(
                     Result.success(
                         listOf(
@@ -149,7 +115,7 @@ class NetworkProspectusRepositoryTest {
                         )
                     )
                 )
-            verify(homeProspectusCache).put(
+            verify(prospectusSummaryCache).put(
                 eq("2"),
                 eq(
                     arrayOf(
@@ -172,14 +138,14 @@ class NetworkProspectusRepositoryTest {
                     FeatureFlippingConfig.isProspectusIpaperEnabled()
                 )
             ).willReturn(false)
-            given(apiItm.getProspectuses(any())).willReturn(
+            given(apiItm.getProspectusesByStoreId(any())).willReturn(
                 listOf()
             )
 
             // Then
-            Truth.assertThat(repository.getHomeProspectuses("2"))
-                .isEqualTo(Result.success(listOf<HomeProspectus>()))
-            verify(homeProspectusCache, once()).get(any())
+            Truth.assertThat(repository.getProspectusSummaryListByStore("2"))
+                .isEqualTo(Result.success(listOf<ProspectusSummary>()))
+            verify(prospectusSummaryCache, once()).get(any())
         }
     }
 
@@ -194,7 +160,7 @@ class NetworkProspectusRepositoryTest {
                     FeatureFlippingConfig.isProspectusIpaperEnabled()
                 )
             ).willReturn(false)
-            given(homeProspectusCache.get(eq("12345"))).willReturn(
+            given(prospectusSummaryCache.get(eq("12345"))).willReturn(
                 arrayOf(
                     data.domain.prospectus1,
                     data.domain.prospectus2,
@@ -203,7 +169,7 @@ class NetworkProspectusRepositoryTest {
             )
 
             // When
-            val test = repository.getHomeProspectuses("12345").getOrNull()
+            val test = repository.getProspectusSummaryListByStore("12345").getOrNull()
 
             // Then
             Truth.assertThat(test).isEqualTo(
@@ -229,7 +195,7 @@ class NetworkProspectusRepositoryTest {
             ).willReturn(false)
             // Given
             FeatureFlippingLocal.isTesting = true
-            given(apiItm.getProspectuses(any())).willReturn(
+            given(apiItm.getProspectusesByStoreId(any())).willReturn(
                 listOf(
                     data.json.prospectus1,
                     data.json.prospectus2,
@@ -238,7 +204,8 @@ class NetworkProspectusRepositoryTest {
             )
 
             // When
-            val test = repository.getHomeProspectuses("12345", forceLoad = true).getOrNull()
+            val test =
+                repository.getProspectusSummaryListByStore("12345", forceLoad = true).getOrNull()
             Truth.assertThat(test).isEqualTo(
                 listOf(
                     data.domain.prospectus1,
@@ -247,8 +214,8 @@ class NetworkProspectusRepositoryTest {
                 )
             )
 
-            verify(homeProspectusCache, never()).get(any())
-            verify(homeProspectusCache, once()).put(
+            verify(prospectusSummaryCache, never()).get(any())
+            verify(prospectusSummaryCache, once()).put(
                 eq("12345"),
                 eq(
                     arrayOf(
@@ -272,8 +239,8 @@ class NetworkProspectusRepositoryTest {
                 )
             ).willReturn(false)
             // Given
-            given(apiItm.getProspectuses(any())).willThrow(RuntimeException())
-            given(homeProspectusCache.get(eq("12345"))).willReturn(
+            given(apiItm.getProspectusesByStoreId(any())).willThrow(RuntimeException())
+            given(prospectusSummaryCache.get(eq("12345"))).willReturn(
                 arrayOf(
                     data.domain.prospectus1,
                     data.domain.prospectus2,
@@ -282,7 +249,8 @@ class NetworkProspectusRepositoryTest {
             )
 
             // When
-            val test = repository.getHomeProspectuses("12345", forceLoad = true).getOrNull()
+            val test =
+                repository.getProspectusSummaryListByStore("12345", forceLoad = true).getOrNull()
             Truth.assertThat(test).isEqualTo(
                 listOf(
                     data.domain.prospectus1,
@@ -291,8 +259,8 @@ class NetworkProspectusRepositoryTest {
                 )
             )
 
-            verify(homeProspectusCache, once()).get(any())
-            verify(apiItm, once()).getProspectuses(any())
+            verify(prospectusSummaryCache, once()).get(any())
+            verify(apiItm, once()).getProspectusesByStoreId(any())
         }
     }
 
@@ -306,8 +274,8 @@ class NetworkProspectusRepositoryTest {
                 )
             ).willReturn(true)
             // Given
-            given(apiItm.getProspectusesIpaper(any())).willThrow(RuntimeException())
-            given(homeProspectusCache.get(eq("12345"))).willReturn(
+            given(apiItm.getProspectusesIpaper()).willThrow(RuntimeException())
+            given(prospectusSummaryCache.get(any())).willReturn(
                 arrayOf(
                     data.domain.prospectus1,
                     data.domain.prospectus2,
@@ -316,7 +284,8 @@ class NetworkProspectusRepositoryTest {
             )
 
             // When
-            val test = repository.getHomeProspectuses("12345", forceLoad = true).getOrNull()
+            val test =
+                repository.getProspectusIpaperSummaryList(forceLoad = true).getOrNull()
             Truth.assertThat(test).isEqualTo(
                 listOf(
                     data.domain.prospectus1,
@@ -325,8 +294,8 @@ class NetworkProspectusRepositoryTest {
                 )
             )
 
-            verify(homeProspectusCache, once()).get(any())
-            verify(apiItm, once()).getProspectusesIpaper(eq("12345"))
+            verify(prospectusSummaryCache, once()).get(any())
+            verify(apiItm, once()).getProspectusesIpaper()
         }
     }
 

@@ -2,6 +2,7 @@ package com.intermarche.moninter.domain.store.prospectus
 
 import com.intermarche.moninter.domain.product.Benefit
 import com.intermarche.moninter.domain.product.Product.ProductType.PU
+import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
@@ -19,9 +20,11 @@ class ProspectusProductsInteractorTest {
 
     @Mock
     private lateinit var repository: ProspectusRepository
+    @Mock
+    private lateinit var userLocalStoreRepository: UserLocalStoreRepository
 
     private val useCase by lazy {
-        ProspectusProviderUseCase(repository)
+        ProspectusProviderUseCase(repository, userLocalStoreRepository)
     }
 
     @Before

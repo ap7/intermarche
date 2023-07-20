@@ -6,10 +6,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
-import com.intermarche.moninter.domain.store.user.UserStoresManager
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.home.UiHomeProspectus
-import com.intermarche.moninter.ui.home.toUiHomeProspectus
+import com.intermarche.moninter.ui.home.toUiProspectusSummary
 import com.intermarche.moninter.ui.toState
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -21,20 +21,20 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.rx2.await
 
 class ProspectusListViewModel(
     private val useCase: ProspectusProviderUseCase,
-    private val storeManager: UserStoresManager,
     backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel(), DefaultLifecycleObserver {
 
     private var reload = MutableSharedFlow<Boolean>()
     val state: StateFlow<State<ProspectusGridUiState>> = reload.map { forceLoad ->
-        val store = storeManager.getStoreOrError().await()
         ProspectusGridUiState(
-            useCase.getHomeProspectuses(store.id, forceLoad).getOrThrow()
-                .map { it.toUiHomeProspectus() }
+            useCase.getProspectusSummaryList(
+                isIpaperEnabled = FeatureFlippingConfig.isProspectusIpaperEnabled(),
+                forceLoad = forceLoad
+            ).getOrThrow()
+                .map { it.toUiProspectusSummary() }
         ).toState()
     }.catch {
         emit(it.toState())
@@ -56,11 +56,10 @@ class ProspectusListViewModel(
 }
 
 class ProspectusListViewModelFactory(
-    private val getProspectusUseCase: ProspectusProviderUseCase,
-    private val storeManager: UserStoresManager
+    private val getProspectusUseCase: ProspectusProviderUseCase
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return ProspectusListViewModel(getProspectusUseCase, storeManager) as T
+        return ProspectusListViewModel(getProspectusUseCase) as T
     }
 }
 

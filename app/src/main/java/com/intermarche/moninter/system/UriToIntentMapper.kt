@@ -12,8 +12,8 @@ import com.intermarche.moninter.domain.favourite.FavouriteListsRepository
 import com.intermarche.moninter.domain.product.category.ProductCategory
 import com.intermarche.moninter.domain.product.category.ProductCategoryRepository
 import com.intermarche.moninter.domain.product.details.GetProductDetailsInteractor
-import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
+import com.intermarche.moninter.domain.store.prospectus.ProspectusSummary
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.consent.ConsentManager
@@ -171,14 +171,18 @@ class UriToIntentMapper(
                             activity, StoreLocatorLauncherParams(StoreType.DRIVE)
                         )
                     )
+
                     it.startsWith(FEEDBACK_PATH, ignoreCase = true) -> Result.success(
                         FeedbackActivity.createIntent(activity, uri.lastPathSegment)
                     )
+
                     it.startsWith(CART_PATH, ignoreCase = true) -> Result.success(
                         ShoppingCartActivity.createIntent(activity)
                     )
+
                     it.startsWith(LOYALTY_PATH, ignoreCase = true) ->
                         manageSignedInFeature(AccountAdvantagesActivity.createIntent(activity))
+
                     it.startsWith(CHALLENGES_PATH, ignoreCase = true) ->
                         manageSignedInFeature(
                             if (FeatureFlippingConfig.isGameHubEnabled()) {
@@ -187,20 +191,26 @@ class UriToIntentMapper(
                                 AccountAdvantagesActivity.createIntent(activity, true)
                             }
                         )
+
                     it.startsWith(GAMES_HUB_PATH, ignoreCase = true) ->
                         manageSignedInFeature(GamesHubActivity.createIntent(activity))
+
                     it.startsWith(COMMUNITIES_PATH, ignoreCase = true) ->
                         manageSignedInFeature(CommunitiesActivity.createIntent(activity, false))
+
                     it.startsWith(COMMUNITIES_BUDGET_PATH, ignoreCase = true) ->
                         manageSignedInFeature(CommunitiesActivity.createIntent(activity, true))
+
                     it.startsWith(FID_GAMES_PATH, true) ->
                         manageSignedInFeature(
                             GamesHubActivity.createIntent(activity, GameHubEntry.BIG_GAMES)
                         )
+
                     it.startsWith(INSTANT_GAME_PATH, true) ->
                         manageSignedInFeature(
                             GamesHubActivity.createIntent(activity, GameHubEntry.INSTANT)
                         )
+
                     it.startsWith(BILAN_CONSO_RECAP_PATH) -> manageBilanConso()
                     it.matches(ACCOUNT_STICKERS_PATH.toRegex()) -> Result.success(
                         StickersActivity.createIntent(activity)
@@ -208,11 +218,13 @@ class UriToIntentMapper(
 
                     it.matches(ACCOUNT_CUSTOM_OFFERS_PATH.toRegex()) ->
                         manageSignedInFeature(CustomOffersActivity.createIntent(activity))
+
                     it.matches(ACCOUNT_VOUCHER_PATH.toRegex()) -> Result.success(
                         AccountDiscountsActivityLegacy.createIntent(
                             activity, DiscountLegacyFragmentDisplay.Coupons
                         )
                     )
+
                     it.startsWith(ACCOUNT_PATH, ignoreCase = true) -> Result.success(
                         AccountActivity.createIntent(activity)
                     )
@@ -271,6 +283,7 @@ class UriToIntentMapper(
                             activity, uri
                         )
                     )
+
                     it.matches(MKP_RECAP_PATH.toRegex()) -> manageRemainingItmCart()
                     it.matches(RAYONS_PATH.toRegex()) -> manageNavigationToRayon(uri)
                     it.matches(OPTIN_USER_PATH.toRegex()) -> manageUserOptin(uri)
@@ -467,6 +480,7 @@ class UriToIntentMapper(
                                 fetchUniverse(universeId)
                             }
                         }
+
                         3 -> {
                             val rayonId = pathSegments[2].toIntOrNull()
                             if (universeId != null && rayonId != null) {
@@ -504,6 +518,7 @@ class UriToIntentMapper(
                                 fetchUniverse(universeId)
                             }
                         }
+
                         else -> {
                             throw UniverseNotFound()
                         }
@@ -608,11 +623,13 @@ class UriToIntentMapper(
                                     activity
                                 )
                             }
+
                             "mes-infos" -> {
                                 AccountInfoActivity.createIntent(
                                     activity
                                 )
                             }
+
                             else -> {
                                 AccountActivity.createIntent(activity)
                             }
@@ -684,7 +701,9 @@ class UriToIntentMapper(
                     } else {
                         handleProspectusLink(
                             uri,
-                            prospectusProviderUseCase.getHomeProspectuses(store.id).getOrDefault(
+                            prospectusProviderUseCase.getProspectusSummaryList(
+                                FeatureFlippingConfig.isProspectusIpaperEnabled()
+                            ).getOrDefault(
                                 emptyList()
                             )
                         )
@@ -700,7 +719,7 @@ class UriToIntentMapper(
 
     private fun handleProspectusLink(
         uri: Uri,
-        list: List<HomeProspectus>
+        list: List<ProspectusSummary>
     ): Intent {
         val id = uri.lastPathSegment?.toLong()
             ?: throw IllegalArgumentException("Id in deeplink prospectus is null")
@@ -771,6 +790,7 @@ class UriToIntentMapper(
                     activity
                 )
             )
+
             path?.matches(DETAIL_PRODUCT_WEB_PATH.toRegex()) == true -> productDetailsIntent(
                 uri = uri,
                 onErrorIntent = { originUri -> generateDetailsFallbackIntent(originUri) }
@@ -779,12 +799,14 @@ class UriToIntentMapper(
             path == WEB_PROSPECTUS_HUB -> Result.success(
                 createProspectusHubIntent()
             )
+
             path == STORE_DETAIL_WEB_PATH -> storeDetailIntent()
             path == SHOPS_PROMOS_PATH -> shopPromotionIntent()
             path?.matches(SHOPS_PATH_PATTERN.toRegex()) == true -> shopIntent(uri)
             path?.matches(SEARCH_PATH_PATTERN.toRegex()) == true -> runSuspendCatching {
                 searchIntent(uri)
             }
+
             else -> Result.failure(UnknownAppLinkPath(uri))
         }
     }
@@ -793,7 +815,7 @@ class UriToIntentMapper(
         activity
     )
 
-    private fun Collection<HomeProspectus>.findProspectus(id: Long) =
+    private fun Collection<ProspectusSummary>.findProspectus(id: Long) =
         first { prospectus -> prospectus.catalogId == id }
 }
 

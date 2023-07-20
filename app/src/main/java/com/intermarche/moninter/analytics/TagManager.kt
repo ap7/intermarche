@@ -70,7 +70,7 @@ import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
-import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
+import com.intermarche.moninter.domain.store.prospectus.ProspectusSummary
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -580,8 +580,8 @@ class TagManager(
 
     fun sendSaveNewEmail() = withBatch { saveUserEmail() }
 
-    fun sendShowProspectus(homeProspectus: HomeProspectus, position: Int) {
-        withBatch { showProspectus(homeProspectus.name) }
+    fun sendShowProspectus(prospectusSummary: ProspectusSummary, position: Int) {
+        withBatch { showProspectus(prospectusSummary.name) }
     }
 
     fun sendSignupSuccessFromAccountCompletion() {

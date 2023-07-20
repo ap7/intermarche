@@ -9,18 +9,18 @@ import com.intermarche.moninter.data.network.toDomain
 import com.intermarche.moninter.domain.product.Product.ProductType.PVI
 import com.intermarche.moninter.domain.product.search.FilterType
 import com.intermarche.moninter.domain.product.search.Query
-import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage
 import com.intermarche.moninter.domain.store.prospectus.Prospectus.ProspectusPage.Zoom
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProduct
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProducts
+import com.intermarche.moninter.domain.store.prospectus.ProspectusSummary
 import com.intermarche.moninter.utils.nullIfEmpty
 import com.intermarche.moninter.utils.toZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 
-internal fun HomeProspectusResponseJson.HomeProspectusJson.toHomeProspectus() =
-    HomeProspectus(
+internal fun ProspectusSummaryResponseJson.ProspectusSummaryJson.toDomain() =
+    ProspectusSummary(
         name = name,
         thumbnailUrl = thumbnailUrl,
         validityStartDate = validityStartDate.toZonedDateTime(),
@@ -31,14 +31,14 @@ internal fun HomeProspectusResponseJson.HomeProspectusJson.toHomeProspectus() =
     )
 
 @Suppress("ComplexCondition")
-internal fun ProspectusIpaperItemJson.toHomeProspectus(): HomeProspectus? {
+internal fun ProspectusIpaperItemJson.toDomain(): ProspectusSummary? {
     if (title.isNullOrBlank() ||
         endDate.isNullOrBlank() ||
         startDate.isNullOrBlank() ||
         url.isNullOrBlank() ||
         id.isNullOrBlank()
     ) return null
-    return HomeProspectus(
+    return ProspectusSummary(
         name = title,
         thumbnailUrl = cover ?: "",
         validityEndDate = endDate.toZonedDateTime(),
@@ -48,8 +48,8 @@ internal fun ProspectusIpaperItemJson.toHomeProspectus(): HomeProspectus? {
     )
 }
 
-internal fun ProspectusIpaperListJson.toProspectusList(): List<HomeProspectus> =
-    this.items?.mapNotNull { it.toHomeProspectus() } ?: emptyList()
+internal fun ProspectusIpaperListJson.toProspectusList(): List<ProspectusSummary> =
+    this.items?.mapNotNull { it.toDomain() } ?: emptyList()
 
 internal fun ProspectusJson.toProspectus() = Prospectus(
     pages.flatMap { it.doublepage }

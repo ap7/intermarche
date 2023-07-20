@@ -10,7 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
-import com.intermarche.moninter.domain.store.prospectus.HomeProspectus
+import com.intermarche.moninter.domain.store.prospectus.ProspectusSummary
 import com.intermarche.moninter.ui.home.UiHomeProspectus
 import com.intermarche.moninter.ui.prospectus.prosprectusList.components.ProspectusDataProviderPreview
 import com.intermarche.moninter.ui.prospectus.prosprectusList.components.ProspectusItem
@@ -40,10 +40,10 @@ fun ProspectusGridLayout(
 @Preview(showBackground = true)
 @Composable
 fun ProspectusGridLayoutPreview(
-    @PreviewParameter(ProspectusDataProviderPreview::class) fakeHomeProspectus: HomeProspectus
+    @PreviewParameter(ProspectusDataProviderPreview::class) fakeProspectusSummary: ProspectusSummary
 ) {
     val p1 = UiHomeProspectus(
-        homeProspectus = fakeHomeProspectus,
+        prospectusSummary = fakeProspectusSummary,
         name = "Les 4 semaines les moins chères de France",
         thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/" +
             "uploads/catalog/3255/images/3/0.jpg",
@@ -54,7 +54,7 @@ fun ProspectusGridLayoutPreview(
     )
 
     val p2 = UiHomeProspectus(
-        homeProspectus = fakeHomeProspectus,
+        prospectusSummary = fakeProspectusSummary,
         name = "Les 4 semaines les moins chères de France",
         thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/" +
             "uploads/catalog/3255/images/3/0.jpg",
@@ -64,7 +64,7 @@ fun ProspectusGridLayoutPreview(
         catalogId = 17
     )
     val p3 = UiHomeProspectus(
-        homeProspectus = fakeHomeProspectus,
+        prospectusSummary = fakeProspectusSummary,
         name = "Les 4 semaines les moins chères de France",
         thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/" +
             "uploads/catalog/3255/images/3/0.jpg",
@@ -74,7 +74,7 @@ fun ProspectusGridLayoutPreview(
         catalogId = 17
     )
     val p4 = UiHomeProspectus(
-        homeProspectus = fakeHomeProspectus,
+        prospectusSummary = fakeProspectusSummary,
         name = "Les 4 semaines les moins chères de France",
         thumbnailUrl = "https://www.intermarche.com/home/prospectus.html/proximite/" +
             "uploads/catalog/3255/images/3/0.jpg",

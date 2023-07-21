@@ -1,7 +1,9 @@
 package com.intermarche.moninter.data.network.store.prospectus
 
+import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
 
+@Keep
 data class ProspectusIpaperItemJson(
     @SerializedName("name") val title: String?,
     @SerializedName("prospectusCode") val id: String?,
@@ -11,6 +13,7 @@ data class ProspectusIpaperItemJson(
     @SerializedName("endDate") val endDate: String?
 )
 
+@Keep
 data class ProspectusIpaperListJson(
     @SerializedName("prospectus") val items: List<ProspectusIpaperItemJson>? = emptyList()
 )

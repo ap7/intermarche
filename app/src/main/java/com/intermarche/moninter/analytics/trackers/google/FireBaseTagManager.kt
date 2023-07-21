@@ -53,7 +53,7 @@ class FireBaseTagManager(
         override fun Pair<String, Bundle>.format(): Pair<String, List<String>> {
 
             return first to second.keySet().map {
-                "$it\n${second[it]} \n"
+                "$it\n${second.getString(it)} \n"
             }
         }
     }
@@ -69,7 +69,7 @@ class FireBaseTagManager(
         override fun Pair<String, Bundle>.format(): Pair<String, List<String>> {
 
             return first to second.keySet().map {
-                "$it\n${second[it]} \n"
+                "$it\n${second.getString(it)} \n"
             }
         }
     }
@@ -79,7 +79,7 @@ class FireBaseTagManager(
         override fun Pair<String, Bundle>.format(): Pair<String, List<String>> {
 
             return first to second.keySet().map {
-                "$it\n${second[it]} \n"
+                "$it\n${second.getString(it)} \n"
             }
         }
     }
@@ -89,7 +89,7 @@ class FireBaseTagManager(
         override fun Pair<String, Bundle>.format(): Pair<String, List<String>> {
 
             return first to second.keySet().map {
-                "$it\n${second[it]} \n"
+                "$it\n${second.getString(it)} \n"
             }
         }
     }
@@ -104,7 +104,7 @@ class FireBaseTagManager(
                     if (it) {
                         Timber.e("FireBaseTagManager change enable")
                         if (queueTag.isNotEmpty()) {
-                            queueTag.forEachIndexed { index, eventTrace ->
+                            queueTag.forEachIndexed { _, eventTrace ->
                                 fireBaseAnalytics.logEvent(eventTrace.name, eventTrace.bundle)
                                 sendDmpTag(eventTrace.name, eventTrace.bundle)
                             }

@@ -12,8 +12,6 @@ import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.analytics.TagManager.ConsumerLoyaltyCardType.WITHOUT_LOYALTY_CARD
-import com.intermarche.moninter.analytics.TagManager.ConsumerLoyaltyCardType.WITH_LOYALTY_CARD
 import com.intermarche.moninter.core.showOnHomePage
 import com.intermarche.moninter.data.util.isFRFlavor
 import com.intermarche.moninter.data.util.isPTFlavor
@@ -145,7 +143,6 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
-import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.plus
@@ -280,31 +277,6 @@ class HomeViewModel(
     private fun updateAllConsumerProductBottomSheetState(open: Boolean) {
         viewModelScope.launch {
             _consumerPromotionProductBottomSheetState.emit(open)
-        }
-    }
-
-    fun trackLoyaltyBloc() {
-        // FIXME remove bloc screenImpression from ViewModel.
-        viewModelScope.launch(backgroundDispatcher) {
-            state.map { it.loyaltyUiData }
-                .distinctUntilChanged()
-                .onEach { loyaltyType ->
-                    when (loyaltyType) {
-                        EmptyLoyaltyUiData -> {
-                            tagManager.tagScreenView(
-                                TagManager.BLOC_LOYALTY,
-                                overrideTagName = WITHOUT_LOYALTY_CARD.value
-                            )
-                        }
-                        is LoyaltyCardUiData -> {
-                            tagManager.tagScreenView(
-                                TagManager.BLOC_LOYALTY,
-                                overrideTagName = WITH_LOYALTY_CARD.value
-                            )
-                        }
-                        UndefinedHomeLoyaltyUiData -> Unit
-                    }
-                }.flowOn(backgroundDispatcher).launchIn(viewModelScope)
         }
     }
 

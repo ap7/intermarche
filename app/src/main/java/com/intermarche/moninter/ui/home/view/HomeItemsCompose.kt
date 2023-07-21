@@ -33,8 +33,8 @@ val HOME_HORIZONTAL_PADDING = 16.dp
 private val HOME_GRADIENT_BG_OVERLAY_SIZE = 128.dp
 
 @Composable
-@Suppress("ComplexMethod", "LongParameterList")
 fun StoreAndLastOrderCompose(
+    modifier: Modifier = Modifier,
     state: StateFlow<HomeUiState>,
     onOrderClick: (OrderPlaced) -> Unit,
     onClickStoreDetails: () -> Unit,
@@ -50,7 +50,7 @@ fun StoreAndLastOrderCompose(
     currentState.value.run {
         MonInterTheme {
             Column(
-                modifier = Modifier
+                modifier = modifier
                     .fillMaxWidth()
                     .background(ItmColors.blueGrey)
                     .drawWithCache {

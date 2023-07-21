@@ -88,6 +88,8 @@ import com.usabilla.sdk.ubform.Usabilla
 import io.reactivex.Observable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Collections
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
@@ -100,6 +102,7 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import timber.log.Timber
 
+@OptIn(DelicateCoroutinesApi::class)
 @Suppress("LargeClass", "TooManyFunctions", "LongParameterList")
 class TagManager(
     private val tagLooper: TagLooper,
@@ -115,7 +118,9 @@ class TagManager(
     private val retailMediaUseCase: RetailMediaUseCase,
     private val pixieTagManager: PixieTagManager,
     private val context: Context,
-    private val winePartnerProvider: WinePartnerProvider
+    private val winePartnerProvider: WinePartnerProvider,
+    private val coroutineScope: CoroutineScope = GlobalScope,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : UpdateUserPropertiesListener, RxStartAppWorker() {
 
     private var startTimeChatBot: Long? = null
@@ -174,15 +179,20 @@ class TagManager(
 
     val screenQueue: MutableList<Triple<String, String?, String?>> =
         Collections.synchronizedList(mutableListOf())
+    val screenBlocImpressionQueue: MutableList<Pair<String, String?>> =
+        Collections.synchronizedList(mutableListOf())
 
     init {
         tagContext.fetchDataLayerFinished.onEach {
-            Timber.e("datalayer ${screenQueue.size}")
             screenQueue.forEach {
                 tagScreenView(it.first, it.second, it.third)
             }
             screenQueue.clear()
-        }.flowOn(Dispatchers.IO).launchIn(ProcessLifecycleOwner.get().lifecycleScope)
+            screenBlocImpressionQueue.forEach {
+                tagScreenBlocView(it.first, it.second)
+            }
+            screenBlocImpressionQueue.clear()
+        }.flowOn(backgroundDispatcher).launchIn(ProcessLifecycleOwner.get().lifecycleScope)
     }
 
     fun getDynatraceDebugger(): TagDebug<out Any> {
@@ -867,7 +877,45 @@ class TagManager(
         }
     }
 
-    private suspend fun sendScreenNameTag(
+    fun tagScreenBlocView(
+        technicalLabel: String,
+        overrideTagName: String? = null
+    ) {
+        coroutineScope.launch(backgroundDispatcher) {
+            if (!isPdmParsed) {
+                kotlin.runCatching {
+                    initPDMData().awaitFirst()
+                }
+            }
+            sendScreenBlocTagName(
+                technicalLabel = technicalLabel,
+                overrideTagName = overrideTagName
+            )
+        }
+    }
+
+    private fun sendScreenBlocTagName(
+        technicalLabel: String,
+        overrideTagName: String? = null,
+    ) {
+        if (tagContext.isFetchingDataLayer()) {
+            screenBlocImpressionQueue.add(Pair(technicalLabel, overrideTagName))
+        } else {
+            val screenTAG = getScreenTAG(technicalLabel)
+            overrideTagName?.takeIf { it.isNotBlank() }?.let { tagName ->
+                screenTAG?.value?.params?.firstOrNull { it.key == PAGE_NAME_KEY }?.value = tagName
+            }
+            screenTAG?.name =
+                screenTAG?.value?.params?.firstOrNull { it.key == PAGE_NAME_KEY }?.value.toString()
+            screenTAG?.let { tag ->
+                withFireBaseAnalytics {
+                    fireBaseTagManager.sendScreenTag(tag)
+                }
+            }
+        }
+    }
+
+    private fun sendScreenNameTag(
         appellant: String,
         contentSquareScreenName: String?,
         overrideTagName: String? = null,
@@ -921,9 +969,8 @@ class TagManager(
         return pageName?.toString() ?: appellant
     }
 
-    @OptIn(DelicateCoroutinesApi::class)
     override fun onUpdateUserProperties() {
-        GlobalScope.launch(Dispatchers.IO) {
+        coroutineScope.launch(backgroundDispatcher) {
             fireBaseTagManager.sendUserPropriety(tagContext.userProperties)
         }
     }
@@ -934,7 +981,7 @@ class TagManager(
         contentSquareScreenName: String? = null,
         overrideTagName: String? = null
     ) {
-        GlobalScope.launch(Dispatchers.IO) {
+        coroutineScope.launch(backgroundDispatcher) {
             if (!isPdmParsed) {
                 kotlin.runCatching {
                     initPDMData().awaitFirst()
@@ -1667,16 +1714,14 @@ class TagManager(
         tagScreenView(SCREEN_ACCOUNT_PROFILE_MODIFICATION)
     }
 
-    @OptIn(DelicateCoroutinesApi::class)
     fun tagGoToPromosFromEmptyOrderHistory() {
-        GlobalScope.launch(Dispatchers.IO) {
+        coroutineScope.launch(backgroundDispatcher) {
             tagEvent(INTERACTION_ORDER_HISTORY_GO_TO_ALL_PROMO)
         }
     }
 
-    @OptIn(DelicateCoroutinesApi::class)
     fun tagOrderHistoryMoreMenuActionClicked(action: MoreMenuAction) {
-        GlobalScope.launch(Dispatchers.IO) {
+        coroutineScope.launch(backgroundDispatcher) {
             tagEvent(INTERACTION_MORE_MENU_MON_COMPTE, action.key)
         }
     }
@@ -1820,15 +1865,14 @@ class TagManager(
         )
     }
 
-    @OptIn(DelicateCoroutinesApi::class)
     private fun tagEcommerceProductListImpression(
         products: List<Product>,
         firstIndex: Int = 1,
         shoppingCart: ShoppingCart,
         eventAction: String
     ) {
-        GlobalScope.launch {
-            withContext(Dispatchers.IO) {
+        coroutineScope.launch {
+            withContext(backgroundDispatcher) {
                 tagEcommerceProductListImpression(
                     items = products.map { product ->
                         shoppingCart[product.getIdProduct()] ?: Item(
@@ -1846,14 +1890,13 @@ class TagManager(
         }
     }
 
-    @OptIn(DelicateCoroutinesApi::class)
     private fun tagEcommerceProductListImpression(
         items: List<Item>,
         firstIndex: Int = 1,
         eventAction: String
     ) {
-        GlobalScope.launch {
-            withContext(Dispatchers.IO) {
+        coroutineScope.launch {
+            withContext(backgroundDispatcher) {
                 val eComBundle = Bundle()
                 eComBundle.putString(
                     EVENT_LABEL_KEY,
@@ -2168,7 +2211,7 @@ class TagManager(
     }
 
     fun tagAccountCreationStatus(isSuccess: Boolean) {
-        GlobalScope.launch(Dispatchers.IO) {
+        coroutineScope.launch(backgroundDispatcher) {
             val status = if (isSuccess) "success" else "error"
             val provider = onlinePreferences.getAuthProvider() ?: "itm"
             tagEvent(
@@ -2199,6 +2242,11 @@ class TagManager(
             type.value,
         )
     }
+
+    fun tagInteractionHomeSliderBloc(source: HomeSliderBlocType) {
+        tagEvent(appellant = INTERACTION_HOME_PROMOTION_SLIDER, eventLabel = source.value)
+    }
+
     companion object PDMData {
         const val PDM_FILE_NAME = "tag.json"
         const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
@@ -2441,17 +2489,22 @@ class TagManager(
             "interaction_create_account_loyalty_status"
 
         // Consumer promotion product bloc & bottom sheet
-        private const val INTERACTION_PROMOTION_PRODUCT_BLOC = "interaction_consumer_promotion_products_bloc"
+        private const val INTERACTION_PROMOTION_PRODUCT_BLOC =
+            "interaction_consumer_promotion_products_bloc"
         private const val INTERACTION_PROMOTION_PRODUCT_BOTTOM_SHEET =
             "interaction_consumer_promotion_products_bottom_sheet"
 
-        const val BLOC_PROMO =
-            "bloc_home_promo_produits_habituels"
+        const val BLOC_PROMO = "bloc_home_promo_produits_habituels"
+        const val BLOC_HOME_PROMO_IMPRESSION_PREFIX = "bloc_home_promo_"
 
         private const val INTERACTION_LOYALTY_BLOC = "interaction_loyalty_card_bloc_home"
         const val BLOC_LOYALTY = "loyalty_card_bloc_home"
 
         const val HOME_PROMOTION_LIST_SCREEN = "bottom_sheet_produits_habituels"
+        const val HOME_PROMOTION_SLIDER_IMPRESSION =
+            "impression_bloc_home_slider_promotions_prospectus"
+        const val INTERACTION_HOME_PROMOTION_SLIDER =
+            "interaction_bloc_home_slider_promotions_prospectus"
     }
 
     private enum class StoreLocDisplayModes(val value: String) {
@@ -2484,6 +2537,12 @@ class TagManager(
     enum class ConsumerLoyaltyCardType(val value: String) {
         WITH_LOYALTY_CARD("encarte"),
         WITHOUT_LOYALTY_CARD("non_encarte")
+    }
+
+    enum class HomeSliderBlocType(val value: String) {
+        PROMOTIONS("Promotions"),
+        PROSPECTUS("Prospectus"),
+        GAME("Jeux")
     }
 
     @Suppress("ClassNaming")

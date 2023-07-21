@@ -25,6 +25,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.TagManager.ConsumerPromotionType
+import com.intermarche.moninter.analytics.TagManager.PDMData.BLOC_HOME_PROMO_IMPRESSION_PREFIX
+import com.intermarche.moninter.tools.analytics.LocalImpressionState
+import com.intermarche.moninter.tools.analytics.LocalTagManager
+import com.intermarche.moninter.tools.analytics.ProvideImpressionState
+import com.intermarche.moninter.tools.analytics.impression
+import com.intermarche.moninter.tools.analytics.rememberDefaultImpressionState
+import com.intermarche.moninter.tools.analytics.rememberImpressionState
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
@@ -34,6 +43,7 @@ import com.intermarche.moninter.ui.designsystem.utils.DP_16
 import com.intermarche.moninter.ui.designsystem.utils.LabelHolder.StringData
 import com.intermarche.moninter.ui.home.ConsumerPromotionProductUiData
 import com.intermarche.moninter.ui.home.PromotionType
+import com.intermarche.moninter.ui.home.PromotionType.NEUTRAL_PROMOTION_PRODUCT
 import com.intermarche.moninter.ui.home.PromotionType.PROMOTION_PRODUCT
 import com.intermarche.moninter.ui.home.PromotionType.WITHOUT_PROMOTION
 import com.intermarche.moninter.ui.home.view.HOME_HORIZONTAL_PADDING
@@ -53,8 +63,12 @@ fun HomePromotionProspectusSliderBlocCompose(
     promotionUiData: ConsumerPromotionProductUiData,
     onItemClicked: (HomePromotionItemAction) -> Unit = { _ -> }
 ) {
+    val tagManager = LocalTagManager.current
     Row(
         modifier = modifier
+            .impression(TagManager.HOME_PROMOTION_SLIDER_IMPRESSION) {
+                tagManager?.tagScreenBlocView(it)
+            }
             .fillMaxWidth()
             .horizontalScroll(rememberScrollState())
             .padding(horizontal = HOME_HORIZONTAL_PADDING),
@@ -77,8 +91,19 @@ private fun HomeConsumerPromotionProductItemCompose(
     promotionUiData: ConsumerPromotionProductUiData,
     onItemClicked: (HomePromotionItemAction) -> Unit = { _ -> }
 ) {
+    val tagManager = LocalTagManager.current
     SliderItemCompose(
-        modifier = modifier,
+        modifier = modifier.impression(promotionUiData.blocType) {
+            val promotionTypeLabel = when (it) {
+                PROMOTION_PRODUCT -> ConsumerPromotionType.WITH_PROMOTION_PRODUCT
+                NEUTRAL_PROMOTION_PRODUCT -> ConsumerPromotionType.NEUTRAL_PROMOTION_PRODUCT
+                WITHOUT_PROMOTION -> ConsumerPromotionType.WITHOUT_PROMOTION_PRODUCT
+            }
+            tagManager?.tagScreenBlocView(
+                technicalLabel = TagManager.BLOC_PROMO,
+                overrideTagName = "$BLOC_HOME_PROMO_IMPRESSION_PREFIX${promotionTypeLabel.value}"
+            )
+        },
         containerColor = ItmColors.benefitColor,
         onClick = {
             onItemClicked.invoke(ConsumerPromotionItemAction(type = promotionUiData.blocType))
@@ -127,7 +152,7 @@ private fun HomeConsumerPromotionProductItemCompose(
 private fun PreviewHomeConsumerPromotionProductItemCompose() {
     val consumerPromotionProductUiFakeData =
         ConsumerPromotionProductUiData(
-            title = StringData("Découvrir nos promotions"),
+            title = StringData("Nos promotions"),
             description = StringData("sur une large sélection de produits"),
             blocType = PROMOTION_PRODUCT
         )
@@ -139,14 +164,16 @@ private fun PreviewHomeConsumerPromotionProductItemCompose() {
             blocType = PromotionType.WITHOUT_PROMOTION
         )
     MonInterTheme {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp)
-        ) {
-            HomeConsumerPromotionProductItemCompose(promotionUiData = consumerPromotionProductUiFakeData)
-            Spacer(modifier = Modifier.size(24.dp))
-            HomeConsumerPromotionProductItemCompose(promotionUiData = defaultPromotionUiData)
+        ProvideImpressionState(rememberImpressionState()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp)
+            ) {
+                HomeConsumerPromotionProductItemCompose(promotionUiData = consumerPromotionProductUiFakeData)
+                Spacer(modifier = Modifier.size(24.dp))
+                HomeConsumerPromotionProductItemCompose(promotionUiData = defaultPromotionUiData)
+            }
         }
     }
 }
@@ -219,6 +246,7 @@ private fun SliderItemCompose(
 @Composable
 private fun PreviewForHomeGameSliderItemCompose() {
     MonInterTheme {
+        LocalImpressionState provides rememberDefaultImpressionState()
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -270,6 +298,7 @@ private fun HomeProspectusSliderItemCompose(
 @Composable
 private fun PreviewForHomeProspectusSliderItemCompose() {
     MonInterTheme {
+        LocalImpressionState provides rememberDefaultImpressionState()
         Box(
             modifier = Modifier
                 .fillMaxWidth()

@@ -8,6 +8,7 @@ import android.os.Bundle
 import android.view.MotionEvent
 import android.view.View
 import androidx.activity.viewModels
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
@@ -27,6 +28,7 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CONSUMER_PROMOTION_PRODUCT
 import com.intermarche.moninter.analytics.TagManager.ConsumerPromotionType
 import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
+import com.intermarche.moninter.analytics.TagManager.HomeSliderBlocType
 import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACTION_BLOC_HOME_RECEIPT
 import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACT_CHANGE_STORE_EVENT
 import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACT_SHOW_TIME_SLOT_EVENT
@@ -49,6 +51,10 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.GAMES_HUB_PATH
 import com.intermarche.moninter.system.ShortcutFactory
 import com.intermarche.moninter.system.TICKETS_HISTORY_PATH
+import com.intermarche.moninter.tools.analytics.LocalImpressionState
+import com.intermarche.moninter.tools.analytics.LocalTagManager
+import com.intermarche.moninter.tools.analytics.rememberDefaultImpressionState
+import com.intermarche.moninter.tools.analytics.resetImpressionWhenResumed
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.LuckyCartBannerCompose
 import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
@@ -301,103 +307,127 @@ class HomeActivity :
         }
 
         viewModel.onProspectusItemTitleClicked.observe(this) {
+            tagManager.tagInteractionProspectusCardClick()
             redirectToProspectus()
         }
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                viewModel.homeGalleries.onShopSelected.collectLatest {
-                    this@HomeActivity.onGallerieSelected(it, from = HOME, tagManager)
+                launch {
+                    viewModel.homeGalleries.onShopSelected.collectLatest {
+                        this@HomeActivity.onGallerieSelected(it, from = HOME, tagManager)
+                    }
                 }
-            }
-        }
-
-        lifecycleScope.launchWhenStarted {
-            viewModel.singleEvent.collect {
-                when (it) {
-                    is HomeViewModel.SingleEvent.TagStickersBalance ->
-                        tagManager.sendStickersBalances(it.sitckersBalance)
+                launch {
+                    viewModel.singleEvent.collect {
+                        when (it) {
+                            is HomeViewModel.SingleEvent.TagStickersBalance ->
+                                tagManager.sendStickersBalances(it.sitckersBalance)
+                        }
+                    }
+                }
+                launch {
+                    viewModel.showAccountIncompleteFlow.collectLatest {
+                        if (it) {
+                            handleSocialAccountSignOutPopup(this@HomeActivity, false)
+                        }
+                    }
                 }
             }
         }
 
         bindings.homeStoreAndLastOrderCompose.setContent {
-            StoreAndLastOrderCompose(
-                state = viewModel.state,
-                onOrderClick = { orderPlaced ->
-                    goTo(OrderDetailActivity.createIntent(this, orderPlaced.orderNumber))
-                },
-                onClickStoreDetails = {
-                    val storeItm = tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]
-                    val storeCity = tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]
-                    tagManager.tagEvent(
-                        appellant = getString(R.string.interaction_home_show_shop_details),
-                        eventLabel = "$storeItm::$storeCity"
-                    )
-                    viewModel.state.value.store?.let {
-                        goTo(
-                            StoreDetailsActivityResultContract().createIntent(
-                                this,
-                                StoreDetailsLauncherParams(StoreType.DRIVE, it)
+            MonInterTheme {
+                CompositionLocalProvider(
+                    LocalImpressionState provides rememberDefaultImpressionState(),
+                    LocalTagManager provides tagManager
+                ) {
+                    StoreAndLastOrderCompose(
+                        modifier = Modifier.resetImpressionWhenResumed(),
+                        state = viewModel.state,
+                        onOrderClick = { orderPlaced ->
+                            goTo(OrderDetailActivity.createIntent(this, orderPlaced.orderNumber))
+                        },
+                        onClickStoreDetails = {
+                            val storeItm = tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]
+                            val storeCity = tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]
+                            tagManager.tagEvent(
+                                appellant = getString(R.string.interaction_home_show_shop_details),
+                                eventLabel = "$storeItm::$storeCity"
                             )
-                        )
-                    }
-                },
+                            viewModel.state.value.store?.let {
+                                goTo(
+                                    StoreDetailsActivityResultContract().createIntent(
+                                        this,
+                                        StoreDetailsLauncherParams(StoreType.DRIVE, it)
+                                    )
+                                )
+                            }
+                        },
 
-                onClickChangeStore = {
-                    tagManager.tagEvent(INTERACT_CHANGE_STORE_EVENT)
-                    storeLocatorActivityResultLauncher.launch(
-                        StoreLocatorLauncherParams(
-                            StoreType.DRIVE
-                        )
+                        onClickChangeStore = {
+                            tagManager.tagEvent(INTERACT_CHANGE_STORE_EVENT)
+                            storeLocatorActivityResultLauncher.launch(
+                                StoreLocatorLauncherParams(
+                                    StoreType.DRIVE
+                                )
+                            )
+                        },
+                        onClickTimeSlots = {
+                            tagManager.tagEvent(INTERACT_SHOW_TIME_SLOT_EVENT)
+                            goTo(TimeSlotsActivity.createIntent(this))
+                        },
+                        onPortugalLoyaltyClicked = { hasValidLoyaltyCard ->
+                            if (hasValidLoyaltyCard) {
+                                goTo(AccountAdvantagesActivity.createIntent(this@HomeActivity))
+                            } else {
+                                goTo(AccountActivity.createIntent(this@HomeActivity))
+                            }
+                        },
+                        onItemClicked = { action ->
+                            when (action) {
+                                is ConsumerPromotionItemAction -> {
+                                    tagManager.tagInteractionHomeSliderBloc(HomeSliderBlocType.PROMOTIONS)
+                                    handleConsumerPromotionBlockClicked(blocPromotionType = action.type)
+                                }
+
+                                GameItemAction -> {
+                                    tagManager.tagInteractionHomeSliderBloc(HomeSliderBlocType.GAME)
+                                    redirectToDeeplink(deeplinkValue = GAMES_HUB_PATH)
+                                }
+
+                                ProspectusItemAction -> {
+                                    tagManager.tagInteractionHomeSliderBloc(HomeSliderBlocType.PROSPECTUS)
+                                    redirectToProspectus()
+                                }
+                            }
+                        },
+                        onLoyaltyBlockClicked = { homeLoyaltyUiData ->
+                            when (homeLoyaltyUiData) {
+                                EmptyLoyaltyUiData -> {
+                                    goTo(AccountActivity.createIntent(this))
+                                    tagManager.tagInteractionLoyaltyBloc(
+                                        type = TagManager.ConsumerLoyaltyCardType.WITHOUT_LOYALTY_CARD
+                                    )
+                                }
+
+                                is LoyaltyCardUiData -> {
+                                    goTo(AccountAdvantagesActivity.createIntent(this))
+                                    tagManager.tagInteractionLoyaltyBloc(
+                                        type = TagManager.ConsumerLoyaltyCardType.WITH_LOYALTY_CARD
+                                    )
+                                }
+
+                                UndefinedHomeLoyaltyUiData -> Unit
+                            }
+                        },
+                        onReceiptClick = {
+                            redirectToDeeplink(TICKETS_HISTORY_PATH)
+                            tagManager.tagEvent(INTERACTION_BLOC_HOME_RECEIPT)
+                        }
                     )
-                },
-                onClickTimeSlots = {
-                    tagManager.tagEvent(INTERACT_SHOW_TIME_SLOT_EVENT)
-                    goTo(TimeSlotsActivity.createIntent(this))
-                },
-                onPortugalLoyaltyClicked = { hasValidLoyaltyCard ->
-                    if (hasValidLoyaltyCard) {
-                        goTo(AccountAdvantagesActivity.createIntent(this@HomeActivity))
-                    } else {
-                        goTo(AccountActivity.createIntent(this@HomeActivity))
-                    }
-                },
-                onItemClicked = { action ->
-                    when (action) {
-                        is ConsumerPromotionItemAction -> {
-                            handleConsumerPromotionBlockClicked(blocPromotionType = action.type)
-                        }
-                        GameItemAction -> {
-                            redirectToDeeplink(deeplinkValue = GAMES_HUB_PATH)
-                        }
-                        ProspectusItemAction -> redirectToProspectus()
-                    }
-                },
-                onLoyaltyBlockClicked = { homeLoyaltyUiData ->
-                    when (homeLoyaltyUiData) {
-                        EmptyLoyaltyUiData -> {
-                            goTo(AccountActivity.createIntent(this))
-                            tagManager.tagInteractionLoyaltyBloc(
-                                type = TagManager.ConsumerLoyaltyCardType.WITHOUT_LOYALTY_CARD
-                            )
-                        }
-                        is LoyaltyCardUiData -> {
-                            goTo(AccountAdvantagesActivity.createIntent(this))
-                            tagManager.tagInteractionLoyaltyBloc(
-                                type = TagManager.ConsumerLoyaltyCardType.WITH_LOYALTY_CARD
-                            )
-                        }
-                        UndefinedHomeLoyaltyUiData -> Unit
-                    }
-                },
-                onReceiptClick = {
-                    redirectToDeeplink(TICKETS_HISTORY_PATH)
-                    tagManager.tagEvent(INTERACTION_BLOC_HOME_RECEIPT)
                 }
-            )
-            tagManager.tagScreenView(TagManager.BLOC_PROMO)
-            viewModel.trackLoyaltyBloc()
+            }
         }
 
         bindings.luckyCartBanner.setContent {
@@ -448,16 +478,6 @@ class HomeActivity :
                         }
                     }
                 )
-            }
-        }
-
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                viewModel.showAccountIncompleteFlow.collectLatest {
-                    if (it) {
-                        handleSocialAccountSignOutPopup(this@HomeActivity, false)
-                    }
-                }
             }
         }
         consumerProductBottomSheetContent()
@@ -625,7 +645,6 @@ class HomeActivity :
         when (storeStatus) {
             is StorePresent -> {
                 pdvId = storeStatus.store.id
-
                 val isStoreEcom = storeStatus.store.eCommerceIsAvailable()
                 if (isStoreEcom) {
                     contentSquareScreenName = Home_SCREEN_NAME_TAG_ECOM
@@ -744,7 +763,6 @@ class HomeActivity :
 
     private fun redirectToProspectus() {
         goTo(ProspectusListActivity.createIntent(this@HomeActivity))
-        tagManager.tagInteractionProspectusCardClick()
     }
 
     private fun handleConsumerPromotionBlockClicked(blocPromotionType: PromotionType) {

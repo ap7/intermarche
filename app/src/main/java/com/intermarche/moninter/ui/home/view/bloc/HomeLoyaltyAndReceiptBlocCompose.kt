@@ -30,6 +30,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.TagManager.ConsumerLoyaltyCardType.WITHOUT_LOYALTY_CARD
+import com.intermarche.moninter.analytics.TagManager.ConsumerLoyaltyCardType.WITH_LOYALTY_CARD
+import com.intermarche.moninter.tools.analytics.LocalTagManager
+import com.intermarche.moninter.tools.analytics.impression
 import com.intermarche.moninter.ui.account.management.discount.HomeLoyaltyNoCard
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
@@ -68,6 +73,7 @@ fun HomeLoyaltyAndReceiptBlocCompose(
     onReceiptClick: () -> Unit = {},
 ) {
     if (loyaltyUiData != UndefinedHomeLoyaltyUiData) {
+        val tagManager = LocalTagManager.current
         Row(
             modifier = modifier
                 .fillMaxWidth()
@@ -77,6 +83,19 @@ fun HomeLoyaltyAndReceiptBlocCompose(
         ) {
             HomeLoyaltyItemCompose(
                 modifier = Modifier
+                    .impression(key = loyaltyUiData) { data ->
+                        val type = when (data) {
+                            EmptyLoyaltyUiData -> WITHOUT_LOYALTY_CARD
+                            is LoyaltyCardUiData -> WITH_LOYALTY_CARD
+                            UndefinedHomeLoyaltyUiData -> null
+                        }
+                        type?.let {
+                            tagManager?.tagScreenBlocView(
+                                technicalLabel = TagManager.BLOC_LOYALTY,
+                                overrideTagName = it.value
+                            )
+                        }
+                    }
                     .weight(LOYALTY_BLOC_WIDTH_WEIGHT)
                     .fillMaxHeight(),
                 loyaltyUiData = loyaltyUiData,
@@ -84,6 +103,9 @@ fun HomeLoyaltyAndReceiptBlocCompose(
             )
             ReceiptHomePageBlocCompose(
                 modifier = Modifier
+                    .impression(TagManager.SCREEN_IMPRESSION_BLOC_HOME_RECEIPT) {
+                        tagManager?.tagScreenBlocView(it)
+                    }
                     .weight(RECEIPT_BLOC_WIDTH_WEIGHT)
                     .fillMaxHeight(),
                 onClick = onReceiptClick

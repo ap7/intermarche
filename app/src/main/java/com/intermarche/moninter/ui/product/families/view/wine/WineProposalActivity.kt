@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.OnBackPressedCallback
 import androidx.compose.ui.platform.ComposeView
+import androidx.core.content.IntentCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -35,9 +36,6 @@ class WineProposalActivity :
 
     @Inject
     lateinit var wineProvider: WinePartnerProvider
-    // workaround bug replay sdk MATCHA
-    private var handleBack = false
-
     private val wineContent: ComposeView by lazy {
         findViewById(R.id.wine_container_view)
     }
@@ -48,7 +46,11 @@ class WineProposalActivity :
         displayUpAsBack(true)
         showTitle(true)
         val config: WineShelfItem? = if (intent.hasExtra(WINE_CONFIG_NAME_EXTRA_KEY)) {
-            intent.getParcelableExtra(WINE_CONFIG_NAME_EXTRA_KEY) as? WineShelfItem
+            IntentCompat.getParcelableExtra(
+                intent,
+                WINE_CONFIG_NAME_EXTRA_KEY,
+                WineShelfItem::class.java
+            )
         } else {
             null
         }
@@ -70,9 +72,7 @@ class WineProposalActivity :
         lifecycleScope.launch(Dispatchers.IO) {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
                 wineProvider.backNavigationResultFlow.filter { it }.collectLatest {
-                    if (handleBack) {
-                        finish()
-                    }
+                    finish()
                 }
             }
         }
@@ -87,7 +87,6 @@ class WineProposalActivity :
     }
 
     private fun handleBackPressed(): Boolean {
-        handleBack = true
         wineProvider.navigateBack()
         return true
     }

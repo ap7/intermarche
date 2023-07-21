@@ -63,7 +63,7 @@ class WineProviderMatcha(
     private val compositeDisposable = CompositeDisposable()
     private var storeId: String = ""
     private var isInitialized = false
-    private val isWineProviderEnabled by lazy { FeatureFlippingConfig.isMatchaEnabled() }
+    private val isWineProviderEnabled by lazy { FeatureFlippingConfig.isMatchaWineEnabled() }
     private val environment: Environment by lazy {
 //        when (BuildConfig.BUILD_TYPE) {
 //            "rc" -> Environment.PREPROD

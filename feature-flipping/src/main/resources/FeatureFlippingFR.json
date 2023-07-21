@@ -307,9 +307,9 @@
       "isEnabled": true
     },
     {
-      "id": "tech_matcha",
+      "id": "matcha_wine",
       "name": "Matcha wine",
-      "description": "Affichage de propositon matcha",
+      "description": "Affichage de proposition matcha",
       "isEnabled": false
     },
     {

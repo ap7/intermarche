@@ -12,7 +12,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
-import androidx.compose.ui.res.stringResource
 import androidx.core.app.ActivityCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModel
@@ -64,6 +63,7 @@ import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegate
 import com.intermarche.moninter.ui.account.signout.SocialAccountSignoutDelegateImpl
 import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.utils.quantityStringRes
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment
 import com.intermarche.moninter.ui.favourite.FavouriteProductsActivity
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
@@ -509,19 +509,19 @@ class HomeActivity :
                     tagManager.tagScreenView(TagManager.HOME_PROMOTION_LIST_SCREEN)
                 }
             ) {
-                val subtitle = stringResource(
-                    R.string.home_high_light_message_connected_user,
+                val subtitle = quantityStringRes(
+                    R.plurals.home_high_light_message_connected_user_product_number,
+                    listProductCell.value.list.size,
                     listProductCell.value.list.size
                 )
                 ConsumerPromotionProductBottomSheetContent(
                     subTitle = subtitle,
                     data = listProductCell.value,
-                    listener = consumerProductListListener,
-                    onClickUsualProduct = {
-                        goTo(FavouriteProductsActivity.createIntent(applicationContext))
-                        tagManager.tagInteractionUsualProductBottomSheet()
-                    }
-                )
+                    listener = consumerProductListListener
+                ) {
+                    goTo(FavouriteProductsActivity.createIntent(applicationContext))
+                    tagManager.tagInteractionUsualProductBottomSheet()
+                }
             }
         }
     }

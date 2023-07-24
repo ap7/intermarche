@@ -18,6 +18,7 @@ import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.SubtitleB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
+import com.intermarche.moninter.ui.designsystem.utils.LabelHolder
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.store.shop.defaultList.ConsumerPromotionProductListScreen
@@ -25,7 +26,7 @@ import com.intermarche.moninter.ui.store.shop.defaultList.ProductListData
 
 @Composable
 fun ConsumerPromotionProductBottomSheetContent(
-    subTitle: String,
+    subTitle: LabelHolder,
     data: ProductListData,
     listener: (CellProductActions, CellProductModel) -> Unit = { _, _ -> },
     onClickUsualProduct: () -> Unit = {}
@@ -46,7 +47,7 @@ fun ConsumerPromotionProductBottomSheetContent(
         )
 
         SubtitleB(
-            labelString = subTitle
+            labelResData = subTitle,
         )
 
         TextContentSR(

@@ -3209,7 +3209,10 @@
     <string name="captcha_error_message">O reCAPTCHA detetou uma atividade suspeita na nossa aplicação.</string>
 
     <!--home promotion products bloc -->
-    <string name="home_high_light_message_connected_user">%s promoções</string>
+  <plurals name="home_high_light_message_connected_user_product_number">
+    <item quantity="one">T_%s promotion</item>
+    <item quantity="other">%s promoções</item>
+  </plurals>
     <string name="home_high_light_message_connected_user_whithout_product_number">As suas promoções</string>
     <string name="home_secondary_message_connected_user">em produtos que já comprou</string>
     <string name="home_high_light_message_disconnected_user">Descobrir as nossas\npromoções</string>

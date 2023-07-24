@@ -2509,7 +2509,10 @@ en cours</string>
     <string name="home_check_order_popup_message">Une erreur s\'est produite, nous vous prions de nous excuser. Nous vous invitons à vérifier que votre commande a bien été enregistrée.</string>
 
     <!--home promotion products bloc -->
-    <string name="home_high_light_message_connected_user">%s promotions</string>
+    <plurals name="home_high_light_message_connected_user_product_number">
+        <item quantity="one">%s promotion</item>
+        <item quantity="other">%s promotions</item>
+    </plurals>
     <string name="home_high_light_message_connected_user_whithout_product_number">Les promotions</string>
     <string name="home_secondary_message_connected_user">sur vos achats passés</string>
     <string name="home_high_light_message_disconnected_user">Toutes nos promotions</string>

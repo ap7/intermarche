@@ -139,65 +139,27 @@
 
 
 ######### MATCHA Kotlin SERIALISER ##########
--keep class com.matcha.advisor.BeverageWorld
--keep class com.matcha.advisor.Product
--keep class com.matcha.advisor.PurchaseObject
--keep class com.matcha.advisor.PurchaseProduct
--keep class com.matcha.advisor.Wine
-
-
-# Serializer for classes with named companion objects are retrieved using `getDeclaredClasses`.
-# If you have any, replace classes with those containing named companion objects.
--keepattributes InnerClasses # Needed for `getDeclaredClasses`.
-
--if @kotlinx.serialization.Serializable class
- com.matcha.advisor.Product,
- com.matcha.advisor.PurchaseObject,
- com.matcha.advisor.PurchaseProduct,
- com.matcha.advisor.Wine# <-- List serializable classes with named companions.
-{
-    static **$* *;
-}
--keepnames class <1>$$serializer { # -keepnames suffices; class is kept when serializer() is kept.
-    static <1>$$serializer INSTANCE;
+-keepclassmembers class  com.matcha.advisor.internal.JSMatchaInterface {
+   public *;
 }
 
-# Keep both serializer and serializable classes to save the attribute InnerClasses
--keepclasseswithmembers, allowshrinking, allowobfuscation, allowaccessmodification class
-com.matcha.advisor.Product,
-com.matcha.advisor.PurchaseObject,
-com.matcha.advisor.PurchaseProduct,
-com.matcha.advisor.Wine# <-- List serializable classes with named companions.
-{
-    *;
+-keepattributes Annotation, InnerClasses
+-dontnote kotlinx.serialization.AnnotationsKt
+-dontnote kotlinx.serialization.SerializationKt
+
+-keep,includedescriptorclasses class com.matcha.advisor.**$$serializer { *; }
+-keepclassmembers class com.matcha.advisor.** {
+    *** Companion;
+}
+-keepclasseswithmembers class com.matcha.advisor.** {
+    kotlinx.serialization.KSerializer serializer(...);
 }
 
-
-# Keep `Companion` object fields of serializable classes.
-# This avoids serializer lookup through `getDeclaredClasses` as done for named companion objects.
--if @kotlinx.serialization.Serializable class **
--keepclassmembers class <1> {
-   static <1>$Companion Companion;
+-keepclassmembers class kotlinx.serialization.json.** {
+    *** Companion;
 }
-
-# Keep `serializer()` on companion objects (both default and named) of serializable classes.
--if @kotlinx.serialization.Serializable class ** {
-   static **$* *;
+-keepclasseswithmembers class kotlinx.serialization.json.** {
+    kotlinx.serialization.KSerializer serializer(...);
 }
--keepclassmembers class <2>$<3> {
-   kotlinx.serialization.KSerializer serializer(...);
-}
-
-# Keep `INSTANCE.serializer()` of serializable objects.
--if @kotlinx.serialization.Serializable class ** {
-   public static ** INSTANCE;
-}
--keepclassmembers class <1> {
-   public static <1> INSTANCE;
-   kotlinx.serialization.KSerializer serializer(...);
-}
-
-# @Serializable and @Polymorphic are used at runtime for polymorphic serialization.
--keepattributes RuntimeVisibleAnnotations,AnnotationDefault
 
 

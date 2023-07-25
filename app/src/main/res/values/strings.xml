@@ -1841,7 +1841,7 @@ aux frais d’expédition de ce vendeur partenaire.</string>
     <string name="account_dashboard_entry_conso_default_desc">Suivi personnalisé</string>
     <string name="account_dashboard_entry_conso_desc">€ économisés au %s</string>
     <string name="account_dashboard_entry_games_title">MES JEUX</string>
-    <string name="account_dashboard_entry_games_default_desc">Tous les jeux en cours</string>
+    <string name="account_dashboard_entry_games_default_desc">Jouez et relevez des défis avec vos marques préférées</string>
     <string name="account_dashboard_entry_time">au %s</string>
     <string name="account_dashboard_default_value_euros">- €</string>
     <string name="account_dashboard_default_value_empty"></string>

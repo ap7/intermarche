@@ -37,7 +37,7 @@ import io.reactivex.disposables.CompositeDisposable
 import javax.inject.Inject
 
 class FavouriteActivity :
-    NavigableShoppingCartToolbarActivity(R.layout.favourite_activity, Type.QUICK_SHOPPING, true),
+    NavigableShoppingCartToolbarActivity(R.layout.favourite_activity, Type.QUICK_SHOPPING, false),
     OfflineScreenActionDelegate by OfflineScreenActionDelegateImpl() {
 
     @Inject

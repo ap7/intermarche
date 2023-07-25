@@ -91,7 +91,7 @@ abstract class NavigableActivity(
         initToolbar()
         initBottomBar()
 
-        val backPressedCallback = object : OnBackPressedCallback(enabled = isRootActivity) {
+        val backPressedCallback = object : OnBackPressedCallback(enabled = true) {
             override fun handleOnBackPressed() {
                 if (!dismissUsabileFragmentsIfNeeded()) {
                     NavigationBehaviour.onBackPressed(this@NavigableActivity)

@@ -89,7 +89,7 @@ abstract class NavigableShoppingCartToolbarActivity(
         shoppingCartToolbarViewModel.searchClicked.observe(this) { searchType ->
             handleSearchType(searchType)
         }
-        shoppingCartToolbarViewModel.setUpSearchToolbar(isExpanded = isRootActivity)
+        shoppingCartToolbarViewModel.setUpSearchToolbar(isExpanded = true)
 
         findViewById<ComposeView>(R.id.toolbar_compose_content)?.apply {
             setContent {

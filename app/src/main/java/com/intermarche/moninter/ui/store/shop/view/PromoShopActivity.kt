@@ -22,7 +22,11 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class PromoShopActivity :
-    NavigableShoppingCartToolbarActivity(R.layout.product_shop_activity, type = Type.PROMO),
+    NavigableShoppingCartToolbarActivity(
+        R.layout.product_shop_activity,
+        type = Type.PROMO,
+        isRootActivity = false
+    ),
     BaseListProductFragment.Delegate,
     QuantityPickerDialog.OnDialogInteractionListener,
     ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback {

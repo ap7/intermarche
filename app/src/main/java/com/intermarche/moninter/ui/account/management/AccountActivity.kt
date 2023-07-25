@@ -64,7 +64,7 @@ import timber.log.Timber
 
 @Suppress("TooManyFunctions")
 class AccountActivity :
-    NavigableActivity(R.layout.account_activity, Type.ACCOUNT, true),
+    NavigableActivity(R.layout.account_activity, Type.ACCOUNT, false),
     SignInDialog.Callbacks {
 
     // ================================================

@@ -25,7 +25,7 @@ import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
 
 class ProductUniversesActivity :
-    NavigableShoppingCartToolbarActivity(R.layout.product_universes_activity, Type.SHELVES, true) {
+    NavigableShoppingCartToolbarActivity(R.layout.product_universes_activity, Type.SHELVES, false) {
 
     companion object {
         fun createIntent(source: Activity) = source.intentFor<ProductUniversesActivity>()

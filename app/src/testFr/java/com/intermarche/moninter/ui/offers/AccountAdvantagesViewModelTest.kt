@@ -187,10 +187,11 @@ class AccountAdvantagesViewModelTest {
             viewModel = AccountAdvantagesViewModel(useCase, remoteUsecase, testDispatcher)
             com.intermarche.moninter.utils.given(
                 sharedPreferences.getBoolean(
-                    eq(FeatureFlippingConfig.getWinningChallengesId()),
+                    eq(FeatureFlippingConfig.getEvouchersId()),
                     any()
                 )
             ).willReturn { true }
+            given(useCase.getLoyaltyStatus(any())).willReturn(Single.just(loyaltyCard))
             given(useCase.getStoreVoucher()).willReturn(Result.failure(Throwable("No coupons")))
 
             // When
@@ -198,7 +199,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.WINNING_CHALLENGES)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.EVOUCHERS)
             ).isTrue()
         }
     }
@@ -221,7 +222,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.WINNING_CHALLENGES)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.EVOUCHERS)
             ).isFalse()
         }
     }
@@ -244,7 +245,7 @@ class AccountAdvantagesViewModelTest {
 
             // Then
             Truth.assertThat(
-                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.WINNING_CHALLENGES)
+                viewModel.listAdvantagesTiles.value.contains(AdvantageTileTypeUI.EVOUCHERS)
             ).isFalse()
         }
     }

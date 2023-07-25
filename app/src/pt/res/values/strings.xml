@@ -3280,6 +3280,9 @@
         <item quantity="other">Eliminar estes produtos</item>
     </plurals>
 
+  <string name="advantages_tile_evouchers">T_Mon exclu appli</string>
+  <string name="advantages_tile_evouchers_text"></string>
+
   <!-- Courbe iso -->
     <string name="courbe_iso_error_title">T_Une Erreur est survenue</string>
     <string name="courbe_iso_error_message">T_Nous vous conseillons de choisir un autre mode de retrait pour votre commande en cours.</string>

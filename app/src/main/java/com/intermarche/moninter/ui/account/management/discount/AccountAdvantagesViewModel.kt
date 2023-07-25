@@ -70,12 +70,12 @@ class AccountAdvantagesViewModel(
     private val _listAdvantagesTiles = MutableStateFlow<List<AdvantageTileTypeUI>>(emptyList())
     val listAdvantagesTiles: StateFlow<List<AdvantageTileTypeUI>> = _listAdvantagesTiles
 
-    var winningChallengesUrl: String = ""
+    var eVouchersUrl: String = ""
 
-    fun getWinningChallenges(redirect: Boolean, dateInstall: String) {
+    fun getEVouchers(redirect: Boolean) {
         viewModelScope.launch(backgroundDispatcher) {
-            useCase.getWinningChallengesUrl(dateInstall).onSuccess {
-                winningChallengesUrl = it
+            useCase.getEVouchersUrl().onSuccess {
+                eVouchersUrl = it
                 if (redirect) redirectToUrl.postValue(it)
             }
         }

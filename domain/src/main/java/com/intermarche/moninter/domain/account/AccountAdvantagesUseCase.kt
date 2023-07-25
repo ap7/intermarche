@@ -107,6 +107,22 @@ class AccountAdvantagesUseCase(
         }
     }
 
+    suspend fun getEVouchersUrl(): Result<String> {
+        runSuspendCatching {
+            val storeId = userProfile.getAccount()?.storeId
+            val accountId = userProfile.getAuthProfile()?.accountId?.takeUnless { it.isBlank() }
+            val url = remoteParamsRepository.getEVouchersUrl()?.takeUnless { it.isBlank() }
+            return if (storeId != null && accountId != null && url != null) {
+                loyaltyRepository.getLoyaltyToken(accountId).getOrNull()
+                    ?.takeUnless { it.isBlank() }?.let { token ->
+                        Result.success("$url?card_token=$token&store_external_ref=$storeId")
+                    } ?: Result.failure(Throwable("Error while fetching URL components"))
+            } else {
+                Result.failure(Throwable("Error while fetching URL components"))
+            }
+        }
+    }
+
     suspend fun getGamesRulesUrl(): Result<String> {
         runSuspendCatching {
             return remoteParamsRepository.getInstantGameRulesUrl()?.takeUnless { it.isBlank() }
@@ -115,6 +131,7 @@ class AccountAdvantagesUseCase(
             }
         }
     }
+
     suspend fun getGamesHowToPlayUrl(): Result<String> {
         runSuspendCatching {
             return remoteParamsRepository.getInstantGameHowToPlayUrl()?.takeUnless { it.isBlank() }

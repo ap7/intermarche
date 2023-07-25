@@ -15,16 +15,16 @@ enum class AdvantageTileTypeUI(
     val subtitleId: Int?,
     val iconId: Int
 ) {
-    WINNING_CHALLENGES(
+    EVOUCHERS(
         1,
-        FidelityActions.WinningChallengesLink,
-        R.string.advantages_tile_challenges,
-        R.string.advantages_tile_challenges_text,
-        R.drawable.ic_winning_challenges
+        FidelityActions.EvouchersLink,
+        R.string.advantages_tile_evouchers,
+        R.string.advantages_tile_evouchers_text,
+        R.drawable.ic_evouchers
     ) {
         override fun isVisible(benefits: BenefitsAdvantages?, loyaltyStatus: LoyaltyStatus) =
-            isFRFlavor() && !FeatureFlippingConfig.isGameHubEnabled() &&
-                loyaltyStatus != LoyaltyStatus.Pro
+            isFRFlavor() && FeatureFlippingConfig.isEvouchersEnabled() &&
+                loyaltyStatus is LoyaltyStatus.Card
     },
     STICKERS(
         2,

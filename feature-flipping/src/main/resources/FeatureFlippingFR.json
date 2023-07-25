@@ -451,6 +451,12 @@
       "name": "Courbe Iso",
       "description": "",
       "isEnabled": false
+    },
+    {
+      "id": "tech_evouchers",
+      "name": "E-Coupons",
+      "description": "",
+      "isEnabled": false
     }
   ]
 }

@@ -721,6 +721,8 @@
     </plurals>
     <string name="advantages_tile_challenges">Mes défis gagnants</string>
     <string name="advantages_tile_challenges_text">Des euros à cumuler grâce à vos marques préférées</string>
+    <string name="advantages_tile_evouchers">Mon exclu appli</string>
+    <string name="advantages_tile_evouchers_text"></string>
     <string name="advantages_tile_low_budget">L\'avantage petits budgets</string>
     <string name="advantages_tile_communities">Les communautés</string>
     <string name="advantages_explanation_title">Tout savoir sur mes avantages fidélité</string>

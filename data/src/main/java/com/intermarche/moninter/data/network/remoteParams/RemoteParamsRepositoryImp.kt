@@ -64,6 +64,13 @@ class RemoteParamsRepositoryImp(val remoteConfigContract: RemoteConfigContract) 
         }.getOrDefault(null)
     }
 
+    override suspend fun getEVouchersUrl(): String? {
+        return runSuspendCatching {
+            val jsonObject = getRemoteParams().await()
+            jsonObject.getString(E_VOUCHERS_URL)
+        }.getOrDefault(null)
+    }
+
     override suspend fun getInstantGameRulesUrl(): String? {
         return runSuspendCatching {
             val jsonObject = getRemoteParams().await()
@@ -84,6 +91,7 @@ class RemoteParamsRepositoryImp(val remoteConfigContract: RemoteConfigContract) 
         const val COMMUNITIES_BUDGET_ATTACHMENT_URL = "communities_budget_attachment_url"
         const val COMMUNITIES_FAMILY_ATTACHMENT_URL = "communities_family_attachment_url"
         const val WINNING_CHALLENGES_URL = "winning_challenges_url"
+        const val E_VOUCHERS_URL = "e-coupons_url"
         const val GAME_RULES_URL = "game_of_the_moment_rules_url"
         const val GAME_HOW_TO_PLAY_URL = "game_of_the_moment_how_to_play_url"
         private const val DEFAULT_HOME_ORDER_DELAY = 1

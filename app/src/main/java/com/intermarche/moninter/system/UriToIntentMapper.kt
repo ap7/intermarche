@@ -185,13 +185,13 @@ class UriToIntentMapper(
 
                     it.startsWith(CHALLENGES_PATH, ignoreCase = true) ->
                         manageSignedInFeature(
-                            if (FeatureFlippingConfig.isGameHubEnabled()) {
-                                GamesHubActivity.createIntent(activity, GameHubEntry.CHALLENGES)
-                            } else {
-                                AccountAdvantagesActivity.createIntent(activity, true)
-                            }
+                            GamesHubActivity.createIntent(activity, GameHubEntry.CHALLENGES)
                         )
 
+                    it.startsWith(EVOUCHERS_PATH, ignoreCase = true) ->
+                        manageSignedInFeature(
+                            AccountAdvantagesActivity.createIntent(activity, true)
+                        )
                     it.startsWith(GAMES_HUB_PATH, ignoreCase = true) ->
                         manageSignedInFeature(GamesHubActivity.createIntent(activity))
 

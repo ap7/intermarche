@@ -17,6 +17,8 @@ interface RemoteParamsRepository {
 
     suspend fun getWinningChallengesUrl(): String?
 
+    suspend fun getEVouchersUrl(): String?
+
     suspend fun getInstantGameRulesUrl(): String?
 
     suspend fun getInstantGameHowToPlayUrl(): String?

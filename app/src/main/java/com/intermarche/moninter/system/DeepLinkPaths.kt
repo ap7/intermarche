@@ -13,6 +13,7 @@ internal const val FAVOURITE_SHOPPING_LIST_DETAILS_PATH = "/mesproduits/listesde
 internal const val CART_PATH = "/panier"
 internal const val LOYALTY_PATH = "/fidelite"
 internal const val CHALLENGES_PATH = "/challenges"
+internal const val EVOUCHERS_PATH = "/ecoupons"
 internal const val COMMUNITIES_PATH = "/communitiesbabyfamily"
 internal const val COMMUNITIES_BUDGET_PATH = "/communitybudget"
 internal const val GAMES_HUB_PATH = "/mygames"

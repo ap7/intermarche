@@ -110,6 +110,7 @@ class UriToIntentMapperTest {
     private val cartLink = "${BuildConfig.APP_SCHEME}://intermarche.com/panier"
     private val loyaltyLink = "${BuildConfig.APP_SCHEME}://intermarche.com/fidelite"
     private val challengesLink = "${BuildConfig.APP_SCHEME}://intermarche.com/challenges"
+    private val eVouchersLink = "${BuildConfig.APP_SCHEME}://intermarche.com/ecoupons"
     private val gamesHubLink = "${BuildConfig.APP_SCHEME}://intermarche.com/mygames"
     private val fidGamesLink = "${BuildConfig.APP_SCHEME}://intermarche.com/fidgames"
     private val ordersLink = "${BuildConfig.APP_SCHEME}://intermarche.com/commandes"
@@ -309,24 +310,24 @@ class UriToIntentMapperTest {
     }
 
     @Test
-    fun should_dispatch_link_to_challenges_advantages() {
+    fun should_dispatch_link_to_evouchers_advantages() {
         runTest {
             given(userSession.isSignedIn()).willAnswer { true }
             given(
                 mockPreferences.getBoolean(
-                    eq(FeatureFlippingConfig.getGameHubId()),
+                    eq(FeatureFlippingConfig.getEvouchersId()),
                     any()
                 )
-            ).willReturn { false }
+            ).willReturn { true }
 
             Truth.assertThat(
-                intentMapper.dispatchData(Uri.parse(challengesLink))
+                intentMapper.dispatchData(Uri.parse(eVouchersLink))
                     .getOrNull()!!.component!!.className
             ).isEqualTo(AccountAdvantagesActivity::class.java.canonicalName)
             Truth.assertThat(
-                intentMapper.dispatchData(Uri.parse(challengesLink))
+                intentMapper.dispatchData(Uri.parse(eVouchersLink))
                     .getOrNull()!!
-                    .getSerializableExtra(AccountAdvantagesActivity.CHALLENGE_REDIRECTION_KEY)!!
+                    .getSerializableExtra(AccountAdvantagesActivity.EVOUCHERS_REDIRECTION_KEY)!!
             ).isEqualTo(true)
         }
     }
@@ -357,18 +358,18 @@ class UriToIntentMapperTest {
             given(userSession.isSignedIn()).willAnswer { false }
             given(
                 mockPreferences.getBoolean(
-                    eq(FeatureFlippingConfig.getGameHubId()),
+                    eq(FeatureFlippingConfig.getEvouchersId()),
                     any()
                 )
-            ).willReturn { false }
+            ).willReturn { true }
 
-            val exception = intentMapper.dispatchData(Uri.parse(challengesLink)).exceptionOrNull()!!
+            val exception = intentMapper.dispatchData(Uri.parse(eVouchersLink)).exceptionOrNull()!!
             Truth.assertThat(exception).isInstanceOf(UserNoAuthenticated::class.java)
             Truth.assertThat((exception as UserNoAuthenticated).intent.component!!.className)
                 .isEqualTo(AccountAdvantagesActivity::class.java.canonicalName)
             Truth.assertThat(
                 (exception).intent.getBooleanExtra(
-                    AccountAdvantagesActivity.CHALLENGE_REDIRECTION_KEY,
+                    AccountAdvantagesActivity.EVOUCHERS_REDIRECTION_KEY,
                     false
                 )
             ).isEqualTo(true)

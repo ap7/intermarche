@@ -10,14 +10,12 @@ import androidx.activity.viewModels
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACTION_ADVANTAGES
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_WINNING_CHALLENGES
 import com.intermarche.moninter.databinding.GenericActivityNocartComposeBinding
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.BaseActivity
-import com.intermarche.moninter.ui.account.advantages.LoyaltyAdvantagesActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
@@ -28,7 +26,6 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.offers.CustomOffersActivity
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.stickers.StickersActivity
-import com.intermarche.moninter.utils.getInstallTime
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
@@ -41,10 +38,10 @@ class AccountAdvantagesActivity :
 
     companion object {
         const val DELETE_REQUEST_CODE = 1
-        const val CHALLENGE_REDIRECTION_KEY = "challenge_redirection_key"
-        fun createIntent(source: Context, redirectChallenges: Boolean = false) =
+        const val EVOUCHERS_REDIRECTION_KEY = "evouchers_redirection_key"
+        fun createIntent(source: Context, redirectEVouchers: Boolean = false) =
             source.intentFor<AccountAdvantagesActivity>().apply {
-                putExtra(CHALLENGE_REDIRECTION_KEY, redirectChallenges)
+                putExtra(EVOUCHERS_REDIRECTION_KEY, redirectEVouchers)
             }
     }
 
@@ -71,9 +68,8 @@ class AccountAdvantagesActivity :
         viewModel.updateOptionsMenu.observe(this) { invalidateOptionsMenu() }
         viewModel.signedOutRedirection.observe(this) { onBackPressed() }
         viewModel.redirectToUrl.observe(this) { openCustomTab(it) }
-        viewModel.getWinningChallenges(
-            intent.getBooleanExtra(CHALLENGE_REDIRECTION_KEY, false),
-            getInstallTime().toString()
+        viewModel.getEVouchers(
+            intent.getBooleanExtra(EVOUCHERS_REDIRECTION_KEY, false)
         )
     }
 
@@ -93,12 +89,8 @@ class AccountAdvantagesActivity :
             FidelityActions.SeeFidelityAdvantagesLink -> {
                 openCustomTab(urlEnvConfig.loyaltyAdvantagesUrl)
             }
-            FidelityActions.WinningChallengesLink -> {
-                if (viewModel.loyaltyStatus.value is LoyaltyStatus.None) {
-                    goTo(LoyaltyAdvantagesActivity.createIntent(this))
-                } else {
-                    openCustomTab(viewModel.winningChallengesUrl)
-                }
+            FidelityActions.EvouchersLink -> {
+                openCustomTab(viewModel.eVouchersUrl)
             }
             else -> {
                 it.action(this)
@@ -220,18 +212,13 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
         }
     }
 
-    object WinningChallengesLink : FidelityActions(true) {
+    object EvouchersLink : FidelityActions(true) {
         override fun action(activity: Activity) {
-
             Timber.d("Custom tabs for winning challenges")
         }
 
         override fun tracking(activity: Activity, tagManager: TagManager) {
-            tagManager.tagScreenView(appellant = SCREEN_WINNING_CHALLENGES)
-            tagManager.tagEvent(
-                appellant = INTERACTION_ADVANTAGES,
-                eventLabel = "mes_defis_gagnants"
-            )
+            // No tracking
         }
     }
 

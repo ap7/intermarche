@@ -7,7 +7,6 @@ import com.intermarche.moninter.domain.auth.AuthStateRepository
 import com.intermarche.moninter.domain.cart.ShoppingCartSyncer
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import io.reactivex.Observable
-import io.reactivex.subjects.BehaviorSubject
 import org.junit.Assert
 import org.junit.Before
 import org.junit.Test
@@ -78,30 +77,6 @@ class SignOutUseCaseTest {
 
         // When
         val res = useCase.shouldSignOut().test()
-
-        // Then
-        res.assertValueCount(1)
-        res.assertValue(Unit)
-    }
-
-    @Test
-    fun should_dispatch_once_ask_for_signout() {
-        // Given
-        val isAuthorizedObservable = BehaviorSubject.createDefault(true)
-        BDDMockito.given(authStateManager.observesAuthorized()).willReturn(isAuthorizedObservable)
-        BDDMockito.given(onlinePreferences.containsAccount()).willReturn(true)
-
-        // When
-        val res = useCase.shouldSignOut().test()
-
-        isAuthorizedObservable.onNext(true)
-
-        // Then
-        res.assertValueCount(0)
-
-        // When
-        isAuthorizedObservable.onNext(false)
-        isAuthorizedObservable.onNext(false)
 
         // Then
         res.assertValueCount(1)

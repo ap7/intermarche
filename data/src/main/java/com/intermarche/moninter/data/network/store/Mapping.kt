@@ -135,21 +135,23 @@ private fun StoreJson.extractAddress(): Address {
 internal fun CalendarJson.toOpeningDays(): List<OpeningDay> = openings?.flatMap { storeOpening ->
 
     storeOpening.daysRepresentation.mapIndexedNotNull { dayOfWeek, isValid ->
-        if (isValid == '1' && !storeOpening.startHour.isNullOrEmpty() && !storeOpening.endHour.isNullOrEmpty()) {
-            val timeSlot = TimeSlot(
-                from = storeOpening.startHour.toLocalTime(),
-                to = storeOpening.endHour.toLocalTime()
-            )
-            Pair<DayOfWeek, TimeSlot>(DayOfWeek.of(dayOfWeek + 1), timeSlot)
+        if (isValid == '1') {
+            if (!storeOpening.startHour.isNullOrEmpty() && !storeOpening.endHour.isNullOrEmpty()) {
+                val timeSlot = TimeSlot(
+                    from = storeOpening.startHour.toLocalTime(),
+                    to = storeOpening.endHour.toLocalTime()
+                )
+                Pair<DayOfWeek, TimeSlot>(DayOfWeek.of(dayOfWeek + 1), timeSlot)
+            } else null
         } else {
-            null
+            Pair<DayOfWeek, TimeSlot?>(DayOfWeek.of(dayOfWeek + 1), null)
         }
     }
 }
     .orEmpty()
     .groupBy(keySelector = { it.first }, valueTransform = { it.second })
     .toSortedMap()
-    .map { (dayOfWeek, slots) -> OpeningDay(dayOfWeek, slots) }
+    .map { (dayOfWeek, slots) -> OpeningDay(dayOfWeek, slots.mapNotNull { it }) }
 
 internal fun CalendarJson.toExceptionalDates(): List<ExceptionalDate> {
     val mapSlots = mutableMapOf<String, List<TimeSlot?>>()

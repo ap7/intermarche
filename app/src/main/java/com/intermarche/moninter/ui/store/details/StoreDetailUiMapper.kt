@@ -30,7 +30,7 @@ class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMappe
         storeOpeningDatesSheetUi = StoreOpeningDatesSheetUi(
             openingDaysUi = store.openingDays.map {
                 OpeningDayUi(
-                    it.dayOfWeek.getLabel(),
+                    it.dayOfWeek.getLabel() + isExceptionOpeningSuffix(it, store),
                     getTimeSlotUiLabel(
                         context,
                         it,
@@ -75,7 +75,17 @@ class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMappe
             it.dayOfWeek == openingDay.dayOfWeek
         }?.let {
             it.exceptionalDate.slots.getSlotLabel().takeUnless { it.isNullOrBlank() } ?: ""
-        } ?: openingDay.slots.getSlotLabel() ?: ""
+        } ?: if (openingDay.slots.isEmpty())
+            context.getString(R.string.closed) else openingDay.slots.getSlotLabel() ?: ""
+    }
+
+    private fun isExceptionOpeningSuffix(
+        openingDay: Store.OpeningDay,
+        store: Store
+    ): String {
+        return store.getExceptionalOpenings()?.currentWeekDaysList()?.firstOrNull {
+            it.dayOfWeek == openingDay.dayOfWeek
+        }?.let { context.getString(R.string.exceptional_open_suffix) } ?: ""
     }
 
     private fun List<Store.TimeSlot?>?.getSlotLabel() = this?.sortedBy { it?.from }

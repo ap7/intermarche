@@ -3286,5 +3286,6 @@
     <string name="courbe_iso_primary_action">T_Choisir un mode de retrait</string>
     <string name="courbe_iso_secondary_action">T_Réessayer</string>
 
+    <string name="exceptional_open_suffix">*</string>
 </resources>
 

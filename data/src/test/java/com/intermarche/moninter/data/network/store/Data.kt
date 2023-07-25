@@ -22,7 +22,11 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot.St
 import com.intermarche.moninter.domain.store.delivery.DeliveryType
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
+import org.threeten.bp.DayOfWeek.FRIDAY
 import org.threeten.bp.DayOfWeek.MONDAY
+import org.threeten.bp.DayOfWeek.SATURDAY
+import org.threeten.bp.DayOfWeek.SUNDAY
+import org.threeten.bp.DayOfWeek.THURSDAY
 import org.threeten.bp.DayOfWeek.TUESDAY
 import org.threeten.bp.DayOfWeek.WEDNESDAY
 import org.threeten.bp.LocalDate
@@ -532,6 +536,22 @@ class Data {
                             LocalTime.parse("20:00")
                         )
                     )
+                ),
+                OpeningDay(
+                    THURSDAY,
+                    emptyList()
+                ),
+                OpeningDay(
+                    FRIDAY,
+                    emptyList()
+                ),
+                OpeningDay(
+                    SATURDAY,
+                    emptyList()
+                ),
+                OpeningDay(
+                    SUNDAY,
+                    emptyList()
                 )
             ),
             geoIdentity = GeoIdentity(

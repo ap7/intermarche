@@ -224,8 +224,10 @@ class MappingTest {
         )
 
         val openingDays = nullDate.toOpeningDays()
-
-        assertThat(openingDays).hasSize(1) // If Start hour is null, the days are not returned
+        val daysClosed = openingDays.filter { it.slots.isEmpty() }
+        val daysOpened = openingDays.filter { it.slots.isNotEmpty() }
+        assertThat(daysOpened).hasSize(1)
+        assertThat(daysClosed).hasSize(6)
     }
 
     @Test
@@ -240,7 +242,10 @@ class MappingTest {
 
         val openingDays = nullDate.toOpeningDays()
 
-        assertThat(openingDays).hasSize(1) // If Start hour is null, the days are not returned
+        val daysClosed = openingDays.filter { it.slots.isEmpty() }
+        val daysOpened = openingDays.filter { it.slots.isNotEmpty() }
+        assertThat(daysOpened).hasSize(1)
+        assertThat(daysClosed).hasSize(6)
     }
 
     @Test

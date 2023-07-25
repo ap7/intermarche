@@ -44,6 +44,7 @@
     <string name="or">ou</string>
     <string name="know_more">En savoir plus</string>
     <string name="closed">Fermé</string>
+    <string name="exceptional_open_suffix">*</string>
 
     <string name="error_ws">Une erreur est survenue</string>
     <string name="dialog_error_support_code">Code erreur : %s</string>

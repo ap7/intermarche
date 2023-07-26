@@ -27,6 +27,7 @@ import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.Lifecycle.State.RESUMED
@@ -41,6 +42,9 @@ import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.account.signup.hintSubscriptionBirthDate
 import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
+import com.intermarche.moninter.ui.home.UiHomeProspectus
+import com.intermarche.moninter.ui.openCustomTab
+import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity
 import com.intermarche.moninter.ui.shared.views.ItmWebViewActivity
 import com.intermarche.moninter.ui.splash.view.LoginProvider
 import com.intermarche.moninter.ui.splash.view.SignInDialog
@@ -285,6 +289,20 @@ fun Context.showDatePicker(
             }
             show()
         }
+    }
+}
+
+fun Activity.launchProspectus(paperEnabled: Boolean, prospectus: UiHomeProspectus) {
+    if (paperEnabled) {
+        openCustomTab(uri = prospectus.catalogUrl.toUri())
+    } else {
+        goTo(
+            FlutterProspectusActivity.createIntent(
+                this,
+                prospectus.name,
+                prospectus.catalogId
+            )
+        )
     }
 }
 

@@ -3189,6 +3189,8 @@
     <string name="home_games_bloc_item_title">T_Mes jeux</string>
     <string name="home_receipt_bloc_item_title">T_Mes achats</string>
     <string name="store_detail_msg_store_title">T_L\'actu de votre Intermarché</string>
+    <string name="store_detail_prospectus_title">T_Consultez les prospectus de votre magasin</string>
+
     <string name="shelf_wine_proposal_title">T_Besoin d’un coup de main ?</string>
     <string name="shelf_wine_proposal_beer_cta">T_Trouver une bière</string>
     <string name="shelf_wine_proposal_wine_cta">T_Choisir du vin</string>

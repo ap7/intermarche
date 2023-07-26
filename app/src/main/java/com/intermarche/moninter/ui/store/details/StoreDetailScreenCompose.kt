@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -26,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
@@ -55,6 +58,7 @@ import com.intermarche.moninter.ui.designsystem.molecules.store.StoreNameCompose
 import com.intermarche.moninter.ui.designsystem.molecules.store.StoreServiceItemCompose
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
+import com.intermarche.moninter.ui.prospectus.prosprectusList.components.ProspectusItem
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -97,8 +101,6 @@ fun StoreDetailScreenCompose(
                         onAction(action)
                     },
                     modifier = Modifier
-                        .fillMaxSize()
-                        .verticalScroll(rememberScrollState())
                         .background(ItmColors.blueGrey)
                         .padding(it)
                         .padding(16.dp)
@@ -115,85 +117,130 @@ fun StoreInfoCompose(
     modifier: Modifier = Modifier
 ) {
     Column(
-        modifier = modifier
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
     ) {
-        storeDetailUiState.store?.let { store ->
-            StoreNameCompose(
-                storeName = store.fullStoreName,
-                storeVocation = store.modelLabel
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            StoreAddressInfoCompose(store)
-            Spacer(modifier = Modifier.height(8.dp))
-            StoreDeliveryTypes(store = store)
-            Spacer(modifier = Modifier.height(16.dp))
-            SegmentedButtons(
-                firstButton = SegmentedButtonConfig(
-                    label = stringResource(id = R.string.store_detail_cta_itinerary_label),
-                    image = R.drawable.ic_itinerary_image,
-                    action = StoreDetailActions.GoToItinerary
-                ),
-                secondButton = SegmentedButtonConfig(
-                    label = stringResource(id = R.string.store_detail_cta_call_label),
-                    image = R.drawable.ic_phone_image,
-                    action = StoreDetailActions.CallStore(store.contact?.tel ?: "")
-                ),
-                onButtonClick = { onAction(it) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .align(CenterHorizontally)
-            )
-            Spacer(modifier = Modifier.height(32.dp))
-        }
-        storeDetailUiState.storeOpenTillMessageUi?.let {
-            StoreOpeningStateEntryCardCompose(
-                state = it,
-                action = { onAction(it) },
-                Modifier.align(CenterHorizontally)
-            )
-            if (storeDetailUiState.hasGasStation == true) {
-                Spacer(modifier = Modifier.height(24.dp))
-                GasStationOpeningStateEntryCardCompose(
+        Column(modifier = modifier) {
+            storeDetailUiState.store?.let { store ->
+                StoreNameCompose(
+                    storeName = store.fullStoreName,
+                    storeVocation = store.modelLabel
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                StoreAddressInfoCompose(store)
+                Spacer(modifier = Modifier.height(8.dp))
+                StoreDeliveryTypes(store = store)
+                Spacer(modifier = Modifier.height(16.dp))
+                SegmentedButtons(
+                    firstButton = SegmentedButtonConfig(
+                        label = stringResource(id = R.string.store_detail_cta_itinerary_label),
+                        image = R.drawable.ic_itinerary_image,
+                        action = StoreDetailActions.GoToItinerary
+                    ),
+                    secondButton = SegmentedButtonConfig(
+                        label = stringResource(id = R.string.store_detail_cta_call_label),
+                        image = R.drawable.ic_phone_image,
+                        action = StoreDetailActions.CallStore(store.contact?.tel ?: "")
+                    ),
+                    onButtonClick = { onAction(it) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .align(CenterHorizontally)
+                )
+                Spacer(modifier = Modifier.height(32.dp))
+            }
+            storeDetailUiState.storeOpenTillMessageUi?.let {
+                StoreOpeningStateEntryCardCompose(
                     state = it,
-                    isStation24 = storeDetailUiState.isGasStation24 ?: false,
-                    onAction = { onAction(it) },
-                    modifier = Modifier.align(CenterHorizontally)
+                    action = { onAction(it) },
+                    Modifier.align(CenterHorizontally)
+                )
+                if (storeDetailUiState.hasGasStation == true) {
+                    Spacer(modifier = Modifier.height(24.dp))
+                    GasStationOpeningStateEntryCardCompose(
+                        state = it,
+                        isStation24 = storeDetailUiState.isGasStation24 ?: false,
+                        onAction = { onAction(it) },
+                        modifier = Modifier.align(CenterHorizontally)
+                    )
+                }
+            }
+            storeDetailUiState.store?.storeGroupedServices?.let {
+                Spacer(modifier = Modifier.height(24.dp))
+                StoreServicesEntryCardCompose(onAction = {
+                    onAction(it)
+                })
+            }
+            Spacer(modifier = Modifier.height(32.dp))
+            storeDetailUiState.store?.paymentModesPictoUrls?.takeIf { it.isNotEmpty() }?.let {
+                StorePaymentModes(it)
+                Spacer(modifier = Modifier.height(32.dp))
+            }
+            if (storeDetailUiState.canChangeStore == true) {
+                ItmFilledButton(
+                    labelRes = R.string.store_detail_cta_choose_label,
+                    onClick = {
+                        storeDetailUiState.store?.let {
+                            onAction(StoreDetailActions.ChangeStore(it))
+                        }
+                    },
+                    modifier = Modifier
+                        .align(CenterHorizontally)
+                        .fillMaxWidth()
+                )
+            } else {
+                ItmFilledButton(
+                    labelRes = R.string.store_detail_cta_go_to_shop_label,
+                    onClick = {
+                        onAction(StoreDetailActions.GoToShop)
+                    },
+                    modifier = Modifier
+                        .align(CenterHorizontally)
+                        .fillMaxWidth()
                 )
             }
         }
-        storeDetailUiState.store?.storeGroupedServices?.let {
-            Spacer(modifier = Modifier.height(24.dp))
-            StoreServicesEntryCardCompose(onAction = {
-                onAction(it)
-            })
-        }
-        Spacer(modifier = Modifier.height(32.dp))
-        storeDetailUiState.store?.paymentModesPictoUrls?.takeIf { it.isNotEmpty() }?.let {
-            StorePaymentModes(it)
-            Spacer(modifier = Modifier.height(32.dp))
-        }
-        if (storeDetailUiState.canChangeStore == true) {
-            ItmFilledButton(
-                labelRes = R.string.store_detail_cta_choose_label,
-                onClick = {
-                    storeDetailUiState.store?.let {
-                        onAction(StoreDetailActions.ChangeStore(it))
+        if (storeDetailUiState.prospectusesUi.prospectuses.isNotEmpty()) {
+            Spacer(modifier = Modifier.height(16.dp))
+            Column(
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier
+                    .background(ItmColors.white)
+                    .fillMaxWidth()
+
+            ) {
+                TextTitle1(
+                    labelRes = R.string.store_detail_prospectus_title,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 24.dp, vertical = 16.dp)
+                )
+                LazyRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentPadding = PaddingValues(horizontal = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                ) {
+                    items(storeDetailUiState.prospectusesUi.prospectuses) {
+                        ProspectusItem(
+                            uiHomeProspectus = it,
+                            modifier = Modifier
+                                .width(200.dp)
+                                .height(300.dp),
+                            onProspectusClick = {
+                                onAction(
+                                    StoreDetailActions.GoToProspectus(
+                                        it,
+                                        storeDetailUiState.prospectusesUi.paperEnabled
+                                    )
+                                )
+                            }
+                        )
                     }
-                },
-                modifier = Modifier
-                    .align(CenterHorizontally)
-                    .fillMaxWidth()
-            )
-        } else {
-            ItmFilledButton(
-                labelRes = R.string.store_detail_cta_go_to_shop_label,
-                onClick = {
-                    onAction(StoreDetailActions.GoToShop)
-                },
-                modifier = Modifier
-                    .align(CenterHorizontally)
-                    .fillMaxWidth()
-            )
+                }
+                Spacer(modifier = Modifier.height(16.dp))
+            }
         }
     }
 }

@@ -6,7 +6,6 @@ import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.ComposeView
-import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
@@ -16,11 +15,9 @@ import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyState
 import com.intermarche.moninter.ui.home.UiHomeProspectus
-import com.intermarche.moninter.ui.openCustomTab
-import com.intermarche.moninter.ui.prospectus.view.FlutterProspectusActivity
-import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
+import com.intermarche.moninter.utils.launchProspectus
 import javax.inject.Inject
 
 class ProspectusListActivity : BaseActivity(R.layout.generic_activity_nocart_compose) {
@@ -56,17 +53,7 @@ class ProspectusListActivity : BaseActivity(R.layout.generic_activity_nocart_com
                     prospectusGridUiState = prospectusGridUiState.value,
                     onRetry = { viewModel.reloadProspectus() },
                     onProspectusClick = {
-                        if (isIpaperEnabled) {
-                            openCustomTab(uri = it.catalogUrl.toUri())
-                        } else {
-                            goTo(
-                                FlutterProspectusActivity.createIntent(
-                                    this@ProspectusListActivity,
-                                    it.name,
-                                    it.catalogId
-                                )
-                            )
-                        }
+                        launchProspectus(isIpaperEnabled, it)
                     }
                 )
             }

@@ -1471,6 +1471,7 @@
     <string name="store_detail_payment_modes_title">Moyens de paiement en magasin</string>
     <string name="store_detail_gas_station_timeslot_title">Station-service</string>
     <string name="store_detail_gas_station_24_7">24/7</string>
+    <string name="store_detail_prospectus_title">Consultez les prospectus\nde votre magasin</string>
     <string name="opening_days_sheet_title">Horaires du magasin</string>
     <string name="exceptional_opening_days_sheet_title">Ouvertures exceptionnelles :</string>
     <string name="exceptional_closure_days_sheet_title">Fermetures exceptionnelles :</string>

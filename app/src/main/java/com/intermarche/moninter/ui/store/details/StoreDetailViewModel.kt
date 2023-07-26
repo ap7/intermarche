@@ -13,10 +13,13 @@ import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.domain.utils.Now
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.ui.home.toUiProspectusSummary
 import com.intermarche.moninter.ui.store.ChangeStoreManager
 import com.intermarche.moninter.ui.store.ChangeStoreManagerImp
 import com.intermarche.moninter.ui.store.data.StoreLocatorNavConstant.EXTRA_STORE_ID
@@ -52,6 +55,7 @@ class StoreDetailViewModel(
     private val usualProductsRepository: ProductSearchRepository,
     private val localPreferences: LocalPreferences,
     private val now: Now,
+    private val prospectusProviderUseCase: ProspectusProviderUseCase,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel(),
     ChangeStoreManager by ChangeStoreManagerImp(
@@ -102,10 +106,15 @@ class StoreDetailViewModel(
                 it.id == storeId
             } ?: false
             val state = mapper.map(store)
+            val prospectuses = prospectusProviderUseCase.getProspectusSummaryList().getOrNull()
             _state.update {
                 state.copy(
                     isLoading = false,
-                    canChangeStore = !isLocalStore
+                    canChangeStore = !isLocalStore,
+                    prospectusesUi = StoreProspectusUi(
+                        prospectuses?.map { it.toUiProspectusSummary() } ?: emptyList(),
+                        FeatureFlippingConfig.isProspectusIpaperEnabled()
+                    )
                 )
             }
             prepareStoreNews(store)
@@ -199,7 +208,8 @@ class StoreDetailViewModelFactory(
     private val shoppingCart: ShoppingCart,
     private val usualProductsRepository: ProductSearchRepository,
     private val localPreferences: LocalPreferences,
-    private val now: Now
+    private val now: Now,
+    private val prospectusProviderUseCase: ProspectusProviderUseCase
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
@@ -217,7 +227,8 @@ class StoreDetailViewModelFactory(
             shoppingCart,
             usualProductsRepository,
             localPreferences,
-            now
+            now,
+            prospectusProviderUseCase
         ) as T
     }
 }

@@ -29,6 +29,7 @@ import com.intermarche.moninter.ui.store.restricted.PrivateStorePasswordDialogFr
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
+import com.intermarche.moninter.utils.launchProspectus
 import java.util.Locale
 import javax.inject.Inject
 import kotlinx.coroutines.launch
@@ -100,6 +101,10 @@ class StoreDetailActivity :
 
             is StoreDetailActions.RedirectToServiceUrl -> {
                 openCustomTab(action.url)
+            }
+
+            is StoreDetailActions.GoToProspectus -> {
+                launchProspectus(action.paperEnabled, action.prospectus)
             }
         }
     }

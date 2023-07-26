@@ -34,11 +34,11 @@ import com.intermarche.moninter.ui.home.UiHomeProspectus
 @Composable
 fun ProspectusItem(
     uiHomeProspectus: UiHomeProspectus,
+    modifier: Modifier = Modifier,
     onProspectusClick: (prospectus: UiHomeProspectus) -> Unit
 ) {
     ItmOutlineCard(
-        modifier = Modifier
-            .height(300.dp),
+        modifier = modifier,
         onClick = {
             onProspectusClick(uiHomeProspectus)
         }

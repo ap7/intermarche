@@ -2266,7 +2266,8 @@ class AppModule(private val application: Application) {
         shoppingCart: ShoppingCart,
         usualProductsRepository: ProductSearchRepository,
         localPreferences: LocalPreferences,
-        now: Now
+        now: Now,
+        prospectusProviderUseCase: ProspectusProviderUseCase
     ): StoreDetailViewModelFactory = StoreDetailViewModelFactory(
         mapper, userStoresManager, localStoreRepository, locationSource,
         storesManager,
@@ -2276,6 +2277,7 @@ class AppModule(private val application: Application) {
         shoppingCart,
         usualProductsRepository,
         localPreferences,
-        now
+        now,
+        prospectusProviderUseCase
     )
 }

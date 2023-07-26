@@ -7,6 +7,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.StoreOpenTillMessageUi
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.ui.home.UiHomeProspectus
 import javax.annotation.concurrent.Immutable
 
 @Keep
@@ -18,7 +19,8 @@ data class StoreDetailUiState(
     val canChangeStore: Boolean? = null,
     val hasGasStation: Boolean? = false,
     val storeOpeningDatesSheetUi: StoreOpeningDatesSheetUi? = null,
-    val errorRes: Int? = null
+    val errorRes: Int? = null,
+    val prospectusesUi: StoreProspectusUi = StoreProspectusUi()
 )
 
 @Keep
@@ -36,6 +38,12 @@ data class StoreOpeningDatesSheetUi(
     val openingDaysUi: List<OpeningDayUi>,
     val exceptionalOpenings: List<String>,
     val exceptionalClosures: List<String>
+)
+
+@Keep
+data class StoreProspectusUi(
+    val prospectuses: List<UiHomeProspectus> = emptyList(),
+    val paperEnabled: Boolean = false
 )
 
 @Keep
@@ -88,6 +96,8 @@ sealed class StoreDetailActions {
         StoreDetailActions()
 
     data class RedirectToServiceUrl(val url: String) : StoreDetailActions()
+    data class GoToProspectus(val prospectus: UiHomeProspectus, val paperEnabled: Boolean) :
+        StoreDetailActions()
 }
 
 @Keep

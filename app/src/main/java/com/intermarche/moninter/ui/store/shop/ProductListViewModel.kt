@@ -15,6 +15,7 @@ import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.productList.BaseViewModelProductList
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.Category
+import com.intermarche.moninter.ui.wine.WinePartnerProvider
 import java.util.Locale
 
 interface ProductListViewModelFactory {
@@ -36,7 +37,8 @@ class ProductListViewModelShopFactory(
     val tagManager: TagManager,
     private val quantityUpdateUseCase: QuantityUpdateUseCase,
     private val getShopUseCase: GetShopUseCase,
-    private val consentManager: ConsentManager
+    private val consentManager: ConsentManager,
+    private val winePartnerProvider: WinePartnerProvider
 ) : ProductListViewModelFactory {
     override fun supply(): BaseViewModelProductList {
         return BaseViewModelProductList(
@@ -54,7 +56,8 @@ class ProductListViewModelShopFactory(
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,
             getShopUseCase = getShopUseCase,
-            consentManager = consentManager
+            consentManager = consentManager,
+            winePartnerProvider = winePartnerProvider
         )
     }
 }

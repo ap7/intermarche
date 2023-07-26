@@ -48,7 +48,9 @@ import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode
 import com.intermarche.moninter.ui.shared.views.product.filter.Mode.Category
 import com.intermarche.moninter.ui.shared.views.product.filter.RefineFABState
+import com.intermarche.moninter.ui.wine.WinePartnerProvider
 import com.intermarche.moninter.ui.wine.WineProposalFatalException
+import com.intermarche.moninter.ui.wine.mapToUi
 import com.jakewharton.rxrelay2.BehaviorRelay
 import com.jakewharton.rxrelay2.PublishRelay
 import io.reactivex.Completable
@@ -86,7 +88,8 @@ open class BaseViewModelProductList(
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val getShopUseCase: GetShopUseCase,
     private val consentManager: ConsentManager,
-    private val endCapUseCase: EndCapUseCase? = null
+    private val endCapUseCase: EndCapUseCase? = null,
+    private val winePartnerProvider: WinePartnerProvider? = null
 ) : QuantityUpdateViewModel(quantityUpdateUseCase, tagContext),
     FiltrableProductListUseCase {
     /**
@@ -472,13 +475,24 @@ open class BaseViewModelProductList(
     @WorkerThread
     fun saveOnlyItmProductOptin(optin: Boolean) = localPreferences.saveOnlyItmProductOptin(optin)
 
-    open fun updateWineProposalConfiguration(
-        idCategory: String,
-        idFamille: String
-    ) {
-        exceptionReporter.reportException(
-            WineProposalFatalException("WineProposal available only on Shelf")
-        )
+    open fun updateWineProposalConfiguration(config: WineProposalConfig) {
+        viewModelScope.launch(backgroundDispatcher) {
+            if (winePartnerProvider == null) {
+                exceptionReporter.reportException(
+                    WineProposalFatalException("WineProposal update requested but not injected!")
+                )
+            } else {
+                val currentWineProposal: WineProposalUiData? = when (config) {
+                    is ShelfWineConfig -> winePartnerProvider.fetchWineProposal(
+                        idCategory = config.idCategory,
+                        idFamille = config.idFamille
+                    )
+
+                    is ShopWineConfig -> winePartnerProvider.fetchWineProposal(idShop = config.shopId)
+                }.mapToUi()
+                wineProposalMutableState.update { currentWineProposal }
+            }
+        }
     }
 
     override fun onCleared() {
@@ -486,3 +500,7 @@ open class BaseViewModelProductList(
         compositeDisposable.clear()
     }
 }
+
+sealed interface WineProposalConfig
+data class ShopWineConfig(val shopId: String) : WineProposalConfig
+data class ShelfWineConfig(val idCategory: String, val idFamille: String) : WineProposalConfig

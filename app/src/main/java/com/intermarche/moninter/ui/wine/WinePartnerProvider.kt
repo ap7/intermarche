@@ -16,7 +16,11 @@ import kotlinx.parcelize.Parcelize
 interface WinePartnerProvider {
 
     val backNavigationResultFlow: SharedFlow<Boolean>
-    fun fetchWineProposal(idCategory: String? = null, idFamille: String? = null): WineShelfItem?
+    fun fetchWineProposal(
+        idCategory: String? = null,
+        idFamille: String? = null,
+        idShop: String? = null
+    ): WineShelfItem?
 
     fun trackWineProposalImpression()
 

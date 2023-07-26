@@ -75,7 +75,7 @@ class ProductListViewModelTest {
         given(storesManager.getStoreOrError()).willReturn(Single.just(store))
         given(shoppingCart.getItems()).willReturn(emptyList())
         given(shoppingCart.observeItems(ALL)).willReturn(Observable.just(emptyList()))
-        given(winePartnerProvider.fetchWineProposal(any(), any())).willReturn(null)
+        given(winePartnerProvider.fetchWineProposal(any(), any(), any())).willReturn(null)
         resources = AndroidResources(RuntimeEnvironment.application)
         viewModel = ProductListViewModel(
             productSearchRepository = repository,

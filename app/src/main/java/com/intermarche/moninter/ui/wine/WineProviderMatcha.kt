@@ -175,12 +175,13 @@ class WineProviderMatcha(
 
     override fun fetchWineProposal(
         idCategory: String?,
-        idFamille: String?
+        idFamille: String?,
+        idShop: String?
     ): WineShelfItem? = runCatching {
         if (isWineProviderEnabled) {
             val matchaConfigItem = configRepository.matchaSelfConfiguration.selfList.find {
                 val id = it.shelfId
-                id == idCategory || id == idFamille
+                id == idCategory || id == idFamille || id == idShop
             }
             matchaConfigItem.toDomain()
         } else {

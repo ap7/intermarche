@@ -1139,7 +1139,8 @@ class AppModule(private val application: Application) {
         tagManager: TagManager,
         quantityUpdateUseCase: QuantityUpdateUseCase,
         getShopUseCase: GetShopUseCase,
-        consentManager: ConsentManager
+        consentManager: ConsentManager,
+        winePartnerProvider: WinePartnerProvider
     ): ProductListViewModelShopFactory {
         return ProductListViewModelShopFactory(
             shopRepository = shopRepository,
@@ -1155,7 +1156,8 @@ class AppModule(private val application: Application) {
             tagManager = tagManager,
             quantityUpdateUseCase = quantityUpdateUseCase,
             getShopUseCase = getShopUseCase,
-            consentManager = consentManager
+            consentManager = consentManager,
+            winePartnerProvider = winePartnerProvider
         )
     }
 

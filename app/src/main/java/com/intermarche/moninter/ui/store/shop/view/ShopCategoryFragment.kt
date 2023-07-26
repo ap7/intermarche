@@ -23,6 +23,7 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
 import com.intermarche.moninter.ui.productList.BaseViewModelProductList
+import com.intermarche.moninter.ui.productList.ShopWineConfig
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.shared.retailmedia.MarronniersViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
@@ -168,6 +169,7 @@ class ShopCategoryFragment :
             parentShopId = getString(ARG_SHOP)!!
             parentCategoryId = getString(ARG_CATEGORY)!!
         }
+        viewModel.updateWineProposalConfiguration(config = ShopWineConfig(parentShopId))
     }
 
     override fun onResume() {

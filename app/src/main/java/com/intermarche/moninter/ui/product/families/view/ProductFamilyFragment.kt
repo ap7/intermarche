@@ -25,8 +25,8 @@ import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.product.families.ProductFamiliesViewModel
 import com.intermarche.moninter.ui.product.families.ProductListViewModelFamilyFactory
-import com.intermarche.moninter.ui.product.families.view.wine.WineProposalActivity
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
+import com.intermarche.moninter.ui.productList.ShelfWineConfig
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV1ViewModel
 import com.intermarche.moninter.ui.shared.retailmedia.DiptyqueV2ViewModel
@@ -36,14 +36,12 @@ import com.intermarche.moninter.ui.shared.retailmedia.RetailFormatViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ContributionTileViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EndCapViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
-import com.intermarche.moninter.ui.shared.viewmodel.WineProposalViewModel
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_BANNER_POSITION
 import com.intermarche.moninter.ui.shared.views.product.BannerConfig.LUCKY_CART_REPEAT_AFTER
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.utils.clickhandler.handleShopRedirection
 import com.intermarche.moninter.ui.utils.requiredArguments
-import com.intermarche.moninter.ui.wine.WinePartnerProvider
 import com.intermarche.moninter.utils.getXanderUserAgent
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
@@ -51,7 +49,6 @@ import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
 import javax.inject.Inject
 import kotlin.properties.Delegates
-import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.collectLatest
@@ -101,9 +98,6 @@ class ProductFamilyFragment :
 
     private val compositeDisposable = CompositeDisposable()
 
-    @Inject
-    lateinit var wineProvider: WinePartnerProvider
-
     private val endCapsProductListener: FavouriteProductsViewModel.ProductRegularListener by lazy {
         object : FavouriteProductsViewModel.ProductRegularListener {
 
@@ -142,9 +136,6 @@ class ProductFamilyFragment :
         }
     }
 
-    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
-    private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
-
     /* ***************** */
     /*     Life cycle    */
     /* ***************** */
@@ -162,8 +153,10 @@ class ProductFamilyFragment :
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         viewModel.updateWineProposalConfiguration(
-            idFamille = family.id.toString(),
-            idCategory = shelf.id.toString()
+            config = ShelfWineConfig(
+                idFamille = family.id.toString(),
+                idCategory = shelf.id.toString()
+            )
         )
         viewLifecycleOwner.lifecycleScope.launch(backgroundDispatcher) {
             viewLifecycleOwner.repeatOnLifecycle(State.RESUMED) {
@@ -192,33 +185,6 @@ class ProductFamilyFragment :
                             productListViewManager.updateEditorialTiles(contributionTileViewModels)
                         }
                     }
-                }
-                registerToWineProposal()
-            }
-        }
-    }
-
-    private fun registerToWineProposal() {
-        viewLifecycleOwner.lifecycleScope.launch(backgroundDispatcher) {
-            viewModel.wineProposalState.collectLatest { wineUiData ->
-                val wineProposalViewModel = wineUiData?.let {
-                    WineProposalViewModel(
-                        wineProposalUiData = it,
-                        redirectHandler = { wineItem ->
-                            goTo(
-                                WineProposalActivity.createIntent(
-                                    requireContext(),
-                                    wineItem
-                                )
-                            )
-                        }
-                    )
-                }
-                withContext(uiDispatcher) {
-                    if (wineProposalViewModel != null) {
-                        wineProvider.trackWineProposalImpression()
-                    }
-                    productListViewManager.updateWineProposal(wineProposalViewModel)
                 }
             }
         }

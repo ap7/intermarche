@@ -8,7 +8,9 @@ import android.view.ViewGroup
 import androidx.annotation.LayoutRes
 import androidx.appcompat.app.AlertDialog
 import androidx.compose.ui.platform.ComposeView
+import androidx.lifecycle.Lifecycle.State
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.product.ProductListResult
@@ -24,9 +26,11 @@ import com.intermarche.moninter.ui.addToShoppingCartList
 import com.intermarche.moninter.ui.asError
 import com.intermarche.moninter.ui.asSuccess
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
+import com.intermarche.moninter.ui.product.families.view.wine.WineProposalActivity
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
 import com.intermarche.moninter.ui.recommendation.RecommendationActivity
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
+import com.intermarche.moninter.ui.shared.viewmodel.WineProposalViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.ProductListAdapter
 import com.intermarche.moninter.ui.shared.views.product.ProductListViewManager
@@ -38,12 +42,18 @@ import com.intermarche.moninter.ui.store.shop.ProductListViewModelFactory
 import com.intermarche.moninter.ui.utils.clickhandler.handleLuckyCartClick
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
 import com.intermarche.moninter.ui.widget.EmptyRecyclerView
+import com.intermarche.moninter.ui.wine.WinePartnerProvider
 import com.intermarche.moninter.utils.getViewModel
 import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import javax.inject.Inject
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import timber.log.Timber
 
 @Suppress("TooManyFunctions")
@@ -51,7 +61,11 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
     @LayoutRes val layoutId: Int,
     val isReplace: Boolean = false
 ) : BaseFragment(), ProductListViewManager.Callbacks {
+    @Inject
+    lateinit var wineProvider: WinePartnerProvider
 
+    protected val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+    protected val uiDispatcher: CoroutineDispatcher = Dispatchers.Main
     abstract var viewModelFactory: T
     val viewModel by lazy {
         return@lazy getViewModel {
@@ -162,11 +176,43 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
                 CellProductActions.ALTERNATIVES -> onRecommendationClick(
                     cellProductModel.product
                 )
+
                 CellProductActions.DELETE -> {
                     // Nothing to Do
                 }
+
                 CellProductActions.COMMENT -> {
                     // Nothing to Do
+                }
+            }
+        }
+
+        registerToWineProposal()
+    }
+
+    private fun registerToWineProposal() {
+        viewLifecycleOwner.lifecycleScope.launch(backgroundDispatcher) {
+            viewLifecycleOwner.repeatOnLifecycle(State.RESUMED) {
+                viewModel.wineProposalState.collectLatest { wineUiData ->
+                    val wineProposalViewModel = wineUiData?.let {
+                        WineProposalViewModel(
+                            wineProposalUiData = it,
+                            redirectHandler = { wineItem ->
+                                goTo(
+                                    WineProposalActivity.createIntent(
+                                        requireContext(),
+                                        wineItem
+                                    )
+                                )
+                            }
+                        )
+                    }
+                    withContext(uiDispatcher) {
+                        if (wineProposalViewModel != null) {
+                            wineProvider.trackWineProposalImpression()
+                        }
+                        productListViewManager.updateWineProposal(wineProposalViewModel)
+                    }
                 }
             }
         }
@@ -203,6 +249,7 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
                     state.success -> {
                         onSuccess(state.asSuccess().data)
                     }
+
                     state.error -> onError(state.asError().throwable)
                 }
             }, {

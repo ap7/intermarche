@@ -310,7 +310,7 @@
       "id": "matcha_wine",
       "name": "Matcha wine",
       "description": "Affichage de proposition matcha",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "emerch_global",

@@ -26,8 +26,18 @@ enum class AdvantageTileTypeUI(
             isFRFlavor() && FeatureFlippingConfig.isEvouchersEnabled() &&
                 loyaltyStatus is LoyaltyStatus.Card
     },
+    SAVINGS(
+        20,
+        FidelityActions.SavingsLink,
+        R.string.conso_mieux_saved,
+        null,
+        R.drawable.ic_conso_savings
+    ) {
+        override fun isVisible(benefits: BenefitsAdvantages?, loyaltyStatus: LoyaltyStatus) =
+            isFRFlavor()
+    },
     STICKERS(
-        2,
+        30,
         FidelityActions.StickersLink,
         R.string.advantages_tile_sticker_none,
         null,
@@ -38,7 +48,7 @@ enum class AdvantageTileTypeUI(
                 FeatureFlippingConfig.isCardVignettesEnabled()
     },
     COMMUNITIES(
-        3,
+        40,
         FidelityActions.SeeCommunitiesLink,
         R.string.advantages_tile_communities,
         null,
@@ -49,7 +59,7 @@ enum class AdvantageTileTypeUI(
                 loyaltyStatus is LoyaltyStatus.Card
     },
     COMMUNITY_BUDGET(
-        4,
+        41,
         FidelityActions.SeeCommunityLowBudgetLink,
         R.string.advantages_tile_low_budget,
         null,
@@ -59,7 +69,7 @@ enum class AdvantageTileTypeUI(
             isFRFlavor() && loyaltyStatus is LoyaltyStatus.Card
     },
     VOUCHERS(
-        5,
+        50,
         FidelityActions.VouchersLink,
         R.string.advantages_tile_voucher_none,
         null,
@@ -69,7 +79,7 @@ enum class AdvantageTileTypeUI(
             isFRFlavor() && benefits?.voucher ?: true
     },
     DISCOUNT_CODES(
-        6,
+        51,
         FidelityActions.DiscountLink,
         R.string.advantages_tile_discount_none,
         null,
@@ -79,7 +89,7 @@ enum class AdvantageTileTypeUI(
             isFRFlavor() && benefits?.discountCodes ?: true
     },
     CUSTOM_OFFERS(
-        7,
+        60,
         FidelityActions.CustomOffersLink,
         R.string.advantages_tiles_custom_offers_none,
         null,

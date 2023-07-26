@@ -16,6 +16,7 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.account.consomieux.BilanConsoSavingsActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyDeleteActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
@@ -219,6 +220,19 @@ sealed class FidelityActions(val trackingNeeded: Boolean = false) {
 
         override fun tracking(activity: Activity, tagManager: TagManager) {
             // No tracking
+        }
+    }
+
+    object SavingsLink : FidelityActions(true) {
+        override fun action(activity: Activity) {
+            activity.goTo(BilanConsoSavingsActivity.createIntent(activity))
+        }
+
+        override fun tracking(activity: Activity, tagManager: TagManager) {
+            tagManager.tagEvent(
+                appellant = activity.getString(R.string.interaction_sous_rubrique_mon_compte),
+                eventLabel = "consomieux::mes_euros_economises"
+            )
         }
     }
 

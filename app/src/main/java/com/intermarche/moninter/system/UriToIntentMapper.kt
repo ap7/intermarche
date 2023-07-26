@@ -23,6 +23,7 @@ import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
+import com.intermarche.moninter.ui.account.consomieux.BilanConsoSavingsActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.games.GameHubEntry
 import com.intermarche.moninter.ui.account.games.GamesHubActivity
@@ -192,6 +193,10 @@ class UriToIntentMapper(
                         manageSignedInFeature(
                             AccountAdvantagesActivity.createIntent(activity, true)
                         )
+
+                    it.startsWith(SAVINGS_PATH, ignoreCase = true) ->
+                        manageSignedInFeature(BilanConsoSavingsActivity.createIntent(activity))
+
                     it.startsWith(GAMES_HUB_PATH, ignoreCase = true) ->
                         manageSignedInFeature(GamesHubActivity.createIntent(activity))
 

@@ -34,7 +34,6 @@ import com.intermarche.moninter.system.USABILLA_FORM_ID_SES_SURVEY
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
-import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
 import com.intermarche.moninter.ui.account.games.GamesHubActivity
 import com.intermarche.moninter.ui.account.legal.notice.AccountLegalNoticeActivity
 import com.intermarche.moninter.ui.account.loyalty.FullScreenLoyaltyCardActivity
@@ -102,15 +101,6 @@ class AccountConnectedFragment : BaseFragment() {
                 tagInteractionOnAccountDashboard(InteractionTags.ADVANTAGES)
                 goTo(
                     AccountAdvantagesActivity.createIntent(
-                        requireActivity()
-                    )
-                )
-            }
-
-            AccountDashboardActions.GoToConso -> {
-                tagInteractionOnAccountDashboard(InteractionTags.CONSOMIEUX)
-                goTo(
-                    AccountConsoMieuxActivity.createIntent(
                         requireActivity()
                     )
                 )
@@ -186,10 +176,6 @@ class AccountConnectedFragment : BaseFragment() {
                     ordersState = viewModel.ordersState,
                     loyaltyState = viewModel.loyaltyState,
                     showGames = viewModel.shouldShowGamesHub,
-                    consoMieuxData = Pair(
-                        viewModel.shouldShowConsoMieux,
-                        viewModel.consoMieuxState
-                    ),
                     actionListener = eventActionListener,
                     dashBoardEntryTextItemsState = viewModel.dashBoardEntryTextItems
                 )

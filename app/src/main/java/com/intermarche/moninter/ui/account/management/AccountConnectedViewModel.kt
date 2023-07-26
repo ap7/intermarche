@@ -29,7 +29,6 @@ import com.intermarche.moninter.ui.loading
 import com.intermarche.moninter.ui.smartconsoDesignSystem.InnitColors
 import com.intermarche.moninter.ui.toState
 import com.intermarche.moninter.utils.defaultZone
-import com.intermarche.moninter.utils.formatPrice
 import com.intermarche.moninter.utils.formatPriceFromDecimals
 import com.intermarche.moninter.utils.now
 import io.reactivex.Single
@@ -70,11 +69,8 @@ class AccountConnectedViewModel(
     val ordersState = _ordersState
     private val _loyaltyState = MutableLiveData<DashBoardEntryState>()
     val loyaltyState = _loyaltyState
-    val shouldShowConsoMieux = FeatureFlippingConfig.isGlobalSmartConsoEnabled()
     val shouldShowGamesHub =
         FeatureFlippingConfig.isGameHubEnabled() && !itmOrdersUseCase.isUserProfessional()
-    private val _consoMieuxState = MutableLiveData<DashBoardEntryState>()
-    val consoMieuxState = _consoMieuxState
     private val disposable = CompositeDisposable()
     private val _dashBoardEntryTextItems: MutableStateFlow<List<DashBoardEntryTextItem>> =
         MutableStateFlow(emptyList())
@@ -87,7 +83,6 @@ class AccountConnectedViewModel(
 
     init {
         observerLastOrders()
-        if (shouldShowConsoMieux) observeSavedAmount()
         viewModelScope.launch(backgroundDispatcher) {
             _dashBoardEntryTextItems.update {
                 listOfNotNull(
@@ -233,35 +228,6 @@ class AccountConnectedViewModel(
             })
     }
 
-    private fun observeSavedAmount() {
-        disposable += savingsUseCase.getSavingsForCurrentTime()
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .doOnSubscribe {
-                _consoMieuxState.postValue(
-                    DashBoardEntryState.LOADING(
-                        accountDashboardEntry = AccountDashboardEntry.SMARTCONSO
-                    )
-                )
-            }
-            .subscribe({
-                it.totalSavedAmount
-                _consoMieuxState.postValue(
-                    DashBoardEntryState.SUCCESS(
-                        accountDashboardEntry = AccountDashboardEntry.SMARTCONSO,
-                        value = it.totalSavedAmount.formatPrice(),
-                        lastUpdate = now().toLabel(defaultZone)
-                    )
-                )
-            }, {
-                _consoMieuxState.postValue(
-                    DashBoardEntryState.ERROR(
-                        accountDashboardEntry = AccountDashboardEntry.SMARTCONSO
-                    )
-                )
-            })
-    }
-
     override fun onCleared() {
         disposable.clear()
         super.onCleared()
@@ -358,15 +324,6 @@ class AccountConnectedViewModel(
             color = InnitColors.extInnit,
             action = AccountDashboardActions.GoToGames,
             isOrderRelated = true
-        ),
-        SMARTCONSO(
-            iconRes = R.drawable.ic_account_conso_entry,
-            titleRes = R.string.account_dashboard_entry_conso_title,
-            defaultDescRes = R.string.account_dashboard_entry_conso_default_desc,
-            descRes = R.string.account_dashboard_entry_conso_desc,
-            defaultValueRes = R.string.account_dashboard_default_value_euros,
-            color = InnitColors.extInnit,
-            action = AccountDashboardActions.GoToConso
         );
     }
 
@@ -376,7 +333,6 @@ class AccountConnectedViewModel(
         object GoToCard : AccountDashboardActions()
         object GoToCreateCard : AccountDashboardActions()
         object GoToLinkCard : AccountDashboardActions()
-        object GoToConso : AccountDashboardActions()
         object GoToGames : AccountDashboardActions()
         object GoToAccountInformation : AccountDashboardActions()
         object GoToSAV : AccountDashboardActions()

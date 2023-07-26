@@ -81,7 +81,6 @@ fun AccountDashboardCompose(
     ordersState: LiveData<DashBoardEntryState>,
     loyaltyState: LiveData<DashBoardEntryState>,
     showGames: Boolean,
-    consoMieuxData: Pair<Boolean, LiveData<DashBoardEntryState>>,
     actionListener: (AccountDashboardActions) -> Unit,
     dashBoardEntryTextItemsState: StateFlow<List<AccountConnectedViewModel.DashBoardEntryTextItem>>
 ) {
@@ -167,18 +166,6 @@ fun AccountDashboardCompose(
                                 AccountDashboardEntry.GAMES
                             )
                         ) {
-                            actionListener(it)
-                        }
-                    }
-                    if (consoMieuxData.first) {
-                        Spacer(modifier = Modifier.height(24.dp))
-                        val consoMieuxStateObserver =
-                            consoMieuxData.second.observeAsState(
-                                DashBoardEntryState.INIT(
-                                    AccountDashboardEntry.SMARTCONSO
-                                )
-                            )
-                        DashboardEntryCompose(entryState = consoMieuxStateObserver.value) {
                             actionListener(it)
                         }
                     }
@@ -576,14 +563,6 @@ fun PreviewDashboardEntryCompose() {
             entryState = DashBoardEntryState.SUCCESS(
                 accountDashboardEntry = AccountDashboardEntry.ORDERS_TICKETS,
                 value = "5",
-                lastUpdate = "10/02"
-            )
-        ) {}
-        Spacer(modifier = Modifier.height(16.dp))
-        DashboardEntryCompose(
-            entryState = DashBoardEntryState.SUCCESS(
-                accountDashboardEntry = AccountDashboardEntry.SMARTCONSO,
-                value = "20 €",
                 lastUpdate = "10/02"
             )
         ) {}

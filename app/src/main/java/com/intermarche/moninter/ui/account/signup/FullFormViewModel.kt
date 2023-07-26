@@ -16,6 +16,7 @@ import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.tools.isPtFlavor
 import kotlinx.coroutines.CoroutineDispatcher
 
 abstract class FullFormViewModel(
@@ -112,7 +113,7 @@ abstract class FullFormViewModel(
             }
         }
 
-        nif = form.companyId ?: form.nif
+        nif = if (isPtFlavor()) form.companyId ?: form.nif else null
 
         optins {
             emailPartner = form.optinEmailPartner ?: false

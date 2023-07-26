@@ -12,16 +12,17 @@ import com.intermarche.moninter.system.resolveDeeplinkUriForPath
 private const val DEEP_LINK_SHOP_BASE_PATH = "/boutique/"
 private const val DEEP_LINK_FAMILY_BASE_PATH = "/rayons/"
 
-fun ProductCategory.retrieveNavigationMedia(): ContributionTileUi? =
+fun ProductCategory.retrieveNavigationMedia(): List<ContributionTileUi> =
     this.contributionTiles.filter {
         it.type == NAVIGATION
-    }.firstNotNullOfOrNull { tile ->
+    }.mapNotNull { tile ->
         tile.medias.firstOrNull()?.let { contributionMedia ->
             contributionMedia.resolveRedirectUri()?.let { uri ->
                 ContributionTileUi(
                     imageUrl = contributionMedia.imageUrl,
                     uri = uri,
-                    trackingLabel = tile.label
+                    trackingLabel = tile.label,
+                    type = tile.type
                 )
             }
         }

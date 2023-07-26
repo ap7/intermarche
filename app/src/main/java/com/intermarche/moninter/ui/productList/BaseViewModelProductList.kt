@@ -270,7 +270,8 @@ open class BaseViewModelProductList(
                     ContributionTileUi(
                         imageUrl = contributionMedia.imageUrl,
                         uri = uri,
-                        trackingLabel = tile.label
+                        trackingLabel = tile.label,
+                        type = tile.type
                     )
                 }
             }

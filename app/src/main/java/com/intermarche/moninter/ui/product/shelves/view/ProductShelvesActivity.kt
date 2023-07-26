@@ -6,12 +6,16 @@ import android.os.Bundle
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.ProductShelvesActivityBinding
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.tools.analytics.LocalImpressionState
+import com.intermarche.moninter.tools.analytics.LocalTagManager
+import com.intermarche.moninter.tools.analytics.rememberDefaultImpressionState
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.State.Loading
@@ -64,27 +68,32 @@ class ProductShelvesActivity :
         viewModel = getViewModel { vmFactory.supply(parentCategory) }
         bindings.shelveContent.setContent {
             MonInterTheme {
-                val state = viewModel.state.collectAsStateWithLifecycle()
-                with(state.value) {
-                    AnimatedVisibility(visible = this is Loading) {
-                        ItmLoaderLarge()
-                    }
-                    this.data?.run {
-                        if (this.categories.isEmpty()) {
-                            Box(
-                                modifier = Modifier.fillMaxSize(),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                TextSubtitle(
-                                    labelRes = R.string.universes_empty
+                CompositionLocalProvider(
+                    LocalImpressionState provides rememberDefaultImpressionState(),
+                    LocalTagManager provides tagManager
+                ) {
+                    val state = viewModel.state.collectAsStateWithLifecycle()
+                    with(state.value) {
+                        AnimatedVisibility(visible = this is Loading) {
+                            ItmLoaderLarge()
+                        }
+                        this.data?.run {
+                            if (this.categories.isEmpty()) {
+                                Box(
+                                    modifier = Modifier.fillMaxSize(),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    TextSubtitle(
+                                        labelRes = R.string.universes_empty
+                                    )
+                                }
+                            } else {
+                                ShelvesContentCompose(
+                                    uiData = this,
+                                    onClick = ::handleCategoryClicked,
+                                    onNavigationTileClick = ::handleNavigationTileClicked
                                 )
                             }
-                        } else {
-                            ShelvesContentCompose(
-                                uiData = this,
-                                onClick = ::handleCategoryClicked,
-                                onNavigationTileClick = ::handleNavigationTileClicked
-                            )
                         }
                     }
                 }
@@ -95,10 +104,6 @@ class ProductShelvesActivity :
     override fun onStart() {
         super.onStart()
         tagManager.sendUniverseVisited(parentCategory.name)
-    }
-
-    override fun onPause() {
-        super.onPause()
     }
 
     override fun onBackPressed() {

@@ -22,6 +22,7 @@ import com.intermarche.moninter.utils.some
 import io.reactivex.Observable
 import io.reactivex.observers.TestObserver
 import io.reactivex.subjects.BehaviorSubject
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.rx2.awaitFirstOrNull
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
@@ -32,6 +33,7 @@ import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoInteractions
 import org.mockito.junit.MockitoJUnitRunner
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(MockitoJUnitRunner::class)
 class UserStoresManagerTest {
 

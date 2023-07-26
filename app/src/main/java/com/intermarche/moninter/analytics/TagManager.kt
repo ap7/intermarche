@@ -82,6 +82,7 @@ import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTempl
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate.INTERACTION
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate.SCREEN
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity.Companion.ITM_PRODUCT_DETAILS_SCREEN_NAME
+import com.intermarche.moninter.ui.product.shelves.view.ContributionTileUi
 import com.intermarche.moninter.ui.wine.WinePartnerProvider
 import com.intermarche.moninter.utils.toJavaArrayList
 import com.usabilla.sdk.ubform.Usabilla
@@ -1310,6 +1311,20 @@ class TagManager(
         }
     }
 
+    fun sendEditorialTilesImpression(editorialTile: ContributionTileUi) {
+        tagScreenBlocView(
+            technicalLabel = IMPRESSION_EDITORIAL_TILES,
+            overrideTagName = editorialTile.computeTrackingEventLabel()
+        )
+    }
+
+    fun sendEditorialTileClick(editorialTile: ContributionTileUi) {
+        tagEvent(
+            appellant = INTERACTION_EDITORIAL_TILES,
+            eventLabel = editorialTile.computeTrackingEventLabel()
+        )
+    }
+
     fun sendGalleriesECom(homeShop: List<HomeShop>, from: GALLERIES_FROM_CALLED) {
         homeShop.map {
             tagEComEvent(
@@ -2390,6 +2405,9 @@ class TagManager(
         const val SCREEN_IMPRESSION_BLOC_HOME_RECEIPT = "impression_bloc_home_tickets_de_caisse"
         const val INTERACTION_BLOC_HOME_RECEIPT = "interaction_bloc_tickets_de_caisse_home"
 
+        private const val IMPRESSION_EDITORIAL_TILES = "impression_editorial_tiles"
+        private const val INTERACTION_EDITORIAL_TILES = "interaction_editorial_tiles"
+
         // Store locator V2
         private const val SCREEN_SEARCH_STORE_SCREEN_WITHOUT_LOCAL_PDV =
             "screen_store_search_without_local_pdv"
@@ -2583,4 +2601,8 @@ class TagManager(
 
 fun Boolean.toFormattedIntGa(): Int {
     return if (this) 1 else 0
+}
+
+private fun ContributionTileUi.computeTrackingEventLabel(): String {
+    return "${trackingLabel.toSlugify()}::${type.name.toSlugify()}"
 }

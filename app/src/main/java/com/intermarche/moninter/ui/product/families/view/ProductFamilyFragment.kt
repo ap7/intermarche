@@ -182,6 +182,7 @@ class ProductFamilyFragment :
                         val contributionTileViewModels = editorialTiles.map { tile ->
                             ContributionTileViewModel(
                                 contributionTile = tile,
+                                tagManager = tagManager,
                                 redirectHandler = { uri ->
                                     (activity as? BaseActivity)?.redirect(uri)
                                 }
@@ -192,29 +193,32 @@ class ProductFamilyFragment :
                         }
                     }
                 }
-                viewLifecycleOwner.lifecycleScope.launch(backgroundDispatcher) {
-                    viewModel.wineProposalState.collectLatest { wineUiData ->
-                        val wineProposalViewModel = wineUiData?.let {
-                            WineProposalViewModel(
-                                wineProposalUiData = it,
-                                redirectHandler = { wineItem ->
-                                    goTo(
-                                        WineProposalActivity.createIntent(
-                                            requireContext(),
-                                            wineItem
-                                        )
-                                    )
-                                }
+                registerToWineProposal()
+            }
+        }
+    }
+
+    private fun registerToWineProposal() {
+        viewLifecycleOwner.lifecycleScope.launch(backgroundDispatcher) {
+            viewModel.wineProposalState.collectLatest { wineUiData ->
+                val wineProposalViewModel = wineUiData?.let {
+                    WineProposalViewModel(
+                        wineProposalUiData = it,
+                        redirectHandler = { wineItem ->
+                            goTo(
+                                WineProposalActivity.createIntent(
+                                    requireContext(),
+                                    wineItem
+                                )
                             )
                         }
-
-                        withContext(uiDispatcher) {
-                            if (wineProposalViewModel != null) {
-                                wineProvider.trackWineProposalImpression()
-                            }
-                            productListViewManager.updateWineProposal(wineProposalViewModel)
-                        }
+                    )
+                }
+                withContext(uiDispatcher) {
+                    if (wineProposalViewModel != null) {
+                        wineProvider.trackWineProposalImpression()
                     }
+                    productListViewManager.updateWineProposal(wineProposalViewModel)
                 }
             }
         }

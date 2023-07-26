@@ -91,7 +91,7 @@ class ProductShelvesViewModelTest {
         given(repository.observeCategories(any())).willReturn(observable)
         val expectedData = ShelvesUiData(
             categories = listOf(category2),
-            navigationTile = null,
+            navigationTiles = emptyList(),
             showShelfAlcohol = false
         )
         // WHEN
@@ -161,7 +161,7 @@ class ProductShelvesViewModelTest {
             val nextItem = awaitItem()
             Truth.assertThat(nextItem).isInstanceOf(Success::class.java)
             val result: ShelvesUiData = (nextItem as Success).data
-            Truth.assertThat(result.navigationTile).isNull()
+            Truth.assertThat(result.navigationTiles).isEmpty()
         }
         then(repository).should(never()).refresh(any(), any())
     }
@@ -191,7 +191,7 @@ class ProductShelvesViewModelTest {
             val nextItem = awaitItem()
             Truth.assertThat(nextItem).isInstanceOf(Success::class.java)
             val result: ShelvesUiData = (nextItem as Success).data
-            Truth.assertThat(result.navigationTile).isNotNull()
+            Truth.assertThat(result.navigationTiles).isNotNull()
         }
         then(repository).should(never()).refresh(any(), any())
     }

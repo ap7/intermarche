@@ -48,7 +48,7 @@ class ProductShelvesViewModel(
     private fun updateCurrentCategories(parent: ProductCategory) {
         viewModelScope.launch(backgroundDispatcher) {
             val isShelveAlcoholVisible = parent.isPresentAlcoholProduct == true
-            val navigationTile = parent.retrieveNavigationMedia()
+            val navigationTiles = parent.retrieveNavigationMedia()
 
             repository.observeCategories(parent).asFlow()
                 .flowOn(backgroundDispatcher)
@@ -60,7 +60,7 @@ class ProductShelvesViewModel(
                         State.Success(
                             data = ShelvesUiData(
                                 categories = categories,
-                                navigationTile = navigationTile,
+                                navigationTiles = navigationTiles,
                                 showShelfAlcohol = isShelveAlcoholVisible
                             )
                         )

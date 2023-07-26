@@ -4,6 +4,7 @@ import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -23,7 +24,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
+import com.intermarche.moninter.domain.product.category.ContributionTile
 import com.intermarche.moninter.domain.product.category.ProductCategory
+import com.intermarche.moninter.tools.analytics.LocalTagManager
+import com.intermarche.moninter.tools.analytics.impression
 import com.intermarche.moninter.ui.ImageLoadingOptions
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
@@ -36,14 +40,15 @@ private const val CONTRIBUTION_TILE = "CONTRIBUTION_TILE"
 
 data class ShelvesUiData(
     val categories: List<ProductCategory>,
-    val navigationTile: ContributionTileUi?,
+    val navigationTiles: List<ContributionTileUi>,
     val showShelfAlcohol: Boolean = false
 )
 
 data class ContributionTileUi(
     val imageUrl: String,
     val uri: Uri,
-    val trackingLabel: String
+    val trackingLabel: String,
+    val type: ContributionTile.Type
 )
 
 @Composable
@@ -63,7 +68,7 @@ fun ShelvesContentCompose(
                 .weight(1F),
             contentPadding = PaddingValues(bottom = 16.dp)
         ) {
-            val lastIndex = uiData.categories.lastIndex
+            val lastCategoryIndex = uiData.categories.lastIndex
             itemsIndexed(
                 items = uiData.categories,
                 contentType = { _, _ -> SHELVES_TYPE },
@@ -73,21 +78,19 @@ fun ShelvesContentCompose(
                     ItmDivider(Modifier.padding(horizontal = 16.dp))
                 }
                 ShelvesItemBlocCompose(category = category, onClick = onClick)
-                if (index == lastIndex) {
+                if (index == lastCategoryIndex) {
                     ItmDivider(Modifier.padding(horizontal = 16.dp))
                 }
             }
-
-            uiData.navigationTile?.let { navigationTile ->
-                item(
-                    key = navigationTile.imageUrl,
-                    contentType = CONTRIBUTION_TILE
-                ) {
-                    ContributionTileBlocComposable(
-                        onNavigationTileClick = onNavigationTileClick,
-                        navigationTile = navigationTile
-                    )
-                }
+            itemsIndexed(
+                items = uiData.navigationTiles,
+                contentType = { _, _ -> CONTRIBUTION_TILE },
+                key = { index, navigationTile -> Pair(index, navigationTile) }
+            ) { _, navigationTile ->
+                ContributionTileBlocComposable(
+                    onNavigationTileClick = onNavigationTileClick,
+                    navigationTile = navigationTile
+                )
             }
         }
 
@@ -111,17 +114,30 @@ fun ContributionTileBlocComposable(
     onNavigationTileClick: (Uri) -> Unit,
     navigationTile: ContributionTileUi
 ) {
-    LoadImage(
+    val tagManager = LocalTagManager.current
+    // This box is need to insure send analytics only one time,
+    // LoadImage, is reusing modifier with multiple composable,
+    // witch lead to multiple impression sent.
+    Box(
         modifier = modifier
             .fillMaxWidth()
-            .clickable {
-                onNavigationTileClick.invoke(navigationTile.uri)
-            },
-        imageUrl = navigationTile.imageUrl,
-        imageOptions = ImageLoadingOptions(
-            contentScale = ContentScale.Fit
+            .impression(navigationTile) {
+                tagManager?.sendEditorialTilesImpression(navigationTile)
+            }
+    ) {
+        LoadImage(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable {
+                    tagManager?.sendEditorialTileClick(navigationTile)
+                    onNavigationTileClick.invoke(navigationTile.uri)
+                },
+            imageUrl = navigationTile.imageUrl,
+            imageOptions = ImageLoadingOptions(
+                contentScale = ContentScale.Fit
+            )
         )
-    )
+    }
 }
 
 @Composable

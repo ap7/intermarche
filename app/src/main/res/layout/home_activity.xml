@@ -111,6 +111,7 @@
                             android:layout_marginStart="@dimen/value_8dp"
                             android:layout_marginEnd="@dimen/value_8dp"
                             android:layout_marginBottom="@dimen/value_8dp"
+                            android:visibility="@{model.isFrFlavor? View.VISIBLE : View.GONE}"
                             bind:isFrFlavor="@{model.isFrFlavor}" />
 
                     </LinearLayout>

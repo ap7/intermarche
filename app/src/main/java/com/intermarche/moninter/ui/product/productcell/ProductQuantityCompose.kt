@@ -76,10 +76,12 @@ private fun ShelfQuantity(
             !isAddToCartEnabled -> Unit
             isAvailable && quantity > 0 ->
                 QuantityPicker(model = model, listener = listener, modifier = modifier)
+
             isAvailable ->
                 AddToCart(model = model, listener = listener, modifier = modifier)
+
             else ->
-                if (!CellProductRenderChooser.isProductCellRedesignEnabled) {
+                if (!CellProductRenderChooser.isProductCellRedesignEnabled && isSimilarProductAllowed) {
                     SimilarProductBtnCompose(
                         model = model,
                         listener = listener,
@@ -100,13 +102,22 @@ private fun CartQuantity(
         when {
             isAvailable && quantity > 0 ->
                 QuantityPicker(model = model, listener = listener, modifier = modifier)
+
             isAvailable ->
                 AddToCart(model = model, listener = listener, modifier = modifier)
+
             else ->
-                Row(modifier = modifier, horizontalArrangement = spacedBy(16.dp)) {
-                    SimilarProductBtnCompose(model = model, listener = listener)
-                    QuantityOrdered(quantityLabel = model.quantityLabel)
-                    IconDeleteItem(model = model, listener = listener)
+                if (model.isSimilarProductAllowed) {
+                    Row(modifier = modifier, horizontalArrangement = spacedBy(16.dp)) {
+                        SimilarProductBtnCompose(model = model, listener = listener)
+                        QuantityOrdered(quantityLabel = model.quantityLabel)
+                        IconDeleteItem(model = model, listener = listener)
+                    }
+                } else {
+                    Row(modifier = modifier, horizontalArrangement = spacedBy(8.dp)) {
+                        QuantityOrdered(quantityLabel = model.quantityLabel)
+                        IconDeleteItem(model = model, listener = listener)
+                    }
                 }
         }
     }

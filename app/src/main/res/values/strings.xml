@@ -2518,7 +2518,7 @@ en cours</string>
         <item quantity="other">%s promotions</item>
     </plurals>
     <string name="home_high_light_message_connected_user_whithout_product_number">Les promotions</string>
-    <string name="home_secondary_message_connected_user">sur vos achats passés</string>
+    <string name="home_secondary_message_connected_user">sur vos produits déjà achetés</string>
     <string name="home_high_light_message_disconnected_user">Toutes nos promotions</string>
     <string name="home_bottom_sheet_title_button">Tous mes produits habituels</string>
     <string name="home_high_light_message_connected_user_fid">Solde de fidélité</string>

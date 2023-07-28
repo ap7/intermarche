@@ -129,7 +129,8 @@ class Data {
             isPhysical = true,
             gasStationInfo = StoreJson.GasStationInfoJson(true),
             paymentModes = emptyList(),
-            groupedServices = emptyList()
+            groupedServices = emptyList(),
+            deliversCoordinates = false
         )
 
         val multipleSlotsPerDayStoreJson = StoreJson(
@@ -153,7 +154,8 @@ class Data {
             isPhysical = true,
             gasStationInfo = StoreJson.GasStationInfoJson(true),
             paymentModes = emptyList(),
-            groupedServices = emptyList()
+            groupedServices = emptyList(),
+            deliversCoordinates = false
         )
 
         val sameDayMultipleSlotEntriesStoreJson = StoreJson(
@@ -177,7 +179,8 @@ class Data {
             isPhysical = true,
             gasStationInfo = StoreJson.GasStationInfoJson(true),
             paymentModes = emptyList(),
-            groupedServices = emptyList()
+            groupedServices = emptyList(),
+            deliversCoordinates = false
         )
 
         val responseOrder by lazy { OrderResponseJson("1234", "url") }

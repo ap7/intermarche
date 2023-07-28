@@ -131,6 +131,33 @@ class MappingTest {
     }
 
     @Test
+    fun should_be_delivering_coord_when_attribute_is_missing() {
+        val storeJson = data.json.storeJson.copy(
+            deliversCoordinates = null
+        )
+        val store = storeJson.toStore()
+        assertThat(store.deliversCoordinates).isEqualTo(true)
+    }
+
+    @Test
+    fun should_be_delivering_coord_when_attribute_is_true() {
+        val storeJson = data.json.storeJson.copy(
+            deliversCoordinates = true
+        )
+        val store = storeJson.toStore()
+        assertThat(store.deliversCoordinates).isEqualTo(true)
+    }
+
+    @Test
+    fun should_not_be_delivering_coord_when_attribute_is_false() {
+        val storeJson = data.json.storeJson.copy(
+            deliversCoordinates = false
+        )
+        val store = storeJson.toStore()
+        assertThat(store.deliversCoordinates).isEqualTo(false)
+    }
+
+    @Test
     fun should_parse_opening_hours_when_multiple_time_slots() {
         val storeJson = data.json.multipleSlotsPerDayStoreJson
         val store = storeJson.toStore()

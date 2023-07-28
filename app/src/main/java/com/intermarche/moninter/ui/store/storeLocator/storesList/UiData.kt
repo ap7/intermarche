@@ -227,9 +227,9 @@ enum class StoreServiceUi(
     )
 }
 
-fun Store.AccessMode.toStoreServiceUi() = when (this) {
+fun Store.AccessMode.toStoreServiceUi(deliverCoordinates: Boolean = true) = when (this) {
     Store.AccessMode.DRIVE -> StoreServiceUi.DRIVE
     Store.AccessMode.DRIVE24 -> StoreServiceUi.DRIVE24
     Store.AccessMode.PICKUP -> StoreServiceUi.PICKUP
-    Store.AccessMode.SHIPPING -> StoreServiceUi.SHIPPING
+    Store.AccessMode.SHIPPING -> if (deliverCoordinates) StoreServiceUi.SHIPPING else null
 }

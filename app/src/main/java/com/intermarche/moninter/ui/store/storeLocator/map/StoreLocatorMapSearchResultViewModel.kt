@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.google.android.gms.maps.model.LatLngBounds
 import com.intermarche.moninter.di.BackgroundDispatcher
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegate
 import com.intermarche.moninter.ui.store.storeLocator.storesList.StoreMapPin
 import com.intermarche.moninter.ui.store.storeLocator.storesList.StoreMapUiContent
@@ -51,7 +52,8 @@ class StoreLocatorMapSearchResultViewModel(
                         StoreMapPin(
                             store = mapper.map(
                                 store, searchResult.centerPosition,
-                                index
+                                index,
+                                FeatureFlippingConfig.isCourbeIsoStorelocatorEnabled()
                             )
                         )
                     }

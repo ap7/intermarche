@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.di.BackgroundDispatcher
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.store.storeLocator.SearchStoreDelegate
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
@@ -47,7 +48,10 @@ class StoreLocatorListSearchResultViewModel(
                         tagManager.tagSearchStoreZeroResultScreen()
                     }
                     val uiStoresList = searchResult.storesList.mapIndexed { index, store ->
-                        mapper.map(store, searchResult.centerPosition, index)
+                        mapper.map(
+                            store, searchResult.centerPosition, index,
+                            FeatureFlippingConfig.isCourbeIsoStorelocatorEnabled()
+                        )
                     }
                     StoresListUiState(
                         position = searchResult.centerPosition,

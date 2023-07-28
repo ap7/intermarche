@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.store
 
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 
@@ -34,7 +35,9 @@ class SearchStoresUseCase(private val storeRepository: StoreRepository) {
             storeSource.invoke()
         }
         val deliveringStoresJob = async {
-            if (city.isBlank() || zipCode.isBlank()) {
+            // If courseiso FF is enabled, we stop calling /search-by-commune API, as the delivery
+            // flag is handled directly by the /zone API
+            if (city.isBlank() || zipCode.isBlank() || FeatureFlippingConfig.isCourbeIsoStorelocatorEnabled()) {
                 Result.success(null)
             } else {
                 storeRepository.fetchStoresIdDelivered(city, zipCode)

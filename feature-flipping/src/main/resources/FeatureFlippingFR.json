@@ -457,6 +457,12 @@
       "name": "E-Coupons",
       "description": "",
       "isEnabled": false
+    },
+    {
+      "id": "tech_courbe_iso_storelocator",
+      "name": "Courbe Iso StoreLoc",
+      "description": "",
+      "isEnabled": false
     }
   ]
 }

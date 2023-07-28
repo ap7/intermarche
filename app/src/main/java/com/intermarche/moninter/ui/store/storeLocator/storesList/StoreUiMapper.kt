@@ -9,11 +9,11 @@ import com.intermarche.moninter.utils.DistanceFormatter
 import com.intermarche.moninter.utils.countryLocale
 
 interface StoreUiMapper {
-    fun map(store: Store, position: LatLon, index: Int): UiStore
+    fun map(store: Store, position: LatLon, index: Int, courbeIso: Boolean): UiStore
 }
 
 class StoreUiMapperImp(private val context: Context) : StoreUiMapper {
-    override fun map(store: Store, position: LatLon, index: Int): UiStore {
+    override fun map(store: Store, position: LatLon, index: Int, courbeIso: Boolean): UiStore {
         return UiStore(
             store = store,
             storeTypeUi = store.getStoreTypeUI(),
@@ -21,7 +21,11 @@ class StoreUiMapperImp(private val context: Context) : StoreUiMapper {
             distanceUi = store.distance?.let {
                 DistanceFormatter.formatDistanceInKm(countryLocale, it)
             },
-            servicesList = store.eCommerceServices.map { it.accessMode.toStoreServiceUi() },
+            servicesList = store.eCommerceServices.mapNotNull {
+                it.accessMode.toStoreServiceUi(
+                    if (courbeIso) store.deliversCoordinates else true
+                )
+            },
             addressUi = store.formatPdvAddress(),
             gasStationInfo = store.getGasStationUiState(),
             indexInList = index

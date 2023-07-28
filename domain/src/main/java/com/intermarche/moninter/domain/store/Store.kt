@@ -29,6 +29,7 @@ data class Store(
     val geoIdentity: GeoIdentity? = null,
     var storeNewsList: List<StoreNews>? = emptyList(),
     val isSatellite: Boolean = false,
+    val deliversCoordinates: Boolean = false,
     val paymentModesPictoUrls: List<String>? = emptyList(),
     val gasStation: GasStation? = null,
     val storeGroupedServices: List<ServiceGroup>? = emptyList()

@@ -16,6 +16,7 @@ data class StoreJson(
     @SerializedName("ecommerce") val eCommerce: ECommerceJson?,
     @SerializedName("calendar") val calendar: CalendarJson?,
     @SerializedName("carrelage") val isPhysical: Boolean?,
+    @SerializedName("deliversCoordinates") val deliversCoordinates: Boolean?,
     @SerializedName("paymentModes") val paymentModes: List<StoreServiceJson>?,
     @SerializedName("gasStation") val gasStationInfo: GasStationInfoJson?,
     @SerializedName("groupedServices") val groupedServices: List<ServiceGroupJson>?

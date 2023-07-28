@@ -14,6 +14,7 @@ import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.domain.advantages.BenefitsAdvantages
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.management.AdvantageTileTypeUI
 import com.intermarche.moninter.ui.home.LoyaltyBalanceUiState
@@ -70,13 +71,16 @@ class AccountAdvantagesViewModel(
     private val _listAdvantagesTiles = MutableStateFlow<List<AdvantageTileTypeUI>>(emptyList())
     val listAdvantagesTiles: StateFlow<List<AdvantageTileTypeUI>> = _listAdvantagesTiles
 
-    var eVouchersUrl: String = ""
+    private val _eVouchersUrl = MutableStateFlow("")
+    val eVouchersUrl: StateFlow<String> = _eVouchersUrl
 
     fun getEVouchers(redirect: Boolean) {
         viewModelScope.launch(backgroundDispatcher) {
-            useCase.getEVouchersUrl().onSuccess {
-                eVouchersUrl = it
-                if (redirect) redirectToUrl.postValue(it)
+            if (FeatureFlippingConfig.isEvouchersEnabled()) {
+                useCase.getEVouchersUrl().onSuccess {
+                    _eVouchersUrl.emit(it)
+                    if (redirect) redirectToUrl.postValue(it)
+                }
             }
         }
     }

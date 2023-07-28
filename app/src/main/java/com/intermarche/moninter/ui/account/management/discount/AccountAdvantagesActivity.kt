@@ -91,7 +91,7 @@ class AccountAdvantagesActivity :
                 openCustomTab(urlEnvConfig.loyaltyAdvantagesUrl)
             }
             FidelityActions.EvouchersLink -> {
-                openCustomTab(viewModel.eVouchersUrl)
+                openCustomTab(viewModel.eVouchersUrl.value)
             }
             else -> {
                 it.action(this)

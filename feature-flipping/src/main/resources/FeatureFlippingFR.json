@@ -453,7 +453,7 @@
       "isEnabled": false
     },
     {
-      "id": "tech_evouchers",
+      "id": "evouchers",
       "name": "E-Coupons",
       "description": "",
       "isEnabled": false

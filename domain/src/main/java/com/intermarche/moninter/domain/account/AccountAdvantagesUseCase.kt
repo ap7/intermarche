@@ -115,7 +115,7 @@ class AccountAdvantagesUseCase(
             return if (storeId != null && accountId != null && url != null) {
                 loyaltyRepository.getLoyaltyToken(accountId).getOrNull()
                     ?.takeUnless { it.isBlank() }?.let { token ->
-                        Result.success("$url?card_token=$token&store_external_ref=$storeId")
+                        Result.success("$url?source=app_android&card_token=$token&store_external_ref=$storeId")
                     } ?: Result.failure(Throwable("Error while fetching URL components"))
             } else {
                 Result.failure(Throwable("Error while fetching URL components"))

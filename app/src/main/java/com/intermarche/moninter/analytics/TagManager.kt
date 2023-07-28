@@ -1314,7 +1314,7 @@ class TagManager(
     fun sendEditorialTilesImpression(editorialTile: ContributionTileUi) {
         tagScreenBlocView(
             technicalLabel = IMPRESSION_EDITORIAL_TILES,
-            overrideTagName = editorialTile.computeTrackingEventLabel()
+            overrideTagName = "tuile_edito_${editorialTile.computeTrackingEventLabel()}"
         )
     }
 
@@ -2604,5 +2604,5 @@ fun Boolean.toFormattedIntGa(): Int {
 }
 
 private fun ContributionTileUi.computeTrackingEventLabel(): String {
-    return "${trackingLabel.toSlugify()}::${type.name.toSlugify()}"
+    return "$trackingLabel::${type.name.toSlugify()}"
 }

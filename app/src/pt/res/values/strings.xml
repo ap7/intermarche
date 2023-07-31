@@ -50,17 +50,9 @@
     <string name="account_deletion_1">Está prestes a eliminar a sua conta\u00a0!</string>
     <string name="account_deletion_2">Deixará de poder usufruir das ofertas, serviços e vantagens reservadas aos titulares de contas.</string>
     <string name="account_deletion_3">Se já encomendou online</string>
-    <string name="account_deletion_4">poderá aceder às suas faturas, contactando o serviço de apoio ao cliente Drive\u00a0:\n\n- por e-mail:\nrelation_clients_drive@mouquetaires.com\n\n- por telefone:\n0810 610 630</string>
-    <string name="account_deletion_5">Se introduziu um cartão de fidelidade</string>
-    <string name="account_deletion_6">a eliminação da conta não implica a sua anulação. Continuará a usufruir das vantagens e a receber as ofertas e informações associadas ao seu cartão de fidelidade.\n\n
-  Caso não pretenda, poderá exercer os seus direitos de acesso, alteração,
-  retificação e eliminação das informações de que é titular:\u00a0:\n\n
-  - por correio\u00a0:\n
-  Service Carte de fidélité Intermarché CS 61704 35617 Cession Sévigné Cedex\n\n
-  - ou por e-mail\u00a0:\n
-  cartefidelite@mousquetaires.com\n\n
-  - ou na loja\u00a0:\n
-  Preenchendo um novo formulário de adesão que encontra na receção da loja que emitiu o seu cartão de fidelidade</string>
+    <string name="account_deletion_4">Poderá aceder às suas faturas, contactando o serviço de apoio ao cliente através do e-mail lojaonline@mousquetaires.com</string>
+    <string name="account_deletion_5">Se introduziu um cartão de poupança</string>
+    <string name="account_deletion_6">A eliminação da conta não implica a sua anulação. Continuará a usufruir das vantagens e a receber as ofertas e informações associadas ao seu Cartão Poupança.\nCaso não pretenda, poderá exercer os seus direitos de acesso, alteração, retificação e eliminação das informações de que é titular através do e-mail itmpa_cartao@mousquetaires.com\nTem a certeza de que pretende eliminar a sua conta?</string>
     <string name="account_deletion_7">Tem a certeza de que pretende eliminar a sua conta\u00a0?</string>
     <string name="account_deletion_action">Eliminar a minha conta</string>
     <string name="account_deletion_title">Eliminação da sua conta</string>
@@ -93,7 +85,7 @@
     <string name="account_orders_item_detail_list_item_zero_products">N.°%1$s - %2$s</string>
     <string name="account_orders_item_detail_zero_products">%s</string>
     <string name="account_orders_item_detail">%1$s - %2$s</string>
-    <string name="account_orders_ongoing">As minhas encomendas em curso</string>
+    <string name="account_orders_ongoing">As minhas compras em curso</string>
     <string name="account_orders_history">O meu histórico de encomendas</string>
     <string name="account_orders_no_history_main_text">Ainda não efetuou encomendas.</string>
     <string name="account_mkp_orders_no_history_main_text">Ainda não efetuou encomendas junto dos nossos vendedores parceiros.</string>
@@ -172,19 +164,19 @@
     <string name="preferences_form_pub_optout_description">Ao assinalar esta opção, não aceita que seja feita a correspondência entre os dados que declarou (apelido, nome próprio, morada, etc.) e outros dados comportamentais originados pela sua navegação na internet (cookies, etc.), para que o Intermarché ou os seus parceiros lhe apresentem conteúdos e publicidades personalizados na internet.</string>
     <string name="preferences_form_optout_description_content_desc">apresentar a descrição</string>
     <!-- Cashback -->
-    <string name="cashback_activate">Utilizar o saldo do meu cartão de fidelidade</string>
+    <string name="cashback_activate">Utilizar o saldo do meu cartão de poupança</string>
     <string name="cashback_balance_under_2">%1$s disponível</string>
     <string name="cashback_balance">%1$s disponíveis</string>
     <string name="cashback_error_not_a_valid_amount">Introduza um montante válido</string>
     <string name="cashback_error_not_enough_balance">Introduza um montante inferior ao seu saldo</string>
-    <string name="cashback_maximum_value">O montante a pagar pela sua encomenda deve ser, no mínimo, de 1€ após utilização do saldo do seu cartão de fidelidade</string>
+    <string name="cashback_maximum_value">O montante a pagar pela sua encomenda deve ser, no mínimo, de 1€ após utilização do saldo do seu cartão de poupança</string>
     <string name="cashback_no_balance">Não há saldo disponível</string>
-    <string name="cashback_not_my_fid_store">Não se esqueça: só pode utilizar o seu cartão de fidelidade na loja %1$s</string>
+    <string name="cashback_not_my_fid_store">Não se esqueça: só pode utilizar o seu cartão de poupança na loja %1$s</string>
     <string name="cashback_update_amount">Alterar o montante a utilizar</string>
 
     <!-- Checkout -->
     <string name="checkout_authentication_title">Iniciar sessão</string>
-    <string name="checkout_authentication_sign_in_description">Aceda à sua conta para consultar as suas moradas favoritas, utilizar o saldo do seu cartão de fidelidade e os seus vales de compras.</string>
+    <string name="checkout_authentication_sign_in_description">Aceda à sua conta para consultar as suas moradas favoritas, utilizar o saldo do seu cartão de poupança e os seus vales de compras.</string>
     <string name="checkout_authentication_sign_up_description">Registe-se para continuar a sua encomenda. E com a função "produtos habituais", ganhe tempo nas próximas encomendas.</string>
 
     <string name="checkout_warning_title">Informação</string>
@@ -473,7 +465,7 @@
 
     <string name="home_loyalty_desc_remaining_more_then_one_visit_optim_fid_compose">Faltam %s visitas à loja para usufruir de 10%% na fruta e legumes. Cada encomenda online conta como 2 visitas.</string>
     <string name="home_social_account_creation_success">A sua conta foi criada com sucesso</string>
-    <string name="home_no_loyalty_desc_bold">Aproveite já as vantagens de fidelidade criando</string>
+    <string name="home_no_loyalty_desc_bold">Aproveite já as vantagens de poupança criando</string>
     <string name="home_no_loyalty_desc_regular">ou introduzindo um cartão.</string>
     <string name="home_deeplink_title">Página inicial</string>
     <string name="home_gas_prices_title">Preço dos combustíveis</string>
@@ -498,9 +490,9 @@
     <string name="loyalty_low_budget_url">https://www.les-communautes-actives.intermarche.com</string>
     <string name="loyalty_balance_title">0 meu Cartào Poupança</string>
     <string name="loyalty_delete_warning">Atenção</string>
-    <string name="loyalty_delete_1">Está prestes a desassociar o seu cartão de fidelidade da sua conta Intermarché. Assim, deixará de poder ser utilizado online.</string>
-    <string name="loyalty_delete_2">No entanto, poderá continuar a aproveitar as vantagens na loja e receber ofertas e informações de fidelidade.</string>
-    <string name="loyalty_delete_4">Tem a certeza de que pretende desassociar o seu cartão de fidelidade\u00a0? Deixará de estar associado à sua conta.</string>
+    <string name="loyalty_delete_1">Está prestes a desassociar o seu cartão de poupança da sua conta Intermarché. Assim, deixará de poder ser utilizado online.</string>
+    <string name="loyalty_delete_2">No entanto, poderá continuar a aproveitar as vantagens na loja e receber ofertas e informações de poupança.</string>
+    <string name="loyalty_delete_4">Tem a certeza de que pretende desassociar o seu cartão de poupança\u00a0? Deixará de estar associado à sua conta.</string>
     <string name="loyalty_delete_action">Desassociar o cartão</string>
     <string name="loyalty_delete_title">Desassociar o cartão</string>
     <string name="loyalty_barcode_rationale_msg">A aplicação precisa de aceder à câmara do seu telemóvel.</string>
@@ -515,23 +507,23 @@
     <string name="loyalty_form_title">Novo cartão</string>
     <string name="loyalty_validate_error_already_associated_title">O cartão já está associado a outra conta. Por favor, contacte o serviço de apoio ao cliente.</string>
     <string name="loyalty_linking_button">@string/validate</string>
-    <string name="loyalty_linking_card_number">Número do cartão de fidelidade</string>
+    <string name="loyalty_linking_card_number">Número do cartão de poupança</string>
     <string name="loyalty_linking_title">Associar o meu cartão</string>
     <string name="loyalty_setup_linking_cta">Ativar o meu cartão</string>
-    <string name="loyalty_signup_desc">Antes de criar ou associar o seu cartão de fidelidade, tem de se registar. As vantagens Intermarché são suas.</string>
+    <string name="loyalty_signup_desc">Antes de criar ou associar o seu cartão de poupança, tem de se registar. As vantagens Intermarché são suas.</string>
     <string name="loyalty_success_button">Ver o cartão</string>
     <string name="loyalty_ls_attach_success_button">Continuar</string>
-    <string name="loyalty_ls_activation_success_button">Ver a minha fidelidade</string>
+    <string name="loyalty_ls_activation_success_button">Ver a minha poupança</string>
     <string name="loyalty_success_creation_msg">Irá receber um e-mail de confirmação no endereço %1$s assim que seja criado. Contém o número do seu cartão. Guarde-o num lugar seguro\u00a0!</string>
     <string name="loyalty_success_creation_title">O seu cartão foi criado com sucesso</string>
-    <string name="loyalty_success_linking_msg">Consulte agora o seu saldo e vantagens na rubrica Fidelidade.</string>
+    <string name="loyalty_success_linking_msg">Consulte agora o seu saldo e vantagens na rubrica poupança.</string>
     <string name="loyalty_success_linking_title">O seu cartão foi associado\u00a0!</string>
     <string name="loyalty_success_title">Parabéns</string>
     <string name="loyalty_success_card_activation_title">Está tudo em ordem!</string>
-    <string name="loyalty_success_card_attach_message">O seu cartão de fidelidade foi ativado com sucesso.\nA associação do cartão de fidelidade à sua conta digital pode demorar alguns minutos.</string>
-    <string name="loyalty_success_card_activation_message">O seu cartão de fidelidade foi ativado com sucesso.\nJá pode usufruir do mesmo em loja.\nA qualquer momento, pode associar o cartão de fidelidade à sua conta para beneficiar de todas as suas vantagens online.</string>
-    <string name="loyalty_title">O meu cartão de fidelidade</string>
-    <string name="loyalty_success_card_activation_page_title">O meu cartão de fidelidade</string>
+    <string name="loyalty_success_card_attach_message">O seu cartão de poupança foi ativado com sucesso.\nA associação do cartão de poupança à sua conta digital pode demorar alguns minutos.</string>
+    <string name="loyalty_success_card_activation_message">O seu cartão de poupança foi ativado com sucesso.\nJá pode usufruir do mesmo em loja.\nA qualquer momento, pode associar o cartão de poupança à sua conta para beneficiar de todas as suas vantagens online.</string>
+    <string name="loyalty_title">O meu cartão de poupança</string>
+    <string name="loyalty_success_card_activation_page_title">O meu cartão de poupança</string>
     <string name="loyalty_tos_accept_button">Aceito</string>
     <string name="loyalty_tos_title">Termos e condições gerais de utilização</string>
     <string name="loyalty_tos_error">Lamentamos, mas não nos foi possível apresentar a informação.</string>
@@ -597,11 +589,11 @@
     <string name="advantages_v2_explanation_benefit_brand_suffix">a partir de 3 produtos comprados em loja.</string>
     <string name="advantages_v2_explanation_generic">%1$s %2$s</string>
 
-    <string name="advantages_explanation_bottom_sheet_title">Ainda mais vantagens com o cartão de fidelidade</string>
-    <string name="advantages_explanation_bottom_sheet_desc">Para usufruir de todas as vantagens do nosso programa de fidelidade, considere criar o seu cartão. Já tem um? Ative-o e está feito</string>
+    <string name="advantages_explanation_bottom_sheet_title">Ainda mais vantagens com o cartão de poupança</string>
+    <string name="advantages_explanation_bottom_sheet_desc">Para usufruir de todas as vantagens do nosso cartão Poupança, considere criar o seu cartão. Já tem um? Ative-o e está feito</string>
     <string name="advantages_explanation_text_title">Entre as vantagens em cartão</string>
 
-    <string name="advantages_explanation_text1_v2">Euros a acumular no seu cartão de fidelidade</string>
+    <string name="advantages_explanation_text1_v2">Euros a acumular no seu cartão de poupança</string>
     <string name="advantages_explanation_text2_v2">Até 10% de desconto em cartão todos os dias na fruta e legumes</string>
     <string name="advantages_explanation_text3_v2">10% de desconto em cartão todos os dias com as comunidades Bebés e Famílias Numerosas</string>
     <string name="advantages_explanation_text4_v2">5% de desconto em cartão todos os dias em todas as compras com a vantagem para orçamentos limitados</string>
@@ -626,9 +618,9 @@
     <string name="custom_offers_discount_type_loyalty">de desconto em cartão</string>
     <string name="custom_offers_discount_type_package">o %d.º artigo comprado</string>
     <string name="custom_offers_empty_title">Só mais um pouco de paciência</string>
-    <string name="custom_offers_empty_message">Ainda não existem ofertas que correspondam aos seus hábitos de compra. Volte mais tarde e, enquanto espera, descubra mais promoções. Quanto mais utilizar o seu cartão de fidelidade, mais ficaremos a conhecer as suas preferências para lhe disponibilizarmos ofertas adaptadas.</string>
+    <string name="custom_offers_empty_message">Ainda não existem ofertas que correspondam aos seus hábitos de compra. Volte mais tarde e, enquanto espera, descubra mais promoções. Quanto mais utilizar o seu cartão de poupança, mais ficaremos a conhecer as suas preferências para lhe disponibilizarmos ofertas adaptadas.</string>
     <string name="custom_offers_holidays_empty_title">Só mais um pouco de paciência</string>
-    <string name="custom_offers_holidays_empty_message">Ainda não existem ofertas que correspondam aos seus hábitos de compra. Volte mais tarde e, enquanto espera, descubra mais promoções. Quanto mais utilizar o seu cartão de fidelidade, mais ficaremos a conhecer as suas preferências para lhe disponibilizarmos ofertas adaptadas.</string>
+    <string name="custom_offers_holidays_empty_message">Ainda não existem ofertas que correspondam aos seus hábitos de compra. Volte mais tarde e, enquanto espera, descubra mais promoções. Quanto mais utilizar o seu cartão de poupança, mais ficaremos a conhecer as suas preferências para lhe disponibilizarmos ofertas adaptadas.</string>
     <string name="custom_offers_holidays_empty_message_cta">Ver todas as promoções</string>
     <string name="custom_offers_empty_cta_message">Ver todas as promoções</string>
     <string name="custom_offers_optout_empty_title">As ofertas personalizadas não estão ativadas.</string>
@@ -656,7 +648,7 @@
     <string name="communities_baby_title">Intermarché Bebés</string>
     <string name="communities_baby_desc">10% de desconto em cartão todos os dias em todos os produtos para bebé (1)</string>
     <string name="communities_baby_conditions_1">Ter um bebé em breve ou tratar de uma criança com menos de 2 anos</string>
-    <string name="communities_baby_explanation">1) Oferta reservada aos titulares de cartão de fidelidade Intermarché e inscritos na comunidade Intermarché Bebés. Todos os dias, 10% de desconto em puericultura: alimentação para bebé (exceto leite de fórmula), higiene para bebé, artigos de algodão e fraldas, puericultura leve e pesada, calçado para bebé, enxoval para bebé, a creditar no seu cartão de fidelidade até ao limite de 30 euros por mês e por cartão. Oferta não acumulável com outras ofertas promocionais ou vantagens em cartão.</string>
+    <string name="communities_baby_explanation">1) Oferta reservada aos titulares de cartão de poupança Intermarché e inscritos na comunidade Intermarché Bebés. Todos os dias, 10% de desconto em puericultura: alimentação para bebé (exceto leite de fórmula), higiene para bebé, artigos de algodão e fraldas, puericultura leve e pesada, calçado para bebé, enxoval para bebé, a creditar no seu cartão de poupança até ao limite de 30 euros por mês e por cartão. Oferta não acumulável com outras ofertas promocionais ou vantagens em cartão.</string>
 
     <string name="communities_budget_title">Vantagem para orçamentos limitados</string>
     <string name="communities_budget_desc">5% de desconto em cartão todos os dias em todas as compras em loja e online, exceto bebidas alcoólicas</string>
@@ -664,7 +656,7 @@
     <string name="communities_budget_title_check">Confirmo as seguintes informações</string>
     <string name="communities_budget_title_check_condition_1">O montante do meu quociente familiar é igual ou inferior a 850 €.</string>
     <string name="communities_budget_title_check_condition_2">O meu atestado de quociente familiar CAF ou MSA foi emitido há menos de um mês.</string>
-    <string name="communities_budget_title_check_condition_3">O meu apelido está indicado corretamente no atestado de quociente familiar CAF ou MSA fornecido e é idêntico ao que consta no meu cartão de fidelidade.</string>
+    <string name="communities_budget_title_check_condition_3">O meu apelido está indicado corretamente no atestado de quociente familiar CAF ou MSA fornecido e é idêntico ao que consta no meu cartão de poupança.</string>
     <string name="communities_budget_title_check_condition_error">Por favor, confirme estas informações</string>
     <string name="communities_budget_title_check_condition_next">Seguinte</string>
     <string name="communities_budget_attachment_info1">•\t\t\tAtestado de quociente familiar CAF ou MSA emitido há menos de um mês</string>
@@ -676,8 +668,8 @@
     <string name="communities_family_desc">10% de desconto em cartão nos produtos Pâturages, Chabrior e Paquito (2)</string>
     <string name="communities_family_conditions_1">Ter, pelo menos, 3 filhos/as, entre os/as quais um/a menor</string>
     <string name="communities_family_conditions_2">Fornecer uma cópia da cédula familiar, assento ou certidão de nascimento</string>
-    <string name="communities_family_conditions_3">Fornecer um atestado de alojamento se o apelido dos/as filhos/as for diferente do apelido do titular do cartão de fidelidade</string>
-    <string name="communities_family_explanation">(2) Oferta reservada a famílias numerosas (3 ou mais filhos/as, dos/as quais um/a com menos de 18 anos), sendo titulares de cartão de fidelidade Intermarché e inscritas na comunidade Intermarché Famílias Numerosas. Todos os dias, 10% do montante das suas compras nas marcas Pâturages, Chabrior e Paquito (exceto queijos vendidos ao peso em self-service) a creditar no seu cartão de fidelidade até ao limite de 20 euros por mês e por cartão. Oferta não acumulável com outras ofertas promocionais ou vantagens em cartão.</string>
+    <string name="communities_family_conditions_3">Fornecer um atestado de alojamento se o apelido dos/as filhos/as for diferente do apelido do titular do cartão de poupança</string>
+    <string name="communities_family_explanation">(2) Oferta reservada a famílias numerosas (3 ou mais filhos/as, dos/as quais um/a com menos de 18 anos), sendo titulares de cartão de poupança Intermarché e inscritas na comunidade Intermarché Famílias Numerosas. Todos os dias, 10% do montante das suas compras nas marcas Pâturages, Chabrior e Paquito (exceto queijos vendidos ao peso em self-service) a creditar no seu cartão de poupança até ao limite de 20 euros por mês e por cartão. Oferta não acumulável com outras ofertas promocionais ou vantagens em cartão.</string>
 
     <string name="community_family_signup_title_screen">Intermarché Famílias Numerosas</string>
     <string name="community_family_signup_title">Inscrição na comunidade Famílias Numerosas</string>
@@ -705,7 +697,7 @@
 
     <string name="community_family_attachment_title">Envie-nos os seus comprovativos:</string>
     <string name="community_family_attachment_text1">•\t\t\tCédula familiar ou assentos de nascimento</string>
-    <string name="community_family_attachment_text2">•\t\t\tAtestado de alojamento\n(se o apelido dos/as filhos/as for diferente do apelido do titular do cartão de fidelidade)</string>
+    <string name="community_family_attachment_text2">•\t\t\tAtestado de alojamento\n(se o apelido dos/as filhos/as for diferente do apelido do titular do cartão de poupança)</string>
     <string name="community_family_attachment_model">Descarregar um modelo de atestado</string>
     <string name="community_family_attachment_upload_cta">Escolher um ficheiro</string>
     <string name="community_family_attachment_upload_allowed">T_Formats acceptés : PDF, PNG, JPG, GIF.\nTaille totale des fichiers : moins de 10 Mo.</string>
@@ -715,10 +707,10 @@
     <string name="community_family_attachment_upload_error_generic">Ocorreu um erro, tente novamente</string>
     <string name="community_family_attachment_valid_cta">Validar</string>
     <string name="community_family_attachment_update_cta">Validar</string>
-    <string name="community_family_attachment_valid_cta_conditions">Ao clicar em “Validar”, reconheço que li e aceitei os termos e condições gerais de utilização do cartão de fidelidade Intermarché, designadamente no que respeita ao tratamento dos meus dados pessoais</string>
+    <string name="community_family_attachment_valid_cta_conditions">Ao clicar em “Validar”, reconheço que li e aceitei os termos e condições gerais de utilização do cartão de poupança Intermarché, designadamente no que respeita ao tratamento dos meus dados pessoais</string>
     <string name="community_family_attachment_valid_cta_conditions_link">Ver os termos e condições gerais de utilização</string>
     <string name="community_family_attachment_size_suffix">.ko</string>
-    <string name="community_family_conditions_explanation">Todos os campos são obrigatórios. Na falta dos mesmos, o seu pedido de inscrição não será tido em conta. O responsável pelo tratamento é a ITMP Alimentar, S.A. – NIPC 503 882 003, situada em Lugar do Marrujo, Bugalhos - 2384-004 Alcanena.\n\nOs seus dados pessoais são processados no âmbito da sua adesão às comunidades e às vantagens do programa de fidelidade selecionadas por si, na troca de informações e na gestão dos seus pedidos de exercício de direitos.\n\nO titular e os/as filhos/as relativamente aos/às quais forneceu informações dispõem do direito de acesso, retificação e apagamento dos seus dados pessoais, do direito à limitação do tratamento, do direito de oposição, do direito à portabilidade dos seus dados e do direito de definir indicações relativas à conservação, ao apagamento e à comunicação dos seus dados pessoais após o seu falecimento. Importa referir que se um/a dos/as filhos/as exercer um dos direitos que origine a remoção dos seus dados, poderemos ser obrigados a deixar de lhe atribuir as vantagens associadas às comunidades, caso as condições de elegibilidade deixem de estar reunidas.\n\nPara saber mais sobre o processamento dos seus dados e a gestão dos seus direitos:</string>
+    <string name="community_family_conditions_explanation">Todos os campos são obrigatórios. Na falta dos mesmos, o seu pedido de inscrição não será tido em conta. O responsável pelo tratamento é a ITMP Alimentar, S.A. – NIPC 503 882 003, situada em Lugar do Marrujo, Bugalhos - 2384-004 Alcanena.\n\nOs seus dados pessoais são processados no âmbito da sua adesão às comunidades e às vantagens do cartão Poupança selecionadas por si, na troca de informações e na gestão dos seus pedidos de exercício de direitos.\n\nO titular e os/as filhos/as relativamente aos/às quais forneceu informações dispõem do direito de acesso, retificação e apagamento dos seus dados pessoais, do direito à limitação do tratamento, do direito de oposição, do direito à portabilidade dos seus dados e do direito de definir indicações relativas à conservação, ao apagamento e à comunicação dos seus dados pessoais após o seu falecimento. Importa referir que se um/a dos/as filhos/as exercer um dos direitos que origine a remoção dos seus dados, poderemos ser obrigados a deixar de lhe atribuir as vantagens associadas às comunidades, caso as condições de elegibilidade deixem de estar reunidas.\n\nPara saber mais sobre o processamento dos seus dados e a gestão dos seus direitos:</string>
     <string name="community_family_conditions_explanation_click">Clique aqui</string>
 
     <string name="community_baby_activity_title">Intermarché Bebés</string>
@@ -730,11 +722,11 @@
     <string name="community_baby_baby_hint">Nome próprio da criança</string>
     <string name="community_baby_birth_date">Data de nascimento</string>
     <string name="community_baby_pregnancy_date">Data prevista</string>
-    <string name="community_baby_cgu">Ao clicar em “Validar”, reconheço que li e aceitei os termos e condições gerais de utilização do cartão de fidelidade Intermarché, designadamente no que respeita ao tratamento dos meus dados pessoais.</string>
+    <string name="community_baby_cgu">Ao clicar em “Validar”, reconheço que li e aceitei os termos e condições gerais de utilização do cartão de poupança Intermarché, designadamente no que respeita ao tratamento dos meus dados pessoais.</string>
     <string name="community_baby_cgu_cta">Ver os termos e condições gerais de utilização</string>
     <string name="communities_baby_error_birth">A data de nascimento deve ser inferior a 2 anos e superior a 1 dia</string>
     <string name="communities_baby_error_pregnancy">A data prevista deve ser, no mínimo, de 1 dia e, no máximo, de 9 meses</string>
-    <string name="community_baby_conditions_explanation">Todos os campos são obrigatórios. Na falta dos mesmos, o seu pedido de inscrição não será tido em conta. O responsável pelo tratamento é a ITMP Alimentar, S.A. – NIPC 503 882 003, situada em Lugar do Marrujo, Bugalhos - 2384-004 Alcanena.\n\nOs seus dados pessoais são processados no âmbito da adesão às comunidades e das vantagens do programa de fidelidade selecionadas por si, na troca de informações e na gestão dos seus pedidos de exercício de direitos.\n\nDispõe do direito de acesso, retificação e apagamento dos seus dados pessoais, do direito à limitação do tratamento, do direito de oposição, do direito à portabilidade dos seus dados e do direito de definir indicações relativas à conservação, ao apagamento e à comunicação dos seus dados pessoais após o seu falecimento. Para saber mais sobre o processamento dos seus dados e a gestão dos seus direitos:</string>
+    <string name="community_baby_conditions_explanation">Todos os campos são obrigatórios. Na falta dos mesmos, o seu pedido de inscrição não será tido em conta. O responsável pelo tratamento é a ITMP Alimentar, S.A. – NIPC 503 882 003, situada em Lugar do Marrujo, Bugalhos - 2384-004 Alcanena.\n\nOs seus dados pessoais são processados no âmbito da adesão às comunidades e das vantagens do cartão Poupança selecionadas por si, na troca de informações e na gestão dos seus pedidos de exercício de direitos.\n\nDispõe do direito de acesso, retificação e apagamento dos seus dados pessoais, do direito à limitação do tratamento, do direito de oposição, do direito à portabilidade dos seus dados e do direito de definir indicações relativas à conservação, ao apagamento e à comunicação dos seus dados pessoais após o seu falecimento. Para saber mais sobre o processamento dos seus dados e a gestão dos seus direitos:</string>
 
     <string name="community_status_processing">A processar</string>
     <string name="community_status_processing_title">Falta-nos validar os seus comprovativos</string>
@@ -772,7 +764,7 @@
     <string name="community_status_unsubscribe_title_family">T_Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté familles nombreuses ?</string>
     <string name="community_status_unsubscribe_title_baby">T_Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté bébés ?</string>
     <string name="community_status_unsubscribe_title_budget">T_Êtes-vous sûr(e) de vouloir vous désinscrire de la communauté petits budgets ?</string>
-    <string name="community_status_unsubscribe_message">Caso cancele a sua inscrição, as informações guardadas serão eliminadas e as vantagens serão desativadas, mas o cartão de fidelidade não será anulado.</string>
+    <string name="community_status_unsubscribe_message">Caso cancele a sua inscrição, as informações guardadas serão eliminadas e as vantagens serão desativadas, mas o cartão de poupança não será anulado.</string>
     <string name="community_status_unsubscribe_family">Já não está inscrito/a na comunidade Famílias Numerosas</string>
     <string name="community_status_unsubscribe_baby">Já não está inscrito/a na comunidade Bebés</string>
     <string name="community_status_unsubscribe_budget">Já não está inscrito/a na comunidade Orçamentos Limitados</string>
@@ -898,7 +890,7 @@
     <string name="recap_fees_preparation">dos quais taxa de preparação</string>
     <string name="recap_fees_shipping">dos quais taxa de entrega</string>
     <string name="payment_cashback_alert_title">Informação</string>
-    <string name="payment_cashback_alert_message">O montante que vê aqui é uma reserva. Não inclui o desconto após utilização do saldo do seu cartão de fidelidade.
+    <string name="payment_cashback_alert_message">O montante que vê aqui é uma reserva. Não inclui o desconto após utilização do saldo do seu cartão de poupança.
   \nContudo, o montante real a debitar será indicado no e-mail de resumo, enviado assim que a preparação da encomenda seja finalizada.</string>
     <string name="payment_footer_action">Finalizar a minha encomenda</string>
     <string name="payment_method_title">Modalidades de pagamento</string>
@@ -931,7 +923,7 @@
     <string name="payment_choose_payment_card_error">Por favor, escolha o seu cartão de pagamento antes de confirmar a encomenda</string>
 
     <string name="payment_info_title">Pagamento</string>
-    <string name="payment_info">A preparação de produtos frescos ao corte e as substituições (caso tenham sido aceites) podem fazer com que o montante final da sua encomenda varie, bem como o montante do saldo do cartão de fidelidade utilizado.</string>
+    <string name="payment_info">A preparação de produtos frescos ao corte e as substituições (caso tenham sido aceites) podem fazer com que o montante final da sua encomenda varie, bem como o montante do saldo do cartão de poupança utilizado.</string>
 
     <string name="payment_type_desc_online"><![CDATA[<b>Ser-lhe-á enviado</b> um <b>e-mail de resumo</b> com o montante real a debitar assim que as nossas equipas terminem a preparação.]]></string>
     <string name="payment_type_desc_delivery"><![CDATA[Terá de pagar a sua encomenda à transportadora no momento da entrega.]]></string>
@@ -952,7 +944,7 @@
     <string name="payment_cta">Validar e pagar</string>
     <string name="payment_cta_legacy">Pagar</string>
 
-    <string name="payment_fidelity_cashback">Saldo do cartão fidelidade utilizado</string>
+    <string name="payment_fidelity_cashback">Saldo do cartão poupança utilizado</string>
     <string name="payment_reduction">Os meus descontos</string>
     <string name="payment_reduction_discount_code">Código de desconto</string>
     <string name="payment_total_error_must_be_positive">O montante a pagar deve ser superior a 1 €</string>
@@ -1187,7 +1179,7 @@
     <string name="signup_selectedstore_title">LOJA SELECIONADA</string>
     <string name="signup_success_body"><![CDATA[A sua conta foi criada, falta apenas ativá-la.<br/><br/>Clique na ligação que lhe foi enviada por e-mail para o endereço <b>%1s</b>. Esta ligação é válida durante 7 dias. Após esse prazo, as suas informações serão apagadas.]]></string>
     <string name="signup_success_cta">Começar as minhas compras</string>
-    <string name="signup_success_loyalty_message">Obviamente, assim que a sua conta seja ativada, poderá associar ou criar um cartão de fidelidade.</string>
+    <string name="signup_success_loyalty_message">Obviamente, assim que a sua conta seja ativada, poderá associar ou criar um cartão de poupança.</string>
     <string name="signup_success_header">Estamos quase lá!</string>
     <string name="signup_success_title">Parabéns\u00a0!</string>
     <string name="selected_store_information">Está agora na loja %s.</string>
@@ -1195,7 +1187,7 @@
     <!-- Splash -->
     <string name="splash_dialog_update_ok">Abrir</string>
     <string name="splash_dialog_update_later">Mais tarde</string>
-    <string name="splash_show_loyalty_card_text">Mostrar o meu cartão de fidelidade</string>
+    <string name="splash_show_loyalty_card_text">Mostrar o meu cartão de poupança</string>
 
     <!-- Store -->
     <string name="store_access_mode_drive">Drive</string>
@@ -1212,7 +1204,7 @@
     <string name="store_detail_cta_goto_label">Ir</string>
     <string name="store_detail_cta_goto_msg">Escolha a sua aplicação</string>
     <string name="store_detail_label">%1$s %2$s %3$s</string>
-    <string name="store_detail_my_fidelity_store">A loja associada ao meu cartão de fidelidade</string>
+    <string name="store_detail_my_fidelity_store">A loja associada ao meu cartão de poupança</string>
     <string name="store_detail_next_slots">Próximos horários disponíveis</string>
     <string name="store_detail_opening_hours_title">Horário de funcionamento</string>
     <string name="store_detail_opening_hours_value">%1$s - %2$s</string>
@@ -1396,8 +1388,8 @@
 
     <string name="shopping_cart_benefit_loyalty_text">de desconto em cartão</string>
     <string name="shopping_cart_benefit_discount_text">"de poupança"</string>
-    <string name="shopping_cart_loyalty_dialog_title">"Rumo às vantagens de fidelidade\u00a0!"</string>
-    <string name="shopping_cart_loyalty_dialog_message">"Usufrua sem demora das vantagens de fidelidade exclusivas associando o seu cartão à conta. Ou crie-o em apenas alguns segundos."</string>
+    <string name="shopping_cart_loyalty_dialog_title">"Rumo às vantagens de poupança\u00a0!"</string>
+    <string name="shopping_cart_loyalty_dialog_message">"Usufrua sem demora das vantagens de poupança exclusivas associando o seu cartão à conta. Ou crie-o em apenas alguns segundos."</string>
     <string name="shopping_cart_loyalty_dialog_go">"Criar ou associar o meu cartão"</string>
     <string name="shopping_cart_loyalty_dialog_cancel">@string/cancel</string>
     <string name="shop_animaton_text_consent"><![CDATA[<font face="Open Sans">Quero participar,<font color="#ef1033"><b> ver o regulamento do concurso</b>.</font>
@@ -1435,8 +1427,8 @@
     <string name="delete_local_cart_before_auth_cta_remote">Continuar com o carrinho anterior</string>
     <string name="shopping_cart_unavailable_service_promo_cancel">Alterar o meu carrinho</string>
 
-    <string name="shopping_cart_fixerror_max_volume_drive24">Le Drive 24 est maintenant disponible.</string>
-    <string name="shopping_cart_fixerror_max_volume_shipping">La livraison est maintenant disponible.</string>
+    <string name="shopping_cart_fixerror_max_volume_drive24">O Drive 24 já está disponível.</string>
+    <string name="shopping_cart_fixerror_max_volume_shipping">A entrega já está disponível.</string>
 
 
     <string name="substitution_all_title">Produtos substituíveis (%d)</string>
@@ -1518,7 +1510,7 @@
     <string name="account_profile_error_field_phones">"É obrigatório indicar, pelo menos, um número de telefone"</string>
     <string name="account_profile_cta">Guardar as alterações</string>
     <string name="account_profile_loyalty_warning_dialog_title">Associação do cartão</string>
-    <string name="account_profile_loyalty_warning_dialog_msg">O seu cartão de fidelidade está associado ao seu apelido, nome próprio e data de nascimento.
+    <string name="account_profile_loyalty_warning_dialog_msg">O seu cartão de poupança está associado ao seu apelido, nome próprio e data de nascimento.
   Caso altere estas informações, o cartão deixará de estar associado à sua conta e não poderá usufruir das vantagens online.</string>
     <string name="account_profile_loyalty_warning_dialog_confirm">@string/confirm</string>
     <string name="account_profile_loyalty_warning_dialog_cancel">@string/cancel</string>
@@ -1537,7 +1529,7 @@
     <string name="account_info_item_profile">O meu perfil</string>
     <string name="account_info_item_address">As minhas moradas</string>
     <string name="account_info_item_means_of_payment">Meus métodos de pagamento</string>
-    <string name="account_info_item_credentials">Minhas informações de acesso</string>
+    <string name="account_info_item_credentials">Minhas dados de acesso</string>
     <string name="account_info_item_consents">Mes consentimentos</string>
     <string name="account_info_item_preferences">Minhas preferências</string>
     <string name="account_info_screen_title">Minhas informações</string>
@@ -1575,7 +1567,7 @@
     <string name="account_address_edit_address_not_found_message">Caso a sua morada não figure na lista, altere a morada de entrega ou selecione outra modalidade de recolha.\n\nApenas as moradas situadas em território francês podem usufruir da entrega ao domicílio.</string>
     <string name="account_address_edit_address_not_found_cta">Alterar a minha morada</string>
 
-    <string name="account_dashboard_entry_order_title">AS MINHAS ENCOMENDAS</string>
+    <string name="account_dashboard_entry_order_title">AS MINHAS COMPRAS</string>
     <string name="account_dashboard_entry_order_default_desc">Encomendas em curso</string>
     <string name="account_dashboard_entry_order_desc_none_no_tickets">Encomendas online</string>
     <plurals name="account_dashboard_entry_order_desc">
@@ -1583,17 +1575,17 @@
         <item quantity="one">Encomendas em curso a %s</item>
         <item quantity="other">Encomendas em curso a %s</item>
     </plurals>
-    <string name="account_dashboard_entry_loyalty_title">AS MINHAS VANTAGENS</string>
+    <string name="account_dashboard_entry_loyalty_title">SALDO EM CARTÃO</string>
     <string name="account_dashboard_entry_loyalty_default_desc">Saldo do cartão de poupança e muito mais</string>
     <string name="account_dashboard_entry_loyalty_pro_desc">Vales de compras e códigos de desconto</string>
-    <string name="account_dashboard_entry_loyalty_desc">Saldo do cartão de pouponça a %s</string>
+    <string name="account_dashboard_entry_loyalty_desc">Disponivel %s</string>
     <string name="account_dashboard_entry_conso_title">CONSOMIEUX</string>
     <string name="account_dashboard_entry_conso_default_desc">Acompanhamento personalizado</string>
     <string name="account_dashboard_entry_conso_desc">€ poupados a %s</string>
     <string name="account_dashboard_entry_time">a %s</string>
     <string name="account_dashboard_entry_infos_title">As minhas informações</string>
     <string name="account_dashboard_entry_sav_title">Ajuda e contacto</string>
-    <string name="account_dashboard_entry_legal_notice">Aviso legal</string>
+    <string name="account_dashboard_entry_legal_notice">Informação legal</string>
 
     <string name="account_tickets_return">Talão de devolução</string>
     <string name="account_tickets_return_detail">A minha nota de crédito no valor de %s</string>
@@ -1601,9 +1593,9 @@
     <string name="account_tickets_no_tickets_no_data">Informação não disponível</string>
     <string name="account_tickets_at">%1$s a %2$s</string>
     <string name="account_tickets_no_tickets">Não tem talões de compra.</string>
-    <string name="account_tickets_no_tickets_desc"><![CDATA[Para aceder a todos os talões de compra na sua conta, não se esqueça de <b>apresentar sempre o seu cartão de fidelidade</b> quando passa na caixa.<br /><br /><br />%s]]></string>
+    <string name="account_tickets_no_tickets_desc"><![CDATA[Para aceder a todos os talões de compra na sua conta, não se esqueça de <b>apresentar sempre o seu cartão de poupança</b> quando passa na caixa.<br /><br /><br />%s]]></string>
     <string name="account_tickets_no_tickets_no_card">Não encontra os seus talões de compra?</string>
-    <string name="account_tickets_no_tickets_no_card_desc"><![CDATA[Comece por <b>associar o seu cartão de fidelidade</b> à sua conta Intermarché. E não se esqueça de o apresentar quando passa na caixa.]]></string>
+    <string name="account_tickets_no_tickets_no_card_desc"><![CDATA[Comece por <b>associar o seu cartão de poupança</b> à sua conta Intermarché. E não se esqueça de o apresentar quando passa na caixa.]]></string>
 
     <string name="account_ticket_download_title">O meu talão de</string>
     <string name="account_ticket_download_receipt">Descarregar o meu talão de compra</string>
@@ -1665,7 +1657,7 @@
     <string name="account_contact_form_detail_phone">Telefone</string>
     <string name="account_contact_form_detail_city_store">Cidade da sua loja</string>
     <string name="account_contact_form_detail_order_number">Número de encomenda</string>
-    <string name="account_contact_form_detail_fid_number">N.º do seu cartão de fidelidade</string>
+    <string name="account_contact_form_detail_fid_number">N.º do seu cartão de poupança</string>
     <string name="account_contact_form_detail_operation">Nome da operação</string>
     <string name="account_contact_form_detail_product_name">Nome e marca do produto</string>
     <string name="account_contact_form_detail_product_barcode">Código de barras do produto</string>
@@ -1795,7 +1787,7 @@
     <string name="feedback_callback_message">Obrigado! A sua opinião foi registada com sucesso.</string>
     <string name="account_profile_store_select_dialog_title">Escolha o seu Intermarché</string>
     <string name="account_profile_store_select_dialog_msg">Para usufruir de todas as funcionalidades, associe uma loja à sua conta.</string>
-    <string name="loyalty_barcode_content_desc">Esta imagem é o código de barras do seu cartão de fidelidade. Pode apresentá-la na caixa.</string>
+    <string name="loyalty_barcode_content_desc">Esta imagem é o código de barras do seu cartão de poupança. Pode apresentá-la na caixa.</string>
 
     <string name="loyalty_discount_value_content_desc">%1$d por cento todos os dias de desconto em cartão</string>
     <string name="loyalty_discount_right_part">%\ntodos os\ndias</string>
@@ -1957,7 +1949,7 @@
         <item>As minhas vantagens de dezembro</item>
     </string-array>
 
-    <string name="account_item_discount_title">As minhas vantagens</string>
+    <string name="account_item_discount_title">Saldo em cartão</string>
     <string name="account_item_discount_subtitle">Os meus vales de compras e descontos</string>
     <string name="account_discount_discounts">Os meus códigos de desconto</string>
     <string name="account_discount_coupons">Os meus vales de compras</string>
@@ -1967,7 +1959,7 @@
     <string name="account_coupons_store_selected">Loja selecionada</string>
     <string name="account_coupon_offered">Oferecido pela sua loja</string>
     <string name="account_coupon_expiration">Válido até %1$s</string>
-    <string name="account_discounts_title">As minhas vantagens</string>
+    <string name="account_discounts_title">Saldo em cartão</string>
     <string name="account_discount_codes_none">Não possui códigos de desconto neste momento</string>
     <string name="account_discount_codes_none_details">Vamos apostar que já terá na próxima vez?</string>
     <string name="account_discount_code_gift">Um presente: %1$s</string>
@@ -1988,7 +1980,7 @@
     <string name="account_coupons_title">Os meus vales de compras</string>
     <string name="account_discounts_codes_title">Os meus códigos de desconto</string>
     <string name="account_coupon_refund">Reembolso</string>
-    <string name="account_coupon_loyalty">Fidelidade</string>
+    <string name="account_coupon_loyalty">poupança</string>
     <string name="account_coupon_sponsorship">Apadrinhamento</string>
     <string name="account_coupon_reduction">Código de desconto</string>
     <string name="account_discounts_codes_all_access_modes">Todas as modalidades de entrega</string>
@@ -2086,7 +2078,7 @@
     <string name="label_search_scan_only_product">Digitalize um produto…</string>
     <string name="shop_animation_title">Ações comerciais</string>
     <string name="my_order_home_title">A minha encomenda</string>
-    <string name="my_order_home_title_customisation">As minhas encomendas</string>
+    <string name="my_order_home_title_customisation">AS MINHAS COMPRAS</string>
     <string name="promo_gallery_title">Todas as nossas promoções</string>
 
     <!-- Home Content Description-->
@@ -2097,12 +2089,12 @@
 
     <string name="title_activity_account_orderds_list_with_market_place">AccountOrderdsListWithMarketPlaceActivity
     </string>
-    <string name="orders_list_intermarcher">As minhas encomendas online</string>
+    <string name="orders_list_intermarcher">AS MINHAS COMPRAS online</string>
 
     <string name="subtitle_order_list_marketplace">Consulte o resumo das suas encomendas junto dos parceiros na nossa plataforma dedicada.</string>
     <string name="title_orders_list_marketplace">As suas encomendas junto dos parceiros</string>
     <string name="start_shopping">Quero começar as minhas compras</string>
-    <string name="goto_partners_orders_cta">Ver as minhas encomendas junto dos parceiros</string>
+    <string name="goto_partners_orders_cta">Ver as minhas compras junto dos parceiros</string>
     <string name="label_produits">%s Produtos</string>
     <string name="label_economits">%s € de poupança</string>
     <string name="store_label">Intermarché %s</string>
@@ -2154,13 +2146,13 @@
     <string name="too_good_to_go_title">O Intermarché assume compromissos</string>
 
 
-    <string name="card_loyalty_canceled_title_dialog">O seu cartão de fidelidade foi cancelado</string>
+    <string name="card_loyalty_canceled_title_dialog">O seu cartão de poupança foi cancelado</string>
     <string name="card_loyalty_canceled_message_dialog">Crie ou associe um novo cartão à sua conta para continuar a usufruir das vantagens em cartão em centenas de produtos. Não hesite em contactar o nosso Serviço de Apoio ao Cliente para saber mais.</string>
     <string name="card_loyalty_canceled_button_positive_dialog">Criar ou associar um cartão</string>
     <string name="card_loyalty_canceled_button_cancel">Mais tarde</string>
     <string name="card_conflit_title_alert">Já existe um cartão associado</string>
-    <string name="card_conflit_msg_opreational_alert">Já tem um cartão de fidelidade associado à sua conta.\nPretende mantê-lo ou associar um cartão novo?\nSe pretende alterar o cartão associado à sua conta, o cartão anterior mantém-se ativo e o saldo acumulado pode ser utilizado em loja.</string>
-    <string name="card_conflit_msg_ls_alert">Já tem um cartão de fidelidade associado à sua conta.\nPretende mantê-lo ou associar um cartão novo?\nSe não pretende alterar o cartão associado à sua conta, o cartão novo será ativado e pode ser utilizado em loja.\nSe pretende alterar o cartão associado à sua conta, o cartão anterior mantém-se ativo e o saldo acumulado pode ser utilizado em loja.</string>
+    <string name="card_conflit_msg_opreational_alert">Já tem um cartão de poupança associado à sua conta.\nPretende mantê-lo ou associar um cartão novo?\nSe pretende alterar o cartão associado à sua conta, o cartão anterior mantém-se ativo e o saldo acumulado pode ser utilizado em loja.</string>
+    <string name="card_conflit_msg_ls_alert">Já tem um cartão de poupança associado à sua conta.\nPretende mantê-lo ou associar um cartão novo?\nSe não pretende alterar o cartão associado à sua conta, o cartão novo será ativado e pode ser utilizado em loja.\nSe pretende alterar o cartão associado à sua conta, o cartão anterior mantém-se ativo e o saldo acumulado pode ser utilizado em loja.</string>
     <string name="card_conflit_attach_card">Associar o cartão novo</string>
     <string name="card_conflit_keep_card">Manter o cartão antigo</string>
 
@@ -2259,8 +2251,8 @@
     <string name="delivery_slot_moving_for_the_planet_remembered">A sua opção será mantida</string>
 
     <!--App Shortcuts-->
-    <string name="shortcut_fid_label_short">Fidelidade</string>
-    <string name="shortcut_fid_label_long">Aceder à minha fidelidade</string>
+    <string name="shortcut_fid_label_short">poupança</string>
+    <string name="shortcut_fid_label_long">Aceder à minha poupança</string>
     <string name="shortcut_shelf_label_short">Secções</string>
     <string name="shortcut_shelf_label_long">Aceder às secções</string>
     <string name="shortcut_promo_label_short">Promoções</string>
@@ -2282,7 +2274,7 @@
 
     <string name="score_innit_explanation_bilan_header">Os meus produtos com pontuação Innit</string>
     <string name="score_innit_explanation_bilan_title">Que produtos são apresentados aqui?</string>
-    <string name="score_innit_explanation_bilan_message">Todos os produtos alimentares com pontuação Innit que comprou online, ou em loja digitalizando o seu cartão de fidelidade Intermarché.\n\nÉ bom saber: Os produtos alimentares provenientes de determinadas secções (produtos a granel como fruta e legumes, produtos ao corte, bebidas alcoólicas, especiarias, etc.) não têm pontuação Innit e não aparecem aqui.</string>
+    <string name="score_innit_explanation_bilan_message">Todos os produtos alimentares com pontuação Innit que comprou online, ou em loja digitalizando o seu cartão de poupança Intermarché.\n\nÉ bom saber: Os produtos alimentares provenientes de determinadas secções (produtos a granel como fruta e legumes, produtos ao corte, bebidas alcoólicas, especiarias, etc.) não têm pontuação Innit e não aparecem aqui.</string>
 
     <string name="score_innit_standard_know_more_desc_1">É uma avaliação da qualidade nutricional dos produtos alimentares. O Intermarché, em parceria com a Innit, especialista independente em nutrição, apresenta este novo serviço para que possa escolher melhor os seus produtos e, assim, comer melhor.</string>
     <string name="score_innit_standard_know_more_desc_2">Através dos códigos de cor da pontuação, pode identificar num instante os produtos mais bem pontuados.</string>
@@ -2512,20 +2504,20 @@
 
     <string name="stickers_item_share_no_stickers">Não tem selos? Pode acumular selos com as suas compras!</string>
     <string name="stickers_share_title">Oferecer os meus selos</string>
-    <string name="stickers_share_intro">Introduza o número do cartão de fidelidade do beneficiário e, em seguida, indique o número de selos que lhe pretende enviar (até ao limite do seu saldo).</string>
-    <string name="stickers_share_fid_hint">Número do cartão de fidelidade</string>
+    <string name="stickers_share_intro">Introduza o número do cartão de poupança do beneficiário e, em seguida, indique o número de selos que lhe pretende enviar (até ao limite do seu saldo).</string>
+    <string name="stickers_share_fid_hint">Número do cartão de poupança</string>
     <string name="stickers_share_quantity_hint">Número de selos</string>
-    <string name="stickers_share_consent_label">Tenho a autorização do beneficiário para utilizar o número do seu cartão de fidelidade para que o Intermarché lhe transfira os meus selos.</string>
+    <string name="stickers_share_consent_label">Tenho a autorização do beneficiário para utilizar o número do seu cartão de poupança para que o Intermarché lhe transfira os meus selos.</string>
     <string name="stickers_share_scan_recipient_card">Digitalizar o cartão do beneficiário</string>
     <string name="stickers_share_cta">Validar</string>
     <string name="stickers_share_done">Os seus selos vão fazer alguém feliz! A transferência de %s selos para o saldo do beneficiário foi efetuada com sucesso.</string>
     <string name="stickers_share_done_one">Os seus selos vão fazer alguém feliz! A transferência de um selo para o saldo do beneficiário foi efetuada com sucesso.</string>
 
     <string name="stickers_share_error_send">Houve um problema na transferência dos seus selos.\nEstamos a trabalhar para resolver a situação. Não hesite em tentar novamente mais tarde.</string>
-    <string name="stickers_share_error_card_format">Introduza os 19 algarismos do cartão de fidelidade do beneficiário.</string>
+    <string name="stickers_share_error_card_format">Introduza os 19 algarismos do cartão de poupança do beneficiário.</string>
     <string name="stickers_share_error_card_unknown">O cartão %s não é válido.</string>
     <string name="stickers_share_error_card_invalid">O cartão %s não está ativo. Peça ao beneficiário para o ativar no website ou em loja.</string>
-    <string name="stickers_share_error_card_recipient_is_sender">O número do cartão de fidelidade que introduziu não pode ser o do seu próprio cartão de fidelidade.</string>
+    <string name="stickers_share_error_card_recipient_is_sender">O número do cartão de poupança que introduziu não pode ser o do seu próprio cartão de poupança.</string>
     <string name="stickers_share_error_quantity_format">O montante deve ser um número inteiro e não pode ultrapassar 999.</string>
     <string name="stickers_share_error_quantity_zero">Coloque um número de selos superior a 0.</string>
     <string name="stickers_share_error_quantity_exceeded">O número de selos que pretende partilhar é superior ao seu saldo.</string>
@@ -2558,14 +2550,14 @@
     <!--ConsoMieux Account Entries -->
     <string name="conso_mieux_prefs">As minhas preferências alimentares</string>
     <string name="conso_mieux_prefs_details">Recomendações e informações personalizadas sobre os produtos.</string>
-    <string name="conso_mieux_savings_card_no_card">É o montante total em euros que acumulou em saldo com o cartão de fidelidade nas suas compras online (excluindo regularizações).</string>
-    <string name="conso_mieux_savings_card_money">É o montante total em euros que acumulou em saldo com o cartão de fidelidade nas suas compras online e em loja (excluindo regularizações).</string>
-    <string name="conso_mieux_savings_card_no_money">É o montante total em euros que acumulou em saldo com o cartão de fidelidade nas suas compras online e em loja (excluindo regularizações).</string>
-    <string name="conso_mieux_savings_immediate">É o montante total em euros que poupou graças a descontos imediatos, packs de produtos e selos nas suas compras online ou em loja com o cartão de fidelidade.</string>
+    <string name="conso_mieux_savings_card_no_card">É o montante total em euros que acumulou em saldo com o cartão de poupança nas suas compras online (excluindo regularizações).</string>
+    <string name="conso_mieux_savings_card_money">É o montante total em euros que acumulou em saldo com o cartão de poupança nas suas compras online e em loja (excluindo regularizações).</string>
+    <string name="conso_mieux_savings_card_no_money">É o montante total em euros que acumulou em saldo com o cartão de poupança nas suas compras online e em loja (excluindo regularizações).</string>
+    <string name="conso_mieux_savings_immediate">É o montante total em euros que poupou graças a descontos imediatos, packs de produtos e selos nas suas compras online ou em loja com o cartão de poupança.</string>
     <string name="conso_mieux_savings_immediate_no_card">É o montante total em euros que poupou graças a descontos imediatos, packs de produtos e selos nas suas compras online.</string>
     <string name="conso_mieux_savings_cta_card">Poupar ao máximo</string>
     <string name="conso_mieux_savings_cta_no_card">Criar / ativar o meu cartão</string>
-    <string name="conso_mieux_savings_cta_explanation">Consiga o máximo de vantagens com\no cartão de fidelidade Intermarché!</string>
+    <string name="conso_mieux_savings_cta_explanation">Consiga o máximo de vantagens com\no cartão de poupança Intermarché!</string>
     <string name="conso_mieux_savings_cta_explanation_subtext">Acumule euros com as suas compras diárias e utilize o seu saldo nas próximas compras.</string>
     <string name="conso_mieux_savings_pro_title_ecommerce">As vantagens em cartão estão reservadas a particulares.</string>
     <string name="conso_mieux_savings_pro_message_ecommerce">Mas, ainda assim, pode aproveitar todas as promoções do momento!</string>
@@ -2621,32 +2613,32 @@
     <string name="conso_mieux_reports_tab_france_dialog_title">OS MEUS PRODUTOS FRANCESES</string>
     <string name="conso_mieux_reports_tab_france_dialog_1_title">O que é um produto francês?</string>
     <string name="conso_mieux_reports_tab_france_dialog_1_message">Trata-se de um produto cujos ingredientes são provenientes de França ou que foi preparado em França (recolhido, fabricado, transformado, acondicionado, etc.).</string>
-    <string name="conso_mieux_reports_tab_france_dialog_2_message">Veja aqui os produtos alimentares franceses que comprou online ou em loja com o seu cartão de fidelidade, exceto secções como fruta e legumes a granel, produtos ao corte, etc.</string>
+    <string name="conso_mieux_reports_tab_france_dialog_2_message">Veja aqui os produtos alimentares franceses que comprou online ou em loja com o seu cartão de poupança, exceto secções como fruta e legumes a granel, produtos ao corte, etc.</string>
 
     <string name="conso_mieux_reports_tab_bio_dialog_title">OS MEUS PRODUTOS BIOLÓGICOS</string>
     <string name="conso_mieux_reports_tab_bio_dialog_1_title">O que é um produto biológico?</string>
     <string name="conso_mieux_reports_tab_bio_dialog_1_message">Trata-se de um produto com um dos seguintes rótulos biológicos: AB (em França) e Bio (na Europa).\nEstes rótulos certificam alimentos cuja produção visa respeitar melhor o ambiente, o bem-estar animal e a biodiversidade.</string>
-    <string name="conso_mieux_reports_tab_bio_dialog_2_message">Veja aqui os produtos alimentares biológicos que comprou online ou em loja com o seu cartão de fidelidade, exceto secções como fruta e legumes a granel, produtos ao corte, etc.</string>
+    <string name="conso_mieux_reports_tab_bio_dialog_2_message">Veja aqui os produtos alimentares biológicos que comprou online ou em loja com o seu cartão de poupança, exceto secções como fruta e legumes a granel, produtos ao corte, etc.</string>
 
     <string name="conso_mieux_reports_tab_additives_dialog_title">OS MEUS PRODUTOS SEM ADITIVOS</string>
     <string name="conso_mieux_reports_tab_additives_dialog_1_title">O que é um produto sem aditivos?</string>
     <string name="conso_mieux_reports_tab_additives_dialog_1_message">Trata-se de um produto em cuja lista de ingredientes não foi reconhecido nenhum aditivo.</string>
-    <string name="conso_mieux_reports_tab_additives_dialog_2_message">Veja aqui os produtos alimentares sem aditivos que comprou online ou em loja com o seu cartão de fidelidade, exceto secções como fruta e legumes a granel, produtos ao corte, etc.</string>
+    <string name="conso_mieux_reports_tab_additives_dialog_2_message">Veja aqui os produtos alimentares sem aditivos que comprou online ou em loja com o seu cartão de poupança, exceto secções como fruta e legumes a granel, produtos ao corte, etc.</string>
 
     <string name="conso_mieux_reports_tab_environment_dialog_title">OS MEUS PRODUTOS QUE REDUZEM O IMPACTO NO AMBIENTE</string>
     <string name="conso_mieux_reports_tab_environment_dialog_1_title">O que é um produto que reduz o impacto no ambiente?</string>
     <string name="conso_mieux_reports_tab_environment_dialog_1_message">Trata-se de um produto com, pelo menos, um rótulo que valoriza modos de produção responsáveis ou a reciclagem das embalagens.</string>
-    <string name="conso_mieux_reports_tab_environment_dialog_2_message">Veja aqui os produtos alimentares com impacto ambiental reduzido que comprou online ou em loja com o seu cartão de fidelidade, exceto secções como fruta e legumes a granel, produtos ao corte, etc.</string>
+    <string name="conso_mieux_reports_tab_environment_dialog_2_message">Veja aqui os produtos alimentares com impacto ambiental reduzido que comprou online ou em loja com o seu cartão de poupança, exceto secções como fruta e legumes a granel, produtos ao corte, etc.</string>
 
     <string name="conso_mieux_reports_tab_animal_dialog_title">OS MEUS PRODUTOS QUE RESPEITAM O BEM-ESTAR ANIMAL</string>
     <string name="conso_mieux_reports_tab_animal_dialog_1_title">O que é um produto que respeita o bem-estar animal?</string>
     <string name="conso_mieux_reports_tab_animal_dialog_1_message">Trata-se de um produto com, pelo menos, um rótulo que garante práticas de criação que respeitam os animais (ar livre, pastagem).</string>
-    <string name="conso_mieux_reports_tab_animal_dialog_2_message">Veja aqui os produtos alimentares que respeitam o bem-estar animal que comprou online ou em loja com o seu cartão de fidelidade, exceto secções como fruta e legumes a granel, produtos ao corte, etc.</string>
+    <string name="conso_mieux_reports_tab_animal_dialog_2_message">Veja aqui os produtos alimentares que respeitam o bem-estar animal que comprou online ou em loja com o seu cartão de poupança, exceto secções como fruta e legumes a granel, produtos ao corte, etc.</string>
 
     <string name="conso_mieux_reports_tab_fair_trade_dialog_title">OS MEUS PRODUTOS PROVENIENTES DE COMÉRCIO JUSTO</string>
     <string name="conso_mieux_reports_tab_fair_trade_dialog_1_title">O que é um produto proveniente de comércio justo?</string>
     <string name="conso_mieux_reports_tab_fair_trade_dialog_1_message">Trata-se de um produto com, pelo menos, um rótulo que garante o respeito dos direitos fundamentais dos trabalhadores e dos produtores, bem como a sua remuneração adequada, tanto em França como no estrangeiro.</string>
-    <string name="conso_mieux_reports_tab_fair_trade_dialog_2_message">Veja aqui os produtos provenientes de comércio justo que comprou online ou em loja com o seu cartão de fidelidade, exceto secções como fruta e legumes a granel, produtos ao corte, etc.</string>
+    <string name="conso_mieux_reports_tab_fair_trade_dialog_2_message">Veja aqui os produtos provenientes de comércio justo que comprou online ou em loja com o seu cartão de poupança, exceto secções como fruta e legumes a granel, produtos ao corte, etc.</string>
 
     <string name="conso_mieux_reports_tab_bio_subtext">%1$s %% dos seus produtos com pontuação Innit são biológicos.</string>
     <string name="conso_mieux_reports_tab_environment_subtext">%1$s %% dos seus produtos com pontuação Innit têm um impacto reduzido no ambiente.</string>
@@ -2802,7 +2794,7 @@
     <string name="account_orders_no_history_main_text_years">Não realizou qualquer encomenda no Intermarché em %d.</string>
     <string name="account_orders_no_history_desc">E porque não dar uma volta pelas nossas secções?</string>
     <string name="account_orders_no_history_button">Ver todas as promoções</string>
-    <string name="account_orders_v2">As minhas encomendas</string>
+    <string name="account_orders_v2">As minhas compras</string>
 
     <!-- Local producer  -->
     <string name="local_producer_see_mobile_landing">Conhecer a iniciativa</string>
@@ -2912,7 +2904,7 @@
     <string name="delivery_card_shipping_offered_more_info_message">Exceto produtos parceiros.</string>
     <string name="delivery_card_shipping_pricing_threshold_below">até %s</string>
     <string name="delivery_card_shipping_pricing_first_offered">1.ª entrega gratuita⁽¹⁾</string>
-    <string name="delivery_card_shipping_pricing_conditions">*As taxas podem variar em função do horário escolhido no momento da encomenda. Exceto produtos parceiros.</string>
+    <string name="delivery_card_shipping_pricing_conditions">*As taxas podem variar em função do horário escolhido no momento da encomenda.</string>
     <string name="delivery_card_shipping_offered_pdv_only">(1) Exceto produtos parceiros.</string>
     <string name="delivery_card_drive24_error_max_volume_message">O seu carrinho contém mais de %s L. Reduza as quantidades para usufruir do Drive 24.</string>
     <string name="delivery_card_drive24_error_cumbersome_message">Alguns produtos do seu carrinho (volumosos, congelados, tradicionais) não podem ser guardados no Drive 24/24.</string>
@@ -2933,33 +2925,33 @@
     <string name="timeslots_drive24_different_days">De %1s \na %2s</string>
     <string name="timeslots_full">Cheio</string>
     <string name="home_see_next_slots_message">Ver os horários seguintes</string>
-    <string name="loyalty_linking_content_msg">Introduza o número do seu cartão de fidelidade para o associar à sua conta Intermarché e beneficiar das vantagens, mesmo online.</string>
-    <string name="loyalty_success_account_creation_card_attach_message">O seu cartão de fidelidade foi associado com sucesso! Termine rapidamente o seu registo para usufruir de todas as vantagens online! Aceda à caixa de entrada %s para confirmar a criação da conta. A associação do cartão de fidelidade à sua conta digital pode demorar alguns minutos. Aceda à sua área pessoal para mais informações.</string>
+    <string name="loyalty_linking_content_msg">Introduza o número do seu cartão de poupança para o associar à sua conta Intermarché e beneficiar das vantagens, mesmo online.</string>
+    <string name="loyalty_success_account_creation_card_attach_message">O seu cartão de poupança foi associado com sucesso! Termine rapidamente o seu registo para usufruir de todas as vantagens online! Aceda à caixa de entrada %s para confirmar a criação da conta. A associação do cartão de poupança à sua conta digital pode demorar alguns minutos. Aceda à sua área pessoal para mais informações.</string>
     <string name="winning_challenges_no_card_title">Euros a acumular nas suas marcas favoritas</string>
     <string name="winning_challenges_no_card_desc1">Comece por</string>
-    <string name="winning_challenges_no_card_desc2">criar ou associar o seu cartão de fidelidade</string>
+    <string name="winning_challenges_no_card_desc2">criar ou associar o seu cartão de poupança</string>
     <string name="winning_challenges_no_card_desc3">na sua conta Intermarché, para participar!</string>
     <string name="winning_challenges_no_card_expl">Como funciona?</string>
     <string name="winning_challenges_no_card_expl_1">Participe nos desafios</string>
     <string name="winning_challenges_no_card_expl_2">Compre produtos das suas marcas favoritas</string>
-    <string name="winning_challenges_no_card_expl_3">Apresente o seu cartão de fidelidade</string>
+    <string name="winning_challenges_no_card_expl_3">Apresente o seu cartão de poupança</string>
     <string name="winning_challenges_no_card_expl_4">Acumule euros adicionais</string>
     <string name="community_family_attachment_upload_error_size_empty">Tem de anexar ficheiros.</string>
     <string name="product_not_found_desc">O produto que pesquisou não está disponível na sua loja %1$s\n\nVeja outros produtos que lhe podem interessar:</string>
     <string name="signup_email_error_dialog_already_linked_with_social_account_message">Este endereço de e-mail encontra-se associado a uma conta Google ou Apple.</string>
     <string name="signup_email_error_dialog_already_linked_with_social_account_description">Utilize-a para iniciar sessão.</string>
-    <string name="signup_loyalty_card_section_title">O meu programa de fidelidade</string>
+    <string name="signup_loyalty_card_section_title">O meu cartão Poupança</string>
     <string name="signup_loyalty_user_has_card">Já tenho o meu cartão.</string>
-    <string name="signup_loyalty_user_card_creation">Quero criar o meu cartão de fidelidade.</string>
-    <string name="signup_loyalty_user_card_creation_title">Acumule euros e aceda imediatamente a todas as vantagens da fidelidade Intermarché!</string>
-    <string name="signup_loyalty_user_card_creation_description">Quero aderir ao programa de fidelidade Intermarché e aceito as Condições Gerais de Utilização</string>
+    <string name="signup_loyalty_user_card_creation">Quero criar o meu cartão de poupança.</string>
+    <string name="signup_loyalty_user_card_creation_title">Acumule euros e aceda imediatamente a todas as vantagens da poupança Intermarché!</string>
+    <string name="signup_loyalty_user_card_creation_description">Quero aderir ao cartão Poupança Intermarché e aceito as Condições Gerais de Utilização</string>
     <string name="signup_loyalty_user_not_interested">Não estou interessado(a) OU não o tenho à mão.</string>
-    <string name="signup_loyalty_user_not_interested_description">Não há problema: pode sempre criar ou associar o seu cartão mais tarde e usufruir de todas as vantagens da fidelidade.</string>
-    <string name="signup_loyalty_global_warning">Indique se possui um cartão de fidelidade Intermarché.</string>
+    <string name="signup_loyalty_user_not_interested_description">Não há problema: pode sempre criar ou associar o seu cartão mais tarde e usufruir de todas as vantagens da poupança.</string>
+    <string name="signup_loyalty_global_warning">Indique se possui um cartão de poupança Intermarché.</string>
     <string name="signup_loyalty_user_card_creation_warning">Valide as Condições Gerais de Utilização</string>
     <string name="signup_loyalty_empty_card_number_warning">Preencha os campos obrigatórios</string>
     <string name="signup_loyalty_invalid_card_number_warning">O número do cartão é inválido</string>
-    <string name="account_legal_notice_screen_title">Aviso legal</string>
+    <string name="account_legal_notice_screen_title">Informação legal</string>
     <string name="account_dashboard_entry_games_title">OS MEUS JOGOS</string>
     <string name="account_dashboard_entry_games_default_desc">Todos os jogos em curso</string>
     <string name="account_games_hub">Os meus jogos</string>
@@ -2967,7 +2959,7 @@
     <string name="games_instant_desc">Sempre que passa na caixa há hipóteses de ganhar</string>
     <string name="games_challenges_title">Os desafios vencedores</string>
     <string name="games_challenges_desc">Desafios nas suas marcas favoritas para acumular euros adicionais</string>
-    <string name="games_big_games_title">Os Grandes Jogos de Fidelidade</string>
+    <string name="games_big_games_title">Os Grandes Jogos de poupança</string>
     <string name="games_big_games_desc">Há vários packs para ganhar ao longo do ano</string>
     <string name="games_play">Participar</string>
     <string name="games_instant_barcode">Número do código de barras</string>
@@ -3035,9 +3027,9 @@
     <string name="delivery_card_drive24_error_minimum_amount_message">Faltam </string>
     <string name="home_next_timeslot_date_format">EEEE, dd\/MM \'às\' HH:mm</string>
     <string name="loyalty_validate_error_already_linked_title">Informações</string>
-    <string name="loyalty_setup_linking_cta_primary">Associar o meu cartão de fidelidade</string>
+    <string name="loyalty_setup_linking_cta_primary">Associar o meu cartão de poupança</string>
     <string name="loyalty_setup_activating">O seu cartão está a ser criado</string>
-    <string name="advantages_custom_offer_startup_message">Oferta válida mediante apresentação do cartão de fidelidade</string>
+    <string name="advantages_custom_offer_startup_message">Oferta válida mediante apresentação do cartão de poupança</string>
     <string name="custom_offers_pagination_error">Erro ao carregar as ofertas da semana</string>
     <string name="advantages_custom_offer_subtext">Oferta da semana</string>
     <string name="advantages_tile_communities">As comunidades</string>
@@ -3045,8 +3037,8 @@
     <string name="advantages_discount_visit_zero">A partir da %1$s ou da %2$s, usufrui de %3$s</string>
     <string name="advantages_discount_visit_regular">Faltam %1$s ou %2$s para usufruir de %3$s</string>
     <string name="advantages_discount_visit_full">Parabéns, está a usufruir de %1$s até ao fim do mês.</string>
-    <string name="custom_offers_store_warning">Apenas em loja com o cartão de fidelidade</string>
-    <string name="custom_offers_store_warning_uses">Apenas em loja com o cartão de fidelidade, até ao limite dos vales disponíveis</string>
+    <string name="custom_offers_store_warning">Apenas em loja com o cartão de poupança</string>
+    <string name="custom_offers_store_warning_uses">Apenas em loja com o cartão de poupança, até ao limite dos vales disponíveis</string>
     <string name="custom_offers_title">As minhas ofertas da semana</string>
     <string name="custom_offers_offers_cgu">Ver as condições de utilização</string>
     <string name="custom_offers_fav_empty_title">Ainda não encontrou a oferta dos seus sonhos?</string>
@@ -3056,7 +3048,7 @@
     <string name="custom_offers_detail_discount_conditions">Oferta não acumulável com outras ofertas promocionais em curso.</string>
     <string name="custom_offers_detail_discount_usage_title">Como usufruir desta promoção?</string>
     <string name="custom_offers_detail_discount_usage_store_title">Em loja:</string>
-    <string name="custom_offers_detail_discount_usage_store_text">mediante apresentação do cartão de fidelidade.</string>
+    <string name="custom_offers_detail_discount_usage_store_text">mediante apresentação do cartão de poupança.</string>
     <string name="payment_error_cta_return_cart">Voltar ao carrinho</string>
     <string name="payment_error_cta_return_home">Voltar à página inicial</string>
     <string name="payment_error_cta_check">Verificar</string>
@@ -3070,7 +3062,7 @@
     <string name="payment_error_cart_changed_message">Verifique os artigos do seu carrinho antes de realizar a sua encomenda.</string>
     <string name="payment_error_empty_cart_title">O seu carrinho está vazio.</string>
     <string name="payment_error_empty_cart_message">Verifique se a sua encomenda já foi registada. Se for esse o caso, deverá receber um e-mail de confirmação. Caso contrário, por favor, contacte-nos.</string>
-    <string name="payment_error_loyalty_balance_title">O montante introduzido é superior ao saldo do seu cartão de fidelidade.</string>
+    <string name="payment_error_loyalty_balance_title">O montante introduzido é superior ao saldo do seu cartão de poupança.</string>
     <string name="payment_error_loyalty_balance_message">Introduza outro montante.</string>
     <string name="payment_error_max_amount_title">O seu carrinho ultrapassa o máximo autorizado %s.</string>
     <string name="payment_error_max_amount_message">Remova produtos do carrinho para realizar a sua encomenda.</string>
@@ -3107,7 +3099,7 @@
     <string name="shopping_cart_mkp_free_shopping_dialog_title">Entrega gratuita do vendedor parceiro</string>
     <string name="shopping_cart_mkp_free_shopping_dialog_message">A entrega gratuita aplicar-se-á exclusivamente
         à taxa de envio deste vendedor parceiro.</string>
-    <string name="account_dashboard_entry_order_desc_none">Encomendas online e talões de compra</string>
+    <string name="account_dashboard_entry_order_desc_none">Consultar Compras Online e em Loja</string>
     <string name="account_dashboard_default_value_euros">- €</string>
     <string name="account_ticket_download_title_return">O meu talão de devolução de</string>
     <string name="universes_unmissables_items_header">Imperdíveis</string>
@@ -3149,7 +3141,7 @@
     <string name="questionnaire_fill_incentive">Complete o seu perfil A Minha Alimentação!</string>
     <string name="account_legal_notice_cgv_title">Condições Gerais de Venda</string>
     <string name="account_legal_notice_market_place_title">Condições Gerais Marketplace</string>
-    <string name="account_legal_notice_cgu_fid_title">Condições Gerais de Utilização do cartão de fidelidade</string>
+    <string name="account_legal_notice_cgu_fid_title">Condições Gerais de Utilização do cartão de poupança</string>
     <string name="orders_list_filter_title">Período</string>
     <string name="account_incomplete_title">Criar a minha conta</string>
     <string name="games_instant_how_to_play_rules">T_Règlement du jeu</string>
@@ -3197,16 +3189,16 @@
     <string name="shelf_wine_proposal_spirit_cta">T_Choisir un spiritueux</string>
     <string name="wine_proposal_screen_title">T_Votre caviste virtuel</string>
 
-    <string name="home_store_free_delivery_first_order"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> na 1.ª encomenda, exceto produtos parceiros]]></string>
-    <string name="home_store_free_delivery_first_order_cart_threshold"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> na 1.ª encomenda a partir de %s em compras, exceto produtos parceiros]]></string>
-    <string name="home_store_free_delivery_cart_threshold"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> a partir de %s em compras, exceto produtos parceiros]]></string>
-    <string name="home_store_free_delivery_extra_costs_cart_threshold"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> a partir de %s em compras, exceto produtos parceiros e eventuais custos adicionais]]></string>
-    <string name="home_store_free_delivery_depend_timeslot_cart_threshold"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> a partir de %s em compras, exceto produtos parceiros e em função dos horários disponíveis]]></string>
-    <string name="home_store_free_delivery_extra_costs_depend_timeslot_cart_threshold"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> a partir de %s em compras, exceto produtos parceiros e eventuais custos adicionais, e em função dos horários disponíveis]]></string>
-    <string name="home_store_free_delivery"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> exceto produtos parceiros]]></string>
-    <string name="home_store_free_delivery_extra_costs"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> exceto produtos parceiros e eventuais custos adicionais]]></string>
-    <string name="home_store_free_delivery_depend_timeslot"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> exceto produtos parceiros, em função dos horários disponíveis]]></string>
-    <string name="home_store_free_delivery_extra_costs_depend_timeslot"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> exceto produtos parceiros e eventuais custos adicionais, e em função dos horários disponíveis]]></string>
+    <string name="home_store_free_delivery_first_order"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> na 1.ª encomenda]]></string>
+    <string name="home_store_free_delivery_first_order_cart_threshold"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> na 1.ª encomenda a partir de %s em compras]]></string>
+    <string name="home_store_free_delivery_cart_threshold"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> a partir de %s em compras]]></string>
+    <string name="home_store_free_delivery_extra_costs_cart_threshold"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> a partir de %s em compras, eventuais custos adicionais]]></string>
+    <string name="home_store_free_delivery_depend_timeslot_cart_threshold"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> a partir de %s em compras, função dos horários disponíveis]]></string>
+    <string name="home_store_free_delivery_extra_costs_depend_timeslot_cart_threshold"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> a partir de %s em compras,eventuais custos adicionais, e em função dos horários disponíveis]]></string>
+    <string name="home_store_free_delivery"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font>]]></string>
+    <string name="home_store_free_delivery_extra_costs"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font>eventuais custos adicionais]]></string>
+    <string name="home_store_free_delivery_depend_timeslot"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> em função dos horários disponíveis]]></string>
+    <string name="home_store_free_delivery_extra_costs_depend_timeslot"><![CDATA[<font color="#26845F"><b>Entrega gratuita</b></font> eventuais custos adicionais, e em função dos horários disponíveis]]></string>
 
     <string name="captcha_error_message">O reCAPTCHA detetou uma atividade suspeita na nossa aplicação.</string>
 
@@ -3223,12 +3215,12 @@
 
     <string name="description_label">Rótulo que certifica que se trata de um produto da agricultura biológica, tal como praticada em território europeu. Este novo rótulo foi selecionado pelos europeus em resultado de uma votação pública. É aplicável a todos os produtos biológicos da União Europeia desde julho de 2010.</string>
 
-    <string name="confirmation_screen_card_resiliated_description">O seu cartão de fidelidade foi cancelado. Para mais informações, contacte o serviço de apoio ao cliente.</string>
-    <string name="confirmation_screen_invalid_user_info_description">As informações da sua conta não correspondem às do seu cartão de fidelidade. Por favor, verifique-as na sua área pessoal. Em caso de dificuldade, contacte o serviço de apoio ao cliente.</string>
+    <string name="confirmation_screen_card_resiliated_description">O seu cartão de poupança foi cancelado. Para mais informações, contacte o serviço de apoio ao cliente.</string>
+    <string name="confirmation_screen_invalid_user_info_description">As informações da sua conta não correspondem às do seu cartão de poupança. Por favor, verifique-as na sua área pessoal. Em caso de dificuldade, contacte o serviço de apoio ao cliente.</string>
     <string name="confirmation_screen_invalid_card_number_description">O número do cartão é inválido. Tente novamente mais tarde a partir da sua conta. Em caso de dificuldade, contacte o serviço de apoio ao cliente.</string>
     <string name="confirmation_screen_card_outdated_description">O seu cartão expirou. O cartão deve ser associado a uma conta no prazo de dois meses após a primeira utilização.</string>
     <string name="confirmation_screen_card_unknown_error_description">Ocorreu um problema técnico. Tente novamente mais tarde a partir da sua conta.</string>
-    <string name="confirmation_screen_card_already_used_description">O cartão está associado a outra conta. Para usufruir do programa de fidelidade Intermarché, crie ou associe outro cartão.</string>
+    <string name="confirmation_screen_card_already_used_description">O cartão está associado a outra conta. Para usufruir do cartão Poupança Intermarché, crie ou associe outro cartão.</string>
     <string name="confirmation_screen_invalid_card_status_description">Ocorreu um problema técnico. Tente novamente mais tarde a partir da sua conta.</string>
     <string name="confirmation_screen_sav_link">contacte o serviço de apoio ao cliente.</string>
 
@@ -3239,7 +3231,7 @@
     <string name="account_tickets_error_no_retry">É impossível apresentar\nos seus talões de compra</string>
     <string name="account_tickets_error_no_retry_desc">Contacte o serviço de apoio ao cliente\npara encontrar uma solução.</string>
     <string name="account_tickets_error_no_retry_action">Contacte-nos</string>
-    <string name="account_tickets_no_tickets_desc_card"><![CDATA[<b>O número do cartão de fidelidade associado: %s</b>]]></string>
+    <string name="account_tickets_no_tickets_desc_card"><![CDATA[<b>O número do cartão de poupança associado: %s</b>]]></string>
     <plurals name="games_instant_card_title">
         <item quantity="one">hipótese de ganhar</item>
         <item quantity="other">hipóteses de ganhar</item>
@@ -3249,14 +3241,14 @@
     <string name="games_instant_card_empty_cta">Fazer compras</string>
     <string name="games_instant_reward_no_card_cta_wording">Validar</string>
     <string name="loyalty_error_dialog_verify_msg_unavailable">Esta operação está momentaneamente indisponível. Tente novamente mais tarde.</string>
-    <string name="loyalty_error_dialog_user_info_incorrect">As informações da sua conta não correspondem às do seu cartão de fidelidade. Por favor, verifique-as na sua área pessoal. Em caso de dificuldade, contacte o serviço de apoio ao cliente.</string>
-    <string name="loyalty_error_dialog_card_resiliated">O seu cartão de fidelidade foi cancelado. Para mais informações, contacte o serviço de apoio ao cliente.</string>
+    <string name="loyalty_error_dialog_user_info_incorrect">As informações da sua conta não correspondem às do seu cartão de poupança. Por favor, verifique-as na sua área pessoal. Em caso de dificuldade, contacte o serviço de apoio ao cliente.</string>
+    <string name="loyalty_error_dialog_card_resiliated">O seu cartão de poupança foi cancelado. Para mais informações, contacte o serviço de apoio ao cliente.</string>
     <string name="loyalty_error_dialog_card_expired">O seu cartão expirou. O cartão deve ser associado a uma conta no prazo de dois meses após a primeira utilização.</string>
-    <string name="loyalty_error_dialog_card_already_associated">O cartão está associado a outra conta. Para usufruir do programa de fidelidade Intermarché, crie ou associe outro cartão.</string>
+    <string name="loyalty_error_dialog_card_already_associated">O cartão está associado a outra conta. Para usufruir do cartão Poupança Intermarché, crie ou associe outro cartão.</string>
     <string name="loyalty_error_dialog_general_error">Ocorreu um problema técnico. Tente novamente mais tarde a partir da sua conta.</string>
     <string name="loyalty_error_dialog_invalid_card">O número do cartão é inválido. Tente novamente mais tarde a partir da sua conta. Em caso de dificuldade, contacte o serviço de apoio ao cliente.</string>
-    <string name="loyalty_error_dialog_card_linking_title">Não foi possível associar o seu cartão de fidelidade à conta.</string>
-    <string name="loyalty_error_dialog_card_creation_title">Não foi possível criar o seu cartão de fidelidade.</string>
+    <string name="loyalty_error_dialog_card_linking_title">Não foi possível associar o seu cartão de poupança à conta.</string>
+    <string name="loyalty_error_dialog_card_creation_title">Não foi possível criar o seu cartão de poupança.</string>
     <string name="loyalty_error_dialog_contact_sav">Contactar o serviço pós-venda</string>
     <plurals name="timeslots_remainings">
         <item quantity="one">1 horário</item>

@@ -1749,6 +1749,10 @@ class TagManager(
         )
     }
 
+    fun sendScreenStoreDetail(localStore: Boolean) {
+        tagScreenView(if (localStore) SCREEN_STORE_DETAIL else SCREEN_STORE_DETAIL_CHANGE)
+    }
+
     fun tagclickLocalProducerLandingPage() {
         tagEvent(
             INTERACTION_LOCAL_PRODUCER_LANDING_PAGE,
@@ -2417,6 +2421,8 @@ class TagManager(
         private const val SCREEN_SEARCH_STORE_ERROR = "screen_search_store_error"
         private const val SCREEN_PRIVATE_STORE_CODE_POPUP = "screen_change_to_private_store"
         private const val SCREEN_CHANGE_LOCAL_STORE = "screen_change_local_store"
+        private const val SCREEN_STORE_DETAIL_CHANGE = "screen_search_store_result"
+        private const val SCREEN_STORE_DETAIL = "screen_my_store_detail"
         private const val SCREEN_SEARCH_STORE_ZERO_RESULT = "screen_search_store_zero_result"
         private const val SCREEN_STORE_LOCATOR_FILTERED = "screen_store_loc_filtered"
         private const val INTERACTION_STORE_LOCATOR_SEARCH_TYPE =

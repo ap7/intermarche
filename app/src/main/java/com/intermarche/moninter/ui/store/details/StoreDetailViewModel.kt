@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -56,6 +57,7 @@ class StoreDetailViewModel(
     private val localPreferences: LocalPreferences,
     private val now: Now,
     private val prospectusProviderUseCase: ProspectusProviderUseCase,
+    private val tagManager: TagManager,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : ViewModel(),
     ChangeStoreManager by ChangeStoreManagerImp(
@@ -118,6 +120,7 @@ class StoreDetailViewModel(
                 )
             }
             prepareStoreNews(store)
+            tagManager.sendScreenStoreDetail(isLocalStore)
         }
     }
 
@@ -209,7 +212,8 @@ class StoreDetailViewModelFactory(
     private val usualProductsRepository: ProductSearchRepository,
     private val localPreferences: LocalPreferences,
     private val now: Now,
-    private val prospectusProviderUseCase: ProspectusProviderUseCase
+    private val prospectusProviderUseCase: ProspectusProviderUseCase,
+    private val tagManager: TagManager
 ) :
     ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T {
@@ -228,7 +232,8 @@ class StoreDetailViewModelFactory(
             usualProductsRepository,
             localPreferences,
             now,
-            prospectusProviderUseCase
+            prospectusProviderUseCase,
+            tagManager
         ) as T
     }
 }

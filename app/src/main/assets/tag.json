@@ -163,7 +163,7 @@
     },
     {
       "name": "fiche_magasin_choisir",
-      "technicalName": "StoreDetailActivity",
+      "technicalName": "screen_store_detail",
       "value": {
         "type": "screen",
         "params": [
@@ -860,7 +860,7 @@
     },
     {
       "name": "fiche_magasin",
-      "technicalName": "StoreDetailActivity",
+      "technicalName": "screen_my_store_detail",
       "value": {
         "type": "screen",
         "params": [

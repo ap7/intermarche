@@ -29,7 +29,7 @@ class RecapUseCase(
         get() {
             if (checkoutInfosRepository.checkoutData.phoneNumber == null) {
                 checkoutInfosRepository.checkoutData.phoneNumber =
-                    userProfile.getAccount()?.cellPhone
+                    userProfile.getAccount()?.cellPhone?.replace(" ", "")
             }
             return checkoutInfosRepository.checkoutData.phoneNumber
         }

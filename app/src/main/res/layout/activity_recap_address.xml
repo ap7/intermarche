@@ -255,6 +255,7 @@
                         android:layout_height="wrap_content"
                         android:inputType="phone"
                         android:maxLines="1"
+                        android:digits="1234567890"
                         android:text="@={model.phoneNumber}"
                         tools:text="06 90 90 09 80" />
                 </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>

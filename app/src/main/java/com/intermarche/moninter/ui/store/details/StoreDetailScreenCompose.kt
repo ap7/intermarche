@@ -22,11 +22,14 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Alignment.Companion.CenterHorizontally
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -51,7 +54,6 @@ import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.SubtitleB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
-import com.intermarche.moninter.ui.designsystem.foundations.TextContentSB
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle1
 import com.intermarche.moninter.ui.designsystem.molecules.store.StoreNameCompose
@@ -174,7 +176,7 @@ fun StoreInfoCompose(
             }
             Spacer(modifier = Modifier.height(32.dp))
             storeDetailUiState.store?.paymentModesPictoUrls?.takeIf { it.isNotEmpty() }?.let {
-                StorePaymentModes(it)
+                StorePaymentModes(it, Modifier.padding(start = 16.dp))
                 Spacer(modifier = Modifier.height(32.dp))
             }
             if (storeDetailUiState.canChangeStore == true) {
@@ -262,10 +264,23 @@ fun StoreServicesEntryCardCompose(
             )
         }
     ) {
-        TextTitle1(
-            labelRes = R.string.store_services_sheet_title,
-            modifier = Modifier.padding(16.dp)
-        )
+        Row(
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .padding(16.dp)
+                .fillMaxWidth()
+        ) {
+            TextTitle1(
+                labelRes = R.string.store_services_sheet_title
+            )
+            Icon(
+                painter = painterResource(id = R.drawable.chevron_right),
+                tint = Color.Black,
+                contentDescription = null,
+                modifier = Modifier.align(Alignment.CenterVertically)
+            )
+        }
     }
 }
 
@@ -298,7 +313,7 @@ fun StorePaymentModes(
     modifier: Modifier = Modifier
 ) {
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
     ) {
         TextTitle1(labelRes = R.string.store_detail_payment_modes_title)
@@ -310,7 +325,7 @@ fun StorePaymentModes(
             paymentModesUrls.forEach {
                 LoadImage(
                     imageUrl = it,
-                    modifier = modifier.size(48.dp)
+                    modifier = Modifier.size(48.dp)
                 )
             }
         }
@@ -336,22 +351,38 @@ fun StoreOpeningStateEntryCardCompose(
             )
         }
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            TextTitle1(labelRes = R.string.store_detail_timeslot_title)
-            Spacer(modifier = Modifier.height(8.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                when (state.state) {
-                    StoreOpenTillMessageUi.StoreState.ClOSED -> TagLightenError(
-                        text = stringResource(id = R.string.store_locator_list_item_store_closed)
-                    )
-
-                    StoreOpenTillMessageUi.StoreState.OPEN -> TagLightenPositive(
-                        text = stringResource(id = R.string.store_locator_list_item_store_opened)
-                    )
+        Row(
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .padding(16.dp)
+                .fillMaxWidth()
+        ) {
+            Column {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    TextTitle1(labelRes = R.string.store_detail_timeslot_title)
                 }
-                Spacer(modifier = Modifier.width(8.dp))
-                TextContentMR(labelString = state.hourMessage)
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    when (state.state) {
+                        StoreOpenTillMessageUi.StoreState.ClOSED -> TagLightenError(
+                            text = stringResource(id = R.string.store_locator_list_item_store_closed)
+                        )
+
+                        StoreOpenTillMessageUi.StoreState.OPEN -> TagLightenPositive(
+                            text = stringResource(id = R.string.store_locator_list_item_store_opened)
+                        )
+                    }
+                    Spacer(modifier = Modifier.width(8.dp))
+                    TextContentMR(labelString = state.hourMessage)
+                }
             }
+            Icon(
+                painter = painterResource(id = R.drawable.chevron_right),
+                tint = Color.Black,
+                contentDescription = null,
+                modifier = Modifier.align(Alignment.CenterVertically)
+            )
         }
     }
 }
@@ -379,38 +410,52 @@ fun GasStationOpeningStateEntryCardCompose(
              */
         }
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            TextTitle1(labelRes = R.string.store_detail_gas_station_timeslot_title)
-            Spacer(modifier = Modifier.height(8.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                if (isStation24) {
-                    TagLightenPositive(
-                        text = stringResource(id = R.string.store_locator_list_item_store_opened)
-                    )
-                } else {
-                    when (state.state) {
-                        StoreOpenTillMessageUi.StoreState.ClOSED -> TagLightenError(
-                            text = stringResource(
-                                id = R.string.store_locator_list_item_store_closed
-                            )
+        Row(
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .padding(16.dp)
+                .fillMaxWidth()
+        ) {
+            Column {
+                TextTitle1(labelRes = R.string.store_detail_gas_station_timeslot_title)
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (isStation24) {
+                        TagLightenPositive(
+                            text = stringResource(id = R.string.store_locator_list_item_store_opened)
                         )
-
-                        StoreOpenTillMessageUi.StoreState.OPEN -> TagLightenPositive(
-                            text = stringResource(
-                                id = R.string.store_locator_list_item_store_opened
-                            )
-                        )
-                    }
-                }
-                Spacer(modifier = Modifier.width(8.dp))
-                TextContentMR(
-                    labelString = if (isStation24) {
-                        stringResource(id = R.string.store_detail_gas_station_24_7)
                     } else {
-                        state.hourMessage
+                        when (state.state) {
+                            StoreOpenTillMessageUi.StoreState.ClOSED -> TagLightenError(
+                                text = stringResource(
+                                    id = R.string.store_locator_list_item_store_closed
+                                )
+                            )
+
+                            StoreOpenTillMessageUi.StoreState.OPEN -> TagLightenPositive(
+                                text = stringResource(
+                                    id = R.string.store_locator_list_item_store_opened
+                                )
+                            )
+                        }
                     }
-                )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    TextContentMR(
+                        labelString = if (isStation24) {
+                            stringResource(id = R.string.store_detail_gas_station_24_7)
+                        } else {
+                            state.hourMessage
+                        }
+                    )
+                }
             }
+            Icon(
+                painter = painterResource(id = R.drawable.chevron_right),
+                tint = Color.Black,
+                contentDescription = null,
+                modifier = Modifier.align(Alignment.CenterVertically)
+            )
         }
     }
 }
@@ -476,13 +521,17 @@ fun ServiceGroupCompose(
                 Row {
                     LoadImage(imageUrl = service.pictoUrl, modifier = Modifier.size(24.dp))
                     Spacer(modifier = modifier.width(8.dp))
-                    Column {
-                        TextContentMR(labelString = service.label)
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        TextContentMR(
+                            labelString = service.label
+                        )
                         service.description?.let {
-                            TextContentSR(labelString = it)
+                            TextContentSR(
+                                labelString = it
+                            )
                         }
                         service.redirectionUrl?.let {
-                            TextContentSB(
+                            TextContentMB(
                                 stringResource(id = R.string.know_more),
                                 color = ItmColors.primary,
                                 modifier = modifier.clickable(onClick = {

@@ -200,6 +200,14 @@ class DeliveryMethodsMainViewModel(
         updateTimeSlotAndGoNextStep()
     }
 
+    fun showLegalNoticeDialog() {
+        _state.update { _state.value.copy(shouldShowLegalNoticeDialog = true) }
+    }
+
+    fun hideLegalNoticeDialog() {
+        _state.update { _state.value.copy(shouldShowLegalNoticeDialog = false) }
+    }
+
     private fun updateTimeSlotAndGoNextStep() {
         selectedTimeSlot.value?.let { (accessMode, slotId) ->
             chooseDeliveryUseCase.updateSlot(accessMode, slotId)

@@ -6,6 +6,7 @@ import com.intermarche.moninter.domain.checkout.TotalCommand
 data class DeliveryMethodsUiState(
     val footerUiState: CheckoutFooterUiState = CheckoutFooterUiState(),
     val isCartFooterVisible: Boolean = false,
+    val shouldShowLegalNoticeDialog: Boolean = false
 )
 
 data class CheckoutFooterUiState(

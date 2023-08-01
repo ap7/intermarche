@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/grey50"
+    android:padding="@dimen/value_16dp"
+    android:paddingBottom="@dimen/value_16dp">
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/delivery_slot_legal_notice_start"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/value_4dp"
+        android:text="@string/delivery_shipping_legal_notice_first"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+
+    <androidx.appcompat.widget.AppCompatTextView
+        android:id="@+id/delivery_slot_legal_notice_end"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/delivery_shipping_legal_notice_second"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/delivery_slot_legal_notice_start"/>
+    
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/delivery_slot_legal_notice_info"
+        android:layout_width="@dimen/value_16dp"
+        android:layout_height="@dimen/value_16dp"
+        app:srcCompat="@drawable/ic_information_filled"
+        app:layout_constraintStart_toEndOf="@id/delivery_slot_legal_notice_end"
+        app:layout_constraintTop_toTopOf="@id/delivery_slot_legal_notice_end"
+        app:layout_constraintBottom_toBottomOf="@id/delivery_slot_legal_notice_end"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

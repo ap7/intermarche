@@ -289,6 +289,10 @@
     <string name="delivery_shipping_address_rectification_full_address">Adresse complète</string>
     <string name="delivery_shipping_address_rectification_supplement">Bâtiment, résidence, immeuble…</string>
     <string name="delivery_shipping_address_rectification_cta">Valider mon adresse</string>
+    <string name="delivery_shipping_legal_notice_first">La livraison est assurée par Intermarché ou par un tiers</string>
+    <string name="delivery_shipping_legal_notice_second">(livreur professionnel ou transport collaboratif).</string>
+    <string name="delivery_shipping_legal_notice_dialog_title">C’est quoi le transport collaboratif ?</string>
+    <string name="delivery_shipping_legal_notice_dialog_desc">C’est une livraison effectuée par un particulier, engagé par l’un de nos partenaires de livraison.</string>
 
 
     <string name="delivery_shipping_address_selected">Sélectionnée</string>

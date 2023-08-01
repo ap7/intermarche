@@ -1,11 +1,14 @@
 package com.intermarche.moninter.ui.checkout.newdelivery.selecttimeslots
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Arrangement.spacedBy
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -16,6 +19,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -42,6 +48,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.designsystem.TextButtonS
@@ -55,7 +62,9 @@ import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.foundations.TextTitle1
 import com.intermarche.moninter.ui.designsystem.foundations.opensansFont
+import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
+import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
 import com.intermarche.moninter.ui.designsystem.utils.toAnnotatedString
 import com.intermarche.moninter.ui.designsystem.utils.toString
 
@@ -64,7 +73,7 @@ import com.intermarche.moninter.ui.designsystem.utils.toString
 fun SelectTimeSlotsScreen(
     viewModel: SelectTimeSlotsViewModel
 ) {
-    val state: TimeSlotsUiState = viewModel.state
+    val state: TimeSlotsUiState = viewModel.state.collectAsStateWithLifecycle().value
     Scaffold(
         topBar = {
             Column(modifier = Modifier.background(ItmColors.white)) {
@@ -72,7 +81,7 @@ fun SelectTimeSlotsScreen(
                     onBack = viewModel::onClickBack,
                     titleRes = state.screenTitle
                 )
-                viewModel.state.shippingAddress?.let {
+                state.shippingAddress?.let {
                     ShippingAddressHeader(
                         shippingAddress = it,
                         onClickChange = viewModel::onClickChangeShippingAddress,
@@ -83,40 +92,61 @@ fun SelectTimeSlotsScreen(
         },
         modifier = Modifier.fillMaxSize()
     ) { paddingValues ->
-        LazyColumn(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
                 .background(ItmColors.blueGrey)
-                .padding(paddingValues),
-            contentPadding = PaddingValues(24.dp),
-            verticalArrangement = spacedBy(16.dp)
+                .padding(paddingValues)
         ) {
-            item {
-                TextTitle1(
-                    labelRes = state.title,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.padding(bottom = 8.dp)
-                )
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(24.dp),
+                verticalArrangement = spacedBy(16.dp)
+            ) {
+                item {
+                    TextTitle1(
+                        labelRes = state.title,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.padding(bottom = 8.dp)
+                    )
+                }
+
+                var firstDayCard = true
+
+                items(state.days) { day ->
+                    if (day.full) {
+                        DayFull(
+                            state = day,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    } else {
+                        Day(
+                            state = day,
+                            accessMode = state.accessMode,
+                            modifier = Modifier.fillMaxWidth(),
+                            onClickTimeSlot = viewModel::onClickTimeSlot,
+                            initialExpandedState = firstDayCard,
+                            onDeliveryLegalNoticeClick = { viewModel.showLegalNoticeDialog() }
+                        )
+                        firstDayCard = false
+                    }
+                }
             }
 
-            var firstDayCard = true
-
-            items(state.days) { day ->
-                if (day.full) {
-                    DayFull(
-                        state = day,
-                        modifier = Modifier.fillMaxWidth(),
+            AnimatedVisibility(
+                visible = state.shouldShowLegalNoticeDialog,
+                modifier = Modifier
+                    .wrapContentSize()
+                    .align(Alignment.Center)
+            ) {
+                ItmDialog(
+                    error = DialogUIState(
+                        titleRes = R.string.delivery_shipping_legal_notice_dialog_title,
+                        messageRes = R.string.delivery_shipping_legal_notice_dialog_desc,
+                        primaryActionLabelRes = R.string.ok,
+                        primaryAction = { viewModel.hideLegalNoticeDialog() }
                     )
-                } else {
-                    Day(
-                        state = day,
-                        accessMode = state.accessMode,
-                        modifier = Modifier.fillMaxWidth(),
-                        onClickTimeSlot = viewModel::onClickTimeSlot,
-                        initialExpandedState = firstDayCard
-                    )
-                    firstDayCard = false
-                }
+                )
             }
         }
     }
@@ -187,6 +217,7 @@ fun Day(
     modifier: Modifier = Modifier,
     onClickTimeSlot: (Int) -> Unit,
     initialExpandedState: Boolean = false,
+    onDeliveryLegalNoticeClick: (() -> Unit)? = null
 ) {
     var expanded by remember { mutableStateOf(false) }
     ItmCard(modifier = modifier, withElevation = true) {
@@ -228,7 +259,8 @@ fun Day(
                 accessMode = accessMode,
                 state = state,
                 onClickTimeSlot = onClickTimeSlot,
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                onDeliveryLegalNoticeClick = onDeliveryLegalNoticeClick
             )
         }
         LaunchedEffect(initialExpandedState) {
@@ -246,7 +278,8 @@ fun DayExpandedContent(
     accessMode: Store.AccessMode,
     state: DayUiState,
     onClickTimeSlot: (Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onDeliveryLegalNoticeClick: (() -> Unit)? = null
 ) {
     CompositionLocalProvider(LocalMinimumTouchTargetEnforcement provides false) {
         if (accessMode == Store.AccessMode.DRIVE24) {
@@ -270,7 +303,9 @@ fun DayExpandedContent(
                 } else { t, m -> TimeSlotDrive(t, onClickTimeSlot, m) },
                 columnCount = if (accessMode == Store.AccessMode.SHIPPING)
                     SHIPPING_COLUMNS_COUNT else DRIVE_COLUMNS_COUNT,
-                modifier = modifier.fillMaxWidth()
+                modifier = modifier.fillMaxWidth(),
+                accessMode = accessMode,
+                onDeliveryLegalNoticeClick = onDeliveryLegalNoticeClick
             )
         }
     }
@@ -282,7 +317,9 @@ private fun <T> Grid(
     items: List<T>,
     itemComposable: @Composable (T, Modifier) -> Unit,
     columnCount: Int,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    accessMode: Store.AccessMode,
+    onDeliveryLegalNoticeClick: (() -> Unit)? = null
 ) {
     val itemsByRows = items
         .foldIndexed(mutableListOf<MutableList<T?>>()) { index, acc, item ->
@@ -316,6 +353,43 @@ private fun <T> Grid(
                     }
                 }
             }
+        }
+        if (accessMode == Store.AccessMode.SHIPPING)
+            DeliveryLegalNotice(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable {
+                        onDeliveryLegalNoticeClick?.invoke()
+                    }
+            )
+    }
+}
+
+@Composable
+private fun DeliveryLegalNotice(
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .wrapContentHeight(),
+        verticalArrangement = Arrangement.Top,
+        horizontalAlignment = Alignment.Start
+    ) {
+        TextContentSR(labelRes = R.string.delivery_shipping_legal_notice_first)
+        Row(
+            modifier = Modifier.wrapContentWidth(),
+            horizontalArrangement = Arrangement.Start,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            TextContentSR(
+                labelRes = R.string.delivery_shipping_legal_notice_second,
+                modifier = Modifier.padding(end = 4.dp)
+            )
+            Icon(
+                painter = painterResource(id = R.drawable.ic_information_filled),
+                contentDescription = "MoreInfo", modifier = Modifier.size(16.dp)
+            )
         }
     }
 }

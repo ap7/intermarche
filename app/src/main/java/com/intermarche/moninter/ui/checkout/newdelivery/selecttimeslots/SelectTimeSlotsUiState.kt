@@ -9,7 +9,8 @@ data class TimeSlotsUiState(
     @StringRes val title: Int,
     val accessMode: Store.AccessMode,
     val days: List<DayUiState>,
-    val shippingAddress: String?
+    val shippingAddress: String?,
+    val shouldShowLegalNoticeDialog: Boolean = false
 )
 
 data class DayUiState(

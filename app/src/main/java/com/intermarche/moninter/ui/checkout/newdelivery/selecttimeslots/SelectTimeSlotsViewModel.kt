@@ -22,7 +22,10 @@ import com.intermarche.moninter.utils.formatTime
 import com.intermarche.moninter.utils.formatTimeStandalone
 import com.intermarche.moninter.utils.formatTodayTomorrowDate
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class SelectTimeSlotsViewModel(
@@ -31,25 +34,28 @@ class SelectTimeSlotsViewModel(
     private val resources: AndroidResources
 ) : ViewModel() {
 
-    val state = TimeSlotsUiState(
-        screenTitle = when (accessMode) {
-            Store.AccessMode.DRIVE -> R.string.timeslots_drive_screen_title
-            Store.AccessMode.DRIVE24 -> R.string.timeslots_drive24_screen_title
-            Store.AccessMode.PICKUP -> R.string.timeslots_pickup_screen_title
-            Store.AccessMode.SHIPPING -> R.string.timeslots_shipping_screen_title
-        },
-        title = when (accessMode) {
-            Store.AccessMode.DRIVE -> R.string.timeslots_drive_title
-            Store.AccessMode.DRIVE24 -> R.string.timeslots_drive24_title
-            Store.AccessMode.PICKUP -> R.string.timeslots_pickup_title
-            Store.AccessMode.SHIPPING -> R.string.timeslots_shipping_title
-        },
-        accessMode = accessMode,
-        days = buildDaysUiState(),
-        shippingAddress = if (accessMode == Store.AccessMode.SHIPPING)
-            chooseDeliveryUseCase.getMethod(accessMode)?.shippingAddress?.asOneLine()
-        else null
+    private val _state = MutableStateFlow(
+        TimeSlotsUiState(
+            screenTitle = when (accessMode) {
+                Store.AccessMode.DRIVE -> R.string.timeslots_drive_screen_title
+                Store.AccessMode.DRIVE24 -> R.string.timeslots_drive24_screen_title
+                Store.AccessMode.PICKUP -> R.string.timeslots_pickup_screen_title
+                Store.AccessMode.SHIPPING -> R.string.timeslots_shipping_screen_title
+            },
+            title = when (accessMode) {
+                Store.AccessMode.DRIVE -> R.string.timeslots_drive_title
+                Store.AccessMode.DRIVE24 -> R.string.timeslots_drive24_title
+                Store.AccessMode.PICKUP -> R.string.timeslots_pickup_title
+                Store.AccessMode.SHIPPING -> R.string.timeslots_shipping_title
+            },
+            accessMode = accessMode,
+            days = buildDaysUiState(),
+            shippingAddress = if (accessMode == Store.AccessMode.SHIPPING)
+                chooseDeliveryUseCase.getMethod(accessMode)?.shippingAddress?.asOneLine()
+            else null
+        )
     )
+    val state: StateFlow<TimeSlotsUiState> = _state
 
     sealed class SingleEvent {
         object Back : SingleEvent()
@@ -59,6 +65,14 @@ class SelectTimeSlotsViewModel(
 
     private val _singleEvent = MutableSharedFlow<SingleEvent>()
     val singleEvent: SharedFlow<SingleEvent> = _singleEvent
+
+    fun showLegalNoticeDialog() {
+        _state.update { _state.value.copy(shouldShowLegalNoticeDialog = true) }
+    }
+
+    fun hideLegalNoticeDialog() {
+        _state.update { _state.value.copy(shouldShowLegalNoticeDialog = false) }
+    }
 
     fun onClickBack() = viewModelScope.launch {
         _singleEvent.emit(SingleEvent.Back)

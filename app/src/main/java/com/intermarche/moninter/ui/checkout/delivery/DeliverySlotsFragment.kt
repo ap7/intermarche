@@ -4,8 +4,10 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.activityViewModels
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store.AccessMode
@@ -14,7 +16,9 @@ import com.intermarche.moninter.ui.checkout.CheckoutFlowFragment
 import com.intermarche.moninter.ui.checkout.minAmountLabel
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
+import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
 import com.intermarche.moninter.ui.designsystem.organisms.EmptyStateFromModel
+import com.intermarche.moninter.ui.designsystem.utils.DialogUIState
 import com.intermarche.moninter.ui.store.delivery.TimeSlotsView
 import com.intermarche.moninter.ui.store.delivery.toTitle
 import com.intermarche.moninter.ui.utils.requiredArguments
@@ -69,6 +73,7 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
         }
     }
 
+    @SuppressWarnings("LongMethod")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         requiredArguments {
@@ -86,6 +91,22 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
                 }
             }
 
+            view.findViewById<ComposeView>(R.id.delivery_legal_notice_dialog).setContent {
+                val state = activityViewModel.state.collectAsStateWithLifecycle()
+                MonInterTheme {
+                    AnimatedVisibility(visible = state.value.shouldShowLegalNoticeDialog) {
+                        ItmDialog(
+                            error = DialogUIState(
+                                titleRes = R.string.delivery_shipping_legal_notice_dialog_title,
+                                messageRes = R.string.delivery_shipping_legal_notice_dialog_desc,
+                                primaryActionLabelRes = R.string.ok,
+                                primaryAction = { activityViewModel.hideLegalNoticeDialog() }
+                            )
+                        )
+                    }
+                }
+            }
+
             viewManager = DeliverySlotsViewManager(
                 view = view,
                 timeSlotView = TimeSlotsView(
@@ -99,7 +120,8 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
                     shippingExtraCostViewModel = ShippingExtraCostViewModel(deliveryMethod),
                     price = activityViewModel.getCartPrice(),
                     bagsItemViewModel = activityViewModel.getOwnBagsItemViewModel(deliveryMethod.accessMode),
-                    tagManager = tagManager
+                    tagManager = tagManager,
+                    onLegalNoticeMoreInfo = { activityViewModel.showLegalNoticeDialog() }
                 ),
 
                 emptyView = view.findViewById<View>(R.id.delivery_empty_view_container)

@@ -39,6 +39,7 @@ class TimeSlotsView(
     private val isInSingleMode: Boolean = false,
     private val days: List<Day>,
     onDeliverySlotSelected: ((UiTimeSlotItem) -> Unit)? = null,
+    private val onLegalNoticeMoreInfo: (() -> Unit)? = null,
     private val shippingExtraCostViewModel: ShippingExtraCostViewModel?,
     private val price: Double? = null,
     private val bagsItemViewModel: OwnBagsItemViewModel? = null,
@@ -48,6 +49,10 @@ class TimeSlotsView(
     private val adapter by unsafeLazy {
         val also = ArrayAdapter(
             MixedDelegate(
+                Binder(
+                    R.id.type_delivery_slot_legal,
+                    R.layout.delivery_slot_legal_notice
+                ) { view -> LegalNoticeView(view) { onLegalNoticeMoreInfo?.invoke() } },
                 Binder(
                     R.id.type_delivery_slot_desc,
                     R.layout.delivery_slot_desc
@@ -110,13 +115,17 @@ class TimeSlotsView(
         }
         listItems.add(
             0,
-            UiDeliverySlotDesc(
-                accessMode,
-                isInSingleMode,
-                AndroidResources(view.context),
-                price,
-                shippingExtraCostViewModel
-            )
+            if (accessMode == AccessMode.SHIPPING) {
+                LegalNoticeItem()
+            } else {
+                UiDeliverySlotDesc(
+                    accessMode,
+                    isInSingleMode,
+                    AndroidResources(view.context),
+                    price,
+                    shippingExtraCostViewModel
+                )
+            }
         )
 
         bagsItemViewModel?.let {
@@ -227,6 +236,19 @@ class TimeSlotsView(
         override fun bindItem(item: BagManagementItem) {
             bindings.model = item.viewModel
             bindings.executePendingBindings()
+        }
+    }
+
+    class LegalNoticeItem : Item {
+        override val viewType = R.id.type_delivery_slot_legal
+    }
+
+    class LegalNoticeView(override val view: View, private val onMoreInfoClicked: () -> Unit) :
+        ViewHolderDelegate<LegalNoticeItem> {
+        override fun bindItem(item: LegalNoticeItem) {
+            view.setOnClickListener {
+                onMoreInfoClicked.invoke()
+            }
         }
     }
 }

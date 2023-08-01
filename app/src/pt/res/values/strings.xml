@@ -1578,7 +1578,7 @@
     <string name="account_dashboard_entry_loyalty_title">SALDO EM CARTÃO</string>
     <string name="account_dashboard_entry_loyalty_default_desc">Saldo do cartão de poupança e muito mais</string>
     <string name="account_dashboard_entry_loyalty_pro_desc">Vales de compras e códigos de desconto</string>
-    <string name="account_dashboard_entry_loyalty_desc">Disponivel %s</string>
+    <string name="account_dashboard_entry_loyalty_desc">Disponivel a %s</string>
     <string name="account_dashboard_entry_conso_title">CONSOMIEUX</string>
     <string name="account_dashboard_entry_conso_default_desc">Acompanhamento personalizado</string>
     <string name="account_dashboard_entry_conso_desc">€ poupados a %s</string>

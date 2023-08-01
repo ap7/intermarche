@@ -5,6 +5,7 @@ import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.account.address.AddressAutoComplete
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.storeLocator.data.StoreAutoCompleteAddress
+import com.intermarche.moninter.domain.store.storeLocator.data.StoreAutoCompleteAddressType
 
 @Keep
 data class AddressJson(
@@ -20,6 +21,7 @@ data class AddressJson(
     @SerializedName("latitude") val latitude: Double?,
     @SerializedName("checksum") val checksum: String?,
     @SerializedName("locality") val locality: String?,
+    @SerializedName("type") val type: String?,
     @SerializedName("streetNumberList") val streetNumberList: List<String>?
 )
 
@@ -54,6 +56,7 @@ fun AddressJson.toStoreStoreAutoCompleteAddress() = kotlin.runCatching {
         locality = locality,
         latLon = latLon,
         identifier = streetId,
+        type = type?.let { StoreAutoCompleteAddressType.valueOf(type) },
         streetNumber = streetNumber
     )
 }.getOrNull()
@@ -71,5 +74,6 @@ fun AddressAutoComplete.toAddressJson() = AddressJson(
     latitude = latitude,
     checksum = checksum,
     locality = locality,
+    type = null,
     streetNumberList = streetNumberList
 )

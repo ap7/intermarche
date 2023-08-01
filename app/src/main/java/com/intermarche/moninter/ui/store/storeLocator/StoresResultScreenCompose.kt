@@ -2,23 +2,35 @@ package com.intermarche.moninter.ui.store.storeLocator
 
 import android.annotation.SuppressLint
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
+import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
+import com.intermarche.moninter.ui.designsystem.foundations.ItmColors.warningLightColor
 import com.intermarche.moninter.ui.designsystem.foundations.TextContentMR
+import com.intermarche.moninter.ui.designsystem.foundations.TextContentSR
 import com.intermarche.moninter.ui.designsystem.organisms.TopAppBarBack
 import com.intermarche.moninter.ui.store.storeLocator.address.search.RoundSearchView
 import com.intermarche.moninter.ui.store.storeLocator.address.search.model.StoreLocatorSearch
@@ -67,6 +79,7 @@ fun StoresResultScreenCompose(
                 SearchBarCompose(currentSearchState) {
                     onSearchPressed()
                 }
+                CityWarningDelivery(currentSearchState)
                 QuickFiltersCompose(currentFiltersState, onFilterSelected = {
                     onFilterSelected(it)
                 })
@@ -96,6 +109,40 @@ fun AccountCreationInformationCompose(modifier: Modifier = Modifier) {
                 start = 16.dp, end = 16.dp
             )
     )
+}
+
+@Composable
+fun CityWarningDelivery(
+    currentSearchState: StateFlow<StoreLocatorSearch>
+) {
+    val searchResult = currentSearchState.collectAsStateWithLifecycle().value
+    if (searchResult is StoreLocatorSearch.AddressSearch && searchResult.searchingCity) {
+        ItmCard(
+            modifier = Modifier.padding(16.dp),
+            containerColor = warningLightColor,
+            withElevation = false
+        ) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.padding(8.dp)
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_delivery_warning),
+                    contentDescription = null,
+                    modifier = Modifier.size(24.dp)
+                )
+                TextContentSR(
+                    labelAnnotatedString = buildAnnotatedString {
+                        withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
+                            append(stringResource(id = R.string.store_locator_shipping_warning_title))
+                        }
+                        append(" ${stringResource(id = R.string.store_locator_shipping_warning_message)}")
+                    }
+                )
+            }
+        }
+    }
 }
 
 @Composable

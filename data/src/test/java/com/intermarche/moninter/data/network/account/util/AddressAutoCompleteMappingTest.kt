@@ -1,5 +1,6 @@
 package com.intermarche.moninter.data.network.account.util
 
+import com.intermarche.moninter.domain.store.storeLocator.data.StoreAutoCompleteAddressType
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -104,5 +105,44 @@ class AddressAutoCompleteMappingTest {
             assertEquals(json.checksum, domain.checksum)
             assertEquals(json.streetNumberList, domain.streetNumberList)
         }
+    }
+
+    @Test
+    fun should_transform_address_with_address_type_municipality() {
+        // Given
+        val json = Data.addressJsonValid.copy(type = "MUNICIPALITY")
+
+        // When
+        val domain = json.toStoreStoreAutoCompleteAddress()
+
+        // Then
+        assertNotNull(domain)
+        assertEquals(StoreAutoCompleteAddressType.MUNICIPALITY, domain?.type)
+    }
+
+    @Test
+    fun should_transform_address_with_address_type_street() {
+        // Given
+        val json = Data.addressJsonValid.copy(type = "STREET")
+
+        // When
+        val domain = json.toStoreStoreAutoCompleteAddress()
+
+        // Then
+        assertNotNull(domain)
+        assertEquals(StoreAutoCompleteAddressType.STREET, domain?.type)
+    }
+
+    @Test
+    fun should_transform_address_with_address_no_type() {
+        // Given
+        val json = Data.addressJsonValid.copy(type = null)
+
+        // When
+        val domain = json.toStoreStoreAutoCompleteAddress()
+
+        // Then
+        assertNotNull(domain)
+        assertNull(domain?.type)
     }
 }

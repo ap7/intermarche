@@ -58,7 +58,8 @@ sealed class StoreLocatorSearch : Parcelable {
         val address: String,
         val position: LatLon,
         val zipCode: String,
-        val city: String
+        val city: String,
+        val searchingCity: Boolean
     ) : StoreLocatorSearch()
 
     @Keep

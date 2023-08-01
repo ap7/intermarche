@@ -19,6 +19,7 @@ object ItmColors {
     val benefitColor = Palette.yellow500
     val positiveColor = Palette.green500
     val warningColor = Palette.orange500
+    val warningLightColor = Palette.orange50
     val ratingColor = Palette.yellow900
     val outline = Palette.grey200
 

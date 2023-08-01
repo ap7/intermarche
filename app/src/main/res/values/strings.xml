@@ -1528,6 +1528,8 @@
     <string name="store_locator_play_service_error_title">Le service de localisation n’est pas accessible sur votre téléphone.</string>
     <string name="store_locator_play_service_error_content">Merci de saisir directement votre ville ou code postal.</string>
     <string name="store_locator_play_service_error_action">@string/understood</string>
+    <string name="store_locator_shipping_warning_title">Vous privilégiez la livraison ?</string>
+    <string name="store_locator_shipping_warning_message">Complétez votre adresse dans le champs de saisie.</string>
 
     <!--change store dialog-->
     <string name="change_store_dialog_title">Changement de magasin</string>

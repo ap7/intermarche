@@ -16,8 +16,14 @@ data class StoreAutoCompleteAddress(
     val latLon: LatLon? = null,
     val identifier: String? = name,
     val locality: String? = null,
+    val type: StoreAutoCompleteAddressType? = null,
     val streetNumber: String? = null
 ) : Parcelable
+
+@Keep
+enum class StoreAutoCompleteAddressType {
+    MUNICIPALITY, STREET
+}
 
 fun PlaceSearch.Address.toStoreAutoCompleteAddress() = StoreAutoCompleteAddress(
     name = name,

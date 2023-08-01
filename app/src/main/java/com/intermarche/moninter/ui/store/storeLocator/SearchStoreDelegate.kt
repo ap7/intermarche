@@ -12,6 +12,8 @@ import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
 import com.intermarche.moninter.domain.store.storeLocator.GeoLocationUsesCase
 import com.intermarche.moninter.domain.store.storeLocator.data.StoreAutoCompleteAddress
+import com.intermarche.moninter.domain.store.storeLocator.data.StoreAutoCompleteAddressType
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.designsystem.utils.ChipsState
 import com.intermarche.moninter.ui.store.ChangeStoreManager
 import com.intermarche.moninter.ui.store.data.StoreType
@@ -273,7 +275,9 @@ class SearchStoreDelegateImpl(
                 address = it.shortName,
                 position = it.latLon!!,
                 zipCode = it.zipCode.orEmpty(),
-                city = it.city.orEmpty()
+                city = it.city.orEmpty(),
+                searchingCity = it.type == StoreAutoCompleteAddressType.MUNICIPALITY &&
+                    FeatureFlippingConfig.isCourbeIsoStorelocatorEnabled()
             )
         }
 

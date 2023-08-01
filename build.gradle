@@ -1,19 +1,20 @@
 // Top-level build file where you can add configuration options common to all sub-projects/modules.
 
-
+import groovy.xml.XmlParser
+import org.xml.sax.InputSource
 buildscript {
     ext.kotlin_version = '1.8.10'
     ext.dynatrace_version = "7.2.4.1262"
     ext.detekt_version = "1.19.0"
-    ext.ktlint_plugin_version = "10.2.1"
+    ext.ktlint_plugin_version = "11.5.0"
     ext.ktlint_version = "0.43.2"
     ext.groovy_version = "2.4.15"
-    ext.gradle_version = '7.4.2'
-    ext.google_services_version = '4.3.10'
+    ext.gradle_version = '8.0.2'
+    ext.google_services_version = '4.3.15'
     ext.groovy_version = "2.4.15"
     ext.androidx_nav_version = "2.5.2"
     ext.play_publisher_version = "3.7.0"
-    ext.sonar_version = "3.3"
+    ext.sonar_version = "4.2.1.3168"
     ext.compose_snap_version = "0.3.0"
     ext.jacoco_version = "0.8.7"
 
@@ -166,7 +167,7 @@ ext {
     rxjava_version = "2.1.0"
     rxrelay_version = "2.0.0"
     support_legacy_version = "1.0.0"
-    taptargetview_version = "1.13.0"
+    taptargetview_version = "1.13.3"
     threetenabp_version = "1.1.0"
     timber_version = "4.5.1"
     usabilla_version = "7.0.6"
@@ -188,8 +189,8 @@ ext {
     androidx_test_version = "1.4.0"
     json_assert_version = "1.5.0"
     junit_version = "4.13.2"
-    mockito_version = "4.0.0"
-    mockito_kotlin_version = "4.0.0"
+    mockito_version = "5.4.0"
+    mockito_kotlin_version = "5.0.0"
     // 20210722: Stuck to robolectric 4.5.1 because 4.6.1 has dependency with jdk15 and doesn't build.
     robolectric_version = "4.8.1"
     sqlite_jdbc = "3.25.2"
@@ -220,6 +221,11 @@ ext {
 }
 
 allprojects {
+    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+        kotlinOptions {
+            jvmTarget = "17"
+        }
+    }
     repositories {
         maven {
             url 'https://storage.googleapis.com/download.flutter.io'
@@ -303,28 +309,24 @@ task jenkinsTest(type: GradleBuild) {
 
 
 static Tuple2<Integer, Integer> getCoverageOfModuleInfo(File file) {
-    def missedCovred = 0
-    def allInstructions = 0
+    def xmlParser = new XmlParser(false, true, true)
+    xmlParser.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false)
+    def is = new InputSource(file.newInputStream())
+    is.setEncoding("UTF-8")
+    def node = xmlParser.parse(is)
+    def missedCovered = node.counter[0].'@missed'.toInteger()
+    def covered = node.counter[0].'@covered'.toInteger()
+    def allInstructions = covered + missedCovered
+    return Tuple2.tuple(missedCovered, allInstructions)
 
-    file.eachLine {
-        if (it.contains("<td class=\"bar\">") && missedCovred == 0) {
 
-            def indexStart = it.indexOf("<td class=\"bar\">")
-            def substring = it.substring(indexStart)
-            def indexEnd = substring.indexOf("</td>")
-            missedCovred = substring.substring(substring.indexOf(">") + 1, indexEnd).split("of")[0].replace(",", "").replace(" ", "").toLong()
-            allInstructions = substring.substring(substring.indexOf(">") + 1, indexEnd).split("of")[1].replace(",", "").replace(" ", "").toLong()
-
-        }
-    }
-    return Tuple2.tuple(missedCovred, allInstructions)
 }
 
 task getCoverageModule {
     try {
         dependsOn = [":${module}:jacocoGenerateReport"]
         doLast {
-            def coverageInfo = getCoverageOfModuleInfo(new File("${rootDir}/${module}/build/coverage-report/index.html"))
+            def coverageInfo = getCoverageOfModuleInfo(new File("${rootDir}/${module}/build/reports/jacoco/jacocoGenerateReport/jacocoGenerateReport.xml"))
             def missedCovered = coverageInfo.v1
             def allInstructions = coverageInfo.v2
             def coverageLinePercent = (((allInstructions - missedCovered)) / allInstructions) * 100
@@ -338,9 +340,9 @@ task getCoverageModule {
 task totalCoverage {
     dependsOn = [":app:jacocoGenerateReport", ":domain:jacocoGenerateReport", ":data:jacocoGenerateReport"]
     doLast {
-        def coverageDomain = getCoverageOfModuleInfo(new File("${rootDir}/domain/build/coverage-report/index.html"))
-        def coverageData = getCoverageOfModuleInfo(new File("${rootDir}/app/build/coverage-report/index.html"))
-        def coverageApp = getCoverageOfModuleInfo(new File("${rootDir}/data/build/coverage-report/index.html"))
+        def coverageDomain = getCoverageOfModuleInfo(new File("${rootDir}/domain/build/reports/jacoco/jacocoGenerateReport/jacocoGenerateReport.xml"))
+        def coverageData = getCoverageOfModuleInfo(new File("${rootDir}/app/build/reports/jacoco/jacocoGenerateReport/jacocoGenerateReport.xml"))
+        def coverageApp = getCoverageOfModuleInfo(new File("${rootDir}/data/build/reports/jacoco/jacocoGenerateReport/jacocoGenerateReport.xml"))
         def missedCovered = coverageApp.v1 + coverageDomain.v1 + coverageData.v1
         def allInstructions = coverageApp.v2 + coverageDomain.v2 + coverageData.v2
         def coverageLinePercent = (((allInstructions - missedCovered)) / allInstructions) * 100

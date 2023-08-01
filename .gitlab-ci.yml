@@ -1,5 +1,5 @@
 default:
-  image: registry-red.mousquetaires.com/red/app-android-moninter-builder
+  image: registry-red.mousquetaires.com/red/app-android-moninter-builder/jdk-17
   tags:
     - small
 

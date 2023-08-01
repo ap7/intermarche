@@ -8,5 +8,9 @@ dependencies {
     implementation 'androidx.annotation:annotation:1.2.0'
 }
 
-sourceCompatibility = "1.8"
-targetCompatibility = "1.8"
+java {
+    sourceCompatibility = "17"
+    targetCompatibility = "17"
+
+}
+compileKotlin.kotlinOptions.jvmTarget = "17"

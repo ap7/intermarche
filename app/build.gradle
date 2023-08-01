@@ -72,8 +72,8 @@ android {
     compileSdkVersion compile_sdk_version
 
     compileOptions {
-        sourceCompatibility 1.8
-        targetCompatibility 1.8
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
     buildFeatures {
         compose true
@@ -82,8 +82,8 @@ android {
     composeOptions {
         kotlinCompilerExtensionVersion kotlin_compiler_extension_version
     }
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_1_8.toString()
+    kotlin {
+        jvmToolchain 17
     }
 
     defaultConfig {

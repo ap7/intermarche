@@ -1,8 +1,13 @@
 apply plugin: 'java-library'
 apply plugin: 'kotlin'
 
-sourceCompatibility = "11.0.10"
-targetCompatibility = "11.0.10"
+java {
+    sourceCompatibility = "17"
+    targetCompatibility = "17"
+}
+
+compileKotlin.kotlinOptions.jvmTarget = "17"
+
 
 dependencies {
     implementation "com.google.code.gson:gson:$gson_version"

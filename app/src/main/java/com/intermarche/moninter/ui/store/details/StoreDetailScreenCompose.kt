@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalLayoutApi::class)
+
 package com.intermarche.moninter.ui.store.details
 
 import androidx.compose.foundation.background
@@ -49,6 +51,7 @@ import com.intermarche.moninter.ui.designsystem.atoms.SegmentedButtonConfig
 import com.intermarche.moninter.ui.designsystem.atoms.SegmentedButtons
 import com.intermarche.moninter.ui.designsystem.atoms.TagLightenError
 import com.intermarche.moninter.ui.designsystem.atoms.TagLightenPositive
+import com.intermarche.moninter.ui.designsystem.atoms.TagLightenWarning
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.foundations.SubtitleB
@@ -355,26 +358,36 @@ fun StoreOpeningStateEntryCardCompose(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
-                .padding(16.dp)
+                .padding(12.dp)
                 .fillMaxWidth()
         ) {
-            Column {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    TextTitle1(labelRes = R.string.store_detail_timeslot_title)
-                }
-                Spacer(modifier = Modifier.height(8.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    when (state.state) {
-                        StoreOpenTillMessageUi.StoreState.ClOSED -> TagLightenError(
-                            text = stringResource(id = R.string.store_locator_list_item_store_closed)
-                        )
-
-                        StoreOpenTillMessageUi.StoreState.OPEN -> TagLightenPositive(
-                            text = stringResource(id = R.string.store_locator_list_item_store_opened)
+            FlowRow(
+                modifier = Modifier.weight(1f),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                TextTitle1(
+                    labelRes = R.string.store_detail_timeslot_title,
+                    modifier = Modifier.padding(4.dp)
+                )
+                when (state.state) {
+                    StoreOpenTillMessageUi.StoreState.ClOSED -> {
+                        TagLightenError(
+                            text = state.hourMessage, modifier = Modifier.padding(4.dp)
                         )
                     }
-                    Spacer(modifier = Modifier.width(8.dp))
-                    TextContentMR(labelString = state.hourMessage)
+
+                    StoreOpenTillMessageUi.StoreState.ClOSING_SOON -> {
+                        TagLightenWarning(
+                            text = stringResource(id = R.string.store_locator_list_item_store_closing_soon),
+                            modifier = Modifier.padding(4.dp)
+                        )
+                    }
+
+                    StoreOpenTillMessageUi.StoreState.OPEN -> {
+                        TagLightenPositive(
+                            text = state.hourMessage, modifier = Modifier.padding(4.dp)
+                        )
+                    }
                 }
             }
             Icon(
@@ -414,40 +427,44 @@ fun GasStationOpeningStateEntryCardCompose(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
-                .padding(16.dp)
+                .padding(12.dp)
                 .fillMaxWidth()
         ) {
-            Column {
-                TextTitle1(labelRes = R.string.store_detail_gas_station_timeslot_title)
-                Spacer(modifier = Modifier.height(8.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (isStation24) {
-                        TagLightenPositive(
-                            text = stringResource(id = R.string.store_locator_list_item_store_opened)
-                        )
-                    } else {
-                        when (state.state) {
-                            StoreOpenTillMessageUi.StoreState.ClOSED -> TagLightenError(
-                                text = stringResource(
-                                    id = R.string.store_locator_list_item_store_closed
-                                )
-                            )
-
-                            StoreOpenTillMessageUi.StoreState.OPEN -> TagLightenPositive(
-                                text = stringResource(
-                                    id = R.string.store_locator_list_item_store_opened
-                                )
-                            )
-                        }
-                    }
-                    Spacer(modifier = Modifier.width(8.dp))
-                    TextContentMR(
-                        labelString = if (isStation24) {
-                            stringResource(id = R.string.store_detail_gas_station_24_7)
-                        } else {
-                            state.hourMessage
-                        }
+            FlowRow(
+                modifier = Modifier.weight(1f),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                TextTitle1(
+                    labelRes = R.string.store_detail_gas_station_timeslot_title,
+                    modifier = Modifier
+                        .padding(4.dp)
+                )
+                if (isStation24) {
+                    TagLightenPositive(
+                        text = stringResource(id = R.string.store_locator_list_item_gas_station_type),
+                        modifier = Modifier
+                            .padding(4.dp)
                     )
+                } else {
+                    when (state.state) {
+                        StoreOpenTillMessageUi.StoreState.ClOSED -> TagLightenError(
+                            text = state.hourMessage,
+                            modifier = Modifier
+                                .padding(4.dp)
+                        )
+
+                        StoreOpenTillMessageUi.StoreState.ClOSING_SOON -> TagLightenWarning(
+                            text = stringResource(id = R.string.store_locator_list_item_store_closing_soon),
+                            modifier = Modifier
+                                .padding(4.dp)
+                        )
+
+                        StoreOpenTillMessageUi.StoreState.OPEN -> TagLightenPositive(
+                            text = state.hourMessage,
+                            modifier = Modifier
+                                .padding(4.dp)
+                        )
+                    }
                 }
             }
             Icon(
@@ -629,7 +646,7 @@ private fun StoreHeaderInfoPreview() {
                 eCommerceStore,
                 StoreOpenTillMessageUi(
                     StoreOpenTillMessageUi.StoreState.OPEN,
-                    "jusqu’à 20H00"
+                    "Ouvert jusqu’à 20H00"
                 )
             ),
             {}

@@ -60,6 +60,7 @@ fun Store.fixtureStoreState(storeState: StoreState = StoreState.OPEN): Store {
     val now = LocalDateTime.now()
     val open = when (storeState) {
         StoreState.OPEN -> now
+        StoreState.CLOSING_SOON -> now
         StoreState.CLOSED_WILL_OPEN_SAME_DAY -> now.plusHours(2)
         StoreState.CLOSED_WILL_OPEN_NEXT_DAYS -> now.plusDays(1)
         StoreState.UNDEFINED -> now.minusDays(2)

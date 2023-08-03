@@ -2815,10 +2815,11 @@
     <string name="store_locator_list_item_distance">%s km</string>
     <string name="store_locator_list_item_store_opened">Aberta</string>
     <string name="store_locator_list_item_store_closed">Fechada</string>
-    <string name="store_locator_list_item_store_state_till">até %s</string>
-    <string name="store_locator_list_item_store_state_will_open">Abre às %s</string>
-    <string name="store_locator_list_item_store_state_will_open_next_date">Abre %s a %s</string>
-    <string name="store_locator_list_item_store_state_label_private">Loja com acesso restrito</string>
+  <string name="store_locator_list_item_store_opened_until">Aberta até %s</string>
+    <string name="store_locator_list_item_store_state_will_open">T_Fermé. Ouvre à %s</string>
+    <string name="store_locator_list_item_store_state_will_open_next_date">T_Fermé. Ouvre %s à %s</string>
+  <string name="store_locator_list_item_store_closing_soon">T_Ferme bientôt</string>
+  <string name="store_locator_list_item_store_state_label_private">Loja com acesso restrito</string>
     <string name="store_locator_list_item_access_mode_drive">Drive</string>
     <string name="store_locator_list_item_access_mode_drive24">Drive\n24h por dia</string>
     <string name="store_locator_list_item_access_mode_pickup">Ponto de\nRecolha</string>

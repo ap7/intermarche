@@ -43,6 +43,7 @@ import org.threeten.bp.format.TextStyle
 import org.threeten.bp.temporal.ChronoUnit.DAYS
 import org.threeten.bp.temporal.WeekFields
 
+private const val TIME_VALUE_BEFORE_WARNING = 30L
 val Store.postCodeCity
     get() = postCodeCity(address.postCode, address.townLabel)
 
@@ -266,6 +267,10 @@ fun Store.computeOpenTillMessage(context: Context, now: Long, withFont: Boolean 
             if (withFont) R.string.store_locator_cell_open_till_msg_with_font else R.string.store_locator_cell_open_till_msg,
             TimeFormatter.format(timeSlotCloseDate(state.second))
         )
+        StoreState.CLOSING_SOON -> context.getString(
+            if (withFont) R.string.store_locator_cell_open_till_msg_with_font else R.string.store_locator_cell_open_till_msg,
+            TimeFormatter.format(timeSlotCloseDate(state.second))
+        )
         StoreState.CLOSED_WILL_OPEN_SAME_DAY -> context.getString(
             if (withFont) R.string.store_locator_cell_closed_will_open_same_day_msg_with_font else R.string.store_locator_cell_closed_will_open_same_day_msg,
             TimeFormatter.format(timeSlotOpenDate(state.second))
@@ -286,9 +291,13 @@ fun Store.computeOpenTillMessage(context: Context): StoreOpenTillMessageUi? {
         StoreState.OPEN -> StoreOpenTillMessageUi(
             StoreOpenTillMessageUi.StoreState.OPEN,
             context.getString(
-                R.string.store_locator_list_item_store_state_till,
+                R.string.store_locator_list_item_store_opened_until,
                 TimeFormatter.format(timeSlotCloseDate(state.second))
             )
+        )
+        StoreState.CLOSING_SOON -> StoreOpenTillMessageUi(
+            StoreOpenTillMessageUi.StoreState.ClOSING_SOON,
+            ""
         )
         StoreState.CLOSED_WILL_OPEN_SAME_DAY -> StoreOpenTillMessageUi(
             StoreOpenTillMessageUi.StoreState.ClOSED,
@@ -319,6 +328,7 @@ data class StoreOpenTillMessageUi(
     @Immutable
     enum class StoreState(val state: Int, @ColorRes val colorRes: Color) {
         ClOSED(R.string.store_locator_list_item_store_closed, ItmColors.warningColor),
+        ClOSING_SOON(R.string.store_locator_list_item_store_closing_soon, ItmColors.warningColor),
         OPEN(R.string.store_locator_list_item_store_opened, ItmColors.positiveColor)
     }
 }
@@ -326,7 +336,12 @@ data class StoreOpenTillMessageUi(
 fun Store.computeState(now: Long): Triple<StoreState, TimeSlot, String> {
     val currentTime = LocalDateTime.ofInstant(Instant.ofEpochMilli(now), ZONE_ID_PARIS)
     openTimeSlot(currentTime)?.let {
-        return Triple(StoreState.OPEN, it, "")
+        return Triple(
+            if (currentTime.plusMinutes(TIME_VALUE_BEFORE_WARNING).toLocalTime()
+                .isAfter(it.to)
+            ) StoreState.CLOSING_SOON else StoreState.OPEN,
+            it, ""
+        )
     } ?: nextOpenTimeSlot(currentTime).let { pair ->
         val slotWording = pair.second
         pair.first?.let {
@@ -342,7 +357,7 @@ fun Store.computeState(now: Long): Triple<StoreState, TimeSlot, String> {
 }
 
 enum class StoreState {
-    OPEN, CLOSED_WILL_OPEN_SAME_DAY, CLOSED_WILL_OPEN_NEXT_DAYS, UNDEFINED
+    OPEN, CLOSED_WILL_OPEN_SAME_DAY, CLOSED_WILL_OPEN_NEXT_DAYS, CLOSING_SOON, UNDEFINED
 }
 
 fun Store.getNextExceptionalDate(): Store.ExceptionalDate? {

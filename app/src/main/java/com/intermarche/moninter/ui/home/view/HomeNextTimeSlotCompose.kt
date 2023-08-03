@@ -211,19 +211,22 @@ private fun storeOpenUntilText(store: Store): AnnotatedString {
     val closureTimeLabel = TimeFormatter.format(timeSlotCloseDate(timeSlot))
     val openingTimeLabel = TimeFormatter.format(timeSlotOpenDate(timeSlot))
     return when (state) {
-        StoreState.OPEN -> htmlStringResource(
+        StoreState.OPEN, StoreState.CLOSING_SOON -> htmlStringResource(
             R.string.store_locator_cell_open_till_msg_with_font,
             closureTimeLabel
         )
+
         StoreState.CLOSED_WILL_OPEN_SAME_DAY -> htmlStringResource(
             R.string.store_locator_cell_closed_will_open_same_day_msg_with_font,
             openingTimeLabel
         )
+
         StoreState.CLOSED_WILL_OPEN_NEXT_DAYS -> htmlStringResource(
             R.string.store_locator_cell_closed_will_open_next_days_msg_with_font,
             wording,
             openingTimeLabel
         )
+
         StoreState.UNDEFINED ->
             AnnotatedString(stringResource(R.string.home_next_timeslot_error_message))
     }

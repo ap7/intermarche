@@ -21,7 +21,6 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import timber.log.Timber
 
 class ProspectusListViewModel(
     private val useCase: ProspectusProviderUseCase,
@@ -38,7 +37,6 @@ class ProspectusListViewModel(
                 .map { it.toUiProspectusSummary() }
         ).toState()
     }.catch {
-        Timber.e("Prospectus $it")
         emit(it.toState())
     }.flowOn(backgroundDispatcher)
         .stateIn(viewModelScope, SharingStarted.Eagerly, State.Loading(null))

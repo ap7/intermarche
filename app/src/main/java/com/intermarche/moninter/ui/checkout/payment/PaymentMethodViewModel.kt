@@ -1,21 +1,33 @@
 package com.intermarche.moninter.ui.checkout.payment
 
 import android.view.View
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.ComposeView
+import androidx.databinding.BindingAdapter
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableInt
 import androidx.databinding.library.baseAdapters.BR
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.checkout.PaymentMethodUseCase
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Method.CARD
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Method.CHECK
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard.AMEX
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard.CB
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard.MASTERCARD
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard.VISA
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.DELIVERY
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.PICKUP
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.TERMINAL
+import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 
 class PaymentMethodViewModel(
     private val parentViewModel: PaymentViewModel,
@@ -39,6 +51,21 @@ class PaymentMethodViewModel(
             DELIVERY -> R.string.payment_type_delivery
         }
     }
+
+    private val _paymentMeansIllustrations: MutableStateFlow<List<Int>> = MutableStateFlow(
+        paymentMethodUseCase.paymentCards.map {
+            when (it) {
+                AMEX -> R.drawable.ic_amex
+                CB -> R.drawable.ic_cb
+                VISA -> R.drawable.ic_visa
+                MASTERCARD -> R.drawable.ic_mastercard
+                else -> R.drawable.ic_cb
+            }
+        }.apply {
+            if (paymentMethodUseCase.paymentTypes.contains(TERMINAL)) plus(R.drawable.ic_tpe)
+        }
+    )
+    val paymentMeansIllustrations: StateFlow<List<Int>> = _paymentMeansIllustrations
 
     var selectedPaymentType: DeliveryMethod.PaymentOption.Type? = null
         set(value) {
@@ -109,5 +136,24 @@ class PaymentMethodViewModel(
 
     private fun updateIsValid() {
         isValid.value = selectedPaymentType != null
+    }
+}
+
+@BindingAdapter("bindPaymentMeans", requireAll = false)
+fun bindPaymentMeans(
+    view: View?,
+    viewModel: PaymentMethodViewModel?
+) {
+    if (view is ComposeView && viewModel != null) {
+        view.setContent {
+            MonInterTheme {
+                val paymentMeansIcons = viewModel.paymentMeansIllustrations
+                    .collectAsStateWithLifecycle()
+                PaymentMeansIllustration(
+                    modifier = Modifier.fillMaxWidth(),
+                    icons = paymentMeansIcons.value
+                )
+            }
+        }
     }
 }

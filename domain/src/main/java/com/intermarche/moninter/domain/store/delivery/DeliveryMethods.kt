@@ -91,7 +91,8 @@ data class DeliveryMethod(
     data class PaymentOption(
         val type: Type,
         val methods: List<Method>,
-        val isExceptional: Boolean = false
+        val isExceptional: Boolean = false,
+        val acceptedPaymentCards: List<PaymentCard>? = null
     ) : Parcelable {
         @Keep
         enum class Type { TERMINAL, ONLINE, PICKUP, DELIVERY }
@@ -100,7 +101,7 @@ data class DeliveryMethod(
         enum class Method { CARD, CHECK }
 
         @Keep
-        enum class PaymentCard { CB, VISA, MASTERCARD, AMEX }
+        enum class PaymentCard { CB, VISA, MASTERCARD, AMEX, ELECTRON }
     }
 
     @Keep

@@ -68,7 +68,11 @@ class UiOrderDetailsRecapTest {
     fun should_format_online_payment_label() {
         // given
         val order = orderPlaced.copy(paymentOption = PaymentOption(Method.CARD, Type.ONLINE))
-        val expected = if (BuildConfig.FLAVOR == "fr") "Paiement en ligne" else "Pagamento online"
+        val expected = if (BuildConfig.FLAVOR == "fr") {
+            "Paiement par carte bancaire"
+        } else {
+            "Paiement par carte bancaire"
+        }
 
         // then
         Truth.assertThat(order.toPaymentLabel(resources)).isEqualTo(expected)

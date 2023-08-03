@@ -174,7 +174,10 @@ internal fun List<DeliveryMethodJson.PaymentOptionJson>.toPaymentOptions(
         DeliveryMethod.PaymentOption(
             type = typeString.toPaymentType(),
             methods = jsons.map { it.paymentMethod.toPaymentMethod() },
-            isExceptional = exceptional
+            isExceptional = exceptional,
+            acceptedPaymentCards = jsons.firstOrNull {
+                it.paymentMethod.toPaymentMethod() == DeliveryMethod.PaymentOption.Method.CARD
+            }?.paymentCardsList?.map { it.toPaymentCard() }
         )
     }
 }
@@ -270,6 +273,16 @@ internal fun String?.toPaymentMethod(): DeliveryMethod.PaymentOption.Method = wh
     "CB" -> DeliveryMethod.PaymentOption.Method.CARD
     "CHEQUE" -> DeliveryMethod.PaymentOption.Method.CHECK
     else -> DeliveryMethod.PaymentOption.Method.CARD
+}
+
+typealias CreditCardName = String
+internal fun CreditCardName?.toPaymentCard(): DeliveryMethod.PaymentOption.PaymentCard = when (this) {
+    "CB" -> DeliveryMethod.PaymentOption.PaymentCard.CB
+    "VISA" -> DeliveryMethod.PaymentOption.PaymentCard.VISA
+    "EUROCARD_MASTERCARD" -> DeliveryMethod.PaymentOption.PaymentCard.MASTERCARD
+    "AMEX" -> DeliveryMethod.PaymentOption.PaymentCard.AMEX
+    "E_CARD" -> DeliveryMethod.PaymentOption.PaymentCard.ELECTRON
+    else -> DeliveryMethod.PaymentOption.PaymentCard.CB
 }
 
 internal fun ZonedDateTime.toJson(): String = format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)

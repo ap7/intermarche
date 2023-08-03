@@ -1,6 +1,7 @@
 package com.intermarche.moninter.domain.checkout
 
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.PaymentCard
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type
 
 class PaymentMethodUseCase(
@@ -15,6 +16,13 @@ class PaymentMethodUseCase(
             return checkoutInfosRepository.checkoutData.getMethod()?.paymentsList?.map { it.type }
                 ?: checkoutInfosRepository.checkoutData.deliveries.defaultPaymentTypes
                 ?: emptyList()
+        }
+
+    val paymentCards: List<PaymentCard>
+        get() {
+            return checkoutInfosRepository.checkoutData.getMethod()?.paymentsList?.firstOrNull {
+                !it.acceptedPaymentCards.isNullOrEmpty()
+            }?.acceptedPaymentCards ?: emptyList()
         }
 
     val fallbackPaymentOption: DeliveryMethod.PaymentOption?

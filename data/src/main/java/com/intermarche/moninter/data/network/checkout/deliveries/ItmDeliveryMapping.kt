@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.checkout.deliveries
 
 import com.intermarche.moninter.data.network.cart.toDomain
 import com.intermarche.moninter.data.network.cart.toItem
+import com.intermarche.moninter.data.network.store.delivery.toPaymentCard
 import com.intermarche.moninter.data.network.store.delivery.toPaymentMethod
 import com.intermarche.moninter.data.network.store.delivery.toPaymentType
 import com.intermarche.moninter.data.network.store.delivery.toServiceStatus
@@ -232,7 +233,10 @@ private fun List<CartDeliveryResponseJson.DeliveryMethodsJson.AvailablePaymentTy
         DeliveryMethod.PaymentOption(
             type = typeString.toPaymentType(),
             methods = jsons.map { it.paymentMethod.toPaymentMethod() },
-            isExceptional = exceptional
+            isExceptional = exceptional,
+            acceptedPaymentCards = jsons.firstOrNull {
+                it.paymentMethod.toPaymentMethod() == DeliveryMethod.PaymentOption.Method.CARD
+            }?.paymentCardsList?.map { it.toPaymentCard() }
         )
     }
 }

@@ -893,7 +893,6 @@
     <string name="payment_cashback_alert_message">O montante que vê aqui é uma reserva. Não inclui o desconto após utilização do saldo do seu cartão de poupança.
   \nContudo, o montante real a debitar será indicado no e-mail de resumo, enviado assim que a preparação da encomenda seja finalizada.</string>
     <string name="payment_footer_action">Finalizar a minha encomenda</string>
-    <string name="payment_method_title">Modalidades de pagamento</string>
     <string name="payment_method_desc">Selecionar uma modalidade de pagamento</string>
     <string name="payment_title">Pagamento</string>
     <string name="payment_tos"><![CDATA[Li as <b><font color="#EF1033">condições gerais de utilização e venda</font></b> e aceito-as sem reservas.*]]></string>
@@ -903,7 +902,6 @@
     <string name="payment_total_cart">Total do carrinho</string>
     <string name="payment_total_payable">Total a pagar</string>
     <string name="payment_type_terminal">Pagamento no terminal</string>
-    <string name="payment_type_online">Pagamento online</string>
     <string name="payment_type_pickup">Pagamento na receção</string>
     <string name="payment_type_delivery">Pagamento na entrega</string>
     <string name="payment_validation_error_ok">@string/ok</string>
@@ -3286,11 +3284,13 @@
 
     <string name="exceptional_open_suffix">*</string>
 
-  <string name="store_locator_shipping_warning_title">T_Vous privilégiez la livraison ?</string>
-  <string name="store_locator_shipping_warning_message">T_Complétez votre adresse dans le champs de saisie.</string>
+    <string name="store_locator_shipping_warning_title">T_Vous privilégiez la livraison ?</string>
+    <string name="store_locator_shipping_warning_message">T_Complétez votre adresse dans le champs de saisie.</string>
     <string name="delivery_shipping_legal_notice_first">T_La livraison est assurée par Intermarché ou par un tiers</string>
     <string name="delivery_shipping_legal_notice_second">T_(livreur professionnel ou transport collaboratif).</string>
     <string name="delivery_shipping_legal_notice_dialog_title">T_C’est quoi le transport collaboratif ?</string>
     <string name="delivery_shipping_legal_notice_dialog_desc">T_C’est une livraison effectuée par un particulier, engagé par l’un de nos partenaires de livraison.</string>
+    <string name="payment_method_title">T_Votre mode de paiement</string>
+    <string name="payment_type_online">T_Paiement par carte bancaire</string>
 </resources>
 

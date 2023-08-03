@@ -27,7 +27,12 @@ class Data {
         private val date2 = LocalDate.parse("2017-11-23", DateTimeFormatter.ISO_LOCAL_DATE)
         val payment = DeliveryMethod.PaymentOption(
             methods = listOf(DeliveryMethod.PaymentOption.Method.CARD),
-            type = DeliveryMethod.PaymentOption.Type.ONLINE
+            type = DeliveryMethod.PaymentOption.Type.ONLINE,
+            acceptedPaymentCards = listOf(
+                DeliveryMethod.PaymentOption.PaymentCard.CB,
+                DeliveryMethod.PaymentOption.PaymentCard.VISA,
+                DeliveryMethod.PaymentOption.PaymentCard.MASTERCARD
+            )
         )
 
         val day1 by lazy {

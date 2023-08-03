@@ -33,16 +33,25 @@
             app:layout_constraintLeft_toLeftOf="@id/guideline_left"
             app:layout_constraintRight_toRightOf="@+id/guideline_right" />
 
+        <androidx.compose.ui.platform.ComposeView
+            android:id="@+id/payment_method_icons"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/value_16dp"
+            bindPaymentMeans="@{viewModel}"
+            app:layout_constraintTop_toBottomOf="@+id/payment_method_warning_online"
+            app:layout_constraintLeft_toLeftOf="@id/guideline_left"
+            app:layout_constraintRight_toRightOf="@+id/guideline_right" />
+
         <com.intermarche.moninter.ui.shared.views.OptionalSpinner
             android:id="@+id/payment_method_spinner"
             style="@style/AppTheme.TextAppearance.EditText"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            app:layout_constraintTop_toBottomOf="@+id/payment_method_warning_online"
+            app:layout_constraintTop_toBottomOf="@+id/payment_method_icons"
             app:layout_constraintLeft_toLeftOf="@id/guideline_left"
             app:layout_constraintRight_toRightOf="@+id/guideline_right"
             android:layout_marginEnd="@dimen/value_8dp"
-            android:layout_marginTop="@dimen/value_8dp"
             android:hint="@string/payment_method_desc"
             app:isRequired="true"
             possibleValuesRes="@{viewModel.paymentOptions}"

@@ -306,7 +306,8 @@ class MappingTest {
                 methods = listOf(
                     DeliveryMethod.PaymentOption.Method.CHECK,
                     DeliveryMethod.PaymentOption.Method.CARD
-                )
+                ),
+                acceptedPaymentCards = null
             )
         )
 

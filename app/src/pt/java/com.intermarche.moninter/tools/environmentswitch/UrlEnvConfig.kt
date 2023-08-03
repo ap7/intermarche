@@ -16,7 +16,8 @@ class UrlEnvConfig private constructor(
     val xanderApiBaseUrl: String,
     val remoteIncidentDataBaseUrl: String,
     val baseAuthorizationDomain: String = "intermarche.pt",
-    val itmConnectWithSocialLoginBaseUrl: String
+    val itmConnectWithSocialLoginBaseUrl: String,
+    val courbeIsoCoordinatesUrl: String = STUB_URL
 ) {
 
     companion object {

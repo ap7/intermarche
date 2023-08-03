@@ -107,7 +107,7 @@ class SmartConsoPrefencesRecapActivity :
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
     }
 
-    @Suppress("ComplexMethod", "LongMethod")
+    @Suppress("CyclomaticComplexMethod", "LongMethod")
     fun onStartAnimationEnded() {
         viewModel.onStartAnimationEnd()
         viewModel.thumbAnimation.observe(

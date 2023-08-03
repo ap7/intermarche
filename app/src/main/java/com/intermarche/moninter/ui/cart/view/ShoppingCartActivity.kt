@@ -145,7 +145,7 @@ class ShoppingCartActivity :
 
     private val snackbarMessages = MutableSharedFlow<SnackBarComposeDataHolder>()
 
-    @Suppress("ComplexMethod", "LongMethod")
+    @Suppress("CyclomaticComplexMethod", "LongMethod")
     private suspend fun handleSingleEvents(singleEvent: ShoppingCartViewModel.SingleEvent) {
         when (singleEvent) {
             is ShoppingCartViewModel.SingleEvent.Toast -> {

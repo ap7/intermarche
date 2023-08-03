@@ -17,6 +17,7 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 
 @OptIn(DelicateCoroutinesApi::class)
+@Suppress("GlobalCoroutineUsage")
 class AndroidEncryptedSharedPreferences(
     context: Context,
     exceptionReporter: ExceptionReporter,

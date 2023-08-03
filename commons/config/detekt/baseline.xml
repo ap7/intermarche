@@ -2,12 +2,22 @@
 <SmellBaseline>
   <ManuallySuppressedIssues></ManuallySuppressedIssues>
   <CurrentIssues>
+    <ID>BracesOnIfStatements:Optional.kt$else</ID>
+    <ID>BracesOnIfStatements:Optional.kt$if</ID>
+    <ID>DataClassContainsFunctions:Optional.kt$Optional$fun get(): T</ID>
     <ID>EmptyDefaultConstructor:PairWithPreviousExtension.kt$StreamPair.Initial$()</ID>
-    <ID>ImportOrdering:com.intermarche.moninter.utils.DateFormatter.kt:3</ID>
-    <ID>ImportOrdering:com.intermarche.moninter.utils.DateTimeExtension.kt:3</ID>
+    <ID>ImportOrdering:DateFormatter.kt$import java.text.SimpleDateFormat import java.util.Calendar import org.threeten.bp.LocalDate import org.threeten.bp.LocalDateTime import org.threeten.bp.Month import org.threeten.bp.ZoneId import org.threeten.bp.ZonedDateTime import org.threeten.bp.format.DateTimeFormatter</ID>
+    <ID>ImportOrdering:DateTimeExtension.kt$import java.text.DecimalFormat import java.text.NumberFormat import java.util.Calendar import java.util.Date import org.threeten.bp.DayOfWeek import org.threeten.bp.Instant import org.threeten.bp.LocalDate import org.threeten.bp.LocalDateTime import org.threeten.bp.LocalTime import org.threeten.bp.ZoneId import org.threeten.bp.ZonedDateTime import org.threeten.bp.format.DateTimeFormatter import org.threeten.bp.format.TextStyle</ID>
+    <ID>Indentation:DateTimeExtension.kt$ </ID>
+    <ID>LateinitUsage:ExceptionReporter.kt$ExceptionReporter.Companion$lateinit var defaultReporter: ExceptionReporter</ID>
+    <ID>LateinitUsage:ItmSchedulers.kt$ItmSchedulers$private lateinit var computation: Scheduler</ID>
+    <ID>LateinitUsage:ItmSchedulers.kt$ItmSchedulers$private lateinit var io: Scheduler</ID>
+    <ID>LateinitUsage:ItmSchedulers.kt$ItmSchedulers$private lateinit var mainThread: Scheduler</ID>
+    <ID>LateinitUsage:ItmSchedulers.kt$ItmSchedulers$private lateinit var trampoline: Scheduler</ID>
     <ID>MagicNumber:DateTimeExtension.kt$1000</ID>
     <ID>MaxLineLength:ExceptionReporter.kt$ExceptionReporter$* An interface to provide error reports in production, to declare grave unexpected errors happening when we cannot have logs for this.</ID>
     <ID>MaxLineLength:RxExtension.kt$*</ID>
+    <ID>MaximumLineLength:DateTimeExtension.kt$fun</ID>
     <ID>SwallowedException:DateTimeExtension.kt$e: Exception</ID>
     <ID>SwallowedException:DateTimeExtension.kt$exception: Exception</ID>
     <ID>SwallowedException:Optional.kt$e: NoSuchElementException</ID>
@@ -16,6 +26,5 @@
     <ID>TooGenericExceptionCaught:DateTimeExtension.kt$exception: Exception</ID>
     <ID>TooGenericExceptionCaught:SafeExtensions.kt$e: Exception</ID>
     <ID>TooManyFunctions:DateTimeExtension.kt$com.intermarche.moninter.utils.DateTimeExtension.kt</ID>
-    <ID>UnusedPrivateMember:DateFormatter.kt$DateFormatter$locale: Locale</ID>
   </CurrentIssues>
 </SmellBaseline>

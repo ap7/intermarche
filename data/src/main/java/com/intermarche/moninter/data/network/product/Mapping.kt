@@ -36,7 +36,7 @@ import com.intermarche.moninter.utils.toZonedDateTime
 import org.threeten.bp.format.DateTimeFormatter
 import timber.log.Timber
 
-@Suppress("LongMethod", "ComplexMethod")
+@Suppress("LongMethod", "CyclomaticComplexMethod")
 internal fun ProductJson.toProduct(
     scoreLevel: List<ScoreLevel> = emptyList(),
     provider: String? = null,

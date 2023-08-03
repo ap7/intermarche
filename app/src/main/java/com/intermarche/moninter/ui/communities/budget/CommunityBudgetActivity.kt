@@ -67,7 +67,7 @@ class CommunityBudgetActivity : CommunityBaseActivity() {
                 openCustomTab(safeUrl)
             }
         }
-        viewModel.setEditModeIfNeeded((intent.getSerializableExtra(KEY_STATUS_SUBSCRIPTION) as CommunityStatus?))
+        viewModel.setEditModeIfNeeded((intent.getSerializableExtra(KEY_STATUS_SUBSCRIPTION) as? CommunityStatus?))
     }
 
     override fun onBackPressed() {

@@ -177,7 +177,7 @@ fun Store.getNextSlot(currentDate: LocalDate, diffDaysArg: Long): Quadruple {
     return Quadruple(nextSlotDate, nextTimeSlotResult, wordingResult, diffDays)
 }
 
-@Suppress("ComplexMethod", "NestedBlockDepth")
+@Suppress("CyclomaticComplexMethod", "NestedBlockDepth")
 private fun Store.nextOpenTimeSlot(currentTime: LocalDateTime): Pair<TimeSlot?, String> {
     // returns opening hour for the current day if it's currently BEFORE opening (same day) -> CASE 1
     // returns "tomorrow" + opening hour for tomorrow if the current hour is AFTER closing -> CASE 2

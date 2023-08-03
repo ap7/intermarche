@@ -3,7 +3,9 @@ package com.intermarche.moninter.ui.order.itm
 import android.net.Uri
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
@@ -24,7 +26,6 @@ import io.reactivex.Observable
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -140,7 +141,7 @@ class OrderDetailViewModel(
     @OptIn(DelicateCoroutinesApi::class)
     override fun onCleared() {
         super.onCleared()
-        GlobalScope.launch(backgroundDispatcher) {
+        ProcessLifecycleOwner.get().lifecycleScope.launch(backgroundDispatcher) {
             lastInvoiceUri?.let {
                 localStorageDelegate.deleteFile(it)
             }

@@ -5,7 +5,7 @@ import org.xml.sax.InputSource
 buildscript {
     ext.kotlin_version = '1.8.10'
     ext.dynatrace_version = "7.2.4.1262"
-    ext.detekt_version = "1.19.0"
+    ext.detekt_version = "1.23.1"
     ext.ktlint_plugin_version = "11.5.0"
     ext.ktlint_version = "0.43.2"
     ext.groovy_version = "2.4.15"
@@ -37,6 +37,7 @@ buildscript {
         classpath "androidx.navigation:navigation-safe-args-gradle-plugin:$androidx_nav_version"
         classpath "com.github.triplet.gradle:play-publisher:$play_publisher_version"
         classpath "org.jacoco:org.jacoco.core:$jacoco_version"
+        classpath "io.gitlab.arturbosch.detekt:detekt-gradle-plugin:$detekt_version"
     }
 
 }
@@ -50,6 +51,10 @@ plugins {
 subprojects {
     apply plugin: 'org.jlleitschuh.gradle.ktlint'
     apply plugin: 'io.gitlab.arturbosch.detekt'
+    dependencies {
+        detektPlugins "io.gitlab.arturbosch.detekt:detekt-formatting:$detekt_version"
+        detektPlugins "io.gitlab.arturbosch.detekt:detekt-rules-libraries:$detekt_version"
+    }
 
     ktlint {
         version = "$ktlint_version"
@@ -59,6 +64,7 @@ subprojects {
     }
 
     detekt {
+        toolVersion = "$detekt_version"
         parallel = true
         buildUponDefaultConfig = true // preconfigure defaults
         allRules = false // activate all available (even unstable) rules.
@@ -93,7 +99,22 @@ subprojects {
             }
         }
     }
+    task detektProjectBaseline(type: io.gitlab.arturbosch.detekt.DetektCreateBaselineTask) {
+        description = "Overrides current baseline."
+        ignoreFailures.set(true)
+        parallel.set(true)
+        buildUponDefaultConfig.set(true)
+        setSource(files(projectDir))
+        config.setFrom(files("$rootDir/config/detekt/detekt.yml"))
+        baseline.set(file("$projectDir/config/detekt/baseline.xml"))
+        include("**/*.kt")
+        include("**/*.kts")
+        exclude("**/resources/**")
+        exclude("**/build/**")
+    }
 }
+
+
 
 
 ext {

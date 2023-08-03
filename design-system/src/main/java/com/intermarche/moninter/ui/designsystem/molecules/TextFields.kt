@@ -37,7 +37,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 
 @OptIn(ExperimentalComposeUiApi::class, ExperimentalMaterial3Api::class)
-@Suppress("ComplexMethod")
+@Suppress("CyclomaticComplexMethod")
 @Composable
 fun ItmOutlinedTextField(
     value: String,

@@ -98,7 +98,7 @@ class AccountAdvantagesViewModel(
         }
     }
 
-    @Suppress("ComplexMethod")
+    @Suppress("CyclomaticComplexMethod")
     private fun updateTiles(benefits: BenefitsAdvantages? = null) {
         viewModelScope.launch(backgroundDispatcher) {
             val listTiles = AdvantageTileTypeUI.values()

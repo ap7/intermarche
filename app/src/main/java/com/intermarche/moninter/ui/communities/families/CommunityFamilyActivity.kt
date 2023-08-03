@@ -66,7 +66,7 @@ class CommunityFamilyActivity : CommunityBaseActivity() {
             }
         }
         viewModel.setEditModeIfNeeded(
-            (intent.getSerializableExtra(KEY_TYPE_SUBSCRIPTION) as CommunityStatusType?)
+            (intent.getSerializableExtra(KEY_TYPE_SUBSCRIPTION) as? CommunityStatusType)
                 ?: CommunityStatusType.REGISTRATION,
             intent.getParcelableArrayListExtra(CommunityBaseActivity.INTENT_KEY_CHILDREN)
                 ?: arrayListOf()
@@ -119,7 +119,7 @@ class CommunityFamilyActivity : CommunityBaseActivity() {
                             .createIntent(
                                 this,
                                 viewModel.getDataForAttachment(),
-                                (intent.getSerializableExtra(KEY_TYPE_SUBSCRIPTION) as CommunityStatusType?)
+                                (intent.getSerializableExtra(KEY_TYPE_SUBSCRIPTION) as? CommunityStatusType)
                                     ?: CommunityStatusType.REGISTRATION
                             )
                     )

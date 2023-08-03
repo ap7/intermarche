@@ -2,6 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues></ManuallySuppressedIssues>
   <CurrentIssues>
-    <ID>UnusedPrivateMember:DebuggerToolImpl.kt$DebuggerToolImpl$private val application: Application</ID>
+    <ID>UnusedPrivateProperty:DebuggerToolImpl.kt$DebuggerToolImpl$private val application: Application</ID>
   </CurrentIssues>
 </SmellBaseline>

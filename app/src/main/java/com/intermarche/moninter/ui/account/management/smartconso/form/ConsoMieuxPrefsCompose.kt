@@ -289,10 +289,10 @@ fun SmartConsoQuestionnaireQuestionBuilder(
                 TextContentLR(question.label)
                 val answer = (
                     answers.asIterable().firstOrNull { it.first == question.questionId }
-                        ?.second as String?
-                    )
+                        ?.second as? String
+                    ).orEmpty()
                 ItmOutlinedTextField(
-                    value = answer ?: "",
+                    value = answer,
                     onValueChange = {
                     },
                     readOnly = true,

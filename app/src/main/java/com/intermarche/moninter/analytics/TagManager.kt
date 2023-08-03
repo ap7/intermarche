@@ -1212,7 +1212,7 @@ class TagManager(
     }
 
     @DelicateCoroutinesApi
-    @Suppress("ComplexMethod")
+    @Suppress("CyclomaticComplexMethod")
     fun tagAddToCart(
         product: Product,
         newQuantity: Int,

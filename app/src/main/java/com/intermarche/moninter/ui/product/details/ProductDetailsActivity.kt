@@ -194,7 +194,7 @@ class ProductDetailsActivity :
         }
             ?: if (product.isMarketPlace) MKP_PRODUCT_DETAILS_SCREEN_NAME else ITM_PRODUCT_DETAILS_SCREEN_NAME
         tagContext.updatePageBrand(product.brand)
-        val openedFrom: OpenedFrom? = intent.getSerializableExtra(OPENED_FROM) as OpenedFrom?
+        val openedFrom: OpenedFrom? = intent.getSerializableExtra(OPENED_FROM) as? OpenedFrom
 
         viewModel = getViewModel {
             productDetailsViewModelFactory.supply(

@@ -47,6 +47,7 @@ fun setImageViewVisibility(imageView: ImageView, isVisible: Boolean) {
     "onErrorRes",
     requireAll = false
 )
+
 fun loadImage(
     imageView: ImageView,
     url: String?,

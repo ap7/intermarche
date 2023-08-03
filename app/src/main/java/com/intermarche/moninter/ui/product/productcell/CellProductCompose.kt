@@ -112,7 +112,7 @@ fun CellProductSlider(
 
 @OptIn(ComposePackagePrivate::class)
 @Composable
-@Suppress("ComplexMethod")
+@Suppress("CyclomaticComplexMethod")
 internal fun CellProduct(
     modifier: Modifier = Modifier
         .fillMaxWidth()

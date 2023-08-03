@@ -27,7 +27,7 @@ enum class ValidationErrorCode {
     DUPLICATED_PAYMENT,
     UNEXPECTED;
 
-    @Suppress("ComplexMethod")
+    @Suppress("CyclomaticComplexMethod")
     fun toSupportCode() = when (this) {
         MISSING_REQUEST_PARAMETER -> "E136"
         BAD_REQUEST -> "E137"

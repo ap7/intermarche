@@ -92,7 +92,7 @@ val Product.discount: Discount?
                 it.offers?.firstOrNull { similarOffer -> similarOffer.offerId == offerId }?.benefits
             }
         } ?: benefits
-        return benefits.firstOrNull { it.isDiscount } as Discount?
+        return benefits.firstOrNull { it.isDiscount } as? Discount
     }
 
 val Product.hasDiscount: Boolean

@@ -29,9 +29,16 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(
         annotations: Array<out Annotation>?,
         retrofit: Retrofit
     ): CallAdapter<*, *>? {
-        val wrappedCallAdapter =
-            original.get(returnType, annotations, retrofit) as CallAdapter<out Any, Any>?
-        return wrappedCallAdapter?.let { RxCallAdapterWrapper(it) }
+        return (
+            original.get(
+                returnType,
+                annotations,
+                retrofit
+            ) as? CallAdapter<out Any, Any>
+            )
+            ?.let {
+                RxCallAdapterWrapper(it)
+            }
     }
 
     class RxCallAdapterWrapper<R>(private val wrapped: CallAdapter<R, Any>) : CallAdapter<R, Any?> {
@@ -43,6 +50,7 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(
                         handleError(t)
                     )
                 }
+
                 is Single<*> -> result.onErrorResumeNext { t: Throwable ->
                     Single.error(
                         handleError(
@@ -50,12 +58,14 @@ class RxJava2ErrorHandlingCallAdapterFactory private constructor(
                         )
                     )
                 }
+
                 is Maybe<*> -> result.onErrorResumeNext { t: Throwable -> Maybe.error(handleError(t)) }
                 is Completable -> result.onErrorResumeNext { t: Throwable ->
                     Completable.error(
                         handleError(t)
                     )
                 }
+
                 else -> throw IllegalStateException("RxJavaCallAdapter should always return an RxJava2 type ")
             }
         }

@@ -2,7 +2,7 @@
 <SmellBaseline>
   <ManuallySuppressedIssues></ManuallySuppressedIssues>
   <CurrentIssues>
-    <ID>MaximumLineLength:com.intermarche.moninter.i_processor.Processor.kt:39</ID>
+    <ID>MaximumLineLength:Processor.kt$Processor$ </ID>
     <ID>PackageNaming:ConfigBuilder.kt$package com.intermarche.moninter.i_processor</ID>
     <ID>PackageNaming:Processor.kt$package com.intermarche.moninter.i_processor</ID>
   </CurrentIssues>

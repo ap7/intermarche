@@ -118,7 +118,7 @@ class FlutterProspectusActivity :
         bindings.model = viewModel
         viewModel.onProspectus.observe(this) { prospectus ->
             val flutterFragment = supportFragmentManager
-                .findFragmentByTag(TAG_FLUTTER_FRAGMENT) as FlutterFragment?
+                .findFragmentByTag(TAG_FLUTTER_FRAGMENT) as? FlutterFragment
             if (flutterFragment == null) {
                 FlutterFragment.withCachedEngine(MonInterApplication.PROSPECTUS_ENGINE)
                     .build<FlutterFragment>().apply {
@@ -222,7 +222,7 @@ class FlutterProspectusActivity :
 
     override fun onSupportNavigateUp() = handleBack().let { true }
 
-    @Suppress("ComplexMethod", "LongMethod")
+    @Suppress("CyclomaticComplexMethod", "LongMethod")
     private fun configureFlutterEngine() {
         getFlutterEngine()?.let { flutterEngine ->
             analyticsChannel =

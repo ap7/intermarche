@@ -2,6 +2,8 @@ package com.intermarche.moninter.ui.store.delivery
 
 import android.view.View
 import android.widget.TextView
+import androidx.lifecycle.ProcessLifecycleOwner
+import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.currency
@@ -14,7 +16,6 @@ import com.intermarche.moninter.utils.countryLocale
 import com.intermarche.moninter.utils.go
 import com.intermarche.moninter.utils.show
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 
 class TimeSlotItemView(
@@ -60,7 +61,7 @@ class TimeSlotItemView(
         }
         onTimeSlotSelected?.let {
             view.context?.let {
-                GlobalScope.launch(Dispatchers.IO) {
+                ProcessLifecycleOwner.get().lifecycleScope.launch(Dispatchers.IO) {
                     tagManager.tagEvent(
                         appellant = it.getString(R.string.interaction_checkout_choose_time_slot),
                         DateFormatter.formatSlotTag(item.slot.start)

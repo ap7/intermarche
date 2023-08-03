@@ -154,7 +154,7 @@ class UriToIntentMapper(
         }
     }
 
-    @Suppress("LongMethod", "ComplexMethod")
+    @Suppress("LongMethod", "CyclomaticComplexMethod")
     private suspend fun observeDestinationIntent(uri: Uri): Result<Intent> {
         return withContext(backgroundDispatcher) {
             uri.encodedPath?.let {
@@ -470,7 +470,7 @@ class UriToIntentMapper(
         return Result.success(FavouriteActivity.createIntent(activity))
     }
 
-    @Suppress("ThrowsCount", "ComplexMethod")
+    @Suppress("ThrowsCount", "CyclomaticComplexMethod")
     private suspend fun manageNavigationToRayon(uri: Uri): Result<Intent> {
         return withContext(backgroundDispatcher) {
             runSuspendCatching {

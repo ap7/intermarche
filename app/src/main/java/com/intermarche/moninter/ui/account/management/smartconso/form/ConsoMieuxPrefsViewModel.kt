@@ -127,7 +127,7 @@ class ConsoMieuxPrefsViewModel(
                 val answersToSend = _formUiState.value.answers.groupBy {
                     it.first
                 }.map {
-                    val value = it.value.firstOrNull { it.second is String }?.second as String?
+                    val value = it.value.firstOrNull { it.second is String }?.second as? String
                     val answers = it.value.filter { it.second is Int }.map { it.second as Int }
                     SmartConsoPreferencesAnsweredValue(it.key, value, answers)
                 }

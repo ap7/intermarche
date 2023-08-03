@@ -34,7 +34,7 @@ class AccountSavContactFormThemeViewModel(
     }
 }
 
-@Suppress("ComplexMethod")
+@Suppress("CyclomaticComplexMethod")
 fun ContactFormTheme.pictoRes(): Int = when (this.pictogramName) {
     User -> R.drawable.ic_contact_form_user
     BasktClick -> R.drawable.ic_contact_form_achat_ligne

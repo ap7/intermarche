@@ -41,7 +41,7 @@ enum class OrderErrorCode {
     EXCEPTIONAL_PAYMENT_RECOMMENDED,
     UNEXPECTED;
 
-    @Suppress("ComplexMethod")
+    @Suppress("CyclomaticComplexMethod")
     fun toSupportCode() = when (this) {
         MISSING_REQUEST_PARAMETER -> "E100"
         BAD_REQUEST -> "E101"

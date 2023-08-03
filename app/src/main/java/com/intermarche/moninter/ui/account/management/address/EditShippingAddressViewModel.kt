@@ -363,7 +363,7 @@ class EditShippingAddressViewModel(
         _state.update { it.copy(hasLocationRetrieveError = true) }
     }
 
-    @Suppress("ComplexMethod")
+    @Suppress("CyclomaticComplexMethod")
     private fun validateForm(newState: EditShippingAddressUiState): Boolean {
         newState.apply {
             _state.update {

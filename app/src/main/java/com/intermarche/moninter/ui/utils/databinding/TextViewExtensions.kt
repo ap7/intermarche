@@ -60,6 +60,7 @@ fun setBold(view: TextView, bold: Boolean) {
 }
 
 @BindingAdapter(value = ["textRes", "textArgs", "isPlural", "textString"], requireAll = false)
+@Suppress("SpreadOperator")
 fun setTextResource(
     view: TextView,
     stringRes: Int?,

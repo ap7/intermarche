@@ -2,20 +2,6 @@
 <SmellBaseline>
   <ManuallySuppressedIssues></ManuallySuppressedIssues>
   <CurrentIssues>
-    <ID>TopLevelPropertyNaming:FeatureFlippingLocal.kt$const val FEATURE_FLIPPING_KEY = "FEATURE_FLIPPING"</ID>
-    <ID>TopLevelPropertyNaming:RemoteConfigDefaultValues.kt$const val BANNER_REMOTE_KEY = "banners"</ID>
-    <ID>TopLevelPropertyNaming:RemoteConfigDefaultValues.kt$const val DYNAMIC_UI_KEY = "DynamicUI"</ID>
-    <ID>TopLevelPropertyNaming:RemoteConfigDefaultValues.kt$const val FAQ_REMOTE_KEY = "faq"</ID>
-    <ID>TopLevelPropertyNaming:RemoteConfigDefaultValues.kt$const val FEATURE_FLIPPING_REMOTE_KEY = "FeatureFlipping"</ID>
-    <ID>TopLevelPropertyNaming:RemoteConfigDefaultValues.kt$const val INCIDENTS_KEY = "incidents"</ID>
-    <ID>TopLevelPropertyNaming:RemoteConfigDefaultValues.kt$const val INNIT_LABELS_REMOTE_KEY = "InnitLabels"</ID>
-    <ID>TopLevelPropertyNaming:RemoteConfigDefaultValues.kt$const val INNIT_SCORE_LEVELS_REMOTE_KEY = "scoreInnitLevels"</ID>
-    <ID>TopLevelPropertyNaming:RemoteConfigDefaultValues.kt$const val MOBILE_LANDING_REMOTE_KEY = "mobileLanding"</ID>
-    <ID>TopLevelPropertyNaming:RemoteConfigDefaultValues.kt$const val PILOT_PDV_REMOTE_KEY = "pdvs_pilot"</ID>
-    <ID>TopLevelPropertyNaming:RemoteConfigDefaultValues.kt$const val QUESTIONNAIRE_REMOTE_KEY = "questionnaireSES"</ID>
-    <ID>TopLevelPropertyNaming:RemoteConfigDefaultValues.kt$const val REMOTE_ACTIONS = "remote_actions"</ID>
-    <ID>TopLevelPropertyNaming:RemoteConfigDefaultValues.kt$const val REMOTE_ONBOARDING_TEMPLATES_KEY = "onBoarding"</ID>
-    <ID>TopLevelPropertyNaming:RemoteConfigDefaultValues.kt$const val REMOTE_ORDER_STATUS_KEY = "orderStatus"</ID>
-    <ID>TopLevelPropertyNaming:RemoteConfigDefaultValues.kt$const val REMOTE_PARAMS = "parameters"</ID>
+    <ID>LateinitUsage:FeatureFlippingLocal.kt$FeatureFlippingLocal$private lateinit var sharedPreferences: SharedPreferences</ID>
   </CurrentIssues>
 </SmellBaseline>

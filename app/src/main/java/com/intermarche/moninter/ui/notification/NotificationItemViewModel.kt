@@ -89,4 +89,19 @@ class NotificationItemViewModel(
     override fun equals(other: Any?): Boolean {
         return (other is NotificationItemViewModel) && other.notificationId == notificationId && other.unread == unread
     }
+
+    override fun hashCode(): Int {
+        var result = notificationId.hashCode()
+        result = 31 * result + (title?.hashCode() ?: 0)
+        result = 31 * result + (body?.hashCode() ?: 0)
+        result = 31 * result + (source?.hashCode() ?: 0)
+        result = 31 * result + notificationDate.hashCode()
+        result = 31 * result + unread.hashCode()
+        result = 31 * result + layout
+        result = 31 * result + shouldShowIndicator.hashCode()
+        result = 31 * result + variable
+        result = 31 * result + didShowIndicator.hashCode()
+        result = 31 * result + showIndicator.hashCode()
+        return result
+    }
 }

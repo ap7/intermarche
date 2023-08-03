@@ -52,6 +52,7 @@ fun OrderPlacedV2Created.Item.toProduct(): ProductDisplayForRecyclerViewMkp {
         totalPriceLabel = amount
     )
 }
+
 @Suppress("LongMethod")
 fun OrderPlacedV2Created.Item.toCartProduct(seller: Seller): Product {
     return Product(
@@ -126,21 +127,22 @@ fun OrderPlacedV2Created.Item.toCartProduct(seller: Seller): Product {
 val OrderPlacedV2Created.Item.decorateLabel: CharSequence
     get() = decorateLabel(label, brandName)
 
-fun OrderPlacedV2Created.toOriginalStringRes(): Int = when (this.status) {
-    PENDING, PENDING_DEBIT, PENDING_DEBIT_PAYMENT, CREATION_IN_PROGRESS -> R.string.status_command_pending
-    VALIDATED -> R.string.status_command_validated
-    PREPARATION_IN_PROGRESS -> R.string.status_command_preparation_in_progress
-    PREPARED -> R.string.status_command_prepared
-    DELIVERY_IN_PROGRESS -> R.string.status_command_delivery_in_progess
-    DELIVERED -> R.string.status_command_delivered
-    CANCELED -> R.string.status_command_canceled
-    CLOSED -> R.string.status_command_close
-    REFUNDED -> R.string.status_command_refunded
-    INCIDENT_OPEN -> R.string.order_status_incident_open
-    ABORTED, REFUSED -> R.string.order_status_refused
-    UNKNOWN -> R.string.empty
-    CONTACT_STORE -> R.string.order_mkp_status_contact_store
-}
+fun OrderPlacedV2Created.toOriginalStringRes(): Int =
+    when (this.status) {
+        PENDING, PENDING_DEBIT, PENDING_DEBIT_PAYMENT, CREATION_IN_PROGRESS -> R.string.status_command_pending
+        VALIDATED -> R.string.status_command_validated
+        PREPARATION_IN_PROGRESS -> R.string.status_command_preparation_in_progress
+        PREPARED -> R.string.status_command_prepared
+        DELIVERY_IN_PROGRESS -> R.string.status_command_delivery_in_progess
+        DELIVERED -> R.string.status_command_delivered
+        CANCELED -> R.string.status_command_canceled
+        CLOSED -> R.string.status_command_close
+        REFUNDED -> R.string.status_command_refunded
+        INCIDENT_OPEN -> R.string.order_status_incident_open
+        ABORTED, REFUSED -> R.string.order_status_refused
+        UNKNOWN -> R.string.empty
+        CONTACT_STORE -> R.string.order_mkp_status_contact_store
+    }
 
 fun OrderPlacedV2Created.whichIconForStatus(): Int = when (this.status) {
     PENDING, VALIDATED, PENDING_DEBIT_PAYMENT, PENDING_DEBIT -> R.drawable.ic_commande_enregistree
@@ -173,6 +175,7 @@ fun OrderPlacedV2Created.getTitleForWhereToDeliver(): Int {
         ShippingTypeEnum.RETPDV -> R.string.mkp_detail_where_delivery_pdv
         ShippingTypeEnum.EXP, ShippingTypeEnum.PDOM, ShippingTypeEnum.ETG, ShippingTypeEnum.STD ->
             R.string.mkp_detail_where_delivery_customer
+
         null -> 0
     }
 }

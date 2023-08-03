@@ -285,7 +285,7 @@ private fun LADFreeDeliveryRow(modifier: Modifier = Modifier, ladTimeSlot: NextT
     }
 }
 
-@Suppress("ComplexMethod")
+@Suppress("CyclomaticComplexMethod")
 @Composable
 private fun FreeDelivery(timeSlot: NextTimeSlot, modifier: Modifier = Modifier) {
     timeSlot.run {

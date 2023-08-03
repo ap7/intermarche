@@ -7,6 +7,8 @@ import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.ProcessLifecycleOwner
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewModelScope
 import androidx.recyclerview.widget.DividerItemDecoration
 import com.intermarche.moninter.BR
@@ -72,7 +74,6 @@ import java.util.Locale
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.collectLatest
@@ -777,7 +778,7 @@ class FavouriteProductsViewModel(
     }
 
     fun addAllProductsToCart(products: List<Product>) {
-        GlobalScope.launch(backgroundDispatcher) {
+        ProcessLifecycleOwner.get().lifecycleScope.launch(backgroundDispatcher) {
             quantityUpdateUseCase.addAllToCart(products.map { it to 1 })
             products.forEach {
                 val itemQuantity = quantityUpdateUseCase.getShoppingCartItemQuantity(it) ?: 0

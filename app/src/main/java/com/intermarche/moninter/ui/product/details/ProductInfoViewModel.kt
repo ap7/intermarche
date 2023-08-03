@@ -57,7 +57,7 @@ class ProductInfoViewModel(
     }
 }
 
-@Suppress("ComplexMethod", "LongMethod")
+@Suppress("CyclomaticComplexMethod", "LongMethod")
 internal fun Map.Entry<String, String>.formatOriginItem(context: Context): String? {
     return when (this.key) {
         "paysNaissance" -> context.getString(

@@ -2,8 +2,10 @@ package com.intermarche.moninter.ui.account.ordersList.v2.tickets.details
 
 import android.net.Uri
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
@@ -26,7 +28,6 @@ import kotlin.math.absoluteValue
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.update
@@ -206,7 +207,7 @@ class TicketsDetailViewModel(
     @OptIn(DelicateCoroutinesApi::class)
     override fun onCleared() {
         super.onCleared()
-        GlobalScope.launch(backgroundDispatcher) {
+        ProcessLifecycleOwner.get().lifecycleScope.launch(backgroundDispatcher) {
             lastInvoiceUri?.let {
                 localStorageDelegate.deleteFile(it)
             }

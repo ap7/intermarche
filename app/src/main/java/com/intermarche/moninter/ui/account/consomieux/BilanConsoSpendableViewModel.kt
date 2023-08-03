@@ -168,7 +168,8 @@ class BilanConsoSpendableViewModel(
         livedataRedirection.value = SavingsRedirection.FID
     }
 
-    fun getReadableDateFromTimestamp(timestamp: Long): String {
+    @Suppress("ImplicitDefaultLocale")
+    private fun getReadableDateFromTimestamp(timestamp: Long): String {
         val cal = Calendar.getInstance(countryLocale)
         cal.timeInMillis = timestamp * 1000
         val month = String.format("%02d", cal.get(Calendar.MONTH) + 1)

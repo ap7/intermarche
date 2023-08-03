@@ -114,7 +114,7 @@ class CommunityBabyActivity : CommunityBaseActivity() {
                     )
                     val type = (
                         intent.getSerializableExtra(KEY_TYPE_SUBSCRIPTION)
-                            as CommunityStatusType?
+                            as? CommunityStatusType
                         )
                         ?: CommunityStatusType.REGISTRATION
                     viewModel.validBaby(type)

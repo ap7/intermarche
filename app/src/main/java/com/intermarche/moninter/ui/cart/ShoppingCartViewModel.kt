@@ -763,7 +763,7 @@ class ShoppingCartViewModel(
         }
     }
 
-    @Suppress("ComplexMethod", "LongMethod")
+    @Suppress("CyclomaticComplexMethod", "LongMethod")
     private suspend fun handleDeliveriesErrors(throwable: Throwable) {
         when (throwable) {
             is UserNotConnectedException ->

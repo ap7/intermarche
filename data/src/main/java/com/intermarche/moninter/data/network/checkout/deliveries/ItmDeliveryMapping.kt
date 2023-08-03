@@ -80,7 +80,7 @@ fun CartDeliveryResponseJson.CartResponseJson.toItmDelivery(
     }.getOrNull()
 }
 
-@Suppress("ComplexMethod")
+@Suppress("CyclomaticComplexMethod")
 internal fun CartDeliveryResponseJson.DeliveryMethodsJson.CommonDeliveryMethodV2Json
 .toDeliveryMethod(
     accessMode: Store.AccessMode,

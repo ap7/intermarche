@@ -146,7 +146,7 @@ fun setBasicItemDecoration(recycler: RecyclerView, verticalSapceDp: Int?, horizo
         recycler.addItemDecoration(object : ItemDecoration() {
             val marginVertical = recycler.context.convertDpToPixel(verticalSapceDp ?: 0)
             val marginHorizontal = recycler.context.convertDpToPixel(horizontalSpaceDp ?: 0)
-            val isHorizontal = (recycler.layoutManager as LinearLayoutManager?)
+            val isHorizontal = (recycler.layoutManager as? LinearLayoutManager)
                 ?.orientation == HORIZONTAL
 
             override fun getItemOffsets(

@@ -440,7 +440,7 @@ open class ProductDetailsViewModel(
     /* ****************************************
      * Exposed events (user interactions)
      * ****************************************/
-    @Suppress("LongMethod", "ComplexMethod")
+    @Suppress("LongMethod", "CyclomaticComplexMethod")
     fun initViewModel() {
         generateProductUiState()
         bindBenefits(product.benefitList)
@@ -1201,7 +1201,7 @@ open class ProductDetailsViewModel(
      * We check here with the viewmodel attributes to make sure the Tab will have content to show
      * @see ProductDetailsActivity.NavigationTabs for creating new entries
      */
-    @Suppress("ComplexMethod")
+    @Suppress("CyclomaticComplexMethod")
     private fun getTabDisplayCondition(
         tab: ProductDetailsActivity.NavigationTabs
     ): ProductDetailsActivity.NavigationTabs {

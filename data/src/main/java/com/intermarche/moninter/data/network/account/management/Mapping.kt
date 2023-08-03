@@ -178,7 +178,7 @@ internal fun AccountRequest.prepareNewAddressJson() =
         postalCode = postCode
     ) else null
 
-@Suppress("LongMethod", "ComplexMethod")
+@Suppress("LongMethod", "CyclomaticComplexMethod")
 internal fun AccountRequest.toJson() = AccountJson(
     email = email,
     password = password,
@@ -309,7 +309,7 @@ private val Floor.serverValue: String
         FLOOR_10_PLUS -> "10ème étage"
     }
 
-@Suppress("ComplexMethod")
+@Suppress("CyclomaticComplexMethod")
 private fun String.toFloor(): Floor? = when (this.lowercase()) {
     "rez de chaussée" -> GROUND
     "1er étage" -> FLOOR_1

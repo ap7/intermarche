@@ -742,7 +742,7 @@ class PaymentViewModel(
     }
 }
 
-@Suppress("ComplexMethod")
+@Suppress("CyclomaticComplexMethod")
 private fun OrderErrorCode.toTitle(throwable: Throwable) = when (this) {
     OrderErrorCode.EMPTY_CART -> stringRes(R.string.payment_error_empty_cart_title)
     OrderErrorCode.FULL_SLOT,

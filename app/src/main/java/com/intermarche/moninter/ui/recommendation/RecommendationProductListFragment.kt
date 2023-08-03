@@ -102,7 +102,7 @@ class RecommendationProductListFragment : BaseFragment() {
         return binding.root
     }
 
-    @Suppress("ComplexMethod", "LongMethod")
+    @Suppress("CyclomaticComplexMethod", "LongMethod")
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.model = viewModel

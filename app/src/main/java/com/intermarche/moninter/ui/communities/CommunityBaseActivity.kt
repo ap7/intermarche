@@ -61,7 +61,7 @@ abstract class CommunityBaseActivity :
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        status = (intent.getSerializableExtra(KEY_STATUS_SUBSCRIPTION) as CommunityStatus?)
+        status = (intent.getSerializableExtra(KEY_STATUS_SUBSCRIPTION) as? CommunityStatus)
             ?: CommunityStatus.INCONNU
         invalidateOptionsMenu()
         getBaseCommunityViewModel().communityCancelation.observe(this) {

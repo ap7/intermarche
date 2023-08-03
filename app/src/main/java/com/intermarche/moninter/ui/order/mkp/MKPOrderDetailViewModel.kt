@@ -10,8 +10,10 @@ import androidx.databinding.ObservableField
 import androidx.databinding.ObservableInt
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewModelScope
 import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -43,7 +45,6 @@ import java.util.Currency
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.threeten.bp.ZonedDateTime
@@ -206,7 +207,7 @@ class MKPOrderDetailViewModel(
     @OptIn(DelicateCoroutinesApi::class)
     override fun onCleared() {
         super.onCleared()
-        GlobalScope.launch(backgroundDispatcher) {
+        ProcessLifecycleOwner.get().lifecycleScope.launch(backgroundDispatcher) {
             lastInvoiceUri?.let {
                 localStorageDelegate.deleteFile(it)
             }
@@ -227,7 +228,7 @@ class MKPOrderDetailViewModel(
             _onEvent.value = TypeEventMKPOrderDetail.NavigateToSellerInfo(
                 Seller(
                     id = it.seller.id,
-                    name = it.seller.name,
+                    name = it.seller.name
                 )
             )
         }

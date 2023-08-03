@@ -151,7 +151,7 @@ class LocalShoppingCartRepository(
         })
     }
 
-    @Suppress("LongMethod", "ComplexMethod")
+    @Suppress("LongMethod", "CyclomaticComplexMethod")
     private fun reloadDataCompletable(
         isPersistedCart: Boolean = (isUserConnectedInit || isAnonymousCartEnabled),
         synchronizedItems: SynchronizedItems? = null

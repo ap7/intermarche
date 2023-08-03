@@ -756,7 +756,7 @@ interface UpdateUserPropertiesListener {
     fun onUpdateUserProperties()
 }
 
-@Suppress("ComplexMethod", "UnusedPrivateMember", "LongMethod")
+@Suppress("CyclomaticComplexMethod", "UnusedPrivateMember", "LongMethod")
 fun Product.toBundle(
     quantity: Int,
     index: Int? = null,

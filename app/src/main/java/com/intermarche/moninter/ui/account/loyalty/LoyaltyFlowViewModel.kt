@@ -140,7 +140,7 @@ class LoyaltyFlowViewModel(
         }
     }
 
-    @SuppressWarnings("LongMethod", "ComplexMethod")
+    @SuppressWarnings("LongMethod", "CyclomaticComplexMethod")
     private fun buildAccountRequest(): AccountRequest {
         val userAccount = userProfile.getAccount()
         return AccountRequestBuilder.createAccountRequest {

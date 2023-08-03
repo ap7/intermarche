@@ -92,7 +92,7 @@ class ProductFamilyFragment :
         TagManager.RetailMediaFromCalled.RAYON
 
     private val activityViewModel: ProductFamiliesViewModel? by lazy {
-        (activity as ProductFamiliesActivity?)?.viewModel
+        (activity as? ProductFamiliesActivity)?.viewModel
     }
     private var diptyqueViewModel: DiptyqueViewModel? = null
 

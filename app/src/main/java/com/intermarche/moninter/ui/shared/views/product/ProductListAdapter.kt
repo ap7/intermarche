@@ -256,7 +256,7 @@ class ProductListAdapter(
         return displayedModels.size
     }
 
-    @Suppress("LongMethod", "ComplexMethod")
+    @Suppress("LongMethod", "CyclomaticComplexMethod")
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
         val inflater = LayoutInflater.from(context)
         return when (viewType) {
@@ -372,7 +372,7 @@ class ProductListAdapter(
         }
     }
 
-    @Suppress("ComplexMethod")
+    @Suppress("CyclomaticComplexMethod")
     override fun getItemViewType(position: Int): Int {
         return when (getItem(position)) {
             is CellProductModel -> ViewType.PRODUCT.ordinal
@@ -396,7 +396,7 @@ class ProductListAdapter(
         return displayedModels[position]
     }
 
-    @SuppressWarnings("ComplexMethod", "LongMethod")
+    @SuppressWarnings("CyclomaticComplexMethod", "LongMethod")
     fun updateData(
         models: List<CellProductModel>,
         containsAlcohol: Boolean = false,

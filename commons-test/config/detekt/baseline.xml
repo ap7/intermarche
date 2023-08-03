@@ -2,9 +2,12 @@
 <SmellBaseline>
   <ManuallySuppressedIssues></ManuallySuppressedIssues>
   <CurrentIssues>
+    <ID>BracesOnIfStatements:MockitoExtension.kt$else</ID>
+    <ID>BracesOnIfStatements:MockitoExtension.kt$if</ID>
     <ID>EmptyDefaultConstructor:CurrentThreadExecutor.kt$CurrentThreadExecutor$()</ID>
-    <ID>ImportOrdering:com.intermarche.moninter.utils.MockitoExtension.kt:3</ID>
+    <ID>ImportOrdering:MockitoExtension.kt$import com.google.gson.internal.ConstructorConstructor import com.google.gson.reflect.TypeToken import java.lang.reflect.Proxy.newProxyInstance import org.mockito.ArgumentCaptor import org.mockito.BDDMockito import org.mockito.InOrder import org.mockito.Mockito import org.mockito.invocation.InvocationOnMock import org.mockito.stubbing.Answer</ID>
     <ID>MaxLineLength:RxTestExtensions.kt$*</ID>
     <ID>TooManyFunctions:MockitoExtension.kt$com.intermarche.moninter.utils.MockitoExtension.kt</ID>
+    <ID>Wrapping:MockitoExtension.kt$;</ID>
   </CurrentIssues>
 </SmellBaseline>

@@ -53,17 +53,7 @@ class PaymentMethodViewModel(
     }
 
     private val _paymentMeansIllustrations: MutableStateFlow<List<Int>> = MutableStateFlow(
-        paymentMethodUseCase.paymentCards.map {
-            when (it) {
-                AMEX -> R.drawable.ic_amex
-                CB -> R.drawable.ic_cb
-                VISA -> R.drawable.ic_visa
-                MASTERCARD -> R.drawable.ic_mastercard
-                else -> R.drawable.ic_cb
-            }
-        }.apply {
-            if (paymentMethodUseCase.paymentTypes.contains(TERMINAL)) plus(R.drawable.ic_tpe)
-        }
+        getPaymentMeansIllustrationList()
     )
     val paymentMeansIllustrations: StateFlow<List<Int>> = _paymentMeansIllustrations
 
@@ -136,6 +126,26 @@ class PaymentMethodViewModel(
 
     private fun updateIsValid() {
         isValid.value = selectedPaymentType != null
+    }
+
+    private fun getPaymentMeansIllustrationList(): List<Int> {
+        return paymentMethodUseCase.paymentCards.map {
+            when (it) {
+                AMEX -> R.drawable.ic_amex
+                CB -> R.drawable.ic_cb
+                VISA -> R.drawable.ic_visa
+                MASTERCARD -> R.drawable.ic_mastercard
+                else -> R.drawable.ic_cb
+            }
+        }.toMutableList().also {
+            if (
+                paymentMethodUseCase.paymentTypes.contains(TERMINAL) ||
+                paymentMethodUseCase.paymentTypes.contains(PICKUP) ||
+                paymentMethodUseCase.paymentTypes.contains(DELIVERY)
+            ) {
+                it += R.drawable.ic_tpe
+            }
+        }
     }
 }
 

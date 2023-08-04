@@ -10,6 +10,7 @@ import com.intermarche.moninter.core.getLabel
 import com.intermarche.moninter.core.getLabelFrom
 import com.intermarche.moninter.core.hasExceptionalDates
 import com.intermarche.moninter.core.nextExceptionalDates
+import com.intermarche.moninter.core.toOpenings
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.ExceptionalDate
 import com.intermarche.moninter.domain.store.Store.OpeningDay
@@ -32,7 +33,7 @@ class StoreOpeningViewModel(
         context: Context,
         withFont: Boolean = false,
         now: Long = System.currentTimeMillis()
-    ) = store.computeOpenTillMessage(context, now, withFont)
+    ) = store.toOpenings(now).computeOpenTillMessage(context, withFont)
 
     fun getCurrentOpeningsWithFont(context: Context): Spanned? {
         var label = getCurrentOpenings(context, true)

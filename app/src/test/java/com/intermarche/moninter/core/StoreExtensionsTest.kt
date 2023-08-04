@@ -340,19 +340,19 @@ class StoreExtensionsTest {
         )
 
         // Tuesday, January 28, 2020 1:00:00 AM GMT+01:00
-        Truth.assertThat(store.computeState(1580169600000))
+        Truth.assertThat(store.toOpenings(1580169600000).computeState())
             .isEqualTo(Triple(StoreState.CLOSED_WILL_OPEN_SAME_DAY, TimeSlot(_8_00, _12_45), ""))
 
         // Tuesday, January 28, 2020 7:00:00 AM GMT+01:00
-        Truth.assertThat(store.computeState(1580191200000))
+        Truth.assertThat(store.toOpenings(1580191200000).computeState())
             .isEqualTo(Triple(StoreState.CLOSED_WILL_OPEN_SAME_DAY, TimeSlot(_8_00, _12_45), ""))
 
         // Tuesday, January 28, 2020 1:00:00 PM GMT+01:00
-        Truth.assertThat(store.computeState(1580212800000))
+        Truth.assertThat(store.toOpenings(1580212800000).computeState())
             .isEqualTo(Triple(StoreState.CLOSED_WILL_OPEN_SAME_DAY, TimeSlot(_14_00, _20_00), ""))
 
         // Tuesday, January 28, 2020 9:00:00 PM GMT+01:00
-        Truth.assertThat(store.computeState(1580241600000))
+        Truth.assertThat(store.toOpenings(1580241600000).computeState())
             .isIn(
                 listOf(
                     Triple(

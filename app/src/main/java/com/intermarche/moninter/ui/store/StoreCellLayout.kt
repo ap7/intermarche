@@ -11,6 +11,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.core.computeOpenTillMessage
 import com.intermarche.moninter.core.toImageRes
 import com.intermarche.moninter.core.toLabel
+import com.intermarche.moninter.core.toOpenings
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
@@ -69,13 +70,14 @@ class StoreCellLayout(context: Context, attrs: AttributeSet? = null) :
             storeNameTextView.wording = storeName
         }
 
-        storeDetail.wording = model.store.computeOpenTillMessage(context, currentTimeMillis()).let {
-            if (it == null) {
-                model.storeDetail
-            } else {
-                context.getString(R.string.store_locator_cell_detail, model.storeDetail, it)
+        storeDetail.wording = model.store.toOpenings(currentTimeMillis())
+            .computeOpenTillMessage(context).let {
+                if (it == null) {
+                    model.storeDetail
+                } else {
+                    context.getString(R.string.store_locator_cell_detail, model.storeDetail, it)
+                }
             }
-        }
         storeAdress.wording = model.store.formatPdvAddress()
 
         setOnClickListener {

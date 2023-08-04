@@ -161,11 +161,10 @@ fun StoreInfoCompose(
                     action = { onAction(it) },
                     Modifier.align(CenterHorizontally)
                 )
-                if (storeDetailUiState.hasGasStation == true) {
+                if (storeDetailUiState.gasStationDetailsUi.hasGasStation) {
                     Spacer(modifier = Modifier.height(24.dp))
                     GasStationOpeningStateEntryCardCompose(
-                        state = it,
-                        isStation24 = storeDetailUiState.isGasStation24 ?: false,
+                        state = storeDetailUiState.gasStationDetailsUi,
                         onAction = { onAction(it) },
                         modifier = Modifier.align(CenterHorizontally)
                     )
@@ -403,7 +402,7 @@ fun StoreOpeningStateEntryCardCompose(
 @Suppress("UnusedPrivateMember")
 @Composable
 fun GasStationOpeningStateEntryCardCompose(
-    state: StoreOpenTillMessageUi,
+    state: GasStationDetailsUi,
     isStation24: Boolean = false,
     onAction: (StoreDetailActions) -> Unit,
     modifier: Modifier = Modifier
@@ -436,35 +435,22 @@ fun GasStationOpeningStateEntryCardCompose(
             ) {
                 TextTitle1(
                     labelRes = R.string.store_detail_gas_station_timeslot_title,
-                    modifier = Modifier
-                        .padding(4.dp)
+                    modifier = Modifier.padding(4.dp)
                 )
-                if (isStation24) {
-                    TagLightenPositive(
-                        text = stringResource(id = R.string.store_locator_list_item_gas_station_type),
-                        modifier = Modifier
-                            .padding(4.dp)
+                if (!state.isOpen) {
+                    TagLightenError(
+                        text = state.openingMessage?.hourMessage ?: "",
+                        modifier = Modifier.padding(4.dp)
                     )
                 } else {
-                    when (state.state) {
-                        StoreOpenTillMessageUi.StoreState.ClOSED -> TagLightenError(
-                            text = state.hourMessage,
-                            modifier = Modifier
-                                .padding(4.dp)
-                        )
-
-                        StoreOpenTillMessageUi.StoreState.ClOSING_SOON -> TagLightenWarning(
-                            text = stringResource(id = R.string.store_locator_list_item_store_closing_soon),
-                            modifier = Modifier
-                                .padding(4.dp)
-                        )
-
-                        StoreOpenTillMessageUi.StoreState.OPEN -> TagLightenPositive(
-                            text = state.hourMessage,
-                            modifier = Modifier
-                                .padding(4.dp)
-                        )
-                    }
+                    TagLightenPositive(
+                        text = if (state.is24) {
+                            stringResource(id = R.string.store_locator_list_item_gas_station_type)
+                        } else {
+                            state.openingMessage?.hourMessage ?: ""
+                        },
+                        modifier = Modifier.padding(4.dp)
+                    )
                 }
             }
             Icon(

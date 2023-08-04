@@ -8,25 +8,38 @@ import com.intermarche.moninter.core.getExceptionalClosings
 import com.intermarche.moninter.core.getExceptionalOpenings
 import com.intermarche.moninter.core.getLabel
 import com.intermarche.moninter.core.getLabelFrom
+import com.intermarche.moninter.core.isCurrentTimeInSlotsTime
+import com.intermarche.moninter.core.isExceptionalClosingNow
+import com.intermarche.moninter.core.isExceptionalOpeningNow
+import com.intermarche.moninter.core.toOpenings
+import com.intermarche.moninter.core.topOpenings
+import com.intermarche.moninter.domain.gasstation.GasStationDetails
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.containsGasStationServices
 import com.intermarche.moninter.domain.store.hasGasStation24
+import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.getLabel
 import com.intermarche.moninter.utils.now
 import com.intermarche.moninter.utils.uiFormat
+import org.threeten.bp.LocalDateTime
 
 interface StoreDetailUiMapper {
-    fun map(store: Store): StoreDetailUiState
+    fun map(store: Store, gasStation: GasStationDetails?, now: Now): StoreDetailUiState
 }
 
 class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMapper {
-    override fun map(store: Store) = StoreDetailUiState(
+    override fun map(store: Store, gasStation: GasStationDetails?, now: Now) = StoreDetailUiState(
         store = store,
-        isGasStation24 = store.hasGasStation24(),
-        storeOpenTillMessageUi = store.computeOpenTillMessage(context),
-        hasGasStation = FeatureFlippingConfig.isGasStationStoreEnabled() &&
-            store.containsGasStationServices(),
+        gasStationDetailsUi = GasStationDetailsUi(
+            FeatureFlippingConfig.isGasStationStoreEnabled() &&
+                store.containsGasStationServices(),
+            store.hasGasStation24(),
+            gasStation?.isGasStationOpen(store, now.localDateTime()) ?: false,
+            gasStation?.topOpenings(now.localDateTime())?.computeOpenTillMessage(context)
+        ),
+        storeOpenTillMessageUi = store.toOpenings(now.localDateTime())
+            .computeOpenTillMessage(context),
         storeOpeningDatesSheetUi = StoreOpeningDatesSheetUi(
             openingDaysUi = store.openingDays.map {
                 OpeningDayUi(
@@ -60,6 +73,27 @@ class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMappe
             } ?: emptyList()
         )
     )
+
+    private fun GasStationDetails.isGasStationOpen(
+        store: Store,
+        currentTime: LocalDateTime
+    ): Boolean {
+        val is24 = store.gasStation?.isGasStation24 ?: false
+        return when {
+            exceptionalDates.isExceptionalClosingNow(currentTime) -> {
+                false
+            }
+            is24 || exceptionalDates.isExceptionalOpeningNow(currentTime) -> {
+                true
+            }
+            else -> {
+                openingDays.firstOrNull { it.dayOfWeek == currentTime.dayOfWeek }
+                    ?.let { openingDay ->
+                        openingDay.slots.isCurrentTimeInSlotsTime(currentTime)
+                    } ?: false
+            }
+        }
+    }
 
     private fun getTimeSlotUiLabel(
         context: Context,

@@ -2268,6 +2268,7 @@ class AppModule(private val application: Application) {
         shoppingCart: ShoppingCart,
         usualProductsRepository: ProductSearchRepository,
         localPreferences: LocalPreferences,
+        gasStationUseCase: GasStationUseCase,
         now: Now,
         prospectusProviderUseCase: ProspectusProviderUseCase,
         tagManager: TagManager
@@ -2280,6 +2281,7 @@ class AppModule(private val application: Application) {
         shoppingCart,
         usualProductsRepository,
         localPreferences,
+        gasStationUseCase,
         now,
         prospectusProviderUseCase,
         tagManager

@@ -10,6 +10,7 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.LocalPreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart
+import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
@@ -55,6 +56,7 @@ class StoreDetailViewModel(
     private val shoppingCart: ShoppingCart,
     private val usualProductsRepository: ProductSearchRepository,
     private val localPreferences: LocalPreferences,
+    private val gasStationUseCase: GasStationUseCase,
     private val now: Now,
     private val prospectusProviderUseCase: ProspectusProviderUseCase,
     private val tagManager: TagManager,
@@ -107,7 +109,9 @@ class StoreDetailViewModel(
             val isLocalStore = localStoreRepository.getLocalStore()?.let {
                 it.id == storeId
             } ?: false
-            val state = mapper.map(store)
+            val gasStationDetails =
+                store.gasStation?.let { gasStationUseCase.getStationDetail(store).getOrNull() }
+            val state = mapper.map(store, gasStationDetails, now)
             val prospectuses = prospectusProviderUseCase.getProspectusSummaryList().getOrNull()
             _state.update {
                 state.copy(
@@ -211,6 +215,7 @@ class StoreDetailViewModelFactory(
     private val shoppingCart: ShoppingCart,
     private val usualProductsRepository: ProductSearchRepository,
     private val localPreferences: LocalPreferences,
+    private val gasStationUseCase: GasStationUseCase,
     private val now: Now,
     private val prospectusProviderUseCase: ProspectusProviderUseCase,
     private val tagManager: TagManager
@@ -231,6 +236,7 @@ class StoreDetailViewModelFactory(
             shoppingCart,
             usualProductsRepository,
             localPreferences,
+            gasStationUseCase,
             now,
             prospectusProviderUseCase,
             tagManager

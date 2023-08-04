@@ -36,6 +36,7 @@ import com.intermarche.moninter.core.getNextExceptionalDate
 import com.intermarche.moninter.core.timeSlotCloseDate
 import com.intermarche.moninter.core.timeSlotOpenDate
 import com.intermarche.moninter.core.toImageRes
+import com.intermarche.moninter.core.toOpenings
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
@@ -207,7 +208,7 @@ private fun HomeStoreNameCompose(store: Store) {
 
 @Composable
 private fun storeOpenUntilText(store: Store): AnnotatedString {
-    val (state, timeSlot, wording) = store.computeState(System.currentTimeMillis())
+    val (state, timeSlot, wording) = store.toOpenings(System.currentTimeMillis()).computeState()
     val closureTimeLabel = TimeFormatter.format(timeSlotCloseDate(timeSlot))
     val openingTimeLabel = TimeFormatter.format(timeSlotOpenDate(timeSlot))
     return when (state) {

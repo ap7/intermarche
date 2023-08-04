@@ -14,10 +14,9 @@ import javax.annotation.concurrent.Immutable
 data class StoreDetailUiState(
     val store: Store? = null,
     val storeOpenTillMessageUi: StoreOpenTillMessageUi? = null,
-    val isGasStation24: Boolean? = false,
     val isLoading: Boolean = false,
     val canChangeStore: Boolean? = null,
-    val hasGasStation: Boolean? = false,
+    val gasStationDetailsUi: GasStationDetailsUi = GasStationDetailsUi(),
     val storeOpeningDatesSheetUi: StoreOpeningDatesSheetUi? = null,
     val errorRes: Int? = null,
     val prospectusesUi: StoreProspectusUi = StoreProspectusUi()
@@ -38,6 +37,14 @@ data class StoreOpeningDatesSheetUi(
     val openingDaysUi: List<OpeningDayUi>,
     val exceptionalOpenings: List<String>,
     val exceptionalClosures: List<String>
+)
+
+@Keep
+data class GasStationDetailsUi(
+    val hasGasStation: Boolean = false,
+    val is24: Boolean = false,
+    val isOpen: Boolean = false,
+    val openingMessage: StoreOpenTillMessageUi? = null
 )
 
 @Keep

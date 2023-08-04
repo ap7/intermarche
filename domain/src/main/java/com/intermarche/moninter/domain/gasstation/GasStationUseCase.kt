@@ -35,6 +35,15 @@ class GasStationUseCase(
         }
     }
 
+    suspend fun getStationDetail(store: Store? = null): Result<GasStationDetails> {
+        val storeValue = store ?: getCurrentStore()
+        return if (storeValue == null || !isPresent(storeValue)) {
+            Result.failure(NoDataAvailableException())
+        } else {
+            gasStationRepository.getGasStationDetail(storeValue.id)
+        }
+    }
+
     suspend fun getSortedPrices(): Result<GasPricesForStation> {
         return getPrices(null).map {
             val order = getPersonalizedOrder()

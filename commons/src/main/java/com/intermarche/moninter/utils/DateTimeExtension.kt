@@ -23,9 +23,12 @@ fun LocalDate.toDate(zoneId: ZoneId = ZONE_ID_PARIS): Date = this.atStartOfDay(z
 fun ZonedDateTime.toDate(): Date = Date(this.toEpochMilli())
 
 val ZONE_ID_PARIS: ZoneId = ZoneId.of("Europe/Paris")
+val ZONE_ID_LISBON: ZoneId = ZoneId.of("Europe/Lisbon")
 val ZONE_ID_UTC: ZoneId = ZoneId.of("UTC")
 val defaultZone: ZoneId
     get() = ZoneId.systemDefault()
+
+val localZone = if (BuildConfig.FLAVOR == "fr") ZONE_ID_PARIS else ZONE_ID_LISBON
 
 fun now(): ZonedDateTime = ZonedDateTime.now(ZONE_ID_PARIS)
 fun ZonedDateTime.toEpochMilli(): Long = toInstant().toEpochMilli()

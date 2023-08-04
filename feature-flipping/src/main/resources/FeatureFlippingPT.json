@@ -430,9 +430,9 @@
       "isEnabled": true
     },
     {
-      "id": "tech_new_store_detail_ui",
+      "id": "new_store_detail_ui",
       "name": "Nouvelle fiche magasin",
-      "isEnabled": false
+      "isEnabled": true
     },
     {
       "id": "home_bloc_fid_retry",

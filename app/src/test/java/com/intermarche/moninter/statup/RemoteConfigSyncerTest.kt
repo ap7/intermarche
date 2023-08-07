@@ -12,6 +12,7 @@ import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.given
 import io.reactivex.Observable
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Rule
@@ -35,9 +36,12 @@ class RemoteConfigSyncerTest {
     @Mock
     lateinit var wordingRepository: WordingRepository
 
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private val testDispatcher = UnconfinedTestDispatcher()
+
     @ExperimentalCoroutinesApi
     @get:Rule
-    var coroutinesTestRule = CoroutinesTestRule()
+    var coroutinesTestRule = CoroutinesTestRule(testDispatcher)
 
     @Before
     fun setup() {
@@ -46,7 +50,7 @@ class RemoteConfigSyncerTest {
 
     @OptIn(ExperimentalCoroutinesApi::class)
     @Test
-    fun `doSync calls the expected functions`() = runTest {
+    fun `doSync calls the expected functions`() = runTest(testDispatcher) {
         val remoteConfigSyncer = RemoteConfigSyncer(
             featureFlippingRepository,
             getRemoteOrderStatusConfigUseCase
@@ -61,7 +65,7 @@ class RemoteConfigSyncerTest {
         )
 
         // Call the function under test
-        remoteConfigSyncer.doSync()
+        remoteConfigSyncer.doSync(backgroundDispatcher = testDispatcher)
 
         // Verify that the expected functions were called
         verify(wordingRepository).syncWording()

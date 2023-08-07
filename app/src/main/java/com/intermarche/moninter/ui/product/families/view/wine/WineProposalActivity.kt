@@ -11,6 +11,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.wine.WinePartnerProvider
 import com.intermarche.moninter.ui.wine.WineShelfItem
@@ -87,7 +88,15 @@ class WineProposalActivity :
     }
 
     private fun handleBackPressed(): Boolean {
-        wineProvider.navigateBack()
-        return true
+        return if (FeatureFlippingConfig.isMatchaWineEnabled()) {
+            wineProvider.navigateBack()
+            true
+        } else {
+            // in the case of a user is already in the match widget
+            // and the ff turn off , we let the user to kill of the widget cause
+            // in wineProvider the navigate back is conditioned with the ff
+            finish()
+            false
+        }
     }
 }

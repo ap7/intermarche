@@ -12,6 +12,8 @@ import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.featureflipping.FeatureFlippingRepository
 import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.tools.wording.WordingService
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.awaitSingle
@@ -58,6 +60,7 @@ class RemoteConfigSyncerStartWorker(
                             is java.net.UnknownHostException,
                             is javax.net.ssl.SSLHandshakeException -> {
                             }
+
                             else -> exceptionReporter.reportException(error)
                         }
                     }
@@ -72,11 +75,11 @@ class RemoteConfigSyncer(
     private val featureFlippingRepository: FeatureFlippingRepository,
     private val getRemoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
 ) {
-    suspend fun doSync() {
+    suspend fun doSync(backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO) {
         getRemoteOrderStatusConfigUseCase.execute()
         WordingService.syncWording()
         val appFeature = featureFlippingRepository.fetchAppFeatures()
             .onErrorReturn { FeatureFlippingConfig.defaultValues }.awaitSingle()
-        FeatureFlippingLocal.initAppFeaturesList(appFeature)
+        FeatureFlippingLocal.initAppFeaturesList(appFeature, backgroundDispatcher)
     }
 }

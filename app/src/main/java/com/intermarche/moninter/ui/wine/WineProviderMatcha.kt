@@ -3,10 +3,11 @@ package com.intermarche.moninter.ui.wine
 import android.content.Context
 import androidx.annotation.Keep
 import androidx.compose.ui.platform.ComposeView
-import androidx.lifecycle.DefaultLifecycleObserver
-import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.coroutineScope
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.analytics.OrderPurchaseTag
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
@@ -14,8 +15,8 @@ import com.intermarche.moninter.domain.product.isAvailable
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.user.UserStoresManager
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.wine.matcha.configuration.MatchaRemoteConfigRepository
 import com.intermarche.moninter.ui.wine.matcha.data.MatchaShelfItem
@@ -31,13 +32,19 @@ import com.matcha.advisor.Language
 import com.matcha.advisor.MatchaAdvisor
 import com.matcha.advisor.MatchaConfiguration
 import com.matcha.advisor.PurchaseObject
-import io.reactivex.disposables.CompositeDisposable
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.rx2.asFlow
 import kotlinx.coroutines.rx2.await
 import kotlinx.coroutines.withContext
 
@@ -52,18 +59,16 @@ class WineProviderMatcha(
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
     private val uiDispatcher: CoroutineDispatcher = Dispatchers.Main,
     private val scope: CoroutineScope = ProcessLifecycleOwner.get().lifecycle.coroutineScope
-) : WinePartnerProvider,
-    DefaultLifecycleObserver {
+) : WinePartnerProvider {
     companion object {
         @SuppressWarnings("MaxLineLength")
         const val MATCHA_CLIENT_ID =
             "0a6b7e165c9b2e46fe0459c2be5baebe0146f0bba8181aa24fad2b3a22ccc89f24172dc2f0c261554d73ff9ffc0774c7c72ee65923af70a02c2df374a2851f9fde4473"
     }
 
-    private val compositeDisposable = CompositeDisposable()
     private var storeId: String = ""
     private var isInitialized = false
-    private val isWineProviderEnabled by lazy { FeatureFlippingConfig.isMatchaWineEnabled() }
+    private var isWineProviderEnabled: Boolean = false
     private val environment: Environment by lazy {
 //        when (BuildConfig.BUILD_TYPE) {
 //            "rc" -> Environment.PREPROD
@@ -74,31 +79,30 @@ class WineProviderMatcha(
     }
 
     init {
-        ProcessLifecycleOwner.get().lifecycle.addObserver(this)
-    }
-
-    override fun onStart(owner: LifecycleOwner) {
-        super.onStart(owner)
-        if (!isInitialized && isWineProviderEnabled) {
-            compositeDisposable.add(
-                userStoresManager.observeStoreStatusSafe()
-                    .distinctUntilChanged()
-                    .filter {
-                        it.isPresent && it.get().store.eCommerceIsAvailable()
-                    }.map {
-                        it.get().store.id
-                    }.observeOn(ItmSchedulers.io())
-                    .subscribeOn(ItmSchedulers.io())
-                    .subscribe({
-                        storeId = it
-                        setUpSDK(it)
-                        isInitialized = true
-                    }, {
+        ProcessLifecycleOwner.get().lifecycleScope.launch {
+            ProcessLifecycleOwner.get().lifecycle.repeatOnLifecycle(state = Lifecycle.State.STARTED) {
+                FeatureFlippingLocal.observeFeatureFlippingState(FeatureFlippingConfig.getMatchaWineId())
+                    ?.combine(
+                        userStoresManager.observeStoreStatusSafe().filter {
+                            it.isPresent && it.get().store.eCommerceIsAvailable()
+                        }.map {
+                            it.get().store.id
+                        }.asFlow().filterNotNull().distinctUntilChanged()
+                    ) { isWineProviderEnabled: Boolean, storeId: String ->
+                        this@WineProviderMatcha.isWineProviderEnabled = isWineProviderEnabled
+                        isWineProviderEnabled to storeId
+                    }?.flowOn(backgroundDispatcher)?.catch {
                         CrashlyticsExceptionReporter.reportNotFatalException(
                             MatchaSetUpError(cause = it)
                         )
-                    })
-            )
+                    }?.collectLatest { (isWineProviderEnabled, storeId) ->
+                        if (!isInitialized && isWineProviderEnabled) {
+                            this@WineProviderMatcha.storeId = storeId
+                            setUpSDK(storeId)
+                            isInitialized = true
+                        }
+                    }
+            }
         }
     }
 
@@ -262,11 +266,6 @@ class WineProviderMatcha(
                 )
             )
         }
-    }
-
-    override fun onStop(owner: LifecycleOwner) {
-        super.onStop(owner)
-        compositeDisposable.clear()
     }
 }
 

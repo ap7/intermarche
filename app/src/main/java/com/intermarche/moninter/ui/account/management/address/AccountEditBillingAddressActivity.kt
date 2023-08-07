@@ -121,8 +121,6 @@ class AccountEditBillingAddressActivity :
             }, {
                 Timber.e(it.toString())
             })
-
-        tagManager.sendEditBillingAddressView()
     }
 
     override fun onResume() {
@@ -144,7 +142,6 @@ class AccountEditBillingAddressActivity :
      * *********************************************/
     private val listener = object : AccountEditBillingAddressViewModel.Listener {
         override fun onAddressSaved() {
-            tagManager.sendSavedBillingAddress()
             setResult(RESULT_OK)
             finish()
         }

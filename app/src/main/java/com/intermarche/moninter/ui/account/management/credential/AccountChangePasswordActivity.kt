@@ -88,7 +88,6 @@ class AccountChangePasswordActivity :
 
     override fun onResume() {
         super.onResume()
-        tagManager.sendAccountCredentialsViewTag()
     }
 
     // ================================================
@@ -175,7 +174,6 @@ class AccountChangePasswordActivity :
             val isNewPasswordValid = newPasswordParentLayout.validate()
 
             if (isCurrentPasswordValid && isNewPasswordValid) {
-                tagManager.sendSaveNewPassword()
                 modifyPasswordButton.startAnimation()
                 viewModel.updatePassword().onSuccess {
                     tagPasswordChangeStatus(true)

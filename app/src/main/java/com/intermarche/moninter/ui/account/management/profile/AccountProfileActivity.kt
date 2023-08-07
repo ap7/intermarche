@@ -205,7 +205,6 @@ class AccountProfileActivity : BaseActivity(R.layout.account_profile_activity) {
                     }
                 }
             )
-        tagManager.sendSavedUserProfile()
     }
 
     private fun submitForm() {

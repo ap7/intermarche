@@ -51,11 +51,6 @@ import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductHeaderViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_NOT_CONNECTED
 import com.intermarche.moninter.ui.shared.viewmodel.TutorialViewModel
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.combineWithShoppingCart
@@ -115,7 +110,6 @@ class FavouriteProductsViewModel(
         fun onSelectStoreClick()
         fun onStoreStatus(storeStatus: StoreStatus)
         fun onSearch()
-        fun sendScreenStatus(status: ScreenStatus)
         fun onDeleteProductsError()
     }
 
@@ -224,7 +218,9 @@ class FavouriteProductsViewModel(
 
             if (isFavouriteListDetails) {
                 deleteProductsFromShoppingList(productsToDelete)
-            } else removeUsualProductsByID(productsToDelete.map { it.idProduit })
+            } else {
+                removeUsualProductsByID(productsToDelete.map { it.idProduit })
+            }
         }
     }
 
@@ -440,7 +436,9 @@ class FavouriteProductsViewModel(
             resources.getString(
                 if (it.size > 1) {
                     R.string.favourite_shopping_list_details_total_products_number_plural
-                } else R.string.favourite_shopping_list_details_total_products_number,
+                } else {
+                    R.string.favourite_shopping_list_details_total_products_number
+                },
                 allShoppingListProducts.size
             )
         )
@@ -454,15 +452,20 @@ class FavouriteProductsViewModel(
                 when {
                     storeStatus is StorePresent && storeStatus.store.eCommerceIsAvailable() ->
                         Observables.combineLatest(
-                            if (isFavouriteListDetails) fetchListDetailsProducts(
-                                pageIndex = pageIndex
-                            ) else fetchUsualProducts(noCache),
+                            if (isFavouriteListDetails) {
+                                fetchListDetailsProducts(
+                                    pageIndex = pageIndex
+                                )
+                            } else {
+                                fetchUsualProducts(noCache)
+                            },
                             productCategoryRepository.observeUniverses()
                         )
                             .map { (products, universes) ->
                                 this.universes = universes
                                 products to universes
                             }
+
                     storeStatus is StorePresent -> Observable.error(NotECommerceStoreException)
                     else -> Observable.error(StoreStatusException(storeStatus))
                 }
@@ -515,7 +518,6 @@ class FavouriteProductsViewModel(
                 )
             )
             productsViewModel.addAll(computeItemList(pair.first, pair.second))
-            listener?.sendScreenStatus(USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY)
         }
         productsDisposable.clear()
     }
@@ -692,11 +694,13 @@ class FavouriteProductsViewModel(
                 visibilityPullToRefresh.set(false)
                 displayNoECommerceState()
             }
+
             is StoreStatusException -> {
                 displayNoECommerceState()
                 visibilityPullToRefresh.set(false)
                 listener?.onStoreStatus(error.storeStatus)
             }
+
             else -> emptyStateViewModel.set(
                 EmptyStateViewModel(
                     titleRes = error.toCommonErrorStringRes(),
@@ -746,11 +750,10 @@ class FavouriteProductsViewModel(
                     )
                 )
             )
-            listener?.sendScreenStatus(USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY)
         }
     }
 
-    private fun displayNotSignedInState(sendTag: Boolean = true) {
+    private fun displayNotSignedInState() {
         productsViewModel.clear()
         emptyStateViewModel.set(
             EmptyStateViewModel(
@@ -772,9 +775,6 @@ class FavouriteProductsViewModel(
                 )
             )
         )
-        if (sendTag) {
-            listener?.sendScreenStatus(USER_NOT_CONNECTED)
-        }
     }
 
     fun addAllProductsToCart(products: List<Product>) {
@@ -808,7 +808,6 @@ class FavouriteProductsViewModel(
                 )
             )
         )
-        listener?.sendScreenStatus(USER_CONNECTED_WITHOUT_ECOMMERCE)
     }
 
     private fun dismissTutorial() {

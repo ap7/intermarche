@@ -1,3 +1,4 @@
+@file:Suppress("ImportOrdering")
 package com.intermarche.moninter.analytics
 
 import android.annotation.SuppressLint
@@ -44,7 +45,6 @@ import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.tickets.detail.ReceiptType
-import com.intermarche.moninter.domain.cart.CartType
 import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
@@ -65,12 +65,7 @@ import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
 import com.intermarche.moninter.domain.retailmedia.RetailMediaUseCase
-import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.Store.AccessMode
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
-import com.intermarche.moninter.domain.store.prospectus.ProspectusSummary
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -100,7 +95,6 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.awaitFirst
 import kotlinx.coroutines.withContext
-import org.json.JSONObject
 import timber.log.Timber
 
 @OptIn(DelicateCoroutinesApi::class)
@@ -156,10 +150,6 @@ class TagManager(
         }
     }
 
-    fun getBatchDebugger(): TagDebug<out Any> {
-        return batchTagManager.getDebugger()
-    }
-
     fun getAdjustDebugger(): TagDebug<out Any> {
         return adjustTagManager.getDebugger()
     }
@@ -178,9 +168,9 @@ class TagManager(
         }
     }
 
-    val screenQueue: MutableList<Triple<String, String?, String?>> =
+    private val screenQueue: MutableList<Triple<String, String?, String?>> =
         Collections.synchronizedList(mutableListOf())
-    val screenBlocImpressionQueue: MutableList<Pair<String, String?>> =
+    private val screenBlocImpressionQueue: MutableList<Pair<String, String?>> =
         Collections.synchronizedList(mutableListOf())
 
     init {
@@ -239,69 +229,15 @@ class TagManager(
         }
     }
 
-    fun sendAppGoesBackgroundTag() = {}
-
-    fun sendAppGoesForegroundTag() = {}
-
-    fun sendAccountAddressesViewTag() = {}
-    fun sendAccountCredentialsViewTag() = {}
-    fun sendAccountOrdersViewTag() = {}
-
-    fun sendAccountOrdersEmptyViewTag() = {}
-
-    fun sendAccountOrderDetailViewTag() = {}
-
-    fun sendAccountHelpAndContactViewTag() = {}
-
-    fun sendPartAccountCreationPartViewTag() = {}
-
-    fun sendStep1ProAccountCreationViewTag() = {}
-
-    fun sendStep2ProAccountCreationViewTag() = {}
-
-    fun sendCartViewTag() = {}
-
-    fun sendEmptyCartViewTag() = {}
-
-    fun sendStoreDetailViewTag(
-        id: String,
-        name: String,
-        zipCode: String?,
-        pickupModes: List<Store.AccessMode>
-    ) {
-        withBatch { storeDetailView() }
-    }
-
-    fun sendFirstSignUpCredentialsViewTag() {
-    }
-
-    fun sendSignUpCredentialsViewTag() {
-    }
-
-    fun sendExistingSignUpCredentialsViewTag() {
-    }
-
-    fun sendFirstValidSignUpCredentialsViewTag() {
-    }
-
-    fun sendValidSignUpCredentialsViewTag() {
-    }
-
     fun sendSignInSuccess() = withAdjust { signInSuccess() }
 
     fun sendUserActiveStore() = withBatch { currentActiveStore() }
     fun sendUserChoseAStore() = withBatch { userChoseAStore() }
 
     fun logOrderRecap(
-        method: AccessMode,
         timeSlot: TimeSlot,
-        cartTotalQuantity: Int,
         totalPrice: Double,
         orderId: String,
-        cashbackWasUsed: Boolean,
-        benefitCodeWasUsed: Boolean,
-        couponWasUsed: Boolean,
-        paymentMethod: PaymentOption?,
         productIds: List<String>
     ) {
         withBatch {
@@ -371,7 +307,8 @@ class TagManager(
     ) {
         sendRetailMediaUrlTags(retailMediaAd.impressionTrackers)
         sendRetailMediaPrintEcom(
-            retailMediaPlacement = retailMediaAd, from = from
+            retailMediaPlacement = retailMediaAd,
+            from = from
         )
     }
 
@@ -391,10 +328,12 @@ class TagManager(
             sendRetailMediaUrlTags(retailMediaAd.clickTrackers)
         }
         sendRetailMediaClickEcom(
-            retailMediaPlacement = retailMediaAd, from = from
+            retailMediaPlacement = retailMediaAd,
+            from = from
         )
         sendRetailMediaClickInteraction(
-            retailMediaPlacement = retailMediaAd, from = from
+            retailMediaPlacement = retailMediaAd,
+            from = from
         )
     }
 
@@ -445,15 +384,6 @@ class TagManager(
     fun sendQuickViewOpenedFromFavourites(product: Product) =
         withBatch { favouriteQuickViewVisited(product.label) }
 
-    fun sendQuickViewOpenedFromFamily(
-        product: Product,
-        universe: String,
-        shelf: String,
-        family: String
-    ) {
-        withBatch { quickViewVisited(product.label, product.brand) }
-    }
-
     fun sendStickersBalances(stickersBalances: List<StickersBalance>) {
         stickersBalances.forEach {
             withBatch { sendStickersBalance(it) }
@@ -464,12 +394,6 @@ class TagManager(
         stickersBalances?.forEach {
             withBatch { removeStickersBalance(it) }
         }
-    }
-
-    fun sendShoppingCartDisplay(cartType: CartType) {
-    }
-
-    fun sendAddToCartFromProductDetails(product: Product) {
     }
 
     /**
@@ -506,57 +430,10 @@ class TagManager(
         withAdjust { adjustFirstOrderTag() }
     }
 
-    fun sendAddToCartFromUniverses(
-        product: Product,
-        universeName: String,
-        shelfName: String,
-        familyName: String
-    ) {
-        withBatch {
-        }
-    }
-
-    fun sendAddToCartFromSearch(product: Product) {
-    }
-
-    fun sendAddToCartFromShop(product: Product) {
-    }
-
-    fun sendAddToCartFromShoppingList(product: Product) {
-    }
-
-    fun sendShoppingListViewDisplayTag() {
-    }
-
-    fun sendMarkerPlaceTunnelDisplayTag() {
-    }
-
-    fun sendSuccessMarketPlaceRecapDisplayTag() {
-        withAdjust { onMKPRecap() }
-    }
-
-    fun sendUsedQuantityPicker() {
-        withBatch {
-            usedQuantityPicker()
-        }
-    }
-
-    fun sendClickOnValidateCart() = withDynatrace {
-        launchCheckout()
-        launchCheckoutTimeSlot()
-    }
-
     fun sendPlaceOrder() {
         // TODO check why this tag was never used
         withDynatrace {
             finishCheckoutPayment()
-        }
-    }
-
-    fun sendPlaceOrderWithPayment() {
-        withDynatrace {
-            finishCheckoutPayment()
-            launchCheckoutPaymentCB()
         }
     }
 
@@ -579,30 +456,8 @@ class TagManager(
         }
     }
 
-    fun sendSavedBillingAddress() = withBatch { saveBillingAddress() }
-
-    fun sendSavedShippingAddress() = withBatch { saveShippingAddress() }
-
-    fun sendDeleteShippingAddress() = withBatch { deleteShippingAddress() }
-
-    fun sendSavedUserProfile() = withBatch { saveUserProfile() }
-
-    fun sendSaveNewPassword() = withBatch { saveUserPassword() }
-
-    fun sendSaveNewEmail() = withBatch { saveUserEmail() }
-
-    fun sendShowProspectus(prospectusSummary: ProspectusSummary, position: Int) {
-        withBatch { showProspectus(prospectusSummary.name) }
-    }
-
     fun sendSignupSuccessFromAccountCompletion() {
-        withBatch { signupSuccessFromAccountCompletion() }
         withAdjust { signUpSuccess() }
-    }
-
-    fun sendSignupSuccessFromCheckout() = withBatch { signupSuccessFromCheckout() }
-
-    fun sendAddToCartFromFavourites(product: Product) {
     }
 
     fun sendFilterTypesUsage(usedTypes: Set<Filter>) {
@@ -616,65 +471,8 @@ class TagManager(
     fun sendFilterButtonPressed() {
         withBatch { filterProducts() }
     }
-
-    fun sendProductSearch() = withBatch { searchProduct() }
-
-    fun sendMinimumOrderDeliveryMethodMessageView(
-        deliveryMethod: DeliveryMethod?,
-        message: String
-    ) {
-    }
-
-    fun sendShippingAddressSelectionView() {
-    }
-
-    fun sendPaymentView(
-        method: Store.AccessMode,
-        timeSlot: DeliveryMethod.TimeSlot,
-        isFollowingOrder: Boolean?
-    ) {
-    }
-
-    fun sendEditBillingAddressView() {
-    }
-
-    fun sendLoyaltyVouchersZonePressed() {
-    }
-
-    fun sendEnterCheckout(
-        price: Double,
-        itemCount: Int,
-        cartId: String?,
-        cartItems: List<Item>
-    ) {
-    }
-
-    fun sendShowTimeSlotsFromCheckout(deliveryMethod: DeliveryMethod) {
-    }
-
-    fun sendTerminate() {
-    }
-
-    fun sendNoDeliveryAddressOnCheckoutSlots() {
-    }
-
-    fun sendAddressNotServedOnCheckoutSlots() {
-    }
-
     fun sendCumbersomeNotAvailableForDrive24() {
         tagEvent(INTERACTION_PRODUCT_CUMBERSOME)
-    }
-
-    fun sendLoyaltyHomeScreenWhenUserIsPro() {
-    }
-
-    fun sendCheckoutDeliveryAndSlot(
-        method: Store.AccessMode,
-        timeSlot: DeliveryMethod.TimeSlot
-    ) {
-    }
-
-    fun sendItineraryToStore(storeId: String) {
     }
 
     fun sendErrorLaunchCheckout(errorType: TagError, throwable: Throwable) = withDynatrace {
@@ -787,70 +585,6 @@ class TagManager(
             reportErrorDisplayProductsByCategory(tagError)
         }
     }
-
-    fun sendLoadedVouchersShown(hasLoadedVouchers: Boolean) {
-    }
-
-    fun sendAvailableVouchersShown(isFull: Boolean) {
-    }
-
-    fun sendVoucherDetailsShown() {
-    }
-
-    fun sendAddOneVoucher() {
-    }
-
-    fun sendTooManyVouchersAdded() {
-    }
-
-    fun sendHasNotConfirmedPreLoadedVouchers() {
-    }
-
-    fun sendHasNotConfirmedPreloadedVouchersAndQuit() {
-    }
-
-    fun sendDownloadInfo(adjustData: JSONObject) {
-    }
-
-    fun sendDelevrySlot() {
-    }
-
-    fun sendDeleveryOrWithdrawalSlots() {
-    }
-
-    fun sendFavouriteProductsViewWhenUserNotConnected() {
-    }
-
-    fun sendFavouriteProductsViewWhenUserConnectedAndPdvWithoutEcommerce() {
-    }
-
-    fun sendFavouriteProductsViewWhenUserConnectedAndListEmpty() {
-    }
-
-    fun sendFavouriteProductsViewWhenUserConnectedAndListNotEmpty() {
-    }
-
-    fun sendSecondViewCreateAccountParticular() {
-    }
-
-    fun sendProductDetailsOutOfAllPromotions() {
-    }
-
-    fun sendProductDetailsFromSearch() {
-    }
-
-    fun sendProductDetailsFromProductsListInPromotion() {
-    }
-
-    fun sendProductDetailsFromProductsListOfStore(idPDV: String) {
-    }
-
-    fun sendStoreSelectorWithoutSearch() {
-    }
-
-    fun sendListProductsOfStore(idPDV: String) {
-    }
-
     private fun sendEComTag(
         appellant: String,
         eventLabel: String?,
@@ -897,7 +631,7 @@ class TagManager(
 
     private fun sendScreenBlocTagName(
         technicalLabel: String,
-        overrideTagName: String? = null,
+        overrideTagName: String? = null
     ) {
         if (tagContext.isFetchingDataLayer()) {
             screenBlocImpressionQueue.add(Pair(technicalLabel, overrideTagName))
@@ -919,7 +653,7 @@ class TagManager(
     private fun sendScreenNameTag(
         appellant: String,
         contentSquareScreenName: String?,
-        overrideTagName: String? = null,
+        overrideTagName: String? = null
     ) {
         Timber.e("appellant $appellant")
         if (tagContext.isFetchingDataLayer()) {
@@ -961,7 +695,8 @@ class TagManager(
     }
 
     private fun getPageNameValue(screenTag: ScreenTAG?, appellant: String): String {
-        // We stop using the screen.name value as a page_name since it is now only the business name (column B of the PDM)
+        // We stop using the screen.name value as a page_name since it is now only the
+        // business name (column B of the PDM)
         // We fetch the value.params.page_name value as it is now the only correct source (column AA)
         val pageName = screenTag?.value?.params?.firstOrNull {
             it.key == PAGE_NAME_KEY
@@ -1846,7 +1581,7 @@ class TagManager(
             productNutrition = null,
             isInDetails = false,
             acceptSubstitution = product.isSubstitutable,
-            quantity = product.quantityIncrement,
+            quantity = product.quantityIncrement
         )
         tagEComEvent(
             appellant = tagTechnicalName,
@@ -1868,7 +1603,6 @@ class TagManager(
     }
 
     fun tagEcommerceLuckyCartProductImpression(items: List<Item>) {
-
         tagEcommerceProductListImpression(
             items = items,
             eventAction = EcommerceEventAction.ECOMMERCE_PRODUCT_IMPRESSION_LUCKYCART
@@ -1949,7 +1683,6 @@ class TagManager(
             }
         }
     }
-
     fun tagScreenAccountCompletionFlowLauncherPopup() {
         tagScreenView(SCREEN_ACCOUNT_COMPLETION_POPUP_LAUNCHER)
     }
@@ -2055,7 +1788,9 @@ class TagManager(
 
     fun tagSearchStoreScreen(pdvIsPresent: Boolean) {
         tagScreenView(
-            if (pdvIsPresent) SCREEN_SEARCH_STORE_SCREEN_WITH_LOCAL_PDV else {
+            if (pdvIsPresent) {
+                SCREEN_SEARCH_STORE_SCREEN_WITH_LOCAL_PDV
+            } else {
                 SCREEN_SEARCH_STORE_SCREEN_WITHOUT_LOCAL_PDV
             }
         )
@@ -2084,8 +1819,11 @@ class TagManager(
     fun tagInteractionStoreLocatorSearchType(isGeoLoc: Boolean) {
         tagEvent(
             INTERACTION_STORE_LOCATOR_SEARCH_TYPE,
-            if (isGeoLoc) StoreLocSearchTypes.GEOLOC.value
-            else StoreLocSearchTypes.MANUAL.value
+            if (isGeoLoc) {
+                StoreLocSearchTypes.GEOLOC.value
+            } else {
+                StoreLocSearchTypes.MANUAL.value
+            }
         )
     }
 
@@ -2120,7 +1858,9 @@ class TagManager(
     fun tagInteractionStoreSearchDisplayMode(isList: Boolean) {
         tagEvent(
             INTERACTION_STORE_LOCATOR_DISPLAY_MODE,
-            if (isList) StoreLocDisplayModes.LIST.value else {
+            if (isList) {
+                StoreLocDisplayModes.LIST.value
+            } else {
                 StoreLocDisplayModes.MAP.value
             }
         )
@@ -2140,8 +1880,11 @@ class TagManager(
     fun tagInteractionLoginOrPdvSelection(isLogin: Boolean) {
         tagEvent(
             INTERACTION_WELCOME_PAGE_LOGIN_OR_PDV,
-            if (isLogin) WelcomePagePossibleInteractions.LOGIN.value
-            else WelcomePagePossibleInteractions.CHOOSE_STORE.value
+            if (isLogin) {
+                WelcomePagePossibleInteractions.LOGIN.value
+            } else {
+                WelcomePagePossibleInteractions.CHOOSE_STORE.value
+            }
         )
     }
 
@@ -2247,7 +1990,7 @@ class TagManager(
     fun tagInteractionConsumerPromotionBloc(type: ConsumerPromotionType) {
         tagEvent(
             INTERACTION_PROMOTION_PRODUCT_BLOC,
-            type.value,
+            type.value
         )
     }
 
@@ -2258,7 +2001,7 @@ class TagManager(
     fun tagInteractionLoyaltyBloc(type: ConsumerLoyaltyCardType) {
         tagEvent(
             INTERACTION_LOYALTY_BLOC,
-            type.value,
+            type.value
         )
     }
 

@@ -13,7 +13,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.ui.checkout.CheckoutFlowFragment
-import com.intermarche.moninter.ui.checkout.minAmountLabel
 import com.intermarche.moninter.ui.checkout.shipping.ShippingExtraCostViewModel
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.designsystem.molecules.ItmDialog
@@ -67,10 +66,7 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
     }
 
     override fun onPageSelected() {
-        requiredArguments {
-            val deliveryMethod: DeliveryMethod = getParcelable(DELIVERY_METHOD_ARG)!!
-            tagManager.sendShowTimeSlotsFromCheckout(deliveryMethod)
-        }
+        // Nothing to do
     }
 
     @SuppressWarnings("LongMethod")
@@ -129,15 +125,6 @@ open class DeliverySlotsFragment : CheckoutFlowFragment(), PagerAware {
 
             if (isInEmptyState) {
                 viewManager?.showEmptyView()
-                deliveryMethod.let {
-                    tagManager.sendMinimumOrderDeliveryMethodMessageView(
-                        it,
-                        requireContext().getString(
-                            R.string.delivery_error_min_command_title,
-                            it.minAmountLabel()
-                        )
-                    )
-                }
             }
 
             activityViewModel.selectedTimeSlot.observe(viewLifecycleOwner) { selected: Pair<AccessMode, Int>? ->

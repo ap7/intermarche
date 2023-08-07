@@ -29,9 +29,4 @@ class TagTasks(private val storesManager: UserStoresManager, private val tagMana
                 )
             })
     }
-
-    override fun clear() {
-        super.clear()
-        tagManager.sendTerminate()
-    }
 }

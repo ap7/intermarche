@@ -46,17 +46,21 @@ class AccountOrdersViewModelFactory(
     val itmOrdersUseCase: ItmOrdersUseCase,
     val remoteOrderStatusConfigUseCase: GetRemoteOrderStatusConfigUseCase
 ) {
-    fun supply(isSav: Boolean = false) = if (!isSav) AccountOrdersViewModel(
-        resources,
-        context,
-        itmOrdersUseCase,
-        remoteOrderStatusConfigUseCase
-    ) else SavOrdersViewModel(
-        resources,
-        context,
-        itmOrdersUseCase,
-        remoteOrderStatusConfigUseCase
-    )
+    fun supply(isSav: Boolean = false) = if (!isSav) {
+        AccountOrdersViewModel(
+            resources,
+            context,
+            itmOrdersUseCase,
+            remoteOrderStatusConfigUseCase
+        )
+    } else {
+        SavOrdersViewModel(
+            resources,
+            context,
+            itmOrdersUseCase,
+            remoteOrderStatusConfigUseCase
+        )
+    }
 }
 
 open class AccountOrdersViewModel(
@@ -72,8 +76,6 @@ open class AccountOrdersViewModel(
 
     interface Listener {
         fun onClick(order: OrderPlaced)
-        fun onDisplayEmptyState()
-        fun onDisplayOrders()
     }
 
     // ================================================
@@ -131,13 +133,15 @@ open class AccountOrdersViewModel(
         val orderStatusConfig = remoteOrderStatusConfigUseCase.remoteOrderStatusConfig
         ordersViewModel.clear()
         if (orders.isEmpty()) {
-            listener?.onDisplayEmptyState()
             displayNoOrdersEmptySate()
         } else {
-            listener?.onDisplayOrders()
             val (onGoingOrders, finishedOrders) = orders.partition { it.isActive }
             ordersViewModel.apply {
-                if (onGoingOrders.isNotEmpty()) add(ListHeaderViewModel(R.string.account_orders_ongoing))
+                if (onGoingOrders.isNotEmpty()) {
+                    add(
+                        ListHeaderViewModel(R.string.account_orders_ongoing)
+                    )
+                }
                 addAll(
                     onGoingOrders.map { order ->
                         AccountOrderViewModel(
@@ -148,7 +152,11 @@ open class AccountOrdersViewModel(
                         )
                     }
                 )
-                if (finishedOrders.isNotEmpty()) add(ListHeaderViewModel(R.string.account_orders_history))
+                if (finishedOrders.isNotEmpty()) {
+                    add(
+                        ListHeaderViewModel(R.string.account_orders_history)
+                    )
+                }
                 addAll(
                     finishedOrders.map {
                         AccountOrderViewModel(
@@ -231,7 +239,6 @@ class SavOrdersViewModel(
     override fun onOrdersLoaded(orders: List<OrderPlaced>) {
         ordersViewModel.clear()
         if (orders.isEmpty()) {
-            listener?.onDisplayEmptyState()
             emptyStateViewModel.set(
                 EmptyStateViewModel(
                     R.string.account_orders_no_history_main_text,
@@ -240,7 +247,6 @@ class SavOrdersViewModel(
                 )
             )
         } else {
-            listener?.onDisplayOrders()
             ordersViewModel.addAll(
                 orders.map {
                     AccountOrderViewModel(

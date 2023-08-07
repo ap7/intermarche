@@ -112,7 +112,6 @@ class DeliverySlotsShippingViewModel(
     private fun showSelectOtherShippingAddress(
         candidate: CheckoutAddressesUseCase.CandidateShippingAddress.OtherShippingAddress
     ) {
-        tagManager.sendAddressNotServedOnCheckoutSlots()
         _state.update {
             it.copy(
                 type = DeliverySlotsShippingUiState.Type.EMPTY_STATE,
@@ -154,7 +153,6 @@ class DeliverySlotsShippingViewModel(
     }
 
     private fun showCreateAddress() {
-        tagManager.sendNoDeliveryAddressOnCheckoutSlots()
         _state.update {
             it.copy(
                 type = DeliverySlotsShippingUiState.Type.EMPTY_STATE,

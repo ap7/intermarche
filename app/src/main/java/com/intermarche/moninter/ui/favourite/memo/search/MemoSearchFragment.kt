@@ -9,7 +9,6 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -66,10 +65,6 @@ class MemoSearchFragment :
         arguments?.getString(MEMO_KEY, "")?.let {
             viewModel.setSearchQuery(it)
         }
-    }
-
-    override fun sendAddToCart(product: Product) {
-        // Nothing to do
     }
 }
 

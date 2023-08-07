@@ -24,10 +24,7 @@ import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFra
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
 import com.intermarche.moninter.ui.home.v2.HomeActivity
-import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PRODUCT_FAMILY
-import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_PROMOTION
 import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SCAN_DEEPLINK
-import com.intermarche.moninter.ui.product.details.OpenedFrom.FROM_SEARCH
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.displaySnackbar
@@ -37,7 +34,6 @@ import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.into
 import javax.inject.Inject
-import timber.log.Timber
 
 class ProductDetailsActivity :
     BaseShoppingCartToolbarActivity(layoutId = R.layout.product_details_activity),
@@ -211,23 +207,6 @@ class ProductDetailsActivity :
 
         bindings.model = viewModel
         viewModel.initViewModel()
-
-        when (openedFrom) {
-            FROM_SEARCH -> tagManager.sendProductDetailsFromSearch()
-            FROM_PRODUCT_FAMILY -> {
-                viewModel.storeId.subscribe({
-                    tagManager.sendProductDetailsFromProductsListOfStore(
-                        it
-                    )
-                }, {
-                    Timber.e(it.toString())
-                })
-            }
-            FROM_PROMOTION -> tagManager.sendProductDetailsFromProductsListInPromotion()
-            OpenedFrom.FROM_SHOP, OpenedFrom.FROM_FAVOURITE, FROM_SCAN_DEEPLINK,
-            OpenedFrom.FROM_CART, OpenedFrom.FROM_FLAGSHIP, OpenedFrom.FROM_PROSPECTUS,
-            OpenedFrom.FROM_CUSTOM_OFFERS, null -> Unit
-        }
         setTitleInToolbar(viewModel.brand.orEmpty())
     }
 

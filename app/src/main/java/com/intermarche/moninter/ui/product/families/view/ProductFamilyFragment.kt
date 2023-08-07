@@ -407,14 +407,5 @@ class ProductFamilyFragment :
         viewModel.setCategory(family.id, universeId)
     }
 
-    override fun sendAddToCart(product: Product) {
-        tagManager.sendAddToCartFromUniverses(
-            product = product,
-            familyName = family.name,
-            shelfName = shelf.name,
-            universeName = universeName
-        )
-    }
-
     override val recommendationScreenTag: RecommendationScreenTag? = RecommendationScreenTag.RAYON
 }

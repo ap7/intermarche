@@ -75,7 +75,6 @@ class SignUpTypeActivity :
 
     override fun onResume() {
         super.onResume()
-        sendDisplayTag()
         tabLayout.addOnTabSelectedListener(this)
     }
 
@@ -97,16 +96,11 @@ class SignUpTypeActivity :
 
     override fun onTabSelected(tab: Tab) {
         viewModel.form.isPro = tab.position == 1
-        sendDisplayTag()
     }
 
     override fun onTabReselected(tab: Tab) {
     }
 
     override fun onTabUnselected(tab: Tab) {
-    }
-
-    private fun sendDisplayTag() {
-        tagManager.apply { if (tabLayout.selectedTabPosition == 1) sendStep1ProAccountCreationViewTag() else sendPartAccountCreationPartViewTag() }
     }
 }

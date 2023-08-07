@@ -28,7 +28,6 @@ import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.showAlertDialog
@@ -138,7 +137,6 @@ class FavouriteShoppingListDetailsActivity :
             tagManager = tagManager,
             action = { quantity ->
                 viewModel.updateItemQuantity(model.product, quantity)
-                tagManager.sendAddToCartFromShoppingList(model.product)
             },
             from = TagManager.ADD_TO_CART_FROM.SHOPPING_LIST,
             isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
@@ -237,10 +235,6 @@ class FavouriteShoppingListDetailsActivity :
     }
 
     override fun onStoreStatus(storeStatus: StoreStatus) {
-        // Nothing to do
-    }
-
-    override fun sendScreenStatus(status: ScreenStatus) {
         // Nothing to do
     }
 

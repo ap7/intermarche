@@ -295,7 +295,6 @@ class ProductQuickViewFragment : BottomSheetDialogFragment() {
                         addToCartParams.product
                     )
                 )
-                tagManager.sendAddToCartFromProductDetails(addToCartParams.product)
             }
         )
         viewModel.onTrackingProductReady.observe(viewLifecycleOwner) { value ->

@@ -31,7 +31,6 @@ import org.junit.runner.RunWith
 import org.mockito.BDDMockito.anyLong
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
-import org.mockito.Mockito.verify
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -131,7 +130,7 @@ class EditShippingAddressViewModelTest {
                     streetId = "",
                     longitude = null,
                     latitude = null,
-                    checksum = "",
+                    checksum = ""
                 ),
                 selectedAddress
             )
@@ -208,7 +207,7 @@ class EditShippingAddressViewModelTest {
             listOf(
                 addressAutoCompleteFixture.streetNumberFixture("1"),
                 addressAutoCompleteFixture.streetNumberFixture("2"),
-                addressAutoCompleteFixture.streetNumberFixture("3"),
+                addressAutoCompleteFixture.streetNumberFixture("3")
             )
         )
 
@@ -284,8 +283,6 @@ class EditShippingAddressViewModelTest {
             )
         ).willReturn(Result.success(Unit))
         viewModel.onValidate()
-
-        verify(tagManager).sendSavedShippingAddress()
     }
 
     @Test
@@ -300,7 +297,6 @@ class EditShippingAddressViewModelTest {
 
         // Then
         given(editShippingAddressUseCase.deleteAddress(eq(1))).willReturn(Result.success(Unit))
-        verify(tagManager).sendDeleteShippingAddress()
     }
 
     @Test

@@ -55,7 +55,6 @@ class AccountAddressesActivity :
     override fun onResume() {
         super.onResume()
         viewModel.listener = listener
-        tagManager.sendAccountAddressesViewTag()
     }
 
     override fun onPause() {

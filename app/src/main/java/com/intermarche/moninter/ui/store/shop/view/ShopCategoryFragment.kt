@@ -155,10 +155,6 @@ class ShopCategoryFragment :
         viewModel.setCategory(parentShopId, parentCategoryId)
     }
 
-    override fun sendAddToCart(product: Product) {
-        tagManager.sendAddToCartFromShop(product)
-    }
-
     /* ***************** */
     /*     Life cycle    */
     /* ***************** */

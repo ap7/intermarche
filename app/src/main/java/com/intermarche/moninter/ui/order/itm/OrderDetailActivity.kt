@@ -175,7 +175,6 @@ class OrderDetailActivity : BaseActivity(R.layout.order_detail_activity) {
 
     override fun onResume() {
         super.onResume()
-        tagManager.sendAccountOrderDetailViewTag()
     }
 
     override fun onPause() {

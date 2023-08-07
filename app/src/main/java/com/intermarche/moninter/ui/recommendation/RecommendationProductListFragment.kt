@@ -129,11 +129,12 @@ class RecommendationProductListFragment : BaseFragment() {
                     isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
                         addToCartParams.product
                     ),
-                    from = if (scope == RecommendationScope.CART)
-                        TagManager.ADD_TO_CART_FROM.RECOMMENDATION_STEP_1 else
+                    from = if (scope == RecommendationScope.CART) {
+                        TagManager.ADD_TO_CART_FROM.RECOMMENDATION_STEP_1
+                    } else {
                         TagManager.ADD_TO_CART_FROM.RECOMMENDATION_UNAVAILABLE
+                    }
                 )
-                tagManager.sendAddToCartFromProductDetails(addToCartParams.product)
             }
         )
         viewModel.onShowDetails.observe(

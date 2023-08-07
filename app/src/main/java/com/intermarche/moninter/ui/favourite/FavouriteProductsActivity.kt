@@ -24,11 +24,6 @@ import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.search.view.SearchActivity
 import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_CONNECTED_WITHOUT_ECOMMERCE
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY
-import com.intermarche.moninter.ui.shared.viewmodel.ProductItemViewModel.ScreenStatus.USER_NOT_CONNECTED
 import com.intermarche.moninter.ui.shared.views.product.CellProductModel
 import com.intermarche.moninter.ui.shared.views.product.addToShoppingCart
 import com.intermarche.moninter.ui.splash.view.LoginProvider
@@ -171,22 +166,6 @@ class FavouriteProductsActivity :
             ) { viewModel.headerListViewModel.get()?.onRemoveClicked() }
         }
 
-        override fun sendScreenStatus(status: ScreenStatus) {
-            when (status) {
-                USER_CONNECTED_WITHOUT_ECOMMERCE ->
-                    tagManager.sendFavouriteProductsViewWhenUserConnectedAndPdvWithoutEcommerce()
-
-                USER_CONNECTED_WITH_ECOMMERCE_LIST_NOT_EMPTY ->
-                    tagManager.sendFavouriteProductsViewWhenUserConnectedAndListNotEmpty()
-
-                USER_CONNECTED_WITH_ECOMMERCE_LIST_EMPTY ->
-                    tagManager.sendFavouriteProductsViewWhenUserConnectedAndListEmpty()
-
-                USER_NOT_CONNECTED ->
-                    tagManager.sendFavouriteProductsViewWhenUserNotConnected()
-            }
-        }
-
         override fun onStartShoppingClick() {
             goTo(ProductUniversesActivity.createIntent(this@FavouriteProductsActivity))
         }
@@ -219,12 +198,10 @@ class FavouriteProductsActivity :
                 ),
                 from = TagManager.ADD_TO_CART_FROM.REGULAR_PRODUCTS
             )
-            tagManager.sendAddToCartFromFavourites(model.product)
         }
 
         override fun onShoppingCartQuantityClick(model: CellProductModel, auctionId: String?) {
             showQuantityPicker(model.product)
-            tagManager.sendAddToCartFromFavourites(model.product)
         }
 
         override fun onSelectStoreClick() {

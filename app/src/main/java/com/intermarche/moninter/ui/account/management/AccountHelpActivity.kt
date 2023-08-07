@@ -91,11 +91,6 @@ class AccountHelpActivity : BaseActivity(R.layout.account_help_activity) {
             getStringI18N(R.string.app_version, BuildConfig.HEADER_VERSION)
     }
 
-    override fun onResume() {
-        super.onResume()
-        tagManager.sendAccountHelpAndContactViewTag()
-    }
-
     // ================================================
     // Private method
     // ================================================

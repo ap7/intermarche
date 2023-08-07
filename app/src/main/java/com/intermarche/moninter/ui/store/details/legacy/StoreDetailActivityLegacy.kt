@@ -14,7 +14,6 @@ import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.PrivateStoreException
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.Address
-import com.intermarche.moninter.domain.store.fullStoreName
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.createDialerIntent
 import com.intermarche.moninter.tools.databinding.bind
@@ -91,25 +90,18 @@ class StoreDetailActivityLegacy :
 
     override fun onResume() {
         super.onResume()
-        tagManager.sendStoreDetailViewTag(
-            id = store.id,
-            name = store.fullStoreName,
-            zipCode = store.address.postCode,
-            pickupModes = store.eCommerceServices.map { it.accessMode }.distinct()
-        )
-        compositeDisposable += storeMapManager.map.toMaybe()
-            .subscribe({
-                store.let { store ->
-                    storeMapManager.showMap(store.address.latLon)
-                    storeMapManager.addMarker(store.address.latLon, store.isEcommerceOnly)
-                }
-            }, {
-                Timber.e(it)
-                CrashlyticsExceptionReporter.reportNotFatalException(
-                    it,
-                    "${this::class.java.simpleName}.storeMapManager.map()"
-                )
-            })
+        compositeDisposable += storeMapManager.map.toMaybe().subscribe({
+            store.let { store ->
+                storeMapManager.showMap(store.address.latLon)
+                storeMapManager.addMarker(store.address.latLon, store.isEcommerceOnly)
+            }
+        }, {
+            Timber.e(it)
+            CrashlyticsExceptionReporter.reportNotFatalException(
+                it,
+                "${this::class.java.simpleName}.storeMapManager.map()"
+            )
+        })
     }
 
     override fun onPause() {
@@ -132,8 +124,6 @@ class StoreDetailActivityLegacy :
     }
 
     override fun onGoToStore(address: Address, lastKnownLocation: LatLon?) {
-        tagManager.sendItineraryToStore(store.id)
-
         val uri = if (lastKnownLocation != null) {
             String.format(
                 Locale.ENGLISH,
@@ -174,12 +164,9 @@ class StoreDetailActivityLegacy :
                             store,
                             storeType,
                             true
-                        )
-                            .subscribeOn(ItmSchedulers.io())
-                            .observeOn(ItmSchedulers.mainThread())
+                        ).subscribeOn(ItmSchedulers.io()).observeOn(ItmSchedulers.mainThread())
                             .doOnSubscribe { storeDetailViewModel.setLoading(true) }
-                            .doFinally { storeDetailViewModel.setLoading(false) }
-                            .subscribe({
+                            .doFinally { storeDetailViewModel.setLoading(false) }.subscribe({
                                 onStoreChosen(store)
                             }, {
                                 onSaveUserStoreError(error)

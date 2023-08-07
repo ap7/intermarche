@@ -215,7 +215,6 @@ class StoreDetailActivity :
     }
 
     private fun showMap(lastKnownLocation: LatLon?, address: Store.Address) {
-        tagManager.sendItineraryToStore(viewModel.storeId)
         val uri = if (lastKnownLocation != null) {
             String.format(
                 Locale.ENGLISH,

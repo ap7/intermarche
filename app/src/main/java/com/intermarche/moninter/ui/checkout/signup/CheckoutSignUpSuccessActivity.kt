@@ -38,11 +38,6 @@ class CheckoutSignUpSuccessActivity :
         injector.appComponent().inject(this)
     }
 
-    override fun onStart() {
-        super.onStart()
-        tagManager.sendSignupSuccessFromCheckout()
-    }
-
     override fun onBackPressed() {
         goBackToShoppingCart()
         super.onBackPressed()

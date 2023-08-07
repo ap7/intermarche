@@ -81,14 +81,6 @@ class OrdersListSavActivity : BaseActivity(R.layout.orders_list_activity) {
                     finish()
                 }
             }
-
-            override fun onDisplayEmptyState() {
-                tagManager.sendAccountOrdersEmptyViewTag()
-            }
-
-            override fun onDisplayOrders() {
-                tagManager.sendAccountOrdersViewTag()
-            }
         }
         initToolbar()
         savTheme?.label?.let {

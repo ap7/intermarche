@@ -338,7 +338,6 @@ open class ProductDetailsFragment : BaseFragment() {
                         addToCartParams.product
                     )
                 )
-                tagManager.sendAddToCartFromProductDetails(addToCartParams.product)
             }
         )
         viewModel.onSearchProduct.observe(

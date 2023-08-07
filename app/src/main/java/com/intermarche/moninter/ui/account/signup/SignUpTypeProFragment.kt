@@ -66,7 +66,6 @@ class SignUpTypeProFragment :
             false
         )
         binding.model = viewModel
-        tagManager.sendSecondViewCreateAccountParticular()
         return binding.root
     }
 

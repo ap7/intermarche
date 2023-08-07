@@ -158,7 +158,6 @@ class AccountEditShippingAddressMainFragment : BaseFragment(), Listener {
                             )
                         }
                         AccountEditShippingAddressViewModel.SingleEvent.OnDeleteSuccess -> {
-                            tagManager.sendDeleteShippingAddress()
                             requireActivity().apply {
                                 setResult(Activity.RESULT_OK)
                                 finish()

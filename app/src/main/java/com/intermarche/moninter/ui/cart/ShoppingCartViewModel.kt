@@ -616,18 +616,6 @@ class ShoppingCartViewModel(
             else -> TagManager.BasketType.MIXTE
         }
     }
-
-    fun sendTagEnterCheckout() {
-        filledCart?.let {
-            tagManager.sendEnterCheckout(
-                price = it.amount,
-                itemCount = it.itemsCount,
-                cartId = it.cartId,
-                cartItems = it.carts?.flatMap { cart -> cart.items } ?: emptyList()
-            )
-        }
-    }
-
     private val hasItmCart get() = state.value.carts.any { it.sellerId == ITM_SELLER_ID }
 
     fun onCheckoutConflictResult(forceSync: Boolean?) {
@@ -692,9 +680,6 @@ class ShoppingCartViewModel(
 
     private suspend fun goToCheckout(deliveries: Deliveries) {
         userProfile.saveTimeStartTunnel(System.currentTimeMillis())
-
-        sendTagEnterCheckout()
-
         this.deliveries = null
         _singleEvent.emit(
             SingleEvent.GoToCheckout(

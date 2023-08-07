@@ -62,9 +62,4 @@ class TimeSlotsFragment : BaseFragment() {
             tagManager = tagManager
         )
     }
-
-    override fun onResume() {
-        super.onResume()
-        tagManager.sendDeleveryOrWithdrawalSlots()
-    }
 }

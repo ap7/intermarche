@@ -11,7 +11,6 @@ import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
-import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Seller
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -76,10 +75,6 @@ class MkpSellerListProductFragment :
         seller?.let {
             viewModel.setCategory(shopId = it.id.orEmpty(), categoryId = "")
         }
-    }
-
-    override fun sendAddToCart(product: Product) {
-        // Nothing to do
     }
 
     override fun onResume() {

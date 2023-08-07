@@ -236,13 +236,6 @@ abstract class SignUpCredentialsBaseActivity :
             .subscribeOn(ItmSchedulers.io())
             .observeOn(ItmSchedulers.mainThread())
             .subscribe(this::storeObtained)
-        tagManager.apply {
-            if (isFirstStartup) {
-                sendFirstSignUpCredentialsViewTag()
-            } else {
-                sendSignUpCredentialsViewTag()
-            }
-        }
     }
 
     override fun onSupportNavigateUp() = finish().let { true }
@@ -328,7 +321,6 @@ abstract class SignUpCredentialsBaseActivity :
                     }
                     setNegativeButton(R.string.cancel) { dialog, _ -> dialog.dismiss() }
                 }
-                if (isFirstStartup) tagManager.sendExistingSignUpCredentialsViewTag()
             }
 
             is InvalidEmailException -> {
@@ -410,13 +402,6 @@ abstract class SignUpCredentialsBaseActivity :
 
                 SignUpViewModel.SingleEvent.EmailValidationSuccess -> {
                     progressButton.revertAnimation()
-                    tagManager.apply {
-                        if (isFirstStartup) {
-                            sendFirstValidSignUpCredentialsViewTag()
-                        } else {
-                            sendValidSignUpCredentialsViewTag()
-                        }
-                    }
                     onValidationCallback()
                 }
 

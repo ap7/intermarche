@@ -72,7 +72,6 @@ class SignUpTypePartFragment :
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        tagManager.sendSecondViewCreateAccountParticular()
         return super.onCreateView(inflater, container, savedInstanceState)
     }
 

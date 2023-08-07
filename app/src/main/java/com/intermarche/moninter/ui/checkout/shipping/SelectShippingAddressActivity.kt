@@ -21,7 +21,8 @@ import javax.inject.Inject
 /**
  * Activity that lets user select a shipping address
  */
-class SelectShippingAddressActivity : CheckoutFlowActivity(R.layout.delivery_shipping_addresses_activity) {
+class SelectShippingAddressActivity :
+    CheckoutFlowActivity(R.layout.delivery_shipping_addresses_activity) {
 
     companion object {
         const val EXTRA_CURRENT_CHOSEN_ADDRESS = "EXTRA_CURRENT_CHOSEN_ADDRESS"
@@ -47,7 +48,9 @@ class SelectShippingAddressActivity : CheckoutFlowActivity(R.layout.delivery_shi
     lateinit var viewModelFactory: SelectShippingAddressViewModelFactory
 
     private val viewModel by viewModels<SelectShippingAddressViewModel> { viewModelFactory }
-    private val bindings by bind<DeliveryShippingAddressesActivityBinding>(R.id.delivery_shipping_addresses)
+    private val bindings by bind<DeliveryShippingAddressesActivityBinding>(
+        R.id.delivery_shipping_addresses
+    )
 
     override var id: Int? = null
     override var screenNamesList: List<String>? = listOf(javaClass.simpleName)
@@ -65,8 +68,6 @@ class SelectShippingAddressActivity : CheckoutFlowActivity(R.layout.delivery_shi
         bindings.viewModel = viewModel
 
         viewModel.actionGoTo.observe(this, ::redirect)
-
-        tagManager.sendShippingAddressSelectionView()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

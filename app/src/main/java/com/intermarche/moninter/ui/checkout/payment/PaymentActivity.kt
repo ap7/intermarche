@@ -149,11 +149,6 @@ class PaymentActivity :
                 )
             }
         }
-
-        paymentViewModel.sendPaymentViewTagBundle?.let {
-            tagManager.sendPaymentView(it.first, it.second, it.third)
-        }
-
         paymentViewModel.singleEvent.observe(this) {
             when (it) {
                 is SingleEvent.OpenUrl -> openCustomTab(it.url)

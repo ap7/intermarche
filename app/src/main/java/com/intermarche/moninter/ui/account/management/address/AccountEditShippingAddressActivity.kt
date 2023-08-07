@@ -136,7 +136,6 @@ class AccountEditShippingAddressActivity :
     }
 
     override fun onAddressSaved() {
-        tagManager.sendSavedShippingAddress()
         setResult(Activity.RESULT_OK)
         finish()
     }

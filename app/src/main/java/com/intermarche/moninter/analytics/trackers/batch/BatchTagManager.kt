@@ -105,15 +105,6 @@ class BatchTagManager(private val sender: BatchTagSender) {
     /* *********************************************
      * Account
      * *********************************************/
-    fun saveBillingAddress() = {}
-
-    fun saveShippingAddress() = {}
-    fun deleteShippingAddress() = {}
-    fun saveUserEmail() = {}
-    fun saveUserProfile() = {}
-    fun saveUserPassword() = {}
-
-    fun signupSuccessFromAccountCompletion() = {}
 
     fun signupSuccessFromCheckout() = {}
 

@@ -339,7 +339,6 @@ class EditShippingAddressViewModel(
                     _singleEvent.emit(SingleEvent.ShowError(it))
                     _state.update { it.copy(isLoading = false) }
                 }.onSuccess {
-                    tagManager.sendSavedShippingAddress()
                     _singleEvent.emit(SingleEvent.Finish(Activity.RESULT_OK))
                 }
             }
@@ -353,7 +352,6 @@ class EditShippingAddressViewModel(
                     _singleEvent.emit(SingleEvent.ShowError(it))
                     _state.update { it.copy(isLoading = false) }
                 }.onSuccess {
-                    tagManager.sendDeleteShippingAddress()
                     _singleEvent.emit(SingleEvent.Finish(Activity.RESULT_OK))
                 }
         }

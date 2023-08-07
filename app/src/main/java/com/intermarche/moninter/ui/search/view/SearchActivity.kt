@@ -380,7 +380,6 @@ class SearchActivity :
                         is SubmitSearchEvent -> {
                             val text = it.query
                             searchViewManager.productListViewManager.fullScrolled = false
-                            tagManager.sendProductSearch()
                             tagContext.updateSearchKeyword(text)
                             tagContext.updateListName(text)
                             if (::eventTechnicalName.isInitialized) {
@@ -1024,13 +1023,10 @@ class SearchActivity :
             ),
             auctionId = auctionId
         )
-        tagManager.sendAddToCartFromSearch(model.product)
     }
 
     fun onShoppingCartQuantityClick(model: CellProductModel, auctionId: String?) {
         showQuantityPicker(model.product, auctionId)
-        tagManager.sendUsedQuantityPicker()
-        tagManager.sendAddToCartFromSearch(model.product)
     }
 
     override fun onNextPageRequested() {

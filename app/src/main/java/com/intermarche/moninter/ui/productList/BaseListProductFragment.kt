@@ -308,7 +308,6 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
         productListViewManager.onError(getString(error.toCommonErrorStringRes()))
     }
 
-    abstract fun sendAddToCart(product: Product)
     fun onShoppingCartClick(model: CellProductModel, auctionId: String?) {
         dialog = activity?.addToShoppingCart(
             model.product,
@@ -325,13 +324,10 @@ abstract class BaseListProductFragment<T : ProductListViewModelFactory>(
             ),
             auctionId = auctionId
         )
-        sendAddToCart(model.product)
     }
 
     fun onShoppingCartQuantityClick(model: CellProductModel, auctionId: String?) {
         delegate?.showQuantityPicker(model.product, model.offerId, auctionId = auctionId)
-        tagManager.sendUsedQuantityPicker()
-        sendAddToCart(model.product)
     }
 
     override fun onFlashSaleFinished(productId: String) {

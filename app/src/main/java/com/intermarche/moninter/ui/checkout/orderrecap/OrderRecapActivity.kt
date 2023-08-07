@@ -152,16 +152,8 @@ class OrderRecapActivity :
             recapViewModel.chooseDeliveryUseCase.getChosenAccessMode()?.let { accessMode ->
                 tagManager.logOrderRecap(
                     timeSlot = timeSlot,
-                    method = accessMode,
-                    orderId = itmOrderId,
                     totalPrice = totalOrderItm ?: 0.0,
-                    cartTotalQuantity = recapViewModel.orderTotalCommandUseCase.getProductCount(
-                        ITM_SELLER_ID
-                    ),
-                    cashbackWasUsed = recapViewModel.itmReductionsUseCase.cashbackAmount != 0.0,
-                    benefitCodeWasUsed = recapViewModel.itmReductionsUseCase.discountAmount != 0.0,
-                    couponWasUsed = recapViewModel.itmReductionsUseCase.vouchersAmount != 0.0,
-                    paymentMethod = recapViewModel.paymentMethodUseCase.getSelectedPaymentOption(),
+                    orderId = itmOrderId,
                     productIds = recapViewModel.orderRecapUseCase.getItmSellerItems().map { item ->
                         item.product.ean13.orEmpty()
                     }

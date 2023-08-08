@@ -13,7 +13,8 @@ def main(module):
         # Read the contents of the file into a string
         text = file.read()
     # Print the contents of the file
-    gl = gitlab.Gitlab('https://gitlab-ecommerce.intermarche.com', private_token="glpat-G3tigtB-osNzJFjyyc5c")
+    gl = gitlab.Gitlab('https://gitlab-ecommerce.intermarche.com',
+                       private_token=os.environ.get("COVERAGE_BOT_TOKEN"))
 
     gl.auth()
     gl.enable_debug()

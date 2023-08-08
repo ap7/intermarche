@@ -128,8 +128,9 @@ class AddressFreeEntryViewModel(
             }
         }
     }
+
     fun onLocationRetrieved(latitude: String, longitude: String) {
-        _state.update { it?.copy(isLocationSet = true) }
+        _state.update { it?.copy(isLocationSet = true, hasLocationRetrieveError = false) }
         _state.value?.let {
             done(
                 AddressAutoComplete(
@@ -143,6 +144,10 @@ class AddressFreeEntryViewModel(
             )
         }
         close()
+    }
+
+    fun onLocationRetrieveError() {
+        _state.update { it?.copy(hasLocationRetrieveError = true, isLocationSet = false) }
     }
 }
 

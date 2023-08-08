@@ -78,7 +78,7 @@ class UrlEnvConfig private constructor(
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
             remoteIncidentDataBaseUrl = "https://hml-incidents-intermarche.europe-west1.firebasedatabase.app",
-            courbeIsoCoordinatesUrl = "https://homologation-www.dev.intermarche.com/deliveryMap",
+            courbeIsoCoordinatesUrl = "https://hml-www.dev.intermarche.com/deliveryMap",
         )
 
         // For partners whitelisted (hml-api.internal only accessible by vpn)
@@ -92,7 +92,7 @@ class UrlEnvConfig private constructor(
             catalinaUrl = catalinaUrlDev,
             catalinaKey = catalinaKey,
             remoteIncidentDataBaseUrl = "https://hml-incidents-intermarche.europe-west1.firebasedatabase.app",
-            courbeIsoCoordinatesUrl = "https://homologation-www.dev.intermarche.com/deliveryMap",
+            courbeIsoCoordinatesUrl = "https://hml-www.dev.intermarche.com/deliveryMap",
         )
         val POSTPROD = wsConfig(
             baseUrl = "https://postprod-api.intermarche.com",
@@ -117,7 +117,7 @@ class UrlEnvConfig private constructor(
             catalinaUrl = "https://www.bons.intermarche.com",
             catalinaKey = catalinaKey,
             remoteIncidentDataBaseUrl = "https://prd-incidents-intermarche.europe-west1.firebasedatabase.app",
-            courbeIsoCoordinatesUrl = "https://www.dev.intermarche.com/deliveryMap",
+            courbeIsoCoordinatesUrl = "https://www.intermarche.com/deliveryMap",
         )
 
         private fun wsConfig(

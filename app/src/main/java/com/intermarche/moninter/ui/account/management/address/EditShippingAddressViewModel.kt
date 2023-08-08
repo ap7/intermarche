@@ -87,7 +87,8 @@ class EditShippingAddressViewModel(
     sealed class SingleEvent {
         data class Finish(val result: Int? = null) : SingleEvent()
         data class ShowError(val throwable: Throwable) : SingleEvent()
-        data class RetrieveLocation(val address: String, val zipCode: String, val city: String?) : SingleEvent()
+        data class RetrieveLocation(val address: String, val zipCode: String, val city: String?) :
+            SingleEvent()
     }
 
     private val _singleEvent = MutableSharedFlow<SingleEvent>()
@@ -265,7 +266,7 @@ class EditShippingAddressViewModel(
         }
 
     fun onClickAddressFreeEntry() {
-        _state.update { it.copy(addressNotFoundError = null, hasLocationRetrieveError = false) }
+        _state.update { it.copy(addressNotFoundError = null) }
         addressFreeEntryViewModel.show()
     }
 
@@ -357,10 +358,6 @@ class EditShippingAddressViewModel(
         }
     }
 
-    fun onLocationRetrieveError() {
-        _state.update { it.copy(hasLocationRetrieveError = true) }
-    }
-
     @Suppress("CyclomaticComplexMethod")
     private fun validateForm(newState: EditShippingAddressUiState): Boolean {
         newState.apply {
@@ -404,6 +401,10 @@ class EditShippingAddressViewModelFactory(
     private val scope: AddressFreeEntryScope
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        return EditShippingAddressViewModel(asset.editShippingAddressUseCase, asset.tagManager, scope) as T
+        return EditShippingAddressViewModel(
+            asset.editShippingAddressUseCase,
+            asset.tagManager,
+            scope
+        ) as T
     }
 }

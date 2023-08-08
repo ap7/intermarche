@@ -13,11 +13,13 @@ import com.intermarche.moninter.domain.account.address.UserAddress
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
 import com.intermarche.moninter.ui.BaseActivity
+import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
 import com.intermarche.moninter.ui.openCustomTab
 import com.intermarche.moninter.ui.utils.CourbeIsoHelper
 import com.intermarche.moninter.ui.utils.SnackBarComposeDataHolder
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
+import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import javax.inject.Inject
@@ -75,7 +77,7 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
     override fun onNewIntent(intent: Intent?) {
         intent?.data?.let {
             if (it.encodedPath?.contains(COURBE_ISO_ERROR) == true) {
-                viewModel.onLocationRetrieveError()
+                viewModel.addressFreeEntryViewModel.onLocationRetrieveError()
             } else {
                 viewModel.addressFreeEntryViewModel.onLocationRetrieved(
                     it.getQueryParameter(LATITUDE_QUERY_PARAM).orEmpty(),
@@ -140,7 +142,7 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
                         onClickAddressInput = ::onClickAddressInput,
                         onClickCloseSuggestions = ::onClickCloseSuggestions,
                         addressFreeEntryViewModel = viewModel.addressFreeEntryViewModel,
-                        onRetryRetrieveLocation = ::onClickAddressFreeEntry
+                        onDismissRetrieveLocation = { onDismissRetrieveLocation() }
                     )
                 }
             }
@@ -153,6 +155,16 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
         } else {
             super.onBackPressed()
         }
+    }
+
+    private fun onDismissRetrieveLocation() {
+        finish()
+        goTo(
+            DeliveryMethodsActivity.createIntent(this@EditShippingAddressActivity)
+                .apply {
+                    addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                }
+        )
     }
 
     private fun startCourbeIsoGeolocation(

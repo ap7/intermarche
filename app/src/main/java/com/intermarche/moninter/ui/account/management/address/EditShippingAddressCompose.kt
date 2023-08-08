@@ -75,7 +75,7 @@ fun EditShippingAddressCompose(
     onSelectIsMainAddress: (Boolean) -> Unit,
     onValidate: () -> Unit,
     onDelete: () -> Unit,
-    onRetryRetrieveLocation: () -> Unit,
+    onDismissRetrieveLocation: () -> Unit,
     addressFreeEntryViewModel: AddressFreeEntryViewModel
 ) {
     state.apply {
@@ -88,7 +88,8 @@ fun EditShippingAddressCompose(
                 onChangeInput = onAddressChanged,
                 onSelectSuggestion = onSelectSuggestion,
                 onClickBack = onClickCloseSuggestions,
-                addressFreeEntryViewModel = addressFreeEntryViewModel
+                addressFreeEntryViewModel = addressFreeEntryViewModel,
+                onDismissRetrieveLocation = onDismissRetrieveLocation
             )
         } else Scaffold(
             topBar = {
@@ -98,152 +99,135 @@ fun EditShippingAddressCompose(
             modifier = Modifier.fillMaxSize()
         ) {
             val focusManager = LocalFocusManager.current
-            Box(
+            Column(
+                verticalArrangement = spacedBy(16.dp),
                 modifier = Modifier
-                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
                     .padding(it)
+                    .padding(16.dp)
             ) {
-                Column(
-                    verticalArrangement = spacedBy(16.dp),
-                    modifier = Modifier
-                        .verticalScroll(rememberScrollState())
-                        .padding(16.dp)
-                ) {
-                    ItmOutlinedTextField(
-                        value = label,
-                        onValueChange = onChangeLabel,
-                        labelRes = R.string.account_address_edit_label,
-                        modifier = Modifier.fillMaxWidth(),
-                        maxChars = labelMaxLength,
-                        isError = labelError,
-                        errorMessageRes = R.string.signup_error_field_required,
-                        imeAction = ImeAction.Next,
-                        keyboardActions = KeyboardActions(onNext = {
-                            focusManager.moveFocus(FocusDirection.Next)
-                        })
-                    )
+                ItmOutlinedTextField(
+                    value = label,
+                    onValueChange = onChangeLabel,
+                    labelRes = R.string.account_address_edit_label,
+                    modifier = Modifier.fillMaxWidth(),
+                    maxChars = labelMaxLength,
+                    isError = labelError,
+                    errorMessageRes = R.string.signup_error_field_required,
+                    imeAction = ImeAction.Next,
+                    keyboardActions = KeyboardActions(onNext = {
+                        focusManager.moveFocus(FocusDirection.Next)
+                    })
+                )
 
-                    ItmOutlinedTextField(
-                        value = address,
-                        onValueChange = { onClickAddressInput() },
-                        onClick = onClickAddressInput,
-                        labelRes = R.string.account_address_edit_full_address,
-                        isError = addressMainErrorMessage != null,
-                        errorMessageRes = addressMainErrorMessage,
-                        modifier = Modifier.fillMaxWidth(),
-                        imeAction = ImeAction.Next,
-                        keyboardActions = KeyboardActions(onNext = {
-                            focusManager.moveFocus(FocusDirection.Next)
-                        })
-                    )
+                ItmOutlinedTextField(
+                    value = address,
+                    onValueChange = { onClickAddressInput() },
+                    onClick = onClickAddressInput,
+                    labelRes = R.string.account_address_edit_full_address,
+                    isError = addressMainErrorMessage != null,
+                    errorMessageRes = addressMainErrorMessage,
+                    modifier = Modifier.fillMaxWidth(),
+                    imeAction = ImeAction.Next,
+                    keyboardActions = KeyboardActions(onNext = {
+                        focusManager.moveFocus(FocusDirection.Next)
+                    })
+                )
 
-                    AutoCompleteOutlinedTextField(
-                        labelRes = R.string.account_address_edit_supplement,
-                        suggestions = supplements,
-                        value = supplement ?: "",
-                        onValueChange = onSelectSupplement,
-                        modifier = Modifier.fillMaxWidth(),
-                        imeAction = ImeAction.Done,
-                        keyboardActions = KeyboardActions(onDone = {
-                            focusManager.moveFocus(FocusDirection.Down)
-                        })
-                    )
+                AutoCompleteOutlinedTextField(
+                    labelRes = R.string.account_address_edit_supplement,
+                    suggestions = supplements,
+                    value = supplement ?: "",
+                    onValueChange = onSelectSupplement,
+                    modifier = Modifier.fillMaxWidth(),
+                    imeAction = ImeAction.Done,
+                    keyboardActions = KeyboardActions(onDone = {
+                        focusManager.moveFocus(FocusDirection.Down)
+                    })
+                )
 
-                    ItmOutlinedTextField(
-                        value = country,
-                        enabled = false,
-                        onValueChange = {},
-                        labelRes = R.string.account_address_edit_country,
-                        modifier = Modifier.fillMaxWidth()
-                    )
+                ItmOutlinedTextField(
+                    value = country,
+                    enabled = false,
+                    onValueChange = {},
+                    labelRes = R.string.account_address_edit_country,
+                    modifier = Modifier.fillMaxWidth()
+                )
 
-                    Column {
-                        Row(horizontalArrangement = spacedBy(24.dp)) {
-                            ItmRadioButton(
-                                isSelected = isFlat == true,
-                                labelRes = R.string.account_address_edit_flat,
-                                onSelected = { onSelectIsFlat(true) }
-                            )
-                            ItmRadioButton(
-                                isSelected = isFlat == false,
-                                labelRes = R.string.account_address_edit_house,
-                                onSelected = { onSelectIsFlat(false) }
-                            )
-                        }
-                        if (isFlatError) {
-                            TextContentSR(
-                                labelRes = R.string.signup_error_field_required,
-                                color = ItmColors.errorColor
-                            )
-                        }
-                    }
-
-                    if (isFlat == true) {
-                        FlatFields(
-                            hasElevator = hasElevator,
-                            floorOptions = floorOptions,
-                            floorSelectedOption = floorSelectedOption,
-                            floorError = floorError,
-                            digiCode = digiCode,
-                            onSelectHasElevator = onSelectHasElevator,
-                            onSelectFloorOption = onSelectFloorOption,
-                            onChangeDigiCode = onChangeDigiCode
+                Column {
+                    Row(horizontalArrangement = spacedBy(24.dp)) {
+                        ItmRadioButton(
+                            isSelected = isFlat == true,
+                            labelRes = R.string.account_address_edit_flat,
+                            onSelected = { onSelectIsFlat(true) }
+                        )
+                        ItmRadioButton(
+                            isSelected = isFlat == false,
+                            labelRes = R.string.account_address_edit_house,
+                            onSelected = { onSelectIsFlat(false) }
                         )
                     }
-
-                    ItmOutlinedTextField(
-                        value = comment ?: "",
-                        onValueChange = onChangeComment,
-                        labelRes = R.string.account_address_edit_comment_legacy,
-                        maxChars = commentMaxLength,
-                        helpTextRes = R.string.optional,
-                        imeAction = ImeAction.Done,
-                        singleLine = true,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                    )
-
-                    if (!isActiveAddress) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            TextContentLR(
-                                labelRes = R.string.account_address_edit_favorite,
-                                modifier = Modifier.weight(1f)
-                            )
-                            ItmSwitch(
-                                checked = isMainAddress,
-                                onCheckedChange = onSelectIsMainAddress
-                            )
-                        }
-                    }
-
-                    ItmFilledButton(
-                        labelRes = R.string.validate,
-                        onClick = onValidate,
-                        modifier = Modifier.fillMaxWidth(),
-                        isLoading = isLoading
-                    )
-
-                    if (id != null && !isActiveAddress) {
-                        ItmTextButton(
-                            labelRes = R.string.delete,
-                            onClick = onDelete,
-                            modifier = Modifier.fillMaxWidth()
+                    if (isFlatError) {
+                        TextContentSR(
+                            labelRes = R.string.signup_error_field_required,
+                            color = ItmColors.errorColor
                         )
                     }
                 }
-                if (state.hasLocationRetrieveError) {
-                    ItmDialog(
-                        error = DialogUIState(
-                            titleString = stringResource(id = R.string.courbe_iso_error_title),
-                            messageString = stringResource(id = R.string.courbe_iso_error_message),
-                            primaryActionLabelString = stringResource(id = R.string.courbe_iso_primary_action),
-                            secondaryActionLabelString = stringResource(id = R.string.courbe_iso_secondary_action),
-                            primaryAction = { onClickBack() },
-                            secondaryAction = { onRetryRetrieveLocation() }
+
+                if (isFlat == true) {
+                    FlatFields(
+                        hasElevator = hasElevator,
+                        floorOptions = floorOptions,
+                        floorSelectedOption = floorSelectedOption,
+                        floorError = floorError,
+                        digiCode = digiCode,
+                        onSelectHasElevator = onSelectHasElevator,
+                        onSelectFloorOption = onSelectFloorOption,
+                        onChangeDigiCode = onChangeDigiCode
+                    )
+                }
+
+                ItmOutlinedTextField(
+                    value = comment ?: "",
+                    onValueChange = onChangeComment,
+                    labelRes = R.string.account_address_edit_comment_legacy,
+                    maxChars = commentMaxLength,
+                    helpTextRes = R.string.optional,
+                    imeAction = ImeAction.Done,
+                    singleLine = true,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                )
+
+                if (!isActiveAddress) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        TextContentLR(
+                            labelRes = R.string.account_address_edit_favorite,
+                            modifier = Modifier.weight(1f)
                         )
+                        ItmSwitch(
+                            checked = isMainAddress,
+                            onCheckedChange = onSelectIsMainAddress
+                        )
+                    }
+                }
+
+                ItmFilledButton(
+                    labelRes = R.string.validate,
+                    onClick = onValidate,
+                    modifier = Modifier.fillMaxWidth(),
+                    isLoading = isLoading
+                )
+
+                if (id != null && !isActiveAddress) {
+                    ItmTextButton(
+                        labelRes = R.string.delete,
+                        onClick = onDelete,
+                        modifier = Modifier.fillMaxWidth()
                     )
                 }
             }
@@ -261,6 +245,7 @@ fun SearchScreen(
     onChangeInput: (String) -> Unit,
     onSelectSuggestion: (AddressAutoComplete) -> Unit,
     onClickBack: () -> Unit,
+    onDismissRetrieveLocation: () -> Unit,
     addressFreeEntryViewModel: AddressFreeEntryViewModel
 ) {
     val addressFreeEntryState = addressFreeEntryViewModel.state.collectAsStateWithLifecycle().value
@@ -275,7 +260,9 @@ fun SearchScreen(
             onSelectCity = addressFreeEntryViewModel::onSelectCity,
             onClickValidate = addressFreeEntryViewModel::onClickValidate,
             onToggleCityOptions = addressFreeEntryViewModel::onToggleCityOptions,
-            onClickBack = onClickBack
+            onClickBack = onClickBack,
+            onRetryRetrieveLocation = addressFreeEntryViewModel::onClickValidate,
+            onDismissRetrieveLocation = onDismissRetrieveLocation
         )
     } else {
         val focusRequester = remember { FocusRequester() }
@@ -332,7 +319,9 @@ fun AutocompleteErrorScreen(
     onToggleCityOptions: () -> Unit,
     onSelectCity: (String) -> Unit,
     onClickValidate: () -> Unit,
-    onClickBack: () -> Unit
+    onClickBack: () -> Unit,
+    onRetryRetrieveLocation: () -> Unit,
+    onDismissRetrieveLocation: () -> Unit
 ) {
     Scaffold(
         topBar = {
@@ -340,52 +329,72 @@ fun AutocompleteErrorScreen(
         },
         modifier = Modifier.fillMaxSize()
     ) {
-        Column(
-            verticalArrangement = spacedBy(16.dp),
+        Box(
             modifier = Modifier
-                .verticalScroll(rememberScrollState())
+                .fillMaxSize()
                 .padding(it)
-                .padding(16.dp)
         ) {
-            ItmOutlinedTextField(
-                value = state.addressLine,
-                onValueChange = onChangeMainAddress,
-                labelRes = R.string.account_address_edit_main,
-                imeAction = ImeAction.Next,
-                singleLine = true,
-                isError = state.errorAddressLine,
-                errorMessageRes = R.string.signup_error_field_required,
-                modifier = Modifier.fillMaxWidth()
-            )
+            Column(
+                verticalArrangement = spacedBy(16.dp),
+                modifier = Modifier
+                    .verticalScroll(rememberScrollState())
+                    .padding(16.dp)
+            ) {
+                ItmOutlinedTextField(
+                    value = state.addressLine,
+                    onValueChange = onChangeMainAddress,
+                    labelRes = R.string.account_address_edit_main,
+                    imeAction = ImeAction.Next,
+                    singleLine = true,
+                    isError = state.errorAddressLine,
+                    errorMessageRes = R.string.signup_error_field_required,
+                    modifier = Modifier.fillMaxWidth()
+                )
 
-            ItmOutlinedTextField(
-                value = state.postalCode,
-                onValueChange = onChangeZipcode,
-                labelRes = R.string.account_address_edit_zipcode,
-                imeAction = ImeAction.Next,
-                singleLine = true,
-                isError = state.errorPostalCode,
-                errorMessageRes = R.string.signup_error_field_required,
-                modifier = Modifier.fillMaxWidth()
-            )
+                ItmOutlinedTextField(
+                    value = state.postalCode,
+                    onValueChange = onChangeZipcode,
+                    labelRes = R.string.account_address_edit_zipcode,
+                    imeAction = ImeAction.Next,
+                    singleLine = true,
+                    isError = state.errorPostalCode,
+                    errorMessageRes = R.string.signup_error_field_required,
+                    modifier = Modifier.fillMaxWidth()
+                )
 
-            ItmDropdownOutlinedField(
-                options = state.cityOptions,
-                selectedOption = state.city,
-                onSelectOption = onSelectCity,
-                modifier = Modifier.fillMaxWidth(),
-                isError = state.errorCity,
-                labelRes = R.string.account_address_edit_city,
-                errorMessageRes = R.string.signup_error_field_required,
-                onExpandedChange = onToggleCityOptions,
-                isExpanded = state.cityOptionsExpanded
-            )
+                ItmDropdownOutlinedField(
+                    options = state.cityOptions,
+                    selectedOption = state.city,
+                    onSelectOption = onSelectCity,
+                    modifier = Modifier.fillMaxWidth(),
+                    isError = state.errorCity,
+                    labelRes = R.string.account_address_edit_city,
+                    errorMessageRes = R.string.signup_error_field_required,
+                    onExpandedChange = onToggleCityOptions,
+                    isExpanded = state.cityOptionsExpanded
+                )
 
-            ItmFilledButton(
-                labelRes = R.string.validate,
-                onClick = onClickValidate,
-                modifier = Modifier.fillMaxWidth()
-            )
+                ItmFilledButton(
+                    labelRes = R.string.validate,
+                    onClick = onClickValidate,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+            if (state.hasLocationRetrieveError) {
+                ItmDialog(
+                    error = DialogUIState(
+                        titleString = stringResource(id = R.string.courbe_iso_error_title),
+                        messageString = stringResource(id = R.string.courbe_iso_error_message),
+                        primaryActionLabelString = stringResource(id = R.string.courbe_iso_primary_action),
+                        secondaryActionLabelString = stringResource(id = R.string.courbe_iso_secondary_action),
+                        primaryAction = {
+                            onClickBack.invoke()
+                            onDismissRetrieveLocation.invoke()
+                        },
+                        secondaryAction = { onRetryRetrieveLocation() }
+                    )
+                )
+            }
         }
     }
 }

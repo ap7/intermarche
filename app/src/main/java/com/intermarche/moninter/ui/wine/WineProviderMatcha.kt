@@ -80,8 +80,12 @@ class WineProviderMatcha(
 
     init {
         ProcessLifecycleOwner.get().lifecycleScope.launch {
-            ProcessLifecycleOwner.get().lifecycle.repeatOnLifecycle(state = Lifecycle.State.STARTED) {
-                FeatureFlippingLocal.observeFeatureFlippingState(FeatureFlippingConfig.getMatchaWineId())
+            ProcessLifecycleOwner.get().lifecycle.repeatOnLifecycle(
+                state = Lifecycle.State.STARTED
+            ) {
+                FeatureFlippingLocal.observeFeatureFlippingState(
+                    FeatureFlippingConfig.getMatchaWineId()
+                )
                     ?.combine(
                         userStoresManager.observeStoreStatusSafe().filter {
                             it.isPresent && it.get().store.eCommerceIsAvailable()

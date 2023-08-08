@@ -58,7 +58,7 @@ dependencies {
     implementation "io.reactivex.rxjava2:rxandroid:$rxandroid_version"
     implementation "io.reactivex.rxjava2:rxkotlin:$rxjava_version"
     implementation "androidx.lifecycle:lifecycle-process:$lifecycle_process_version"
-    kapt "androidx.lifecycle:lifecycle-common-java8:$lifecycle_process_version"
+    kapt "androidx.lifecycle:lifecycle-compiler:$lifecycle_process_version"
     implementation "androidx.lifecycle:lifecycle-runtime-ktx:$androidx_lifecycle_version"
 
 }

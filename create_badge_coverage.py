@@ -1,4 +1,4 @@
-import getopt
+import os
 
 import gitlab
 import sys

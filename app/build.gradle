@@ -400,7 +400,10 @@ dependencies {
     implementation "androidx.camera:camera-view:$camerax_version"
     implementation "com.google.android.gms:play-services-mlkit-barcode-scanning:$mlkit_barcode_version"
 
-    implementation("com.github.matchawine:advisor-android:$matcha_wine_version")
+    implementation("com.github.matchawine:advisor-android:$matcha_wine_version"){
+        exclude group: 'androidx.appcompat', module: 'appcompat'
+        exclude group: 'com.google.android.material', module: 'material'
+    }
     testImplementation project(':commons-test')
     testImplementation project(':domain-fixtures')
 

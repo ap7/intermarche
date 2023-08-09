@@ -3292,5 +3292,8 @@
     <string name="delivery_shipping_legal_notice_dialog_desc">T_C’est une livraison effectuée par un particulier, engagé par l’un de nos partenaires de livraison.</string>
     <string name="payment_method_title">T_Votre mode de paiement</string>
     <string name="payment_type_online">T_Paiement par carte bancaire</string>
+
+    <string name="store_detail_gas_station_hours_title">T_Horaires Station-service</string>
+    <string name="store_detail_services_title_details">T_Dans votre station-service</string>
 </resources>
 

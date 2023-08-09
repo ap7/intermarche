@@ -22,6 +22,7 @@ import com.intermarche.moninter.domain.cart.ShippingTypeEnum.STD
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.TimeSlot
 import com.intermarche.moninter.domain.store.fullStoreName
+import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
 import com.intermarche.moninter.utils.TimeFormatter
@@ -250,12 +251,12 @@ private fun ItmOpeningsData.nextOpenTimeSlot(): Pair<TimeSlot?, String> {
     return Pair(nextTimeSlotResult, wordingResult)
 }
 
-fun timeSlotCloseDate(timeSlot: TimeSlot): ZonedDateTime {
-    return ZonedDateTime.now().withHour(timeSlot.to.hour).withMinute(timeSlot.to.minute)
+fun timeSlotCloseDate(timeSlot: TimeSlot, now: ZonedDateTime = ZonedDateTime.now()): ZonedDateTime {
+    return now.withHour(timeSlot.to.hour).withMinute(timeSlot.to.minute)
 }
 
-fun timeSlotOpenDate(timeSlot: TimeSlot): ZonedDateTime {
-    return ZonedDateTime.now().withHour(timeSlot.from.hour).withMinute(timeSlot.from.minute)
+fun timeSlotOpenDate(timeSlot: TimeSlot, now: ZonedDateTime = ZonedDateTime.now()): ZonedDateTime {
+    return now.withHour(timeSlot.from.hour).withMinute(timeSlot.from.minute)
 }
 
 fun ItmOpeningsData.computeOpenTillMessage(context: Context, withFont: Boolean = false): String? {
@@ -283,7 +284,7 @@ fun ItmOpeningsData.computeOpenTillMessage(context: Context, withFont: Boolean =
     }
 }
 
-fun ItmOpeningsData.computeOpenTillMessage(context: Context): StoreOpenTillMessageUi? {
+fun ItmOpeningsData.computeOpenTillMessage(context: Context, now: Now): StoreOpenTillMessageUi? {
     val state = computeState()
 
     return when (state.first) {
@@ -291,7 +292,7 @@ fun ItmOpeningsData.computeOpenTillMessage(context: Context): StoreOpenTillMessa
             StoreOpenTillMessageUi.StoreState.OPEN,
             context.getString(
                 R.string.store_locator_list_item_store_opened_until,
-                TimeFormatter.format(timeSlotCloseDate(state.second))
+                TimeFormatter.format(timeSlotCloseDate(state.second, now.zonedDateTime()))
             )
         )
         StoreState.CLOSING_SOON -> StoreOpenTillMessageUi(
@@ -302,7 +303,7 @@ fun ItmOpeningsData.computeOpenTillMessage(context: Context): StoreOpenTillMessa
             StoreOpenTillMessageUi.StoreState.ClOSED,
             context.getString(
                 R.string.store_locator_list_item_store_state_will_open,
-                TimeFormatter.format(timeSlotOpenDate(state.second))
+                TimeFormatter.format(timeSlotOpenDate(state.second, now.zonedDateTime()))
             )
         )
         StoreState.CLOSED_WILL_OPEN_NEXT_DAYS -> StoreOpenTillMessageUi(
@@ -311,7 +312,7 @@ fun ItmOpeningsData.computeOpenTillMessage(context: Context): StoreOpenTillMessa
                 R.string.store_locator_list_item_store_state_will_open_next_date,
                 state.third,
                 TimeFormatter.format(
-                    timeSlotOpenDate(state.second)
+                    timeSlotOpenDate(state.second, now.zonedDateTime())
                 )
             )
         )

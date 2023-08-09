@@ -5,6 +5,7 @@ import androidx.annotation.Keep
 import androidx.annotation.StringRes
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.StoreOpenTillMessageUi
+import com.intermarche.moninter.domain.gasstation.GasStationDetails
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.ui.home.UiHomeProspectus
@@ -13,6 +14,7 @@ import javax.annotation.concurrent.Immutable
 @Keep
 data class StoreDetailUiState(
     val store: Store? = null,
+    val gasStation: GasStationDetails? = null,
     val storeOpenTillMessageUi: StoreOpenTillMessageUi? = null,
     val isLoading: Boolean = false,
     val canChangeStore: Boolean? = null,
@@ -44,7 +46,12 @@ data class GasStationDetailsUi(
     val hasGasStation: Boolean = false,
     val is24: Boolean = false,
     val isOpen: Boolean = false,
-    val openingMessage: StoreOpenTillMessageUi? = null
+    val address: String? = null,
+    val openingMessage: StoreOpenTillMessageUi? = null,
+    val openingDaysUi: List<OpeningDayUi> = emptyList(),
+    val exceptionalOpenings: List<String> = emptyList(),
+    val exceptionalClosures: List<String> = emptyList(),
+    val services: List<Pair<String, String>> = emptyList()
 )
 
 @Keep
@@ -95,11 +102,15 @@ fun Store.AccessMode.toStoreDeliveryTypeUi() = when (this) {
 sealed class StoreDetailActions {
     object GoToShop : StoreDetailActions()
     data class ChangeStore(val store: Store) : StoreDetailActions()
-    object GoToItinerary : StoreDetailActions()
+    object GoToStore : StoreDetailActions()
+    object GoToGasStation : StoreDetailActions()
     data class CallStore(val phoneNumber: String) : StoreDetailActions()
     object OnBackPressed : StoreDetailActions()
     object RetryStoreDetailsCall : StoreDetailActions()
-    data class ChangeBottomSheetState(val isExpanded: Boolean, val content: BottomSheetContentType) :
+    data class ChangeBottomSheetState(
+        val isExpanded: Boolean,
+        val content: BottomSheetContentType
+    ) :
         StoreDetailActions()
 
     data class RedirectToServiceUrl(val url: String) : StoreDetailActions()

@@ -73,8 +73,11 @@ class StoreDetailActivity :
                 viewModel.changeStore(false)
             }
 
-            StoreDetailActions.GoToItinerary -> {
-                viewModel.getLastKnownLocation()
+            is StoreDetailActions.GoToStore -> {
+                viewModel.goToStore()
+            }
+            is StoreDetailActions.GoToGasStation -> {
+                viewModel.goToGasStation()
             }
 
             StoreDetailActions.GoToShop -> {
@@ -136,7 +139,15 @@ class StoreDetailActivity :
                             }
                         }
 
-                        BottomSheetContentType.GAS_STATION -> Unit
+                        BottomSheetContentType.GAS_STATION -> {
+                            GasStationDetailsCompose(
+                                state.value.gasStationDetailsUi,
+                                onAction = { action ->
+                                    manageAction(action)
+                                }
+                            )
+                        }
+
                         BottomSheetContentType.STORE_SERVICES -> {
                             state.value.store?.storeGroupedServices?.let {
                                 StoreServicesCompose(

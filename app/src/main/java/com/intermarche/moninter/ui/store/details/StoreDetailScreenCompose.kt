@@ -47,6 +47,7 @@ import com.intermarche.moninter.ui.designsystem.atoms.ItmDivider
 import com.intermarche.moninter.ui.designsystem.atoms.ItmFilledButton
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.atoms.ItmTextButton
+import com.intermarche.moninter.ui.designsystem.atoms.SecondaryOutlinedButtonBlack
 import com.intermarche.moninter.ui.designsystem.atoms.SegmentedButtonConfig
 import com.intermarche.moninter.ui.designsystem.atoms.SegmentedButtons
 import com.intermarche.moninter.ui.designsystem.atoms.TagLightenError
@@ -141,7 +142,7 @@ fun StoreInfoCompose(
                     firstButton = SegmentedButtonConfig(
                         label = stringResource(id = R.string.store_detail_cta_itinerary_label),
                         image = R.drawable.ic_itinerary_image,
-                        action = StoreDetailActions.GoToItinerary
+                        action = StoreDetailActions.GoToStore
                     ),
                     secondButton = SegmentedButtonConfig(
                         label = stringResource(id = R.string.store_detail_cta_call_label),
@@ -411,15 +412,12 @@ fun GasStationOpeningStateEntryCardCompose(
         modifier = modifier.fillMaxWidth(),
         withElevation = true,
         onClick = {
-            /*
-            will be done next ticket
             onAction(
                 StoreDetailActions.ChangeBottomSheetState(
                     true,
                     BottomSheetContentType.GAS_STATION
                 )
             )
-             */
         }
     ) {
         Row(
@@ -623,14 +621,135 @@ fun StoreOpeningDaysCompose(
     }
 }
 
+@Composable
+fun GasStationDetailsCompose(
+    detailsUiState: GasStationDetailsUi,
+    onAction: (StoreDetailActions) -> Unit
+) {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier
+            .background(ItmColors.white)
+            .fillMaxSize()
+            .padding(vertical = 16.dp, horizontal = 24.dp)
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            TextTitle1(labelRes = R.string.store_detail_gas_station_timeslot_title)
+            ItmTextButton(
+                labelRes = R.string.close_dialog,
+                onClick = {
+                    onAction(
+                        StoreDetailActions.ChangeBottomSheetState(
+                            false,
+                            BottomSheetContentType.OPENING_DAYS
+                        )
+                    )
+                }
+            )
+        }
+        detailsUiState.address?.takeIf { it.isNotBlank() }?.let { TextContentMR(it) }
+        SecondaryOutlinedButtonBlack(
+            label = stringResource(id = R.string.store_detail_cta_itinerary_label),
+            iconRes = R.drawable.ic_itinerary_image,
+            onClick = {
+                onAction.invoke(StoreDetailActions.GoToGasStation)
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 24.dp)
+        )
+        GasStationDetailsOpenings(detailsUiState, Modifier.fillMaxWidth())
+        if (detailsUiState.services.isNotEmpty()) {
+            SubtitleB(labelRes = R.string.store_detail_services_title_details)
+            detailsUiState.services.forEach {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 8.dp)
+                ) {
+                    LoadImage(imageUrl = it.second, modifier = Modifier.size(24.dp))
+                    TextContentMR(labelString = it.first)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun GasStationDetailsOpenings(detailsUiState: GasStationDetailsUi, modifier: Modifier = Modifier) {
+    Row(
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = modifier
+    ) {
+        SubtitleB(labelRes = R.string.store_detail_gas_station_hours_title)
+        if (!detailsUiState.isOpen) {
+            TagLightenError(
+                text = detailsUiState.openingMessage?.hourMessage ?: "",
+                modifier = Modifier.padding(4.dp)
+            )
+        } else {
+            TagLightenPositive(
+                text = if (detailsUiState.is24) {
+                    stringResource(id = R.string.store_locator_list_item_gas_station_type)
+                } else {
+                    detailsUiState.openingMessage?.hourMessage ?: ""
+                },
+                modifier = Modifier.padding(4.dp)
+            )
+        }
+    }
+    if (!detailsUiState.is24 && detailsUiState.isOpen) {
+        detailsUiState.openingDaysUi.forEach {
+            Row(Modifier.fillMaxWidth()) {
+                if (it.isBold) {
+                    TextContentMB(
+                        labelString = it.day,
+                        modifier = Modifier.defaultMinSize(minWidth = 72.dp)
+                    )
+                    Spacer(modifier = Modifier.width(24.dp))
+                    TextContentMB(labelString = it.time)
+                } else {
+                    TextContentMR(
+                        labelString = it.day,
+                        modifier = Modifier.defaultMinSize(minWidth = 72.dp)
+                    )
+                    Spacer(modifier = Modifier.width(24.dp))
+                    TextContentMR(labelString = it.time)
+                }
+            }
+        }
+    }
+    if (detailsUiState.exceptionalOpenings.isNotEmpty()) {
+        Spacer(modifier = Modifier.height(24.dp))
+        SubtitleB(labelRes = R.string.exceptional_opening_days_sheet_title)
+        detailsUiState.exceptionalOpenings.forEach { text ->
+            TextContentMR(labelString = text)
+        }
+    }
+    if (detailsUiState.exceptionalClosures.isNotEmpty()) {
+        Spacer(modifier = Modifier.height(24.dp))
+        SubtitleB(labelRes = R.string.exceptional_closure_days_sheet_title)
+        detailsUiState.exceptionalClosures.forEach { text ->
+            TextContentMR(labelString = text)
+        }
+    }
+}
+
 @Preview
 @Composable
 private fun StoreHeaderInfoPreview() {
     MonInterTheme {
         StoreInfoCompose(
             StoreDetailUiState(
-                eCommerceStore,
-                StoreOpenTillMessageUi(
+                store = eCommerceStore,
+                storeOpenTillMessageUi = StoreOpenTillMessageUi(
                     StoreOpenTillMessageUi.StoreState.OPEN,
                     "Ouvert jusqu’à 20H00"
                 )

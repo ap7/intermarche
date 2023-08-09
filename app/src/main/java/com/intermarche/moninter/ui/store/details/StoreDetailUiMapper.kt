@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.store.details
 
 import android.content.Context
+import androidx.annotation.WorkerThread
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.computeOpenTillMessage
 import com.intermarche.moninter.core.currentWeekDaysList
@@ -13,6 +14,8 @@ import com.intermarche.moninter.core.isExceptionalClosingNow
 import com.intermarche.moninter.core.isExceptionalOpeningNow
 import com.intermarche.moninter.core.toOpenings
 import com.intermarche.moninter.core.topOpenings
+import com.intermarche.moninter.domain.gasstation.GasStationDetailAddress
+import com.intermarche.moninter.domain.gasstation.GasStationDetailService
 import com.intermarche.moninter.domain.gasstation.GasStationDetails
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.containsGasStationServices
@@ -29,50 +32,47 @@ interface StoreDetailUiMapper {
 }
 
 class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMapper {
+    @WorkerThread
     override fun map(store: Store, gasStation: GasStationDetails?, now: Now) = StoreDetailUiState(
         store = store,
+        gasStation = gasStation,
         gasStationDetailsUi = GasStationDetailsUi(
-            FeatureFlippingConfig.isGasStationStoreEnabled() &&
+            hasGasStation = FeatureFlippingConfig.isGasStationStoreEnabled() &&
                 store.containsGasStationServices(),
-            store.hasGasStation24(),
-            gasStation?.isGasStationOpen(store, now.localDateTime()) ?: false,
-            gasStation?.topOpenings(now.localDateTime())?.computeOpenTillMessage(context)
+            is24 = store.hasGasStation24(),
+            isOpen = gasStation?.isGasStationOpen(store, now.localDateTime()) ?: false,
+            address = gasStation?.address?.getReadableAddress(),
+            openingMessage = gasStation?.topOpenings(now.localDateTime())
+                ?.computeOpenTillMessage(context, now),
+            openingDaysUi = gasStation?.openingDays?.map {
+                it.convertToOpeningDayUi(store, context)
+            } ?: emptyList(),
+            exceptionalOpenings = gasStation?.exceptionalDates
+                ?.getExceptionalOpenings(now.localDateTime())
+                ?.convertToReadableExceptionalDate().orEmpty(),
+            exceptionalClosures = gasStation?.exceptionalDates
+                ?.getExceptionalClosings(now.localDateTime())
+                ?.convertToReadableExceptionalDate().orEmpty(),
+            services = gasStation?.services?.mapNotNull { it.toUiState() }.orEmpty()
         ),
         storeOpenTillMessageUi = store.toOpenings(now.localDateTime())
-            .computeOpenTillMessage(context),
+            .computeOpenTillMessage(context, now),
         storeOpeningDatesSheetUi = StoreOpeningDatesSheetUi(
             openingDaysUi = store.openingDays.map {
-                OpeningDayUi(
-                    it.dayOfWeek.getLabel() + isExceptionOpeningSuffix(it, store),
-                    getTimeSlotUiLabel(
-                        context,
-                        it,
-                        store.getExceptionalClosings(),
-                        store.getExceptionalOpenings()
-                    ),
-                    it.dayOfWeek == now().dayOfWeek
-                )
+                it.convertToOpeningDayUi(store, context)
             },
-            store.getExceptionalOpenings()?.mapNotNull {
-                it.date?.let {
-                    if (it.from == it.to) {
-                        it.getLabelFrom(true, true)
-                    } else {
-                        it.getLabel()
-                    }
-                }
-            } ?: emptyList(),
-            store.getExceptionalClosings()?.mapNotNull {
-                it.date?.let {
-                    if (it.from == it.to) {
-                        it.getLabelFrom(true, true)
-                    } else {
-                        it.getLabel()
-                    }
-                }
-            } ?: emptyList()
-        )
+            store.getExceptionalOpenings()?.convertToReadableExceptionalDate().orEmpty(),
+            store.getExceptionalClosings()?.convertToReadableExceptionalDate().orEmpty()
+        ),
     )
+
+    private fun GasStationDetailService.toUiState(): Pair<String, String>? {
+        val label = label
+        val pictoUrl = pictoUrl
+        return if (label != null && pictoUrl != null) {
+            label to pictoUrl
+        } else null
+    }
 
     private fun GasStationDetails.isGasStationOpen(
         store: Store,
@@ -83,9 +83,11 @@ class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMappe
             exceptionalDates.isExceptionalClosingNow(currentTime) -> {
                 false
             }
+
             is24 || exceptionalDates.isExceptionalOpeningNow(currentTime) -> {
                 true
             }
+
             else -> {
                 openingDays.firstOrNull { it.dayOfWeek == currentTime.dayOfWeek }
                     ?.let { openingDay ->
@@ -108,9 +110,11 @@ class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMappe
         exceptionalOpeningDates?.currentWeekDaysList()?.firstOrNull {
             it.dayOfWeek == openingDay.dayOfWeek
         }?.let {
-            it.exceptionalDate.slots.getSlotLabel().takeUnless { it.isNullOrBlank() } ?: ""
+            it.exceptionalDate.slots.getSlotLabel().takeUnless { it.isNullOrBlank() }
+                ?: ""
         } ?: if (openingDay.slots.isEmpty())
-            context.getString(R.string.closed) else openingDay.slots.getSlotLabel() ?: ""
+            context.getString(R.string.closed) else openingDay.slots.getSlotLabel()
+            ?: ""
     }
 
     private fun isExceptionOpeningSuffix(
@@ -127,4 +131,31 @@ class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMappe
             separator = "   ",
             transform = { "${it?.from?.uiFormat()} - ${it?.to?.uiFormat()}" }
         )
+
+    fun Store.OpeningDay.convertToOpeningDayUi(store: Store, context: Context) =
+        OpeningDayUi(
+            dayOfWeek.getLabel() + isExceptionOpeningSuffix(this, store),
+            getTimeSlotUiLabel(
+                context,
+                this,
+                store.getExceptionalClosings(),
+                store.getExceptionalOpenings()
+            ),
+            dayOfWeek == now().dayOfWeek
+        )
+
+    private fun List<Store.ExceptionalDate>?.convertToReadableExceptionalDate() =
+        this?.mapNotNull { date ->
+            date.date?.let {
+                if (it.from == it.to) {
+                    it.getLabelFrom(true, true)
+                } else {
+                    it.getLabel()
+                }
+            }
+        } ?: emptyList()
+
+    private fun GasStationDetailAddress?.getReadableAddress() = this?.let {
+        it.address + "\n" + it.zipCode + " " + it.city
+    } ?: ""
 }

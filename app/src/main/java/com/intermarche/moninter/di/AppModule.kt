@@ -2087,7 +2087,10 @@ class AppModule(private val application: Application) {
     )
 
     @Provides
-    fun provideStoreUiMapper(context: Context): StoreUiMapper = StoreUiMapperImp(context)
+    fun provideStoreUiMapper(
+        context: Context,
+        now: Now
+    ): StoreUiMapper = StoreUiMapperImp(context, now)
 
     @Provides
     fun provideChangeStoreManager(

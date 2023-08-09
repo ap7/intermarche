@@ -12,6 +12,7 @@ import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.gasstation.GasStationUseCase
 import com.intermarche.moninter.domain.product.search.ProductSearchRepository
+import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.Store
@@ -166,10 +167,24 @@ class StoreDetailViewModel(
         }
     }
 
-    fun getLastKnownLocation() {
+    fun goToStore() {
+        getLastKnownLocation(_state.value.store?.address)
+    }
+
+    fun goToGasStation() {
+        _state.value.gasStation?.address?.let {
+            getLastKnownLocation(
+                Store.Address(
+                    null, it.address, LatLon(it.latitude ?: 0.0, it.longitude ?: 0.0), it.zipCode
+                )
+            )
+        }
+    }
+
+    private fun getLastKnownLocation(addressToGo: Store.Address?) {
         viewModelScope.launch(backgroundDispatcher) {
             val location = locationSource.getLastLocation().getOrNull()
-            _state.value.store?.address?.let {
+            addressToGo?.let {
                 _event.emit(StoreDetailUiEvent.LastKnownLocationFetch(location, it))
             }
         }

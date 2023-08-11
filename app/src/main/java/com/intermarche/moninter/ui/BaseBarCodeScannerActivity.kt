@@ -182,7 +182,7 @@ abstract class BaseBarCodeScannerActivity(
                         .addOnSuccessListener(cameraExecutor) { barcodeList ->
                             if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
                                 val barcode = barcodeList.firstOrNull()
-                                barcode?.rawValue?.let { value ->
+                                barcode?.displayValue?.let { value ->
                                     if (lastBarCode != value) {
                                         lifecycle.coroutineScope.launch(Dispatchers.Main) {
                                             notifyDetection()

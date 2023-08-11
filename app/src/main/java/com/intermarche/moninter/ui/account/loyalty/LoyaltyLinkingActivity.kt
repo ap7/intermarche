@@ -10,6 +10,7 @@ import android.widget.EditText
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.domain.ServiceUnavailableException
@@ -27,6 +28,7 @@ import com.intermarche.moninter.ui.account.signup.credentials.SignUpCredentialsA
 import com.intermarche.moninter.ui.shared.views.form.Field.FirstNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.LastNameField
 import com.intermarche.moninter.ui.shared.views.form.Field.LoyaltyCardField
+import com.intermarche.moninter.ui.shared.views.form.Field.LoyaltyCardField.MAX_CARD_NUMBER_LENGTH
 import com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import com.intermarche.moninter.ui.shared.views.getDrawableRightOnTouchListener
@@ -107,6 +109,7 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
     private val fidNumberInput by bindView<FormTextInputLayout>(
         R.id.loyalty_association_form_textinput_card_number
     )
+    private val fidNumberLength by bindView<TextView>(R.id.text_count_fid)
     private val formValidator = FormValidator()
     private val compositeDisposable = CompositeDisposable()
     private var alertDialog: AlertDialog? = null
@@ -324,7 +327,20 @@ class LoyaltyLinkingActivity : LoyaltyFlowActivity(R.layout.loyalty_linking_acti
             editText?.let {
                 it.setOnTouchListener(it.getDrawableRightOnTouchListener { startBarcodeScanner() })
             }
-            textChangeListener = viewModel.form::loyaltyCardNumber::set
+            textChangeListener = {
+                error = ""
+                val length = it.length
+                val textColor = if (length > MAX_CARD_NUMBER_LENGTH) {
+                    R.color.error
+                } else {
+                    R.color.grey600
+                }
+                fidNumberLength.setTextColor(
+                    ContextCompat.getColor(this@LoyaltyLinkingActivity, textColor)
+                )
+                fidNumberLength.text = "${it.length}/$MAX_CARD_NUMBER_LENGTH"
+                viewModel.form::loyaltyCardNumber::set
+            }
         }
 
         formValidator.getNextEmptyField()?.requestFocus()

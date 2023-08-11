@@ -508,6 +508,7 @@
     <string name="loyalty_validate_error_already_associated_title">O cartão já está associado a outra conta. Por favor, contacte o serviço de apoio ao cliente.</string>
     <string name="loyalty_linking_button">@string/validate</string>
     <string name="loyalty_linking_card_number">Número do cartão de poupança</string>
+    <string name="loyalty_linking_card_number_length">T_0/19</string>
     <string name="loyalty_linking_title">Associar o meu cartão</string>
     <string name="loyalty_setup_linking_cta">Ativar o meu cartão</string>
     <string name="loyalty_signup_desc">Antes de criar ou associar o seu cartão de poupança, tem de se registar. As vantagens Intermarché são suas.</string>

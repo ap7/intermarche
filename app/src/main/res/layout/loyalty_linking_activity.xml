@@ -38,33 +38,51 @@
                 android:paddingHorizontal="@dimen/form_horizontal_margin_small"
                 android:text="@string/loyalty_link_faq_messsage"/>
 
-            <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
-                android:id="@+id/loyalty_association_form_textinput_card_number"
+            <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="33dp"
-                android:paddingHorizontal="@dimen/form_horizontal_margin_small"
-                android:layout_marginBottom="@dimen/value_2dp"
-                app:isRequired="true">
+                android:layout_height="wrap_content">
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/loyalty_association_edittext_card_number"
-                    style="@style/AppTheme.TextAppearance.EditText"
+                <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
+                    android:id="@+id/loyalty_association_form_textinput_card_number"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:drawableEnd="@drawable/ic_barcode"
-                    android:hint="@string/loyalty_linking_card_number"
-                    android:inputType="number"
-                    android:lineSpacingMultiplier="1.31"
-                    android:maxLines="1" />
+                    android:layout_marginTop="33dp"
+                    android:layout_marginBottom="@dimen/value_2dp"
+                    android:paddingHorizontal="@dimen/form_horizontal_margin_small"
+                    app:isRequired="true"
+                    app:layout_constraintTop_toTopOf="parent">
 
-            </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/loyalty_association_edittext_card_number"
+                        style="@style/AppTheme.TextAppearance.EditText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:drawableEnd="@drawable/ic_barcode"
+                        android:hint="@string/loyalty_linking_card_number"
+                        android:inputType="number"
+                        android:lineSpacingMultiplier="1.31"
+                        android:maxLines="1" />
+
+                </com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout>
+
+                <TextView
+                    android:id="@+id/text_count_fid"
+                    style="@style/contentSB"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:layout_marginEnd="4dp"
+                    android:paddingHorizontal="@dimen/form_horizontal_margin_small"
+                    android:text="@string/loyalty_linking_card_number_length"
+                    android:textColor="@color/grey600"
+                    app:layout_constraintTop_toBottomOf="@id/loyalty_association_form_textinput_card_number" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
             <com.intermarche.moninter.ui.shared.views.form.FormTextInputLayout
                 android:id="@+id/loyalty_association_form_textinput_firstname"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="33dp"
+                android:layout_marginTop="8dp"
                 android:paddingHorizontal="@dimen/form_horizontal_margin_small"
                 app:isRequired="true">
 

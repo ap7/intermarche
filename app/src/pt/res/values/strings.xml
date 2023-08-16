@@ -95,7 +95,7 @@
     <string name="account_preferences_request_cellphone_title">Mais devagar\u00a0!</string>
     <string name="account_preferences_request_cellphone_contents">Deve introduzir um número de telemóvel para receber as promoções e novidades do Intermarché</string>
     <string name="account_prefs_cellphone_hint">N.º de telemóvel</string>
-    <string name="account_preferences_cgu_text"><![CDATA[Relembramos que a criação e utilização da sua conta Drive Intermarché estão sujeitas aos <a href="https://www.intermarche.com/informations-legales/mentions-legales">termos e condições gerais de utilização do site</a>.]]></string>
+    <string name="account_preferences_cgu_text"><![CDATA[Relembramos que a criação e utilização da sua conta Drive Intermarché estão sujeitas aos <a href="https://www.loja-online.intermarche.pt/legal-informations/legal-notices">termos e condições gerais de utilização do site</a>.]]></string>
     <string name="account_preferences_mandatory_fields">* Campo obrigatório</string>
     <string name="account_title">A minha conta</string>
     <string name="account_deeplink_title">A minha conta</string>
@@ -152,7 +152,7 @@
   do direito de oposição, do direito à portabilidade dos seus dados e do direito de definir indicações relativas à conservação, ao apagamento
   e à comunicação dos seus dados pessoais após o seu falecimento.<br/>
   Para saber mais sobre o processamento dos seus dados e a gestão dos seus direitos, clique
-  <a href="https://www.intermarche.com/informations-legales/donnees-personnelles-et-cookies">aqui</a>".]]></string>
+  <a href="https://www.loja-online.intermarche.pt/sign/magazine/politica-de-privacidade">aqui</a>".]]></string>
     <string name="preferences_form_offers_title">Usufrua de ofertas e novidades</string>
     <string name="preferences_form_communication_title">Informamos que as suas comunicações poderão ser personalizadas em função das suas compras e das preferências indicadas na sua conta.</string>
     <string name="preferences_form_get_local_offers">Quero receber ofertas e dicas do Intermarché:</string>
@@ -1091,7 +1091,9 @@
     <string name="signin_prompt_password">Palavra-passe</string>
 
     <string name="signup_create_account_cta">Criar uma conta</string>
-    <string name="signup_terms_of_service">Ao criar a minha conta, confirmo ter mais de 18 anos e aceito <a href="https://www.intermarche.com/informations-legales/mentions-legales">as condições gerais de utilização</a> do serviço.</string>
+    <string name="signup_terms_of_service"><![CDATA[
+    Ao criar a minha conta, confirmo ter mais de 18 anos e aceito <a href="https://www.intermarche.com/informations-legales/mentions-legales">as condições gerais de utilização</a> do serviço.
+    ]]></string>
 
     <string name="signup_account_creation_with_google">com o Google</string>
     <string name="signup_account_creation_with_apple">com o Apple</string>
@@ -2334,7 +2336,7 @@
     <string name="smart_questionnaire_quitting_message">É necessário responder às 3 primeiras perguntas para usufruir de uma pontuação personalizada nos produtos.</string>
     <string name="smart_conso_recap_top_text">Escolha os produtos que melhor correspondem às suas expectativas com o serviço ConsoMieux. \n\nPara isso, responda a algumas questões. Com as suas respostas, a Innit, especialista independente em nutrição, poderá adaptar a pontuação dos produtos às suas preferências alimentares.\n\nE não só! Ao introduzir as suas preferências, beneficia ainda de recomendações e informações personalizadas sobre produtos. \n\nVisto que as suas necessidades evoluem ao longo do tempo, pode alterar ou completar as suas preferências a qualquer momento.</string>
     <string name="conset_smart_conso_text">Aceito que os meus dados relativos a preferências alimentares sejam utilizados pelo Intermarché para efeitos de personalização da minha experiência de cliente.</string>
-    <string name="conset_smart_conso_text_html"><![CDATA[Consulte <font color="#5B8D5E"> <a href="tos"> <b> as condições gerais de utilização</b></a></font> e a <font color="#5B8D5E"><b><a href="https://www.intermarche.com/informations-legales/donnees-personnelles-et-cookies">política de dados pessoais e cookies</a></b></font>]]></string>
+    <string name="conset_smart_conso_text_html"><![CDATA[Consulte <font color="#5B8D5E"> <a href="tos"> <b> as condições gerais de utilização</b></a></font> e a <font color="#5B8D5E"><b><a href="https://www.loja-online.intermarche.pt/sign/magazine/politica-de-privacidade">política de dados pessoais e cookies</a></b></font>]]></string>
     <string name="accept">Aceito</string>
     <string name="decline">Não aceito</string>
     <string name="milestone_continue">Continuar</string>

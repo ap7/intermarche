@@ -108,6 +108,7 @@
                             android:layout_height="wrap_content"
                             android:background="@color/grey50"
                             android:orientation="vertical"
+                            visible="@{model.newsletterVisibility}"
                             android:padding="@dimen/value_16dp">
 
                             <!-- Newsletter -->

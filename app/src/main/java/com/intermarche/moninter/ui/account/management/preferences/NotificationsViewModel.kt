@@ -24,6 +24,7 @@ import com.intermarche.moninter.domain.account.OptinStatus
 import com.intermarche.moninter.domain.account.UpdateOptInsUseCase
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.MobileNotificationsManager
+import com.intermarche.moninter.tools.isFrFlavor
 import com.intermarche.moninter.ui.shared.viewmodel.ActionViewModel
 import com.intermarche.moninter.ui.shared.viewmodel.EmptyStateViewModel
 import com.intermarche.moninter.ui.utils.error.toCommonErrorStringRes
@@ -41,6 +42,8 @@ class NotificationsViewModel(
 ) : ViewModel(), DefaultLifecycleObserver {
 
     val onNotificationPrefsChanged: MutableLiveData<Boolean> = MutableLiveData()
+
+    val newsletterVisibility: Boolean = isFrFlavor()
 
     private val compositeDisposable = CompositeDisposable()
 

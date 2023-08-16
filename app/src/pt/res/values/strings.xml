@@ -1528,7 +1528,7 @@
     <string name="account_info_item_profile">O meu perfil</string>
     <string name="account_info_item_address">As minhas moradas</string>
     <string name="account_info_item_means_of_payment">Meus métodos de pagamento</string>
-    <string name="account_info_item_credentials">Minhas dados de acesso</string>
+    <string name="account_info_item_credentials">Dados de acesso</string>
     <string name="account_info_item_consents">Mes consentimentos</string>
     <string name="account_info_item_preferences">Minhas preferências</string>
     <string name="account_info_screen_title">Minhas informações</string>

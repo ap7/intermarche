@@ -2826,11 +2826,10 @@
     <string name="store_locator_list_item_secondary_button_text">Mais informações</string>
     <string name="store_locator_list_item_primary_button_text">Escolher esta loja</string>
     <string name="store_locator_list_item_gas_station">Posto de combustível</string>
-    <string name="store_locator_list_item_gas_station_type">24/7</string>
     <string name="store_locator_flow_title_when_store_present">Alterar a loja</string>
     <string name="store_locator_flow_title">Escolher uma loja</string>
 
-    !--mdd-->
+    <!--mdd-->
     <string name="see_all_mdd_products">Ver os produtos</string>
     <!--home_slider_promo-->
 
@@ -3296,5 +3295,6 @@
 
     <string name="store_detail_gas_station_hours_title">T_Horaires Station-service</string>
     <string name="store_detail_services_title_details">T_Dans votre station-service</string>
+    <string name="store_locator_list_item_gas_station_type">T_Ouvert 24/7</string>
 </resources>
 

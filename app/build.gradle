@@ -579,7 +579,7 @@ private setupDebugPTBuildConfig(variant, defaultEnvironment) {
     variant.buildConfigField "String", "GAMES_URL", "\"https://www.intermarche.com/avantages-fidelite/jeux-concours-app/\""
 
     variant.buildConfigField "String", "CDN_URL", "\"https://int-cdn.dev.intermarche.pt/\""
-    variant.buildConfigField "String", "CDN_URL_BASE_URL", "\"https://cdn.intermarche.com/\""
+    variant.buildConfigField "String", "CDN_URL_BASE_URL", "\"https://cdn.intermarche.pt/\""
 
 
     variant.buildConfigField "String", "DEFAULT_ENVIRONMENT", "\"${defaultEnvironment}\""

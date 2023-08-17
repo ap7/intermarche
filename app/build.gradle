@@ -197,8 +197,7 @@ android {
 
         pt {
             dimension "country"
-            applicationId "pt.stime.mcommerce"
-            signingConfig signingConfigs.ptRelease
+            applicationId "pt.inm.intermarche"
             manifestPlaceholders = [appAuthRedirectScheme: "com.intermarche.moninter",
                                     appScheme            : "${app_scheme}",
                                     hostName             : "${app_host}",
@@ -234,17 +233,28 @@ android {
         viewBinding true
     }
     applicationVariants.all { variant ->
+        println(variant.getFlavorName())
         switch (variant.buildType.name) {
             case "debug":
                 break
             case "release":
                 variant.outputs.each { output ->
-                    output.versionCodeOverride = generateVersionCode("version_code_release")
+                    var versionCodeKey = "version_code_release"
+                    if (variant.getFlavorName() == "pt") {
+                        versionCodeKey = "version_code_release_pt"
+                    }
+                    println(versionCodeKey)
+                    output.versionCodeOverride = generateVersionCode(versionCodeKey)
                 }
                 break
             default:
                 variant.outputs.each { output ->
-                    output.versionCodeOverride = generateVersionCode("version_code_debug")
+                    var versionCodeKey = "version_code_debug"
+                    if (variant.getFlavorName() == "pt") {
+                        versionCodeKey = "version_code_debug_pt"
+                    }
+                    println(versionCodeKey)
+                    output.versionCodeOverride = generateVersionCode(versionCodeKey)
                 }
                 break
         }

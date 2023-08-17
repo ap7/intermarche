@@ -8,6 +8,7 @@ import com.intermarche.moninter.analytics.RetailMediaFromCalled
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.category.PROMO_SHOP_ID
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.retailmedia.DiptyqueV1
@@ -23,7 +24,6 @@ import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.ui.favourite.FavouriteProductsViewModel
 import com.intermarche.moninter.ui.product.details.ProductDetailsActivity
 import com.intermarche.moninter.ui.productList.BaseListProductFragment
-import com.intermarche.moninter.ui.productList.BaseViewModelProductList
 import com.intermarche.moninter.ui.productList.ShopWineConfig
 import com.intermarche.moninter.ui.recommendation.RecommendationScreenTag
 import com.intermarche.moninter.ui.shared.retailmedia.MarronniersViewModel
@@ -148,7 +148,7 @@ class ShopCategoryFragment :
     override suspend fun shouldAddLuckyCart(): Boolean {
         withContext(Dispatchers.IO) {
         }
-        return parentShopId == BaseViewModelProductList.PROMOTIONS_ID &&
+        return parentShopId == PROMO_SHOP_ID &&
             FeatureFlippingConfig.isLuckyCartProductListEnabled()
     }
 

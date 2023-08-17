@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.store.shop
 import android.os.Parcelable
 import androidx.annotation.Keep
 import com.intermarche.moninter.domain.product.Product
+import com.intermarche.moninter.domain.product.category.PROMO_SHOP_ID
 import kotlinx.parcelize.Parcelize
 
 @Keep
@@ -65,7 +66,7 @@ const val COMMUNITY_FAMILY_SHOP_ID = "2058"
 @Keep
 const val COMMUNITY_BABY_SHOP_ID = "3877"
 
-fun isPromotionsById(shopId: String) = shopId == PROMOTION_SHOP_ID
+fun isPromotionsById(shopId: String) = (shopId == PROMOTION_SHOP_ID) || (shopId == PROMO_SHOP_ID)
 
 fun Shop.hasValidCategory(): Boolean =
     this.categories.any {

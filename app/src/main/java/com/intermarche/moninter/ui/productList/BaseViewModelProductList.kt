@@ -30,6 +30,7 @@ import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.domain.product.search.canFetchEndCapProducts
 import com.intermarche.moninter.domain.store.shop.BaseProductListRepository
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
+import com.intermarche.moninter.domain.store.shop.isPromotionsById
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.RequestState
 import com.intermarche.moninter.ext.rx.ItmSchedulers
@@ -125,7 +126,6 @@ open class BaseViewModelProductList(
     val wineProposalState: StateFlow<WineProposalUiData?> = wineProposalMutableState
 
     companion object {
-        const val PROMOTIONS_ID = "1332"
         private const val FIRST_TWO_EAN: Int = 2
         private const val MIN_PRODUCTS_TO_SHOW_FILTER = 2
         private const val MAX_EDITORIAL_LIST_TILE_COUNT = 2
@@ -455,7 +455,7 @@ open class BaseViewModelProductList(
 
     open fun loadLuckyCartBanner(categoryId: String): Single<LuckyCartAd> {
         val pair = if (isShop) {
-            if (categoryId == PROMOTIONS_ID) Pair(
+            if (isPromotionsById(categoryId)) Pair(
                 LUCKY_CART_PAGE_TYPE.PAGE_DISCOUNT,
                 null
             ) else Pair(PAGE_SHOP, categoryId)

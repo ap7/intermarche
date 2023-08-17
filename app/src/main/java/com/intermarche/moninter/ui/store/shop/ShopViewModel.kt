@@ -21,7 +21,6 @@ import com.intermarche.moninter.domain.store.eCommerceIsAvailable
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.prospectus.ProspectusSummary
 import com.intermarche.moninter.domain.store.shop.GetShopUseCase
-import com.intermarche.moninter.domain.store.shop.PROMOTION_SHOP_ID
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.domain.store.shop.isPromotionsById
 import com.intermarche.moninter.domain.store.user.UserStoresManager
@@ -147,7 +146,8 @@ class ShopViewModel(
     }
 
     fun getBannerImage(shopId: String, imageUrl: String?) {
-        if (isPromotionsById(shopId) && imageUrl.isNullOrBlank()) {
+        val isPromoShop = isPromotionsById(shopId)
+        if (isPromoShop && imageUrl.isNullOrBlank()) {
             bannerImageSrc.set(R.drawable.bg_shop_promotion)
             bannerImageVisibility.set(true)
         } else {
@@ -159,7 +159,7 @@ class ShopViewModel(
                         false
                     }.flatMap {
                         luckyCartUseCase.getLuckyCartAd(
-                            if (shopId == PROMOTION_SHOP_ID) PAGE_DISCOUNT else PAGE_SHOP,
+                            if (isPromoShop) PAGE_DISCOUNT else PAGE_SHOP,
                             categoryId = shopId,
                             it
                         )

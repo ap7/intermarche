@@ -76,7 +76,7 @@ enum class AdvantageTileTypeUI(
         R.drawable.ic_tile_vouchers
     ) {
         override fun isVisible(benefits: BenefitsAdvantages?, loyaltyStatus: LoyaltyStatus) =
-            isFRFlavor() && benefits?.voucher ?: true
+            isFrFlavor() && benefits?.voucher ?: true
     },
     DISCOUNT_CODES(
         51,

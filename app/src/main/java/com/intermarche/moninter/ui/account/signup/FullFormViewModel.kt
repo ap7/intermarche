@@ -16,7 +16,7 @@ import com.intermarche.moninter.domain.account.InvalidEmailException
 import com.intermarche.moninter.domain.account.isMobilePhone
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
-import com.intermarche.moninter.tools.isPtFlavor
+import com.intermarche.moninter.isPtFlavor
 import kotlinx.coroutines.CoroutineDispatcher
 
 abstract class FullFormViewModel(

@@ -14,7 +14,7 @@ appdistrib_pt_auto:
     - .rules_pt_auto
     - .rules_tags_small
   script:
-    - ./gradlew appDistributionUploadPtAuto --serviceCredentialsFile=app/dev-pt.json --groups=portugal-interne --appId=1:697324716954:android:4988193052606d10777023
+    - ./gradlew appDistributionUploadPtAuto --serviceCredentialsFile=app/dev-pt.json --groups=portugal-interne --appId=1:697324716954:android:3fb85e514fdbfdaf777023
 
 build_pt_rc:
   stage: build
@@ -33,4 +33,4 @@ appdistrib_pt_rc:
     - .rules_pt_rc
     - .rules_tags_small
   script:
-    - ./gradlew appDistributionUploadPtRc --serviceCredentialsFile=app/recette-pt.json --groups=team-mobile,portugal --appId=1:548674544705:android:c160dbcbb74570200892c0
+    - ./gradlew appDistributionUploadPtRc --serviceCredentialsFile=app/recette-pt.json --groups=team-mobile,portugal --appId=1:548674544705:android:2a67bc17d814a7950892c0

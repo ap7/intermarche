@@ -208,7 +208,8 @@ class HomeViewModel(
     ).apply {
         tryEmit(false)
     }
-    val consumerPromotionProductBottomSheetState: SharedFlow<Boolean> = _consumerPromotionProductBottomSheetState
+    val consumerPromotionProductBottomSheetState: SharedFlow<Boolean> =
+        _consumerPromotionProductBottomSheetState
 
     private val _currentPromotionProducts: MutableStateFlow<List<Product>> =
         MutableStateFlow(emptyList())
@@ -224,7 +225,8 @@ class HomeViewModel(
     val goToUrl: MutableLiveData<Pair<Uri, String?>> = MutableLiveData()
     val goToShop: MutableLiveData<String> = MutableLiveData()
     val luckyCartAd: MutableLiveData<LuckyCartAd?> = MutableLiveData()
-    private val loyaltyRetry = BehaviorSubject.createDefault(FeatureFlippingConfig.isHomeBlocFidRetryEnabled())
+    private val loyaltyRetry =
+        BehaviorSubject.createDefault(FeatureFlippingConfig.isHomeBlocFidRetryEnabled())
     private val lastOrderRetry = BehaviorSubject.createDefault(Unit)
     private val shopAnimationRetry = PublishSubject.create<Unit>()
     private val nextSlotRetry = PublishSubject.create<Unit>()
@@ -521,19 +523,7 @@ class HomeViewModel(
         _state.update {
             it.copy(
                 orderInfo = lastOrder.value,
-                loyaltyState = Triple(
-                    loyaltyState,
-                    if (isFrFlavor()) {
-                        formatVisitsInfos(
-                            loyaltyState?.infos,
-                            numberVisitToBonus,
-                            LocalDate.now().monthValue - 1
-                        )
-                    } else {
-                        null
-                    },
-                    if (isFrFlavor()) null else loyaltyPortugalUiState
-                )
+                portugalLoyaltyUiData = portugalLoyaltyUiData
             )
         }
     }
@@ -1120,7 +1110,7 @@ class HomeViewModel(
 private fun LoyaltyState?.computeLoyaltyPortugalUiState(
     loyaltyPortugalUiState: LoyaltyPortugalUiState?
 ): HomePortugalLoyaltyUiData {
-    return if (isPTFlavor() && this != null) {
+    return if (isPtFlavor() && this != null) {
         when (status) {
             OK -> loyaltyPortugalUiState ?: EmptyLoyaltyPortugalUiData
             NO_LOYALTY, NOT_CONNECTED -> EmptyLoyaltyPortugalUiData

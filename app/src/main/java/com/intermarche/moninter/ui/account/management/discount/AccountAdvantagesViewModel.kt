@@ -15,7 +15,6 @@ import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.isFrFlavor
 import com.intermarche.moninter.isPtFlavor
-import com.intermarche.moninter.tools.isPtFlavor
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.management.AdvantageTileTypeUI
 import com.intermarche.moninter.ui.home.LoyaltyBalanceUiState

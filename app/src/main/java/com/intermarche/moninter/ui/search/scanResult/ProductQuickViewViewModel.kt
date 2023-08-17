@@ -5,10 +5,10 @@ import androidx.databinding.ObservableField
 import androidx.databinding.ObservableFloat
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
+import com.intermarche.moninter.analytics.SCREEN_SCAN_RESULT_AVAILABLE
+import com.intermarche.moninter.analytics.SCREEN_SCAN_RESULT_SOON
+import com.intermarche.moninter.analytics.SCREEN_SCAN_RESULT_UNAVAILABLE
 import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SCAN_RESULT_AVAILABLE
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SCAN_RESULT_SOON
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SCAN_RESULT_UNAVAILABLE
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.cart.CartType.ALL
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase

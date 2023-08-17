@@ -27,9 +27,9 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.ADD_TO_CART_FROM.SHOPPING_LIST
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
 import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModel

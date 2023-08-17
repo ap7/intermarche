@@ -5,8 +5,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_COMMUNITIES_BUDGET_CHECK
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_COMMUNITIES_BUDGET_FILES
+import com.intermarche.moninter.analytics.SCREEN_COMMUNITIES_BUDGET_CHECK
+import com.intermarche.moninter.analytics.SCREEN_COMMUNITIES_BUDGET_FILES
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.community.CommunityFamilyUseCase
 import com.intermarche.moninter.domain.community.CommunityStatus

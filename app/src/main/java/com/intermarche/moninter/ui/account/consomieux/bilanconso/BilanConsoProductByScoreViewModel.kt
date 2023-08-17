@@ -3,10 +3,10 @@ package com.intermarche.moninter.ui.account.consomieux.bilanconso
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import com.intermarche.moninter.analytics.SCREEN_REPORTS_DETAILS_ERROR
+import com.intermarche.moninter.analytics.SCREEN_REPORTS_DETAILS_PRODUCTS
+import com.intermarche.moninter.analytics.SCREEN_REPORTS_DETAILS_PRODUCTS_0
 import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_REPORTS_DETAILS_ERROR
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_REPORTS_DETAILS_PRODUCTS
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_REPORTS_DETAILS_PRODUCTS_0
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReportEntry
 import com.intermarche.moninter.domain.bilanconso.ProductsByScoreUseCase

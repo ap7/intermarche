@@ -12,9 +12,9 @@ import androidx.viewpager2.widget.MarginPageTransformer
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.google.android.material.tabs.TabLayoutMediator
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_BETA_SMART_CONSO
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_SCROLL_SMART_CONSO
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_TUTO_THEMES_SMART_CONSO
+import com.intermarche.moninter.analytics.SCREEN_TUTO_BETA_SMART_CONSO
+import com.intermarche.moninter.analytics.SCREEN_TUTO_SCROLL_SMART_CONSO
+import com.intermarche.moninter.analytics.SCREEN_TUTO_THEMES_SMART_CONSO
 import com.intermarche.moninter.databinding.SmartConsoOnBoardingActivityBinding
 import com.intermarche.moninter.domain.smartconso.SmartConsoPreferences
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig

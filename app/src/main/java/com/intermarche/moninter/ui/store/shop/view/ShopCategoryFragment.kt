@@ -3,7 +3,8 @@ package com.intermarche.moninter.ui.store.shop.view
 import android.os.Bundle
 import androidx.fragment.app.activityViewModels
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
+import com.intermarche.moninter.analytics.RetailMediaFromCalled
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
@@ -61,8 +62,8 @@ class ShopCategoryFragment :
 
     @Inject
     lateinit var onlinePreferences: OnlinePreferences
-    val retailMediaFromCalled: TagManager.RetailMediaFromCalled =
-        TagManager.RetailMediaFromCalled.SHOP
+    val retailMediaFromCalled: RetailMediaFromCalled =
+        RetailMediaFromCalled.SHOP
 
     private val activityViewModel by activityViewModels<ShopViewModel> { shopViewModelFactory }
 
@@ -96,7 +97,7 @@ class ShopCategoryFragment :
                     product = model.product,
                     newQuantity = 1,
                     oldQuantity = 0,
-                    from = TagManager.ADD_TO_CART_FROM.ADS_MARRONNIERS
+                    from = ADD_TO_CART_FROM.ADS_MARRONNIERS
                 )
             }
 

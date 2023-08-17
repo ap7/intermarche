@@ -5,6 +5,7 @@ import androidx.databinding.Bindable
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
 import com.intermarche.moninter.BR
+import com.intermarche.moninter.analytics.INTERACTION_CONSENTEMENT_COMMUNICATION
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
@@ -197,7 +198,7 @@ class FullFormModel(
     @get:Bindable
     var optoutCommunications: Boolean? by bindable(null, BR.optoutCommunications) { check ->
         check?.toOpt()?.let {
-            tagManager.tagEvent(TagManager.INTERACTION_CONSENTEMENT_COMMUNICATION, it)
+            tagManager.tagEvent(INTERACTION_CONSENTEMENT_COMMUNICATION, it)
         }
     }
 

@@ -6,6 +6,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.BasketType
+import com.intermarche.moninter.analytics.SCREEN_CART
+import com.intermarche.moninter.analytics.SCREEN_CART_EMPTY
+import com.intermarche.moninter.analytics.SCREEN_CART_NO_ECOM
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagError
 import com.intermarche.moninter.analytics.TagManager
@@ -181,7 +185,7 @@ class ShoppingCartViewModel(
                                 }
                             }
                         ),
-                        tagScreenName = TagManager.SCREEN_CART_NO_ECOM
+                        tagScreenName = SCREEN_CART_NO_ECOM
                     )
                 }
             }
@@ -309,7 +313,7 @@ class ShoppingCartViewModel(
                 eCommerceAvailable = true,
                 isUserConnected = isUserSignedIn,
                 tagScreenName = if (carts.isEmpty())
-                    TagManager.SCREEN_CART_EMPTY else TagManager.SCREEN_CART
+                    SCREEN_CART_EMPTY else SCREEN_CART
             )
         }
     }
@@ -607,15 +611,16 @@ class ShoppingCartViewModel(
         }
     }
 
-    private fun getBasketType(carts: FilledSynchronizedItems): TagManager.BasketType {
+    private fun getBasketType(carts: FilledSynchronizedItems): BasketType {
         val isItmPresent = carts.getITMCart() != null
         val sellerCount = carts.carts?.size ?: 0
         return when {
-            !isItmPresent -> TagManager.BasketType.MKP
-            sellerCount == 1 -> TagManager.BasketType.ITM
-            else -> TagManager.BasketType.MIXTE
+            !isItmPresent -> BasketType.MKP
+            sellerCount == 1 -> BasketType.ITM
+            else -> BasketType.MIXTE
         }
     }
+
     private val hasItmCart get() = state.value.carts.any { it.sellerId == ITM_SELLER_ID }
 
     fun onCheckoutConflictResult(forceSync: Boolean?) {
@@ -713,6 +718,7 @@ class ShoppingCartViewModel(
                         )
                     }
                 }
+
                 else -> {}
             }
         }
@@ -753,8 +759,10 @@ class ShoppingCartViewModel(
         when (throwable) {
             is UserNotConnectedException ->
                 _singleEvent.emit(SingleEvent.GoToAuthentication)
+
             is AccountIncompleteException ->
                 _singleEvent.emit(SingleEvent.GoToCompleteAccount)
+
             is MaximumItmProductsCountException ->
                 _singleEvent.emit(SingleEvent.ShowProductsCountExceededDialog(throwable.exceed))
 
@@ -772,12 +780,14 @@ class ShoppingCartViewModel(
                     }
                 }
             }
+
             is InvalidAdvantageException -> {
                 this.deliveries = throwable.deliveries
                 throwable.deliveries.conflict?.let {
                     _singleEvent.emit(SingleEvent.GoToCheckoutConflict(throwable.deliveries, it))
                 }
             }
+
             is BusinessException -> {
                 val message: LabelHolder = when (throwable) {
                     is MinimumOrderAmountNotReachedException -> {
@@ -791,6 +801,7 @@ class ShoppingCartViewModel(
                             PriceFormatter.format(price = throwable.minDeliveryAmount)
                         )
                     }
+
                     is NoDeliveryOptionsException -> {
                         tagManager.sendErrorLaunchCheckout(
                             TagError.ERROR_TIME_SLOTS_REQUEST,
@@ -814,6 +825,7 @@ class ShoppingCartViewModel(
                     )
                 )
             }
+
             is DeliveriesConflictFoundException -> handleConflictsError(throwable)
 
             else ->

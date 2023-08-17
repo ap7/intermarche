@@ -4,7 +4,7 @@ import android.content.Context
 import android.os.Bundle
 import androidx.activity.viewModels
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
 import com.intermarche.moninter.databinding.ProductShopActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.PROMO_SHOP_ID
@@ -89,7 +89,7 @@ class PromoShopActivity :
             newQuantity = 1,
             oldQuantity = 0,
             auctionId = null,
-            from = TagManager.ADD_TO_CART_FROM.CLASSIC
+            from = ADD_TO_CART_FROM.CLASSIC
         )
     }
 

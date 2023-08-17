@@ -7,7 +7,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.RetailMediaFromCalled
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.SimplifiedProductCategory
 import com.intermarche.moninter.domain.product.search.Query
@@ -88,8 +88,8 @@ class ProductFamilyFragment :
 
     override val luckyCartPosition: Int = LUCKY_CART_BANNER_POSITION
     override val luckyCartRepeatAfter: Int = LUCKY_CART_REPEAT_AFTER
-    val retailMediaFromCalled: TagManager.RetailMediaFromCalled =
-        TagManager.RetailMediaFromCalled.RAYON
+    private val retailMediaFromCalled: RetailMediaFromCalled =
+        RetailMediaFromCalled.RAYON
 
     private val activityViewModel: ProductFamiliesViewModel? by lazy {
         (activity as? ProductFamiliesActivity)?.viewModel
@@ -332,6 +332,7 @@ class ProductFamilyFragment :
                     }
                 }
             }
+
             is DisplayFormat -> {
                 productListViewManager.setDisplay(retailAdFormat)
                 activity?.let {
@@ -342,6 +343,7 @@ class ProductFamilyFragment :
                     )
                 }
             }
+
             is DiptyqueV2 -> {
                 diptyqueViewModel = DiptyqueV2ViewModel(
                     shoppingCart = activityViewModel.shoppingCart,
@@ -360,9 +362,11 @@ class ProductFamilyFragment :
                     }
                 }
             }
+
             is Quadriptique -> {
                 // Nothing to Do
             }
+
             else -> {
                 // Nothing to Do
             }

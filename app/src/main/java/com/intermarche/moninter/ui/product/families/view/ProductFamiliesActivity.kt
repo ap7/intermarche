@@ -9,8 +9,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.ADD_TO_CART_FROM.END_CAP
 import com.intermarche.moninter.analytics.TagError
-import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.END_CAP
 import com.intermarche.moninter.databinding.ProductFamiliesActivityBinding
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.product.category.ProductCategory

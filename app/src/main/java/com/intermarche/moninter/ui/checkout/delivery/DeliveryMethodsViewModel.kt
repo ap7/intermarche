@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.SCREEN_EVENT_CHECKOUT_DRIVE_STEP
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.UnauthorizedException
@@ -332,7 +333,7 @@ class DeliveryMethodsMainViewModel(
             DeliveryMethodsRedirections.RecapAddress
         }
 
-        tagManager.sendCheckoutNext(TagManager.SCREEN_EVENT_CHECKOUT_DRIVE_STEP)
+        tagManager.sendCheckoutNext(SCREEN_EVENT_CHECKOUT_DRIVE_STEP)
         ownBagsUseCase.getUserChoice()?.let { tagManager.tagUseOwnBags(it) }
         actionNavigate.pushEvent(next)
     }

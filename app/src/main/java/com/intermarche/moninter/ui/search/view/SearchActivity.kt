@@ -16,9 +16,10 @@ import androidx.recyclerview.widget.DefaultItemAnimator
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.ADD_TO_CART_FROM.AUTO_COMPLETE
+import com.intermarche.moninter.analytics.GalleriesFromCalled
+import com.intermarche.moninter.analytics.RetailMediaFromCalled
 import com.intermarche.moninter.analytics.TagError
-import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.AUTO_COMPLETE
 import com.intermarche.moninter.analytics.TagManager.SearchProductData
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.databinding.SearchActivityBinding
@@ -157,8 +158,8 @@ class SearchActivity :
 
     var diptyqueViewModel: DiptyqueViewModel? = null
     var displayRetailFormat: DisplayFormat? = null
-    val retailMediaFromCalled: TagManager.RetailMediaFromCalled =
-        TagManager.RetailMediaFromCalled.SEARCH
+    private val retailMediaFromCalled: RetailMediaFromCalled =
+        RetailMediaFromCalled.SEARCH
 
     @Inject
     lateinit var autocompleteViewModelFactory: ProductSearchAutocompleteViewModelFactory
@@ -270,7 +271,7 @@ class SearchActivity :
                 viewModel.galleries.onShopSelected.collectLatest {
                     this@SearchActivity.onGallerieSelected(
                         it,
-                        from = TagManager.GALLERIES_FROM_CALLED.RAYON,
+                        from = GalleriesFromCalled.RAYON,
                         tagManager
                     )
                 }

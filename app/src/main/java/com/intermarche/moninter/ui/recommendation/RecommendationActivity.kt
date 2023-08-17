@@ -10,7 +10,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
 import com.intermarche.moninter.databinding.ActivityRecommendationBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.recommendation.RecommendationScope.PRODUCT
@@ -179,7 +179,7 @@ class RecommendationActivity :
             product,
             newQuantity = newQuantity,
             oldQuantity = oldQuantity,
-            TagManager.ADD_TO_CART_FROM.RECOMMENDATION_UNAVAILABLE
+            ADD_TO_CART_FROM.RECOMMENDATION_UNAVAILABLE
         )
         if (isReplaceScope) {
             viewModel.replaceItmProduct(

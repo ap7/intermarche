@@ -22,15 +22,16 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.batch.android.Batch
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CONSUMER_PROMOTION_PRODUCT
-import com.intermarche.moninter.analytics.TagManager.ConsumerPromotionType
-import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.HOME
-import com.intermarche.moninter.analytics.TagManager.HomeSliderBlocType
-import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACTION_BLOC_HOME_RECEIPT
-import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACT_CHANGE_STORE_EVENT
-import com.intermarche.moninter.analytics.TagManager.PDMData.INTERACT_SHOW_TIME_SLOT_EVENT
+import com.intermarche.moninter.analytics.ADD_TO_CART_FROM.CONSUMER_PROMOTION_PRODUCT
+import com.intermarche.moninter.analytics.ConsumerLoyaltyCardType
+import com.intermarche.moninter.analytics.ConsumerPromotionType
+import com.intermarche.moninter.analytics.GalleriesFromCalled.HOME
+import com.intermarche.moninter.analytics.HOME_PROMOTION_LIST_SCREEN
+import com.intermarche.moninter.analytics.HomeSliderBlocType
+import com.intermarche.moninter.analytics.INTERACTION_BLOC_HOME_RECEIPT
+import com.intermarche.moninter.analytics.INTERACT_CHANGE_STORE_EVENT
+import com.intermarche.moninter.analytics.INTERACT_SHOW_TIME_SLOT_EVENT
+import com.intermarche.moninter.analytics.STORE_ID_ITM_KEY
 import com.intermarche.moninter.data.tag.BatchTagSender
 import com.intermarche.moninter.data.tag.BatchTagSender.Companion.BATCH_ECOM_ATTRIBUTE_NAME
 import com.intermarche.moninter.databinding.HomeActivityBinding
@@ -219,9 +220,11 @@ class HomeActivity :
                     )
                     showDetailsProduct(productCell.product)
                 }
+
                 CellProductActions.SHOPPING_LIST -> {
                     addToShoppingCartList(productCell.product)
                 }
+
                 CellProductActions.ADD_CART -> {
                     addToShoppingCart(
                         productCell.product,
@@ -232,9 +235,11 @@ class HomeActivity :
                         }
                     )
                 }
+
                 CellProductActions.ADD_CART_QUANTITY -> {
                     addToShoppingCart(productCell.product, true, null)
                 }
+
                 CellProductActions.ALTERNATIVES -> {
                     goTo(
                         RecommendationActivity.createIntent(
@@ -244,9 +249,11 @@ class HomeActivity :
                         )
                     )
                 }
+
                 CellProductActions.DELETE -> {
                     // Nothing to do
                 }
+
                 CellProductActions.COMMENT -> {
                     // Nothing to do
                 }
@@ -349,8 +356,8 @@ class HomeActivity :
                             goTo(OrderDetailActivity.createIntent(this, orderPlaced.orderNumber))
                         },
                         onClickStoreDetails = {
-                            val storeItm = tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]
-                            val storeCity = tagContext.screensVariables[TagContext.STORE_ID_ITM_KEY]
+                            val storeItm = tagContext.screensVariables[STORE_ID_ITM_KEY]
+                            val storeCity = tagContext.screensVariables[STORE_ID_ITM_KEY]
                             tagManager.tagEvent(
                                 appellant = getString(R.string.interaction_home_show_shop_details),
                                 eventLabel = "$storeItm::$storeCity"
@@ -407,14 +414,14 @@ class HomeActivity :
                                 EmptyLoyaltyUiData -> {
                                     goTo(AccountActivity.createIntent(this))
                                     tagManager.tagInteractionLoyaltyBloc(
-                                        type = TagManager.ConsumerLoyaltyCardType.WITHOUT_LOYALTY_CARD
+                                        type = ConsumerLoyaltyCardType.WITHOUT_LOYALTY_CARD
                                     )
                                 }
 
                                 is LoyaltyCardUiData -> {
                                     goTo(AccountAdvantagesActivity.createIntent(this))
                                     tagManager.tagInteractionLoyaltyBloc(
-                                        type = TagManager.ConsumerLoyaltyCardType.WITH_LOYALTY_CARD
+                                        type = ConsumerLoyaltyCardType.WITH_LOYALTY_CARD
                                     )
                                 }
 
@@ -463,15 +470,19 @@ class HomeActivity :
                                     cell.product.idProduit
                                 )
                             }
+
                             CellProductActions.SHOPPING_LIST -> {
                                 addToShoppingCartList(cell.product)
                             }
+
                             CellProductActions.ADD_CART -> {
                                 addToShoppingCart(cell.product, false, null)
                             }
+
                             CellProductActions.ADD_CART_QUANTITY -> {
                                 addToShoppingCart(cell.product, true, null)
                             }
+
                             CellProductActions.ALTERNATIVES, CellProductActions.DELETE, CellProductActions.COMMENT -> {
                                 // Nothing to do
                             }
@@ -506,7 +517,7 @@ class HomeActivity :
                         listProductCell.value.list,
                         viewModel.shoppingCart
                     )
-                    tagManager.tagScreenView(TagManager.HOME_PROMOTION_LIST_SCREEN)
+                    tagManager.tagScreenView(HOME_PROMOTION_LIST_SCREEN)
                 }
             ) {
                 val subtitle = quantityStringRes(
@@ -654,6 +665,7 @@ class HomeActivity :
                 BatchTagSender.saveAttribute(BATCH_ECOM_ATTRIBUTE_NAME, isStoreEcom)
                 tagManager.tagScreenView(screenName, contentSquareScreenName)
             }
+
             is StoreStatusUnknown, UserShouldChoose, is UserShouldChooseBetween -> Unit
         }
     }
@@ -773,12 +785,14 @@ class HomeActivity :
                     type = ConsumerPromotionType.WITH_PROMOTION_PRODUCT
                 )
             }
+
             PromotionType.NEUTRAL_PROMOTION_PRODUCT -> {
                 viewModel.showAllConsumerProducts()
                 tagManager.tagInteractionConsumerPromotionBloc(
                     type = ConsumerPromotionType.NEUTRAL_PROMOTION_PRODUCT
                 )
             }
+
             PromotionType.WITHOUT_PROMOTION -> {
                 goTo(
                     ShopActivity.createIntent(

@@ -13,7 +13,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.checkout.deliveries.Deliveries
@@ -429,7 +429,7 @@ class ShoppingCartActivity :
     /*   Quantity Picker   */
     /* ******************* */
 
-    internal fun showQuantityPicker(item: ShoppingCart.Item, from: TagManager.ADD_TO_CART_FROM) =
+    internal fun showQuantityPicker(item: ShoppingCart.Item, from: ADD_TO_CART_FROM) =
         QuantityPickerDialog.show(
             this,
             item.product,
@@ -449,7 +449,7 @@ class ShoppingCartActivity :
             product,
             newQuantity,
             oldQuantity,
-            from = valueOf(auctionId, TagManager.ADD_TO_CART_FROM.CLASSIC)
+            from = valueOf(auctionId, ADD_TO_CART_FROM.CLASSIC)
         )
         if (newQuantity == 0) {
             viewModel.removeFromCart(product, oldQuantity)
@@ -668,12 +668,12 @@ class ShoppingCartActivity :
                         item.product,
                         1,
                         0,
-                        auctionId = TagManager.ADD_TO_CART_FROM.CLASSIC.name
+                        auctionId = ADD_TO_CART_FROM.CLASSIC.name
                     )
 
                 CellProductActions.ADD_CART_QUANTITY -> showQuantityPicker(
                     item,
-                    from = TagManager.ADD_TO_CART_FROM.CLASSIC
+                    from = ADD_TO_CART_FROM.CLASSIC
                 )
 
                 CellProductActions.DELETE -> onDeleteProduct(item)
@@ -707,12 +707,12 @@ class ShoppingCartActivity :
                         item.product,
                         1,
                         0,
-                        auctionId = TagManager.ADD_TO_CART_FROM.LUCKY_CART.name
+                        auctionId = ADD_TO_CART_FROM.LUCKY_CART.name
                     )
 
                 CellProductActions.ADD_CART_QUANTITY -> showQuantityPicker(
                     item,
-                    from = TagManager.ADD_TO_CART_FROM.LUCKY_CART
+                    from = ADD_TO_CART_FROM.LUCKY_CART
                 )
 
                 else -> listenerCellActions(action, item)

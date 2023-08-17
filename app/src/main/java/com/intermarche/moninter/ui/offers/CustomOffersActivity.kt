@@ -5,11 +5,11 @@ import android.os.Bundle
 import android.view.MenuItem
 import androidx.activity.viewModels
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager.PDMData.CUSTOM_OFFERS_ALL
-import com.intermarche.moninter.analytics.TagManager.PDMData.CUSTOM_OFFERS_EMPTY
-import com.intermarche.moninter.analytics.TagManager.PDMData.CUSTOM_OFFERS_ERROR
-import com.intermarche.moninter.analytics.TagManager.PDMData.CUSTOM_OFFERS_FAV
-import com.intermarche.moninter.analytics.TagManager.PDMData.CUSTOM_OFFERS_FAV_EMPTY
+import com.intermarche.moninter.analytics.CUSTOM_OFFERS_ALL
+import com.intermarche.moninter.analytics.CUSTOM_OFFERS_EMPTY
+import com.intermarche.moninter.analytics.CUSTOM_OFFERS_ERROR
+import com.intermarche.moninter.analytics.CUSTOM_OFFERS_FAV
+import com.intermarche.moninter.analytics.CUSTOM_OFFERS_FAV_EMPTY
 import com.intermarche.moninter.databinding.GenericActivityNocartComposeBinding
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity

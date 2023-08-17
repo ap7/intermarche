@@ -10,6 +10,9 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.INTERACTION_CONSENTEMENT_CIBLAGE_PUB
+import com.intermarche.moninter.analytics.INTERACTION_CONSENTEMENT_COMMUNICATION
+import com.intermarche.moninter.analytics.INTERACTION_CONSENTEMENT_NAVIGATION
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.domain.account.Account.Optins
@@ -89,7 +92,7 @@ class NotificationsViewModel(
                     onUserOptinsChangedFromUI()
                 },
                 tagManager = tagManager,
-                eventName = TagManager.INTERACTION_CONSENTEMENT_COMMUNICATION
+                eventName = INTERACTION_CONSENTEMENT_COMMUNICATION
             )
         )
         optOutNavigationModel.set(
@@ -100,7 +103,7 @@ class NotificationsViewModel(
                     onUserOptinsChangedFromUI()
                 },
                 tagManager = tagManager,
-                eventName = TagManager.INTERACTION_CONSENTEMENT_NAVIGATION
+                eventName = INTERACTION_CONSENTEMENT_NAVIGATION
             )
         )
         optOutPubModel.set(
@@ -111,7 +114,7 @@ class NotificationsViewModel(
                     onUserOptinsChangedFromUI()
                 },
                 tagManager = tagManager,
-                eventName = TagManager.INTERACTION_CONSENTEMENT_CIBLAGE_PUB
+                eventName = INTERACTION_CONSENTEMENT_CIBLAGE_PUB
             )
         )
     }

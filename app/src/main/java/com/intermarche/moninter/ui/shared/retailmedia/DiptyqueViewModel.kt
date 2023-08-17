@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.shared.retailmedia
 import androidx.databinding.ObservableField
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.RetailMediaFromCalled
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.ShoppingCart
@@ -35,7 +36,7 @@ class DiptyqueV1ViewModel(
     onlinePreferences: OnlinePreferences,
     override val layout: Int = R.layout.diptyque_layout,
     override val variable: Int = BR.model,
-    fromCalled: TagManager.RetailMediaFromCalled
+    fromCalled: RetailMediaFromCalled
 ) : AutobindedViewModel,
     DiptyqueViewModel,
     RetailFormatViewModel(

@@ -1,7 +1,7 @@
 package com.intermarche.moninter.ui.checkout.delivery.rectifyaddress
 
+import com.intermarche.moninter.analytics.SCREEN_ADDRESS_RECTIFICATION
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_ADDRESS_RECTIFICATION
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.address.AddressAutoComplete
 import com.intermarche.moninter.domain.account.address.EditShippingAddressUseCase

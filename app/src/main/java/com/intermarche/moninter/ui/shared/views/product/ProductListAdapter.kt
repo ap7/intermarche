@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.RetailMediaFromCalled
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.databinding.ContributionTileBlocLayoutBinding
 import com.intermarche.moninter.databinding.DiptyqueLayoutBinding
@@ -323,8 +324,8 @@ class ProductListAdapter(
                             false
                         ),
                         tagManager,
-                        fromCalled = if (isSearch) TagManager.RetailMediaFromCalled.SEARCH
-                        else TagManager.RetailMediaFromCalled.RAYON
+                        fromCalled = if (isSearch) RetailMediaFromCalled.SEARCH
+                        else RetailMediaFromCalled.RAYON
                     )
                 } ?: createErrorHolder(inflater = inflater, parent = parent)
             }
@@ -595,7 +596,7 @@ class ProductListAdapter(
     class DisplayViewHolder(
         val view: View,
         val tagManager: TagManager,
-        val fromCalled: TagManager.RetailMediaFromCalled
+        val fromCalled: RetailMediaFromCalled
     ) : ViewHolder(view) {
         fun bind(displayFormat: DisplayFormat?) {
             (view as? ComposeView)?.setContent {

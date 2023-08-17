@@ -21,6 +21,7 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.RetailMediaFromCalled
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager.Direction.LEFT
 import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager.Direction.RIGHT
@@ -71,7 +72,7 @@ class QuadriptiqueViewModel(
     shoppingCart = shoppingCart,
     productListener = productListener,
     tagManager = tagManager,
-    fromCalled = TagManager.RetailMediaFromCalled.HOME,
+    fromCalled = RetailMediaFromCalled.HOME,
     androidResources = androidResources
 ) {
     private val isQuadriptiqueV2Enabled: Boolean = FeatureFlippingConfig.isQuadriptiqueV2Enabled()

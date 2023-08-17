@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.shared.retailmedia
 
 import androidx.databinding.ObservableArrayList
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.RetailMediaFromCalled
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager.Direction
 import com.intermarche.moninter.domain.OnlinePreferences
@@ -25,7 +26,7 @@ abstract class SliderProductsRetailMedia(
     open val format: SliderRetailMediaAdFormat,
     shoppingCart: ShoppingCart,
     retailFormatInteractionListener: RetailFormatInteractionListener?,
-    fromCalled: TagManager.RetailMediaFromCalled,
+    fromCalled: RetailMediaFromCalled,
     productListener: FavouriteProductsViewModel.ProductRegularListener?,
     onlinePreferences: OnlinePreferences,
     tagManager: TagManager,

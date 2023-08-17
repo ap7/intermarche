@@ -10,7 +10,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
 import com.intermarche.moninter.analytics.OrderPurchaseTag
 import com.intermarche.moninter.analytics.OrderTag
-import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.USER_ECUSTOMER_STAT_KEY
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.databinding.OrderRecapActivityBinding
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
@@ -59,7 +59,7 @@ class OrderRecapActivity :
         injector.checkoutComponent().inject(this)
         supportActionBar?.setDisplayShowTitleEnabled(true)
         tagManager.openOrderSummary()
-        (tagContext.userProperties[TagContext.USER_ECUSTOMER_STAT_KEY] as? Int)?.let {
+        (tagContext.userProperties[USER_ECUSTOMER_STAT_KEY] as? Int)?.let {
             if (it != 1) tagManager.sendAdjustFirstOrderEvent()
         }
         binding.model = recapViewModel

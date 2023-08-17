@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.analytics
 
 import android.content.SharedPreferences
 import android.os.Build
+import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
 import com.intermarche.moninter.analytics.TagLooper
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.TestApplication
@@ -97,7 +98,7 @@ class TagManagerTest {
         tagManager.tagAddToCart(
             product = mock(), 7,
             5,
-            TagManager.ADD_TO_CART_FROM.CLASSIC,
+            ADD_TO_CART_FROM.CLASSIC,
             false
         )
 
@@ -112,7 +113,7 @@ class TagManagerTest {
             product = mock(),
             2,
             2,
-            TagManager.ADD_TO_CART_FROM.CLASSIC,
+            ADD_TO_CART_FROM.CLASSIC,
             false
         )
 
@@ -127,7 +128,7 @@ class TagManagerTest {
             product = mock(),
             3,
             2,
-            TagManager.ADD_TO_CART_FROM.CLASSIC,
+            ADD_TO_CART_FROM.CLASSIC,
             false
         )
 

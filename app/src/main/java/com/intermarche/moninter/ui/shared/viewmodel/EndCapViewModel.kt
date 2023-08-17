@@ -6,6 +6,7 @@ import androidx.databinding.BindingAdapter
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.CartType
@@ -57,7 +58,7 @@ class EndCapViewModel(
                     product = model.product,
                     newQuantity = 1,
                     oldQuantity = 0,
-                    from = TagManager.ADD_TO_CART_FROM.END_CAP
+                    from = ADD_TO_CART_FROM.END_CAP
                 )
             }
 

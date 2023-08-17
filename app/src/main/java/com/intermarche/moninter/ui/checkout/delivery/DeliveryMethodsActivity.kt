@@ -20,9 +20,9 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior.STATE_HIDDEN
 import com.google.android.material.tabs.TabLayoutMediator
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_CHECKOUT_DRIVE_STEP
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_CHECKOUT_LIVRAISON_DOMICILE_STEP
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_CHECKOUT_LIVRAISON_STEP
+import com.intermarche.moninter.analytics.SCREEN_EVENT_CHECKOUT_DRIVE_STEP
+import com.intermarche.moninter.analytics.SCREEN_EVENT_CHECKOUT_LIVRAISON_DOMICILE_STEP
+import com.intermarche.moninter.analytics.SCREEN_EVENT_CHECKOUT_LIVRAISON_STEP
 import com.intermarche.moninter.analytics.trackers.google.CHECKOUT_STEP.TUNNEL_STEP_1
 import com.intermarche.moninter.databinding.DeliveryMethodsActivityBinding
 import com.intermarche.moninter.domain.store.Store.AccessMode

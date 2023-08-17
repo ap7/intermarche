@@ -3,8 +3,9 @@ package com.intermarche.moninter.ui.account.consomieux.bilanconso
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import com.intermarche.moninter.analytics.SCREEN_REPORTS_DETAILS_PRODUCTS_ALT
+import com.intermarche.moninter.analytics.SCREEN_REPORTS_DETAILS_PRODUCTS_ALT_0
 import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.bilanconso.AlternativesProductSource
 import com.intermarche.moninter.domain.bilanconso.AlternativesProductUseCase
@@ -89,8 +90,8 @@ class AlternativesProductViewModel(
             ?.subscribe({
                 listProducts = it
                 val trackingValue = if (it.isEmpty()) {
-                    TagManager.SCREEN_REPORTS_DETAILS_PRODUCTS_ALT_0
-                } else TagManager.SCREEN_REPORTS_DETAILS_PRODUCTS_ALT
+                    SCREEN_REPORTS_DETAILS_PRODUCTS_ALT_0
+                } else SCREEN_REPORTS_DETAILS_PRODUCTS_ALT
                 trackingScreen.postValue(trackingValue)
 
                 listCellProductsAlternatives.value = it.map { alternative ->

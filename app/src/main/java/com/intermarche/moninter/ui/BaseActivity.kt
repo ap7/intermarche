@@ -45,6 +45,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
+import com.intermarche.moninter.analytics.ALERT_CARD_CANCELED
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication
@@ -450,7 +451,7 @@ abstract class BaseActivity(
     }
 
     fun showLoyaltyCardCanceled() {
-        tagManager.sendAlertTag(TagManager.ALERT_CARD_CANCELED)
+        tagManager.sendAlertTag(ALERT_CARD_CANCELED)
         Handler(Looper.getMainLooper()).post {
             if (!isFinishing) {
                 if (dialogLoyaltyCanceled == null) {

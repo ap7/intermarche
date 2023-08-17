@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager.GALLERIES_FROM_CALLED.RAYON
+import com.intermarche.moninter.analytics.GalleriesFromCalled.RAYON
 import com.intermarche.moninter.databinding.GenericActivityComposeBinding
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.tools.databinding.bind

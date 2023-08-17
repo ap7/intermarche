@@ -14,6 +14,12 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.MutableLiveData
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE
+import com.intermarche.moninter.analytics.SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE_EVENT_LABEL
+import com.intermarche.moninter.analytics.SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE
+import com.intermarche.moninter.analytics.SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE_EVENT_LABEL
+import com.intermarche.moninter.analytics.SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE
+import com.intermarche.moninter.analytics.SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE_EVENT_LABEL
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.NoAccountFound
@@ -351,29 +357,29 @@ enum class QUESTIONNAIRE_STATE(
     val showProgressBar: Boolean
 ) {
     START_QUESTIONNAIRE(
-        TagManager.SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE,
-        TagManager.SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE_EVENT_LABEL,
+        SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE,
+        SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE_EVENT_LABEL,
         R.string.smart_conso_start_questionnaire,
         titleScreenId = R.string.questionnaire_start_title,
         showProgressBar = false
     ),
     MANDATORY_STILL_UNANSWERED(
-        TagManager.SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE,
-        TagManager.SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE_EVENT_LABEL,
+        SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE,
+        SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE_EVENT_LABEL,
         R.string.smart_conso_continu_questionnaire,
         R.string.questionnaire_continue_before_mandatory_title,
         false
     ),
     CONTINUE_QUESTIONNAIRE(
-        TagManager.SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE,
-        TagManager.SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE_EVENT_LABEL,
+        SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE,
+        SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE_EVENT_LABEL,
         R.string.smart_conso_continu_questionnaire,
         R.string.questionnaire_continue_after_mandatory_title,
         true
     ),
     END_QUESTIONNAIRE(
-        TagManager.SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE,
-        TagManager.SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE_EVENT_LABEL,
+        SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE,
+        SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE_EVENT_LABEL,
         R.string.smart_conso_modify_questionnaire,
         R.string.questionnaire_completed_title,
         false

@@ -9,7 +9,7 @@ import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
 import com.intermarche.moninter.databinding.FragmentRecommendationProductListBinding
 import com.intermarche.moninter.domain.recommendation.RecommendationScope
 import com.intermarche.moninter.ui.BaseActivity
@@ -130,9 +130,9 @@ class RecommendationProductListFragment : BaseFragment() {
                         addToCartParams.product
                     ),
                     from = if (scope == RecommendationScope.CART) {
-                        TagManager.ADD_TO_CART_FROM.RECOMMENDATION_STEP_1
+                        ADD_TO_CART_FROM.RECOMMENDATION_STEP_1
                     } else {
-                        TagManager.ADD_TO_CART_FROM.RECOMMENDATION_UNAVAILABLE
+                        ADD_TO_CART_FROM.RECOMMENDATION_UNAVAILABLE
                     }
                 )
             }

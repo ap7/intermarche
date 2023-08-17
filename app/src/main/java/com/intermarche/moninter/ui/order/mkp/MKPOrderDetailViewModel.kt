@@ -19,6 +19,7 @@ import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.MonInterApplication.Companion.resources
 import com.intermarche.moninter.core.currency
@@ -323,7 +324,7 @@ class MKPOrderDetailViewModel(
                         product = product,
                         newQuantity = quantity,
                         oldQuantity = 0,
-                        from = TagManager.ADD_TO_CART_FROM.HISTORIC
+                        from = ADD_TO_CART_FROM.HISTORIC
                     )
                 }
                 _onEvent.postValue(TypeEventMKPOrderDetail.ReorderSuccess)

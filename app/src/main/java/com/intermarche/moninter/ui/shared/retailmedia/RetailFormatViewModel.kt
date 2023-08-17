@@ -1,5 +1,6 @@
 package com.intermarche.moninter.ui.shared.retailmedia
 
+import com.intermarche.moninter.analytics.RetailMediaFromCalled
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.cart.CartType
@@ -20,7 +21,7 @@ abstract class RetailFormatViewModel(
     var retailFormatInteractionListener: RetailFormatInteractionListener?,
     val tagManager: TagManager,
     var productListener: FavouriteProductsViewModel.ProductRegularListener?,
-    val fromCalled: TagManager.RetailMediaFromCalled
+    val fromCalled: RetailMediaFromCalled
 ) : AutobindedViewModel {
     val compositeDisposable = CompositeDisposable()
     val bannerBackground = retailMediaAdFormat.retailMediaAd.bannerImageUrl

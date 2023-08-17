@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.utils.clickhandler
 
 import android.content.Context
+import com.intermarche.moninter.analytics.RetailMediaFromCalled
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.ui.search.SearchViewModelTest.Companion.expectedDisplay
@@ -25,7 +26,7 @@ class DisplayRetailMediaDefaultClickHandlerKtTest {
         )
         val tagManager = mock<TagManager>()
         val context = mock<Context>()
-        val fromCalled = mock<TagManager.RetailMediaFromCalled>()
+        val fromCalled = mock<RetailMediaFromCalled>()
         testFormat.handleDisplayRetailMediaClick(
             context = context,
             tagManager = tagManager,

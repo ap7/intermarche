@@ -30,9 +30,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.analytics.TagManager.ConsumerLoyaltyCardType.WITHOUT_LOYALTY_CARD
-import com.intermarche.moninter.analytics.TagManager.ConsumerLoyaltyCardType.WITH_LOYALTY_CARD
+import com.intermarche.moninter.analytics.BLOC_LOYALTY
+import com.intermarche.moninter.analytics.ConsumerLoyaltyCardType.WITHOUT_LOYALTY_CARD
+import com.intermarche.moninter.analytics.ConsumerLoyaltyCardType.WITH_LOYALTY_CARD
+import com.intermarche.moninter.analytics.SCREEN_IMPRESSION_BLOC_HOME_RECEIPT
 import com.intermarche.moninter.tools.analytics.LocalTagManager
 import com.intermarche.moninter.tools.analytics.impression
 import com.intermarche.moninter.ui.account.management.discount.HomeLoyaltyNoCard
@@ -65,6 +66,7 @@ private object HomeLoyaltyUiConfig {
     const val LOYALTY_BLOC_WIDTH_WEIGHT = 2.15f
     const val RECEIPT_BLOC_WIDTH_WEIGHT = 1f
 }
+
 @Composable
 fun HomeLoyaltyAndReceiptBlocCompose(
     modifier: Modifier = Modifier,
@@ -91,7 +93,7 @@ fun HomeLoyaltyAndReceiptBlocCompose(
                         }
                         type?.let {
                             tagManager?.tagScreenBlocView(
-                                technicalLabel = TagManager.BLOC_LOYALTY,
+                                technicalLabel = BLOC_LOYALTY,
                                 overrideTagName = it.value
                             )
                         }
@@ -103,7 +105,7 @@ fun HomeLoyaltyAndReceiptBlocCompose(
             )
             ReceiptHomePageBlocCompose(
                 modifier = Modifier
-                    .impression(TagManager.SCREEN_IMPRESSION_BLOC_HOME_RECEIPT) {
+                    .impression(SCREEN_IMPRESSION_BLOC_HOME_RECEIPT) {
                         tagManager?.tagScreenBlocView(it)
                     }
                     .weight(RECEIPT_BLOC_WIDTH_WEIGHT)
@@ -134,6 +136,7 @@ private fun HomeLoyaltyItemCompose(
         ) {
             HomeUserLoyaltyCardBlocCompose(uiData = loyaltyUiData)
         }
+
         UndefinedHomeLoyaltyUiData -> Unit
     }
 }
@@ -250,6 +253,7 @@ fun HomeLoyaltyPortugalBlocCompose(
                 onPortugalLoyaltyClicked(false)
             }
         }
+
         is LoyaltyPortugalUiState -> {
             HomeLoyaltyCardPortugalBlocCompose(
                 modifier = modifier,
@@ -258,6 +262,7 @@ fun HomeLoyaltyPortugalBlocCompose(
                 onPortugalLoyaltyClicked(true)
             }
         }
+
         UndefinedLoyaltyPortugalUiData -> Unit
     }
 }

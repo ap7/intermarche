@@ -13,6 +13,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.recyclerview.widget.DividerItemDecoration
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.data.favourites.UsualProductsStats
@@ -786,7 +787,7 @@ class FavouriteProductsViewModel(
                     it,
                     itemQuantity + 1,
                     itemQuantity,
-                    from = TagManager.ADD_TO_CART_FROM.SHOPPING_LIST_ALL
+                    from = ADD_TO_CART_FROM.SHOPPING_LIST_ALL
                 )
             }
         }

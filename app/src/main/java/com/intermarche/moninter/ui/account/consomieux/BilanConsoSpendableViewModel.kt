@@ -6,9 +6,9 @@ import androidx.databinding.ObservableInt
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SPENDABLE
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SPENDABLE_NO_CARD
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_SPENDABLE_NO_MONEY
+import com.intermarche.moninter.analytics.SCREEN_SPENDABLE
+import com.intermarche.moninter.analytics.SCREEN_SPENDABLE_NO_CARD
+import com.intermarche.moninter.analytics.SCREEN_SPENDABLE_NO_MONEY
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.store.user.UserStoresManager

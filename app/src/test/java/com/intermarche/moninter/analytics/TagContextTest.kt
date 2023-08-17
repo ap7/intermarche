@@ -137,7 +137,7 @@ class TagContextTest {
         tagContext.updatePageName(pageName)
 
         // then
-        Truth.assertThat(tagContext.screensVariables[TagContext.PAGE_NAME_KEY])
+        Truth.assertThat(tagContext.screensVariables[PAGE_NAME_KEY])
             .isEqualTo("questions_frequentes_mon_score_init")
     }
 

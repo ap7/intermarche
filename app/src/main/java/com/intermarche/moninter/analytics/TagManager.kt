@@ -1,4 +1,5 @@
 @file:Suppress("ImportOrdering")
+
 package com.intermarche.moninter.analytics
 
 import android.annotation.SuppressLint
@@ -10,21 +11,6 @@ import androidx.lifecycle.lifecycleScope
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagContext.Companion.GA_SEPARTOR
-import com.intermarche.moninter.analytics.TagContext.Companion.LIST_NAME_KEY
-import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_NAME_KEY
-import com.intermarche.moninter.analytics.TagContext.Companion.PAGE_TYPE_KEY
-import com.intermarche.moninter.analytics.TagContext.Companion.PRODUCT_CATEGORY_ID_KEY
-import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.ADS_MARRONNIERS
-import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.AUTO_COMPLETE
-import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CLASSIC
-import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CONSUMER_PROMOTION_PRODUCT
-import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.END_CAP
-import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.HISTORIC
-import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.POP_DISCOUNT
-import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.REGULAR_PRODUCTS
-import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST
-import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.SHOPPING_LIST_ALL
 import com.intermarche.moninter.analytics.data.OrderHistoryAnalyticsKeys.INTERACTION_MORE_MENU_MON_COMPTE
 import com.intermarche.moninter.analytics.data.OrderHistoryAnalyticsKeys.MoreMenuAction
 import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManager
@@ -471,6 +457,7 @@ class TagManager(
     fun sendFilterButtonPressed() {
         withBatch { filterProducts() }
     }
+
     fun sendCumbersomeNotAvailableForDrive24() {
         tagEvent(INTERACTION_PRODUCT_CUMBERSOME)
     }
@@ -585,6 +572,7 @@ class TagManager(
             reportErrorDisplayProductsByCategory(tagError)
         }
     }
+
     private fun sendEComTag(
         appellant: String,
         eventLabel: String?,
@@ -952,7 +940,7 @@ class TagManager(
         product: Product,
         newQuantity: Int,
         oldQuantity: Int,
-        from: ADD_TO_CART_FROM = CLASSIC,
+        from: ADD_TO_CART_FROM = ADD_TO_CART_FROM.CLASSIC,
         isInDetails: Boolean = false,
         productNutrition: ProductNutrition? = null,
         searchProductData: SearchProductData? = null,
@@ -980,22 +968,7 @@ class TagManager(
             )
             updatePageProperties()
             tagEComEvent(
-                appellant = when (from) {
-                    CLASSIC -> "ecom_add_to_cart"
-                    HISTORIC -> "ecom_add_to_cart_from_order"
-                    POP_DISCOUNT -> "ecom_add_to_cart_from_promo_popin"
-                    SHOPPING_LIST -> "ecom_add_to_cart_from_shopping_list"
-                    SHOPPING_LIST_ALL -> "ecom_add_to_cart_from_shopping_list_total"
-                    REGULAR_PRODUCTS -> "ecom_add_to_cart_regular_products"
-                    AUTO_COMPLETE -> "ecom_add_to_cart_completion"
-                    ADD_TO_CART_FROM.RECOMMENDATION_UNAVAILABLE -> "ecom_add_to_cart_recommandation_unavailable"
-                    ADD_TO_CART_FROM.RECOMMENDATION_STEP_1 -> "ecom_add_to_cart_recommandation_step_1"
-                    ADD_TO_CART_FROM.HOME_SLIDER_ADD_TO_CART -> "home_slider_add_to_cart"
-                    ADS_MARRONNIERS -> "ecom_add_to_cart_from_marronniers"
-                    END_CAP -> "ecom_add_to_cart_from_endcap"
-                    ADD_TO_CART_FROM.LUCKY_CART -> "interaction_add_to_cart_from_luckycart"
-                    CONSUMER_PROMOTION_PRODUCT -> "ecom_add_to_cart_from_bottomsheet"
-                },
+                appellant = from.tagEcomEvent,
                 extraBundle = bundleArray,
                 singleElement = true
             )
@@ -1003,7 +976,7 @@ class TagManager(
             sendRemoveFromCartECom(
                 product,
                 quantityToRemove = oldQuantity - newQuantity,
-                appellant = if (from == AUTO_COMPLETE) {
+                appellant = if (from == ADD_TO_CART_FROM.AUTO_COMPLETE) {
                     ECOM_REMOVE_FROM_CART_COMPLETION
                 } else {
                     "ecom_remove_from_cart"
@@ -1060,7 +1033,7 @@ class TagManager(
         )
     }
 
-    fun sendGalleriesECom(homeShop: List<HomeShop>, from: GALLERIES_FROM_CALLED) {
+    fun sendGalleriesECom(homeShop: List<HomeShop>, from: GalleriesFromCalled) {
         homeShop.map {
             tagEComEvent(
                 appellant = "ecom_autopromo_print",
@@ -1070,7 +1043,7 @@ class TagManager(
         }
     }
 
-    fun sendGallerieClickECom(homeShop: HomeShop, from: GALLERIES_FROM_CALLED) {
+    fun sendGallerieClickECom(homeShop: HomeShop, from: GalleriesFromCalled) {
         updatePageProperties()
         tagEComEvent(
             appellant = "ecom_autopromo_selected",
@@ -1504,7 +1477,7 @@ class TagManager(
             products,
             firstIndex,
             shoppingCart,
-            EcommerceEventAction.ECOMMERCE_PRODUCT_IMPRESSION
+            ECOMMERCE_PRODUCT_IMPRESSION
         )
     }
 
@@ -1517,7 +1490,7 @@ class TagManager(
             products = products,
             firstIndex = firstIndex,
             shoppingCart = shoppingCart,
-            eventAction = EcommerceEventAction.ECOMMERCE_PRODUCT_IMPRESSION_MARRONNIERS
+            eventAction = ECOMMERCE_PRODUCT_IMPRESSION_MARRONNIERS
         )
     }
 
@@ -1537,7 +1510,7 @@ class TagManager(
             products = products,
             firstIndex = firstIndex,
             shoppingCart = shoppingCart,
-            eventAction = EcommerceEventAction.ECOMMERCE_PRODUCT_IMPRESSION_END_CAP
+            eventAction = ECOMMERCE_PRODUCT_IMPRESSION_END_CAP
         )
     }
 
@@ -1550,7 +1523,7 @@ class TagManager(
             products = products,
             firstIndex = firstIndex,
             shoppingCart = shoppingCart,
-            eventAction = EcommerceEventAction.ECOMMERCE_PRODUCT_IMPRESSION_CONSUMER_PRODUCT
+            eventAction = ECOMMERCE_PRODUCT_IMPRESSION_CONSUMER_PRODUCT
         )
     }
 
@@ -1598,14 +1571,14 @@ class TagManager(
             products = products,
             firstIndex = firstIndex,
             shoppingCart = shoppingCart,
-            eventAction = EcommerceEventAction.ECOMMERCE_PRODUCT_IMPRESSION_AUTOCOMPLETE
+            eventAction = ECOMMERCE_PRODUCT_IMPRESSION_AUTOCOMPLETE
         )
     }
 
     fun tagEcommerceLuckyCartProductImpression(items: List<Item>) {
         tagEcommerceProductListImpression(
             items = items,
-            eventAction = EcommerceEventAction.ECOMMERCE_PRODUCT_IMPRESSION_LUCKYCART
+            eventAction = ECOMMERCE_PRODUCT_IMPRESSION_LUCKYCART
         )
     }
 
@@ -1683,6 +1656,7 @@ class TagManager(
             }
         }
     }
+
     fun tagScreenAccountCompletionFlowLauncherPopup() {
         tagScreenView(SCREEN_ACCOUNT_COMPLETION_POPUP_LAUNCHER)
     }
@@ -1837,7 +1811,7 @@ class TagManager(
     fun tagInteractionStoreLocatorPdvSelection() {
         tagEvent(
             INTERACTION_STORE_LOCATOR_PDV_SELECTION,
-            tagContext.userProperties[TagContext.USER_FID_STORE_ID_ITM_KEY].toString()
+            tagContext.userProperties[USER_FID_STORE_ID_ITM_KEY].toString()
         )
     }
 
@@ -2009,330 +1983,6 @@ class TagManager(
         tagEvent(appellant = INTERACTION_HOME_PROMOTION_SLIDER, eventLabel = source.value)
     }
 
-    companion object PDMData {
-        const val PDM_FILE_NAME = "tag.json"
-        const val SCREEN_EVENT_PROFESSIONAL_STEP = "creation_compte_identifiants_professionnel"
-        const val SCREEN_EVENT_PARTICULAR_STEP = "creation_compte_identifiants_particulier"
-        const val SCREEN_EVENT_CONFIRMATION = "creation_compte_confirmation"
-        const val SCREEN_EVENT_SUCCESS = "creation_compte_activation"
-        const val SCREEN_EVENT_ALREADY_ACTIVATED =
-            "creation_compte_error_already_activated" // not on tag.json (new and old)
-        const val SCREEN_EVENT_DRIVE_STEP = "screen_drive_timeslot"
-        const val SCREEN_EVENT_LIVRAISON_STEP =
-            "screen_livraison_timeslot" // not on tag.json (new and old)
-        const val SCREEN_EVENT_LIVRAISON_DOMICILE_STEP =
-            "screen_livraison_domicile_timeslot" // not on tag.json (new and old)
-        const val SCREEN_EVENT_CHECKOUT_DRIVE_STEP = "screen_payment_drive_timeslot"
-        const val SCREEN_EVENT_CHECKOUT_LIVRAISON_STEP =
-            "screen_payment_livraison_timeslot" // not on new tag.json
-        const val SCREEN_EVENT_CHECKOUT_LIVRAISON_DOMICILE_STEP =
-            "screen_payment_livraison_domicile_timeslot" // not on tag.json (new and old)
-        const val ALERT_CARD_CANCELED = "card_canceled" // not on tag.json (new and old)
-        const val INTERACTION_ALERT = "interaction_alert"
-        const val EVENT_LABEL_KEY = "event_label"
-        const val EVENT_ACTION_KEY = "event_action"
-        const val EVENT_CATEGORY_KEY = "event_category"
-        const val EVENT_SCREEN_KEY = "event_screen"
-        const val ECOM_BUNDLE_KEY = "ecommerceBundle"
-        const val UNDEFINED = "undefined"
-        const val PREFIX_GA = "%"
-        const val SCREEN_SAVINGS = "screen_my_savings"
-        const val SCREEN_SAVINGS_NO_CARD = "screen_my_savings_no_loyalty"
-        const val SCREEN_SPENDABLE_NO_CARD = "screen_my_spendable_money_no_card"
-        const val SCREEN_SPENDABLE_NO_MONEY = "screen_my_spendable_money_no_money"
-        const val SCREEN_SPENDABLE = "screen_my_spendable_money"
-        const val SCREEN_REPORTS_EMPTY = "screen_details_conso_empty"
-        const val SCREEN_REPORTS_STANDART = "screen_details_conso_pref"
-        const val SCREEN_REPORTS_CUSTOM = "screen_details_conso_pref_custom"
-
-        const val SCREEN_REPORTS_DETAILS_CUSTOM = "ma_consommation_en_detail_sans_personnalisation"
-        const val SCREEN_REPORTS_DETAILS_0 = "ma_consommation_en_detail_0_conso"
-        const val SCREEN_REPORTS_DETAILS_ERROR = "ma_consommation_en_detail_erreur"
-        const val SCREEN_REPORTS_DETAILS_PRODUCTS_0 = "ma_consommation_en_detail_produits_0"
-        const val SCREEN_REPORTS_DETAILS_PRODUCTS = "ma_consommation_en_detail_produits"
-        const val SCREEN_REPORTS_DETAILS_PRODUCTS_ALT =
-            "ma_consommation_en_detail_produits_similaires"
-        const val SCREEN_REPORTS_DETAILS_PRODUCTS_ALT_0 =
-            "ma_consommation_en_detail_produits_similaires_0"
-
-        const val SCREEN_REPORTS_INNIT = "innit"
-        const val SCREEN_SCAN_RESULT_AVAILABLE = "screen_scan_result_available"
-        const val SCREEN_SCAN_RESULT_SOON = "screen_scan_result_availablesoon"
-        const val SCREEN_SCAN_RESULT_UNAVAILABLE = "screen_scan_result_unavailable"
-        const val SCREEN_TUTO_BETA_SMART_CONSO = "mon_score_innit_beta"
-        const val SCREEN_TUTO_SCROLL_SMART_CONSO = "mon_score_innit_tuto_scroll"
-        const val SCREEN_TUTO_THEMES_SMART_CONSO = "mon_score_innit_tuto_themes"
-        const val SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE = "mon_score_innit_commencer"
-        const val SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE = "mon_score_innit_continuer"
-        const val SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE = "mon_score_innit_modifier"
-        const val SCREEN_RECAP_SMART_CONSO_START_QUESTIONNAIRE_EVENT_LABEL = "commencer"
-        const val SCREEN_RECAP_SMART_CONSO_CONTINUE_QUESTIONNAIRE_EVENT_LABEL = "continuer"
-        const val SCREEN_RECAP_SMART_CONSO_END_QUESTIONNAIRE_EVENT_LABEL = "modifier"
-        const val SCREEN_QUESTIONNAIRE_50 = "mon_score_innit_mi_parcours"
-        const val SCREEN_QUESTIONNAIRE_100 = "mon_score_innit_fin_parcours"
-        const val SCREEN_RECAP_SMART_CONSO_QUESTIONNAIRE_FINISHED_EVENT = "questionnaire_completed"
-        const val INTERACT_CHANGE_STORE_EVENT = "interaction_home_pdv_bloc_change_pdv"
-        const val INTERACT_SHOW_TIME_SLOT_EVENT = "interaction_home_pdv_bloc_view_creneaux"
-        const val INTERACT_ALTERNATIVE_PRODUCTS_SECTION_EVENT = "interact_alternative_section"
-        const val INTERACTION_CHECKOUT_NEXT = "interaction_checkout_next"
-        const val INTERACTION_CHOOSE_PARTNER_CLICK = "interaction_choose_partner_click"
-        const val INTERACTION_LOCAL_PRODUCER = "interaction_local_producer"
-        const val INTERACTION_LOCAL_PRODUCER_LANDING_PAGE =
-            "interaction_mobile_lading_page_local_producer"
-
-        // Contact seller
-        private const val INTERACTION_CONTACT_SELLER = "interaction_contact_seller"
-        private const val INTERACTION_CONTACT_SELLER_SEND_MESSAGE =
-            "interaction_contact_seller_send_message"
-        private const val INTERACTION_CONTACT_SELLER_REPLY = "interaction_contact_seller_reply"
-        private const val SCREEN_FETCH_DISCUSSIONS_ERROR =
-            "screen_contact_seller_fetch_discussions_error"
-        private const val SCREEN_SEND_MESSAGE_ERROR = "screen_contact_seller_send_message_error"
-        private const val SCREEN_QUIT_FORM_MESSAGE = "screen_contact_seller_quit_form_message"
-        private const val SCREEN_OVERLAY_SEARCH_TECHNICAL_NAME = "screen_autocomplete_search_result"
-        private const val SCREEN_OVERLAY_SEARCH_PREFIX = "overlay_product_autocompletion_"
-
-        // Account
-        private const val SCREEN_ACCOUNT_PROFILE = "screen_account_profile"
-        private const val SCREEN_ACCOUNT_PROFILE_MODIFICATION =
-            "screen_account_profile_modification"
-        private const val INTERACTION_ORDER_HISTORY_GO_TO_ALL_PROMO =
-            "interaction_order_history_go_to_all_promo"
-
-        // Custom Offers
-        const val CUSTOM_OFFERS_ALL = "screen_custom_offers_all"
-        const val CUSTOM_OFFERS_FAV = "screen_custom_offers_favorites"
-        const val CUSTOM_OFFERS_EMPTY = "screen_custom_offers_empty"
-        const val CUSTOM_OFFERS_FAV_EMPTY = "screen_custom_offers_favorites_empty"
-        const val CUSTOM_OFFERS_ERROR = "screen_custom_offers_error"
-
-        // AccountCompletion
-        private const val SCREEN_ACCOUNT_COMPLETION_POPUP_LAUNCHER =
-            "screen_account_completion_popup_launcher"
-        private const val SCREEN_ACCOUNT_COMPLETION_POPUP_FORM_QUIT =
-            "screen_account_completion_popup_form_quit"
-        private const val INTERACTION_ACCOUNT_COMPLETION_POPUP_FORM_QUIT =
-            "interaction_account_completion_popup_form_quit"
-        private const val INTERACTION_ACCOUNT_COMPLETION_POPUP_LAUNCHER =
-            "interaction_account_completion_popup_launcher"
-
-        const val INTERACTION_PROSPECTUS_CARD = "interaction_prospectus_card_go_to_all_prospectus"
-        const val INTERACTION_FILTER = "interaction_filters"
-        const val INTERACTION_SORT_BY = "interaction_sort_by"
-        const val INTERACTION_NAVIGATION_TAB_BAR = "interaction_navigation_tab_bar"
-        const val INTERACTION_SELLER_OFFER =
-            "interaction_open_seller_offer_page_from_detail_product"
-
-        const val SCREEN_CART_NO_ECOM = "commandes_mon_panier_magasin_non_ecommerce"
-        const val SCREEN_CART_EMPTY = "commandes_mon_panier_vide"
-        const val SCREEN_CART = "commandes_mon_panier"
-        const val SCREEN_SHOP = "screen_shop"
-
-        // Prospectus
-        const val SCREEN_PROSPECTUS_PRODUCT_DETAIL = "screen_prospectus_product_detail"
-
-        const val INTERACTION_ADD_CART_COMMENT_PRODUCT = "interaction_cart_add_comment_product"
-        const val INTERACTION_PRODUCT_CUMBERSOME = "interaction_product_cumbersome"
-        const val INTERACTION_CHECKOUT_LEAVE = "interaction_checkout_leave"
-        const val INTERACTION_USE_OWN_BAGS_OPTIN = "interaction_drive_move_for_planet_yes"
-        const val INTERACTION_USE_OWN_BAGS_OPTOUT = "interaction_drive_move_for_planet_no"
-        const val INTERACTION_MKP_CART_VALIDATE = "interaction_cart_validate_mkp"
-        const val INTERACTION_MKP_DELIVERY_OPTION = "interaction_mkp_delivery_option"
-        const val INTERACTION_CHECKOUT_PREPARE_SMS = "interaction_checkout_inform_sms"
-        const val INTERACTION_CHECKOUT_INFORM_LAD = "interaction_checkout_inform_sms_lad"
-        const val INTERACTION_CART_UNAVAILABLE_PRODUCT = "interaction_cart_unavailable_products"
-        const val INTERACTION_IMAGE_PRODUCT_CLICKED = "interaction_show_image_product"
-        const val ECOM_REMOVE_FROM_CART_COMPLETION = "ecom_remove_from_cart_completion"
-
-        const val INTERACTION_CONSENTEMENT_COMMUNICATION = "interaction_consentement_communication"
-        const val INTERACTION_CONSENTEMENT_NAVIGATION = "interaction_consentement_navigation"
-        const val INTERACTION_CONSENTEMENT_CIBLAGE_PUB = "interaction_consentement_ciblage_pub"
-
-        const val INTERACTION_OPEN_SHOP_MDD = "interaction_open_shop_mdd"
-        const val SCREEN_IMPRESSION_BLOC_HOME_RECEIPT = "impression_bloc_home_tickets_de_caisse"
-        const val INTERACTION_BLOC_HOME_RECEIPT = "interaction_bloc_tickets_de_caisse_home"
-
-        private const val IMPRESSION_EDITORIAL_TILES = "impression_editorial_tiles"
-        private const val INTERACTION_EDITORIAL_TILES = "interaction_editorial_tiles"
-
-        // Store locator V2
-        private const val SCREEN_SEARCH_STORE_SCREEN_WITHOUT_LOCAL_PDV =
-            "screen_store_search_without_local_pdv"
-        private const val SCREEN_SEARCH_STORE_SCREEN_WITH_LOCAL_PDV =
-            "screen_store_search_with_local_pdv"
-        private const val SCREEN_SEARCH_STORE_RESULT = "screen_search_store_result"
-        private const val SCREEN_SEARCH_STORE_ERROR = "screen_search_store_error"
-        private const val SCREEN_PRIVATE_STORE_CODE_POPUP = "screen_change_to_private_store"
-        private const val SCREEN_CHANGE_LOCAL_STORE = "screen_change_local_store"
-        private const val SCREEN_STORE_DETAIL_CHANGE = "screen_search_store_result"
-        private const val SCREEN_STORE_DETAIL = "screen_my_store_detail"
-        private const val SCREEN_SEARCH_STORE_ZERO_RESULT = "screen_search_store_zero_result"
-        private const val SCREEN_STORE_LOCATOR_FILTERED = "screen_store_loc_filtered"
-        private const val INTERACTION_STORE_LOCATOR_SEARCH_TYPE =
-            "interaction_store_loc_search_type"
-        private const val INTERACTION_STORE_LOCATOR_PDV_FILTER = "interaction_store_loc_pdv_filter"
-        private const val INTERACTION_STORE_LOCATOR_PDV_SELECTION =
-            "interaction_store_loc_pdv_selection"
-        private const val INTERACTION_STORE_LOCATOR_ERROR_RETRY =
-            "interaction_store_loc_error_retry"
-        private const val INTERACTION_STORE_LOCATOR_STORE_INFO =
-            "interaction_store_loc_pdv_more_info"
-        private const val INTERACTION_STORE_LOCATOR_DISPLAY_MODE =
-            "interaction_store_loc_display_mode_toggle"
-        private const val INTERACTION_STORE_LOCATOR_MAP_PIN = "interaction_store_loc_map_pin_select"
-        private const val INTERACTION_WELCOME_PAGE_LOGIN_OR_PDV = "interaction_login_or_pdv"
-        private const val INTERACTION_STORE_LOCATOR_ITEM_POSITION =
-            "interaction_store_locator_list_choose"
-
-        private const val INTERACTION_OPEN_PROSPECTUS_FROM_SHOP =
-            "interaction_open_prospectus_from_shop"
-
-        // Relaunch order
-        private const val INTERACTION_RELAUNCH_ORDER = "interaction_relaunch_order"
-        private const val SCREEN_RELAUNCH_ORDER = "screen_relaunch_order"
-
-        // Communities
-        const val SCREEN_COMMUNITIES_CGU = "screen_community_cgu"
-        const val SCREEN_COMMUNITIES_BUDGET_CHECK = "screen_community_budget_check"
-        const val SCREEN_COMMUNITIES_BUDGET_FILES = "screen_community_budget_files"
-        const val SCREEN_COMMUNITIES_FAM_SUCCESS = "screen_community_family_success"
-        const val SCREEN_COMMUNITIES_BABY_SUCCESS = "screen_community_baby_success"
-        const val SCREEN_COMMUNITIES_BUDGET_SUCCESS = "screen_community_budget_success"
-        const val SCREEN_COMMUNITIES_FAM_UNSUB = "screen_community_family_unsubscribe"
-        const val SCREEN_COMMUNITIES_BUDGET_UNSUB = "screen_community_budget_unsubscribe"
-        const val SCREEN_COMMUNITIES_BABY_UNSUB = "screen_community_baby_unsubscribe"
-
-        // Tickets
-        const val SCREEN_TICKETS_LIST = "screen_tickets_list"
-        const val INTERACTION_TICKET_DOWNLOAD = "interaction_ticket_download"
-
-        // Games
-        const val SCREEN_WINNING_CHALLENGES = "screen_winning_challenges"
-        const val INTERACTION_WINNING_CHALLENGES = "interaction_winning_challenges"
-        const val INTERACTION_ADVANTAGES = "interaction_advantages_card"
-        const val SCREEN_INSTANT_GAME_PLAY_NO_CARD = "games_instant_play_no_card"
-        const val SCREEN_INSTANT_GAME_NO_CARD_RESULT = "games_instant_no_card_result"
-        const val SCREEN_INSTANT_GAME_CARD_CREATED = "games_instant_card_created"
-        const val SCREEN_INSTANT_GAME_PLAY_CARD = "games_instant_play_card"
-        const val SCREEN_INSTANT_GAME_PLAY_CARD_RESULT = "games_instant_card_result"
-        const val SCREEN_INSTANT_GAME_PLAY_CARD_RESULT_NO_MORE = "games_instant_card_result_no_more"
-        const val SCREEN_INSTANT_GAME_PLAY_CARD_NO_SESSIONS = "games_instant_card_no_sessions"
-        const val SCREEN_INSTANT_GAME_WIN = "win"
-        const val SCREEN_INSTANT_GAME_LOSE = "lose"
-        const val INTERACTION_GAME_CHOICE = "interaction_game_choice"
-        const val INTERACTION_INSTANT_GAME_NO_CARD = "interaction_game_instant_no_card"
-        const val INTERACTION_INSTANT_GAME_CARD_CREATED = "interaction_game_instant_card_created"
-        const val INTERACTION_INSTANT_GAME_CARD_CREATED_ACCOUNT = "interaction_game_instant_card_created_account"
-        const val INTERACTION_INSTANT_GAME_CARD_SHOPPING = "interaction_game_instant_shopping"
-        const val INTERACTION_INSTANT_GAME_NO_CARD_PLAY_AGAIN = "interaction_game_instant_play_again"
-        const val INTERACTION_INSTANT_GAME_CARD = "interaction_game_instant_card"
-        const val INTERACTION_INSTANT_GAME_HOW_TO_PLAY = "interaction_game_instant_how_to_play"
-        const val INTERACTION_INSTANT_GAME_RULES = "interaction_game_instant_rules"
-
-        // Slider Promotion
-        private const val INTERACTION_HOME_SLIDER_PRODUCT = "interaction_home_slider_product"
-        private const val INTERACTION_HOME_SLIDER_SHOP = "interaction_home_slider_shop"
-
-        private const val INTERACTION_MERGE_CARTS = "interaction_merge_carts"
-
-        // rate seller
-        private const val SCREEN_MKP_CONFIRM_ORDER_SUCCESS_POPUP =
-            "screen_mkp_confirm_order_reception_success_popup"
-        private const val INTERACTION_SEND_MKP_SELLER_RATING_FORM =
-            "interaction_send_mkp_seller_rating_form"
-        private const val INTERACTION_OPEN_SELLER_RATING_FORM = "interaction_rate_mkp_seller"
-
-        // Tunnel
-        const val SCREEN_ADDRESS_RECTIFICATION = "screen_verification_adresse"
-
-        // Social Login
-        private const val INTERACTION_SIGN_IN_WITH_PROVIDER = "interaction_sign_in_with_provider"
-        private const val INTERACTION_SIGN_UP_WITH_PROVIDER = "interaction_sign_up_with_provider"
-        private const val INTERACTION_CREATE_ACCOUNT =
-            "interaction_account_creation_identity_create"
-
-        // loyalty in account creation
-        private const val INTERACTION_CREATE_ACCOUNT_LOYALTY_STATUS =
-            "interaction_create_account_loyalty_status"
-
-        // Consumer promotion product bloc & bottom sheet
-        private const val INTERACTION_PROMOTION_PRODUCT_BLOC =
-            "interaction_consumer_promotion_products_bloc"
-        private const val INTERACTION_PROMOTION_PRODUCT_BOTTOM_SHEET =
-            "interaction_consumer_promotion_products_bottom_sheet"
-
-        const val BLOC_PROMO = "bloc_home_promo_produits_habituels"
-        const val BLOC_HOME_PROMO_IMPRESSION_PREFIX = "bloc_home_promo_"
-
-        private const val INTERACTION_LOYALTY_BLOC = "interaction_loyalty_card_bloc_home"
-        const val BLOC_LOYALTY = "loyalty_card_bloc_home"
-
-        const val HOME_PROMOTION_LIST_SCREEN = "bottom_sheet_produits_habituels"
-        const val HOME_PROMOTION_SLIDER_IMPRESSION =
-            "impression_bloc_home_slider_promotions_prospectus"
-        const val INTERACTION_HOME_PROMOTION_SLIDER =
-            "interaction_bloc_home_slider_promotions_prospectus"
-    }
-
-    private enum class StoreLocDisplayModes(val value: String) {
-        LIST("liste"), MAP("carte")
-    }
-
-    private enum class WelcomePagePossibleInteractions(val value: String) {
-        LOGIN("connexion"), CHOOSE_STORE("choisir magasin")
-    }
-
-    private enum class StoreLocSearchTypes(val value: String) {
-        GEOLOC("geolocalisation"), MANUAL("manuelle")
-    }
-
-    enum class GALLERIES_FROM_CALLED {
-        HOME, RAYON
-    }
-
-    enum class RetailMediaFromCalled(val value: String) {
-        HOME("homepage"), RAYON("rayon"), SEARCH("recherche"),
-        SHOP("boutique")
-    }
-
-    enum class ConsumerPromotionType(val value: String) {
-        WITH_PROMOTION_PRODUCT("promo_en_cours"),
-        WITHOUT_PROMOTION_PRODUCT("sans_promo"),
-        NEUTRAL_PROMOTION_PRODUCT("promo_en_cours_neutre")
-    }
-
-    enum class ConsumerLoyaltyCardType(val value: String) {
-        WITH_LOYALTY_CARD("encarte"),
-        WITHOUT_LOYALTY_CARD("non_encarte")
-    }
-
-    enum class HomeSliderBlocType(val value: String) {
-        PROMOTIONS("Promotions"),
-        PROSPECTUS("Prospectus"),
-        GAME("Jeux")
-    }
-
-    @Suppress("ClassNaming")
-    enum class ADD_TO_CART_FROM {
-        CLASSIC,
-        HISTORIC, POP_DISCOUNT,
-        SHOPPING_LIST,
-        SHOPPING_LIST_ALL,
-        REGULAR_PRODUCTS,
-        AUTO_COMPLETE,
-        RECOMMENDATION_UNAVAILABLE,
-        RECOMMENDATION_STEP_1,
-        HOME_SLIDER_ADD_TO_CART,
-        ADS_MARRONNIERS,
-        END_CAP,
-        LUCKY_CART,
-        CONSUMER_PROMOTION_PRODUCT
-    }
-
-    enum class BasketType(val value: String) {
-        ITM("0"), MIXTE("1"), MKP("2")
-    }
-
     override fun startupWork() {
         tagContext.updateUserPropertiesListener = this
 
@@ -2340,18 +1990,10 @@ class TagManager(
             .subscribe({
                 Timber.e("send optin smart conso ${it.value?.optins?.smartConso}")
                 val optin = it.value?.optins?.smartConso ?: false
-                tagContext.userProperties[TagContext.USER_SES_OPTIN] = optin.toFormattedIntGa()
+                tagContext.userProperties[USER_SES_OPTIN] = optin.toFormattedIntGa()
                 batchTagManager.sendSmartConsoOptin(optin)
             }, {
                 Timber.e(it.toString())
             })
     }
-}
-
-fun Boolean.toFormattedIntGa(): Int {
-    return if (this) 1 else 0
-}
-
-private fun ContributionTileUi.computeTrackingEventLabel(): String {
-    return "$trackingLabel::${type.name.toSlugify()}"
 }

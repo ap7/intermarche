@@ -6,9 +6,11 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_REPORTS_DETAILS_0
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_REPORTS_DETAILS_CUSTOM
+import com.intermarche.moninter.analytics.SCREEN_REPORTS_CUSTOM
+import com.intermarche.moninter.analytics.SCREEN_REPORTS_DETAILS_0
+import com.intermarche.moninter.analytics.SCREEN_REPORTS_DETAILS_CUSTOM
+import com.intermarche.moninter.analytics.SCREEN_REPORTS_EMPTY
+import com.intermarche.moninter.analytics.SCREEN_REPORTS_STANDART
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.bilanconso.BilanConsoReports
 import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
@@ -148,7 +150,7 @@ class BilanConsoReportsViewModel(
                         actions = listActions
                     )
                 )
-                trackingScreen.value = TagManager.SCREEN_REPORTS_EMPTY
+                trackingScreen.value = SCREEN_REPORTS_EMPTY
             }
         }
     }
@@ -159,9 +161,9 @@ class BilanConsoReportsViewModel(
                 trackingInteraction.value =
                     Pair(R.string.interaction_details_conso_axe, tracking.toSlugify())
                 if (scorePerso.get()) {
-                    trackingScreen.value = TagManager.SCREEN_REPORTS_CUSTOM
+                    trackingScreen.value = SCREEN_REPORTS_CUSTOM
                 } else {
-                    trackingScreen.value = TagManager.SCREEN_REPORTS_STANDART
+                    trackingScreen.value = SCREEN_REPORTS_STANDART
                 }
             }
             currentTab = it

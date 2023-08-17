@@ -6,7 +6,7 @@ import android.os.Bundle
 import android.view.MenuItem
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
 import com.intermarche.moninter.databinding.FavouriteListDetailsActivityBinding
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -138,7 +138,7 @@ class FavouriteShoppingListDetailsActivity :
             action = { quantity ->
                 viewModel.updateItemQuantity(model.product, quantity)
             },
-            from = TagManager.ADD_TO_CART_FROM.SHOPPING_LIST,
+            from = ADD_TO_CART_FROM.SHOPPING_LIST,
             isLimitationExceeded = viewModel.isProductAdditionLimitExceededForProducts(
                 model.product
             )

@@ -4,9 +4,10 @@ import android.content.Context
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
+import com.intermarche.moninter.analytics.ADD_TO_CART_FROM.CLASSIC
+import com.intermarche.moninter.analytics.ADD_TO_CART_FROM.POP_DISCOUNT
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.CLASSIC
-import com.intermarche.moninter.analytics.TagManager.ADD_TO_CART_FROM.POP_DISCOUNT
 import com.intermarche.moninter.analytics.TagManager.SearchProductData
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.domain.product.BundleDiscount
@@ -27,7 +28,7 @@ fun Fragment.addToShoppingCart(
     isLimitationExceeded: Boolean = false,
     isInDetails: Boolean = false,
     productNutrition: ProductNutrition? = null,
-    from: TagManager.ADD_TO_CART_FROM = CLASSIC,
+    from: ADD_TO_CART_FROM = CLASSIC,
     auctionId: String? = null
 ): AlertDialog? {
     return activity?.addToShoppingCart(
@@ -49,7 +50,7 @@ fun Context.addToShoppingCart(
     isLimitationExceeded: Boolean = false,
     isInDetails: Boolean = false,
     productNutrition: ProductNutrition? = null,
-    from: TagManager.ADD_TO_CART_FROM = CLASSIC,
+    from: ADD_TO_CART_FROM = CLASSIC,
     searchProductData: SearchProductData? = null,
     auctionId: String? = null
 ): AlertDialog? {

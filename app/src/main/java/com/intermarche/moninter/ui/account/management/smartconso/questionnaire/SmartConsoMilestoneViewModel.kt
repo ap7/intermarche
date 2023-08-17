@@ -4,8 +4,8 @@ import androidx.lifecycle.LifecycleObserver
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_QUESTIONNAIRE_100
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_QUESTIONNAIRE_50
+import com.intermarche.moninter.analytics.SCREEN_QUESTIONNAIRE_100
+import com.intermarche.moninter.analytics.SCREEN_QUESTIONNAIRE_50
 import com.intermarche.moninter.domain.score.SmartConsoPreferencesQuestionnaire
 import com.intermarche.moninter.domain.score.isAnswered
 import kotlin.math.roundToInt

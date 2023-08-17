@@ -9,11 +9,11 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.preference.PreferenceManager
 import com.google.firebase.analytics.FirebaseAnalytics
-import com.intermarche.moninter.analytics.TagContext.Companion.USER_ID_KEY
-import com.intermarche.moninter.analytics.TagContext.Companion.USER_ID_RCU_SHA256
-import com.intermarche.moninter.analytics.TagContext.Companion.USER_ID_SHA256_KEY
 import com.intermarche.moninter.analytics.TagDebug
 import com.intermarche.moninter.analytics.TagManager.EComTag
+import com.intermarche.moninter.analytics.USER_ID_KEY
+import com.intermarche.moninter.analytics.USER_ID_RCU_SHA256
+import com.intermarche.moninter.analytics.USER_ID_SHA256_KEY
 import com.intermarche.moninter.app.MonInterApplication.Companion.CONSENT_KEY
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.EventTag
 import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.ScreenTAG

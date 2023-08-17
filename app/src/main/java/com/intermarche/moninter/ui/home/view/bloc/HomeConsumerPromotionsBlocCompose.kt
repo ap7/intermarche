@@ -25,9 +25,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.analytics.TagManager.ConsumerPromotionType
-import com.intermarche.moninter.analytics.TagManager.PDMData.BLOC_HOME_PROMO_IMPRESSION_PREFIX
+import com.intermarche.moninter.analytics.BLOC_HOME_PROMO_IMPRESSION_PREFIX
+import com.intermarche.moninter.analytics.BLOC_PROMO
+import com.intermarche.moninter.analytics.ConsumerPromotionType
+import com.intermarche.moninter.analytics.HOME_PROMOTION_SLIDER_IMPRESSION
 import com.intermarche.moninter.tools.analytics.LocalImpressionState
 import com.intermarche.moninter.tools.analytics.LocalTagManager
 import com.intermarche.moninter.tools.analytics.ProvideImpressionState
@@ -66,7 +67,7 @@ fun HomePromotionProspectusSliderBlocCompose(
     val tagManager = LocalTagManager.current
     Row(
         modifier = modifier
-            .impression(TagManager.HOME_PROMOTION_SLIDER_IMPRESSION) {
+            .impression(HOME_PROMOTION_SLIDER_IMPRESSION) {
                 tagManager?.tagScreenBlocView(it)
             }
             .fillMaxWidth()
@@ -100,7 +101,7 @@ private fun HomeConsumerPromotionProductItemCompose(
                 WITHOUT_PROMOTION -> ConsumerPromotionType.WITHOUT_PROMOTION_PRODUCT
             }
             tagManager?.tagScreenBlocView(
-                technicalLabel = TagManager.BLOC_PROMO,
+                technicalLabel = BLOC_PROMO,
                 overrideTagName = "$BLOC_HOME_PROMO_IMPRESSION_PREFIX${promotionTypeLabel.value}"
             )
         },

@@ -3,6 +3,7 @@ package com.intermarche.moninter.ui.shared.retailmedia
 import androidx.viewpager2.widget.ViewPager2
 import com.intermarche.moninter.BR
 import com.intermarche.moninter.R
+import com.intermarche.moninter.analytics.RetailMediaFromCalled
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager.Direction
 import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager.Direction.LEFT
@@ -31,7 +32,7 @@ class DiptyqueV2ViewModel(
         shoppingCart = shoppingCart,
         productListener = productListener,
         tagManager = tagManager,
-        fromCalled = TagManager.RetailMediaFromCalled.HOME,
+        fromCalled = RetailMediaFromCalled.HOME,
         androidResources = androidResources
     ) {
 

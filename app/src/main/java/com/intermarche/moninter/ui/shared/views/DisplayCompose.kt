@@ -10,6 +10,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.intermarche.moninter.analytics.RetailMediaFromCalled
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.retailmedia.DisplayFormat
 import com.intermarche.moninter.ui.LoadImage
@@ -22,7 +23,7 @@ import com.intermarche.moninter.ui.utils.clickhandler.handleDisplayRetailMediaCl
 fun DisplayRetailMediaCompose(
     displayFormat: DisplayFormat?,
     tagManager: TagManager,
-    fromCalled: TagManager.RetailMediaFromCalled
+    fromCalled: RetailMediaFromCalled
 ) {
     if (displayFormat != null) {
         MonInterTheme {

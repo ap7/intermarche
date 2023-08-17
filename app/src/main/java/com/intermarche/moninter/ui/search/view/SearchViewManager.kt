@@ -11,7 +11,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.recyclerview.widget.RecyclerView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.INTERACTION_BUTTON_SEE_ALL_RESULT_SEARCH
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.product.search.Query
 import com.intermarche.moninter.ui.product.productcell.CellProductActions
@@ -112,7 +112,7 @@ class SearchViewManager(
                             val currentQuery = _searchUiState.value.currentSearchInput
                             if (currentQuery.isNotBlank()) {
                                 tagManager.tagEvent(
-                                    appellant = TagContext.INTERACTION_BUTTON_SEE_ALL_RESULT_SEARCH,
+                                    appellant = INTERACTION_BUTTON_SEE_ALL_RESULT_SEARCH,
                                     eventLabel = inputText
                                 )
                                 setQuery(currentQuery)

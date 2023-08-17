@@ -18,9 +18,9 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_ALREADY_ACTIVATED
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_CONFIRMATION
-import com.intermarche.moninter.analytics.TagManager.PDMData.SCREEN_EVENT_SUCCESS
+import com.intermarche.moninter.analytics.SCREEN_EVENT_ALREADY_ACTIVATED
+import com.intermarche.moninter.analytics.SCREEN_EVENT_CONFIRMATION
+import com.intermarche.moninter.analytics.SCREEN_EVENT_SUCCESS
 import com.intermarche.moninter.data.network.account.activation.EmailAlreadyActivatedException
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig

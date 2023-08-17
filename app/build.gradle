@@ -233,7 +233,6 @@ android {
         viewBinding true
     }
     applicationVariants.all { variant ->
-        println(variant.getFlavorName())
         switch (variant.buildType.name) {
             case "debug":
                 break
@@ -243,7 +242,6 @@ android {
                     if (variant.getFlavorName() == "pt") {
                         versionCodeKey = "version_code_release_pt"
                     }
-                    println(versionCodeKey)
                     output.versionCodeOverride = generateVersionCode(versionCodeKey)
                 }
                 break
@@ -253,7 +251,6 @@ android {
                     if (variant.getFlavorName() == "pt") {
                         versionCodeKey = "version_code_debug_pt"
                     }
-                    println(versionCodeKey)
                     output.versionCodeOverride = generateVersionCode(versionCodeKey)
                 }
                 break

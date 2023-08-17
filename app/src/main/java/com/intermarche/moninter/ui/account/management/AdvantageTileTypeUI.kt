@@ -1,10 +1,10 @@
 package com.intermarche.moninter.ui.account.management
 
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.util.isFRFlavor
 import com.intermarche.moninter.domain.account.LoyaltyStatus
 import com.intermarche.moninter.domain.advantages.BenefitsAdvantages
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.isFrFlavor
 import com.intermarche.moninter.ui.account.management.discount.FidelityActions
 
 @Suppress("MagicNumber")
@@ -23,7 +23,7 @@ enum class AdvantageTileTypeUI(
         R.drawable.ic_evouchers
     ) {
         override fun isVisible(benefits: BenefitsAdvantages?, loyaltyStatus: LoyaltyStatus) =
-            isFRFlavor() && FeatureFlippingConfig.isEvouchersEnabled() &&
+            isFrFlavor() && FeatureFlippingConfig.isEvouchersEnabled() &&
                 loyaltyStatus is LoyaltyStatus.Card
     },
     SAVINGS(
@@ -34,7 +34,7 @@ enum class AdvantageTileTypeUI(
         R.drawable.ic_conso_savings
     ) {
         override fun isVisible(benefits: BenefitsAdvantages?, loyaltyStatus: LoyaltyStatus) =
-            isFRFlavor()
+            isFrFlavor()
     },
     STICKERS(
         30,
@@ -44,7 +44,7 @@ enum class AdvantageTileTypeUI(
         R.drawable.ic_tile_stickers
     ) {
         override fun isVisible(benefits: BenefitsAdvantages?, loyaltyStatus: LoyaltyStatus) =
-            isFRFlavor() && benefits?.operationSticker ?: false &&
+            isFrFlavor() && benefits?.operationSticker ?: false &&
                 FeatureFlippingConfig.isCardVignettesEnabled()
     },
     COMMUNITIES(
@@ -55,7 +55,7 @@ enum class AdvantageTileTypeUI(
         R.drawable.ic_community_family
     ) {
         override fun isVisible(benefits: BenefitsAdvantages?, loyaltyStatus: LoyaltyStatus) =
-            isFRFlavor() && FeatureFlippingConfig.isCardCommunautesEnabled() &&
+            isFrFlavor() && FeatureFlippingConfig.isCardCommunautesEnabled() &&
                 loyaltyStatus is LoyaltyStatus.Card
     },
     COMMUNITY_BUDGET(
@@ -66,7 +66,7 @@ enum class AdvantageTileTypeUI(
         R.drawable.ic_tile_low_budget
     ) {
         override fun isVisible(benefits: BenefitsAdvantages?, loyaltyStatus: LoyaltyStatus) =
-            isFRFlavor() && loyaltyStatus is LoyaltyStatus.Card
+            isFrFlavor() && loyaltyStatus is LoyaltyStatus.Card
     },
     VOUCHERS(
         50,
@@ -86,7 +86,7 @@ enum class AdvantageTileTypeUI(
         R.drawable.ic_tile_discount
     ) {
         override fun isVisible(benefits: BenefitsAdvantages?, loyaltyStatus: LoyaltyStatus) =
-            isFRFlavor() && benefits?.discountCodes ?: true
+            isFrFlavor() && benefits?.discountCodes ?: true
     },
     CUSTOM_OFFERS(
         60,
@@ -96,7 +96,7 @@ enum class AdvantageTileTypeUI(
         R.drawable.ic_tile_custom_offers
     ) {
         override fun isVisible(benefits: BenefitsAdvantages?, loyaltyStatus: LoyaltyStatus) =
-            isFRFlavor() && benefits?.personalizedOffers ?: false &&
+            isFrFlavor() && benefits?.personalizedOffers ?: false &&
                 FeatureFlippingConfig.isCardMesOffresPersonnaliseesEnabled()
     };
 

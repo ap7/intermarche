@@ -10,11 +10,11 @@ import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.HeaderJsonMa
 import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.LoyaltyRequestJson
 import com.intermarche.moninter.data.network.loyalty.loyaltyRequest.TosJson
 import com.intermarche.moninter.data.util.AppVariantConfig
-import com.intermarche.moninter.data.util.isPTFlavor
 import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.StickersBalance
 import com.intermarche.moninter.domain.loyalty.LoyaltyTosData
+import com.intermarche.moninter.isPtFlavor
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.ZONE_ID_PARIS
 import com.intermarche.moninter.utils.toLocalDate
@@ -58,7 +58,7 @@ internal fun LocalDate.toJson(legacy: Boolean): String =
 private val BIRTH_DATE_FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy")
 private val BIRTH_DATE_FORMATTER_LEGACY = DateTimeFormatter.ofPattern("yyyy-MM-dd")
 
-internal fun LoyaltyResponseExtendedJson.toLoyaltyState(isPTFlavor: Boolean = isPTFlavor()): LoyaltyState =
+internal fun LoyaltyResponseExtendedJson.toLoyaltyState(isPTFlavor: Boolean = isPtFlavor()): LoyaltyState =
     LoyaltyState(
         infos = LoyaltyState.Infos(
             loyaltyNumber = loyaltyNumber,

@@ -55,8 +55,8 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.domain.store.shop.HomeShop
 import com.intermarche.moninter.domain.store.shop.Shop
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.isFrFlavor
 import com.intermarche.moninter.statup.RxStartAppWorker
-import com.intermarche.moninter.tools.isFrFlavor
 import com.intermarche.moninter.ui.NavigableActivity
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModel.GATagTemplate.ECOM

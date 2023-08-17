@@ -24,6 +24,7 @@ import com.intermarche.moninter.domain.account.address.UserAddressInfo
 import com.intermarche.moninter.domain.account.address.UserAddresses
 import com.intermarche.moninter.domain.account.address.UserInfo
 import com.intermarche.moninter.domain.account.asMailInput
+import com.intermarche.moninter.isPtFlavor
 import com.intermarche.moninter.utils.BuildConfig
 import com.intermarche.moninter.utils.DateFormatter
 import com.intermarche.moninter.utils.DateFormatter.communityDateFormatter
@@ -256,11 +257,11 @@ internal fun AccountRequest.toAccountCreationRequestJson() = AccountCreationRequ
         firstName = firstName,
         lastName = lastName,
         birthdate = birthDate?.toLocalDate(formatter)?.format(communityDateFormatter),
-        siren = if (BuildConfig.FLAVOR == "pt") null else corporation?.companyId,
+        siren = if (isPtFlavor()) null else corporation?.companyId,
         businessName = corporation?.companyName,
         loyaltyCardId = loyaltyCardNumber,
         createLoyaltyCard = isCreatingLoyaltyCard,
-        nif = if (BuildConfig.FLAVOR == "pt") corporation?.companyId ?: nif else null
+        nif = if (isPtFlavor()) corporation?.companyId ?: nif else null
     ),
     credentials = CredentialsJson(
         email = email,

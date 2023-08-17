@@ -1,7 +1,7 @@
 package com.intermarche.moninter.domain.cart
 
 import androidx.annotation.Keep
-import com.intermarche.moninter.domain.BuildConfig
+import com.intermarche.moninter.isPtFlavor
 import org.threeten.bp.ZonedDateTime
 
 @Keep
@@ -36,7 +36,7 @@ enum class CatalogType {
 }
 
 val defaultCatalogType by lazy {
-    if (BuildConfig.FLAVOR == "pt") {
+    if (isPtFlavor()) {
         listOf(CatalogType.PDV)
     } else {
         listOf(

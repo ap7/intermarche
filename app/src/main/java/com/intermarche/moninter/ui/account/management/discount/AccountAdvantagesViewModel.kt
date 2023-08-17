@@ -5,8 +5,6 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import com.intermarche.moninter.data.util.isFRFlavor
-import com.intermarche.moninter.data.util.isPTFlavor
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.AccountAdvantagesUseCase
@@ -15,6 +13,9 @@ import com.intermarche.moninter.domain.advantages.BenefitsAdvantages
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.remoteParams.RemoteParamsUseCase
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.isFrFlavor
+import com.intermarche.moninter.isPtFlavor
+import com.intermarche.moninter.tools.isPtFlavor
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.management.AdvantageTileTypeUI
 import com.intermarche.moninter.ui.home.LoyaltyBalanceUiState
@@ -65,7 +66,7 @@ class AccountAdvantagesViewModel(
     private val _loyaltyStatus = MutableStateFlow<LoyaltyStatus>(LoyaltyStatus.None)
     val loyaltyStatus: StateFlow<LoyaltyStatus> = _loyaltyStatus
 
-    val visitsInfosData = MutableLiveData(if (isPTFlavor()) null else VisitDiscountUIData())
+    val visitsInfosData = MutableLiveData(if (isPtFlavor()) null else VisitDiscountUIData())
     val voucherInfosData = MutableLiveData(VoucherInfosUIData())
 
     private val _listAdvantagesTiles = MutableStateFlow<List<AdvantageTileTypeUI>>(emptyList())
@@ -134,7 +135,7 @@ class AccountAdvantagesViewModel(
             kotlin.runCatching {
                 val loyaltyInfos = useCase.getLoyaltyInfos(account).await()
 
-                val visits = if (isFRFlavor()) {
+                val visits = if (isFrFlavor()) {
                     val visitsMax = remoteParamsUseCase.getRemoteNumberVisitToBonus().await()
                     val currentMonth = useCase.getCurrentMonth().await()
                     formatVisitsInfos(loyaltyInfos.infos, visitsMax, currentMonth)

@@ -52,9 +52,9 @@ import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.PaymentOption.Type.ONLINE
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod.TimeSlot
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.isFrFlavor
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.event.LiveEvent
-import com.intermarche.moninter.tools.isFrFlavor
 import com.intermarche.moninter.ui.checkout.delivery.CheckoutFooterUiState
 import com.intermarche.moninter.ui.checkout.orderrecap.OrderRecapAddressesViewHolder
 import com.intermarche.moninter.ui.checkout.payment.PaymentActivity.Companion.PAYLINE_TOKEN_PARAMETER_NAME
@@ -164,7 +164,7 @@ class PaymentViewModel(
             SingleEvent.OpenUrl(url)
         )
     }
-    val isFrFlavor = isFrFlavor()
+    val isFrFlavor: ObservableBoolean = ObservableBoolean(isFrFlavor())
 
     val coupons = ObservableField<PaymentVouchersViewModel>()
     val isCouponsVisible = ObservableBoolean(false)
@@ -363,6 +363,7 @@ class PaymentViewModel(
                     traceId = throwable.traceId
                 )
             )
+
             is StockChangedProductsCheckout -> _state.update {
                 it.copy(
                     errorStockChangedItems = getCheckoutStockChangedUseCase
@@ -395,6 +396,7 @@ class PaymentViewModel(
                         throwable.errorCode.toSupportCode(),
                         true
                     )
+
                 ValidationErrorCode.ONLINE_PAYMENT_NOT_RECOMMENDED ->
                     showRetryPaymentElements(
                         throwable.traceId,
@@ -749,9 +751,11 @@ private fun OrderErrorCode.toTitle(throwable: Throwable) = when (this) {
     OrderErrorCode.UNAVAILABLE_SLOT,
     OrderErrorCode.UNAVAILABLE_DELIVERY_SLOT,
     OrderErrorCode.SLOT_NOT_FOUND -> stringRes(R.string.payment_error_timeslot_full_title)
+
     OrderErrorCode.LOYALTY_BALANCE_EXCEEDED -> stringRes(
         R.string.payment_error_loyalty_balance_title
     )
+
     OrderErrorCode.INVALID_ORDER_AMOUNT -> stringRes(R.string.payment_error_cart_amount_title)
     OrderErrorCode.BASKET_NOT_SYNC -> stringRes(R.string.payment_error_cart_changed_title)
 
@@ -761,11 +765,13 @@ private fun OrderErrorCode.toTitle(throwable: Throwable) = when (this) {
                 R.string.payment_error_max_amount_title,
                 PriceFormatter.format(price = throwable.maxAmount)
             )
+
         this == OrderErrorCode.MAX_VOLUME_EXCEEDED && throwable is MaxVolumeExceededException ->
             stringRes(
                 R.string.payment_error_restriction_title,
                 throwable.formatMaxVolume()
             )
+
         this == OrderErrorCode.MIN_AMOUNT_NOT_REACHED &&
             throwable is MinAmountNotReachedException ->
             stringRes(
@@ -790,6 +796,7 @@ private fun OrderErrorCode.toMessage(): Int = when (this) {
     OrderErrorCode.UNAVAILABLE_SLOT,
     OrderErrorCode.UNAVAILABLE_DELIVERY_SLOT,
     OrderErrorCode.SLOT_NOT_FOUND -> R.string.payment_error_timeslot_full_message
+
     OrderErrorCode.LOYALTY_BALANCE_EXCEEDED -> R.string.payment_error_loyalty_balance_message
     OrderErrorCode.INVALID_ORDER_AMOUNT -> R.string.payment_error_cart_amount_message
     OrderErrorCode.MAX_ITEMS_NUMBER_EXCEEDED -> R.string.payment_error_cart_big_message

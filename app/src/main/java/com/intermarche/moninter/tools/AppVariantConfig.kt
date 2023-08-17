@@ -1,8 +1,9 @@
 package com.intermarche.moninter.tools
 
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.domain.account.Account.Country.Companion.FRANCE_CODE
 import com.intermarche.moninter.domain.account.Account.Country.Companion.PORTUGAL_CODE
+import com.intermarche.moninter.isFrFlavor
+import com.intermarche.moninter.isPtFlavor
 import com.intermarche.moninter.ui.account.signup.CompanyIdType
 
 object AppVariantConfig {
@@ -27,12 +28,4 @@ object AppVariantConfig {
             ")\\+?\\d{7,15}$|^$"
 
     val defaultCountryCode = if (isFrFlavor()) FRANCE_CODE else PORTUGAL_CODE
-}
-
-fun isFrFlavor(): Boolean {
-    return BuildConfig.FLAVOR == "fr"
-}
-
-fun isPtFlavor(): Boolean {
-    return BuildConfig.FLAVOR == "pt"
 }

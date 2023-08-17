@@ -19,7 +19,6 @@ import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.data.util.isFRFlavor
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.UserProfile
 import com.intermarche.moninter.domain.account.SyncAccountInteractor
@@ -38,6 +37,7 @@ import com.intermarche.moninter.domain.store.user.StorePresent
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.utils.LocationSource
 import com.intermarche.moninter.ext.rx.ItmSchedulers
+import com.intermarche.moninter.isFrFlavor
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.store.ChangeStoreManager
 import com.intermarche.moninter.ui.store.ChangeStoreManagerImp
@@ -179,7 +179,7 @@ class StoreDetailViewModelLegacy(
     val eCommerceViewModel = ObservableField<StoreECommerceServicesViewModel>()
     val gasStationViewModel = GasStationViewModel(store, gasStationUseCase)
     val feedbackViewModel =
-        if (isFRFlavor()) StoreFeedbackViewModel { listener?.onFeedbackClick() } else null
+        if (isFrFlavor()) StoreFeedbackViewModel { listener?.onFeedbackClick() } else null
 
     val isMyFidelityStore = userProfile.getAccount()?.loyaltyCard?.storeId == store.id
 

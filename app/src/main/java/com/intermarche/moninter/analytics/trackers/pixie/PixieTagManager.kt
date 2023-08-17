@@ -13,8 +13,8 @@ import com.intermarche.moninter.domain.UniqueIdGenerator
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.price
+import com.intermarche.moninter.isFrFlavor
 import com.intermarche.moninter.statup.RxStartAppWorker
-import com.intermarche.moninter.tools.isFrFlavor
 import com.xandr.pixie.Pixie
 import com.xandr.pixie.PixieParams
 import kotlinx.coroutines.CoroutineDispatcher

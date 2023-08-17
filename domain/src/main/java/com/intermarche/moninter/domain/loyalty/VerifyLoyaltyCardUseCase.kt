@@ -3,7 +3,7 @@ package com.intermarche.moninter.domain.loyalty
 import android.os.Parcelable
 import androidx.annotation.Keep
 import com.intermarche.moninter.domain.utils.Now
-import com.intermarche.moninter.utils.BuildConfig
+import com.intermarche.moninter.isFrFlavor
 import io.reactivex.Single
 import kotlinx.parcelize.Parcelize
 
@@ -31,7 +31,7 @@ data class LoyaltyException(val type: Type) : Exception() {
     }
 }
 
-fun LoyaltyException.shouldRedirectToSav() = if (BuildConfig.FLAVOR == "fr") {
+fun LoyaltyException.shouldRedirectToSav() = if (isFrFlavor()) {
     when (type) {
         LoyaltyException.Type.CARD_RESILATED,
         LoyaltyException.Type.BAD_MATCHING,

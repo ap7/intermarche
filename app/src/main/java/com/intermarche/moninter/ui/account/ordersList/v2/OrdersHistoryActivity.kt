@@ -10,8 +10,8 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.SCREEN_TICKETS_LIST
 import com.intermarche.moninter.domain.account.tickets.StoreTicket
 import com.intermarche.moninter.domain.order.OrderPlaced
+import com.intermarche.moninter.isFrFlavor
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
-import com.intermarche.moninter.tools.isFrFlavor
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyLinkingActivity
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity

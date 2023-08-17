@@ -7,7 +7,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.Factory
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.CreationExtras
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.data.network.account.management.AccountNotFoundException
@@ -23,6 +22,7 @@ import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase.MergeOptions
 import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase.MergeOptions.KEEP_LOCAL
 import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase.MergeOptions.KEEP_REMOTE
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.isPtFlavor
 import com.intermarche.moninter.tools.auth.AuthStateManager
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase
 import com.intermarche.moninter.tools.auth.ManageAuthUseCase.Companion.AUTH_CLIENT_ID
@@ -428,7 +428,7 @@ class ItmConnectViewModel(
     }
 
     private fun getClientId(): String {
-        return if (BuildConfig.FLAVOR == "pt" || FeatureFlippingConfig.isRealmCustomersEnabled()) {
+        return if (isPtFlavor() || FeatureFlippingConfig.isRealmCustomersEnabled()) {
             AUTH_CLIENT_ID_FOR_REALM_CUSTOMERS
         } else {
             AUTH_CLIENT_ID

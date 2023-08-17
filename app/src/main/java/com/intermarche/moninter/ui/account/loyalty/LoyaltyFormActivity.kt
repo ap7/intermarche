@@ -10,9 +10,9 @@ import android.widget.ScrollView
 import android.widget.TextView
 import androidx.appcompat.widget.AppCompatCheckBox
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
-import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
+import com.intermarche.moninter.isPtFlavor
 import com.intermarche.moninter.ui.account.configureForPostalCode
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyFlowViewModel.FlowType
 import com.intermarche.moninter.ui.account.signup.legalSubscriptionBirthDate
@@ -127,7 +127,7 @@ class LoyaltyFormActivity : LoyaltyFlowActivity(R.layout.loyalty_creation_activi
         }
 
         nif.apply {
-            if (BuildConfig.FLAVOR == "pt") {
+            if (isPtFlavor()) {
                 isEnabled = true
                 validator = { value, required ->
                     Field.NineNumbersField.validate(value, required)

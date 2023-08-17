@@ -13,8 +13,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.core.showOnHomePage
-import com.intermarche.moninter.data.util.isFRFlavor
-import com.intermarche.moninter.data.util.isPTFlavor
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.ServiceNotFoundException
 import com.intermarche.moninter.domain.UserProfile
@@ -77,6 +75,8 @@ import com.intermarche.moninter.domain.store.user.toStoreOrException
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.replayWhen
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.isFrFlavor
+import com.intermarche.moninter.isPtFlavor
 import com.intermarche.moninter.system.AndroidResources
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.ABTest
@@ -257,7 +257,7 @@ class HomeViewModel(
         }
     }
 
-    val isFrFlavor = isFRFlavor()
+    val isFrFlavor = isFrFlavor()
 
     val gasPricesViewModel by lazy {
         if (FeatureFlippingConfig.isGasStationHomeEnabled()) {
@@ -366,7 +366,7 @@ class HomeViewModel(
         }, {
             luckyCartAd.value = null
         })
-        if (isFRFlavor()) {
+        if (isFrFlavor()) {
             uiLifeCycleDisposable += loyaltyLastOrderZip
                 .distinctUntilChanged()
                 .subscribe({ (lastOrder, loyaltyState) ->
@@ -383,7 +383,7 @@ class HomeViewModel(
                     )
                 })
         }
-        if (isPTFlavor()) {
+        if (isPtFlavor()) {
             uiLifeCycleDisposable += Observable.zip(
                 lastOrderMaybe,
                 loyaltyMaybe
@@ -521,7 +521,19 @@ class HomeViewModel(
         _state.update {
             it.copy(
                 orderInfo = lastOrder.value,
-                portugalLoyaltyUiData = portugalLoyaltyUiData
+                loyaltyState = Triple(
+                    loyaltyState,
+                    if (isFrFlavor()) {
+                        formatVisitsInfos(
+                            loyaltyState?.infos,
+                            numberVisitToBonus,
+                            LocalDate.now().monthValue - 1
+                        )
+                    } else {
+                        null
+                    },
+                    if (isFrFlavor()) null else loyaltyPortugalUiState
+                )
             )
         }
     }

@@ -2,7 +2,7 @@ package com.intermarche.moninter.domain.product.category
 
 import android.os.Parcelable
 import androidx.annotation.Keep
-import com.intermarche.moninter.domain.BuildConfig
+import com.intermarche.moninter.isFrFlavor
 import kotlinx.parcelize.Parcelize
 
 @Parcelize
@@ -27,7 +27,7 @@ data class SimplifiedProductCategory(
 ) : Parcelable
 
 val PROMO_SHOP_ID by lazy {
-    if (BuildConfig.FLAVOR == "fr") "1332" else "2119"
+    if (isFrFlavor()) "1332" else "2119"
 }
 
 @Keep

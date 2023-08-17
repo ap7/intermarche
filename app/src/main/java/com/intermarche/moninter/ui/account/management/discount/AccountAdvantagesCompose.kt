@@ -39,8 +39,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.intermarche.moninter.R
-import com.intermarche.moninter.data.util.isFRFlavor
 import com.intermarche.moninter.domain.account.LoyaltyStatus
+import com.intermarche.moninter.isFrFlavor
 import com.intermarche.moninter.ui.State
 import com.intermarche.moninter.ui.account.management.AdvantageTileTypeUI
 import com.intermarche.moninter.ui.designsystem.atoms.ItmCard
@@ -193,7 +193,7 @@ fun AccountAdvantagesBottomSheetContent(
                 )
             }
         }
-        if (isFRFlavor()) {
+        if (isFrFlavor()) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -311,7 +311,7 @@ fun AccountAdvantagesCompose(
                     }
                 }
             }
-            if (status is LoyaltyStatus.Card && isFRFlavor()) {
+            if (status is LoyaltyStatus.Card && isFrFlavor()) {
                 item(span = { GridItemSpan(VerticalGridMaxRow) }) {
                     Column(
                         modifier = Modifier

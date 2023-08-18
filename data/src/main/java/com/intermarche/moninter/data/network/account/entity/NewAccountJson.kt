@@ -47,7 +47,7 @@ data class NewAccountJson(
         @SerializedName("country") val country: String?,
         @SerializedName("postalCode") val postalCode: String?,
         @SerializedName("label") val label: String? = null,
-        @SerializedName("cheksum") val checksum: String? = null,
+        @SerializedName("checksum") val checksum: String? = null,
         @SerializedName("ignoreValidation") val ignoreValidation: Boolean? = null,
         @SerializedName("deliveryNote") val deliveryNote: String? = null,
         @SerializedName("phoneNumber") val phoneNumber: String? = null,

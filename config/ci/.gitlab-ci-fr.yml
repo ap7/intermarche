@@ -57,11 +57,10 @@ build_fr_rc:
   extends:
     - .rules_build_fr_rc
     - .artifacts_assemble
-    - .build_cache_pull
     - .rules_tags_large
   script:
     - echo $BUILD_NUMBER
-    - ./gradlew compileFrReleaseSources assembleFrRc -P build_number=$BUILD_NUMBER --info --stacktrace > assemble.log
+    - ./gradlew clean compileFrReleaseSources assembleFrRc -P build_number=$BUILD_NUMBER --info --stacktrace > assemble.log
   dependencies:
     - get_build_number
 
@@ -70,7 +69,6 @@ report_rc:
   image: registry.gitlab.com/python-gitlab/python-gitlab:latest
   extends:
     - .rules_fr_rc
-    - .build_cache_pull
     - .rules_tags_small
   script:
     - python -m ensurepip --upgrade
@@ -83,7 +81,6 @@ build_fr_release:
   extends:
     - .rules_fr_nightly_build
     - .artifacts_assemble
-    - .build_cache_pull
     - .rules_tags_large
   script:
     - echo $BUILD_NUMBER
@@ -97,7 +94,6 @@ appdistrib_fr_rc:
   extends:
     - .rules_fr_rc
     - .rules_tags_small
-    - .bin_cache_pull
     - .rules_env_rc
   script:
     - ./gradlew appDistributionUploadFrRc --serviceCredentialsFile=app/recette-fr.json --groups=team-mobile,homologateurs-tnr --appId=1:1053044486004:android:5655a240d7b07834078621
@@ -131,7 +127,6 @@ publish_fr_release:
     - .rules_fr_rc
     - .artifacts_publish
     - .rules_tags_medium
-    - .build_cache_pull
   script:
     - echo -n ${ANDROID_KEYSTORE} | base64 -d > app/itm.keystore
     - |

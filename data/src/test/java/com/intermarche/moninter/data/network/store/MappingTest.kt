@@ -9,6 +9,7 @@ import com.intermarche.moninter.data.network.checkout.Data as DeliveryMethodsDat
 import com.intermarche.moninter.data.network.store.StoreJson.CalendarJson
 import com.intermarche.moninter.data.network.store.StoreJson.ConfigurationStoreJson
 import com.intermarche.moninter.data.network.store.StoreJson.OpeningJson
+import com.intermarche.moninter.data.network.store.delivery.toDomain
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
@@ -333,5 +334,15 @@ class MappingTest {
 
     private fun timeSlot(from: String, to: String): TimeSlot {
         return TimeSlot(LocalTime.parse(from), LocalTime.parse(to))
+    }
+
+    @Test
+    fun should_map_address_delivery_eligibility() {
+        // Given
+        val json = data.json.deliveryEligibilityJson
+        // When
+        val expected = json.addresses.first().toDomain()
+        // Then
+        assertThat(expected).isEqualTo(data.domain.cityEligibility)
     }
 }

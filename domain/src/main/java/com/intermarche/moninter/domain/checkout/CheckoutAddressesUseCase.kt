@@ -6,9 +6,12 @@ import com.intermarche.moninter.domain.account.address.UserAddressesRepository
 import com.intermarche.moninter.domain.account.address.toUserAddressTemplate
 import com.intermarche.moninter.domain.cart.ShippingTypeEnum
 import com.intermarche.moninter.domain.store.City
+import com.intermarche.moninter.domain.store.CityEligibility
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
+import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import io.reactivex.Single
 import kotlinx.coroutines.rx2.await
 
@@ -17,6 +20,7 @@ class CheckoutAddressesUseCase(
     private val checkoutInfosRepository: CheckoutInfosRepository,
     private val userAddressesRepository: UserAddressesRepository,
     private val userLocalStoreRepository: UserLocalStoreRepository,
+    private val deliveryRepository: DeliveryRepository
 ) {
 
     private val data get() = checkoutInfosRepository.checkoutData
@@ -62,6 +66,7 @@ class CheckoutAddressesUseCase(
             val activeAddress: UserAddress?,
             val shippingAddressesToDeliverable: List<Pair<UserAddress, Boolean>>
         ) : CandidateShippingAddress()
+
         data class BillingAddress(val billingAddress: UserAddress) : CandidateShippingAddress()
         object None : CandidateShippingAddress()
     }
@@ -78,10 +83,10 @@ class CheckoutAddressesUseCase(
             userAddressesRepository.getUserAddresses(fromCheckout = true).await().shippingAddresses
         }.getOrElse { return Result.failure(it) }
 
-        if (data.getMethod(Store.AccessMode.SHIPPING)
-            ?.serviceStatus == DeliveryMethod.ServiceStatus.ACTIVE
-        ) {
-            shippingAddresses.find { it.isMainAddress }?.let {
+        shippingAddresses.find { it.isMainAddress }?.let {
+            if (!it.addressInfo.isValid || data.getMethod(Store.AccessMode.SHIPPING)
+                ?.serviceStatus == DeliveryMethod.ServiceStatus.ACTIVE
+            ) {
                 return Result.success(CandidateShippingAddress.ActiveAddress(it))
             }
         }
@@ -93,9 +98,43 @@ class CheckoutAddressesUseCase(
             .getOrElse { return Result.failure(it) }
         addresses.add(billingAddress)
 
+        return if (FeatureFlippingConfig.isCourbeIsoEnabled()) {
+            buildCourbeIsoAddress(addresses, storeId, shippingAddresses, billingAddress)
+        } else {
+            buildAddress(addresses, storeId, shippingAddresses, billingAddress)
+        }
+    }
+
+    private suspend fun buildCourbeIsoAddress(
+        addresses: MutableList<UserAddress>,
+        storeId: String,
+        shippingAddresses: List<UserAddress>,
+        billingAddress: UserAddress
+    ): Result<CandidateShippingAddress> {
+        val citiesEligibility = deliveryRepository.getAddressesEligibility(
+            storeId,
+            addresses.filter { it.addressInfo.latitude != null && it.addressInfo.longitude != null }
+        ).getOrElse { return Result.failure(it) }
+        return Result.success(
+            when {
+                shippingAddresses.isEmpty() && citiesEligibility.isEmpty() -> CandidateShippingAddress.None
+                shippingAddresses.isEmpty() && citiesEligibility.any {
+                    it.id == billingAddress.id && it.isEligible
+                } -> CandidateShippingAddress.BillingAddress(billingAddress)
+
+                else -> buildCourbeIsoOtherShippingAddress(shippingAddresses, citiesEligibility)
+            }
+        )
+    }
+
+    private suspend fun buildAddress(
+        addresses: MutableList<UserAddress>,
+        storeId: String,
+        shippingAddresses: List<UserAddress>,
+        billingAddress: UserAddress
+    ): Result<CandidateShippingAddress> {
         val cities = userAddressesRepository.getShippedCities(storeId, addresses)
             .getOrElse { return Result.failure(it) }
-
         return Result.success(
             when {
                 shippingAddresses.any { isInCities(it, cities) } ->
@@ -103,6 +142,7 @@ class CheckoutAddressesUseCase(
 
                 shippingAddresses.isEmpty() && isInCities(billingAddress, cities) ->
                     CandidateShippingAddress.BillingAddress(billingAddress)
+
                 else -> CandidateShippingAddress.None
             }
         )
@@ -128,6 +168,22 @@ class CheckoutAddressesUseCase(
         return addresses
     }
 
+    private fun buildCourbeIsoOtherShippingAddress(
+        shippingAddresses: List<UserAddress>,
+        citiesEligibility: List<CityEligibility>
+    ): CandidateShippingAddress.OtherShippingAddress {
+        val addresses = CandidateShippingAddress.OtherShippingAddress(
+            activeAddress = shippingAddresses.find { it.isMainAddress },
+            shippingAddressesToDeliverable = shippingAddresses.map { address ->
+                address to (
+                    citiesEligibility.firstOrNull { it.id == address.id }?.isEligible ?: false
+                    )
+            }
+        )
+        otherShippingAddress = addresses
+        return addresses
+    }
+
     suspend fun getOtherShippingAddress(): Result<CandidateShippingAddress.OtherShippingAddress> {
         return otherShippingAddress?.let { Result.success(it) } ?: fetchOtherShippingAddress()
     }
@@ -142,10 +198,18 @@ class CheckoutAddressesUseCase(
             userAddressesRepository.getUserAddresses(fromCheckout = true).await().shippingAddresses
         }.getOrElse { return Result.failure(it) }
 
-        val cities = userAddressesRepository.getShippedCities(storeId, shippingAddresses)
-            .getOrElse { return Result.failure(it) }
-
-        return Result.success(buildOtherShippingAddress(shippingAddresses, cities))
+        return if (FeatureFlippingConfig.isCourbeIsoEnabled()) {
+            val citiesEligibility = deliveryRepository.getAddressesEligibility(
+                storeId,
+                shippingAddresses.filter { it.addressInfo.latitude != null && it.addressInfo.longitude != null }
+            )
+                .getOrElse { return Result.failure(it) }
+            Result.success(buildCourbeIsoOtherShippingAddress(shippingAddresses, citiesEligibility))
+        } else {
+            val cities = userAddressesRepository.getShippedCities(storeId, shippingAddresses)
+                .getOrElse { return Result.failure(it) }
+            Result.success(buildOtherShippingAddress(shippingAddresses, cities))
+        }
     }
 
     fun loadShippingAddress(): Single<UserAddress> {

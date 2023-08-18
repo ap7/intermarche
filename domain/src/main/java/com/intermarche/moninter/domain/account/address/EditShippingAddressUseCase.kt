@@ -64,8 +64,8 @@ class EditShippingAddressUseCase(
             addressAutoComplete, SupplementScope.ACCOUNT
         ).getOrNull()?.let { addressSupplement ->
             addressAutoComplete.copy(
-                latitude = addressSupplement.latitude ?: addressAutoComplete.latitude,
-                longitude = addressSupplement.longitude ?: addressAutoComplete.longitude,
+                latitude = addressSupplement.latitude,
+                longitude = addressSupplement.longitude,
                 checksum = addressSupplement.checksum,
                 supplements = addressSupplement.supplements
             )

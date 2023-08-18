@@ -15,6 +15,7 @@ import com.intermarche.moninter.domain.checkout.CheckoutConflicts
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
 import com.intermarche.moninter.domain.product.ITM_SELLER_NAME
 import com.intermarche.moninter.domain.product.computePrice
+import com.intermarche.moninter.domain.store.CityEligibility
 import com.intermarche.moninter.domain.store.Store.AccessMode
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
@@ -378,6 +379,8 @@ internal fun StoreDeliveryJson.ShoppingCartJson.CheckoutConflictsJson.toCheckout
         noStockProducts = noStockProducts,
         stockChanged = stockChanged
     )
+
+internal fun PdvAddressesEligibilityJson.toDomain() = CityEligibility(id = id, isEligible = isEligible)
 
 @Keep
 const val VALORIZATION_STATUS_SUCCESS = "SUCCESS"

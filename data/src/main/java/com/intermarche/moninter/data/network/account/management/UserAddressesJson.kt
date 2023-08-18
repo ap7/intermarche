@@ -2,6 +2,7 @@ package com.intermarche.moninter.data.network.account.management
 
 import androidx.annotation.Keep
 import com.google.gson.annotations.SerializedName
+import com.intermarche.moninter.data.network.account.entity.NewAccountJson
 
 /**
  * List of user adresses.
@@ -52,6 +53,7 @@ class UserAddressesJson(
         @SerializedName("serviceProvider") val serviceProvider: String?,
         @SerializedName("valid") val valid: Boolean,
         @SerializedName("verificationDate") val verificationDate: String?,
-        @SerializedName("ignore") val ignore: Boolean
+        @SerializedName("ignore") val ignore: Boolean,
+        @SerializedName("coordinates") val coordinates: NewAccountJson.AddressCoordinatesJson?
     )
 }

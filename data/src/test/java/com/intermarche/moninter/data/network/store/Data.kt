@@ -10,7 +10,10 @@ import com.intermarche.moninter.data.network.store.StoreJson.StoreNewsJson
 import com.intermarche.moninter.data.network.store.delivery.DeliveryMethodJson
 import com.intermarche.moninter.data.network.store.delivery.NextTimeSlotJson
 import com.intermarche.moninter.data.network.store.delivery.OrderResponseJson
+import com.intermarche.moninter.data.network.store.delivery.PdvAddressesEligibilityJson
+import com.intermarche.moninter.data.network.store.delivery.PdvAddressesEligibilityResponseJson
 import com.intermarche.moninter.data.network.store.delivery.StoreDeliveryJson
+import com.intermarche.moninter.domain.store.CityEligibility
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.Store.AccessMode.SHIPPING
@@ -478,6 +481,14 @@ class Data {
         val nextSlotJson by lazy {
             NextTimeSlotJson("2018-01-01", slot11, DeliveryType.DRIVE, null, null, null, null)
         }
+
+        val deliveryEligibilityJson by lazy {
+            PdvAddressesEligibilityResponseJson(
+                listOf(
+                    PdvAddressesEligibilityJson(id = 1, isEligible = true)
+                )
+            )
+        }
     }
 
     class Domain {
@@ -585,5 +596,8 @@ class Data {
             ),
             SHIPPING
         )
+        val cityEligibility by lazy {
+            CityEligibility(id = 1, isEligible = true)
+        }
     }
 }

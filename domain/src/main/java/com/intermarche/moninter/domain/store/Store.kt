@@ -192,6 +192,12 @@ data class City(
     val postalCode: String
 )
 
+@Keep
+data class CityEligibility(
+    val id: Int,
+    val isEligible: Boolean
+)
+
 class StoreNotSelectedException : Exception()
 
 fun Store.formatPdvAddress() = address.address + " " + address.postCode + " " + address.townLabel

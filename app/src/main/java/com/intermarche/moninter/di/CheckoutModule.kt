@@ -39,6 +39,7 @@ import com.intermarche.moninter.domain.discount.DiscountCodeRepository
 import com.intermarche.moninter.domain.incidents.IncidentsUseCase
 import com.intermarche.moninter.domain.loyalty.LoyaltyRepository
 import com.intermarche.moninter.domain.recommendation.RecommendationUseCase
+import com.intermarche.moninter.domain.store.delivery.DeliveryRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import com.intermarche.moninter.domain.tools.analytics.partner.PartnerTrackingContextCollector
@@ -293,9 +294,10 @@ class CheckoutModule {
     fun provideCheckoutAddressesUseCase(
         checkoutInfosRepository: CheckoutInfosRepository,
         userAddressesRepository: UserAddressesRepository,
-        userLocalStoreRepository: UserLocalStoreRepository
+        userLocalStoreRepository: UserLocalStoreRepository,
+        deliveryRepository: DeliveryRepository
     ) = CheckoutAddressesUseCase(
-        checkoutInfosRepository, userAddressesRepository, userLocalStoreRepository
+        checkoutInfosRepository, userAddressesRepository, userLocalStoreRepository, deliveryRepository
     )
 
     @Provides

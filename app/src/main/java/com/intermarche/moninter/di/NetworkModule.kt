@@ -48,6 +48,7 @@ import com.intermarche.moninter.data.network.smartconso.SmartConsoPreferencesApi
 import com.intermarche.moninter.data.network.smartconso.SmartConsoPreferencesQuestionnaireRepositoryImp
 import com.intermarche.moninter.data.network.smartconso.SmartConsoPresencesRepositoryImp
 import com.intermarche.moninter.data.network.store.StoreApi
+import com.intermarche.moninter.data.network.store.delivery.DeliveryApi
 import com.intermarche.moninter.data.network.store.prospectus.ProspectusITMApi
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.data.network.versioning.AppVersioningApi
@@ -441,6 +442,14 @@ class NetworkModule {
         @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
     ): StoreApi {
         return retrofit.create(StoreApi::class.java)
+    }
+
+    @Provides
+    @Singleton
+    fun provideDeliveryApi(
+        @Named(RETROFIT_ITM_PROVIDER_NAME) retrofit: Retrofit
+    ): DeliveryApi {
+        return retrofit.create(DeliveryApi::class.java)
     }
 
     @Provides

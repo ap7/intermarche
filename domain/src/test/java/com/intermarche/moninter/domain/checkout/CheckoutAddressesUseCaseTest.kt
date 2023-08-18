@@ -1,5 +1,6 @@
 package com.intermarche.moninter.domain.checkout
 
+import android.content.SharedPreferences
 import com.intermarche.moninter.domain.account.Data as AccountData
 import com.intermarche.moninter.domain.account.address.UserAddresses
 import com.intermarche.moninter.domain.account.address.UserAddressesRepository
@@ -9,8 +10,9 @@ import com.intermarche.moninter.domain.cart.SynchronizedItems
 import com.intermarche.moninter.domain.store.City
 import com.intermarche.moninter.domain.store.Data as StoreData
 import com.intermarche.moninter.domain.store.Store
-import com.intermarche.moninter.domain.store.delivery.DeliveryMethod
+import com.intermarche.moninter.domain.store.delivery.DeliveryRepository
 import com.intermarche.moninter.domain.store.user.UserLocalStoreRepository
+import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.eq
 import io.reactivex.Single
@@ -25,7 +27,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
-import org.mockito.Mockito
 import org.mockito.junit.MockitoJUnitRunner
 
 @RunWith(MockitoJUnitRunner::class)
@@ -44,17 +45,26 @@ class CheckoutAddressesUseCaseTest {
     lateinit var userLocalStoreRepository: UserLocalStoreRepository
 
     @Mock
+    lateinit var deliveryRepository: DeliveryRepository
+
+    @Mock
+    private lateinit var mockPreferences: SharedPreferences
+
+    @Mock
     lateinit var checkoutData: CheckoutData
     lateinit var useCase: CheckoutAddressesUseCase
 
     @Before
     fun setUp() {
+        FeatureFlippingLocal.init(mockPreferences)
+        FeatureFlippingLocal.isTesting = true
         given(checkoutData.isItmOnly).willAnswer { false }
         given(checkoutInfosRepository.checkoutData).willAnswer { checkoutData }
         useCase = CheckoutAddressesUseCase(
             checkoutInfosRepository,
             userAddressesRepository,
-            userLocalStoreRepository
+            userLocalStoreRepository,
+            deliveryRepository
         )
     }
 
@@ -243,10 +253,6 @@ class CheckoutAddressesUseCaseTest {
             )
         )
 
-        val shippingMethod: DeliveryMethod = Mockito.mock(DeliveryMethod::class.java)
-        given(shippingMethod.serviceStatus).willReturn(DeliveryMethod.ServiceStatus.ACTIVE)
-        given(checkoutData.getMethod(eq(Store.AccessMode.SHIPPING))).willReturn(shippingMethod)
-
         // When
         val res = useCase.fetchCandidatesShippingAddresses()
 
@@ -308,7 +314,7 @@ class CheckoutAddressesUseCaseTest {
         val cities = listOf(City(city = "Paris", postalCode = "75016"))
 
         val shippingAddresses = listOf(
-            AccountData.address,
+            AccountData.address.copy(addressInfo = AccountData.address.addressInfo.copy(isValid = true)),
             AccountData.address.let {
                 it.copy(
                     addressInfo = it.addressInfo.copy(zipCode = "75016"),
@@ -359,7 +365,7 @@ class CheckoutAddressesUseCaseTest {
         val cities = emptyList<City>()
 
         val shippingAddresses = listOf(
-            AccountData.address,
+            AccountData.address.copy(addressInfo = AccountData.address.addressInfo.copy(isValid = true)),
             AccountData.address.let {
                 it.copy(
                     addressInfo = it.addressInfo.copy(zipCode = "75016"),

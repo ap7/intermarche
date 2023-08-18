@@ -35,6 +35,8 @@ import com.intermarche.moninter.data.network.account.util.GeolocationApi
 import com.intermarche.moninter.data.network.coupon.NetworkCouponRepository
 import com.intermarche.moninter.data.network.mkp.seller.offer.MkpSellerOfferRepository
 import com.intermarche.moninter.data.network.store.StoreApi
+import com.intermarche.moninter.data.network.store.delivery.DeliveryApi
+import com.intermarche.moninter.data.network.store.delivery.NetworkDeliveryRepository
 import com.intermarche.moninter.data.network.termsofservice.TermsOfServiceApi
 import com.intermarche.moninter.domain.DynamicPositionsRepository
 import com.intermarche.moninter.domain.LocalPreferences
@@ -140,6 +142,7 @@ import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.StoreRepository
+import com.intermarche.moninter.domain.store.delivery.DeliveryRepository
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsUseCase
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.shop.GetGalleryInteractor
@@ -514,6 +517,14 @@ class AppModule(private val application: Application) {
             countries,
             onlinePreferences
         )
+    }
+
+    @Provides
+    @Singleton
+    fun provideDeliveryRepository(
+        api: DeliveryApi
+    ): DeliveryRepository {
+        return NetworkDeliveryRepository(api)
     }
 
     @Suppress("LongParameterList")

@@ -359,7 +359,9 @@ private fun NewAccountJson.NewAddressJson.toUserAddress(countries: Map<String, C
             hasElevator = hasElevator ?: false,
             digiCode = doorCode,
             adviceForDeliveryMan = deliveryNote,
-            isValid = validity?.let { it.valid || it.ignore } ?: false
+            isValid = validity?.let { it.valid || it.ignore } ?: false,
+            latitude = validity?.coordinates?.latitude,
+            longitude = validity?.coordinates?.longitude
         ),
         userInfo = UserInfo(firstName.orEmpty(), lastName.orEmpty(), mobilePhoneNumber, phoneNumber)
     )

@@ -2,6 +2,7 @@ package com.intermarche.moninter.ui.account.management.address
 
 import android.content.Context
 import android.content.Intent
+import android.net.ConnectivityManager
 import android.os.Bundle
 import androidx.activity.viewModels
 import androidx.compose.material3.SnackbarDuration
@@ -12,6 +13,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.address.UserAddress
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.environmentswitch.UrlEnvConfig
+import com.intermarche.moninter.tools.isNetworkAvailable
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.checkout.delivery.DeliveryMethodsActivity
 import com.intermarche.moninter.ui.designsystem.foundations.MonInterTheme
@@ -103,7 +105,7 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
                         finish()
                     }
                     is EditShippingAddressViewModel.SingleEvent.RetrieveLocation -> {
-                        startCourbeIsoGeolocation(it)
+                        handleCourbeIsoRedirection(it)
                     }
                     else -> {}
                 }
@@ -165,6 +167,16 @@ class EditShippingAddressActivity : BaseActivity(layoutId = R.layout.generic_com
                     addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
                 }
         )
+    }
+
+    private fun handleCourbeIsoRedirection(
+        event: EditShippingAddressViewModel.SingleEvent.RetrieveLocation
+    ) {
+        if ((getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager).isNetworkAvailable()) {
+            startCourbeIsoGeolocation(event)
+        } else {
+            viewModel.addressFreeEntryViewModel.onLocationRetrieveError()
+        }
     }
 
     private fun startCourbeIsoGeolocation(

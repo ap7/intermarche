@@ -16,7 +16,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
-import com.intermarche.moninter.analytics.data.favourites.UsualProductsStats
 import com.intermarche.moninter.core.quantityLabel
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.NeedReLoggingException
@@ -836,12 +835,6 @@ class FavouriteProductsViewModel(
         compositeDisposable.clear()
         super.onCleared()
     }
-
-    /* *********************************************
-     * Stats
-     * *********************************************/
-    val stats: UsualProductsStats
-        get() = UsualProductsStats(productsArePresent = productsViewModel.isNotEmpty())
 }
 
 @Suppress("LongParameterList")

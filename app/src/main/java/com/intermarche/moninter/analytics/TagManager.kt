@@ -3,28 +3,26 @@
 package com.intermarche.moninter.analytics
 
 import android.annotation.SuppressLint
-import android.app.Activity
-import android.content.Context
 import android.os.Bundle
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.intermarche.moninter.BuildConfig
-import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.data.OrderHistoryAnalyticsKeys.INTERACTION_MORE_MENU_MON_COMPTE
-import com.intermarche.moninter.analytics.data.OrderHistoryAnalyticsKeys.MoreMenuAction
+import com.intermarche.moninter.analytics.OrderHistoryAnalyticsKeys.INTERACTION_MORE_MENU_MON_COMPTE
+import com.intermarche.moninter.analytics.OrderHistoryAnalyticsKeys.MoreMenuAction
+import com.intermarche.moninter.analytics.pdm.EComTag
+import com.intermarche.moninter.analytics.pdm.EcomTagMapper
+import com.intermarche.moninter.analytics.pdm.EventTagMapper
+import com.intermarche.moninter.analytics.pdm.OrderPurchaseMapper
+import com.intermarche.moninter.analytics.pdm.OrderPurchaseTagInfos
+import com.intermarche.moninter.analytics.pdm.PDMParser
+import com.intermarche.moninter.analytics.pdm.ScreenTagMapper
 import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManager
 import com.intermarche.moninter.analytics.trackers.batch.BatchTagManager
 import com.intermarche.moninter.analytics.trackers.contentsquare.ContentSquareTagManager
 import com.intermarche.moninter.analytics.trackers.google.FireBaseTagManager
 import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager
 import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager.Direction
-import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.EventTag
-import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.FieldJson
-import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.ScreenTAG
-import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.ValueJson
-import com.intermarche.moninter.data.util.parsePDM
-import com.intermarche.moninter.data.util.readFileFromAssets
 import com.intermarche.moninter.data.util.toSlugify
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
@@ -38,7 +36,6 @@ import com.intermarche.moninter.domain.product.Product
 import com.intermarche.moninter.domain.product.Sort
 import com.intermarche.moninter.domain.product.details.ProductNutrition
 import com.intermarche.moninter.domain.product.getIdProduct
-import com.intermarche.moninter.domain.product.getQuantity
 import com.intermarche.moninter.domain.product.price
 import com.intermarche.moninter.domain.product.search.Query.Filter
 import com.intermarche.moninter.domain.retailmedia.RetailMediaAd
@@ -59,19 +56,16 @@ import com.intermarche.moninter.ui.product.shelves.view.ContributionTileUi
 import com.intermarche.moninter.ui.wine.WinePartnerProvider
 import com.intermarche.moninter.utils.toJavaArrayList
 import com.usabilla.sdk.ubform.Usabilla
-import io.reactivex.Observable
 import io.reactivex.rxkotlin.plusAssign
 import java.util.Collections
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.rx2.awaitFirst
 import kotlinx.coroutines.withContext
 import timber.log.Timber
 
@@ -88,11 +82,16 @@ class TagManager(
     val tagContext: TagContext,
     private val retailMediaUseCase: RetailMediaUseCase,
     private val pixieTagManager: PixieTagManager,
-    private val context: Context,
     private val winePartnerProvider: WinePartnerProvider,
-    private val coroutineScope: CoroutineScope = GlobalScope,
+    private val coroutineScope: CoroutineScope = ProcessLifecycleOwner.get().lifecycleScope,
+    private val pdmParser: PDMParser,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : UpdateUserPropertiesListener, RxStartAppWorker() {
+
+    private val screenTagMapper = ScreenTagMapper(tagContext)
+    private val eventTagMapper = EventTagMapper(tagContext = tagContext)
+    private val ecomTagMapper = EcomTagMapper(tagContext)
+    private val purchaseMapper = OrderPurchaseMapper(tagContext)
 
     private var startTimeChatBot: Long? = null
 
@@ -101,6 +100,8 @@ class TagManager(
     }
 
     fun isUserInChatBot(): Boolean = startTimeChatBot != null
+
+    @Suppress("MagicNumber")
     fun getDurationChatBot(): Long {
         return startTimeChatBot?.let {
             val duration = (System.currentTimeMillis() - it) / 1000
@@ -148,19 +149,6 @@ class TagManager(
         Collections.synchronizedList(mutableListOf())
     private val screenBlocImpressionQueue: MutableList<Pair<String, String?>> =
         Collections.synchronizedList(mutableListOf())
-
-    init {
-        tagContext.fetchDataLayerFinished.onEach {
-            screenQueue.forEach {
-                tagScreenView(it.first, it.second, it.third)
-            }
-            screenQueue.clear()
-            screenBlocImpressionQueue.forEach {
-                tagScreenBlocView(it.first, it.second)
-            }
-            screenBlocImpressionQueue.clear()
-        }.flowOn(backgroundDispatcher).launchIn(ProcessLifecycleOwner.get().lifecycleScope)
-    }
 
     private fun withBatch(closure: BatchTagManager.() -> Unit) {
         tagLooper.sendTag { batchTagManager.closure() }
@@ -342,12 +330,6 @@ class TagManager(
 
     fun sendFamilyVisited(familyName: String) = withBatch { familyVisited(familyName) }
 
-    fun sendQuickViewOpenedFromSearch(product: Product) {
-        withBatch {
-            quickViewVisited(product.label, product.brand)
-        }
-    }
-
     fun sendQuickViewOpenedFromFavourites(product: Product) =
         withBatch { favouriteQuickViewVisited(product.label) }
 
@@ -420,124 +402,25 @@ class TagManager(
     fun sendAbortCheckout() {
         tagEvent(INTERACTION_CHECKOUT_LEAVE)
     }
-    private fun sendEComTag(
-        appellant: String,
-        eventLabel: String?,
-        extra: ArrayList<Bundle>?,
-        singleElement: Boolean = false
-    ) {
-        val eComTag = getEComTag(appellant, extra, eventLabel, singleElement)
-        if (eComTag != null) {
-            withFireBaseAnalytics {
-                fireBaseTagManager.sendEcomTag(eComTag)
-            }
-        }
-    }
-
-    private fun sendEventTag(
-        appellant: String,
-        eventLabel: String?,
-        eventPageName: String? = null
-    ) {
-        val eventTag = getEventTag(appellant, eventLabel, eventPageName)
-        withFireBaseAnalytics {
-            eventTag?.let {
-                fireBaseTagManager.sendEventTag(it)
-            }
-        }
-    }
 
     fun tagScreenBlocView(
         technicalLabel: String,
         overrideTagName: String? = null
     ) {
         coroutineScope.launch(backgroundDispatcher) {
-            if (!isPdmParsed) {
-                kotlin.runCatching {
-                    initPDMData().awaitFirst()
-                }
-            }
-            sendScreenBlocTagName(
-                technicalLabel = technicalLabel,
-                overrideTagName = overrideTagName
-            )
-        }
-    }
-
-    private fun sendScreenBlocTagName(
-        technicalLabel: String,
-        overrideTagName: String? = null
-    ) {
-        if (tagContext.isFetchingDataLayer()) {
-            screenBlocImpressionQueue.add(Pair(technicalLabel, overrideTagName))
-        } else {
-            val screenTAG = getScreenTAG(technicalLabel)
-            overrideTagName?.takeIf { it.isNotBlank() }?.let { tagName ->
-                screenTAG?.value?.params?.firstOrNull { it.key == PAGE_NAME_KEY }?.value = tagName
-            }
-            screenTAG?.name =
-                screenTAG?.value?.params?.firstOrNull { it.key == PAGE_NAME_KEY }?.value.toString()
-            screenTAG?.let { tag ->
-                withFireBaseAnalytics {
-                    fireBaseTagManager.sendScreenTag(tag)
-                }
-            }
-        }
-    }
-
-    private fun sendScreenNameTag(
-        appellant: String,
-        contentSquareScreenName: String?,
-        overrideTagName: String? = null
-    ) {
-        Timber.e("appellant $appellant")
-        if (tagContext.isFetchingDataLayer()) {
-            screenQueue.add(Triple(appellant, contentSquareScreenName, overrideTagName))
-        } else {
-            val screenTAG = getScreenTAG(appellant)
-            if (screenTAG != null) {
-                val pageName = getPageNameValue(screenTAG, appellant)
-                tagContext.updatePageName(pageName = pageName)
-            }
-
-            val computedScreenTag = if (overrideTagName.isNullOrBlank()) {
-                tagContext.screensVariables[PAGE_NAME_KEY]
+            if (tagContext.isFetchingDataLayer()) {
+                screenBlocImpressionQueue.add(Pair(technicalLabel, overrideTagName))
             } else {
-                overrideTagName
-            }
-            computedScreenTag.toString().apply {
-                tagContext.updateEventScreen(screenName = this)
-                screenTAG?.name = this
-                screenTAG?.value?.params?.firstOrNull { it.key == PAGE_NAME_KEY }?.value = this
-            }
-            screenTAG?.let { tag ->
-                tag.value.params.firstOrNull { fieldJson ->
-                    fieldJson.key == PAGE_TYPE_KEY
-                }?.value.toString().let {
-                    tagContext.updatePageType(it)
-                }
-                withContentSquare {
-                    contentSquareTagManager.sendScreenView(
-                        screenName = contentSquareScreenName ?: tag.name,
-                        technicalName = appellant
-                    )
-                }
-                withFireBaseAnalytics {
-                    fireBaseTagManager.sendScreenTag(tag)
+                val screenTAGJson = pdmParser.getScreenTAGJson(technicalLabel)
+                if (screenTAGJson != null) {
+                    val screenBlocTag =
+                        screenTagMapper.mapScreenBloc(screenTAGJson, overrideTagName)
+                    withFireBaseAnalytics {
+                        fireBaseTagManager.sendTag(screenBlocTag)
+                    }
                 }
             }
         }
-    }
-
-    private fun getPageNameValue(screenTag: ScreenTAG?, appellant: String): String {
-        // We stop using the screen.name value as a page_name since it is now only the
-        // business name (column B of the PDM)
-        // We fetch the value.params.page_name value as it is now the only correct source (column AA)
-        val pageName = screenTag?.value?.params?.firstOrNull {
-            it.key == PAGE_NAME_KEY
-        }?.value
-
-        return pageName?.toString() ?: appellant
     }
 
     override fun onUpdateUserProperties() {
@@ -553,231 +436,64 @@ class TagManager(
         overrideTagName: String? = null
     ) {
         coroutineScope.launch(backgroundDispatcher) {
-            if (!isPdmParsed) {
-                kotlin.runCatching {
-                    initPDMData().awaitFirst()
+            Timber.e("appellant $appellant")
+            if (tagContext.isFetchingDataLayer()) {
+                screenQueue.add(Triple(appellant, contentSquareScreenName, overrideTagName))
+            } else {
+                val screenTAGJson = pdmParser.getScreenTAGJson(appellant)
+                if (screenTAGJson != null) {
+                    val screenTagMapped = screenTagMapper.map(screenTAGJson, overrideTagName)
+                    withContentSquare {
+                        contentSquareTagManager.sendScreenView(
+                            screenName = contentSquareScreenName ?: screenTagMapped.debugName,
+                            technicalName = appellant
+                        )
+                    }
+                    withFireBaseAnalytics {
+                        fireBaseTagManager.sendTag(screenTagMapped)
+                    }
                 }
             }
-            sendScreenNameTag(
-                appellant = appellant,
-                contentSquareScreenName = contentSquareScreenName,
-                overrideTagName = overrideTagName
-            )
         }
     }
 
-    @SuppressLint("CheckResult")
     fun tagEvent(
         appellant: String,
         eventLabel: String? = null,
         eventPageName: String? = null
     ) {
-        if (!isPdmParsed) {
-            initPDMData()
-                .subscribe({
-                    sendEventTag(appellant, eventLabel, eventPageName)
-                }, {
-                    Timber.e(it.toString())
-                })
-        } else {
-            sendEventTag(appellant, eventLabel, eventPageName)
+        coroutineScope.launch(backgroundDispatcher) {
+            val eventTagJson = pdmParser.getEventTagJson(appellant)
+            if (eventTagJson != null) {
+                val eventTag = eventTagMapper.map(
+                    eventTagJson,
+                    eventLabel = eventLabel,
+                    eventPageName = eventPageName,
+                    debugName = appellant
+                )
+                withFireBaseAnalytics {
+                    fireBaseTagManager.sendTag(
+                        eventTag
+                    )
+                }
+            }
         }
     }
 
-    @SuppressLint("CheckResult")
     private fun tagEComEvent(
         appellant: String,
         extraBundle: ArrayList<Bundle>?,
         eventLabel: String? = null,
         singleElement: Boolean = false
     ) {
-        if (!isPdmParsed) {
-            initPDMData()
-                .subscribe({
-                    sendEComTag(
-                        appellant,
-                        extra = extraBundle,
-                        eventLabel = eventLabel,
-                        singleElement = singleElement
-                    )
-                }, {
-                    Timber.e(it.toString())
-                })
-        } else {
-            sendEComTag(
-                appellant,
-                extra = extraBundle,
-                eventLabel = eventLabel,
-                singleElement = singleElement
-            )
-        }
-    }
-
-    private fun initPDMData(): Observable<Unit> {
-        return Observable.fromCallable {
-            readFileFromAssets(context, PDM_FILE_NAME)
-        }.subscribeOn(ItmSchedulers.io())
-            .flatMap {
-                parsePDM(it)
-            }
-            .map {
-                screenList = it.screens ?: emptyList()
-                eventsTagList = it.events ?: emptyList()
-                eComTagList = it.eComTag ?: emptyList()
-                purchaseTagList = it.purchases ?: emptyList()
-                isPdmParsed = true
-            }
-    }
-
-    private var screenList: List<ScreenTAG> = emptyList()
-    private var eventsTagList: List<EventTag> = emptyList()
-    private var eComTagList: List<EventTag> = emptyList()
-    private var purchaseTagList: List<EventTag> = emptyList()
-    private var isPdmParsed = false
-
-    data class EComTag(val eComBundle: Bundle, val name: String)
-
-    private fun getEComTag(
-        appellant: String,
-        extra: ArrayList<Bundle>?,
-        eventLabel: String?,
-        singleElement: Boolean = false
-    ): EComTag? {
-        val eComTag = eComTagList.firstOrNull {
-            it.technicalName == appellant
-        }
-        return eComTag?.value?.let { valueJson ->
-            val name = valueJson.name.toSlugify()
-            val ecomBundleJson = valueJson.params.firstOrNull {
-                it.key == ECOM_BUNDLE_KEY
-            }
-            val eComBundle = Bundle()
-            ecomBundleJson?.values?.forEach { json ->
-                if (json.key?.uppercase() == EVENT_LABEL_KEY.uppercase()) {
-                    if (eventLabel != null) {
-                        eComBundle.putString(json.key, eventLabel.toSlugify())
-                    } else {
-                        eComBundle.putString(json.key, defineValue(json.value))
-                    }
-                } else {
-                    if (json.key == "checkout_step") {
-                        eComBundle.putInt(json.key, defineValue(json.value).toIntOrNull() ?: 0)
-                    } else {
-                        eComBundle.putString(json.key, defineValue(json.value))
-                    }
+        coroutineScope.launch(backgroundDispatcher) {
+            val eComTagJson = pdmParser.getEComTagJson(appellant)
+            if (eComTagJson != null) {
+                val eComTag = ecomTagMapper.map(eComTagJson, extraBundle, eventLabel, singleElement)
+                withFireBaseAnalytics {
+                    fireBaseTagManager.sendTag(eComTag)
                 }
             }
-            val extraJson = valueJson.params.firstOrNull {
-                it.key != ECOM_BUNDLE_KEY
-            }
-            extraJson?.key?.let { key ->
-                extra?.let {
-                    if (extra.isNotEmpty()) {
-                        if (!singleElement) {
-                            eComBundle.putParcelableArrayList(key, extra)
-                        } else {
-                            eComBundle.putBundle(key, extra.first())
-                        }
-                    }
-                }
-            }
-            EComTag(eComBundle = eComBundle, name = name)
-        }
-    }
-
-    private fun defineValue(value: String): String {
-        return if (value.startsWith(PREFIX_GA) && value.endsWith(PREFIX_GA)) {
-            val keyLocal = value.replace("%", "")
-            tagContext.getScreenVariable(keyLocal)?.toString()?.toSlugify() ?: UNDEFINED
-        } else {
-            value
-        }
-    }
-
-    @Suppress("NestedBlockDepth")
-    private fun getEventTag(
-        name: String,
-        eventLabel: String?,
-        eventPageName: String?
-    ): EventTag? {
-        val eventTag = eventsTagList.firstOrNull {
-            it.technicalName == name
-        }
-        eventTag?.let { tag ->
-            val newParams: ArrayList<FieldJson> = ArrayList()
-            tag.value.params.forEach {
-                when (it.key) {
-                    EVENT_LABEL_KEY -> newParams.add(
-                        FieldJson(
-                            it.key,
-                            value = eventLabel?.toSlugify() ?: defineValue(it.value as String),
-                            values = null
-                        )
-                    )
-
-                    EVENT_SCREEN_KEY -> if (eventPageName != null) {
-                        newParams.add(FieldJson(it.key, value = eventPageName, values = null))
-                    } else {
-                        newParams.add(
-                            FieldJson(
-                                it.key,
-                                value = if (it.value.toString().startsWith(PREFIX_GA)) {
-                                    tagContext.screensVariables[EVENT_SCREEN_KEY] ?: UNDEFINED
-                                } else {
-                                    it.value
-                                },
-                                values = null
-                            )
-                        )
-                    }
-
-                    else -> newParams.add(
-                        FieldJson(
-                            key = it.key,
-                            value = it.value,
-                            values = null
-                        )
-                    )
-                }
-            }
-            val newValue = tag.value.copy(params = newParams)
-            return tag.copy(value = newValue)
-        } ?: kotlin.run {
-            return null
-        }
-    }
-
-    private fun getScreenTAG(name: String): ScreenTAG? {
-        val screenTAG = screenList.firstOrNull {
-            it.technicalName.trim() == name.trim() || it.name.trim() == name.trim()
-        }
-        screenTAG?.let { tag ->
-            val newParams: ArrayList<FieldJson> = ArrayList()
-            tag.value.params.forEach {
-                val value = it.value
-                if (value is String && value.startsWith(PREFIX_GA)) {
-                    val screenVariable = tagContext.getScreenVariable(it.key)
-                    // check for nonNull values before sending them
-                    // if they are null, don't send the tag -> they should never be null
-                    // reproductible in edge cases such as doing a search, doing something else and doing another search
-                    if (tagContext.nonNullKeys.contains(it.key) && screenVariable == null) {
-                        return@let null
-                    }
-                    val v = screenVariable.toString().toSlugify()
-
-                    newParams.add(FieldJson(key = it.key, value = v, values = null))
-                } else {
-                    newParams.add(FieldJson(key = it.key, value = it.value, values = null))
-                }
-            }
-
-            return ScreenTAG(
-                name = tag.name,
-                technicalName = tag.technicalName,
-                value = ValueJson(name = tag.value.name, params = newParams)
-            )
-        } ?: kotlin.run {
-            return null
         }
     }
 
@@ -799,70 +515,73 @@ class TagManager(
             isMarketPlace = product.isMarketPlace,
             productId = product.ean13.orEmpty()
         )
-        if (auctionId != null && newQuantity > 0) {
-            pixieTagManager.sendAddToCart(product, auctionId, newQuantity)
-        }
-        if (newQuantity > oldQuantity) {
-            val bundleArray = ArrayList<Bundle>()
-            bundleArray.add(
-                product.toBundle(
-                    newQuantity - oldQuantity,
-                    index = searchProductData?.position,
-                    productNutrition = productNutrition,
-                    isInDetails = isInDetails,
-                    keyword = searchProductData?.searchKeyword
+        coroutineScope.launch(backgroundDispatcher) {
+            if (auctionId != null && newQuantity > 0) {
+                pixieTagManager.sendAddToCart(product, auctionId, newQuantity)
+            }
+            if (newQuantity > oldQuantity) {
+                val bundleArray = ArrayList<Bundle>()
+                bundleArray.add(
+                    product.toBundle(
+                        newQuantity - oldQuantity,
+                        index = searchProductData?.position,
+                        productNutrition = productNutrition,
+                        isInDetails = isInDetails,
+                        keyword = searchProductData?.searchKeyword
+                    )
                 )
-            )
-            updatePageProperties()
-            tagEComEvent(
-                appellant = from.tagEcomEvent,
-                extraBundle = bundleArray,
-                singleElement = true
-            )
-        } else {
-            sendRemoveFromCartECom(
-                product,
-                quantityToRemove = oldQuantity - newQuantity,
-                appellant = if (from == ADD_TO_CART_FROM.AUTO_COMPLETE) {
-                    ECOM_REMOVE_FROM_CART_COMPLETION
-                } else {
-                    "ecom_remove_from_cart"
-                }
-            )
+                tagEComEvent(
+                    appellant = from.tagEcomEvent,
+                    extraBundle = bundleArray,
+                    singleElement = true
+                )
+            } else {
+                sendRemoveFromCartECom(
+                    product,
+                    quantityToRemove = oldQuantity - newQuantity,
+                    appellant = if (from == ADD_TO_CART_FROM.AUTO_COMPLETE) {
+                        ECOM_REMOVE_FROM_CART_COMPLETION
+                    } else {
+                        "ecom_remove_from_cart"
+                    }
+                )
+            }
         }
     }
 
     data class SearchProductData(val searchKeyword: String?, val position: Int?)
 
-    fun sendRemoveFromCartECom(
+    private suspend fun sendRemoveFromCartECom(
         product: Product,
         quantityToRemove: Int,
         appellant: String = "ecom_remove_from_cart"
     ) {
-        val bundleArray = ArrayList<Bundle>()
-        bundleArray.add(
-            product.toBundle(
-                quantityToRemove,
-                productNutrition = null,
-                isInDetails = false
+        withContext(backgroundDispatcher) {
+            val bundleArray = ArrayList<Bundle>()
+            bundleArray.add(
+                product.toBundle(
+                    quantityToRemove,
+                    productNutrition = null,
+                    isInDetails = false
+                )
             )
-        )
-        updatePageProperties()
-        tagEComEvent(
-            appellant = appellant,
-            extraBundle = bundleArray,
-            singleElement = true
-        )
+            tagEComEvent(
+                appellant = appellant,
+                extraBundle = bundleArray,
+                singleElement = true
+            )
+        }
     }
 
     fun sendClearCartECOM(items: List<Item>) {
-        items.forEach {
-            updatePageProperties()
-            sendRemoveFromCartECom(
-                product = it.product,
-                quantityToRemove = it.quantityIncrementCount,
-                appellant = "ecom_clear_cart"
-            )
+        coroutineScope.launch(backgroundDispatcher) {
+            items.forEach {
+                sendRemoveFromCartECom(
+                    product = it.product,
+                    quantityToRemove = it.quantityIncrementCount,
+                    appellant = "ecom_clear_cart"
+                )
+            }
         }
     }
 
@@ -891,7 +610,6 @@ class TagManager(
     }
 
     fun sendGallerieClickECom(homeShop: HomeShop, from: GalleriesFromCalled) {
-        updatePageProperties()
         tagEComEvent(
             appellant = "ecom_autopromo_selected",
             extraBundle = arrayListOf(homeShop.toBundle(from)),
@@ -937,7 +655,6 @@ class TagManager(
     }
 
     fun sendProductClickECom(product: Product, quantity: Int) {
-        updatePageProperties()
         tagEComEvent(
             appellant = "ecom_product_selected",
             extraBundle = arrayListOf(
@@ -1015,26 +732,13 @@ class TagManager(
 
     fun sendAddToSHoppingListInteractionEvent(productId: String) {
         tagEvent(
-            appellant = context.getString(R.string.produt_add_to_list),
+            appellant = INTERACTION_PRODUT_ADD_TO_LIST,
             eventLabel = productId
         )
     }
 
     fun setBatchDoNotDisturbMode(isActivated: Boolean) {
         batchTagManager.setBatchDoNotDisturbMode(isActivated)
-    }
-
-    fun sendDisplayCartECom(items: List<Item>) {
-        tagEComEvent(
-            appellant = "ecom_cart_display",
-            extraBundle = items.map {
-                it.product.toBundle(
-                    quantity = it.product.getQuantity(it.quantityIncrementCount),
-                    productNutrition = null,
-                    isInDetails = false
-                )
-            }.toJavaArrayList()
-        )
     }
 
     fun sendCheckoutStepECom(items: List<Item>) {
@@ -1051,87 +755,75 @@ class TagManager(
     }
 
     fun sendCheckoutNext(screenTechnicalName: String? = null) {
-        val doSend = {
+        coroutineScope.launch(backgroundDispatcher) {
             val pageName = resolveScreenName(screenTechnicalName)
-
             tagEvent(
                 INTERACTION_CHECKOUT_NEXT,
                 pageName,
                 pageName
             )
         }
-
-        if (!isPdmParsed) {
-            initPDMData().subscribe({ doSend() })
-        } else {
-            doSend()
-        }
     }
 
-    fun resolveScreenName(screenTechnicalName: String?): String? =
-        screenTechnicalName?.let { technicalName ->
-            screenList.firstOrNull { tag ->
-                tag.technicalName.trim().equals(technicalName.trim(), true) ||
-                    tag.name.trim() == technicalName.trim()
-            }?.name?.trim()
+    suspend fun resolveScreenName(screenTechnicalName: String?): String? =
+        withContext(backgroundDispatcher) {
+            pdmParser.getScreenTAGJson(screenTechnicalName.orEmpty())?.name?.trim()
         }
 
-    fun sendOrderPurchaseTag(orderPurchaseTag: OrderPurchaseTag, isMkpOrder: Boolean = false) {
-        if (!isMkpOrder) {
-            winePartnerProvider.trackPurchaseEnds(orderPurchaseTag)
-        }
-
-        val orderBundle = orderPurchaseTag.toBundlePurchase()
-        val purchaseTagName = "purchase"
-        val mkpPurchaseTagName = "ecommerce_mkp_confirmation_commande"
-        val purchaseTag = eComTagList.firstOrNull {
-            it.technicalName == if (isMkpOrder) mkpPurchaseTagName else purchaseTagName
-        }
-        val bundleToSend = Bundle()
-        if (purchaseTag != null) {
-            purchaseTag.value.params.forEach {
-                if (it.key == ECOM_BUNDLE_KEY) {
-                    it.values?.forEach {
-                        if (it.value.startsWith(PREFIX_GA)) {
-                            bundleToSend.putString(it.key, defineValue(it.value, orderBundle))
-                        } else {
-                            bundleToSend.putString(it.key, it.value)
-                        }
-                    }
+    fun sendOrderPurchaseTag(
+        orderPurchaseTagInfos: OrderPurchaseTagInfos,
+        isMkpOrder: Boolean = false
+    ) {
+        coroutineScope.launch(backgroundDispatcher) {
+            if (!isMkpOrder) {
+                winePartnerProvider.trackPurchaseEnds(orderPurchaseTagInfos)
+            }
+            val purchaseTagName = "purchase"
+            val mkpPurchaseTagName = "ecommerce_mkp_confirmation_commande"
+            val purchaseTag =
+                pdmParser.getEComTagJson(if (isMkpOrder) mkpPurchaseTagName else purchaseTagName)
+            if (purchaseTag != null) {
+                val orderPurchaseTag = purchaseMapper.map(orderPurchaseTagInfos, purchaseTag)
+                withFireBaseAnalytics {
+                    fireBaseTagManager.sendTag(orderPurchaseTag)
                 }
             }
-            fireBaseTagManager.sendPurchaseTag(
-                name = purchaseTag.value.name,
-                orderBundle = bundleToSend
-            )
-        }
-    }
-
-    private fun defineValue(value: String, bundle: Bundle): String {
-        return if (value.startsWith(PREFIX_GA) && value.endsWith(PREFIX_GA)) {
-            val keyLocal = value.replace("%", "")
-            tagContext.getScreenVariable(keyLocal)?.toString()?.toSlugify()
-                ?: bundle[keyLocal]?.toString() ?: UNDEFINED
-        } else {
-            value
         }
     }
 
     fun sendAlertTag(alertName: String) {
-        val eventTag = getEventTag(INTERACTION_ALERT, alertName, eventPageName = null)
-        eventTag?.let {
-            fireBaseTagManager.sendEventTag(eventTag)
+        coroutineScope.launch(backgroundDispatcher) {
+            val eventTagJson = pdmParser.getEventTagJson(INTERACTION_ALERT)
+            if (eventTagJson != null) {
+                val eventTag = eventTagMapper.map(
+                    eventTagJson,
+                    eventLabel = alertName,
+                    eventPageName = null,
+                    debugName = alertName
+                )
+                withFireBaseAnalytics {
+                    fireBaseTagManager.sendTag(eventTag)
+                }
+            }
         }
     }
 
     fun sendOrderRecapECom(orderTag: OrderTag) {
-        val orderBundle = orderTag.toBundle(tagContext.screensVariables[PAGE_NAME_KEY].toString())
-        eComTagList.firstOrNull {
-            it.technicalName == "ecom_checkout_complete"
-        }?.let { eventTag ->
-            val name = eventTag.value.name
-            withFireBaseAnalytics {
-                fireBaseTagManager.sendEcomTag(EComTag(name = name, eComBundle = orderBundle))
+        coroutineScope.launch(backgroundDispatcher) {
+            val orderBundle =
+                orderTag.toBundle(tagContext.screensVariables[PAGE_NAME_KEY].toString())
+            val eComTagJson = pdmParser.getEComTagJson("ecom_checkout_complete")
+            eComTagJson?.let { eventTag ->
+                val type = eventTag.value.name
+                withFireBaseAnalytics {
+                    fireBaseTagManager.sendTag(
+                        EComTag(
+                            type = type,
+                            bundle = orderBundle,
+                            debugName = "ecom_checkout_complete"
+                        )
+                    )
+                }
             }
         }
     }
@@ -1197,26 +889,8 @@ class TagManager(
         Usabilla.customVariables.clear()
     }
 
-    private fun updatePageProperties() {
-        if (context is Activity) {
-            val screenTAG = screenList.firstOrNull {
-                it.technicalName == context.javaClass.simpleName
-            }
-            screenTAG?.value?.params?.firstOrNull {
-                it.key == PAGE_NAME_KEY
-            }?.value?.let {
-                tagContext.updatePageName(it.toString())
-            }
-            screenTAG?.value?.params?.firstOrNull {
-                it.key == PAGE_TYPE_KEY
-            }?.value?.let {
-                tagContext.updatePageType(it.toString())
-            }
-        }
-    }
-
     fun sendOptinItmProductOnly(optin: Boolean) {
-        sendEventTag(
+        tagEvent(
             if (optin) "optin_filtre_produit_itm" else "optout_filtre_produit_itm",
             null
         )
@@ -1224,18 +898,18 @@ class TagManager(
 
     fun sendFavOfferClick(fav: Boolean, brand: String) {
         if (fav) {
-            sendEventTag("interaction_custom_offer_favorite_add", brand)
+            tagEvent("interaction_custom_offer_favorite_add", brand)
         } else {
-            sendEventTag("interaction_custom_offer_favorite_remove", brand)
+            tagEvent("interaction_custom_offer_favorite_remove", brand)
         }
     }
 
     fun sendOfferDetailClick(brand: String) {
-        sendEventTag("interaction_custom_offer_details", brand)
+        tagEvent("interaction_custom_offer_details", brand)
     }
 
     fun sendOffersCount(count: String) {
-        sendEventTag("interaction_custom_offers_count", count)
+        tagEvent("interaction_custom_offers_count", count)
     }
 
     fun resetAppData() {
@@ -1499,7 +1173,13 @@ class TagManager(
                         )
                     }.toJavaArrayList()
                 )
-                fireBaseTagManager.sendEcomTag(EComTag(eComBundle, "view_item"))
+                fireBaseTagManager.sendTag(
+                    EComTag(
+                        bundle = eComBundle,
+                        type = "view_item",
+                        "tagEcommerceProductListImpression"
+                    )
+                )
             }
         }
     }
@@ -1531,14 +1211,18 @@ class TagManager(
     }
 
     fun tagInteractionSellerOfferClick(sellerName: String, screenTechnicalName: String? = null) {
-        val eventSourcePage = screenTechnicalName?.let {
-            resolveScreenName(it)
-        } ?: tagContext.screensVariables[PAGE_NAME_KEY].toString()
-        tagEvent(
-            INTERACTION_SELLER_OFFER,
-            eventLabel = sellerName,
-            eventPageName = eventSourcePage
-        )
+        coroutineScope.launch {
+            withContext(backgroundDispatcher) {
+                val eventSourcePage = screenTechnicalName?.let {
+                    resolveScreenName(it)
+                } ?: tagContext.screensVariables[PAGE_NAME_KEY].toString()
+                tagEvent(
+                    INTERACTION_SELLER_OFFER,
+                    eventLabel = sellerName,
+                    eventPageName = eventSourcePage
+                )
+            }
+        }
     }
 
     fun tagNavigationTab(type: NavigableActivity.Type) {
@@ -1842,5 +1526,18 @@ class TagManager(
             }, {
                 Timber.e(it.toString())
             })
+    }
+
+    init {
+        tagContext.fetchDataLayerFinished.onEach {
+            screenQueue.forEach {
+                tagScreenView(it.first, it.second, it.third)
+            }
+            screenQueue.clear()
+            screenBlocImpressionQueue.forEach {
+                tagScreenBlocView(it.first, it.second)
+            }
+            screenBlocImpressionQueue.clear()
+        }.flowOn(backgroundDispatcher).launchIn(coroutineScope)
     }
 }

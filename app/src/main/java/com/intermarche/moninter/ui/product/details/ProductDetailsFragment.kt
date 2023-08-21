@@ -81,7 +81,7 @@ open class ProductDetailsFragment : BaseFragment() {
 
     private var screenshotUsabilla: Bitmap? = null
 
-    override fun setupScreenName(): String {
+    override suspend fun setupScreenName(): String {
         return (activity as? BaseActivity)?.let {
             tagManager.resolveScreenName(it.screenName)
         } ?: super.setupScreenName()

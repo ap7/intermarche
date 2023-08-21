@@ -2,10 +2,12 @@ package com.intermarche.moninter.ui
 
 import android.graphics.Bitmap
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.utils.HighlightUtils
 import javax.inject.Inject
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 abstract class BaseFragment : Fragment() {
@@ -16,7 +18,7 @@ abstract class BaseFragment : Fragment() {
     @Inject
     lateinit var tagContext: TagContext
     lateinit var screenName: String
-    open fun setupScreenName(): String {
+    open suspend fun setupScreenName(): String {
         return this.javaClass.simpleName
     }
 
@@ -24,10 +26,12 @@ abstract class BaseFragment : Fragment() {
     lateinit var highlightUtils: HighlightUtils
     override fun onResume() {
         super.onResume()
-        if (!::screenName.isInitialized) {
-            screenName = setupScreenName()
+        lifecycleScope.launch {
+            if (!::screenName.isInitialized) {
+                screenName = setupScreenName()
+            }
+            sendScreenTag()
         }
-        sendScreenTag()
     }
 
     open fun sendScreenTag() {

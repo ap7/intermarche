@@ -1,10 +1,7 @@
-package com.intermarche.moninter.data.analytics
+package com.intermarche.moninter.analytics
 
 import android.content.SharedPreferences
 import android.os.Build
-import com.intermarche.moninter.analytics.ADD_TO_CART_FROM
-import com.intermarche.moninter.analytics.TagLooper
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.app.TestApplication
 import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UserProfile
@@ -14,6 +11,7 @@ import com.intermarche.moninter.domain.account.Account.OptOuts
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
@@ -22,8 +20,11 @@ import com.intermarche.moninter.utils.once
 import com.intermarche.moninter.utils.some
 import com.intermarche.moninter.utils.twice
 import io.reactivex.Observable
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mockito
@@ -39,6 +40,13 @@ class TagManagerTest {
     private lateinit var tagManager: TagManager
     private lateinit var tagLooper: TagLooper
     private lateinit var sharedPref: SharedPreferences
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val testDispatcher = UnconfinedTestDispatcher()
+
+    @ExperimentalCoroutinesApi
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule(testDispatcher)
 
     @Before
     fun setUp() {
@@ -85,8 +93,8 @@ class TagManagerTest {
             tagContext = mock(),
             retailMediaUseCase = mock(),
             pixieTagManager = mock(),
-            context = mock(),
-            winePartnerProvider = mock()
+            winePartnerProvider = mock(),
+            pdmParser = mock()
         )
     }
 

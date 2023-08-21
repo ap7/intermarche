@@ -76,7 +76,7 @@ class RecommendationProductListFragment : BaseFragment() {
         }
     }
 
-    override fun setupScreenName(): String {
+    override suspend fun setupScreenName(): String {
         return arguments?.getString(SCREEN_NAME_KEY) ?: kotlin.run {
             super.setupScreenName()
         }

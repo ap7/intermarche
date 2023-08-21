@@ -2238,7 +2238,12 @@ class AppModule(private val application: Application) {
         context: Context,
         consentManager: ConsentManager
     ): FireBaseTagManager {
-        return FireBaseTagManager(firebaseAnalytics, dmpTagUseCase, consentManager, context)
+        return FireBaseTagManager(
+            firebaseAnalytics,
+            dmpTagUseCase,
+            consentManager,
+            context = context
+        )
     }
 
     @Provides

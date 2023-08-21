@@ -1,0 +1,100 @@
+package com.intermarche.moninter.analytics.pdm
+
+import android.os.Bundle
+import com.intermarche.moninter.analytics.PAGE_NAME_KEY
+import com.intermarche.moninter.analytics.PAGE_TYPE_KEY
+import com.intermarche.moninter.analytics.PREFIX_GA
+import com.intermarche.moninter.analytics.TagContext
+import com.intermarche.moninter.analytics.UNDEFINED
+import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.ScreenTAGJson
+import com.intermarche.moninter.data.util.toSlugify
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+sealed class TAG(open val type: String, open val bundle: Bundle, open val debugName: String)
+data class ScreenTag(
+    override val debugName: String,
+    val technicalName: String,
+    override val type: String,
+    override val bundle: Bundle
+) : TAG(type, bundle, debugName)
+
+class ScreenTagMapper(
+    private val tagContext: TagContext,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
+) {
+    suspend fun map(screenTAGJson: ScreenTAGJson, overrideTagName: String? = null): ScreenTag {
+        return withContext(backgroundDispatcher) {
+            val pageName =
+                overrideTagName ?: screenTAGJson.value.params.firstOrNull {
+                    it.key == PAGE_NAME_KEY
+                }?.value?.toString() ?: screenTAGJson.name
+            mapJob(screenTAGJson, pageName)
+        }
+    }
+
+    suspend fun mapScreenBloc(
+        screenTAGJson: ScreenTAGJson,
+        overrideTagName: String? = null
+    ): ScreenTag {
+        return withContext(backgroundDispatcher) {
+            val pageName = overrideTagName.takeIf { !it.isNullOrBlank() }
+                ?: screenTAGJson.value.params.firstOrNull {
+                    it.key == PAGE_NAME_KEY
+                }?.value?.toString()
+                ?: screenTAGJson.name
+            mapJob(screenTAGJson, pageName)
+        }
+    }
+    @Suppress("NestedBlockDepth")
+    private fun mapJob(screenTAGJson: ScreenTAGJson, pageName: String): ScreenTag {
+        tagContext.updatePageName(pageName)
+        tagContext.updateEventScreen(pageName)
+        val variables = Bundle()
+        screenTAGJson.value.params.forEach { (key, value, _) ->
+            if (key == PAGE_NAME_KEY) {
+                variables.putString(key, pageName)
+            } else {
+                if (key == PAGE_TYPE_KEY) {
+                    tagContext.updatePageType(value.toString())
+                }
+                mapVariable(key, value)?.let {
+                    when (it) {
+                        is String -> variables.putString(key, it)
+                        is Double -> variables.putDouble(key, it)
+                        is Int -> variables.putInt(key, it)
+                        is Float -> variables.putFloat(key, it)
+                        else -> variables.putString(key, it.toString())
+                    }
+                }
+            }
+        }
+        return ScreenTag(
+            bundle = variables,
+            type = screenTAGJson.value.name,
+            debugName = pageName,
+            technicalName = screenTAGJson.technicalName
+        )
+    }
+
+    private fun mapVariable(key: String, valueFromJson: Any?): Any? {
+        return if (valueFromJson is String && valueFromJson.startsWith(PREFIX_GA)) {
+            resolveVariablesFromTagContext(key)
+        } else {
+            valueFromJson ?: UNDEFINED
+        }
+    }
+
+    private fun resolveVariablesFromTagContext(key: String): String? {
+        val screenVariable = tagContext.getScreenVariable(key)
+        // check for nonNull values before sending them
+        // if they are null, don't send the tag -> they should never be null
+        // reproductible in edge cases such as doing a search, doing something else and doing another search
+        return if (tagContext.nonNullKeys.contains(key) && screenVariable == null) {
+            null
+        } else {
+            screenVariable.toString().toSlugify()
+        }
+    }
+}

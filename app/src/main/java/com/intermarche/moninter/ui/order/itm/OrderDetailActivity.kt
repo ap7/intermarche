@@ -14,7 +14,7 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.ADD_TO_CART_FROM.HISTORIC
-import com.intermarche.moninter.analytics.data.OrderHistoryAnalyticsKeys.MoreMenuAction
+import com.intermarche.moninter.analytics.OrderHistoryAnalyticsKeys.MoreMenuAction
 import com.intermarche.moninter.domain.order.OrderPlaced
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter

@@ -8,9 +8,9 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.lifecycle.Observer
 import com.intermarche.moninter.R
 import com.intermarche.moninter.R.string
-import com.intermarche.moninter.analytics.OrderPurchaseTag
 import com.intermarche.moninter.analytics.OrderTag
 import com.intermarche.moninter.analytics.USER_ECUSTOMER_STAT_KEY
+import com.intermarche.moninter.analytics.pdm.OrderPurchaseTagInfos
 import com.intermarche.moninter.core.currency
 import com.intermarche.moninter.databinding.OrderRecapActivityBinding
 import com.intermarche.moninter.domain.product.ITM_SELLER_ID
@@ -174,7 +174,7 @@ class OrderRecapActivity :
         )
 
         tagManager.sendOrderPurchaseTag(
-            OrderPurchaseTag(
+            OrderPurchaseTagInfos(
                 orderId = itmOrderId,
                 orderTotalValue = totalOrderItm,
                 orderPreparationFee = recapViewModel.getItmPreparationFee(),
@@ -207,7 +207,7 @@ class OrderRecapActivity :
 
         mkpOrders.map { order ->
             tagManager.sendOrderPurchaseTag(
-                OrderPurchaseTag(
+                OrderPurchaseTagInfos(
                     orderId = order.id,
                     orderTotalValue = order.amount,
                     orderPreparationFee = 0.0,

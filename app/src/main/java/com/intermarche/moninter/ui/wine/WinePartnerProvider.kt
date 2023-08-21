@@ -4,7 +4,7 @@ import android.os.Parcelable
 import androidx.annotation.Keep
 import androidx.compose.ui.platform.ComposeView
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.OrderPurchaseTag
+import com.intermarche.moninter.analytics.pdm.OrderPurchaseTagInfos
 import com.intermarche.moninter.ui.designsystem.utils.stringRes
 import com.intermarche.moninter.ui.product.productcell.WineProposalUiData
 import com.intermarche.moninter.ui.wine.BeverageConfigWorld.BEER
@@ -24,7 +24,7 @@ interface WinePartnerProvider {
 
     fun trackWineProposalImpression()
 
-    fun trackPurchaseEnds(orderPurchaseTag: OrderPurchaseTag)
+    fun trackPurchaseEnds(orderPurchaseTagInfos: OrderPurchaseTagInfos)
 
     fun updateCurrentItem(configWorld: WineShelfItem, container: ComposeView)
 

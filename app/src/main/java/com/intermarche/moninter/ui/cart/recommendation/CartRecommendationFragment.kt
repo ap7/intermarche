@@ -51,7 +51,7 @@ class CartRecommendationFragment : BaseFragment() {
         activityViewModelFactory
     }
 
-    override fun setupScreenName(): String {
+    override suspend fun setupScreenName(): String {
         return RecommendationScreenTag.STEP1.screenName
     }
 

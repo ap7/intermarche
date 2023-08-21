@@ -8,7 +8,7 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.coroutineScope
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.intermarche.moninter.analytics.OrderPurchaseTag
+import com.intermarche.moninter.analytics.pdm.OrderPurchaseTagInfos
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.cart.QuantityUpdateUseCase
 import com.intermarche.moninter.domain.product.isAvailable
@@ -217,11 +217,11 @@ class WineProviderMatcha(
         }
     }
 
-    override fun trackPurchaseEnds(orderPurchaseTag: OrderPurchaseTag) {
+    override fun trackPurchaseEnds(orderPurchaseTagInfos: OrderPurchaseTagInfos) {
         if (isWineProviderEnabled) {
             scope.launch(backgroundDispatcher) {
                 runSuspendCatching {
-                    orderPurchaseTag.toClientKartData().takeIf { it.kartProducts.isNotEmpty() }
+                    orderPurchaseTagInfos.toClientKartData().takeIf { it.kartProducts.isNotEmpty() }
                         ?.let { data ->
                             withContext(uiDispatcher) {
                                 MatchaAdvisor.trackShoppingCart(context, data)
@@ -285,7 +285,7 @@ private fun BeverageWorld.toDomain(): BeverageConfigWorld = when (this) {
 
 private data class AddProductRequest(val quantity: Int, val productId: String)
 
-private fun OrderPurchaseTag.toClientKartData(): ClientKartData {
+private fun OrderPurchaseTagInfos.toClientKartData(): ClientKartData {
     val products = this.shoppingCartItems.mapNotNull {
         runCatching {
             KartProduct(

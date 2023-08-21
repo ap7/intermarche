@@ -13,6 +13,7 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.TagContext
 import com.intermarche.moninter.analytics.TagLooper
 import com.intermarche.moninter.analytics.TagManager
+import com.intermarche.moninter.analytics.pdm.PDMParser
 import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManager
 import com.intermarche.moninter.analytics.trackers.batch.BatchTagManager
 import com.intermarche.moninter.analytics.trackers.contentsquare.ContentSquareTagManager
@@ -921,7 +922,10 @@ class DataModule {
     }
 
     @Provides
-    fun provideCustomOffersRepository(api: AdvantagesAPI, exceptionReporter: ExceptionReporter): AdvantagesRepository {
+    fun provideCustomOffersRepository(
+        api: AdvantagesAPI,
+        exceptionReporter: ExceptionReporter
+    ): AdvantagesRepository {
         return AdvantagesRepositoryImpl(api, exceptionReporter)
     }
 
@@ -1006,8 +1010,8 @@ class DataModule {
         userProfile: UserProfile,
         retailMediaUseCase: RetailMediaUseCase,
         pixieTagManager: PixieTagManager,
-        context: Context,
-        winePartnerProvider: WinePartnerProvider
+        winePartnerProvider: WinePartnerProvider,
+        pdmParser: PDMParser
     ): TagManager {
         return TagManager(
             tagLooper = tagLooper,
@@ -1020,9 +1024,15 @@ class DataModule {
             tagContext = tagContext,
             retailMediaUseCase = retailMediaUseCase,
             pixieTagManager = pixieTagManager,
-            context = context,
-            winePartnerProvider = winePartnerProvider
+            winePartnerProvider = winePartnerProvider,
+            pdmParser = pdmParser
         )
+    }
+
+    @Singleton
+    @Provides
+    fun providePdmParser(gson: Gson, context: Context): PDMParser {
+        return PDMParser(gson = gson, context = context)
     }
 
     @Provides

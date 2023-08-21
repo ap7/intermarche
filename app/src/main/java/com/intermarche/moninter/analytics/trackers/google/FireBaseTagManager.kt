@@ -10,19 +10,22 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.preference.PreferenceManager
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.intermarche.moninter.analytics.TagDebug
-import com.intermarche.moninter.analytics.TagManager.EComTag
 import com.intermarche.moninter.analytics.USER_ID_KEY
 import com.intermarche.moninter.analytics.USER_ID_RCU_SHA256
 import com.intermarche.moninter.analytics.USER_ID_SHA256_KEY
+import com.intermarche.moninter.analytics.pdm.EComTag
+import com.intermarche.moninter.analytics.pdm.EventTag
+import com.intermarche.moninter.analytics.pdm.OrderPurchaseTag
+import com.intermarche.moninter.analytics.pdm.ScreenTag
+import com.intermarche.moninter.analytics.pdm.TAG
 import com.intermarche.moninter.app.MonInterApplication.Companion.CONSENT_KEY
-import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.EventTag
-import com.intermarche.moninter.data.util.TagAnalyticsResponseJson.ScreenTAG
 import com.intermarche.moninter.domain.dmp.DmpTagUseCase
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.tools.consent.ConsentManager
 import com.intermarche.moninter.tools.consent.Vendors
 import io.didomi.sdk.Didomi
 import java.util.Collections
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -32,6 +35,7 @@ class FireBaseTagManager(
     private val fireBaseAnalytics: FirebaseAnalytics,
     private val dmpTagUseCase: DmpTagUseCase,
     private val consentManager: ConsentManager,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO,
     context: Context
 ) {
     companion object {
@@ -43,9 +47,9 @@ class FireBaseTagManager(
 
     private var userProperties: Map<String, Any?> = mapOf()
 
-    private val queueTag = Collections.synchronizedList(mutableListOf<EventTrace>())
-    private val dmpTagQueue = Collections.synchronizedList(mutableListOf<EventTrace>())
-    var userPropertiesTrace: MutableMap<String, String> =
+    private val queueTag = Collections.synchronizedList(mutableListOf<TAG>())
+    private val dmpTagQueue = Collections.synchronizedList(mutableListOf<TAG>())
+    private var userPropertiesTrace: MutableMap<String, String> =
         Collections.synchronizedMap(mutableMapOf())
 
     private val screenDebug = object : TagDebug<Pair<String, Bundle>>() {
@@ -96,7 +100,7 @@ class FireBaseTagManager(
 
     init {
         fireBaseAnalytics.setAnalyticsCollectionEnabled(false)
-        ProcessLifecycleOwner.get().lifecycleScope.launch(Dispatchers.IO) {
+        ProcessLifecycleOwner.get().lifecycleScope.launch(backgroundDispatcher) {
             ProcessLifecycleOwner.get().repeatOnLifecycle(Lifecycle.State.CREATED) {
                 consentManager.observeVendor(Vendors.GoogleAnalytics).collectLatest {
                     Timber.e("FireBaseTagManager change $it")
@@ -104,9 +108,9 @@ class FireBaseTagManager(
                     if (it) {
                         Timber.e("FireBaseTagManager change enable")
                         if (queueTag.isNotEmpty()) {
-                            queueTag.forEachIndexed { _, eventTrace ->
-                                fireBaseAnalytics.logEvent(eventTrace.name, eventTrace.bundle)
-                                sendDmpTag(eventTrace.name, eventTrace.bundle)
+                            queueTag.forEach { eventTrace ->
+                                fireBaseAnalytics.logEvent(eventTrace.type, eventTrace.bundle)
+                                sendDmpTag(eventTrace)
                             }
                             queueTag.clear()
                         }
@@ -117,10 +121,10 @@ class FireBaseTagManager(
                     }
                 }
 
-                consentManager.observeVendor(Vendors.DMP).collect {
-                    if (it) {
-                        dmpTagQueue.forEach {
-                            sendDmpTag(it.name, it.bundle)
+                consentManager.observeVendor(Vendors.DMP).collectLatest { consentValue ->
+                    if (consentValue) {
+                        dmpTagQueue.onEach {
+                            sendDmpTag(it)
                         }
                         dmpTagQueue.clear()
                     }
@@ -137,44 +141,32 @@ class FireBaseTagManager(
     fun getPurchaseDebug() = purchaseDebug
     fun getEcomDebug() = ecomDebug
 
-    fun sendScreenTag(screenTAG: ScreenTAG) {
-        val bundle = Bundle()
-        screenTAG.value.params.forEach {
-            val value = it.value
-            when (value) {
-                is String -> bundle.putString(it.key, value)
-                is Double -> bundle.putDouble(it.key, value)
-                is Int -> bundle.putInt(it.key, value)
-                is Float -> bundle.putFloat(it.key, value)
-                null -> bundle.putString(it.key, UNDEFINED_VALUE)
-            }
+    fun sendTag(tag: TAG) {
+        when (tag) {
+            is EComTag -> ecomDebug.addTag(tag.debugName to tag.bundle)
+            is EventTag -> interactionDebug.addTag(tag.debugName to tag.bundle)
+            is OrderPurchaseTag -> purchaseDebug.addTag(tag.debugName to tag.bundle)
+            is ScreenTag -> screenDebug.addTag(tag.debugName to tag.bundle)
         }
-
-        screenDebug.addTag(screenTAG.name to bundle)
-
         if (consentManager.checkVendor(Vendors.GoogleAnalytics)) {
-            Timber.e("FireBaseTagManager enable")
-            fireBaseAnalytics.logEvent(screenTAG.value.name, bundle)
+            fireBaseAnalytics.logEvent(tag.type, tag.bundle)
         } else {
-            Timber.e("FireBaseTagManager disable")
-
-            queueTag.add(EventTrace(screenTAG.value.name, bundle))
+            queueTag.add(tag)
         }
-        sendDmpTag(screenTAG.value.name, bundle)
     }
 
     @SuppressLint("CheckResult")
-    fun sendDmpTag(eventType: String, bundle: Bundle) {
+    fun sendDmpTag(tag: TAG) {
         if (FeatureFlippingConfig.isWeboramaEnabled()) {
             if (consentManager.checkVendor(Vendors.DMP)) {
                 synchronized(userProperties) {
                     dmpTagUseCase.sendTag(
                         consentValue,
                         Didomi.getInstance().isConsentRequired,
-                        bundle,
+                        tag.bundle,
                         userIdRcuSha256 = userProperties[USER_ID_RCU_SHA256] as? String,
                         userIdSha256 = userProperties[USER_ID_SHA256_KEY] as? String,
-                        eventType = eventType
+                        eventType = tag.type
                     )
                         .subscribe({
                         }, {
@@ -182,7 +174,7 @@ class FireBaseTagManager(
                         })
                 }
             } else {
-                dmpTagQueue.add(EventTrace(eventType, bundle))
+                dmpTagQueue.add(tag)
             }
         }
     }
@@ -215,44 +207,11 @@ class FireBaseTagManager(
         }
     }
 
-    fun sendEventTag(eventTag: EventTag) {
-        val bundle = Bundle()
-        eventTag.value.params.forEach {
-            bundle.putString(it.key, it.value.toString())
-        }
-
-        interactionDebug.addTag(eventTag.technicalName to bundle)
-        if (consentManager.checkVendor(Vendors.GoogleAnalytics)) {
-            fireBaseAnalytics.logEvent(eventTag.value.name, bundle)
-        } else {
-            queueTag.add(EventTrace(eventTag.value.name, bundle))
-        }
-        sendDmpTag(eventType = eventTag.value.name, bundle = bundle)
-    }
-
     fun sendEventName(eventName: String) {
         interactionDebug.addTag(eventName to Bundle())
-        fireBaseAnalytics.logEvent(eventName, null)
-    }
-
-    fun sendEcomTag(eComTag: EComTag) {
-        ecomDebug.addTag(eComTag.name to eComTag.eComBundle)
         if (consentManager.checkVendor(Vendors.GoogleAnalytics)) {
-            fireBaseAnalytics.logEvent(eComTag.name, eComTag.eComBundle)
-        } else {
-            queueTag.add(EventTrace(eComTag.name, eComTag.eComBundle))
+            fireBaseAnalytics.logEvent(eventName, null)
         }
-        sendDmpTag(eComTag.name, eComTag.eComBundle)
-    }
-
-    fun sendPurchaseTag(orderBundle: Bundle, name: String) {
-        purchaseDebug.addTag(name to orderBundle)
-        if (consentManager.checkVendor(Vendors.GoogleAnalytics)) {
-            fireBaseAnalytics.logEvent(name, orderBundle)
-        } else {
-            queueTag.add(EventTrace(name, orderBundle))
-        }
-        sendDmpTag(name, orderBundle)
     }
 }
 

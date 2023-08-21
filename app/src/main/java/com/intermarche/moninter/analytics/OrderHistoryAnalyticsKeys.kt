@@ -1,4 +1,4 @@
-package com.intermarche.moninter.analytics.data
+package com.intermarche.moninter.analytics
 
 object OrderHistoryAnalyticsKeys {
     const val INTERACTION_MORE_MENU_MON_COMPTE = "interaction_more_menu_mon_compte"

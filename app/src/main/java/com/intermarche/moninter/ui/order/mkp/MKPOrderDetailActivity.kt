@@ -11,7 +11,7 @@ import androidx.activity.viewModels
 import androidx.core.os.bundleOf
 import com.google.android.material.snackbar.Snackbar
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.data.OrderHistoryAnalyticsKeys.MoreMenuAction
+import com.intermarche.moninter.analytics.OrderHistoryAnalyticsKeys.MoreMenuAction
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.databinding.OrderMkpDetailsItemBinding
 import com.intermarche.moninter.domain.order.OrderAlreadyConfirmedException

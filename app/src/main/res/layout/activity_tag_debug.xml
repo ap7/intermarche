@@ -81,12 +81,6 @@
                     android:onClick="@{() -> viewModel.selectDebugger(viewModel.tagManager.adjustDebugger)}"
                     android:text='@{viewModel.tagManager.adjustDebugger.debugger + " : " + viewModel.tagManager.adjustDebugger.tags.size()}' />
 
-                <Button
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:onClick="@{() -> viewModel.selectDebugger(viewModel.tagManager.dynatraceDebugger)}"
-                    android:text='@{viewModel.tagManager.dynatraceDebugger.debugger + " : " + viewModel.tagManager.dynatraceDebugger.tags.size()}' />
-
             </LinearLayout>
 
 

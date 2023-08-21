@@ -199,7 +199,6 @@ class DeliveryMethodsActivity :
 
     fun clear() {
         injector.releaseCheckoutComponent()
-        tagManager.sendCancelTimeSlot()
     }
 
     /* ***************** */
@@ -214,20 +213,24 @@ class DeliveryMethodsActivity :
                     INSTRUCTIONS_REQUEST_CODE
                 )
             }
+
             is MKPPackagesSeller -> {
                 if (redirection.doFinish) {
                     finish()
                     goTo(PackagesSellerActivity.createIntent(this))
                 } else goTo(PackagesSellerActivity.createIntent(this), INSTRUCTIONS_REQUEST_CODE)
             }
+
             is RecapAddress -> {
                 goTo(
                     RecapAddressActivity.createIntent(this),
                     INSTRUCTIONS_REQUEST_CODE
                 )
             }
+
             is DeliveryMethodsRedirections.PopupBag ->
                 OwnBagsDialogFragment.newInstance().show(supportFragmentManager, "alert")
+
             is DeliveryMethodsRedirections.ClosedShelf -> {
                 tagManager.tagEvent(
                     getString(R.string.interaction_shelfs_closed),
@@ -235,6 +238,7 @@ class DeliveryMethodsActivity :
                 )
                 ClosedRayonDialogAlert.newInstance().show(supportFragmentManager, "alert")
             }
+
             is DeliveryMethodsRedirections.BackToCart -> onBackPressed()
         }
     }
@@ -255,10 +259,12 @@ private class DeliveryMethodsFragmentPagerAdapter(
                 isInSingleMode = !viewModel.isManyTabs,
                 cumbersome = viewModel.cumbersome
             )
+
             AccessMode.SHIPPING -> DeliverySlotsShippingFragment.newInstance(
                 deliveryMethod = deliveryMethod,
                 isInSingleMode = !viewModel.isManyTabs
             )
+
             else -> DeliverySlotsFragment.newInstance(
                 deliveryMethod = deliveryMethod,
                 isInSingleMode = !viewModel.isManyTabs

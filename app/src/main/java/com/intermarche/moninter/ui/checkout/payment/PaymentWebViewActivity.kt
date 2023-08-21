@@ -10,7 +10,6 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.domain.checkout.CBPaymentStatus.CANCEL
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.ERROR
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL
 import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
@@ -76,7 +75,6 @@ class PaymentWebViewActivity :
             private fun shouldOverrideUrl(url: Uri): Boolean {
                 when {
                     url.isPaymentUrl() -> {
-                        tagManager.sendOrderWithPaymentConfirmed()
                         setResult(
                             Activity.RESULT_OK,
                             Intent().apply {
@@ -89,30 +87,30 @@ class PaymentWebViewActivity :
                         )
                         finish()
                     }
+
                     url.isCancelUrl() -> {
-                        tagManager.sendPaymentCBFail(CANCEL)
                         setResult(Activity.RESULT_CANCELED)
                         finish()
                     }
+
                     url.isPaymentFailUrl() -> {
-                        tagManager.sendPaymentCBFail(FAIL)
                         setResult(
                             RESULT_ERROR,
                             Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, FAIL) }
                         )
                         finish()
                     }
+
                     url.isPaymentFailSecurityUrl() -> {
                         logPayBoxException()
-                        tagManager.sendPaymentCBFail(FAIL_SECURITY)
                         setResult(
                             RESULT_ERROR,
                             Intent().apply { putExtra(PAYMENT_STATUS_PARAMETER, FAIL_SECURITY) }
                         )
                         finish()
                     }
+
                     url.isPaymentTimeoutUrl() -> {
-                        tagManager.sendPaymentCBFail(TIMEOUT)
                         logPayBoxException()
                         setResult(
                             RESULT_ERROR,
@@ -120,8 +118,8 @@ class PaymentWebViewActivity :
                         )
                         finish()
                     }
+
                     url.isPaymentErrorUrl() -> {
-                        tagManager.sendPaymentCBFail(ERROR)
                         logPayBoxException()
                         setResult(
                             RESULT_ERROR,
@@ -129,6 +127,7 @@ class PaymentWebViewActivity :
                         )
                         finish()
                     }
+
                     else -> {
                         return false
                     }

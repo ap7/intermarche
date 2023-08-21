@@ -212,8 +212,6 @@ class DeliveryMethodsMainViewModel(
     private fun updateTimeSlotAndGoNextStep() {
         selectedTimeSlot.value?.let { (accessMode, slotId) ->
             chooseDeliveryUseCase.updateSlot(accessMode, slotId)
-
-            tagManager.sendTimeSlotChosen()
             chooseDeliveryUseCase.getSelectedSlot()?.let { slot ->
                 tagContext.updateStoreSelectedSlotDeliveryPartners(
                     chooseDeliveryUseCase.getSelectedMethod()?.serviceProvidersMetaData

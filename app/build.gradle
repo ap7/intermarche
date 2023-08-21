@@ -325,8 +325,6 @@ dependencies {
     implementation "com.airbnb.android:lottie:$lottie_version"
     implementation "com.airbnb.android:lottie-compose:$lottie_version"
     implementation "com.android.installreferrer:installreferrer:$installreferer_version"
-    implementation "com.dynatrace.agent:agent-android:$dynatrace_version@aar"
-    // Only used in old prospectus UI (pre-flutter)
     implementation "com.getkeepsafe.taptargetview:taptargetview:$taptargetview_version"
     implementation "com.github.bumptech.glide:glide:$glide_version"
     implementation "com.google.android.gms:play-services-location:$play_services_location_version"
@@ -436,7 +434,6 @@ play {
 private setupDefaultFRBuildConfig(variant) {
     variant.buildConfigField "String", "PLATFORM_ID", "\"red_app_android\""
     variant.buildConfigField "String", "PLATFORM_TAB_ID", "\"red_app_tablet_android\""
-    variant.buildConfigField "boolean", "DYNATRACE_ENABLED", "${dynatraceEnabled()}"
     variant.buildConfigField "String", "APP_SCHEME", "\"${ext.app_scheme}\""
     variant.buildConfigField "String", "APP_HOST", "\"${ext.app_host}\""
     variant.buildConfigField "String", "DOMAIN_NAME", "\"${ext.domain_fr}\""
@@ -495,7 +492,6 @@ private setupDefaultFRBuildConfig(variant) {
 private setupDefaultPTBuildConfig(variant) {
     variant.buildConfigField "String", "PLATFORM_ID", "\"red_app_android\""
     variant.buildConfigField "String", "PLATFORM_TAB_ID", "\"red_app_tablet_android\""
-    variant.buildConfigField "boolean", "DYNATRACE_ENABLED", "${dynatraceEnabled()}"
     variant.buildConfigField "String", "APP_SCHEME", "\"${ext.app_scheme}\""
     variant.buildConfigField "String", "APP_HOST", "\"${ext.app_host}\""
     variant.buildConfigField "String", "DOMAIN_NAME", "\"${ext.domain_pt}\""
@@ -694,37 +690,6 @@ private void updateRemoteVersionCode(versionCodeKey) {
             }
         } catch (IOException e) {
             println "Error occurred updateRemoteVersionCode: ${e.message}"
-        }
-    }
-}
-
-private boolean dynatraceEnabled() {
-    /* *************************************************** */
-    /* Set into local.properties or commandLine (priority) */
-    final String dynatraceProperty = 'itm.dynatrace.enabled'
-    /* *************************************************** */
-
-    boolean isDynatraceEnabled
-    if (System.properties.containsKey(dynatraceProperty)) {
-        isDynatraceEnabled = System.getProperty(dynatraceProperty).toBoolean()
-    } else {
-        def properties = new Properties()
-        try {
-            properties.load(project.file("../local.properties").newDataInputStream())
-        } catch (ignored) {
-        }
-        isDynatraceEnabled = properties.getProperty(dynatraceProperty, "false").toBoolean()
-    }
-    return isDynatraceEnabled
-}
-
-if (dynatraceEnabled()) {
-    apply plugin: 'com.dynatrace.tools.android'
-    dynatrace {
-        defaultConfig {
-            agentProperties 'DTXAutoStart': 'false'
-            agentProperties 'DTXPrimaryDexLimit': '10000'
-            agentProperties 'DTXSecondaryDexLimit': '64000'
         }
     }
 }

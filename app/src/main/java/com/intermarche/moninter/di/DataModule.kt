@@ -16,8 +16,6 @@ import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManager
 import com.intermarche.moninter.analytics.trackers.batch.BatchTagManager
 import com.intermarche.moninter.analytics.trackers.contentsquare.ContentSquareTagManager
-import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceActionSender
-import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceTagManager
 import com.intermarche.moninter.analytics.trackers.google.FireBaseTagManager
 import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager
 import com.intermarche.moninter.app.MonInterApplication.Companion.getStringI18N
@@ -984,12 +982,6 @@ class DataModule {
 
     @Provides
     @Singleton
-    fun provideDynatraceActionSender(): DynatraceActionSender {
-        return DynatraceActionSender()
-    }
-
-    @Provides
-    @Singleton
     fun provideScanHistoryDao(context: Context): ScanHistoryDao {
         return ScanHistoryDao(context)
     }
@@ -1000,18 +992,12 @@ class DataModule {
         return ProductsByScoreDao(context)
     }
 
-    @Provides
-    @Singleton
-    fun provideDynatraceTagManager(actionSender: DynatraceActionSender) =
-        DynatraceTagManager(actionSender)
-
     @Suppress("LongParameterList")
     @Singleton
     @Provides
     fun provideTagManager(
         tagLooper: TagLooper,
         batchTagManager: BatchTagManager,
-        dynatraceTagManager: DynatraceTagManager,
         adjustTagManager: AdjustTagManager,
         contentSquareTagManager: ContentSquareTagManager,
         fireBaseTagManager: FireBaseTagManager,
@@ -1026,9 +1012,7 @@ class DataModule {
         return TagManager(
             tagLooper = tagLooper,
             batchTagManager = batchTagManager,
-            dynatraceTagManager = dynatraceTagManager,
             adjustTagManager = adjustTagManager,
-            isDynatraceEnabled = BuildConfig.DYNATRACE_ENABLED,
             contentSquareTagManager = contentSquareTagManager,
             fireBaseTagManager = fireBaseTagManager,
             onlinePreferences = onlinePreferences,

@@ -58,7 +58,6 @@ class OrderRecapActivity :
     override fun injectAndInit(savedInstanceState: Bundle?) {
         injector.checkoutComponent().inject(this)
         supportActionBar?.setDisplayShowTitleEnabled(true)
-        tagManager.openOrderSummary()
         (tagContext.userProperties[USER_ECUSTOMER_STAT_KEY] as? Int)?.let {
             if (it != 1) tagManager.sendAdjustFirstOrderEvent()
         }
@@ -117,7 +116,6 @@ class OrderRecapActivity :
 
     private fun gotToHomeActivity() {
         injector.releaseCheckoutComponent()
-        tagManager.closeOrderSummary()
         goTo(HomeActivity.createIntent(this).apply { addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP) })
     }
 

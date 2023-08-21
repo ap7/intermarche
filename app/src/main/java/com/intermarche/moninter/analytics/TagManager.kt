@@ -16,8 +16,6 @@ import com.intermarche.moninter.analytics.data.OrderHistoryAnalyticsKeys.MoreMen
 import com.intermarche.moninter.analytics.trackers.adjust.AdjustTagManager
 import com.intermarche.moninter.analytics.trackers.batch.BatchTagManager
 import com.intermarche.moninter.analytics.trackers.contentsquare.ContentSquareTagManager
-import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceErrorName
-import com.intermarche.moninter.analytics.trackers.dynatrace.DynatraceTagManager
 import com.intermarche.moninter.analytics.trackers.google.FireBaseTagManager
 import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager
 import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager.Direction
@@ -34,12 +32,6 @@ import com.intermarche.moninter.domain.account.tickets.detail.ReceiptType
 import com.intermarche.moninter.domain.cart.MergeCartsOnAuthUseCase
 import com.intermarche.moninter.domain.cart.ShoppingCart
 import com.intermarche.moninter.domain.cart.ShoppingCart.Item
-import com.intermarche.moninter.domain.checkout.CBPaymentStatus
-import com.intermarche.moninter.domain.checkout.CBPaymentStatus.CANCEL
-import com.intermarche.moninter.domain.checkout.CBPaymentStatus.ERROR
-import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL
-import com.intermarche.moninter.domain.checkout.CBPaymentStatus.FAIL_SECURITY
-import com.intermarche.moninter.domain.checkout.CBPaymentStatus.TIMEOUT
 import com.intermarche.moninter.domain.loyalty.LoyaltyState
 import com.intermarche.moninter.domain.loyalty.LoyaltyState.StickersBalance
 import com.intermarche.moninter.domain.product.Product
@@ -88,10 +80,8 @@ import timber.log.Timber
 class TagManager(
     private val tagLooper: TagLooper,
     private val batchTagManager: BatchTagManager,
-    private val dynatraceTagManager: DynatraceTagManager,
     private val adjustTagManager: AdjustTagManager,
     private val contentSquareTagManager: ContentSquareTagManager,
-    private val isDynatraceEnabled: Boolean,
     private val fireBaseTagManager: FireBaseTagManager,
     private val onlinePreferences: OnlinePreferences,
     private val userProfile: UserProfile,
@@ -172,17 +162,8 @@ class TagManager(
         }.flowOn(backgroundDispatcher).launchIn(ProcessLifecycleOwner.get().lifecycleScope)
     }
 
-    fun getDynatraceDebugger(): TagDebug<out Any> {
-        return dynatraceTagManager.getDebugger()
-    }
-
     private fun withBatch(closure: BatchTagManager.() -> Unit) {
         tagLooper.sendTag { batchTagManager.closure() }
-    }
-
-    private fun withDynatrace(closure: DynatraceTagManager.() -> Unit) {
-        if (!isDynatraceEnabled) return
-        tagLooper.sendTag { dynatraceTagManager.closure() }
     }
 
     private fun withAdjust(closure: AdjustTagManager.() -> Unit) {
@@ -416,32 +397,6 @@ class TagManager(
         withAdjust { adjustFirstOrderTag() }
     }
 
-    fun sendPlaceOrder() {
-        // TODO check why this tag was never used
-        withDynatrace {
-            finishCheckoutPayment()
-        }
-    }
-
-    fun sendOrderWithPaymentConfirmed() {
-        withDynatrace {
-            finishCheckoutPaymentCB()
-        }
-    }
-
-    fun sendPaymentCBFail(errorType: CBPaymentStatus) {
-        withDynatrace {
-            when (errorType) {
-                CANCEL -> errorCheckoutPaymentCB(DynatraceErrorName.PAYMENT_CANCELLED)
-                FAIL -> errorCheckoutPaymentCB(DynatraceErrorName.KO_ERROR)
-                FAIL_SECURITY -> errorCheckoutPaymentCB(DynatraceErrorName.KO_SECURITY_ERROR)
-                TIMEOUT -> errorCheckoutPaymentCB(DynatraceErrorName.TIMEOUT_ERROR)
-                ERROR -> errorCheckoutPaymentCB(DynatraceErrorName.UNKNOWN_ERROR)
-                else -> errorCheckoutPaymentCB(DynatraceErrorName.UNKNOWN_ERROR)
-            }
-        }
-    }
-
     fun sendSignupSuccessFromAccountCompletion() {
         withAdjust { signUpSuccess() }
     }
@@ -462,117 +417,9 @@ class TagManager(
         tagEvent(INTERACTION_PRODUCT_CUMBERSOME)
     }
 
-    fun sendErrorLaunchCheckout(errorType: TagError, throwable: Throwable) = withDynatrace {
-        withDynatrace {
-            cancelCheckout(errorType.name, throwable)
-            cancelCheckoutTimeSlot(errorType.name, throwable)
-        }
-    }
-
-    fun sendTimeSlotChosen() {
-        withDynatrace {
-            finishCheckoutTimeSlot()
-            launchCheckoutRecap()
-        }
-    }
-
-    fun sendCancelTimeSlot() {
-        withDynatrace {
-            cancelCheckoutTimeSlot()
-            abortCheckout()
-        }
-    }
-
-    fun sendCancelValidationCheckout() {
-        withDynatrace {
-            cancelCheckoutRecap()
-        }
-    }
-
     fun sendAbortCheckout() {
         tagEvent(INTERACTION_CHECKOUT_LEAVE)
-        withDynatrace {
-            cancelCheckoutRecap()
-            cancelCheckoutPayment()
-            abortCheckout()
-        }
     }
-
-    fun sendGoToPayment() {
-        withDynatrace {
-            finishCheckoutRecap()
-            launchCheckoutPayment()
-        }
-    }
-
-    fun sendCancelPaiement() {
-        withDynatrace {
-            cancelCheckoutPayment()
-        }
-    }
-
-    fun closeOrderSummary() {
-        withDynatrace {
-            finishOrderRecap()
-            finishCheckout()
-        }
-    }
-
-    fun openOrderSummary() {
-        withDynatrace {
-            launchOrderRecap()
-        }
-    }
-
-    fun sendStartDisplayProductsBySearch() {
-        withDynatrace {
-            cancelDisplayProductsByCategory(null)
-            launchDisplayProductsBySearch()
-        }
-    }
-
-    fun sendCancelDisplayProductsBySearch(t: Throwable? = null) {
-        withDynatrace {
-            cancelDisplayProductsBySearch(t)
-        }
-    }
-
-    fun sendFinishDisplayProductsBySearch() {
-        withDynatrace {
-            finishDisplayProductsBySearch()
-        }
-    }
-
-    fun sendErrorDisplayProductsBySearch(tagError: TagError) {
-        withDynatrace {
-            reportErrorDisplayProductsBySearch(tagError)
-        }
-    }
-
-    fun sendStartDisplayProductsByCategory() {
-        withDynatrace {
-            launchDisplayProductsByCategory()
-        }
-    }
-
-    fun sendCancelDisplayProductsByCategory(t: Throwable? = null) {
-        withDynatrace {
-            cancelDisplayProductsByCategory(t)
-        }
-    }
-
-    fun sendFinishDisplayProductsByCategory() {
-        withDynatrace {
-            finishDisplayProductsByCategory()
-        }
-    }
-
-    fun sendErrorDisplayProductsByCategory(tagError: TagError) {
-        withDynatrace {
-            reportErrorDisplayProductsByCategory(tagError)
-        }
-    }
-
     private fun sendEComTag(
         appellant: String,
         eventLabel: String?,

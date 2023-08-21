@@ -5,7 +5,6 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.dynatrace.android.agent.Dynatrace
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.account.SignOutInfos
 import com.intermarche.moninter.domain.account.SignOutUseCase
@@ -85,7 +84,6 @@ open class SignOutViewModel(
 
     // Private
     private fun signOutTagsAndAds(signOutInfos: SignOutInfos) {
-        Dynatrace.identifyUser(signOutInfos.rcId)
         luckyCartUseCase.clear()
         tagManager.resetUsabillaCustomVariables()
         tagManager.removeStickersBalances(signOutInfos.stickersBalances)

@@ -10,7 +10,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.ADD_TO_CART_FROM.END_CAP
-import com.intermarche.moninter.analytics.TagError
 import com.intermarche.moninter.databinding.ProductFamiliesActivityBinding
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.product.category.ProductCategory
@@ -91,11 +90,13 @@ class ProductFamiliesActivity :
                         )
                     )
                 }
+
                 CellProductActions.SHOPPING_LIST -> {
                     addToShoppingCartList(
                         product = productCell.product
                     )
                 }
+
                 CellProductActions.ADD_CART -> {
                     addToShoppingCart(
                         product = productCell.product,
@@ -109,6 +110,7 @@ class ProductFamiliesActivity :
                         }
                     )
                 }
+
                 CellProductActions.ADD_CART_QUANTITY -> {
                     showQuantityPicker(
                         productCell.product,
@@ -116,6 +118,7 @@ class ProductFamiliesActivity :
                         null
                     )
                 }
+
                 CellProductActions.ALTERNATIVES -> {
                     goTo(
                         RecommendationActivity.createIntent(
@@ -125,9 +128,11 @@ class ProductFamiliesActivity :
                         )
                     )
                 }
+
                 CellProductActions.DELETE -> {
                     // Nothing to do
                 }
+
                 CellProductActions.COMMENT -> {
                     // Nothing to do
                 }
@@ -194,9 +199,10 @@ class ProductFamiliesActivity :
         findViewById<ComposeView>(R.id.end_caps_bottom_sheet)?.let { composeView ->
             composeView.setContent {
                 MonInterTheme {
-                    val listProductCell = endCapsListViewModel.productListData.collectAsStateWithLifecycle(
-                        initialValue = ProductListData(emptyList(), false)
-                    )
+                    val listProductCell =
+                        endCapsListViewModel.productListData.collectAsStateWithLifecycle(
+                            initialValue = ProductListData(emptyList(), false)
+                        )
                     RoundModalBottomSheetCompose(
                         sheetOpeningState = viewModel.endcapsBottomSheetState,
                         onContentVisible = {
@@ -233,13 +239,9 @@ class ProductFamiliesActivity :
                             intent.removeExtra(ARG_FAMILY_ID)
                             familyId = null
                         }
-                        tagManager.sendFinishDisplayProductsByCategory()
-                    } else {
-                        tagManager.sendErrorDisplayProductsByCategory(TagError.ERROR_NO_CATEGORY)
                     }
                 },
                 { t ->
-                    tagManager.sendErrorDisplayProductsByCategory(TagError.ERROR_WS)
                     Timber.e(t)
                 }
             )

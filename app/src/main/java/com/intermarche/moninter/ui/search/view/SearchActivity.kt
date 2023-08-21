@@ -19,7 +19,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.ADD_TO_CART_FROM.AUTO_COMPLETE
 import com.intermarche.moninter.analytics.GalleriesFromCalled
 import com.intermarche.moninter.analytics.RetailMediaFromCalled
-import com.intermarche.moninter.analytics.TagError
 import com.intermarche.moninter.analytics.TagManager.SearchProductData
 import com.intermarche.moninter.core.product.ProductListResult
 import com.intermarche.moninter.databinding.SearchActivityBinding
@@ -236,24 +235,30 @@ class SearchActivity :
                         )
                     )
                 }
+
                 CellProductActions.SHOPPING_LIST -> {
                     addToShoppingCartList(
                         product = cellProductModel.product
                     )
                 }
+
                 CellProductActions.ADD_CART -> {
                     onShoppingCartClick(cellProductModel, null)
                 }
+
                 CellProductActions.ADD_CART_QUANTITY -> onShoppingCartQuantityClick(
                     cellProductModel,
                     null
                 )
+
                 CellProductActions.ALTERNATIVES -> onRecommendationClick(
                     cellProductModel.product
                 )
+
                 CellProductActions.DELETE -> {
                     // Nothing to Do
                 }
+
                 CellProductActions.COMMENT -> {
                     // Nothing to Do
                 }
@@ -302,8 +307,6 @@ class SearchActivity :
         initToolbarContent()
         observeSearchEvents()
         setUpDisplayMode(savedInstanceState)
-
-        tagManager.sendStartDisplayProductsBySearch()
         bindings.scan.setOnClickListener {
             goTo(SearchBarCodeScannerActivity.createIntent(this), REQUEST_CODE_BARCODE_SCAN)
         }
@@ -378,6 +381,7 @@ class SearchActivity :
                                 bindings.scanDivider.show(true)
                             }
                         }
+
                         is SubmitSearchEvent -> {
                             val text = it.query
                             searchViewManager.productListViewManager.fullScrolled = false
@@ -524,7 +528,10 @@ class SearchActivity :
             return
         }
         if (options.filters.isEmpty()) {
-            setResultsMode(currentTerms = options.keyword, showErrorMessage = options.isProductNotFound)
+            setResultsMode(
+                currentTerms = options.keyword,
+                showErrorMessage = options.isProductNotFound
+            )
         } else {
             disposables += viewModel.observeFiltersForQuery(options.keyword, options.filters)
                 .observeOn(ItmSchedulers.mainThread())
@@ -569,16 +576,17 @@ class SearchActivity :
                                     shouldResetRecyclerViewPosition = shouldResetRecyclerViewPosition,
                                     forceUpdate = viewModel.forceUpdate
                                 )
-                                tagManager.sendFinishDisplayProductsBySearch()
                                 tagManager.tagScreenView(screenName)
                                 manageRetailMedia(selectedFilters)
                             }
                         }
+
                         state.error -> {
                             tagContext.updateSearchResult(0, 0)
                             tagManager.tagScreenView(screenName)
                             handleError(state.asError())
                         }
+
                         state.loading -> searchViewManager.onLoading()
                     }
                 }, {
@@ -630,11 +638,10 @@ class SearchActivity :
         when (error.throwable) {
             is NotECommerceStoreException -> {
                 searchViewManager.setNotEcommerce()
-                tagManager.sendErrorDisplayProductsBySearch(TagError.ERROR_NO_ECOMMERCE)
             }
+
             else -> {
                 searchViewManager.onError(getString(error.throwable.toCommonErrorStringRes()))
-                tagManager.sendErrorDisplayProductsBySearch(TagError.ERROR_WS)
             }
         }
     }
@@ -710,6 +717,7 @@ class SearchActivity :
                                 )
                             }
                         }
+
                         is DisplayFormat -> {
                             if (displayRetailFormat?.retailMediaAd != retailFormat.retailMediaAd) {
                                 searchViewManager.productListViewManager.setDisplay(
@@ -722,6 +730,7 @@ class SearchActivity :
                             }
                             displayRetailFormat = retailFormat
                         }
+
                         is DiptyqueV2 -> {
                             (diptyqueViewModel as? RetailFormatViewModel)?.dispose()
                             diptyqueViewModel = DiptyqueV2ViewModel(
@@ -739,6 +748,7 @@ class SearchActivity :
                                 )
                             }
                         }
+
                         else -> {
                             // Nothing to Do
                         }
@@ -763,6 +773,7 @@ class SearchActivity :
                     showBarCodeEmptyState(barCodeText)
                     blockReload = true
                 }
+
                 Activity.RESULT_CANCELED -> {
                     if (isCommingFromHome) {
                         finish()
@@ -810,7 +821,6 @@ class SearchActivity :
             tagContext.updatePageSort(null)
         }
         super.onStop()
-        tagManager.sendCancelDisplayProductsBySearch()
     }
 
     override fun onDestroy() {
@@ -877,6 +887,7 @@ class SearchActivity :
             3 -> {
                 ProductFamiliesActivity.createIntent(this, path[1], path[0], path[2].id)
             }
+
             else -> null
         }?.let {
             tagManager.tagEvent(
@@ -889,9 +900,9 @@ class SearchActivity :
         }
     }
 
-/* *********************************************
- * Results mode
- * *********************************************/
+    /* *********************************************
+     * Results mode
+     * *********************************************/
 
     private fun setResultsMode(
         currentTerms: String,
@@ -922,9 +933,9 @@ class SearchActivity :
         )
     }
 
-/* ***************** */
-/*  Quantity Picker  */
-/* ***************** */
+    /* ***************** */
+    /*  Quantity Picker  */
+    /* ***************** */
 
     override fun onQuantityItemPicked(
         product: Product,
@@ -986,8 +997,8 @@ class SearchActivity :
     }
 
     /* ***************** */
-/*    View Manager   */
-/* ***************** */
+    /*    View Manager   */
+    /* ***************** */
     override fun onFlashSaleFinished(productId: String) {
         viewModel.removeFlashSaleFromShoppingCart(productId)
     }

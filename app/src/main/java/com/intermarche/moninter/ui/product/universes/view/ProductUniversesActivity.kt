@@ -94,11 +94,6 @@ class ProductUniversesActivity :
         )
     }
 
-    override fun onResume() {
-        super.onResume()
-        tagManager.sendStartDisplayProductsByCategory()
-    }
-
     override fun onBackPressed() {
         if (isTaskRoot) {
             goTo(HomeActivity.createIntent(this))

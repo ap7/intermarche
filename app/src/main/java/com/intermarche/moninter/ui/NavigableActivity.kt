@@ -166,9 +166,6 @@ abstract class NavigableActivity(
 
     override fun onTabSelected(tab: Tab) {
         val typeTag = tab.tag
-        if (typeTag == Type.SHELVES) {
-            if (Type.SHELVES == type) tagManager.sendCancelDisplayProductsByCategory()
-        }
         if (!blockAutoRedirection || typeTag != type) {
             goToTab(tab)
         } else {

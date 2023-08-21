@@ -11,7 +11,6 @@ import com.intermarche.moninter.analytics.SCREEN_CART
 import com.intermarche.moninter.analytics.SCREEN_CART_EMPTY
 import com.intermarche.moninter.analytics.SCREEN_CART_NO_ECOM
 import com.intermarche.moninter.analytics.TagContext
-import com.intermarche.moninter.analytics.TagError
 import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.di.BackgroundDispatcher
 import com.intermarche.moninter.domain.BusinessException
@@ -791,10 +790,6 @@ class ShoppingCartViewModel(
             is BusinessException -> {
                 val message: LabelHolder = when (throwable) {
                     is MinimumOrderAmountNotReachedException -> {
-                        tagManager.sendErrorLaunchCheckout(
-                            TagError.ERROR_CHECKOUT_MIN_CART,
-                            throwable
-                        )
                         tagManager.tagScreenView(ShoppingCartActivity.MINIMUM_CART_DIALOG_SCREEN_TAG)
                         stringRes(
                             R.string.shopping_cart_validation_warning_dialog_msg,
@@ -803,10 +798,6 @@ class ShoppingCartViewModel(
                     }
 
                     is NoDeliveryOptionsException -> {
-                        tagManager.sendErrorLaunchCheckout(
-                            TagError.ERROR_TIME_SLOTS_REQUEST,
-                            throwable
-                        )
                         stringRes(R.string.shopping_cart_no_options_warning_dialog_msg)
                     }
 
@@ -814,7 +805,6 @@ class ShoppingCartViewModel(
                         CrashlyticsExceptionReporter.reportNotFatalException(
                             throwable, "while calling getDeliveries in shoppingCart"
                         )
-                        tagManager.sendErrorLaunchCheckout(TagError.ERROR_UNKOWN, throwable)
                         stringRes(R.string.error_operation_failed)
                     }
                 }

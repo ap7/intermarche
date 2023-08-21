@@ -193,7 +193,6 @@ class PaymentActivity :
                 is SingleEvent.TagPlaceOrder -> {
                     tagManager.sendCheckoutNext(PaymentActivity::class.java.simpleName)
                     tagGaPayementEvent()
-                    tagManager.sendPlaceOrder()
                 }
                 is SingleEvent.TagOrderFailedTimeout -> tagManager.tagEvent(
                     getStringI18N(R.string.interaction_mkp_payment_state),
@@ -249,7 +248,6 @@ class PaymentActivity :
     }
 
     override fun onBackPressed() {
-        tagManager.sendCancelPaiement()
         paymentViewModel.clearOnBack()
         super.onBackPressed()
     }

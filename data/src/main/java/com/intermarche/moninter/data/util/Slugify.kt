@@ -23,7 +23,7 @@ private fun String.slugify(replacement: String = "_", locale: Locale = Locale.ge
     Normalizer
         .normalize(this, Normalizer.Form.NFD)
         .replace("[^\\p{ASCII}]".toRegex(), "")
-        .replace("[^a-zA-Z0-9\\s]+".toRegex(), "").trim()
+        .replace("[^a-zA-Z0-9_\\s]+".toRegex(), "").trim()
         .replace("\\s+".toRegex(), replacement)
         .replace("'", "")
         .lowercase(locale = locale)

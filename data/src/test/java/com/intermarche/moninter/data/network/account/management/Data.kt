@@ -55,6 +55,7 @@ object Data {
         lastName = "Michu",
         firstName = "Micheline",
         doorCode = "d161c0de",
+        floorNumber = 1
     )
 
     val address2JsonNew = NewAccountJson.NewAddressJson(
@@ -79,7 +80,8 @@ object Data {
             verificationDate = "2021-10-14T15:22:48.31591",
             ignore = false,
             coordinates = null
-        )
+        ),
+        floorNumber = 0
     )
 
     val address = UserAddress(

@@ -57,9 +57,11 @@ internal fun NewAccountJson.toDomain(
                 country!!,
                 address.building,
                 address.sublocality,
-                address.floor?.toFloor()
+                address.floorNumber?.toFloor()
             )
-        } else null
+        } else {
+            null
+        }
     }
 
     return Account(
@@ -120,12 +122,15 @@ internal fun AccountRequest.toNewAccountJson(
 )
 
 internal fun AccountRequest.prepareLoyaltyCardJson() =
-    if (loyaltyCardNumber != null || loyaltyCardStatus != null)
+    if (loyaltyCardNumber != null || loyaltyCardStatus != null) {
         NewAccountJson.LoyaltyCardJson(
             cardNumber = loyaltyCardNumber,
             type = null,
             status = loyaltyCardStatus
-        ) else null
+        )
+    } else {
+        null
+    }
 
 private fun AccountRequest.hasOptinChange() =
     optins?.smsItm != null ||
@@ -136,14 +141,18 @@ private fun AccountRequest.hasOptinChange() =
         optins?.mail != null
 
 internal fun AccountRequest.prepareOptinsJson() =
-    if (hasOptinChange()) NewAccountJson.OptinsJson(
-        smsItm = optins?.smsItm,
-        emailItm = optins?.emailItm,
-        smsPartners = optins?.smsPartner,
-        emailPartners = optins?.emailPartner,
-        prefSES = optins?.smartConso,
-        mail = optins?.mail
-    ) else null
+    if (hasOptinChange()) {
+        NewAccountJson.OptinsJson(
+            smsItm = optins?.smsItm,
+            emailItm = optins?.emailItm,
+            smsPartners = optins?.smsPartner,
+            emailPartners = optins?.emailPartner,
+            prefSES = optins?.smartConso,
+            mail = optins?.mail
+        )
+    } else {
+        null
+    }
 
 private fun AccountRequest.hasOptoutChange() =
     optouts?.communications != null ||
@@ -151,11 +160,15 @@ private fun AccountRequest.hasOptoutChange() =
         optouts?.cibling != null
 
 internal fun AccountRequest.prepareOptoutsJson() =
-    if (hasOptoutChange()) NewAccountJson.OptoutsJson(
-        commercialRequest = optouts?.communications,
-        webNavigation = optouts?.navigation,
-        digitalCrm = optouts?.cibling
-    ) else null
+    if (hasOptoutChange()) {
+        NewAccountJson.OptoutsJson(
+            commercialRequest = optouts?.communications,
+            webNavigation = optouts?.navigation,
+            digitalCrm = optouts?.cibling
+        )
+    } else {
+        null
+    }
 
 private fun AccountRequest.hasAddressChange() =
     floor?.serverValue != null ||
@@ -167,17 +180,22 @@ private fun AccountRequest.hasAddressChange() =
         postCode != null
 
 internal fun AccountRequest.prepareNewAddressJson() =
-    if (hasAddressChange()) NewAccountJson.NewAddressJson(
-        isMainAddress = true,
-        type = NewAccountJson.AddressType.BILLING,
-        floor = floor?.serverValue,
-        address = address,
-        building = building,
-        sublocality = sublocality,
-        city = city,
-        country = country?.code,
-        postalCode = postCode
-    ) else null
+    if (hasAddressChange()) {
+        NewAccountJson.NewAddressJson(
+            isMainAddress = true,
+            type = NewAccountJson.AddressType.BILLING,
+            floor = floor?.serverValue,
+            address = address,
+            building = building,
+            sublocality = sublocality,
+            city = city,
+            country = country?.code,
+            postalCode = postCode,
+            floorNumber = floor?.serverValueInt
+        )
+    } else {
+        null
+    }
 
 @Suppress("LongMethod", "CyclomaticComplexMethod")
 internal fun AccountRequest.toJson() = AccountJson(
@@ -310,6 +328,38 @@ private val Floor.serverValue: String
         FLOOR_10_PLUS -> "10ème étage"
     }
 
+@Suppress("MagicNumber")
+private val Floor.serverValueInt: Int
+    get() = when (this) {
+        GROUND -> 0
+        FLOOR_1 -> 1
+        FLOOR_2 -> 2
+        FLOOR_3 -> 3
+        FLOOR_4 -> 4
+        FLOOR_5 -> 5
+        FLOOR_6 -> 6
+        FLOOR_7 -> 7
+        FLOOR_8 -> 8
+        FLOOR_9 -> 9
+        FLOOR_10_PLUS -> 10
+    }
+
+@Suppress("MagicNumber")
+private fun Int.toFloor(): Floor? = when (this) {
+    0 -> GROUND
+    1 -> FLOOR_1
+    2 -> FLOOR_2
+    3 -> FLOOR_3
+    4 -> FLOOR_4
+    5 -> FLOOR_5
+    6 -> FLOOR_6
+    7 -> FLOOR_7
+    8 -> FLOOR_8
+    9 -> FLOOR_9
+    10 -> FLOOR_10_PLUS
+    else -> null
+}
+
 @Suppress("CyclomaticComplexMethod")
 private fun String.toFloor(): Floor? = when (this.lowercase()) {
     "rez de chaussée" -> GROUND
@@ -347,14 +397,14 @@ private fun NewAccountJson.NewAddressJson.toUserAddress(countries: Map<String, C
         isMainAddress = isMainAddress ?: false,
         label = label.orEmpty(),
         addressInfo = UserAddressInfo(
-            floor = floor?.toFloor(),
+            floor = floorNumber?.toFloor(),
             building = building,
             mainAddress = address,
             postBox = sublocality,
             cityName = city.orEmpty(),
             zipCode = postalCode.orEmpty(),
             country = country.toCountry(countries),
-            isGroundFloor = floor?.toFloor() == GROUND,
+            isGroundFloor = floorNumber?.toFloor() == GROUND,
             isFlat = isFlat ?: false,
             hasElevator = hasElevator ?: false,
             digiCode = doorCode,
@@ -365,6 +415,7 @@ private fun NewAccountJson.NewAddressJson.toUserAddress(countries: Map<String, C
         ),
         userInfo = UserInfo(firstName.orEmpty(), lastName.orEmpty(), mobilePhoneNumber, phoneNumber)
     )
+
 internal fun UserAddressJson.asUserAddress(countries: Map<String, Country>): UserAddress =
     UserAddress(
         id = id ?: 0,
@@ -404,6 +455,7 @@ internal fun UserAddress.toAddressJson(isUpdate: Boolean = false) = NewAccountJs
     isMainAddress = isMainAddress,
     type = if (!isUpdate) NewAccountJson.AddressType.DELIVERY else null,
     floor = addressInfo.floor?.serverValue.orEmpty(),
+    floorNumber = addressInfo.floor?.serverValueInt,
     address = addressInfo.mainAddress,
     building = addressInfo.building,
     sublocality = addressInfo.postBox,
@@ -419,13 +471,19 @@ internal fun UserAddress.toAddressJson(isUpdate: Boolean = false) = NewAccountJs
     doorCode = addressInfo.digiCode,
     hasElevator = addressInfo.hasElevator,
     isFlat = addressInfo.isFlat,
-    coordinates = if (addressInfo.latitude != null && addressInfo.longitude != null)
-        NewAccountJson.AddressCoordinatesJson(addressInfo.latitude, addressInfo.longitude) else null
+    coordinates = if (addressInfo.latitude != null && addressInfo.longitude != null) {
+        NewAccountJson.AddressCoordinatesJson(addressInfo.latitude, addressInfo.longitude)
+    } else {
+        null
+    }
 )
 
 private fun String?.toCountry(countries: Map<String, Country>): Country =
     countries[this]
-        ?: Country(this.orEmpty(), this.orEmpty()).also { Timber.w("Unknown country with code $this") }
+        ?: Country(
+            this.orEmpty(),
+            this.orEmpty()
+        ).also { Timber.w("Unknown country with code $this") }
 
 internal fun NewAccountJson.OptinsJson.toOptIns() =
     Account.Optins(

@@ -31,7 +31,7 @@ data class NewAccountJson(
     data class LoyaltyCardJson(
         @SerializedName("cardNumber") val cardNumber: String?,
         @SerializedName("type") val type: String?,
-        @SerializedName("status") val status: Int?,
+        @SerializedName("status") val status: Int?
     )
 
     @Keep
@@ -59,11 +59,12 @@ data class NewAccountJson(
         @SerializedName("validity") val validity: UserAddressesJson.ValidityJson? = null,
         @SerializedName("lastName") val lastName: String? = null,
         @SerializedName("firstName") val firstName: String? = null,
+        @SerializedName("floor") val floorNumber: Int? = null
     )
 
     data class AddressCoordinatesJson(
         @SerializedName("latitude") val latitude: Double?,
-        @SerializedName("longitude") val longitude: Double?,
+        @SerializedName("longitude") val longitude: Double?
     )
 
     @Keep

@@ -18,8 +18,6 @@ import com.intermarche.moninter.ui.store.details.legacy.GasPriceViewModel
 import com.intermarche.moninter.ui.store.details.legacy.GasStationViewModel
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
-import java.util.Date
-import java.util.Locale
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -34,6 +32,7 @@ import org.mockito.Mock
 import org.mockito.MockitoAnnotations
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.threeten.bp.Instant
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(RobolectricTestRunner::class)
@@ -70,7 +69,7 @@ class GasStationViewModelTest {
         // Given
         given(gasStationUseCase.isPresent(any())).willReturn(true)
         given(gasStationUseCase.getPrices(any()))
-            .willReturn(Result.success(GasPricesForStation(Date(), emptyList())))
+            .willReturn(Result.success(GasPricesForStation(Instant.now(), emptyList())))
 
         // When
         viewModel = GasStationViewModel(store, gasStationUseCase, backgroundDisptacher)
@@ -99,7 +98,7 @@ class GasStationViewModelTest {
         given(gasStationUseCase.getPrices(any())).willReturn(
             Result.success(
                 GasPricesForStation(
-                    Date(),
+                    Instant.now(),
                     emptyList()
                 )
             )
@@ -120,7 +119,7 @@ class GasStationViewModelTest {
         given(gasStationUseCase.getPrices(any())).willReturn(
             Result.success(
                 GasPricesForStation(
-                    Date(),
+                    Instant.now(),
                     emptyList()
                 )
             )
@@ -176,7 +175,7 @@ class GasStationViewModelTest {
 
         // When
         viewModel =
-            GasStationViewModel(store, gasStationUseCase, backgroundDisptacher, Locale.FRANCE)
+            GasStationViewModel(store, gasStationUseCase, backgroundDisptacher)
 
         // Then
         assertEquals("05/09/2020", viewModel.updateDate.get())

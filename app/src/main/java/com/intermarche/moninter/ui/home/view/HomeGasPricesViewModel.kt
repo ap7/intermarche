@@ -31,10 +31,10 @@ import com.intermarche.moninter.ui.store.details.legacy.GasItemViewModel
 import com.intermarche.moninter.ui.store.details.legacy.GasPriceViewModel
 import com.intermarche.moninter.ui.store.details.legacy.GasTypeViewModel
 import com.intermarche.moninter.ui.utils.databinding.AutobindedViewModel
-import com.intermarche.moninter.utils.countryLocale
+import com.intermarche.moninter.utils.DateFormatter
+import com.intermarche.moninter.utils.toZonedDateTime
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
-import java.text.SimpleDateFormat
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -140,8 +140,7 @@ class HomeGasPricesViewModel(
             gasStationUseCase.getSortedPrices()
                 .map {
                     it.lastPriceUpdate?.let { date ->
-                        val formatter = SimpleDateFormat("dd/MM/yyyy", countryLocale)
-                        updateDate.set(formatter.format(date))
+                        updateDate.set(DateFormatter.format(date.toZonedDateTime()))
                     }
                     it
                 }.onSuccess { prices ->

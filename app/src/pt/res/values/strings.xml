@@ -3298,5 +3298,10 @@
     <string name="store_detail_gas_station_hours_title">T_Horaires Station-service</string>
     <string name="store_detail_services_title_details">T_Dans votre station-service</string>
     <string name="store_locator_list_item_gas_station_type">T_Ouvert 24/7</string>
+
+    <string name="store_detail_gas_update_text_1">T_*Prix des carburants mis a jour le %s.</string>
+    <string name="store_detail_gas_update_text_2">T_Source :</string>
+    <string name="store_detail_gas_update_text_3">T_prix-carburants.gouv.fr</string>
+    <string name="store_detail_gas_update_url">T_https://www.prix-carburants.gouv.fr</string>
 </resources>
 

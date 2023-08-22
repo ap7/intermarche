@@ -9,6 +9,7 @@ import com.intermarche.moninter.domain.gasstation.GasPricesForStation
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
 import java.util.Calendar
+import org.threeten.bp.Instant
 
 class Data {
 
@@ -53,33 +54,35 @@ class Data {
         cal.set(Calendar.MILLISECOND, 0)
     }
 
+    private val instant = Instant.ofEpochMilli(cal.time.time)
+
     val gasPricesUpdateDate = cal.time
     val gasPrices = GasPricesForStation(
-        cal.time,
+        instant,
         listOf(
             GasPrice(
                 type = E10,
                 name = "E10",
                 price = 1.275,
-                updateDate = gasPricesUpdateDate
+                updateDate = instant
             ),
             GasPrice(
                 type = SP98,
                 name = "SP98",
                 price = 1.349,
-                updateDate = gasPricesUpdateDate
+                updateDate = instant
             ),
             GasPrice(
                 type = SP95,
                 name = "SP95",
                 price = 1.329,
-                updateDate = gasPricesUpdateDate
+                updateDate = instant
             ),
             GasPrice(
                 type = GAZOLE,
                 name = "Gazole",
                 price = 1.179,
-                updateDate = gasPricesUpdateDate
+                updateDate = instant
             )
         )
     )

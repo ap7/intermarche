@@ -1483,6 +1483,10 @@
     <string name="store_services_sheet_title">Services en magasin</string>
     <string name="store_detail_gas_station_hours_title">Horaires Station-service</string>
     <string name="store_detail_services_title_details">Dans votre station-service</string>
+    <string name="store_detail_gas_update_text_1">*Prix des carburants mis a jour le %s.</string>
+    <string name="store_detail_gas_update_text_2">Source :</string>
+    <string name="store_detail_gas_update_text_3">prix-carburants.gouv.fr</string>
+    <string name="store_detail_gas_update_url">https://www.prix-carburants.gouv.fr</string>
 
     <string name="store_locator_cell_choose_label">Choisir</string>
     <string name="store_locator_cell_chosen_label">Mon magasin</string>

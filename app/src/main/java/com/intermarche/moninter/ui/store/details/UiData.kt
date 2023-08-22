@@ -3,11 +3,14 @@ package com.intermarche.moninter.ui.store.details
 import androidx.annotation.DrawableRes
 import androidx.annotation.Keep
 import androidx.annotation.StringRes
+import androidx.compose.ui.graphics.Color
 import com.intermarche.moninter.R
 import com.intermarche.moninter.core.StoreOpenTillMessageUi
+import com.intermarche.moninter.domain.gasstation.GasPrice
 import com.intermarche.moninter.domain.gasstation.GasStationDetails
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.Store
+import com.intermarche.moninter.ui.designsystem.foundations.GazColors
 import com.intermarche.moninter.ui.home.UiHomeProspectus
 import javax.annotation.concurrent.Immutable
 
@@ -51,8 +54,33 @@ data class GasStationDetailsUi(
     val openingDaysUi: List<OpeningDayUi> = emptyList(),
     val exceptionalOpenings: List<String> = emptyList(),
     val exceptionalClosures: List<String> = emptyList(),
-    val services: List<Pair<String, String>> = emptyList()
+    val services: List<Pair<String, String>> = emptyList(),
+    val gasPricesForStation: GasStationDetailsPricesUi? = null
 )
+
+@Keep
+data class GasStationDetailsPricesUi(
+    val update: String,
+    val gasPrices: List<GasStationDetailPricesUi>
+)
+
+@Keep
+data class GasStationDetailPricesUi(
+    val price: String,
+    val label: String,
+    val color: Color
+)
+
+fun GasPrice.Type.getTypeColor() =
+    when (this) {
+        GasPrice.Type.E10 -> GazColors.SP95_E10
+        GasPrice.Type.SP98 -> GazColors.SP98
+        GasPrice.Type.SP95 -> GazColors.SP95
+        GasPrice.Type.E85 -> GazColors.E85
+        GasPrice.Type.GAZOLE -> GazColors.GAZOLE_B7
+        GasPrice.Type.GPL -> GazColors.GPL
+        GasPrice.Type.UNKNOWN -> GazColors.GAZOLE_B10
+    }
 
 @Keep
 data class StoreProspectusUi(
@@ -106,6 +134,7 @@ sealed class StoreDetailActions {
     object GoToGasStation : StoreDetailActions()
     data class CallStore(val phoneNumber: String) : StoreDetailActions()
     object OnBackPressed : StoreDetailActions()
+    object OnGasPriceInfoClicked : StoreDetailActions()
     object RetryStoreDetailsCall : StoreDetailActions()
     data class ChangeBottomSheetState(
         val isExpanded: Boolean,

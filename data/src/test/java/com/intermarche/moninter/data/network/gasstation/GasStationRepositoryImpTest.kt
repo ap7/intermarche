@@ -24,6 +24,7 @@ import org.junit.runner.RunWith
 import org.mockito.BDDMockito.given
 import org.mockito.Mock
 import org.mockito.junit.MockitoJUnitRunner
+import org.threeten.bp.Instant
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(MockitoJUnitRunner::class)
@@ -120,7 +121,7 @@ class GasStationRepositoryImpTest {
         cal.set(Calendar.MILLISECOND, 0)
     }
 
-    private val date = cal.time
+    private val date = Instant.ofEpochMilli(cal.time.time)
 
     private val gasPrices = GasPricesForStation(
         date,

@@ -97,3 +97,6 @@ fun DayOfWeek?.getLabel() =
 
 fun String.parseInstantDate() =
     LocalDateTime.ofInstant(Instant.parse(this), ZONE_ID_PARIS)
+
+fun Instant.toZonedDateTime(zoneId: ZoneId = localZone): ZonedDateTime =
+    ZonedDateTime.ofInstant(this, zoneId)

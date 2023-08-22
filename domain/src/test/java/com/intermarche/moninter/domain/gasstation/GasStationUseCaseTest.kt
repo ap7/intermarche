@@ -19,7 +19,6 @@ import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
 import com.intermarche.moninter.featureflipping.FeatureFlippingLocal
 import com.intermarche.moninter.utils.eq
-import java.util.Date
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -33,6 +32,7 @@ import org.mockito.BDDMockito.given
 import org.mockito.Mock
 import org.mockito.Mockito.verify
 import org.mockito.junit.MockitoJUnitRunner
+import org.threeten.bp.Instant
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(MockitoJUnitRunner::class)
@@ -116,7 +116,7 @@ class GasStationUseCaseTest {
     fun should_fetch_prices() = runTest(backgroundDisptacher) {
         // Given
         val storeId = "12345"
-        val date = Date()
+        val date = Instant.now()
         val store = Data.store.copy(
             id = storeId,
             services = listOf(Service("ess", ""))
@@ -151,7 +151,7 @@ class GasStationUseCaseTest {
     fun should_fetch_prices_from_local_store() = runTest(backgroundDisptacher) {
         // Given
         val storeId = "12345"
-        val date = Date()
+        val date = Instant.now()
         val store = Data.store.copy(
             id = storeId,
             services = listOf(Service("ess", ""))
@@ -203,7 +203,7 @@ class GasStationUseCaseTest {
     fun should_customize_gas_order() = runTest(backgroundDisptacher) {
         // Given
         val storeId = "12345"
-        val date = Date()
+        val date = Instant.now()
         val store = Data.store.copy(
             id = storeId,
             services = listOf(Service("ess", ""))
@@ -246,7 +246,7 @@ class GasStationUseCaseTest {
     fun should_display_unknown_gas_at_end() = runTest(backgroundDisptacher) {
         // Given
         val storeId = "12345"
-        val date = Date()
+        val date = Instant.now()
         val store = Data.store.copy(
             id = storeId,
             services = listOf(Service("ess", ""))

@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import android.os.Build
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.intermarche.moninter.app.TestApplication
+import com.intermarche.moninter.domain.gasstation.GasPricesForStation
 import com.intermarche.moninter.domain.gasstation.GasStationDetailAddress
 import com.intermarche.moninter.domain.gasstation.GasStationDetails
 import com.intermarche.moninter.domain.store.LatLon
@@ -116,6 +117,11 @@ class StoreDetailMapperTest {
         false
     )
 
+    private val gasStationPrices: GasPricesForStation = GasPricesForStation(
+        zonedDateTime.toInstant(),
+        emptyList()
+    )
+
     private lateinit var mapper: StoreDetailUiMapper
 
     @Before
@@ -140,7 +146,7 @@ class StoreDetailMapperTest {
                 any()
             )
         ).willReturn(true)
-        val storeMap = mapper.map(store, gasStation, now)
+        val storeMap = mapper.map(store, gasStation, gasStationPrices, now)
         assertTrue(storeMap.gasStationDetailsUi.hasGasStation)
     }
 
@@ -152,7 +158,7 @@ class StoreDetailMapperTest {
                 any()
             )
         ).willReturn(true)
-        val storeMap = mapper.map(store.copy(gasStation = null), gasStation, now)
+        val storeMap = mapper.map(store.copy(gasStation = null), gasStation, gasStationPrices, now)
         assertFalse(storeMap.gasStationDetailsUi.hasGasStation)
     }
 
@@ -164,7 +170,12 @@ class StoreDetailMapperTest {
                 any()
             )
         ).willReturn(true)
-        val storeMap = mapper.map(store.copy(gasStation = Store.GasStation(true)), gasStation, now)
+        val storeMap = mapper.map(
+            store.copy(gasStation = Store.GasStation(true)),
+            gasStation,
+            gasStationPrices,
+            now
+        )
         assertTrue(storeMap.gasStationDetailsUi.is24)
     }
 
@@ -176,7 +187,12 @@ class StoreDetailMapperTest {
                 any()
             )
         ).willReturn(true)
-        val storeMap = mapper.map(store.copy(gasStation = Store.GasStation(false)), gasStation, now)
+        val storeMap = mapper.map(
+            store.copy(gasStation = Store.GasStation(false)),
+            gasStation,
+            gasStationPrices,
+            now
+        )
         assertFalse(storeMap.gasStationDetailsUi.is24)
     }
 
@@ -188,7 +204,12 @@ class StoreDetailMapperTest {
                 any()
             )
         ).willReturn(true)
-        val storeMap = mapper.map(store.copy(gasStation = Store.GasStation(true)), gasStation, now)
+        val storeMap = mapper.map(
+            store.copy(gasStation = Store.GasStation(true)),
+            gasStation,
+            gasStationPrices,
+            now
+        )
         assertTrue(storeMap.gasStationDetailsUi.isOpen)
     }
 
@@ -203,7 +224,7 @@ class StoreDetailMapperTest {
         val storeMap = mapper.map(
             store.copy(gasStation = Store.GasStation(true)),
             gasStation.copy(exceptionalDates = listOf(exceptionalCloseToday)),
-            now
+            gasStationPrices, now
         )
         assertFalse(storeMap.gasStationDetailsUi.isOpen)
     }
@@ -219,7 +240,7 @@ class StoreDetailMapperTest {
         val storeMap = mapper.map(
             store.copy(gasStation = Store.GasStation(false)),
             gasStation.copy(exceptionalDates = listOf(exceptionalOpeningToday)),
-            now
+            gasStationPrices, now
         )
         assertTrue(storeMap.gasStationDetailsUi.isOpen)
     }
@@ -235,7 +256,7 @@ class StoreDetailMapperTest {
         val storeMap = mapper.map(
             store.copy(gasStation = Store.GasStation(false)),
             gasStation.copy(exceptionalDates = listOf(exceptionalOpeningTomorrow)),
-            now
+            gasStationPrices, now
         )
         assertFalse(storeMap.gasStationDetailsUi.isOpen)
     }
@@ -258,7 +279,7 @@ class StoreDetailMapperTest {
                     )
                 )
             ),
-            now
+            gasStationPrices, now
         )
         assertTrue(storeMap.gasStationDetailsUi.isOpen)
     }
@@ -282,7 +303,7 @@ class StoreDetailMapperTest {
                 ),
                 exceptionalDates = listOf(exceptionalCloseToday)
             ),
-            now
+            gasStationPrices, now
         )
         assertFalse(storeMap.gasStationDetailsUi.isOpen)
     }
@@ -306,7 +327,7 @@ class StoreDetailMapperTest {
                 ),
                 exceptionalDates = listOf(exceptionalCloseTomorrow)
             ),
-            now
+            gasStationPrices, now
         )
         assertTrue(storeMap.gasStationDetailsUi.isOpen)
     }
@@ -324,7 +345,7 @@ class StoreDetailMapperTest {
             gasStation.copy(
                 openingDays = listOf(),
             ),
-            now
+            gasStationPrices, now
         )
         assertFalse(storeMap.gasStationDetailsUi.isOpen)
     }
@@ -340,7 +361,7 @@ class StoreDetailMapperTest {
         val storeMap = mapper.map(
             store.copy(gasStation = Store.GasStation(true)),
             gasStation.copy(),
-            now
+            gasStationPrices, now
         )
         assertEquals(storeMap.gasStationDetailsUi.address, "1\n2 3")
     }

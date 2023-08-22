@@ -5,6 +5,7 @@ import com.google.gson.annotations.SerializedName
 import com.intermarche.moninter.domain.gasstation.GasPrice
 import com.intermarche.moninter.domain.gasstation.GasPricesForStation
 import java.util.Date
+import org.threeten.bp.Instant
 
 @Keep
 data class GasStationPricesJson(
@@ -23,13 +24,13 @@ data class GasStationPricesJson(
 
     fun toDomain(): GasPricesForStation {
         return GasPricesForStation(
-            lastPriceUpdate,
+            lastPriceUpdate?.let { Instant.ofEpochMilli(it.time) },
             gasPrices?.sortedBy { it.fuelDisplayPosition }?.map {
                 GasPrice(
                     type = gasNameToType(it.gasId),
                     name = it.gasName,
                     price = it.price,
-                    updateDate = it.updateDate
+                    updateDate = Instant.ofEpochMilli(it.updateDate.time)
                 )
             }
         )

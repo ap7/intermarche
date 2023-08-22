@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.intermarche.moninter.design_system.R
@@ -234,12 +235,30 @@ fun TagLightenPromotions(
 }
 
 @Composable
+fun TagGasPrice(
+    text: String,
+    color: Color,
+    modifier: Modifier = Modifier,
+    hasMoreInfos: Boolean = false,
+) {
+    Tag(
+        text = text,
+        backgroundColor = color,
+        textColor = ItmColors.white,
+        modifier = modifier,
+        hasMoreInfos = hasMoreInfos,
+        textAlign = TextAlign.Center
+    )
+}
+
+@Composable
 private fun Tag(
     text: String,
     backgroundColor: Color,
     textColor: Color,
     modifier: Modifier = Modifier,
     hasMoreInfos: Boolean = false,
+    textAlign: TextAlign? = null,
 ) {
     val shape = RoundedCornerShape(percent = 50)
     val tagModifier = Modifier
@@ -276,6 +295,7 @@ private fun Tag(
             text = text,
             color = textColor,
             style = ItmTextStyles.buttonM,
+            textAlign = textAlign,
             modifier = tagModifier.padding(horizontal = 12.dp)
         )
     }

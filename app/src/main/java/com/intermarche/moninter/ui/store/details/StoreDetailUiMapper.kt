@@ -14,6 +14,7 @@ import com.intermarche.moninter.core.isExceptionalClosingNow
 import com.intermarche.moninter.core.isExceptionalOpeningNow
 import com.intermarche.moninter.core.toOpenings
 import com.intermarche.moninter.core.topOpenings
+import com.intermarche.moninter.domain.gasstation.GasPricesForStation
 import com.intermarche.moninter.domain.gasstation.GasStationDetailAddress
 import com.intermarche.moninter.domain.gasstation.GasStationDetailService
 import com.intermarche.moninter.domain.gasstation.GasStationDetails
@@ -22,18 +23,31 @@ import com.intermarche.moninter.domain.store.containsGasStationServices
 import com.intermarche.moninter.domain.store.hasGasStation24
 import com.intermarche.moninter.domain.utils.Now
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
+import com.intermarche.moninter.utils.DateFormatter
+import com.intermarche.moninter.utils.PriceFormatter
 import com.intermarche.moninter.utils.getLabel
 import com.intermarche.moninter.utils.now
+import com.intermarche.moninter.utils.toZonedDateTime
 import com.intermarche.moninter.utils.uiFormat
 import org.threeten.bp.LocalDateTime
 
 interface StoreDetailUiMapper {
-    fun map(store: Store, gasStation: GasStationDetails?, now: Now): StoreDetailUiState
+    fun map(
+        store: Store,
+        gasStation: GasStationDetails?,
+        gasPrices: GasPricesForStation?,
+        now: Now
+    ): StoreDetailUiState
 }
 
 class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMapper {
     @WorkerThread
-    override fun map(store: Store, gasStation: GasStationDetails?, now: Now) = StoreDetailUiState(
+    override fun map(
+        store: Store,
+        gasStation: GasStationDetails?,
+        gasPrice: GasPricesForStation?,
+        now: Now
+    ) = StoreDetailUiState(
         store = store,
         gasStation = gasStation,
         gasStationDetailsUi = GasStationDetailsUi(
@@ -53,7 +67,18 @@ class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMappe
             exceptionalClosures = gasStation?.exceptionalDates
                 ?.getExceptionalClosings(now.localDateTime())
                 ?.convertToReadableExceptionalDate().orEmpty(),
-            services = gasStation?.services?.mapNotNull { it.toUiState() }.orEmpty()
+            services = gasStation?.services?.mapNotNull { it.toUiState() }.orEmpty(),
+            gasPricesForStation = gasPrice?.let {
+                GasStationDetailsPricesUi(
+                    it.lastPriceUpdate?.let { DateFormatter.format(it.toZonedDateTime()) }
+                        .orEmpty(),
+                    it.gasPrices?.map {
+                        GasStationDetailPricesUi(
+                            PriceFormatter.format(price = it.price), it.name, it.type.getTypeColor()
+                        )
+                    }.orEmpty()
+                )
+            }
         ),
         storeOpenTillMessageUi = store.toOpenings(now.localDateTime())
             .computeOpenTillMessage(context, now),
@@ -117,15 +142,6 @@ class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMappe
             ?: ""
     }
 
-    private fun isExceptionOpeningSuffix(
-        openingDay: Store.OpeningDay,
-        store: Store
-    ): String {
-        return store.getExceptionalOpenings()?.currentWeekDaysList()?.firstOrNull {
-            it.dayOfWeek == openingDay.dayOfWeek
-        }?.let { context.getString(R.string.exceptional_open_suffix) } ?: ""
-    }
-
     private fun List<Store.TimeSlot?>?.getSlotLabel() = this?.sortedBy { it?.from }
         ?.joinToString(
             separator = "   ",
@@ -134,7 +150,7 @@ class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMappe
 
     fun Store.OpeningDay.convertToOpeningDayUi(store: Store, context: Context) =
         OpeningDayUi(
-            dayOfWeek.getLabel() + isExceptionOpeningSuffix(this, store),
+            dayOfWeek.getLabel(),
             getTimeSlotUiLabel(
                 context,
                 this,

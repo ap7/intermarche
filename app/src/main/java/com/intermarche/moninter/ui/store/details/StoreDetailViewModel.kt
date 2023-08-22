@@ -112,7 +112,12 @@ class StoreDetailViewModel(
             } ?: false
             val gasStationDetails =
                 store.gasStation?.let { gasStationUseCase.getStationDetail(store).getOrNull() }
-            val state = mapper.map(store, gasStationDetails, now)
+            val gasPrices = if (FeatureFlippingConfig.isGasStationStoreEnabled()) {
+                gasStationUseCase.getPrices(store).getOrNull()
+            } else {
+                null
+            }
+            val state = mapper.map(store, gasStationDetails, gasPrices, now)
             val prospectuses = prospectusProviderUseCase.getProspectusSummaryList().getOrNull()
             _state.update {
                 state.copy(

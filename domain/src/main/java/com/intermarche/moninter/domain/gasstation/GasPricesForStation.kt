@@ -2,13 +2,13 @@ package com.intermarche.moninter.domain.gasstation
 
 import android.os.Parcelable
 import androidx.annotation.Keep
-import java.util.Date
 import kotlinx.parcelize.Parcelize
+import org.threeten.bp.Instant
 
 @Parcelize
 @Keep
 data class GasPricesForStation(
-    val lastPriceUpdate: Date?,
+    val lastPriceUpdate: Instant?,
     var gasPrices: List<GasPrice>?
 ) : Parcelable
 
@@ -18,7 +18,7 @@ data class GasPrice(
     val type: Type,
     val name: String,
     val price: Double,
-    val updateDate: Date
+    val updateDate: Instant
 ) : Parcelable {
     enum class Type {
         E10,

@@ -109,6 +109,10 @@ class StoreDetailActivity :
             is StoreDetailActions.GoToProspectus -> {
                 launchProspectus(action.paperEnabled, action.prospectus)
             }
+
+            StoreDetailActions.OnGasPriceInfoClicked -> {
+                openCustomTab(getString(R.string.store_detail_gas_update_url))
+            }
         }
     }
 

@@ -21,7 +21,8 @@ internal fun List<Store.TimeSlot?>?.isCurrentTimeInSlotsTime(date: LocalDateTime
 
 //region Exceptional Date related
 internal fun Store.ExceptionalDate.isExceptionnalDateNow(dateTime: LocalDateTime) =
-    date.isCurrentDateInSlotDate(dateTime) && slots.isCurrentTimeInSlotsTime(dateTime)
+    date.isCurrentDateInSlotDate(dateTime) && slots?.filterNotNull()?.takeIf { it.isNotEmpty() }
+        ?.isCurrentTimeInSlotsTime(dateTime) ?: true
 
 internal fun List<Store.ExceptionalDate>?.isExceptionalOpeningNow(date: LocalDateTime) =
     getNextExceptionalOpening(date)?.isExceptionnalDateNow(date) ?: false

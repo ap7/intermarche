@@ -74,7 +74,7 @@ class StoreDetailUiMapperImpl(private val context: Context) : StoreDetailUiMappe
                         .orEmpty(),
                     it.gasPrices?.map {
                         GasStationDetailPricesUi(
-                            PriceFormatter.format(price = it.price),
+                            PriceFormatter.itmPriceFormat(price = it.price, fractionDigits = 3),
                             it.name,
                             it.type.getTypeColor(),
                         )

@@ -619,16 +619,12 @@ class DataModule {
     @Singleton
     fun provideStoreLocatorRepository(
         api: StoreApi,
-        accountApi: AccountApi,
         storeDetailsCache: Cache<Store>,
-        onlinePreferences: OnlinePreferences,
         itmInterceptor: ItmInterceptor
     ): StoreRepository {
         return NetworkStoreRepository(
             api,
-            accountApi,
             storeDetailsCache,
-            onlinePreferences,
             itmInterceptor
         )
     }
@@ -1064,8 +1060,11 @@ class DataModule {
         assetsManager: AssetManager,
         remoteConfigApi: RemoteConfigContract
     ): TGTGRepository =
-        if (FeatureFlippingConfig.isTooGoodToGoRemoteEnabled()) TGTGRepositoryImpl(remoteConfigApi)
-        else TGTGRepositoryImplLegacy(assetsManager)
+        if (FeatureFlippingConfig.isTooGoodToGoRemoteEnabled()) {
+            TGTGRepositoryImpl(remoteConfigApi)
+        } else {
+            TGTGRepositoryImplLegacy(assetsManager)
+        }
 
     @Provides
     @Singleton

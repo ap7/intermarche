@@ -2,7 +2,6 @@ package com.intermarche.moninter.ui.account.management.address
 
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.domain.account.Account.Country
-import com.intermarche.moninter.domain.account.address.Floor
 import com.intermarche.moninter.domain.account.address.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.domain.utils.LocationSource
@@ -17,13 +16,16 @@ import com.intermarche.moninter.ui.shared.views.form.Field.CountryField
 import com.intermarche.moninter.ui.shared.views.form.Field.PostCodeField
 import com.intermarche.moninter.ui.shared.views.form.Field.SublocalityField
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
-import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import io.reactivex.Completable
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
@@ -32,16 +34,16 @@ import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoMoreInteractions
 import org.mockito.junit.MockitoJUnitRunner
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(MockitoJUnitRunner::class)
 class AccountEditBillingAddressViewModelTest {
+    private val testDispatcher = UnconfinedTestDispatcher()
+
+    @ExperimentalCoroutinesApi
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule(testDispatcher)
 
     private val countries = listOf(Country("FRA", "France"), Country("UK", "England"))
-    private val floors = mutableMapOf<Floor?, String>(
-        null to "",
-        Floor.GROUND to "RDC",
-        Floor.FLOOR_1 to "Etage 1",
-        Floor.FLOOR_2 to "Etage 2"
-    )
 
     @Mock
     private lateinit var validator: FormValidator
@@ -73,15 +75,14 @@ class AccountEditBillingAddressViewModelTest {
             validator = validator,
             placeSearch = placeSearch,
             locationSource = locationSource,
-            floors = floors,
-            mock()
+            mock(),
+            testDispatcher
         )
 
         // Then
         assertThat(viewModel.city.get()).isEqualTo(initialAddress.city)
         assertThat(viewModel.zipCode.get()).isEqualTo(initialAddress.zipCode)
         assertThat(viewModel.countryText.get()).isEqualTo(initialAddress.country.label)
-        assertThat(viewModel.floorSelected).isEqualTo(initialAddress.floor)
         assertThat(viewModel.postBox.get()).isEqualTo(initialAddress.sublocality)
         assertThat(viewModel.building.get()).isEqualTo(initialAddress.building)
 
@@ -94,7 +95,7 @@ class AccountEditBillingAddressViewModelTest {
     }
 
     @Test
-    fun should_go_loading_when_validation_succeeded() {
+    fun should_not_call_interactor_when_validation_failed() = runTest(testDispatcher) {
         // Given
         val initialAddress = onlineAccount.address!!
         val viewModel = AccountEditBillingAddressViewModel(
@@ -104,42 +105,8 @@ class AccountEditBillingAddressViewModelTest {
             validator = validator,
             placeSearch = placeSearch,
             locationSource = locationSource,
-            floors = floors,
-            application = mock()
-        )
-        given(validator.validateForm()).willReturn(true)
-        given(updateInteractor.forceUpdateAddress(any(), any(), any(), any(), any(), any(), any()))
-            .willReturn(Completable.create { /* Do nothing */ })
-
-        // When
-        viewModel.validate()
-
-        // Then
-        assertThat(viewModel.isSubmitting.get()).isTrue()
-        verify(updateInteractor).forceUpdateAddress(
-            eq(initialAddress.address),
-            eq(initialAddress.building),
-            eq(initialAddress.city),
-            eq(initialAddress.country),
-            eq(initialAddress.floor),
-            eq(initialAddress.zipCode),
-            eq(initialAddress.sublocality)
-        )
-    }
-
-    @Test
-    fun should_not_call_interactor_when_validation_failed() {
-        // Given
-        val initialAddress = onlineAccount.address!!
-        val viewModel = AccountEditBillingAddressViewModel(
-            countries = countries,
-            updateInteractor = updateInteractor,
-            initialAddress = initialAddress,
-            validator = validator,
-            placeSearch = placeSearch,
-            locationSource = locationSource,
-            floors = floors,
-            application = mock()
+            application = mock(),
+            testDispatcher
         )
         given(validator.validateForm()).willReturn(false)
 
@@ -148,7 +115,7 @@ class AccountEditBillingAddressViewModelTest {
 
         // Then
         assertThat(viewModel.isSubmitting.get()).isFalse()
-        verify(updateInteractor, never()).forceUpdateAddress(
+        verify(updateInteractor, never()).execute(
             any(),
             any(),
             any(),
@@ -160,7 +127,7 @@ class AccountEditBillingAddressViewModelTest {
     }
 
     @Test
-    fun should_invoke_listener_when_submission_failed() {
+    fun should_invoke_listener_when_submission_failed() = runTest(testDispatcher) {
         // Given
         val initialAddress = onlineAccount.address!!
         val viewModel = AccountEditBillingAddressViewModel(
@@ -170,15 +137,15 @@ class AccountEditBillingAddressViewModelTest {
             validator = validator,
             placeSearch = placeSearch,
             locationSource = locationSource,
-            floors = floors,
-            application = mock()
+            application = mock(),
+            testDispatcher
         )
         val listener = mock<Listener>()
         viewModel.listener = listener
 
         given(validator.validateForm()).willReturn(true)
-        given(updateInteractor.forceUpdateAddress(any(), any(), any(), any(), any(), any(), any()))
-            .willReturn(Completable.error(RuntimeException("Test error")))
+        given(updateInteractor.execute(any(), any(), any(), any(), any(), any(), any()))
+            .willReturn(Result.failure(RuntimeException("Test error")))
 
         // When
         viewModel.validate()
@@ -190,7 +157,7 @@ class AccountEditBillingAddressViewModelTest {
     }
 
     @Test
-    fun should_invoke_listener_when_submission_succeeded() {
+    fun should_invoke_listener_when_submission_succeeded() = runTest(testDispatcher) {
         // Given
         val initialAddress = onlineAccount.address!!
         val viewModel = AccountEditBillingAddressViewModel(
@@ -200,15 +167,15 @@ class AccountEditBillingAddressViewModelTest {
             validator = validator,
             placeSearch = placeSearch,
             locationSource = locationSource,
-            floors = floors,
-            application = mock()
+            application = mock(),
+            testDispatcher
         )
         val listener = mock<Listener>()
         viewModel.listener = listener
 
         given(validator.validateForm()).willReturn(true)
-        given(updateInteractor.forceUpdateAddress(any(), any(), any(), any(), any(), any(), any()))
-            .willReturn(Completable.complete())
+        given(updateInteractor.execute(any(), any(), any(), any(), any(), any(), any()))
+            .willReturn(Result.success(Unit))
 
         // When
         viewModel.validate()

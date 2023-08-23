@@ -18,7 +18,6 @@ import com.intermarche.moninter.databinding.AccountAddressEditMainFragmentBindin
 import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch.TypeFilter.ADDRESS
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ui.BaseFragment
-import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressViewModel.Listener
 import com.intermarche.moninter.ui.store.SearchLayoutManager.PlaceQuery
 import com.intermarche.moninter.ui.utils.error.toCommonErrorString
 import com.intermarche.moninter.utils.displaySnackbar
@@ -29,7 +28,7 @@ import io.reactivex.rxkotlin.plusAssign
 import kotlinx.coroutines.launch
 import timber.log.Timber
 
-class AccountEditShippingAddressMainFragment : BaseFragment(), Listener {
+class AccountEditShippingAddressMainFragment : BaseFragment() {
 
     companion object {
         private const val ARG_FORCE_FAVORITE = "FORCE_FAVORITE"
@@ -157,10 +156,25 @@ class AccountEditShippingAddressMainFragment : BaseFragment(), Listener {
                                 duration = Snackbar.LENGTH_LONG
                             )
                         }
+
                         AccountEditShippingAddressViewModel.SingleEvent.OnDeleteSuccess -> {
                             requireActivity().apply {
                                 setResult(Activity.RESULT_OK)
                                 finish()
+                            }
+                        }
+
+                        is AccountEditShippingAddressViewModel.SingleEvent.OnAddressSaveFailure -> {
+                            callbacks?.onSaveFailed(it.throwable)
+                        }
+
+                        AccountEditShippingAddressViewModel.SingleEvent.OnAddressSaveSuccess -> {
+                            callbacks?.onAddressSaved()
+                        }
+
+                        is AccountEditShippingAddressViewModel.SingleEvent.OnEditRestrictedPart -> {
+                            if (arguments?.getBoolean(ARG_RESTRICT_TO_STORE) == true) {
+                                callbacks?.onBackToZipcodeRestrictedPart()
                             }
                         }
                     }
@@ -188,16 +202,6 @@ class AccountEditShippingAddressMainFragment : BaseFragment(), Listener {
             })
     }
 
-    override fun onResume() {
-        super.onResume()
-        viewModel.listener = this
-    }
-
-    override fun onPause() {
-        super.onPause()
-        viewModel.listener = null
-    }
-
     override fun onAttach(context: Context) {
         super.onAttach(context)
         injector.appComponent().inject(this)
@@ -208,22 +212,5 @@ class AccountEditShippingAddressMainFragment : BaseFragment(), Listener {
         super.onDetach()
         callbacks = null
         compositeDisposable.clear()
-    }
-
-    /* *********************************************
-     * View Model Handlers
-     * *********************************************/
-
-    override fun onAddressSaved() {
-        callbacks?.onAddressSaved()
-    }
-
-    override fun onSaveFailed(throwable: Throwable) {
-        callbacks?.onSaveFailed(throwable)
-    }
-
-    override fun onEditRestrictedPart() {
-        if (arguments?.getBoolean(ARG_RESTRICT_TO_STORE) == false) return
-        callbacks?.onBackToZipcodeRestrictedPart()
     }
 }

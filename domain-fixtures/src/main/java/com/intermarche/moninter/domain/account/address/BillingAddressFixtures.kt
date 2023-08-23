@@ -3,6 +3,7 @@ package com.intermarche.moninter.domain.account.address
 import com.intermarche.moninter.domain.account.Account
 
 val billingAddressFixture = BillingAddress(
+    id = 7,
     address = "34 rue du chemin vert",
     zipCode = "75011",
     city = "Paris",

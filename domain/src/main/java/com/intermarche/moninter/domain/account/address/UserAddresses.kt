@@ -13,6 +13,7 @@ data class UserAddresses(
 @Parcelize
 @Keep
 data class BillingAddress(
+    val id: Int,
     val address: String,
     val zipCode: String,
     val city: String,
@@ -59,7 +60,7 @@ data class UserAddressInfo(
     val isValid: Boolean = false,
     val ignoreValidation: Boolean? = null,
     val latitude: Double? = null,
-    val longitude: Double? = null,
+    val longitude: Double? = null
 ) : Parcelable
 
 @Parcelize
@@ -82,7 +83,7 @@ enum class Floor {
     FLOOR_7,
     FLOOR_8,
     FLOOR_9,
-    FLOOR_10_PLUS;
+    FLOOR_10_PLUS
 }
 
 fun BillingAddress.toUserAddressTemplate(): UserAddress =

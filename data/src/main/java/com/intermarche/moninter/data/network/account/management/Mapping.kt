@@ -51,6 +51,7 @@ internal fun NewAccountJson.toDomain(
         val country = countries.find { it.code == address.country }
         if (isAccountAddressValid(address, country)) {
             BillingAddress(
+                address.id!!,
                 address.address!!,
                 address.postalCode!!,
                 address.city!!,
@@ -391,7 +392,7 @@ internal fun List<NewAccountJson.NewAddressJson>.toUserAddresses(countries: List
     )
 }
 
-private fun NewAccountJson.NewAddressJson.toUserAddress(countries: Map<String, Country>): UserAddress =
+fun NewAccountJson.NewAddressJson.toUserAddress(countries: Map<String, Country>): UserAddress =
     UserAddress(
         id = id ?: 0,
         isMainAddress = isMainAddress ?: false,
@@ -442,6 +443,7 @@ internal fun UserAddressJson.asUserAddress(countries: Map<String, Country>): Use
     )
 
 internal fun UserAddressJson.toBillingAddress(countries: Map<String, Country>) = BillingAddress(
+    id = id ?: 0,
     address = address3 ?: "",
     zipCode = zipCode,
     city = cityName,
@@ -476,6 +478,18 @@ internal fun UserAddress.toAddressJson(isUpdate: Boolean = false) = NewAccountJs
     } else {
         null
     }
+)
+
+internal fun BillingAddress.toAddressJson() = NewAccountJson.NewAddressJson(
+    id = id,
+    type = null,
+    postalCode = zipCode,
+    floor = floor?.serverValue.orEmpty(),
+    address = address,
+    building = building,
+    sublocality = sublocality,
+    city = city,
+    country = country.code
 )
 
 private fun String?.toCountry(countries: Map<String, Country>): Country =

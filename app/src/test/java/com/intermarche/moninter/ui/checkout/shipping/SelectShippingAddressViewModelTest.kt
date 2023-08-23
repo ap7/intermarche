@@ -12,7 +12,6 @@ import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
-import io.reactivex.Completable
 import junit.framework.Assert.assertEquals
 import junit.framework.Assert.assertNotNull
 import junit.framework.Assert.assertTrue
@@ -55,7 +54,8 @@ class SelectShippingAddressViewModelTest {
         given(checkoutAddressesUseCase.getOtherShippingAddress()).willReturn(
             Result.success(
                 CheckoutAddressesUseCase.CandidateShippingAddress.OtherShippingAddress(
-                    null, emptyList()
+                    null,
+                    emptyList()
                 )
             )
         )
@@ -138,7 +138,8 @@ class SelectShippingAddressViewModelTest {
             .OtherShippingAddress(
                 null,
                 listOf(
-                    address to true, address2 to true
+                    address to true,
+                    address2 to true
                 )
             )
 
@@ -146,7 +147,7 @@ class SelectShippingAddressViewModelTest {
             .willReturn(Result.success(shippingAddresses))
 
         given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(
-            Completable.complete()
+            Result.success(Unit)
         )
 
         // When
@@ -214,7 +215,7 @@ class SelectShippingAddressViewModelTest {
                 eq(true),
                 eq(address.addressInfo)
             )
-        ).willReturn(Completable.complete())
+        ).willReturn(Result.success(Unit))
 
         // When
         viewModel.fetchUserAddresses()

@@ -85,7 +85,7 @@ class AccountEditBillingAddressActivity :
                 placeSearch = placeSearch,
                 locationSource = locationSource,
                 application = application
-            ).supply(initialAddress = it, floors = mapFloorsText())
+            ).supply(initialAddress = it)
         } ?: run {
             finish()
             return

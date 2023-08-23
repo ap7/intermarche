@@ -13,7 +13,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.domain.account.address.UpsertShippingAddressInteractor
 import com.intermarche.moninter.domain.account.address.UserAddress
 import com.intermarche.moninter.domain.checkout.CheckoutAddressesUseCase
-import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.system.event.LiveEvent
 import com.intermarche.moninter.tools.log.CrashlyticsExceptionReporter
 import com.intermarche.moninter.ui.checkout.shipping.SelectShippingAddressRedirection.AddressSelected
@@ -118,26 +117,28 @@ class SelectShippingAddressViewModel(
 
     fun onSelect(userAddress: UserAddress) {
         if (selectedAddress?.id == userAddress.id) return
-        compositeDisposable += upsertShippingAddressInteractor
-            .execute(userAddress.id, userAddress.label, true, userAddress.addressInfo)
-            .subscribeOn(ItmSchedulers.io())
-            .doOnSubscribe { isLoading.set(true) }
-            .onErrorComplete {
-                Timber.e(it)
-                true
-            }
-            .doFinally { isLoading.set(false) }
-            .observeOn(ItmSchedulers.mainThread())
-            .subscribe({
-                selectedAddress = userAddress.copy(isMainAddress = true)
-                actionGoTo.pushEvent(AddressSelected)
-            }, {
+        viewModelScope.launch(backgroundDispatcher) {
+            isLoading.set(true)
+            upsertShippingAddressInteractor.execute(
+                userAddress.id,
+                userAddress.label,
+                true,
+                userAddress.addressInfo
+            ).onSuccess {
+                withContext(Dispatchers.Main) {
+                    isLoading.set(false)
+                    selectedAddress = userAddress.copy(isMainAddress = true)
+                    actionGoTo.pushEvent(AddressSelected)
+                }
+            }.onFailure {
+                isLoading.set(false)
                 Timber.e(it)
                 CrashlyticsExceptionReporter.reportNotFatalException(
                     it,
                     "${this::class.java.simpleName}.upsertShippingAddressInteractor.execute()"
                 )
-            })
+            }
+        }
     }
 
     fun onEdit(userAddress: UserAddress) {
@@ -150,6 +151,7 @@ class SelectShippingAddressViewModel(
                 actionGoTo.pushEvent(CreateAddress(isRestrictedToCurrentStore))
                 true
             }
+
             else -> false
         }
     }

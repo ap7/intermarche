@@ -3,11 +3,8 @@ package com.intermarche.moninter.data.network.store
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.HttpApiFactory
 import com.intermarche.moninter.data.network.TestResourceMockResponseParse.createMockResponseFromTestResource
-import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.utils.MockServer
-import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UnauthorizedException
-import com.intermarche.moninter.domain.auth.AuthProfile
 import com.intermarche.moninter.domain.store.LatLon
 import com.intermarche.moninter.domain.store.LatLonBounds
 import com.intermarche.moninter.domain.store.Store
@@ -50,8 +47,6 @@ class NetworkStoreRepositoryTest {
     private val detailsCache = mock<Cache<Store>>()
 
     private val storeApi = mock<StoreApi>()
-    private val accountApi = mock<AccountApi>()
-    private val onlinePreferences = mock<OnlinePreferences>()
     private lateinit var repository: NetworkStoreRepository
     private val testDispatcher = UnconfinedTestDispatcher()
 
@@ -61,17 +56,13 @@ class NetworkStoreRepositoryTest {
         httpApiFactory = HttpApiFactory(mockServer.baseUrl)
         networkStoreRepository = NetworkStoreRepository(
             storeApi = httpApiFactory.createHttpAPi(),
-            accountApi = accountApi,
             storeDetailsCache = detailsCache,
-            onlinePreferences = onlinePreferences,
             itmInterceptor = mock(),
             backgroundDispatcher = testDispatcher
         )
         repository = NetworkStoreRepository(
             storeApi = storeApi,
-            accountApi = accountApi,
             storeDetailsCache = detailsCache,
-            onlinePreferences = onlinePreferences,
             itmInterceptor = mock(),
             backgroundDispatcher = testDispatcher
         )
@@ -269,40 +260,4 @@ class NetworkStoreRepositoryTest {
                 it.isEmpty()
             }
     }
-
-    /* *****************************************************
-     * get store history
-     * *****************************************************/
-
-    @Test
-    fun should_get_used_store_history() {
-        // Given
-        val storeJson = data.json.storeJson
-        val store = data.domain.store
-        given(accountApi.getUserFavoriteStores(any())).willReturn(Single.just(listOf(storeJson)))
-        given(onlinePreferences.getAuthProfile()).willReturn(authProfile)
-        // When
-        val test = repository.getStoresHistoryForUser().test()
-
-        // Then
-        test.assertNoErrors()
-            .assertValueCount(1)
-            .assertValueAt(0) {
-                it.size == 1 &&
-                    it[0] == store
-            }
-    }
-
-    @Test
-    fun should_return_illegal_exception_when_no_account() {
-        // Given
-        given(onlinePreferences.getAuthProfile()).willReturn(null)
-        // When
-        val test = repository.getStoresHistoryForUser().test()
-
-        // Then
-        test.assertError { it is IllegalStateException }
-    }
-
-    private val authProfile = AuthProfile("accountId")
 }

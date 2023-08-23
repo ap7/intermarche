@@ -8,7 +8,6 @@ import com.intermarche.moninter.data.network.account.management.AccountJson
 import com.intermarche.moninter.data.network.account.newsletter.NewsletterOptionsJson
 import com.intermarche.moninter.data.network.account.resetPassword.EmailRequestJson
 import com.intermarche.moninter.data.network.account.resetPassword.NewPasswordRequestJson
-import com.intermarche.moninter.data.network.store.StoreJson
 import com.intermarche.moninter.domain.account.wallet.MeansOfPaymentRequestJson
 import com.intermarche.moninter.domain.account.wallet.MeansOfPaymentResponseJson
 import io.reactivex.Completable
@@ -50,9 +49,6 @@ interface AccountApi {
     @GET("profile/v1/profiles/{accountId}")
     fun getAccount(@Path("accountId") accountId: String): Single<NewAccountJson>
 
-    @PUT("gestiondecompte/v1/moncompte/{accountId}")
-    fun updateAccount(@Path("accountId") accountId: String, @Body account: AccountJson): Completable
-
     @PUT("profile/v1/profiles/{accountId}")
     suspend fun updateSocialAccount(
         @Path("accountId") accountId: String,
@@ -79,29 +75,23 @@ interface AccountApi {
     ): Single<List<NewAccountJson.NewAddressJson>>
 
     @POST("profile/v1/profiles/{accountId}/addresses")
-    fun createUserAddress(
+    suspend fun createUserAddress(
         @Path("accountId") accountId: String,
         @Body userAddress: NewAccountJson.NewAddressJson
-    ): Completable
+    ): NewAccountJson.NewAddressJson
 
     @PATCH("profile/v1/profiles/{accountId}/addresses/{addressId}")
-    fun updateUserAddress(
+    suspend fun updateUserAddress(
         @Path("accountId") accountId: String,
         @Path("addressId") addressId: Int,
         @Body userAddress: NewAccountJson.NewAddressJson
-    ): Completable
+    ): NewAccountJson.NewAddressJson
 
     @DELETE("profile/v1/profiles/{accountId}/addresses/{addressId}")
     suspend fun deleteUserAddress(
         @Path("accountId") accountId: String,
         @Path("addressId") addressId: Int
     ): Response<Unit>
-
-    /* *****************************************************
-     * Favorite pdvs
-     * *****************************************************/
-    @GET("gestiondecompte/v1/moncompte/{accountId}/favorite-pdvs")
-    fun getUserFavoriteStores(@Path("accountId") accountId: String): Single<List<StoreJson>>
 
     /* *****************************************************
      * wallet

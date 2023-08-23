@@ -6,7 +6,6 @@ import com.intermarche.moninter.domain.account.GeolocationRepository
 import com.intermarche.moninter.domain.account.accountFixture
 import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.eq
-import io.reactivex.Completable
 import io.reactivex.Single
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
@@ -190,7 +189,7 @@ class EditShippingAddressUseCaseTest {
                 country = useCase.country,
                 mainAddress = "33 rue du chemin vert",
                 postBox = "BP 467",
-                checksum = "#1234",
+                checksum = "#1234"
             ),
             userInfo = UserInfo(
                 firstName = "Marcèle",
@@ -201,7 +200,7 @@ class EditShippingAddressUseCaseTest {
         )
 
         given(userAddressesRepository.upsertAddress(eq(userAddress)))
-            .willReturn(Completable.complete())
+            .willReturn(Result.success(Unit))
 
         given(onlinePreferences.getAccount()).willReturn(
             accountFixture.copy(
@@ -221,7 +220,7 @@ class EditShippingAddressUseCaseTest {
                 streetName = "rue du chemin vert",
                 postalCode = "75001",
                 city = "Paris",
-                checksum = "#1234",
+                checksum = "#1234"
             ),
             supplement = "BP 467",
             isFlat = true,
@@ -229,7 +228,7 @@ class EditShippingAddressUseCaseTest {
             floor = Floor.FLOOR_2,
             digiCode = "DigiCode",
             adviceForDeliveryMan = "Caution !",
-            isMainAddress = true,
+            isMainAddress = true
         )
 
         // Then
@@ -266,7 +265,7 @@ class EditShippingAddressUseCaseTest {
         )
 
         given(userAddressesRepository.upsertAddress(eq(userAddress)))
-            .willReturn(Completable.complete())
+            .willReturn(Result.success(Unit))
 
         given(onlinePreferences.getAccount()).willReturn(
             accountFixture.copy(
@@ -295,7 +294,7 @@ class EditShippingAddressUseCaseTest {
             floor = Floor.FLOOR_2,
             digiCode = "DigiCode",
             adviceForDeliveryMan = "Caution !",
-            isMainAddress = true,
+            isMainAddress = true
         )
 
         // Then
@@ -333,18 +332,18 @@ class EditShippingAddressUseCaseTest {
             streetName = "rue du chemin vert",
             postalCode = "75001",
             city = "Paris",
-            checksum = "#1234",
+            checksum = "#1234"
         )
 
         val expectedAddress = invalidAddress.copy(
             addressInfo = invalidAddress.addressInfo.copy(
                 checksum = "#1234",
-                postBox = "Complement",
+                postBox = "Complement"
             )
         )
 
         given(userAddressesRepository.upsertAddress(eq(expectedAddress)))
-            .willReturn(Completable.complete())
+            .willReturn(Result.success(Unit))
         // When
 
         val res = useCase.rectifyAddress(invalidAddress, validAddress, "Complement")
@@ -355,7 +354,7 @@ class EditShippingAddressUseCaseTest {
             invalidAddress.copy(
                 addressInfo = invalidAddress.addressInfo.copy(
                     checksum = "#1234",
-                    postBox = "Complement",
+                    postBox = "Complement"
                 )
             ),
             res.getOrNull()

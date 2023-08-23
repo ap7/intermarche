@@ -6,9 +6,9 @@ import androidx.databinding.Observable
 import androidx.databinding.Observable.OnPropertyChangedCallback
 import androidx.databinding.ObservableBoolean
 import androidx.databinding.ObservableField
+import androidx.lifecycle.viewModelScope
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.address.BillingAddress
-import com.intermarche.moninter.domain.account.address.Floor
 import com.intermarche.moninter.domain.account.address.UpdateUserBillingAddressInteractor
 import com.intermarche.moninter.domain.store.storeLocator.PlaceSearch
 import com.intermarche.moninter.domain.utils.LocationSource
@@ -24,6 +24,9 @@ import com.intermarche.moninter.ui.shared.views.form.Field.SublocalityField
 import com.intermarche.moninter.ui.shared.views.form.FormValidator
 import io.reactivex.disposables.CompositeDisposable
 import io.reactivex.rxkotlin.plusAssign
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
 data class EditBillingAddressViewModelAssets(
@@ -38,8 +41,7 @@ class AccountEditBillingAddressViewModelPlacesFactory(
     val application: Application
 ) {
     fun supply(
-        initialAddress: BillingAddress,
-        floors: Map<Floor?, String>
+        initialAddress: BillingAddress
     ): AccountEditBillingAddressViewModel =
         AccountEditBillingAddressViewModel(
             editBillingAddressViewModelAssets.countries,
@@ -47,7 +49,6 @@ class AccountEditBillingAddressViewModelPlacesFactory(
             initialAddress,
             placeSearch = placeSearch,
             locationSource = locationSource,
-            floors = floors,
             application = application
         )
 }
@@ -60,8 +61,8 @@ class AccountEditBillingAddressViewModel(
     @get:VisibleForTesting val validator: FormValidator = FormValidator(),
     placeSearch: PlaceSearch,
     locationSource: LocationSource,
-    private val floors: Map<Floor?, String>,
-    application: Application
+    application: Application,
+    private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : PlacesViewModel(placeSearch, locationSource, application) {
 
     private val compositeDisposable = CompositeDisposable()
@@ -78,17 +79,12 @@ class AccountEditBillingAddressViewModel(
     val building = ObservableField<String>(initialAddress.building)
     val city = ObservableString(initialAddress.city)
     val countryText = ObservableField(initialAddress.country.label)
-    val floorText = ObservableField<String>(
-        initialAddress.floor?.let {
-            floors[it]
-        }
-    )
-    var floorSelected: Floor? = initialAddress.floor
     val mainAddress = ObservableString(initialAddress.address)
     val postBox = ObservableField<String>(initialAddress.sublocality)
     val zipCode = ObservableString(initialAddress.zipCode)
     var getPlacesAutoComplete = true
     var countrySelected = initialAddress.country
+    private val addressId = initialAddress.id
 
     init {
         compositeDisposable += observePlaceSearchResult()
@@ -118,13 +114,6 @@ class AccountEditBillingAddressViewModel(
                 }
             }
         })
-        floorText.addOnPropertyChangedCallback(object : OnPropertyChangedCallback() {
-            override fun onPropertyChanged(sender: Observable?, propertyId: Int) {
-                floorSelected = floors.filter { it.value == floorText.get() }.map {
-                    it.key
-                }.firstOrNull()
-            }
-        })
     }
 
     fun setSecondAddressText(secondeAddressText: String) {
@@ -137,8 +126,6 @@ class AccountEditBillingAddressViewModel(
     /* *********************************************
      * Enum values for spinners
      * *********************************************/
-    val floorsLabels: ObservableField<Array<String>> = ObservableField(floors.values.toTypedArray())
-
     val countries = countries.map { it.label }.toTypedArray()
 
     /* *********************************************
@@ -155,30 +142,25 @@ class AccountEditBillingAddressViewModel(
      * Validate
      * *********************************************/
     fun validate() {
-        if (validator.validateForm()) {
-            isSubmitting.set(true)
-
-            compositeDisposable += updateInteractor.forceUpdateAddress(
-                mainAddress = mainAddress.get(),
-                floor = floorSelected,
-                country = countrySelected,
-                cityName = city.get(),
-                postBox = postBox.get(),
-                building = building.get(),
-                postCode = zipCode.get()
-            )
-                .subscribeOn(ItmSchedulers.io())
-                .observeOn(ItmSchedulers.mainThread())
-                .subscribe(
-                    {
-                        isSubmitting.set(false)
-                        listener?.onAddressSaved()
-                    },
-                    { throwable ->
-                        isSubmitting.set(false)
-                        listener?.onSaveError(throwable)
-                    }
-                )
+        viewModelScope.launch(backgroundDispatcher) {
+            if (validator.validateForm()) {
+                isSubmitting.set(true)
+                updateInteractor.execute(
+                    id = addressId,
+                    mainAddress = mainAddress.get(),
+                    country = countrySelected,
+                    cityName = city.get(),
+                    postBox = postBox.get(),
+                    building = building.get(),
+                    postCode = zipCode.get()
+                ).onSuccess {
+                    isSubmitting.set(false)
+                    listener?.onAddressSaved()
+                }.onFailure {
+                    isSubmitting.set(false)
+                    listener?.onSaveError(it)
+                }
+            }
         }
     }
 

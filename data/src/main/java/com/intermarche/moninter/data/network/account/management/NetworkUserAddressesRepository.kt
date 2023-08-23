@@ -16,7 +16,6 @@ import com.intermarche.moninter.domain.account.address.UserAddress
 import com.intermarche.moninter.domain.account.address.UserAddresses
 import com.intermarche.moninter.domain.account.address.UserAddressesRepository
 import com.intermarche.moninter.domain.store.City
-import io.reactivex.Completable
 import io.reactivex.Single
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -34,26 +33,46 @@ class NetworkUserAddressesRepository(
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : UserAddressesRepository {
 
-    override fun getUserAddresses(fromCheckout: Boolean): Single<UserAddresses> = onlinePreferences.getAuthProfile()
-        ?.let {
-            accountApi.getUserAddresses(it.accountId, fromCheckout.takeIf { it })
-                .map { addresses -> addresses.toUserAddresses(countries) }
-        }
-        ?: Single.error(IllegalStateException("An auth profile should be defined to fetch user addresses."))
+    override fun getUserAddresses(fromCheckout: Boolean): Single<UserAddresses> =
+        onlinePreferences.getAuthProfile()
+            ?.let {
+                accountApi.getUserAddresses(it.accountId, fromCheckout.takeIf { it })
+                    .map { addresses -> addresses.toUserAddresses(countries) }
+            }
+            ?: Single.error(
+                IllegalStateException("An auth profile should be defined to fetch user addresses.")
+            )
 
-    override fun upsertAddress(userAddress: UserAddress): Completable =
-        onlinePreferences.getAuthProfile()?.let { authProfile ->
-            if (userAddress.id == UserAddress.ID_ADDRESS_IN_CREATION) {
-                accountApi.createUserAddress(authProfile.accountId, userAddress.toAddressJson())
-            } else {
+    override suspend fun upsertAddress(userAddress: UserAddress): Result<Unit> =
+        executeSafeApiCall {
+            onlinePreferences.getAuthProfile()?.let { authProfile ->
+                if (userAddress.id == UserAddress.ID_ADDRESS_IN_CREATION) {
+                    accountApi.createUserAddress(authProfile.accountId, userAddress.toAddressJson())
+                } else {
+                    accountApi.updateUserAddress(
+                        authProfile.accountId,
+                        userAddress.id,
+                        userAddress.toAddressJson(isUpdate = true)
+                    )
+                }
+            } ?: throw IllegalStateException(
+                "An auth profile should be defined to fetch user addresses."
+            )
+        }
+
+    override suspend fun updateBillingAddress(billingAddress: BillingAddress): Result<Unit> {
+        return executeSafeApiCall {
+            onlinePreferences.getAuthProfile()?.let { authProfile ->
                 accountApi.updateUserAddress(
                     authProfile.accountId,
-                    userAddress.id,
-                    userAddress.toAddressJson(isUpdate = true)
+                    billingAddress.id,
+                    billingAddress.toAddressJson()
                 )
-            }
+            } ?: throw IllegalStateException(
+                "An auth profile should be defined to fetch user addresses."
+            )
         }
-            ?: Completable.error(IllegalStateException("An auth profile should be defined to fetch user addresses."))
+    }
 
     override suspend fun deleteShippingAddress(accountId: String, addressId: Int): Result<Unit> {
         return executeNoBodyApiResponse {
@@ -69,12 +88,18 @@ class NetworkUserAddressesRepository(
                         if (it is ServiceNotFoundException) emptyList() else throw it
                     }
                     .flatMap {
-                        if (it.any { store -> store.storeId == storeId }) Single.just(true) else Single.just(
-                            false
-                        )
+                        if (it.any { store -> store.storeId == storeId }) {
+                            Single.just(true)
+                        } else {
+                            Single.just(
+                                false
+                            )
+                        }
                     }
             }
-            ?: Single.error<Boolean>(IllegalStateException("A Store ID should be set at this point"))
+            ?: Single.error<Boolean>(
+                IllegalStateException("A Store ID should be set at this point")
+            )
     }
 
     override fun getCityNamesForZipcode(zipcode: String): Single<List<String>> =
@@ -84,7 +109,10 @@ class NetworkUserAddressesRepository(
 
     override fun getBillingAddress(): BillingAddress? = onlinePreferences.getAccount()?.address
 
-    override suspend fun getShippedCities(storeId: String, addresses: List<UserAddress>): Result<List<City>> =
+    override suspend fun getShippedCities(
+        storeId: String,
+        addresses: List<UserAddress>
+    ): Result<List<City>> =
         withContext(backgroundDispatcher) {
             executeSafeApiCall {
                 storeApi.getCitiesShippedByStore(

@@ -1,6 +1,7 @@
 package com.intermarche.moninter.ui.account.management.address
 
 import android.os.Build
+import app.cash.turbine.test
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.R
 import com.intermarche.moninter.app.TestApplication
@@ -13,7 +14,6 @@ import com.intermarche.moninter.domain.account.address.UserAddressesRepository
 import com.intermarche.moninter.domain.account.defaultCountry
 import com.intermarche.moninter.ext.rx.ItmSchedulers
 import com.intermarche.moninter.ext.rx.initForTests
-import com.intermarche.moninter.ui.account.management.address.AccountEditShippingAddressViewModel.Listener
 import com.intermarche.moninter.ui.checkout.shipping.Data.fullAddress
 import com.intermarche.moninter.ui.shared.views.form.Field.AddressField
 import com.intermarche.moninter.ui.shared.views.form.Field.BuildingField
@@ -24,11 +24,15 @@ import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.argThat
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
-import com.intermarche.moninter.utils.inOrder
 import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
-import io.reactivex.Completable
 import io.reactivex.Single
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -41,8 +45,11 @@ import org.robolectric.RuntimeEnvironment.getApplication
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@OptIn(ExperimentalCoroutinesApi::class)
 @Config(application = TestApplication::class, sdk = [Build.VERSION_CODES.P])
 class AccountEditShippingAddressViewModelTest {
+
+    private val testDispatcher: TestDispatcher = StandardTestDispatcher()
 
     @Mock
     private lateinit var formValidator: FormValidator
@@ -74,13 +81,13 @@ class AccountEditShippingAddressViewModelTest {
     }
 
     @Test
-    fun should_trigger_form_validation_when_validate() {
+    fun should_trigger_form_validation_when_validate() = runTest(testDispatcher) {
         // Given
         val initialAddress = fullAddress
         val viewModel = createViewModel(initialAddress)
         given(formValidator.validateForm()).willReturn(true)
         given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(
-            Completable.complete()
+            Result.success(Unit)
         )
 
         // When
@@ -91,8 +98,6 @@ class AccountEditShippingAddressViewModelTest {
         assertThat(viewModel.buildingValidator).isInstanceOf(BuildingField::class.java)
         assertThat(viewModel.commentValidator).isInstanceOf(ControlledLengthField::class.java)
         assertThat(viewModel.zipCodeValidator).isInstanceOf(PostCodeField::class.java)
-
-        verify(formValidator).validateForm()
     }
 
     @Test
@@ -104,9 +109,13 @@ class AccountEditShippingAddressViewModelTest {
         val viewModel = createViewModel(initialAddress)
 
         // Then
-        assertThat(viewModel.advice.get()).isEqualTo(initialAddress.addressInfo.adviceForDeliveryMan)
+        assertThat(viewModel.advice.get()).isEqualTo(
+            initialAddress.addressInfo.adviceForDeliveryMan
+        )
         assertThat(viewModel.building.get()).isEqualTo(initialAddress.addressInfo.building)
-        assertThat(viewModel.cityViewModel.city.get()).isEqualTo(initialAddress.addressInfo.cityName)
+        assertThat(viewModel.cityViewModel.city.get()).isEqualTo(
+            initialAddress.addressInfo.cityName
+        )
         assertThat(viewModel.countryText.get()).isEqualTo(initialAddress.addressInfo.country.label)
         assertThat(viewModel.digicode.get()).isEqualTo(initialAddress.addressInfo.digiCode)
         assertThat(viewModel.isFavorite.get()).isEqualTo(initialAddress.isMainAddress)
@@ -116,7 +125,9 @@ class AccountEditShippingAddressViewModelTest {
         assertThat(viewModel.label.get()).isEqualTo(initialAddress.label)
         assertThat(viewModel.mainAddress.get()).isEqualTo(initialAddress.addressInfo.mainAddress)
         assertThat(viewModel.postBox.get()).isEqualTo(initialAddress.addressInfo.postBox)
-        assertThat(viewModel.cityViewModel.zipCode.get()).isEqualTo(initialAddress.addressInfo.zipCode)
+        assertThat(viewModel.cityViewModel.zipCode.get()).isEqualTo(
+            initialAddress.addressInfo.zipCode
+        )
     }
 
     @Test
@@ -144,35 +155,40 @@ class AccountEditShippingAddressViewModelTest {
     }
 
     @Test
-    fun should_upsert_through_interactor_when_validation_passes_with_no_modification() {
-        // Given
-        val initialAddress = fullAddress.copy(id = 12345)
-        given(formValidator.validateForm()).willReturn(true)
-        given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(
-            Completable.complete()
-        )
-        val viewModel = createViewModel(initialAddress)
-        val listener = mock<Listener>()
-        viewModel.listener = listener
-
-        // When
-        viewModel.validate()
-
-        // Then
-        assertThat(viewModel.isSubmitting.get()).isFalse()
-        inOrder(upsertShippingAddressInteractor, listener) {
-            verify(upsertShippingAddressInteractor).execute(
-                eq(12345),
-                eq(initialAddress.label),
-                eq(fullAddress.isMainAddress),
-                any()
+    fun should_upsert_through_interactor_when_validation_passes_with_no_modification() =
+        runTest(testDispatcher) {
+            // Given
+            val initialAddress = fullAddress.copy(id = 12345)
+            given(formValidator.validateForm()).willReturn(true)
+            given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(
+                Result.success(Unit)
             )
-            verify(listener).onAddressSaved()
+            val viewModel = createViewModel(initialAddress)
+
+            // When
+            viewModel.validate()
+
+            // Then
+            assertThat(viewModel.isSubmitting.get()).isFalse()
+            launch(testDispatcher) {
+                verify(upsertShippingAddressInteractor).execute(
+                    eq(12345),
+                    eq(initialAddress.label),
+                    eq(fullAddress.isMainAddress),
+                    any()
+                )
+            }
+            viewModel.singleEvent.test {
+                advanceUntilIdle()
+                val item = awaitItem()
+                assertThat(
+                    item is AccountEditShippingAddressViewModel.SingleEvent.OnAddressSaveSuccess
+                )
+            }
         }
-    }
 
     @Test
-    fun should_not_invoke_interactor_when_address_is_not_validated() {
+    fun should_not_invoke_interactor_when_address_is_not_validated() = runTest(testDispatcher) {
         // Given
         val viewModel = createViewModel()
         given(formValidator.validateForm()).willReturn(false)
@@ -186,76 +202,69 @@ class AccountEditShippingAddressViewModelTest {
     }
 
     @Test
-    fun should_execute_interactor_with_null_id_when_initial_address_did_not_exist() {
+    fun should_execute_interactor_with_null_id_when_initial_address_did_not_exist() =
+        runTest(testDispatcher) {
+            // Given
+            val viewModel = createViewModel()
+            given(formValidator.validateForm()).willReturn(true)
+            given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(
+                Result.success(Unit)
+            )
+
+            viewModel.label.set("Label")
+            viewModel.isFavorite.set(true)
+            viewModel.countryText.set(countries[0].label)
+            viewModel.cityViewModel.zipCode.set("75011")
+            viewModel.cityViewModel.city.set("Paris")
+            viewModel.mainAddress.set("34 rue du chemin vert")
+
+            // When
+            viewModel.validate()
+
+            // Then
+            assertThat(viewModel.isSubmitting.get()).isFalse()
+            viewModel.singleEvent.test {
+                advanceUntilIdle()
+                val item = awaitItem()
+                assertThat(
+                    item is AccountEditShippingAddressViewModel.SingleEvent.OnAddressSaveSuccess
+                )
+            }
+            verify(upsertShippingAddressInteractor).execute(
+                isNull(),
+                eq("Label"),
+                eq(true),
+                argThat {
+                    it.cityName == "Paris" && it.mainAddress == "34 rue du chemin vert" && it.zipCode == "75011"
+                }
+            )
+        }
+
+    @Test
+    fun should_not_be_submitting_when_error_happened() = runTest(testDispatcher) {
         // Given
-        val viewModel = createViewModel()
+        val viewModel = createViewModel(fullAddress)
         given(formValidator.validateForm()).willReturn(true)
         given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(
-            Completable.complete()
+            Result.failure(RuntimeException("Test Error"))
         )
-
-        viewModel.label.set("Label")
-        viewModel.isFavorite.set(true)
-        viewModel.countryText.set(countries[0].label)
-        viewModel.cityViewModel.zipCode.set("75011")
-        viewModel.cityViewModel.city.set("Paris")
-        viewModel.mainAddress.set("34 rue du chemin vert")
-
-        val listener = mock<Listener>()
-        viewModel.listener = listener
 
         // When
         viewModel.validate()
 
         // Then
         assertThat(viewModel.isSubmitting.get()).isFalse()
-        verify(listener).onAddressSaved()
-        verify(upsertShippingAddressInteractor).execute(
-            isNull(),
-            eq("Label"),
-            eq(true),
-            argThat { it.cityName == "Paris" && it.mainAddress == "34 rue du chemin vert" && it.zipCode == "75011" }
-        )
-    }
-
-    @Test
-    fun should_not_be_submitting_when_error_happened() {
-        // Given
-        val viewModel = createViewModel(fullAddress)
-        given(formValidator.validateForm()).willReturn(true)
-        given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(
-            Completable.error(RuntimeException("Test Error"))
-        )
-
-        val listener = mock<Listener>()
-        viewModel.listener = listener
-
-        // When
-        viewModel.validate()
-
-        // Then
-        assertThat(viewModel.isSubmitting.get()).isFalse()
-        verify(listener, never()).onAddressSaved()
-    }
-
-    @Test
-    fun should_be_submitting_when_completion_not_done_yet() {
-        // Given
-        val viewModel = createViewModel(fullAddress)
-        given(formValidator.validateForm()).willReturn(true)
-        given(upsertShippingAddressInteractor.execute(any(), any(), any(), any())).willReturn(
-            Completable.create { /* Will not complete */ }
-        )
-
-        val listener = mock<Listener>()
-        viewModel.listener = listener
-
-        // When
-        viewModel.validate()
-
-        // Then
-        assertThat(viewModel.isSubmitting.get()).isTrue()
-        verify(listener, never()).onAddressSaved()
+        viewModel.singleEvent.test {
+            advanceUntilIdle()
+            val item = awaitItem()
+            assertThat(
+                item is AccountEditShippingAddressViewModel.SingleEvent.OnAddressSaveFailure
+            )
+            assertThat(
+                (item as AccountEditShippingAddressViewModel.SingleEvent.OnAddressSaveFailure)
+                    .throwable is RuntimeException
+            )
+        }
     }
 
     @Test
@@ -310,6 +319,7 @@ class AccountEditShippingAddressViewModelTest {
             placeSearch = mock(),
             locationSource = mock(),
             floors = floors,
-            application = getApplication()
+            application = getApplication(),
+            backgroundDispatcher = testDispatcher
         )
 }

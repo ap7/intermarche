@@ -161,7 +161,6 @@ import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.domain.store.SearchStoresUseCase
 import com.intermarche.moninter.domain.store.StoreNextTimeSlotInteractor
 import com.intermarche.moninter.domain.store.StoreRepository
-import com.intermarche.moninter.domain.store.StoresFromSearchOrFavoritesInteractor
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProductsUseCase
 import com.intermarche.moninter.domain.store.prospectus.ProspectusProviderUseCase
 import com.intermarche.moninter.domain.store.prospectus.ProspectusRepository
@@ -270,13 +269,6 @@ class DomainModule {
         return StoreNextTimeSlotInteractor(storeRepository)
     }
 
-    @Provides
-    @Singleton
-    fun provideStoreSearchOfFavoriteStoreInteractor(storeRepository: StoreRepository):
-        StoresFromSearchOrFavoritesInteractor {
-        return StoresFromSearchOrFavoritesInteractor(storeRepository)
-    }
-
     /* *********************************************
      * Cart
      * *********************************************/
@@ -313,9 +305,14 @@ class DomainModule {
     @Singleton
     fun provideUpdateUserBillingAddressInteractor(
         onlinePreferences: OnlinePreferences,
+        userAddressesRepository: UserAddressesRepository,
         accountService: AccountService
     ): UpdateUserBillingAddressInteractor {
-        return UpdateUserBillingAddressInteractor(onlinePreferences, accountService)
+        return UpdateUserBillingAddressInteractor(
+            onlinePreferences,
+            userAddressesRepository,
+            accountService
+        )
     }
 
     @Provides
@@ -521,7 +518,10 @@ class DomainModule {
     fun provideProspectusUseCase(
         prospectusRepository: ProspectusRepository,
         userLocalStoreRepository: UserLocalStoreRepository
-    ): ProspectusProviderUseCase = ProspectusProviderUseCase(prospectusRepository, userLocalStoreRepository)
+    ): ProspectusProviderUseCase = ProspectusProviderUseCase(
+        prospectusRepository,
+        userLocalStoreRepository
+    )
 
     @Provides
     @Singleton

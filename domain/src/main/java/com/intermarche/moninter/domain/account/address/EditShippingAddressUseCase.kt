@@ -22,6 +22,7 @@ class EditShippingAddressUseCase(
         private const val DEBOUNCE_DELAY = 300L
         private const val MIN_SUGGESTION_LENGTH = 3
     }
+
     val country = defaultCountry
 
     @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
@@ -34,8 +35,11 @@ class EditShippingAddressUseCase(
             isLoading.value = true
             search
         }.debounce(debounceDelay).mapLatest { search ->
-            val res = if (search.length < MIN_SUGGESTION_LENGTH) emptyList()
-            else addressAutoComplete(search).getOrDefault(emptyList())
+            val res = if (search.length < MIN_SUGGESTION_LENGTH) {
+                emptyList()
+            } else {
+                addressAutoComplete(search).getOrDefault(emptyList())
+            }
 
             isLoading.value = false
             res
@@ -61,7 +65,8 @@ class EditShippingAddressUseCase(
         addressAutoComplete: AddressAutoComplete
     ): AddressAutoComplete? {
         return geolocationRepository.addressSupplements(
-            addressAutoComplete, SupplementScope.ACCOUNT
+            addressAutoComplete,
+            SupplementScope.ACCOUNT
         ).getOrNull()?.let { addressSupplement ->
             addressAutoComplete.copy(
                 latitude = addressSupplement.latitude,
@@ -88,7 +93,7 @@ class EditShippingAddressUseCase(
         floor: Floor?,
         digiCode: String? = null,
         adviceForDeliveryMan: String? = null,
-        isMainAddress: Boolean,
+        isMainAddress: Boolean
     ): Result<Unit> {
         val userInfo = onlinePreferences.getAccount()?.toUserInfo() ?: return Result.failure(
             IllegalStateException("Missing account data that should be present at that point !")
@@ -116,9 +121,7 @@ class EditShippingAddressUseCase(
             userInfo = userInfo,
             isMainAddress = isMainAddress
         )
-        return runSuspendCatching {
-            userAddressesRepository.upsertAddress(userAddress).await()
-        }
+        return userAddressesRepository.upsertAddress(userAddress)
     }
 
     suspend fun rectifyAddress(
@@ -137,7 +140,7 @@ class EditShippingAddressUseCase(
         )
 
         return runSuspendCatching {
-            userAddressesRepository.upsertAddress(userAddress).await()
+            userAddressesRepository.upsertAddress(userAddress)
             userAddress
         }
     }

@@ -4,13 +4,11 @@ import android.content.SharedPreferences
 import com.google.common.truth.Truth
 import com.google.common.truth.Truth.assertThat
 import com.intermarche.moninter.data.cache.noCache
-import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.checkout.Data as DeliveryMethodsData
 import com.intermarche.moninter.data.network.store.StoreJson.CalendarJson
 import com.intermarche.moninter.data.network.store.StoreJson.ConfigurationStoreJson
 import com.intermarche.moninter.data.network.store.StoreJson.OpeningJson
 import com.intermarche.moninter.data.network.store.delivery.toDomain
-import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE
 import com.intermarche.moninter.domain.store.Store.AccessMode.DRIVE24
 import com.intermarche.moninter.domain.store.Store.AccessMode.PICKUP
@@ -302,15 +300,10 @@ class MappingTest {
     fun should_observe_time_slots() {
         // given
         val storeApi = mock<StoreApi>()
-        val accountApi = mock<AccountApi>()
-
         val mockPreferences = mock<SharedPreferences>()
-        val onlinePreferences = mock<OnlinePreferences>()
         val repository = NetworkStoreRepository(
             storeApi,
-            accountApi,
             noCache(),
-            onlinePreferences,
             mock()
         )
         val responseCheckout = DeliveryMethodsData().json.responseCheckout

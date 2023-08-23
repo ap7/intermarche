@@ -2,11 +2,9 @@ package com.intermarche.moninter.data.network.store
 
 import com.intermarche.moninter.data.cache.Cache
 import com.intermarche.moninter.data.network.ItmInterceptor
-import com.intermarche.moninter.data.network.account.AccountApi
 import com.intermarche.moninter.data.network.executeSafeApiCall
 import com.intermarche.moninter.data.network.store.delivery.toCheckoutMethods
 import com.intermarche.moninter.data.network.store.delivery.toNextTimeSlot
-import com.intermarche.moninter.domain.OnlinePreferences
 import com.intermarche.moninter.domain.UnauthorizedException
 import com.intermarche.moninter.domain.store.Store
 import com.intermarche.moninter.domain.store.StoreRepository
@@ -21,9 +19,7 @@ import kotlinx.coroutines.withContext
 
 class NetworkStoreRepository(
     private val storeApi: StoreApi,
-    private val accountApi: AccountApi,
     private val storeDetailsCache: Cache<Store>,
-    private val onlinePreferences: OnlinePreferences,
     private val itmInterceptor: ItmInterceptor,
     private val backgroundDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) : StoreRepository {
@@ -134,20 +130,5 @@ class NetworkStoreRepository(
                     it.storeId
                 }
             }.onErrorReturn { emptyList() }
-    }
-
-    /**
-     *
-     */
-    override fun getStoresHistoryForUser(): Single<List<Store>> {
-        return onlinePreferences.getAuthProfile()?.let { authProfile ->
-            accountApi.getUserFavoriteStores(authProfile.accountId)
-                .map { storesJson: List<StoreJson> -> storesJson.map { it.toStore() } }
-        }
-            ?: Single.error(
-                IllegalStateException(
-                    "An account should be defined to get the favorite stores of the user"
-                )
-            )
     }
 }

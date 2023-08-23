@@ -6,7 +6,6 @@ import com.intermarche.moninter.domain.cart.CartsSyncerJobsRepository
 import com.intermarche.moninter.domain.store.delivery.NextTimeSlot
 import com.intermarche.moninter.domain.store.user.UserStoresManager
 import io.reactivex.Completable
-import io.reactivex.Single
 import kotlinx.coroutines.rx2.rxSingle
 
 /**
@@ -89,22 +88,3 @@ class StoreNextTimeSlotInteractor(
 @Keep
 class PrivateStoreException(val store: Store) :
     Exception("This store is private and requires an access code")
-
-/* *****************************************************
- * search Store or get favouriteStore
- * *****************************************************/
-class StoresFromSearchOrFavoritesInteractor(private val storeRepository: StoreRepository) {
-    fun execute(
-        isStoreSearch: Boolean = true,
-        searchQuery: StoreRepository.Query?
-    ): Single<List<Store>> {
-        return when {
-            isStoreSearch && searchQuery == null -> Single.error(
-                Throwable("searchQuery can't be null when searching")
-            )
-
-            isStoreSearch && searchQuery != null -> storeRepository.searchStores(searchQuery)
-            else -> storeRepository.getStoresHistoryForUser()
-        }
-    }
-}

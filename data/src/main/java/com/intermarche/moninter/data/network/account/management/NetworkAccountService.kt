@@ -26,7 +26,6 @@ import com.intermarche.moninter.domain.loyalty.LoyaltyException
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
 import com.intermarche.moninter.featureflipping.FeatureFlippingConfig
 import com.intermarche.moninter.utils.runSuspendCatching
-import io.reactivex.Completable
 import io.reactivex.Single
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -112,21 +111,6 @@ class NetworkAccountService(
             val throwable = handleAccountCreationError(it)
             throw throwable
         }
-    }
-
-    override fun updateAccount(accountId: String, accountRequest: AccountRequest): Completable {
-        return accountApi.updateAccount(accountId, accountRequest.toJson())
-            .onErrorResumeNext {
-                val throwable = wrapUpdateError(it)
-                Completable.error(throwable)
-            }
-            .andThen(
-                accountApi.getAccount(accountId)
-                    .doOnSuccess { accountJson ->
-                        onlinePreferences.saveAccount(accountJson.toDomain(genders, countries))
-                    }
-                    .ignoreElement()
-            )
     }
 
     override suspend fun updateAccountNew(

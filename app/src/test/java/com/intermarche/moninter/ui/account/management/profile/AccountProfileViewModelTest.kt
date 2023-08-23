@@ -99,6 +99,7 @@ class AccountProfileViewModelTest {
         cellPhone = "0700000000",
         birthDate = birthDate,
         address = BillingAddress(
+            7,
             "34 rue du chemin vert",
             "75011",
             "Paris",
@@ -126,6 +127,7 @@ class AccountProfileViewModelTest {
         cellPhone = "0700000000",
         birthDate = null,
         address = BillingAddress(
+            7,
             "34 rue du chemin vert",
             "75011",
             "Paris",

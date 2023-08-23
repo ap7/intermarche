@@ -1,7 +1,6 @@
 package com.intermarche.moninter.domain.account.address
 
 import com.intermarche.moninter.domain.store.City
-import io.reactivex.Completable
 import io.reactivex.Single
 
 /**
@@ -16,7 +15,9 @@ interface UserAddressesRepository {
     /**
      * Insert or update a user address
      */
-    fun upsertAddress(userAddress: UserAddress): Completable
+    suspend fun upsertAddress(userAddress: UserAddress): Result<Unit>
+
+    suspend fun updateBillingAddress(billingAddress: BillingAddress): Result<Unit>
 
     /**
      * delete a user address

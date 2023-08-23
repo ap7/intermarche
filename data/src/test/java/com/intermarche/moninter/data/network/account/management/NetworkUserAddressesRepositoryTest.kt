@@ -14,17 +14,19 @@ import com.intermarche.moninter.domain.account.Account
 import com.intermarche.moninter.domain.account.Account.Country
 import com.intermarche.moninter.domain.account.address.UserAddress
 import com.intermarche.moninter.domain.auth.AuthProfile
+import com.intermarche.moninter.utils.CoroutinesTestRule
 import com.intermarche.moninter.utils.any
 import com.intermarche.moninter.utils.eq
 import com.intermarche.moninter.utils.given
 import com.intermarche.moninter.utils.mock
-import io.reactivex.Completable
 import io.reactivex.Single
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.Mock
@@ -35,6 +37,12 @@ import retrofit2.Response
 @RunWith(MockitoJUnitRunner::class)
 @OptIn(ExperimentalCoroutinesApi::class)
 class NetworkUserAddressesRepositoryTest {
+
+    private val testDispatcher = UnconfinedTestDispatcher()
+
+    @ExperimentalCoroutinesApi
+    @get:Rule
+    var coroutinesTestRule = CoroutinesTestRule(testDispatcher)
 
     @Mock
     private lateinit var userProfile: UserProfile
@@ -59,7 +67,8 @@ class NetworkUserAddressesRepositoryTest {
             storeApi,
             geolocationApi,
             countries,
-            userProfile
+            userProfile,
+            testDispatcher
         )
     }
 
@@ -168,10 +177,10 @@ class NetworkUserAddressesRepositoryTest {
     }
 
     @Test
-    fun should_create_a_userAddress_when_its_id_is_CREATE() {
+    fun should_create_a_userAddress_when_its_id_is_CREATE() = runTest(testDispatcher) {
         // Given
         given(userProfile.getAuthProfile()).willReturn(authProfile)
-        given(accountApi.createUserAddress(any(), any())).willReturn(Completable.complete())
+        given(accountApi.createUserAddress(any(), any())).willReturn(address1JsonNew)
         val createdAddress = address.copy(id = UserAddress.ID_ADDRESS_IN_CREATION)
 
         // When
@@ -182,10 +191,10 @@ class NetworkUserAddressesRepositoryTest {
     }
 
     @Test
-    fun should_update_a_userAddress_when_its_id_exists() {
+    fun should_update_a_userAddress_when_its_id_exists() = runTest(testDispatcher) {
         // Given
         given(userProfile.getAuthProfile()).willReturn(authProfile)
-        given(accountApi.updateUserAddress(any(), any(), any())).willReturn(Completable.complete())
+        given(accountApi.updateUserAddress(any(), any(), any())).willReturn(address1JsonNew)
         val createdAddress = address.copy(id = 12345)
 
         // When
@@ -201,7 +210,8 @@ class NetworkUserAddressesRepositoryTest {
         given(geolocationApi.getCities(any())).willReturn(
             Single.just(
                 listOf(
-                    CityJson("Mos Eisley"), CityJson("Mos Espa")
+                    CityJson("Mos Eisley"),
+                    CityJson("Mos Espa")
                 )
             )
         )
@@ -218,7 +228,9 @@ class NetworkUserAddressesRepositoryTest {
     @Test
     fun should_simply_transfer_error_when_unexpected_error_happened_on_geolocations() {
         // Given
-        given(geolocationApi.getCities(any())).willReturn(Single.error(RuntimeException("Test error")))
+        given(geolocationApi.getCities(any())).willReturn(
+            Single.error(RuntimeException("Test error"))
+        )
 
         // When
         val test = userAddressesRepository.getCityNamesForZipcode("zipcode").test()

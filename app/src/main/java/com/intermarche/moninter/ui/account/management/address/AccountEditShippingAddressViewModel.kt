@@ -248,44 +248,45 @@ class AccountEditShippingAddressViewModel(
     }
 
     fun onEditRestrictedPart() {
-        listener?.onEditRestrictedPart()
+        viewModelScope.launch(backgroundDispatcher) {
+            _singleEvent.emit(SingleEvent.OnEditRestrictedPart)
+        }
     }
 
     /**
      * Validate the form then save results into account.
      */
     fun validate() {
-        if (!validator.validateForm()) return
-        disposables += upsertShippingAddressInteractor.execute(
-            id = initialAddress?.id,
-            label = label.get(),
-            isMainAddress = forceFavorite || isFavorite.get(),
-            addressInfo = UserAddressInfo(
-                floor = if (isFlat.get()) floorSelected else null,
-                building = building.get().nullIfEmpty(),
-                mainAddress = mainAddress.get(),
-                postBox = postBox.get().nullIfEmpty(),
-                cityName = cityViewModel.city.get()!!,
-                country = country,
-                isGroundFloor = !isFlat.get() || floorSelected == Floor.GROUND,
-                isFlat = isFlat.get(),
-                adviceForDeliveryMan = advice.get().nullIfEmpty(),
-                hasElevator = hasElevator.get(),
-                digiCode = digicode.get().nullIfEmpty(),
-                zipCode = cityViewModel.zipCode.get()!!
-            )
-        )
-            .subscribeOn(ItmSchedulers.io())
-            .observeOn(ItmSchedulers.mainThread())
-            .doOnSubscribe { isSubmitting.set(true) }
-            .doFinally { isSubmitting.set(false) }
-            .subscribe(
-                { listener?.onAddressSaved() },
-                { throwable ->
-                    Timber.e(throwable, "Saving address failed")
-                    listener?.onSaveFailed(throwable)
+        viewModelScope.launch(backgroundDispatcher) {
+            if (validator.validateForm()) {
+                isSubmitting.set(true)
+                upsertShippingAddressInteractor.execute(
+                    id = initialAddress?.id,
+                    label = label.get(),
+                    isMainAddress = forceFavorite || isFavorite.get(),
+                    addressInfo = UserAddressInfo(
+                        floor = if (isFlat.get()) floorSelected else null,
+                        building = building.get().nullIfEmpty(),
+                        mainAddress = mainAddress.get(),
+                        postBox = postBox.get().nullIfEmpty(),
+                        cityName = cityViewModel.city.get() ?: "",
+                        country = country,
+                        isGroundFloor = !isFlat.get() || floorSelected == Floor.GROUND,
+                        isFlat = isFlat.get(),
+                        adviceForDeliveryMan = advice.get().nullIfEmpty(),
+                        hasElevator = hasElevator.get(),
+                        digiCode = digicode.get().nullIfEmpty(),
+                        zipCode = cityViewModel.zipCode.get() ?: ""
+                    )
+                ).onSuccess {
+                    isSubmitting.set(false)
+                    _singleEvent.emit(SingleEvent.OnAddressSaveSuccess)
+                }.onFailure {
+                    isSubmitting.set(false)
+                    _singleEvent.emit(SingleEvent.OnAddressSaveFailure(it))
                 }
-            )
+            }
+        }
     }
 
     /**
@@ -307,23 +308,7 @@ class AccountEditShippingAddressViewModel(
      * *********************************************/
     val floorsLabels: ObservableField<Array<String>> = ObservableField(floors.values.toTypedArray())
 
-    fun getAddressTypeValues(): List<Pair<Boolean, String>> = listOf(
-        true to flatLabel,
-        false to houseLabel
-    )
-
     fun getCountriesLabels() = countries.map { it.label }.toTypedArray()
-
-    /* *********************************************
-     * Callbacks
-     * *********************************************/
-    var listener: Listener? = null
-
-    interface Listener {
-        fun onAddressSaved()
-        fun onSaveFailed(throwable: Throwable)
-        fun onEditRestrictedPart()
-    }
 
     override fun onCleared() {
         super.onCleared()
@@ -333,6 +318,15 @@ class AccountEditShippingAddressViewModel(
 
     @Keep
     sealed class SingleEvent {
+
+        @Keep
+        object OnEditRestrictedPart : SingleEvent()
+
+        @Keep
+        object OnAddressSaveSuccess : SingleEvent()
+
+        @Keep
+        data class OnAddressSaveFailure(val throwable: Throwable) : SingleEvent()
 
         @Keep
         object OnDeleteSuccess : SingleEvent()

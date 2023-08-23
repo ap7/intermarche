@@ -1,6 +1,5 @@
 package com.intermarche.moninter.domain.account
 
-import io.reactivex.Completable
 import io.reactivex.Single
 
 interface AccountService {
@@ -11,7 +10,6 @@ interface AccountService {
     ): Result<Unit>
 
     suspend fun createAccount(account: AccountRequest, captchaToken: String? = null): Result<Unit>
-    fun updateAccount(accountId: String, accountRequest: AccountRequest): Completable
     suspend fun updateAccountNew(
         accountId: String,
         accountRequest: AccountRequest

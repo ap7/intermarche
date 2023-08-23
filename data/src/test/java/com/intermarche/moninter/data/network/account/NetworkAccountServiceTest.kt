@@ -29,7 +29,6 @@ import com.intermarche.moninter.utils.mock
 import com.intermarche.moninter.utils.never
 import com.intermarche.moninter.utils.once
 import io.reactivex.Single
-import io.reactivex.observers.TestObserver
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestDispatcher
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -138,7 +137,7 @@ class NetworkAccountServiceTest {
     }
 
     @Test
-    fun should_complete_when_update_request_successful() {
+    fun should_complete_when_update_request_successful() = runTest(testDispatcher) {
         mockServer.setDispatcher {
             MockResponse().setResponseCode(200).setBody(
                 """
@@ -151,22 +150,24 @@ class NetworkAccountServiceTest {
             """
             )
         }
-        val observer = TestObserver<Unit>()
-        accountService.updateAccount("idAccount", AccountRequestBuilder.createAccountRequest { })
-            .subscribe(observer)
-        observer.assertNoErrors()
-        observer.assertComplete()
+        val result = accountService.updateAccountNew(
+            "idAccount",
+            AccountRequestBuilder.createAccountRequest { }
+        )
+        assertThat(result.isSuccess).isTrue()
     }
 
     @Test
-    fun should_throw_exception_when_update_failed() {
+    fun should_throw_exception_when_update_failed() = runTest(testDispatcher) {
         mockServer.setDispatcher {
             MockResponse().setResponseCode(401)
         }
-        val observer = TestObserver<Unit>()
-        accountService.updateAccount("idAccount", AccountRequestBuilder.createAccountRequest { })
-            .subscribe(observer)
-        observer.assertError(Exception::class.java)
+        val result = accountService.updateAccountNew(
+            "idAccount",
+            AccountRequestBuilder.createAccountRequest { }
+        )
+        assertThat(result.isFailure).isTrue()
+        assertThat(result.exceptionOrNull()).isInstanceOf(Exception::class.java)
     }
 
     @Test
@@ -196,49 +197,51 @@ class NetworkAccountServiceTest {
     }
 
     @Test
-    fun should_wrap_error_when_updateAccount_and_response_has_an_API_message() {
-        // Given
-        val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = "aNewStore" }
-        mockServer.setDispatcher {
-            MockResponse().setResponseCode(400)
-                .setBody(
-                    "{\"code\":\"erreur.id.mdp.inconnu\"," +
-                        "\"message\":\"L'identifiant ou le mot de passe est inconnu.\"}"
-                )
-        }
+    fun should_wrap_error_when_updateAccount_and_response_has_an_API_message() =
+        runTest(testDispatcher) {
+            // Given
+            val accountRequest =
+                AccountRequestBuilder.createAccountRequest { storeId = "aNewStore" }
+            mockServer.setDispatcher {
+                MockResponse().setResponseCode(400)
+                    .setBody(
+                        "{\"code\":\"erreur.id.mdp.inconnu\"," +
+                            "\"message\":\"L'identifiant ou le mot de passe est inconnu.\"}"
+                    )
+            }
 
-        // When
-        val testObserver = accountService.updateAccount("accountId", accountRequest).test()
+            // When
+            val result = accountService.updateAccountNew("accountId", accountRequest)
 
-        // Then
-        testObserver.assertError {
-            it is UpdateAccountException &&
-                it.apiErrorMessage == "L'identifiant ou le mot de passe est inconnu."
+            // Then
+            assertThat(result.exceptionOrNull()).isInstanceOf(UpdateAccountException::class.java)
+            assertThat((result.exceptionOrNull() as UpdateAccountException).apiErrorMessage)
+                .isEqualTo("L'identifiant ou le mot de passe est inconnu.")
         }
-    }
 
     @Test
-    fun should_wrap_an_other_error_when_updateAccount_and_response_has_an_API_message() {
-        // Given
-        val accountRequest = AccountRequestBuilder.createAccountRequest { storeId = "aNewStore" }
-        mockServer.setDispatcher {
-            MockResponse().setResponseCode(400)
-                .setBody(
-                    "{ \"err\": [{ \"code\": \"erreur.email.unique\"," +
-                        " \"message\": \"Il existe déjà un compte avec cet email.\"," +
-                        " \"champs\": [] }]}"
-                )
-        }
+    fun should_wrap_an_other_error_when_updateAccount_and_response_has_an_API_message() =
+        runTest(testDispatcher) {
+            // Given
+            val accountRequest =
+                AccountRequestBuilder.createAccountRequest { storeId = "aNewStore" }
+            mockServer.setDispatcher {
+                MockResponse().setResponseCode(400)
+                    .setBody(
+                        "{ \"err\": [{ \"code\": \"erreur.email.unique\"," +
+                            " \"message\": \"Il existe déjà un compte avec cet email.\"," +
+                            " \"champs\": [] }]}"
+                    )
+            }
 
-        // When
-        val testObserver = accountService.updateAccount("accountId", accountRequest).test()
+            // When
+            val result = accountService.updateAccountNew("accountId", accountRequest)
 
-        // Then
-        testObserver.assertError {
-            it is UpdateAccountException &&
-                it.apiErrorMessage == "Il existe déjà un compte avec cet email."
+            // Then
+            assertThat(result.exceptionOrNull()).isInstanceOf(UpdateAccountException::class.java)
+            assertThat((result.exceptionOrNull() as UpdateAccountException).apiErrorMessage)
+                .isEqualTo("Il existe déjà un compte avec cet email.")
         }
-    }
 
     @Test
     fun should_write_account_into_and_fid_store_prefs_when_fetch_succeeded() {

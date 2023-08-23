@@ -46,7 +46,8 @@ object Data {
         "modelLabel",
         Contact("tel", "mail", "fax", "mobile"),
         Address(
-            "address", null,
+            "address",
+            null,
             LatLon(0.0, 0.0),
             "postCode",
             "townLabel",
@@ -74,7 +75,16 @@ object Data {
         birthDate = LocalDate.of(1970, 1, 1),
         phone = "0100000000",
         cellPhone = "0600000000",
-        address = BillingAddress("Address", "zipcode", "city", country, null, null, null),
+        address = BillingAddress(
+            7,
+            "Address",
+            "zipcode",
+            "city",
+            country,
+            null,
+            null,
+            null
+        ),
         optins = Account.Optins(
             email = true,
             sms = true,

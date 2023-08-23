@@ -10,7 +10,9 @@ import com.intermarche.moninter.domain.account.address.UserInfo
 
 object Data {
     val address: UserAddress = UserAddress(
-        id = 1, label = "My Address", isMainAddress = false,
+        id = 1,
+        label = "My Address",
+        isMainAddress = false,
         addressInfo = UserAddressInfo(
             mainAddress = "Adress",
             country = Country("FRA", "France"),
@@ -24,7 +26,9 @@ object Data {
     )
 
     val fullAddress: UserAddress = UserAddress(
-        id = 1, label = "My Full Address", isMainAddress = true,
+        id = 1,
+        label = "My Full Address",
+        isMainAddress = true,
         addressInfo = UserAddressInfo(
             mainAddress = "Adress",
             floor = Floor.GROUND,
@@ -48,6 +52,7 @@ object Data {
     )
 
     val billingAddress = BillingAddress(
+        id = 7,
         "34 rue du chemin vert",
         "75011",
         "Paris",

@@ -17,7 +17,6 @@ interface StoreRepository {
 
     fun storeTimeSlots(storeId: String): Single<DeliveryMethods>
     fun getStoresIdDelivered(city: String, zipCode: String): Single<List<String>>
-    fun getStoresHistoryForUser(): Single<List<Store>>
 
     data class Query(
         val latLon: LatLon? = null,

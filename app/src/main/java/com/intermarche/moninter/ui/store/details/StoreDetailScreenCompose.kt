@@ -371,13 +371,21 @@ fun StoreOpeningStateEntryCardCompose(
                     modifier = Modifier.padding(4.dp)
                 )
                 when (state.state) {
-                    StoreOpenTillMessageUi.StoreState.ClOSED -> {
+                    StoreOpenTillMessageUi.StoreState.CLOSED_WILL_OPEN_SAME_DAY -> {
                         TagLightenError(
                             text = state.hourMessage, modifier = Modifier.padding(4.dp)
                         )
                     }
 
-                    StoreOpenTillMessageUi.StoreState.ClOSING_SOON -> {
+                    StoreOpenTillMessageUi.StoreState.CLOSED_WILL_OPEN_NEXT_DAY -> {
+                        TagLightenError(
+                            text =
+                            stringResource(id = R.string.store_locator_list_item_store_closed),
+                            modifier = Modifier.padding(4.dp)
+                        )
+                    }
+
+                    StoreOpenTillMessageUi.StoreState.CLOSING_SOON -> {
                         TagLightenWarning(
                             text = stringResource(id = R.string.store_locator_list_item_store_closing_soon),
                             modifier = Modifier.padding(4.dp)

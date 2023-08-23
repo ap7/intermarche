@@ -296,24 +296,23 @@ fun ItmOpeningsData.computeOpenTillMessage(context: Context, now: Now): StoreOpe
             )
         )
         StoreState.CLOSING_SOON -> StoreOpenTillMessageUi(
-            StoreOpenTillMessageUi.StoreState.ClOSING_SOON,
+            StoreOpenTillMessageUi.StoreState.CLOSING_SOON,
             ""
         )
         StoreState.CLOSED_WILL_OPEN_SAME_DAY -> StoreOpenTillMessageUi(
-            StoreOpenTillMessageUi.StoreState.ClOSED,
+            StoreOpenTillMessageUi.StoreState.CLOSED_WILL_OPEN_SAME_DAY,
             context.getString(
                 R.string.store_locator_list_item_store_state_will_open,
                 TimeFormatter.format(timeSlotOpenDate(state.second, now.zonedDateTime()))
             )
         )
+
         StoreState.CLOSED_WILL_OPEN_NEXT_DAYS -> StoreOpenTillMessageUi(
-            StoreOpenTillMessageUi.StoreState.ClOSED,
+            StoreOpenTillMessageUi.StoreState.CLOSED_WILL_OPEN_NEXT_DAY,
             context.getString(
                 R.string.store_locator_list_item_store_state_will_open_next_date,
                 state.third,
-                TimeFormatter.format(
-                    timeSlotOpenDate(state.second, now.zonedDateTime())
-                )
+                TimeFormatter.format(timeSlotOpenDate(state.second, now.zonedDateTime()))
             )
         )
         StoreState.UNDEFINED -> null
@@ -327,8 +326,15 @@ data class StoreOpenTillMessageUi(
 ) {
     @Immutable
     enum class StoreState(val state: Int, @ColorRes val colorRes: Color) {
-        ClOSED(R.string.store_locator_list_item_store_closed, ItmColors.warningColor),
-        ClOSING_SOON(R.string.store_locator_list_item_store_closing_soon, ItmColors.warningColor),
+        CLOSED_WILL_OPEN_NEXT_DAY(
+            R.string.store_locator_list_item_store_closed,
+            ItmColors.warningColor
+        ),
+        CLOSED_WILL_OPEN_SAME_DAY(
+            R.string.store_locator_list_item_store_closed,
+            ItmColors.warningColor
+        ),
+        CLOSING_SOON(R.string.store_locator_list_item_store_closing_soon, ItmColors.warningColor),
         OPEN(R.string.store_locator_list_item_store_opened, ItmColors.positiveColor)
     }
 }

@@ -2595,21 +2595,7 @@ en cours</string>
     <string name="score_form_step_title">Etape %1$s/%2$s</string>
     <string name="score_form_birth_date">Année de naissance</string>
     <string name="score_custom_button">Personnalisez votre score</string>
-    <string name="score_filter">Filtrer</string>
-    <string name="score_filter_title">Filtres</string>
-    <string name="score_filter_delete">Réinitialiser</string>
-    <string name="score_filter_orientation_title">Affichage</string>
-    <string name="score_filter_themes_title">Par thèmes</string>
-    <string name="score_filter_questions_title">Par questions</string>
-    <string name="score_filter_questions_all">Toutes les questions</string>
-    <string name="score_filter_questions_answered">Déjà répondues</string>
-    <string name="score_filter_questions_unanswered">Sans réponses</string>
-    <string name="score_filter_themes_all">Tous les thèmes</string>
-    <plurals name="score_filter_button_questions_filtered">
-        <item quantity="zero">%d question disponible</item>
-        <item quantity="one">%d question disponible</item>
-        <item quantity="other">Voir les %d questions</item>
-    </plurals>
+
 
     <string name="to_avoid_title">A éviter</string>
     <string name="to_avoid_warning">Attention</string>

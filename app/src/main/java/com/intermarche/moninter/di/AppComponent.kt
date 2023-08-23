@@ -6,7 +6,6 @@ import com.intermarche.moninter.statup.ConsentManagerInitializer
 import com.intermarche.moninter.statup.PixieTagManagerInitializer
 import com.intermarche.moninter.statup.ProductCategoryRefreshStrategyInitializer
 import com.intermarche.moninter.statup.ShoppingCartSyncerStartUpWorkerInitializer
-import com.intermarche.moninter.statup.SmartConsoRefreshStrategyInitializer
 import com.intermarche.moninter.statup.TagManagerInitializer
 import com.intermarche.moninter.statup.UniqueIdGeneratorInitializer
 import com.intermarche.moninter.system.LinkDispatcherActivity
@@ -19,13 +18,8 @@ import com.intermarche.moninter.ui.NavigableShoppingCartToolbarActivity
 import com.intermarche.moninter.ui.SignOutActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
 import com.intermarche.moninter.ui.account.advantages.LoyaltyAdvantagesActivity
-import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
-import com.intermarche.moninter.ui.account.consomieux.BilanConsoReportsActivity
-import com.intermarche.moninter.ui.account.consomieux.BilanConsoReportsFragment
 import com.intermarche.moninter.ui.account.consomieux.BilanConsoSavingsActivity
 import com.intermarche.moninter.ui.account.consomieux.BilanConsoSpendableActivity
-import com.intermarche.moninter.ui.account.consomieux.bilanconso.AlternativesProductActivity
-import com.intermarche.moninter.ui.account.consomieux.bilanconso.BilanConsoProductByScoreActivity
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.games.GamesHubActivity
@@ -55,15 +49,6 @@ import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsA
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsMainFragment
 import com.intermarche.moninter.ui.account.management.offline.OfflineScreenActivity
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
-import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity
-import com.intermarche.moninter.ui.account.management.smartconso.form.ConsoMieuxPrefsActivity
-import com.intermarche.moninter.ui.account.management.smartconso.form.recap.ConsoMieuxRecapActivity
-import com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingActivity
-import com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingFragment
-import com.intermarche.moninter.ui.account.management.smartconso.optin.SmartConsoOptinActivity
-import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoMilestoneActivity
-import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity
-import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneDialogFragment
 import com.intermarche.moninter.ui.account.management.socialAccount.SocialAccountCompletionActivity
 import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
@@ -120,7 +105,6 @@ import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactDiscussions
 import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactFormFragment
 import com.intermarche.moninter.ui.order.mkp.rating.SellerRatingFormActivity
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorActivity
-import com.intermarche.moninter.ui.product.GaugeExplanationDialogFragment
 import com.intermarche.moninter.ui.product.ScoreInnitExplanationDialogFragment
 import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationActivity
 import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationSourcesActivity
@@ -217,8 +201,6 @@ interface AppComponent {
     fun inject(activity: ItmConnectActivity)
     fun inject(activity: ShoppingCartActivity)
     fun inject(activity: ScanHistoryActivity)
-    fun inject(activity: AlternativesProductActivity)
-    fun inject(activity: BilanConsoProductByScoreActivity)
     fun inject(activity: HomeActivity)
     fun inject(activity: ProductUniversesActivity)
     fun inject(activity: ProductShelvesActivity)
@@ -229,7 +211,6 @@ interface AppComponent {
     fun inject(activity: FavouriteActivity)
     fun inject(fragment: ChooseBetweenShoppingListsDialogFragment)
     fun inject(fragment: ShoppingListEditTextDialogFragment)
-    fun inject(fragment: SmartConsoMilestoneActivity)
     fun inject(activity: AuthenticationActivity)
     fun inject(activity: OfflineScreenActivity)
     fun inject(activity: CheckoutSignUpSuccessActivity)
@@ -244,11 +225,6 @@ interface AppComponent {
     fun inject(activity: AccountEditShippingAddressActivity)
     fun inject(activity: EditShippingAddressActivity)
     fun inject(activity: AccountEditBillingAddressActivity)
-    fun inject(activity: SmartConsoPrefencesRecapActivity)
-    fun inject(activity: SmartConsoPreferencesQuestionnaireActivity)
-    fun inject(activity: ConsoMieuxRecapActivity)
-    fun inject(activity: ConsoMieuxPrefsActivity)
-    fun inject(activity: SmartConsoQuestionsFilterActivity)
     fun inject(activity: NotificationsActivity)
     fun inject(activity: ShopActivity)
     fun inject(activity: ShopCategoryFragment)
@@ -315,14 +291,10 @@ interface AppComponent {
     fun inject(additivesSourcesActivity: ProductAdditivesExplanationSourcesActivity)
     fun inject(queueActivity: QueueActivity)
     fun inject(scoreInnitExplanationDialogFragment: ScoreInnitExplanationDialogFragment)
-    fun inject(gaugeExplanationDialogFragment: GaugeExplanationDialogFragment)
 
     fun inject(tagDebugActivity: TagDebugActivity)
     fun inject(tagDebugDetailActivity: TagDebugDetailActivity)
 
-    fun inject(smartConsoOptinActivity: SmartConsoOptinActivity)
-    fun inject(smartConsoOnBoardingActivity: SmartConsoOnBoardingActivity)
-    fun inject(smartConsoOnBoardingFragment: SmartConsoOnBoardingFragment)
     fun inject(booleanRadioGroup: BooleanRadioGroup)
     fun inject(preferencesNutritionInnitListingActivity: PreferencesNutritionInnitListingActivity)
     fun inject(tosFragment: TosFragment)
@@ -333,12 +305,9 @@ interface AppComponent {
     fun inject(scanEmptyFragment: ScanEmptyFragment)
     fun inject(activity: StickersActivity)
     fun inject(activity: ShareStickersActivity)
-    fun inject(activity: AccountConsoMieuxActivity)
     fun inject(activity: LoyaltyAdvantagesActivity)
     fun inject(activity: BilanConsoSavingsActivity)
     fun inject(activity: BilanConsoSpendableActivity)
-    fun inject(activity: BilanConsoReportsActivity)
-    fun inject(activity: BilanConsoReportsFragment)
     fun inject(activity: GroceryMemoActivity)
     fun inject(activity: MemoInputActivity)
     fun inject(activity: MemoSearchActivity)
@@ -368,7 +337,6 @@ interface AppComponent {
         shoppingCartSyncerStartUpWorkerInitializer: ShoppingCartSyncerStartUpWorkerInitializer,
     )
 
-    fun inject(smartConsoRefreshStrategyInitializer: SmartConsoRefreshStrategyInitializer)
     fun inject(fragment: MkpSellerListProductFragment)
     fun inject(pixieTagManagerInitializer: PixieTagManagerInitializer)
     fun inject(tagManagerInitializer: TagManagerInitializer)

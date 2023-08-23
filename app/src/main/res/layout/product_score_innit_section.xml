@@ -438,51 +438,6 @@
                         android:layout_marginEnd="@dimen/value_8dp"
                         android:orientation="vertical" />
 
-                    <androidx.constraintlayout.widget.ConstraintLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/value_32dp"
-                        android:paddingBottom="@dimen/value_24dp">
-
-                        <TextView
-                            android:id="@+id/text_innit_incentive"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            style="@style/subtitleB"
-                            android:onClick="@{model::goToSmartConsoPreferencesClicked}"
-                            android:text="@string/personalize_smartconso_incentive"
-                            android:textColor="@color/default_text_color"
-                            app:layout_constraintLeft_toLeftOf="parent"
-                            app:layout_constraintRight_toRightOf="parent"
-                            app:layout_constraintTop_toTopOf="parent" />
-
-                        <TextView
-                            android:id="@+id/text_innit_incentive_copyright"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="@dimen/value_2dp"
-                            android:onClick="@{model::goToSmartConsoPreferencesClicked}"
-                            android:text="@string/personalize_smartconso_incentive_copyright"
-                            style="@style/contentSR"
-                            android:textColor="@color/default_text_color"
-                            app:layout_constraintBottom_toBottomOf="@id/text_innit_incentive"
-                            app:layout_constraintLeft_toRightOf="@id/text_innit_incentive" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/cta_redirection"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginHorizontal="@dimen/value_32dp"
-                            android:layout_marginTop="@dimen/value_24dp"
-                            android:onClick="@{model::goToSmartConsoPreferencesClicked}"
-                            android:paddingHorizontal="@dimen/value_32dp"
-                            android:text="@{model.scoreInnitType == ScoreInnitType.CUSTOM ? @string/conso_mieux_reports_questionnaire_fill_cta_perso : @string/conso_mieux_reports_questionnaire_fill_cta_standard}"
-                            app:layout_constraintLeft_toLeftOf="parent"
-                            app:layout_constraintRight_toRightOf="parent"
-                            app:layout_constraintTop_toBottomOf="@id/text_innit_incentive"
-                            tools:text="@string/conso_mieux_reports_questionnaire_fill_cta_perso" />
-
-                    </androidx.constraintlayout.widget.ConstraintLayout>
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

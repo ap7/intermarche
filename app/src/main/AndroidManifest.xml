@@ -570,16 +570,6 @@
             android:screenOrientation="sensorPortrait"
             android:theme="@style/AppTheme.NavigableActivity" />
         <activity
-            android:name=".ui.account.consomieux.bilanconso.BilanConsoProductByScoreActivity"
-            android:parentActivityName=".ui.account.consomieux.BilanConsoReportsActivity"
-            android:screenOrientation="sensorPortrait"
-            android:theme="@style/AppTheme.SmartConso" />
-        <activity
-            android:name=".ui.account.consomieux.bilanconso.AlternativesProductActivity"
-            android:label="@string/alternatives_product_subtitle"
-            android:screenOrientation="sensorPortrait"
-            android:theme="@style/AppTheme.SmartConso" />
-        <activity
             android:name=".ui.SignOutActivity"
             android:screenOrientation="sensorPortrait" />
         <activity
@@ -601,22 +591,15 @@
         <activity
             android:name=".ui.tagdebug.TagDebugDetailActivity"
             android:screenOrientation="sensorPortrait" />
-        <activity
-            android:name=".ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity"
-            android:label="@string/score_title"
-            android:parentActivityName=".ui.account.management.AccountActivity"
-            android:screenOrientation="sensorPortrait"
-            android:theme="@style/AppTheme.SmartConso" />
+
         <activity
             android:name=".ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity"
             android:label="@string/score_custom_button"
-            android:parentActivityName=".ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity"
             android:screenOrientation="sensorPortrait"
             android:theme="@style/AppTheme.SmartConso" />
         <activity
             android:name=".ui.account.management.smartconso.form.ConsoMieuxPrefsActivity"
             android:label="@string/score_custom_button"
-            android:parentActivityName=".ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity"
             android:screenOrientation="sensorPortrait"
             android:theme="@style/AppTheme.SmartConso" />
 
@@ -628,30 +611,6 @@
             android:screenOrientation="sensorPortrait"
             android:theme="@style/AppTheme.SmartConso" />
 
-        <activity
-            android:name=".ui.account.management.smartconso.filters.SmartConsoQuestionsFilterActivity"
-            android:label="@string/score_filter_title"
-            android:parentActivityName=".ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity"
-            android:screenOrientation="sensorPortrait"
-            android:theme="@style/AppTheme.SmartConso" />
-        <activity
-            android:name=".ui.account.management.smartconso.questionnaire.SmartConsoMilestoneActivity"
-            android:label="@string/score_title"
-            android:parentActivityName=".ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireActivity"
-            android:screenOrientation="sensorPortrait"
-            android:theme="@style/AppTheme.SmartConso" />
-        <activity
-            android:name=".ui.account.management.smartconso.optin.SmartConsoOptinActivity"
-            android:label="@string/score_title"
-            android:parentActivityName=".ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity"
-            android:screenOrientation="sensorPortrait"
-            android:theme="@style/AppTheme.SmartConso" />
-        <activity
-            android:name=".ui.account.management.smartconso.onboarding.SmartConsoOnBoardingActivity"
-            android:label="@string/score_custom_button"
-            android:parentActivityName=".ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity"
-            android:screenOrientation="sensorPortrait"
-            android:theme="@style/AppTheme.SmartConso" />
         <activity
             android:name=".ui.product.details.PreferencesNutritionInnitListingActivity"
             android:parentActivityName=".ui.product.details.ProductDetailsActivity"

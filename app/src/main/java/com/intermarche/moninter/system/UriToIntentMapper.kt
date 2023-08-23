@@ -22,7 +22,6 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.CallbackActivity
 import com.intermarche.moninter.ui.account.activation.EmailActivationActivity
-import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxActivity
 import com.intermarche.moninter.ui.account.consomieux.BilanConsoSavingsActivity
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQActivity
 import com.intermarche.moninter.ui.account.games.GameHubEntry
@@ -35,7 +34,6 @@ import com.intermarche.moninter.ui.account.management.discount.AccountAdvantages
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsActivityLegacy
 import com.intermarche.moninter.ui.account.management.discount.DiscountLegacyFragmentDisplay
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsActivity
-import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
 import com.intermarche.moninter.ui.account.resetPassword.NewPasswordActivity
 import com.intermarche.moninter.ui.account.resetPassword.PasswordResetRequestActivity
@@ -216,7 +214,6 @@ class UriToIntentMapper(
                             GamesHubActivity.createIntent(activity, GameHubEntry.INSTANT),
                         )
 
-                    it.startsWith(BILAN_CONSO_RECAP_PATH) -> manageBilanConso()
                     it.matches(ACCOUNT_STICKERS_PATH.toRegex()) -> Result.success(
                         StickersActivity.createIntent(activity),
                     )
@@ -294,29 +291,12 @@ class UriToIntentMapper(
                     it.matches(OPTIN_USER_PATH.toRegex()) -> manageUserOptin(uri)
                     it.matches(NOTIFICATION_CENTER_PATH.toRegex()) -> manageNotificationCenter()
                     it.startsWith(HELP_CENTER_PATH) -> manageHelpCenter(uri)
-                    it.startsWith(SMART_CONSO_RECAP_PATH) -> manageSmartConso()
                     it.startsWith(EMAIL_REST_PASSWORD) -> manageEmailRestPassword(uri)
                     it.startsWith(NEW_PASSWORD) -> manageNewPassword(uri)
 
                     else -> Result.failure(UnknownDeepLinkPath(uri))
                 }
             } ?: Result.failure(NullDeepLinkPath())
-        }
-    }
-
-    private suspend fun manageSmartConso(): Result<Intent> {
-        return withContext(backgroundDispatcher) {
-            runSuspendCatching {
-                if (userSession.isSignedIn()) {
-                    SmartConsoPrefencesRecapActivity.createIntent(activity)
-                } else {
-                    throw UserNoAuthenticated(
-                        SmartConsoPrefencesRecapActivity.createIntent(
-                            activity,
-                        ),
-                    )
-                }
-            }
         }
     }
 
@@ -339,18 +319,6 @@ class UriToIntentMapper(
                     activity,
                     uri.getQueryParameter("email"),
                 )
-            }
-        }
-    }
-
-    private suspend fun manageBilanConso(): Result<Intent> {
-        return withContext(backgroundDispatcher) {
-            runSuspendCatching {
-                if (userSession.isSignedIn()) {
-                    AccountConsoMieuxActivity.createIntent(activity)
-                } else {
-                    throw UserNoAuthenticated(AccountConsoMieuxActivity.createIntent(activity))
-                }
             }
         }
     }
@@ -639,12 +607,6 @@ class UriToIntentMapper(
 
                             "mes-courses" -> {
                                 OrdersHistoryActivity.createIntent(
-                                    activity,
-                                )
-                            }
-
-                            "conso-mieux" -> {
-                                AccountConsoMieuxActivity.createIntent(
                                     activity,
                                 )
                             }

@@ -350,7 +350,6 @@ open class ProductDetailsViewModel(
     val scoreInnitExplanationClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val ecoScoreExplanationClickedObservable: MutableLiveData<Boolean> = MutableLiveData()
     val goMobileLandingInnit: MutableLiveData<Int> = MutableLiveData()
-    val goToSmartConsoPreferencesObservable: MutableLiveData<Int> = MutableLiveData()
     val scrollToAlternativesObservable: MutableLiveData<Boolean> = MutableLiveData()
     val goToAdditivesExplanationObservable: MutableLiveData<ProductScoreInnit> = MutableLiveData()
     val scoreInnitNutritionExplanationClickedObservable: MutableLiveData<Boolean> =
@@ -523,11 +522,6 @@ open class ProductDetailsViewModel(
                         explanationEcoscoreClicked = {
                             ecoScoreExplanationClickedObservable.value = true
                         },
-                        goToSmartConsoPreferences = {
-                            goToSmartConsoPreferencesObservable.value =
-                                R.string.interaction_score_innit_perso_score_product_detail
-                            needRefresh = true
-                        },
                         onAdditiveClicked = { additiveClickedObservable.value = true },
                         scoreLevelsRepository = scoreLevelsRepository,
                         userSession = userSession,
@@ -538,7 +532,6 @@ open class ProductDetailsViewModel(
                             goToAdditivesExplanationObservable.value =
                                 baseScoreInnit.getScoreInnit()
                         },
-                        tagManager = tagManager,
                     )
                 },
             ),

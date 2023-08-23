@@ -10,7 +10,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.databinding.AccountMobileLandingActivityBinding
 import com.intermarche.moninter.system.CGU_PATH
 import com.intermarche.moninter.system.DATA_PATH
-import com.intermarche.moninter.system.SMART_CONSO_RECAP_PATH
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.home.v2.HomeActivity
@@ -53,7 +52,6 @@ class MobileLandingActivity : BaseActivity(R.layout.account_mobile_landing_activ
         viewModel.redirectLivedata.observe(
             this,
         ) {
-            trackCtaIfEligible(it)
             redirectTo(it)
         }
         viewModel.landingFullyLoaded.observe(
@@ -64,15 +62,6 @@ class MobileLandingActivity : BaseActivity(R.layout.account_mobile_landing_activ
             } else {
                 onBackPressed()
             }
-        }
-    }
-
-    private fun trackCtaIfEligible(it: String?) {
-        if (it?.contains(SMART_CONSO_RECAP_PATH) == true) {
-            tagManager.tagEvent(
-                appellant = getString(R.string.interaction_score_innit_perso_score),
-                eventLabel = getString(R.string.interaction_score_innit_perso_score_mobile),
-            )
         }
     }
 

@@ -20,7 +20,6 @@ import com.intermarche.moninter.analytics.trackers.pixie.PixieTagManager
 import com.intermarche.moninter.app.AndroidNetworkInfoSource
 import com.intermarche.moninter.app.MonInterApplication
 import com.intermarche.moninter.app.data.ProductCategoryRefreshStrategy
-import com.intermarche.moninter.app.data.SmartConsoRefreshStrategy
 import com.intermarche.moninter.data.IntermarcheUserProfile
 import com.intermarche.moninter.data.local.AndroidEncryptedSharedPreferences
 import com.intermarche.moninter.data.local.AndroidSharedPreferencesStorage
@@ -71,9 +70,6 @@ import com.intermarche.moninter.domain.account.wallet.AccountWalletUseCase
 import com.intermarche.moninter.domain.advantages.CustomOffersUseCase
 import com.intermarche.moninter.domain.advertisement.LuckyCartUseCase
 import com.intermarche.moninter.domain.advertisement.TensionCartUseCase
-import com.intermarche.moninter.domain.bilanconso.AlternativesProductUseCase
-import com.intermarche.moninter.domain.bilanconso.ProductsByScoreUseCase
-import com.intermarche.moninter.domain.bilanconso.ReportsUseCase
 import com.intermarche.moninter.domain.bilanconso.SavingsUseCase
 import com.intermarche.moninter.domain.cart.CartsStateUseCase
 import com.intermarche.moninter.domain.cart.FreeShippingConditionUseCase
@@ -134,9 +130,6 @@ import com.intermarche.moninter.domain.sav.SavService
 import com.intermarche.moninter.domain.search.SuggestionsConfigRepository
 import com.intermarche.moninter.domain.search.UserLastSearchQueriesRepository
 import com.intermarche.moninter.domain.shopAnimations.ShopAnimationsRepository
-import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesQuestionnaireRepository
-import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesRepository
-import com.intermarche.moninter.domain.smartconso.SmartConsoPreferencesUseCase
 import com.intermarche.moninter.domain.stickers.StickersUseCase
 import com.intermarche.moninter.domain.store.SaveUserDriveStoreInteractor
 import com.intermarche.moninter.domain.store.SaveUserLoyaltyStoreInteractor
@@ -180,13 +173,8 @@ import com.intermarche.moninter.tools.log.ExceptionReporter
 import com.intermarche.moninter.ui.BarCodeViewModeSearchFactory
 import com.intermarche.moninter.ui.ShoppingCartToolbarViewModelFactory
 import com.intermarche.moninter.ui.account.activation.EmailActivationViewModelFactory
-import com.intermarche.moninter.ui.account.consomieux.AccountConsoMieuxViewModelFactory
-import com.intermarche.moninter.ui.account.consomieux.BilanConsoReportsFragmentViewModelFactory
-import com.intermarche.moninter.ui.account.consomieux.BilanConsoReportsViewModelFactory
 import com.intermarche.moninter.ui.account.consomieux.BilanConsoSavingsViewModelFactory
 import com.intermarche.moninter.ui.account.consomieux.BilanConsoSpendableViewModelFactory
-import com.intermarche.moninter.ui.account.consomieux.bilanconso.AlternativesProductViewModelFactory
-import com.intermarche.moninter.ui.account.consomieux.bilanconso.BilanConsoProductByScoreViewModelFactory
 import com.intermarche.moninter.ui.account.faq.detail.AccountFAQDetailViewModelFactory
 import com.intermarche.moninter.ui.account.faq.subjects.AccountFAQViewModelFactory
 import com.intermarche.moninter.ui.account.games.GamesHubViewModelFactory
@@ -206,12 +194,6 @@ import com.intermarche.moninter.ui.account.management.discount.AccountAdvantages
 import com.intermarche.moninter.ui.account.management.discount.AccountDiscountsViewModelFactory
 import com.intermarche.moninter.ui.account.management.offline.OfflineScreenViewModelFactory
 import com.intermarche.moninter.ui.account.management.preferences.NotificationsViewModelFactory
-import com.intermarche.moninter.ui.account.management.smartconso.filters.SmartConsoQuestionsFilterViewModelFactory
-import com.intermarche.moninter.ui.account.management.smartconso.form.ConsoMieuxPrefsViewModelFactory
-import com.intermarche.moninter.ui.account.management.smartconso.form.recap.ConsoMieuxRecapViewModelFactory
-import com.intermarche.moninter.ui.account.management.smartconso.onboarding.SmartConsoOnBoardingViewModelFactory
-import com.intermarche.moninter.ui.account.management.smartconso.questionnaire.SmartConsoPreferencesQuestionnaireViewModelFactory
-import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoOptinViewModelFactory
 import com.intermarche.moninter.ui.account.management.smsoptin.RequestCellPhoneViewModelFactory
 import com.intermarche.moninter.ui.account.management.socialAccount.SocialAccountCompletionViewModelFactory
 import com.intermarche.moninter.ui.account.ordersList.v2.itm.OrdersHistoryViewModelFactory
@@ -259,7 +241,6 @@ import com.intermarche.moninter.ui.order.local.LocalStorageDelegateImpl
 import com.intermarche.moninter.ui.order.mkp.MKPOrderDetailViewModelFactoryBuilder
 import com.intermarche.moninter.ui.order.mkp.contact.MkpSellerContactFormViewModelFactory
 import com.intermarche.moninter.ui.pdmGenerator.PDMGeneratorViewModelFactory
-import com.intermarche.moninter.ui.product.GaugeExplanationViewModelFactory
 import com.intermarche.moninter.ui.product.InnitExplanationViewModelFactory
 import com.intermarche.moninter.ui.product.additives.ProductAdditivesExplanationViewModelFactory
 import com.intermarche.moninter.ui.product.details.PreferencesNutritionInnitListingViewModelFactory
@@ -672,18 +653,6 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    @Singleton
-    fun provideSmartConsoRefreshStrategy(
-        smartConsoPreferencesRepository: SmartConsoPreferencesRepository,
-        smartConsoPreferencesQuestionnaireRepository: SmartConsoPreferencesQuestionnaireRepository,
-        userProfile: UserProfile,
-    ) = SmartConsoRefreshStrategy(
-        smartConsoPreferencesRepository,
-        smartConsoPreferencesQuestionnaireRepository,
-        userProfile,
-    )
-
-    @Provides
     fun provideProductShelvesViewModelFactory(
         productCategoryRepository: ProductCategoryRepository,
     ): ProductShelvesViewModelFactory {
@@ -1026,61 +995,6 @@ class AppModule(private val application: Application) {
     }
 
     @Provides
-    fun provideScoreFormViewModelFactory(
-        smartConsoPreferencesRepository: SmartConsoPreferencesRepository,
-        questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
-        userProfile: UserProfile,
-        smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase,
-    ): SmartConsoPreferencesQuestionnaireViewModelFactory {
-        return SmartConsoPreferencesQuestionnaireViewModelFactory(
-            smartConsoPreferencesRepository,
-            userProfile,
-            questionnairePreferencesRepository,
-            smartConsoPreferencesUseCase,
-        )
-    }
-
-    @Provides
-    fun provideConsoMieuxFormPrefsViewModelFactory(
-        smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase,
-        tagManager: TagManager,
-        now: Now,
-    ): ConsoMieuxPrefsViewModelFactory {
-        return ConsoMieuxPrefsViewModelFactory(
-            smartConsoPreferencesUseCase,
-            tagManager,
-            now,
-        )
-    }
-
-    @Provides
-    fun provideConsoMieuxRecapPrefsViewModelFactory(
-        smartConsoPreferencesUseCase: SmartConsoPreferencesUseCase,
-        updateAccountInformationsUseCase: UpdateAccountInformationsUseCase,
-    ): ConsoMieuxRecapViewModelFactory {
-        return ConsoMieuxRecapViewModelFactory(
-            smartConsoPreferencesUseCase,
-            updateAccountInformationsUseCase,
-        )
-    }
-
-    @Provides
-    fun provideSmartConsoOnBoardingViewModelFactory(
-        onlinePreferences: OnlinePreferences,
-        smartConsoPreferencesQuestionnaireRepository: SmartConsoPreferencesQuestionnaireRepository,
-    ): SmartConsoOnBoardingViewModelFactory {
-        return SmartConsoOnBoardingViewModelFactory(
-            onlinePreferences,
-            smartConsoPreferencesQuestionnaireRepository,
-        )
-    }
-
-    @Provides
-    fun provideSmartConsoFilterViewModelFactory(): SmartConsoQuestionsFilterViewModelFactory {
-        return SmartConsoQuestionsFilterViewModelFactory()
-    }
-
-    @Provides
     fun provideFavouriteListCreationDialogViewModelFactory(
         favouriteListsRepository: FavouriteListsRepository,
     ): FavouriteListCreationDialogViewModelFactory {
@@ -1249,42 +1163,6 @@ class AppModule(private val application: Application) {
         return QuickShoppingViewModelFactory(
             useCase,
             shoppingCart,
-            resources,
-            userSession,
-            tagContext,
-            quantityUpdateUseCase,
-        )
-    }
-
-    @Provides
-    fun provideProductAlternativesViewModelFactory(
-        useCase: AlternativesProductUseCase,
-        shoppingCart: ShoppingCart,
-        resources: AndroidResources,
-        userSession: UserSession,
-        tagContext: TagContext,
-        quantityUpdateUseCase: QuantityUpdateUseCase,
-    ): AlternativesProductViewModelFactory {
-        return AlternativesProductViewModelFactory(
-            useCase,
-            shoppingCart,
-            resources,
-            userSession,
-            quantityUpdateUseCase,
-            tagContext,
-        )
-    }
-
-    @Provides
-    fun provideProductsByScoreViewModelFactory(
-        useCase: ProductsByScoreUseCase,
-        resources: AndroidResources,
-        userSession: UserSession,
-        tagContext: TagContext,
-        quantityUpdateUseCase: QuantityUpdateUseCase,
-    ): BilanConsoProductByScoreViewModelFactory {
-        return BilanConsoProductByScoreViewModelFactory(
-            useCase,
             resources,
             userSession,
             tagContext,
@@ -1832,10 +1710,6 @@ class AppModule(private val application: Application) {
         InnitExplanationViewModelFactory(scoreLevelsRepository)
 
     @Provides
-    fun provideGaugeExplanationViewModelFactory(): GaugeExplanationViewModelFactory =
-        GaugeExplanationViewModelFactory()
-
-    @Provides
     fun provideAppVersionStatusManager(versionStatusRepo: VersionStatusRepo): AppVersionStatusManager {
         return AppVersionStatusManager(versionStatusRepo)
     }
@@ -1851,32 +1725,6 @@ class AppModule(private val application: Application) {
     fun provideTagDetailViewModelFactory(): TagDebugDetailViewModelFactory {
         return TagDebugDetailViewModelFactory()
     }
-
-    @Suppress("LongParameterList")
-    @Provides
-    fun provideSmartConsoRecapViewModelFactory(
-        accountService: AccountService,
-        userProfile: UserProfile,
-        onlinePreferences: OnlinePreferences,
-        smartConsoPreferencesRepository: SmartConsoPreferencesRepository,
-        questionnairePreferencesRepository: SmartConsoPreferencesQuestionnaireRepository,
-        androidResources: AndroidResources,
-        syncAccountInteractor: SyncAccountInteractor,
-        tagContext: TagContext,
-        tagManager: TagManager,
-        updateAccountInformationsUseCase: UpdateAccountInformationsUseCase,
-    ): SmartConsoOptinViewModelFactory = SmartConsoOptinViewModelFactory(
-        accountService,
-        userProfile,
-        onlinePreferences,
-        smartConsoPreferencesRepository,
-        questionnairePreferencesRepository,
-        androidResources,
-        syncAccountInteractor,
-        tagContext,
-        tagManager,
-        updateAccountInformationsUseCase,
-    )
 
     @Provides
     fun providePreferencesNutritionInnitListingViewModelFactory(
@@ -1912,31 +1760,6 @@ class AppModule(private val application: Application) {
         userProfile: UserProfile,
     ): BilanConsoSpendableViewModelFactory {
         return BilanConsoSpendableViewModelFactory(savingsUseCase, storesManager, userProfile)
-    }
-
-    @Provides
-    @Singleton
-    fun provideBilanConsoProductsFactory(
-        reportsUseCase: ReportsUseCase,
-        storesManager: UserStoresManager,
-    ): BilanConsoReportsViewModelFactory {
-        return BilanConsoReportsViewModelFactory(reportsUseCase, storesManager)
-    }
-
-    @Provides
-    fun provideBilanConsoReportFragmentFactory(
-        reportsUseCase: ReportsUseCase,
-        storesManager: UserStoresManager,
-    ): BilanConsoReportsFragmentViewModelFactory {
-        return BilanConsoReportsFragmentViewModelFactory(reportsUseCase, storesManager)
-    }
-
-    @Provides
-    fun provideAccountConsoMieuxViewModelFactory(
-        reportsUseCase: ReportsUseCase,
-        consoMieuxUseCase: SmartConsoPreferencesUseCase,
-    ): AccountConsoMieuxViewModelFactory {
-        return AccountConsoMieuxViewModelFactory(reportsUseCase, consoMieuxUseCase)
     }
 
     @Provides

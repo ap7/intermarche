@@ -2176,21 +2176,6 @@
     <string name="score_form_step_title">Etapa %1$s/%2$s</string>
     <string name="score_form_birth_date">Ano de nascimento</string>
     <string name="score_custom_button">Personalize a sua pontuação</string>
-    <string name="score_filter">Filtrar</string>
-    <string name="score_filter_title">Filtros</string>
-    <string name="score_filter_delete">Repor</string>
-    <string name="score_filter_orientation_title">Apresentação</string>
-    <string name="score_filter_themes_title">Por temas</string>
-    <string name="score_filter_questions_title">Por perguntas</string>
-    <string name="score_filter_questions_all">Todas as perguntas</string>
-    <string name="score_filter_questions_answered">Já respondidas</string>
-    <string name="score_filter_questions_unanswered">Sem resposta</string>
-    <string name="score_filter_themes_all">Todos os temas</string>
-    <plurals name="score_filter_button_questions_filtered">
-        <item quantity="zero">%d perguntas disponíveis</item>
-        <item quantity="one">%d pergunta disponível</item>
-        <item quantity="other">Ver as %d perguntas</item>
-    </plurals>
 
     <string name="to_avoid_title">A evitar</string>
     <string name="to_avoid_warning">Atenção</string>

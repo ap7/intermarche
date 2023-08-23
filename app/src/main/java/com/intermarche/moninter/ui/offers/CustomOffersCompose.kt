@@ -53,8 +53,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.ui.ImageLoadingPlaceholders
 import com.intermarche.moninter.ui.LoadImage
 import com.intermarche.moninter.ui.State
-import com.intermarche.moninter.ui.account.management.smartconso.questions.ALPHA_DISABLED
-import com.intermarche.moninter.ui.account.management.smartconso.questions.ALPHA_ENABLED
 import com.intermarche.moninter.ui.designsystem.ItmTab
 import com.intermarche.moninter.ui.designsystem.atoms.ItmLoaderLarge
 import com.intermarche.moninter.ui.designsystem.foundations.ItmColors
@@ -76,6 +74,8 @@ import com.intermarche.moninter.ui.utils.ItmSnackbarHost
 import kotlinx.coroutines.launch
 
 const val DashStrokeOffset = 10f
+
+private const val ALPHA_DISABLED = 0.5f
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -425,7 +425,7 @@ fun CustomOfferCell(
                     modifier = Modifier
                         .width(48.dp)
                         .height(80.dp)
-                        .alpha(if (offer.isAvailable()) ALPHA_ENABLED else ALPHA_DISABLED),
+                        .alpha(if (offer.isAvailable()) 1f else ALPHA_DISABLED),
                 ) {
                     Spacer(modifier = Modifier.height(8.dp))
                     LoadImage(

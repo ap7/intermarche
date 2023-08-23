@@ -33,7 +33,6 @@ import com.intermarche.moninter.ui.account.management.AccountActivity
 import com.intermarche.moninter.ui.account.management.AccountHelpActivity
 import com.intermarche.moninter.ui.account.management.OrdersRedirectionType
 import com.intermarche.moninter.ui.account.management.discount.AccountAdvantagesActivity
-import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.account.ordersList.v2.OrdersHistoryActivity
 import com.intermarche.moninter.ui.cart.view.ShoppingCartActivity
 import com.intermarche.moninter.ui.favourite.FavouriteActivity
@@ -129,8 +128,6 @@ class UriToIntentMapperTest {
     private val helpPathLink = "${BuildConfig.APP_SCHEME}://intermarche.com/aide"
     private val faqPathLink = "${BuildConfig.APP_SCHEME}://intermarche.com/aide/faq"
     private val faqInnitPathLink = "${BuildConfig.APP_SCHEME}://intermarche.com/aide/faq/innit"
-    private val smartConsoRecapPathLink =
-        "${BuildConfig.APP_SCHEME}://intermarche.com/preferencesSes"
 
     @Mock
     lateinit var consentManager: ConsentManager
@@ -171,20 +168,6 @@ class UriToIntentMapperTest {
             testDispatcher,
             mock(),
         )
-    }
-
-    @Test
-    fun should_dispatch_to_smart_conso_recap() {
-        runTest {
-            // given
-            given(mockPreferences.getBoolean("smartconso_qestionnaire", false)).willAnswer { true }
-            given(userSession.isSignedIn()).willAnswer { true }
-            // assert
-            Truth.assertThat(
-                intentMapper.dispatchData(Uri.parse(smartConsoRecapPathLink))
-                    .getOrNull()!!.component!!.className,
-            ).isEqualTo(SmartConsoPrefencesRecapActivity::class.java.canonicalName)
-        }
     }
 
     @Test

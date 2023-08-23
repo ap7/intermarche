@@ -35,7 +35,6 @@ import com.intermarche.moninter.R
 import com.intermarche.moninter.analytics.AddToCartFrom.SHOPPING_LIST
 import com.intermarche.moninter.databinding.ProductDetailsFragmentBinding
 import com.intermarche.moninter.domain.landing.MobileLandingUseCase
-import com.intermarche.moninter.system.SMART_CONSO_RECAP_PATH
 import com.intermarche.moninter.ui.BaseActivity
 import com.intermarche.moninter.ui.BaseFragment
 import com.intermarche.moninter.ui.account.loyalty.LoyaltyTosActivity
@@ -544,17 +543,6 @@ open class ProductDetailsFragment : BaseFragment() {
                     Uri.parse(
                         "${BuildConfig.APP_SCHEME}://" +
                             "${BuildConfig.APP_HOST}/landing/smartconso",
-                    ),
-                )
-            },
-        )
-        viewModel.goToSmartConsoPreferencesObservable.observe(
-            viewLifecycleOwner,
-            Observer { eventLabel ->
-                (activity as? BaseActivity)?.redirect(
-                    Uri.parse(
-                        "${BuildConfig.APP_SCHEME}://" +
-                            "${BuildConfig.APP_HOST}$SMART_CONSO_RECAP_PATH",
                     ),
                 )
             },

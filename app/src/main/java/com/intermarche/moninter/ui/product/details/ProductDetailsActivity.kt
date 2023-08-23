@@ -19,7 +19,6 @@ import com.intermarche.moninter.domain.product.details.ProductDetails
 import com.intermarche.moninter.domain.product.details.ScoreInnitType.STANDARD
 import com.intermarche.moninter.tools.databinding.bind
 import com.intermarche.moninter.ui.BaseShoppingCartToolbarActivity
-import com.intermarche.moninter.ui.account.management.smartconso.recap.SmartConsoPrefencesRecapActivity
 import com.intermarche.moninter.ui.favourite.ChooseBetweenShoppingListsDialogFragment.ChooseBetweenShoppingListsDialogFragmentCallback
 import com.intermarche.moninter.ui.favourite.ListItemViewModel
 import com.intermarche.moninter.ui.favourite.displayConfirmationSnackBar
@@ -29,7 +28,6 @@ import com.intermarche.moninter.ui.shared.dialog.QuantityPickerDialog
 import com.intermarche.moninter.ui.utils.applyDefaultTransitions
 import com.intermarche.moninter.utils.displaySnackbar
 import com.intermarche.moninter.utils.getViewModel
-import com.intermarche.moninter.utils.goTo
 import com.intermarche.moninter.utils.injector
 import com.intermarche.moninter.utils.intentFor
 import com.intermarche.moninter.utils.into
@@ -48,8 +46,6 @@ class ProductDetailsActivity :
         const val INNIT_PRODUCT_DETAILS_CUSTOM_SCORE_SCREEN_NAME =
             "fiche_produit_innit_personnalise"
         const val PRODUCT_DETAILS_FRAGMENT_TAG = "ProductDetails"
-
-        private const val AUTH_REQUEST_CODE = 1
 
         private const val EXTRA_PRODUCT = "EXTRA_PRODUCT"
         private const val EXTRA_PRODUCTDETAILS = "EXTRA_PRODUCTDETAILS"
@@ -229,13 +225,6 @@ class ProductDetailsActivity :
     override fun onPause() {
         super.onPause()
         dialog?.dismiss()
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == AUTH_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
-            goTo(SmartConsoPrefencesRecapActivity.createIntent(this))
-        }
     }
 
     override fun onSupportNavigateUp(): Boolean {

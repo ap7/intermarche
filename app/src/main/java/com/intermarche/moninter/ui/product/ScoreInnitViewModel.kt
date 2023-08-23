@@ -20,7 +20,6 @@ import androidx.databinding.ObservableFloat
 import com.bumptech.glide.Glide
 import com.intermarche.moninter.BuildConfig
 import com.intermarche.moninter.R
-import com.intermarche.moninter.analytics.TagManager
 import com.intermarche.moninter.domain.UserSession
 import com.intermarche.moninter.domain.product.QualityLabel
 import com.intermarche.moninter.domain.product.ScoreAdditiveLevel
@@ -52,13 +51,11 @@ class ScoreInnitViewModel(
     val scoreInnitType: ScoreInnitType,
     private val explanationInnitClicked: (() -> Unit)?,
     private val explanationEcoscoreClicked: (() -> Unit)?,
-    val goToSmartConsoPreferences: (() -> Unit)?,
     private val onAdditiveClicked: (() -> Unit)?,
     private val scoreLevelsRepository: ScoreLevelsRepository,
     val userSession: UserSession,
     private val goToPreferencesNutritionInnit: (() -> Unit)?,
     private val goToAdditivesExplanation: (() -> Unit)?,
-    private val tagManager: TagManager,
 ) {
     companion object {
         const val bioInnit: String = "${BuildConfig.CDN_URL}BIO.png"
@@ -102,18 +99,6 @@ class ScoreInnitViewModel(
 
     fun onEcoscoreExplanationClicked() {
         explanationEcoscoreClicked?.invoke()
-    }
-
-    fun goToSmartConsoPreferencesClicked(view: View?) {
-        view?.context?.let {
-            tagManager.tagEvent(
-                appellant = it.getString(R.string.interaction_more_info_innit),
-                eventLabel = it.getString(
-                    R.string.interaction_score_innit_perso_score_product_detail,
-                ),
-            )
-        }
-        goToSmartConsoPreferences?.invoke()
     }
 
     fun goToAdditivesExplanation() {

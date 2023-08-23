@@ -41,8 +41,6 @@ internal const val NOTIFICATION_CENTER_PATH = "/centredenotifications"
 internal const val HELP_CENTER_PATH = "/aide"
 internal const val CGU_PATH = "/cgu"
 internal const val DATA_PATH = "/data"
-internal const val SMART_CONSO_RECAP_PATH = "/preferencesSes"
-internal const val BILAN_CONSO_RECAP_PATH = "/moncompte/bilanconso"
 internal const val MOBILE_LANDING_PATH = "/landing/.*"
 internal const val FAQ_PATH = "/faq/.*"
 

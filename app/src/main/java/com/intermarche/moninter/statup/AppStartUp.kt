@@ -17,7 +17,6 @@ class AppStartUp : Initializer<Unit> {
             PixieTagManagerInitializer::class.java,
             TagManagerInitializer::class.java,
             UsabillaInitializer::class.java,
-            SmartConsoRefreshStrategyInitializer::class.java,
             ABTestInitializer::class.java,
             ConsentManagerInitializer::class.java,
         )
